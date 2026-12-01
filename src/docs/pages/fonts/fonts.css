@@ -43,7 +43,7 @@
 .fp__big { position: relative; height: 240px; display: grid; place-items: center; font-size: 10rem; line-height: 1; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); overflow: hidden; }
 .fp__big .fp__guide { border-top-style: dashed; border-color: var(--ds-primary); }
 .fp__meta { display: grid; grid-template-columns: auto 1fr; gap: var(--ds-space-1) var(--ds-space-4); margin: 0; font-size: var(--ds-text-sm); }
-.fp__meta dt { color: var(--ds-text-muted); } .fp__meta dd { margin: 0; font-family: var(--ds-font-mono); text-align: end; }
+.fp__meta dt { color: var(--ds-text-muted); } .fp__meta dd { margin: 0; font-family: var(--ds-font-mono); text-align: end; direction: ltr; unicode-bidi: isolate; }
 .fp__glyphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); border-top: 1px solid var(--ds-border); border-inline-start: 1px solid var(--ds-border); }
 .fp__glyph { aspect-ratio: 1; font: inherit; font-size: 1.5rem; color: inherit; background: transparent; border: 0; border-inline-end: 1px solid var(--ds-border); border-bottom: 1px solid var(--ds-border); cursor: pointer; }
 .fp__glyph:hover { background: var(--ds-primary-soft); }

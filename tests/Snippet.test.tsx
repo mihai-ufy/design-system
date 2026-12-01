@@ -16,6 +16,10 @@ describe("Snippet", () => {
     expect(code.textContent).toBe("npm i foo");
     expect(code.getAttribute("data-prompt")).toBe("$");
   });
+  it("command text is always left to right", () => {
+    const { container } = mount(() => <Snippet text="npm i foo" />);
+    expect(container.querySelector(".ds-snippet__text")!.getAttribute("dir")).toBe("ltr");
+  });
   it("custom and empty prompt", () => {
     const a = mount(() => <Snippet text="x" prompt=">" />);
     expect(a.container.querySelector(".ds-snippet__text")!.getAttribute("data-prompt")).toBe(">");

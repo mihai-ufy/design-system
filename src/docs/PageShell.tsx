@@ -58,7 +58,7 @@ export function PageShell(props: { title: string; section: string; description?:
         </div>
       </header>
       <Show when={md() !== null}>
-        <pre class="docs-page__md"><code>{md()}</code></pre>
+        <pre class="docs-page__md" dir="ltr"><code>{md()}</code></pre>
       </Show>
       <div ref={body} class="docs-prose" hidden={md() !== null}>{props.children}</div>
     </article>

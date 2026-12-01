@@ -39,3 +39,6 @@ import { Code, DoDont, DocTable, Example, PropsTable, Section, SubSection, type 
   `align="stretch"` (forms, lists, tables), `padding="none"` (edge-to-edge demos) or `minHeight` before adding CSS.
   Page CSS files only hold demo-specific layout; no prose, heading, table or box styles.
 - Use the library's own components (Note, Badge, Kbd…) inside docs where they fit.
+- RTL: code always reads left to right (`pre`/`code`/`samp` are `direction: ltr` from `tokens.css`; `Code` and
+  `Example` put `dir="ltr"` on their `<pre>`), while titles, copy buttons and "View code" follow the page direction.
+  Code-like values outside `<code>` (version ranges, signed numbers) need `<span dir="ltr">`.

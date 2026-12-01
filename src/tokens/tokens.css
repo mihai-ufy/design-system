@@ -65,3 +65,7 @@ body { margin: 0; font-family: var(--ds-font); font-size: var(--ds-text-md); lin
   background: var(--ds-bg); color: var(--ds-text); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--ds-font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
 code, kbd, pre, samp { font-family: var(--ds-font-mono); font-weight: 400; }
+/* Code always reads left to right, whatever the page direction: in RTL an import line must not render as `;"import`.
+   Isolated so inline code doesn't reorder the RTL sentence around it. An explicit dir attribute (e.g. dir="auto" on a
+   localised error message) still wins. */
+:where(code, pre, samp):not([dir]) { direction: ltr; unicode-bidi: isolate; }
