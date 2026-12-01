@@ -1,6 +1,5 @@
 import "./Accordion.css";
 import { Accordion as KAccordion } from "@kobalte/core/accordion";
-import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 
 export interface AccordionProps {
@@ -32,14 +31,12 @@ export interface AccordionContentProps {
   children?: JSX.Element;
 }
 
-const cx = (base: string, extra?: string) => `${base} ${extra ?? ""}`.trim();
-
 /** Vertically stacked set of expandable sections, built on Kobalte Accordion. */
 export function Accordion(props: AccordionProps) {
   const multiple = () => props.type === "multiple";
   return (
     <KAccordion
-      class={cx("ds-accordion", props.class)}
+      class={["ds-accordion", props.class]}
       multiple={multiple()}
       collapsible={multiple() ? undefined : props.collapsible ?? true}
       value={props.value}
@@ -53,7 +50,7 @@ export function Accordion(props: AccordionProps) {
 
 export function AccordionItem(props: AccordionItemProps) {
   return (
-    <KAccordion.Item class={cx("ds-accordion__item", props.class)} value={props.value} disabled={props.disabled}>
+    <KAccordion.Item class={["ds-accordion__item", props.class]} value={props.value} disabled={props.disabled}>
       {props.children}
     </KAccordion.Item>
   );
@@ -62,7 +59,7 @@ export function AccordionItem(props: AccordionItemProps) {
 export function AccordionTrigger(props: AccordionTriggerProps) {
   return (
     <KAccordion.Header class="ds-accordion__header">
-      <KAccordion.Trigger class={cx("ds-accordion__trigger", props.class)}>
+      <KAccordion.Trigger class={["ds-accordion__trigger", props.class]}>
         <span class="ds-accordion__title">{props.children}</span>
         <svg class="ds-accordion__icon" viewBox="0 0 16 16" width="16" height="16" fill="none"
           stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -75,7 +72,7 @@ export function AccordionTrigger(props: AccordionTriggerProps) {
 
 export function AccordionContent(props: AccordionContentProps) {
   return (
-    <KAccordion.Content class={cx("ds-accordion__content", props.class)}>
+    <KAccordion.Content class={["ds-accordion__content", props.class]}>
       <div class="ds-accordion__body">{props.children}</div>
     </KAccordion.Content>
   );
