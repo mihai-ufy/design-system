@@ -1,8 +1,9 @@
-import { Errored, For, Loading, Show, createMemo } from "solid-js";
+import { Errored, For, Loading, Show, createMemo, createSignal } from "solid-js";
 import { Dynamic } from "@solidjs/web";
 import { NAV, ROUTES, TOP_NAV, CREATE_PATH } from "./nav";
 import { href, path } from "./router";
 import { ThemeSwitcher } from "../components/ThemeSwitcher";
+import { Drawer } from "../components/Drawer";
 import { Home } from "./Home";
 import "./docs.css";
 
@@ -12,9 +13,33 @@ export function App() {
   const persistTheme = () => {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
   };
+  const [menuOpen, setMenuOpen] = createSignal(false);
+  const NavLinks = () => (
+    <For each={NAV}>
+      {(section) => (
+        <div class="docs-nav__section">
+          <h2 class="docs-nav__title">{section.title}</h2>
+          <ul>
+            <For each={section.items}>
+              {(item) => (
+                <li>
+                  <a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>
+                    {item.title}
+                  </a>
+                </li>
+              )}
+            </For>
+          </ul>
+        </div>
+      )}
+    </For>
+  );
   return (
     <div class={path() === CREATE_PATH ? "docs docs--wide" : "docs"}>
       <header class="docs-header">
+        <button type="button" class="docs-header__menu" aria-label="Open menu" aria-haspopup="dialog" onClick={() => setMenuOpen(true)}>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" /></svg>
+        </button>
         <a class="docs-header__brand" href="#/">Design System</a>
         <nav class="docs-header__nav" aria-label="Primary">
           <For each={TOP_NAV}>
@@ -24,25 +49,16 @@ export function App() {
         <ThemeSwitcher onChange={persistTheme} />
       </header>
       <nav class="docs-nav" aria-label="Documentation">
-        <For each={NAV}>
-          {(section) => (
-            <div class="docs-nav__section">
-              <h2 class="docs-nav__title">{section.title}</h2>
-              <ul>
-                <For each={section.items}>
-                  {(item) => (
-                    <li>
-                      <a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>
-                        {item.title}
-                      </a>
-                    </li>
-                  )}
-                </For>
-              </ul>
-            </div>
-          )}
-        </For>
+        <NavLinks />
       </nav>
+      <Drawer side="left" title="Menu" open={menuOpen()} onOpenChange={setMenuOpen}>
+        <nav class="docs-nav docs-nav--drawer" aria-label="Documentation menu" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
+          <For each={TOP_NAV}>
+            {(item) => <ul class="docs-nav__top"><li><a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>{item.title}</a></li></ul>}
+          </For>
+          <NavLinks />
+        </nav>
+      </Drawer>
       <main class="docs-main">
         <Show when={path() !== "/"} fallback={<Home />}>
           <Show when={current()} fallback={<p>Page not found.</p>}>
