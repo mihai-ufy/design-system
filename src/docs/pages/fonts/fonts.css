@@ -1,23 +1,9 @@
-@font-face { font-family: "Geist Sans"; src: url(/fonts/geist/Geist-Variable.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Geist Mono"; src: url(/fonts/geist/GeistMono-Variable.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Geist Serif Regular"; src: url(/fonts/geist/GeistSerif-Regular.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Geist Serif Square"; src: url(/fonts/geist/GeistSerif-Square.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Geist Serif Triangle"; src: url(/fonts/geist/GeistSerif-Triangle.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Geist Serif Heart"; src: url(/fonts/geist/GeistSerif-Heart.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Geist Serif"; src: url(/fonts/geist/GeistSerif-Regular.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Geist Pixel Square"; src: url(/fonts/geist/GeistPixel-Square.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Geist Pixel Grid"; src: url(/fonts/geist/GeistPixel-Grid.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Geist Pixel Circle"; src: url(/fonts/geist/GeistPixel-Circle.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Geist Pixel Triangle"; src: url(/fonts/geist/GeistPixel-Triangle.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: "Geist Pixel Line"; src: url(/fonts/geist/GeistPixel-Line.woff2) format("woff2"); font-display: swap; }
-
 .docs-main:has(.fp) { max-width: 1120px; }
 .fp h2 { margin: var(--ds-space-12, 4rem) 0 var(--ds-space-4); font-size: var(--ds-text-xl); }
 .fp p { color: var(--ds-text-muted); line-height: 1.6; }
 .fp__lead { max-width: 60ch; font-size: var(--ds-text-md); }
 .fp__top { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-4); margin-bottom: var(--ds-space-6); flex-wrap: wrap; }
 .fp__get { text-decoration: none; }
-.fp__new { margin-bottom: var(--ds-space-4); }
 
 .fp__hero { position: relative; }
 .fp__heroBox { position: relative; padding: 0.1em 0 0.12em; overflow: hidden; font-size: clamp(5rem, 17vw, 14rem); }
@@ -30,12 +16,16 @@
 
 .fp__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--ds-space-4); margin-top: var(--ds-space-6); }
 .fp__stat { display: flex; flex-direction: column; gap: var(--ds-space-1); padding: var(--ds-space-4); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
-.fp__stat strong { font-size: 2.5rem; line-height: 1; font-weight: 500; }
+.fp__stat strong { font-size: 2rem; line-height: 1.1; font-weight: 500; overflow-wrap: break-word; }
 .fp__stat span { color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
 
 .fp__family { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--ds-space-4); }
 .fp__familyLink { text-decoration: none; color: inherit; display: block; }
-.fp__familyLink[aria-current="page"] .ds-card { border-color: var(--ds-primary); }
+.fp__familyCard:has([aria-pressed="true"]) { border-color: var(--ds-primary); }
+.fp__pick { display: flex; flex-direction: column; gap: var(--ds-space-1); width: 100%; height: 100%; padding: var(--ds-space-4); border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.fp__pick:focus-visible { outline: none; }
+.fp__by { color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
+.fp .fp__aa { display: block; }
 .fp__familyLink .ds-card { height: 100%; display: flex; flex-direction: column; gap: var(--ds-space-1); }
 .fp__familyLink span:not(.fp__aa) { color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
 .fp__aa { font-size: 4rem; line-height: 1.1; }
@@ -65,7 +55,5 @@
 .fp__weightName { color: var(--ds-text-muted); font-size: var(--ds-text-sm); } .fp__weightName code { margin-inline-start: var(--ds-space-2); }
 .fp__weightSample { font-size: 2.25rem; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .fp__weightRow { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-1); } .fp__weightSample { font-size: 1.75rem; } }
-.fp__variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--ds-space-4); }
-.fp__variantText { font-size: 1.25rem; margin-bottom: var(--ds-space-2); }
 .fp .ds-snippet, .fp .ds-codeblock, .fp .ds-collapse-group { margin-top: var(--ds-space-4); }
 .fp__hint { margin-top: var(--ds-space-6); font-size: var(--ds-text-sm); }

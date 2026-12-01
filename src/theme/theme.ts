@@ -30,9 +30,9 @@ export const ACCENTS: { name: string; value: string }[] = [
 
 export const FONTS: { name: string; value: string }[] = [
   { name: "DM Sans (default)", value: `"DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` },
-  { name: "Geist", value: `"Geist", system-ui, sans-serif` },
+  { name: "Inter", value: `"Inter", system-ui, sans-serif` },
   { name: "System", value: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` },
-  { name: "Serif", value: `"Geist Serif", Georgia, "Times New Roman", serif` },
+  { name: "Serif", value: `"Source Serif 4", Georgia, "Times New Roman", serif` },
   { name: "Mono", value: `"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace` },
 ];
 

@@ -16,7 +16,7 @@ export default function SnippetPage() {
       <div class="snp">
         <p>Snippet shows a single-line command with a copy button.</p>
         <h2>Examples</h2>
-        <Snippet text="npm install geist" />
+        <Snippet text="npm install solid-js" />
 
         <h2>Without prompt</h2>
         <Snippet prompt="" text="https://example.com/install" />
