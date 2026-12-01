@@ -29,3 +29,12 @@
 .ds-badge--info { background: var(--ds-primary-soft); color: var(--ds-primary); }
 .ds-badge--success { background: var(--ds-success-soft); color: var(--ds-success); }
 .ds-badge--danger { background: var(--ds-danger-soft); color: var(--ds-danger); }
+
+.ds-switch { display: inline-flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-text-md); color: var(--ds-text); }
+.ds-switch__control { display: inline-flex; align-items: center; width: 40px; height: 22px; padding: 2px; border-radius: var(--ds-radius-full); background: var(--ds-border); cursor: pointer; transition: background 0.15s; }
+.ds-switch__control[data-checked] { background: var(--ds-primary); }
+.ds-switch__input:focus-visible + .ds-switch__control { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+.ds-switch__thumb { width: 18px; height: 18px; border-radius: var(--ds-radius-full); background: var(--ds-surface); box-shadow: var(--ds-shadow-sm); transition: transform 0.15s; }
+.ds-switch__thumb[data-checked] { transform: translateX(18px); }
+.ds-switch[data-disabled] { opacity: 0.5; }
+.ds-switch[data-disabled] .ds-switch__control { cursor: not-allowed; }
