@@ -22,7 +22,7 @@ export interface TraceLineProps extends JSX.HTMLAttributes<HTMLSpanElement> {
 export function TraceLine(props: TraceLineProps) {
   const rest = omit(props, "class", "children", "status");
   return (
-    <span {...rest} class={`ds-trace__line ${props.class ?? ""}`} data-status={props.status}>
+    <span {...rest} class={`ds-trace__line ${props.class ?? ""}`} data-status={props.status} aria-busy={props.status === "running" ? "true" : undefined}>
       {props.children}
     </span>
   );
@@ -97,5 +97,24 @@ export function TraceCollapsibleContent(props: TraceCollapsibleContentProps) {
     >
       <div class={`ds-trace__content ${props.class ?? ""}`} hidden={!open()}>{inner()}</div>
     </Show>
+  );
+}
+
+export interface TraceLinkProps extends Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, "children"> {
+  children?: JSX.Element;
+}
+
+/** Anchor wrapping a TraceLine. External links open in a new tab, show an arrow and announce it. */
+export function TraceLink(props: TraceLinkProps) {
+  const rest = omit(props, "class", "children", "target", "rel");
+  const external = () => props.target === "_blank";
+  return (
+    <a {...rest} target={props.target} rel={external() ? "noopener noreferrer" : props.rel} class={`ds-trace__link ${props.class ?? ""}`}>
+      {props.children}
+      <Show when={external()}>
+        <svg class="ds-trace__arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" /></svg>
+        <span class="ds-trace__sr">(opens in a new tab)</span>
+      </Show>
+    </a>
   );
 }

@@ -2,8 +2,9 @@ import { createSignal, For, onCleanup } from "solid-js";
 import { PageShell } from "../../PageShell";
 import {
   Trace, TraceLine, TraceIcon, TraceTitle, TraceDescription,
-  TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent,
+  TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent, TraceLink,
 } from "../../../components/ai/Trace";
+import { Popover } from "../../../components/Popover";
 import { Button } from "../../../components/Button";
 import "./Trace.css";
 
@@ -13,6 +14,7 @@ const props = [
   ["TraceIcon", "children", "-", "Decorative, hidden from assistive tech. Before the title it names the action; after it, it is an indicator."],
   ["TraceTitle", "children", "-", "One line; truncates."],
   ["TraceDescription", "children", "-", "Secondary text such as a count or duration. Does not truncate."],
+  ["TraceLink: href / target", "string", "-", 'Anchor wrapping a TraceLine. target="_blank" adds an arrow and "(opens in a new tab)" for screen readers.'],
   ["TraceCollapsible: open / defaultOpen", "boolean", "defaultOpen = false", "Controlled or initial expanded state."],
   ["TraceCollapsible: onOpenChange", "(open: boolean) => void", "-", "Called when the user toggles the row."],
   ["TraceCollapsibleTrigger", "children", "-", "Toggle button wrapping a TraceLine; adds a chevron."],
@@ -104,6 +106,41 @@ export default function TracePage() {
           </Trace>
         </div>
 
+        <h2>Links</h2>
+        <div class="trc__stack">
+          <Trace>
+            <TraceLink href="#/ai/trace"><TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Opened the changelog</TraceTitle></TraceLine></TraceLink>
+            <TraceLink href="https://ui.shadcn.com/docs/components/base/trace" target="_blank"><TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Read the shadcn Trace docs</TraceTitle></TraceLine></TraceLink>
+          </Trace>
+        </div>
+
+        <h2>Sources</h2>
+        <div class="trc__stack">
+          <Trace>
+            <TraceCollapsible>
+              <TraceCollapsibleTrigger>
+                <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Searched the web</TraceTitle><TraceDescription>3 sources</TraceDescription></TraceLine>
+              </TraceCollapsibleTrigger>
+              <TraceCollapsibleContent>
+                <TraceLink href="https://nodejs.org" target="_blank"><TraceLine><TraceTitle>Node.js releases</TraceTitle></TraceLine></TraceLink>
+                <TraceLink href="https://kobalte.dev" target="_blank"><TraceLine><TraceTitle>Kobalte collapsible</TraceTitle></TraceLine></TraceLink>
+                <TraceLink href="https://www.w3.org/WAI/ARIA/apg/" target="_blank"><TraceLine><TraceTitle>ARIA practices guide</TraceTitle></TraceLine></TraceLink>
+              </TraceCollapsibleContent>
+            </TraceCollapsible>
+          </Trace>
+        </div>
+
+        <h2>Popover</h2>
+        <div class="trc__stack">
+          <Trace>
+            <Popover triggerClass="ds-trace__trigger" title="Edited src/config.ts" trigger={
+              <TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceDescription>+4 -1</TraceDescription></TraceLine>
+            }>
+              <span class="trc__out">- minimumReleaseAge: 0{"\n"}+ minimumReleaseAge: 1440</span>
+            </Popover>
+          </Trace>
+        </div>
+
         <h2>Statuses</h2>
         <div class="trc__stack">
           <Trace>
@@ -132,6 +169,8 @@ export default function TracePage() {
           <li>A standalone <code>TraceLine</code> is a span and is read as text.</li>
           <li>Inside <code>TraceCollapsibleTrigger</code> it becomes a button with <code>aria-expanded</code>.</li>
           <li>Icons are hidden from assistive tech, so write titles as full sentences, and state status in the title (e.g. "Failed to run pnpm build").</li>
+          <li>Running rows set <code>aria-busy</code>; status is never conveyed by color alone.</li>
+          <li>External links announce "(opens in a new tab)".</li>
           <li>The shimmer stops under reduced motion.</li>
         </ul>
       </div>
