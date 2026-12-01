@@ -22,7 +22,7 @@ export function DirectionProvider(props: DirectionProviderProps) {
   const dir = () => props.direction ?? parent();
   return (
     <DirectionContext value={dir}>
-      <div {...rest} dir={dir()} class={`ds-direction ${props.class ?? ""}`.trim()}>
+      <div {...rest} dir={dir()} class={["ds-direction", props.class]}>
         {props.children}
       </div>
     </DirectionContext>

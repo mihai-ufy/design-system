@@ -12,6 +12,9 @@ describe("AspectRatio", () => {
     const { container } = mount(() => <AspectRatio ratio={16 / 9} />);
     expect(Number(el(container).style.getPropertyValue("--ds-aspect-ratio"))).toBeCloseTo(16 / 9);
   });
+  it("class has no trailing space", () => {
+    expect(el(mount(() => <AspectRatio />).container).className).toBe("ds-aspect-ratio");
+  });
   it("renders children", () => {
     const { container } = mount(() => <AspectRatio><img alt="x" /></AspectRatio>);
     expect(el(container).querySelector("img")).not.toBeNull();

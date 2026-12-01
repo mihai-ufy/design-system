@@ -1,0 +1,25 @@
+import { always, extract } from "@antithesishq/bombadil";
+import type { State } from "@antithesishq/bombadil/browser";
+import { pageProperties } from "../shared.ts";
+export * from "@antithesishq/bombadil/browser/defaults";
+export const { page_never_blank } = pageProperties("/components/command-menu");
+const menu = extract((s: State) => {
+  const input = s.document.querySelector("input.ds-cmd__input") as HTMLInputElement | null;
+  const dlg = s.document.querySelector("[role=dialog].ds-cmd");
+  const ad = input?.getAttribute("aria-activedescendant") ?? null;
+  const opts = [...s.document.querySelectorAll(".ds-cmd [role=option]")];
+  return {
+    open: !!dlg,
+    hasInput: !!input,
+    named: !!dlg?.getAttribute("aria-label"),
+    adOk: ad === null || !!s.document.getElementById(ad),
+    selectedCount: opts.filter((o) => o.getAttribute("aria-selected") === "true").length,
+    optCount: opts.length,
+    activeCount: opts.filter((o) => o.hasAttribute("data-active")).length,
+    empty: !!s.document.querySelector(".ds-cmd__empty"),
+  };
+});
+export const open_menu_has_label_and_input = always(() => !menu.current.open || (menu.current.named && menu.current.hasInput));
+export const activedescendant_resolves = always(() => menu.current.adOk);
+export const exactly_one_active_option_when_results = always(() => !menu.current.open || menu.current.optCount === 0 || (menu.current.selectedCount === 1 && menu.current.activeCount === 1));
+export const empty_message_iff_no_options = always(() => !menu.current.open || menu.current.empty === (menu.current.optCount === 0));

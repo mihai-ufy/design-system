@@ -1,7 +1,7 @@
 import "./Calendar.css";
-import { createSignal, For } from "solid-js";
-import { omit } from "solid-js";
+import { createSignal, For, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { useControllable } from "./useControllable";
 
 export interface CalendarProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Selected date (controlled). */
@@ -21,9 +21,15 @@ const add = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.ge
 
 export function Calendar(props: CalendarProps) {
   const rest = omit(props, "value", "defaultValue", "onChange", "min", "max", "weekStart", "locale", "class");
-  const [inner, setInner] = createSignal<Date | null>(props.defaultValue ?? null);
-  const selected = () => (props.value !== undefined ? props.value : inner());
-  const [focus, setFocus] = createSignal(day(selected() ?? new Date()));
+  const [selected, select] = useControllable<Date | null>(() => props.value, props.defaultValue ?? null, (d) => d && props.onChange?.(d));
+  const clamp = (d: Date) => {
+    if (props.min && day(d) < day(props.min)) return day(props.min);
+    if (props.max && day(d) > day(props.max)) return day(props.max);
+    return day(d);
+  };
+  const [focus, setFocusRaw] = createSignal(clamp(selected() ?? new Date()));
+  /** Keeps the roving tab stop on an enabled day. */
+  const setFocus = (d: Date) => setFocusRaw(clamp(d));
   const ws = () => props.weekStart ?? 0;
   const disabled = (d: Date) => (!!props.min && day(d) < day(props.min)) || (!!props.max && day(d) > day(props.max));
 
@@ -40,8 +46,7 @@ export function Calendar(props: CalendarProps) {
     }));
   const pick = (d: Date) => {
     if (disabled(d)) return;
-    setInner(d);
-    props.onChange?.(d);
+    select(d);
   };
   const shiftMonth = (n: number) => { const f = focus(); setFocus(new Date(f.getFullYear(), f.getMonth() + n, 1)); };
   let grid!: HTMLDivElement;
@@ -63,7 +68,7 @@ export function Calendar(props: CalendarProps) {
   };
 
   return (
-    <div {...rest} class={`ds-calendar ${props.class ?? ""}`}>
+    <div {...rest} class={["ds-calendar", props.class]}>
       <div class="ds-calendar__header">
         <button type="button" class="ds-calendar__nav" aria-label="Previous month" onClick={() => shiftMonth(-1)}>‹</button>
         <div class="ds-calendar__title" aria-live="polite">

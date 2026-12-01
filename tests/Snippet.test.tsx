@@ -77,4 +77,18 @@ describe("Snippet", () => {
     expect([...container.firstElementChild!.attributes].map((a) => a.name)).toEqual(["class"]);
     expect(mount(() => <Snippet text="t" />).container.firstElementChild!.className.trim()).toBe("ds-snippet");
   });
+  it("a rejected clipboard write does not show Copied or throw unhandled", async () => {
+    const unhandled = vi.fn();
+    process.on("unhandledRejection", unhandled);
+    const { container } = mount(() => <Snippet text="x" />);
+    write = vi.fn().mockRejectedValue(new Error("denied"));
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: write }, configurable: true });
+    const b = container.querySelector("button")!;
+    b.click();
+    await settle();
+    await new Promise((r) => setTimeout(r, 10));
+    process.off("unhandledRejection", unhandled);
+    expect(b.textContent).toBe("Copy");
+    expect(unhandled).not.toHaveBeenCalled();
+  });
 });

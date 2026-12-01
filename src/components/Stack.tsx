@@ -16,7 +16,7 @@ export function Stack(props: StackProps) {
   return (
     <div
       {...rest}
-      class={`ds-stack ds-stack--${props.direction ?? "column"} ds-stack--align-${props.align ?? "stretch"} ds-stack--justify-${props.justify ?? "start"}${props.wrap ? " ds-stack--wrap" : ""} ${props.class ?? ""}`}
+      class={["ds-stack", `ds-stack--${props.direction ?? "column"}`, `ds-stack--align-${props.align ?? "stretch"}`, `ds-stack--justify-${props.justify ?? "start"}`, props.wrap && "ds-stack--wrap", props.class]}
       style={{ "--ds-stack-gap": `var(--ds-space-${props.gap ?? 3})`, ...(props.style as object) }}
     >
       {props.children}

@@ -18,7 +18,7 @@ export function StatusDot(props: StatusDotProps) {
       role={props.label ? "img" : undefined}
       aria-label={props.label}
       aria-hidden={props.label ? undefined : "true"}
-      class={`ds-status-dot ds-status-dot--${props.tone ?? "neutral"}${props.pulse ? " ds-status-dot--pulse" : ""} ${props.class ?? ""}`}
+      class={["ds-status-dot", `ds-status-dot--${props.tone ?? "neutral"}`, props.pulse && "ds-status-dot--pulse", props.class]}
     />
   );
 }

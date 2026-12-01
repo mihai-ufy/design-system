@@ -68,7 +68,7 @@ export function ResizablePanelGroup(props: ResizablePanelGroupProps) {
         {...rest}
         ref={el}
         data-orientation={direction()}
-        class={`ds-resizable ds-resizable--${direction()} ${props.class ?? ""}`.trim()}
+        class={["ds-resizable", `ds-resizable--${direction()}`, props.class]}
       >
         {props.children}
       </div>
@@ -98,7 +98,7 @@ export function ResizablePanel(props: ResizablePanelProps) {
     <div
       {...rest}
       data-panel=""
-      class={`ds-resizable__panel ${props.class ?? ""}`.trim()}
+      class={["ds-resizable__panel", props.class]}
       style={{ ...(typeof props.style === "object" ? props.style : {}), "flex-grow": grow() }}
     />
   );
@@ -178,7 +178,7 @@ export function ResizableHandle(props: ResizableHandleProps) {
       aria-disabled={props.disabled ? "true" : undefined}
       data-orientation={ctx.direction()}
       data-dragging={dragging() ? "" : undefined}
-      class={`ds-resizable__handle ${props.class ?? ""}`.trim()}
+      class={["ds-resizable__handle", props.class]}
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

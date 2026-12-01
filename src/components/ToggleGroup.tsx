@@ -39,7 +39,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
       onChange={(v: unknown) => props.onChange?.((multiple() ? v : v ?? undefined) as string | string[] | undefined)}
       orientation={props.orientation ?? "horizontal"}
       disabled={props.disabled}
-      class={`ds-togglegroup ds-togglegroup--${props.variant ?? "default"} ds-togglegroup--${props.orientation ?? "horizontal"} ${props.class ?? ""}`}
+      class={["ds-togglegroup", `ds-togglegroup--${props.variant ?? "default"}`, `ds-togglegroup--${props.orientation ?? "horizontal"}`, props.class]}
     >
       <For each={props.items}>{(item) => (
         <KToggleGroup.Item

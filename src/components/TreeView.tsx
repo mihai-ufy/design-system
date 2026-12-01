@@ -52,7 +52,7 @@ export function TreeView(props: TreeViewProps) {
       ref={(el: HTMLUListElement) => { if (p.root) root = el; }}
       role={p.root ? "tree" : "group"}
       aria-label={p.root ? props.label : undefined}
-      class={p.root ? `ds-tree ${props.class ?? ""}` : "ds-tree__group"}
+      class={p.root ? ["ds-tree", props.class] : "ds-tree__group"}
     >
       <For each={p.nodes}>{(n, idx) => (
         <li

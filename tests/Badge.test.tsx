@@ -37,10 +37,10 @@ describe("Badge", () => {
   });
   it("exact class and omitted props are not leaked as attributes", () => {
     const { container } = mount(() => <Badge tone="info" size="sm" mono>x</Badge>);
-    expect(el(container).className.trim()).toBe("ds-badge ds-badge--info ds-badge--sm ds-badge--mono");
+    expect(el(container).className).toBe("ds-badge ds-badge--info ds-badge--sm ds-badge--mono");
     expect(el(container).hasAttribute("tone")).toBe(false);
     expect(el(container).hasAttribute("size")).toBe(false);
     expect(el(container).hasAttribute("mono")).toBe(false);
-    expect(mount(() => <Badge>x</Badge>).container.querySelector(".ds-badge")!.className.trim()).toBe("ds-badge ds-badge--neutral ds-badge--md");
+    expect(mount(() => <Badge>x</Badge>).container.querySelector(".ds-badge")!.className).toBe("ds-badge ds-badge--neutral ds-badge--md");
   });
 });

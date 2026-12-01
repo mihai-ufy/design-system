@@ -32,7 +32,7 @@ export function Attachment(props: AttachmentProps) {
       role={props.role ?? "group"}
       aria-label={props["aria-label"] ?? props.name}
       data-variant={variant()}
-      class={`ds-attachment ds-attachment--${variant()} ${props.class ?? ""}`.trim()}
+      class={["ds-attachment", `ds-attachment--${variant()}`, props.class]}
     >
       <span class="ds-attachment__preview" aria-hidden="true">
         <Show

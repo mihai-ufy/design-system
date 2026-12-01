@@ -1,4 +1,5 @@
-import { createSignal, Show } from "solid-js";
+import { Show } from "solid-js";
+import { useControllable } from "../useControllable";
 import type { JSX } from "@solidjs/web";
 import { Avatar } from "../Avatar";
 import { Button } from "../Button";
@@ -21,7 +22,7 @@ export interface MessageProps {
 export function Message(props: MessageProps) {
   const label = () => props.name ?? (props.from === "user" ? "You" : "Assistant");
   return (
-    <article class={`ds-msg ds-msg--${props.from} ${props.class ?? ""}`} aria-label={`${label()} message`}>
+    <article class={["ds-msg", `ds-msg--${props.from}`, props.class]} aria-label={`${label()} message`}>
       <Show when={props.showAvatar}>
         <Avatar name={label()} src={props.avatar} size="sm" />
       </Show>
@@ -31,7 +32,7 @@ export function Message(props: MessageProps) {
 }
 
 export function MessageContent(props: { children?: JSX.Element; class?: string }) {
-  return <div class={`ds-msg__content ${props.class ?? ""}`}>{props.children}</div>;
+  return <div class={["ds-msg__content", props.class]}>{props.children}</div>;
 }
 
 export function MessageActions(props: { children?: JSX.Element; label?: string }) {
@@ -77,12 +78,11 @@ export interface MessageBranchProps {
 
 /** Previous/next pager for alternative versions of a response. */
 export function MessageBranch(props: MessageBranchProps) {
-  const [inner, setInner] = createSignal(props.defaultIndex ?? 0);
-  const idx = () => props.index ?? inner();
+  const [raw, setIdx] = useControllable<number>(() => props.index, props.defaultIndex ?? 0, (v) => props.onIndexChange?.(v));
+  const idx = () => Math.min(Math.max(raw(), 0), props.count - 1);
   const go = (n: number) => {
     const next = Math.min(Math.max(n, 0), props.count - 1);
-    setInner(next);
-    props.onIndexChange?.(next);
+    if (next !== idx()) setIdx(next);
   };
   return (
     <Show when={props.count > 1}>

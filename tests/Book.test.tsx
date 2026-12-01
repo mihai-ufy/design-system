@@ -42,6 +42,6 @@ describe("Book", () => {
     const { container } = mount(() => <Book title="T" subtitle="S" color="red" width={10} class="k" />);
     expect([...root(container).attributes].map((a) => a.name).sort()).toEqual(["aria-label", "class", "role", "style"]);
     const d = root(mount(() => <Book title="T" />).container);
-    expect(d.className.trim()).toBe("ds-book");
+    expect(d.className).toBe("ds-book");
   });
 });

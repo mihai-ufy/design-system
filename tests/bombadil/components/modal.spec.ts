@@ -1,0 +1,19 @@
+import { always, extract } from "@antithesishq/bombadil";
+import type { State } from "@antithesishq/bombadil/browser";
+import { pageProperties } from "../shared.ts";
+export * from "@antithesishq/bombadil/browser/defaults";
+export const { page_never_blank } = pageProperties("/components/modal");
+const dlg = extract((s: State) => {
+  const ds = [...s.document.querySelectorAll(".ds-modal")];
+  const a = s.document.activeElement;
+  return {
+    n: ds.length,
+    labelled: ds.every((d) => d.getAttribute("role") === "dialog" && !!d.getAttribute("aria-labelledby") && !!s.document.getElementById(d.getAttribute("aria-labelledby")!)),
+    focusInside: ds.length === 0 || ds.some((d) => d.contains(a)),
+    closeNamed: [...s.document.querySelectorAll(".ds-modal__close")].every((c) => !!c.getAttribute("aria-label")),
+  };
+});
+export const modal_labelled = always(() => dlg.current.labelled);
+export const modal_has_focus_inside_when_open = always(() => dlg.current.focusInside);
+export const close_buttons_named = always(() => dlg.current.closeNamed);
+export const at_most_one_modal = always(() => dlg.current.n <= 1);

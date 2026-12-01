@@ -17,7 +17,7 @@ export function ButtonGroup(props: ButtonGroupProps) {
       role="group"
       aria-label={props.label}
       data-orientation={o()}
-      class={`ds-btn-group ds-btn-group--${o()}${props.class ? ` ${props.class}` : ""}`}
+      class={["ds-btn-group", `ds-btn-group--${o()}`, props.class]}
     />
   );
 }
@@ -34,7 +34,7 @@ export function ButtonGroupSeparator(props: ButtonGroupSeparatorProps) {
       {...rest}
       role="separator"
       aria-orientation={props.orientation ?? "vertical"}
-      class={`ds-btn-group__separator${props.class ? ` ${props.class}` : ""}`}
+      class={["ds-btn-group__separator", props.class]}
     />
   );
 }

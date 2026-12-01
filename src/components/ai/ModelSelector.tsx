@@ -1,5 +1,6 @@
 import { DropdownMenu } from "@kobalte/core/dropdown-menu";
-import { createSignal, For, Show } from "solid-js";
+import { For, Show } from "solid-js";
+import { useControllable } from "../useControllable";
 import type { JSX } from "@solidjs/web";
 import { Badge } from "../Badge";
 import "./ModelSelector.css";
@@ -69,10 +70,8 @@ function groupByProvider(models: ModelOption[]) {
 
 /** Menu for choosing a model, grouped by provider. Built on Kobalte DropdownMenu radio items. */
 export function ModelSelector(props: ModelSelectorProps) {
-  const [inner, setInner] = createSignal(props.defaultValue ?? props.models[0]?.id);
-  const value = () => props.value ?? inner();
+  const [value, set] = useControllable<string | undefined>(() => props.value, props.defaultValue ?? props.models[0]?.id, (id) => props.onChange?.(id!));
   const current = () => props.models.find((m) => m.id === value());
-  const set = (id: string) => { setInner(id); props.onChange?.(id); };
   return (
     <DropdownMenu placement="bottom-start" gutter={4}>
       <DropdownMenu.Trigger class="ds-model-selector__trigger" disabled={props.disabled} aria-label={props["aria-label"] ?? "Select model"}>
@@ -110,16 +109,15 @@ export function ModelSelector(props: ModelSelectorProps) {
 
 /** Menu for choosing reasoning effort. */
 export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
-  const [inner, setInner] = createSignal<ReasoningEffort>(props.defaultValue ?? "medium");
   const options = () => props.efforts ?? ALL_EFFORTS;
-  const value = () => props.value ?? inner();
-  const set = (v: string) => { setInner(v as ReasoningEffort); props.onChange?.(v as ReasoningEffort); };
+  const [value, setValue] = useControllable<ReasoningEffort | undefined>(() => props.value, props.defaultValue ?? "medium", (v) => props.onChange?.(v!));
+  const set = (v: string) => setValue(v as ReasoningEffort);
   return (
     <DropdownMenu placement="bottom-start" gutter={4}>
       <DropdownMenu.Trigger class="ds-model-selector__trigger" disabled={props.disabled || options().length === 0}
         aria-label={props["aria-label"] ?? "Reasoning effort"}>
         <span class="ds-model-selector__label">Effort</span>
-        <span class="ds-model-selector__name">{cap(value())}</span>
+        <span class="ds-model-selector__name">{cap(value()!)}</span>
         <Chevron />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

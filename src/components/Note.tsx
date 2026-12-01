@@ -13,7 +13,7 @@ export interface NoteProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "tit
 export function Note(props: NoteProps) {
   const rest = omit(props, "tone", "title", "action", "class", "children");
   return (
-    <div {...rest} role={props.role ?? (props.tone === "danger" ? "alert" : "note")} class={`ds-note ds-note--${props.tone ?? "neutral"} ${props.class ?? ""}`}>
+    <div {...rest} role={props.role ?? (props.tone === "danger" ? "alert" : "note")} class={["ds-note", `ds-note--${props.tone ?? "neutral"}`, props.class]}>
       <div class="ds-note__body">
         <Show when={props.title}><strong class="ds-note__title">{props.title}</strong></Show>
         <div>{props.children}</div>

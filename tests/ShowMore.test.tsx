@@ -70,7 +70,8 @@ describe("ShowMore", () => {
       <ShowMore collapsedHeight={10} expanded={false} defaultExpanded={false} onChange={() => {}} moreLabel="m" lessLabel="l" class="k" style={{ color: "red" }}>c</ShowMore>
     ));
     const r = container.querySelector(".ds-showmore")!;
-    expect([...r.attributes].map((a) => a.name)).toEqual(["class"]);
+    expect([...r.attributes].map((a) => a.name).sort()).toEqual(["class", "style"]);
+    expect((r as HTMLElement).style.color).toBe("red");
     expect(r.className).toBe("ds-showmore k");
     const o = mount(() => <ShowMore defaultExpanded class="k">c</ShowMore>);
     expect(o.container.querySelector(".ds-showmore")!.className).toBe("ds-showmore ds-showmore--open k");

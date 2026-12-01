@@ -47,7 +47,7 @@ export function Field(props: FieldProps) {
     <div
       {...rest}
       role="group"
-      class={`ds-formfield ds-formfield--${props.orientation ?? "vertical"}${props.error ? " ds-formfield--invalid" : ""}${props.disabled ? " ds-formfield--disabled" : ""} ${props.class ?? ""}`}
+      class={["ds-formfield", `ds-formfield--${props.orientation ?? "vertical"}`, props.error && "ds-formfield--invalid", props.disabled && "ds-formfield--disabled", props.class]}
     >
       <label class="ds-formfield__label" for={id()}>
         {props.label}

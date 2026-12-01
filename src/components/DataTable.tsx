@@ -108,7 +108,7 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
   const colCount = () => props.columns.length + (props.selectable ? 1 : 0);
 
   return (
-    <div {...rest} class={`ds-datatable ${props.class ?? ""}`.trim()}>
+    <div {...rest} class={["ds-datatable", props.class]}>
       <Show when={props.filterable}>
         <input
           type="search"

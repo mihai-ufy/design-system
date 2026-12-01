@@ -25,7 +25,15 @@ export function Button(props: ButtonProps) {
       {...rest}
       disabled={props.disabled || props.loading}
       aria-busy={props.loading ? "true" : undefined}
-      class={`ds-btn ds-btn--${props.variant ?? "primary"} ds-btn--${props.size ?? "md"} ds-btn--${props.shape ?? "square"}${props.loading ? " ds-btn--loading" : ""}${props.fullWidth ? " ds-btn--full" : ""} ${props.class ?? ""}`}
+      class={[
+        "ds-btn",
+        `ds-btn--${props.variant ?? "primary"}`,
+        `ds-btn--${props.size ?? "md"}`,
+        `ds-btn--${props.shape ?? "square"}`,
+        props.loading && "ds-btn--loading",
+        props.fullWidth && "ds-btn--full",
+        props.class,
+      ]}
     >
       <Show when={props.loading}>
         <span class="ds-btn__spinner" aria-hidden="true" />

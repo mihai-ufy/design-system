@@ -33,7 +33,7 @@ export function AiContextRing(props: { percent: number; size?: number }) {
   const r = () => (s() - 3) / 2;
   const c = () => 2 * Math.PI * r();
   return (
-    <svg class={`ds-aictx__ring ds-aictx__ring--${tone(props.percent)}`} width={s()} height={s()} viewBox={`0 0 ${s()} ${s()}`} aria-hidden="true">
+    <svg class={["ds-aictx__ring", `ds-aictx__ring--${tone(props.percent)}`]} width={s()} height={s()} viewBox={`0 0 ${s()} ${s()}`} aria-hidden="true">
       <circle class="ds-aictx__ring-bg" cx={s() / 2} cy={s() / 2} r={r()} fill="none" stroke-width="3" />
       <circle class="ds-aictx__ring-fg" cx={s() / 2} cy={s() / 2} r={r()} fill="none" stroke-width="3" stroke-linecap="round"
         stroke-dasharray={`${(c() * props.percent) / 100} ${c()}`} transform={`rotate(-90 ${s() / 2} ${s() / 2})`} />
@@ -83,8 +83,10 @@ export function AiContext(props: AiContextProps) {
       triggerClass="ds-aictx__trigger"
       title="Context window"
       trigger={
-        <span class="ds-aictx__trigger-inner" aria-label={`Context window ${Math.round(pct())}% used`}>
+        <span class="ds-aictx__trigger-inner">
+          <span class="ds-aictx__sr">Context window </span>
           <span class="ds-aictx__pct">{Math.round(pct())}%</span>
+          <span class="ds-aictx__sr"> used</span>
           <AiContextRing percent={pct()} />
         </span>
       }

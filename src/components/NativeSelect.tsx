@@ -30,13 +30,18 @@ const isGroup = (o: NativeSelectOption | NativeSelectGroup) => "options" in o;
 /** Styled native <select>. Use Select for a custom listbox. */
 export function NativeSelect(props: NativeSelectProps) {
   const rest = omit(props, "size", "invalid", "options", "placeholder", "class", "children", "defaultValue");
+  // Only set `value` when known: assigning undefined clears the selection (selectedIndex -1) instead of keeping the browser default.
+  const initial = () => {
+    const v = props.value ?? props.defaultValue ?? (props.placeholder ? "" : undefined);
+    return v === undefined ? {} : { value: v };
+  };
   return (
-    <span class={`ds-native-select ds-native-select--${props.size ?? "md"} ${props.invalid ? "ds-native-select--invalid" : ""} ${props.class ?? ""}`}>
+    <span class={["ds-native-select", `ds-native-select--${props.size ?? "md"}`, props.invalid && "ds-native-select--invalid", props.class]}>
       <select
         {...rest}
         class="ds-native-select__select"
         aria-invalid={props.invalid ? "true" : undefined}
-        value={props.value ?? props.defaultValue ?? (props.placeholder ? "" : undefined)}
+        {...initial()}
       >
         <Show when={props.placeholder}><option value="" disabled>{props.placeholder}</option></Show>
         <Show when={props.options} fallback={props.children}>

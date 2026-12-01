@@ -2,6 +2,7 @@ import { Collapsible } from "@kobalte/core/collapsible";
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Spinner } from "../Spinner";
+import { useControllable } from "../useControllable";
 import "./Reasoning.css";
 
 export interface ReasoningProps {
@@ -44,10 +45,8 @@ function Brain() {
 
 /** Collapsible panel that shows a model's thinking; opens while streaming and folds away when done. */
 export function Reasoning(props: ReasoningProps) {
-  const [inner, setInner] = createSignal(props.defaultOpen ?? !!props.streaming);
   const [measured, setMeasured] = createSignal<number | undefined>();
-  const open = () => props.open ?? inner();
-  const set = (v: boolean) => { setInner(v); props.onOpenChange?.(v); };
+  const [open, set] = useControllable(() => props.open, props.defaultOpen ?? !!props.streaming, (v) => props.onOpenChange?.(v));
   let start = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(timer));

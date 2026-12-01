@@ -23,7 +23,7 @@ export function Skeleton(props: SkeletonProps) {
   return (
     <span
       aria-hidden="true"
-      class={`ds-skeleton ds-skeleton--${props.shape ?? "text"}${props.static ? " ds-skeleton--static" : ""}${props.class ? " " + props.class : ""}`}
+      class={["ds-skeleton", `ds-skeleton--${props.shape ?? "text"}`, props.static && "ds-skeleton--static", props.class]}
       style={style()}
     />
   );

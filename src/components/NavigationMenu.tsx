@@ -59,7 +59,7 @@ export function NavigationMenu(props: NavigationMenuProps) {
       {...rest}
       ref={root}
       aria-label={props["aria-label"] ?? "Main"}
-      class={`ds-navigation-menu ${props.class ?? ""}`.trim()}
+      class={["ds-navigation-menu", props.class]}
       onKeyDown={onKeyDown}
     >
       <ul class="ds-navigation-menu__list">

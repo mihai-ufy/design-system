@@ -153,6 +153,15 @@ describe("Combobox", () => {
     expect(fn).toHaveBeenCalledWith("banana");
     expect(input(container).value).toBe("Banana");
   });
+  it("controlled value set back to null clears the input", async () => {
+    const [v, setV] = createSignal<string | null>(null);
+    const { container, user, settle } = mount(() => <Combobox label="F" options={opts} value={v()} onChange={setV} />);
+    await user.click(input(container));
+    await user.click(options()[0]); await settle();
+    expect(input(container).value).toBe("Apple");
+    setV(null); await settle();
+    expect(input(container).value).toBe("");
+  });
   it("disabled blocks interaction", async () => {
     const { container, user, settle } = mount(() => <Combobox label="F" options={opts} disabled />);
     expect(input(container).disabled).toBe(true);

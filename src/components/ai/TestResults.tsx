@@ -118,9 +118,11 @@ export function TestResults(props: TestResultsProps): JSX.Element {
   const filters = () => (["all", "passed", "failed", "skipped", "running"] as const).filter(
     (f) => f === "all" || counts()[f] > 0,
   );
+  // A filter whose status has disappeared (e.g. the last failure was fixed) falls back to "all".
+  const active = () => (filters().includes(filter()) ? filter() : "all");
   const visible = createMemo(() =>
     props.suites
-      .map((s) => ({ suite: s, tests: s.tests.filter((t) => filter() === "all" || t.status === filter()) }))
+      .map((s) => ({ suite: s, tests: s.tests.filter((t) => active() === "all" || t.status === active()) }))
       .filter((x) => x.tests.length > 0),
   );
   return (
@@ -128,7 +130,7 @@ export function TestResults(props: TestResultsProps): JSX.Element {
       <TestSummary suites={props.suites} />
       <div class="ds-tr__filters" role="group" aria-label="Filter by status">
         <For each={filters()}>{(f) => (
-          <button type="button" class="ds-tr__filter" aria-pressed={filter() === f ? "true" : "false"} onClick={() => { setFilter(f); }}>
+          <button type="button" class="ds-tr__filter" aria-pressed={active() === f ? "true" : "false"} onClick={() => { setFilter(f); }}>
             {f === "all" ? "All" : LABEL[f]}
             <span class="ds-tr__count">{f === "all" ? counts().total : counts()[f]}</span>
           </button>

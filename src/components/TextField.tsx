@@ -23,10 +23,10 @@ export function TextField(props: TextFieldProps) {
   const id = () => props.id ?? generated;
   const descId = () => `${id()}-desc`;
   return (
-    <div class={`ds-field ds-textfield ds-textfield--${props.size ?? "md"} ${props.class ?? ""}`}>
+    <div class={["ds-field ds-textfield", `ds-textfield--${props.size ?? "md"}`, props.class]}>
       <Show when={props.label}><label class="ds-field__label" for={id()}>{props.label}</label></Show>
       <div
-        class={`ds-textfield__control${props.error ? " ds-textfield__control--invalid" : ""}${props.disabled ? " ds-textfield__control--disabled" : ""}`}
+        class={["ds-textfield__control", props.error && "ds-textfield__control--invalid", props.disabled && "ds-textfield__control--disabled"]}
       >
         <Show when={props.prefix}><span class="ds-textfield__affix">{props.prefix}</span></Show>
         <input

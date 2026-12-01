@@ -19,16 +19,16 @@ export interface SliderProps extends Omit<JSX.InputHTMLAttributes<HTMLInputEleme
 
 /** Single-thumb slider on a native range input: arrow, Home/End and PageUp/PageDown keys work out of the box. */
 export function Slider(props: SliderProps) {
-  const rest = omit(props, "label", "id", "class", "value", "defaultValue", "min", "max", "step", "showValue", "format", "onChange", "onInput");
+  const rest = omit(props, "label", "id", "class", "value", "defaultValue", "min", "max", "step", "showValue", "format", "onChange", "onInput", "style");
   const generated = createUniqueId();
   const id = () => props.id ?? generated;
   const min = () => props.min ?? 0;
   const max = () => props.max ?? 100;
   const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? min(), props.onChange);
   const text = () => props.format?.(value()) ?? String(value());
-  const pct = () => `${((value() - min()) / (max() - min())) * 100}%`;
+  const pct = () => (max() > min() ? `${((value() - min()) / (max() - min())) * 100}%` : "0%");
   return (
-    <div class={`ds-slider ${props.class ?? ""}`}>
+    <div class={["ds-slider", props.class]}>
       <div class="ds-slider__head">
         <label class="ds-field__label" for={id()}>{props.label}</label>
         <Show when={props.showValue}><output for={id()} class="ds-slider__value">{text()}</output></Show>
@@ -38,7 +38,7 @@ export function Slider(props: SliderProps) {
         id={id()}
         type="range"
         class="ds-slider__input"
-        style={{ "--ds-slider-pct": pct() }}
+        style={{ ...(props.style as object), "--ds-slider-pct": pct() }}
         min={min()}
         max={max()}
         step={props.step ?? 1}

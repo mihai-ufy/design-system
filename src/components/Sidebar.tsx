@@ -1,6 +1,7 @@
 import "./Sidebar.css";
-import { createContext, createSignal, onCleanup, omit, useContext } from "solid-js";
+import { createContext, onCleanup, omit, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { useControllable } from "./useControllable";
 
 interface SidebarContextValue {
   open: () => boolean;
@@ -29,9 +30,7 @@ export interface SidebarProviderProps extends Omit<JSX.HTMLAttributes<HTMLDivEle
 
 export function SidebarProvider(props: SidebarProviderProps) {
   const rest = omit(props, "open", "defaultOpen", "onOpenChange", "shortcut", "class", "children");
-  const [inner, setInner] = createSignal(props.defaultOpen ?? true);
-  const open = () => props.open ?? inner();
-  const setOpen = (v: boolean) => { setInner(v); props.onOpenChange?.(v); };
+  const [open, setOpen] = useControllable(() => props.open, props.defaultOpen ?? true, (v) => props.onOpenChange?.(v));
   const toggle = () => setOpen(!open());
 
   if (props.shortcut !== false) {

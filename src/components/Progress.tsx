@@ -19,9 +19,9 @@ export function Progress(props: ProgressProps) {
   const max = () => props.max ?? 100;
   const pct = () => Math.min(100, Math.max(0, ((props.value ?? 0) / max()) * 100));
   return (
-    <div {...rest} class={`ds-progress ds-progress--${props.size ?? "md"} ds-progress--${props.tone ?? "primary"} ${props.class ?? ""}`}>
+    <div {...rest} class={["ds-progress", `ds-progress--${props.size ?? "md"}`, `ds-progress--${props.tone ?? "primary"}`, props.class]}>
       <div
-        class={`ds-progress__track${props.value === undefined ? " ds-progress__track--indeterminate" : ""}`}
+        class={["ds-progress__track", props.value === undefined && "ds-progress__track--indeterminate"]}
         role="progressbar"
         aria-label={props.label ?? "Progress"}
         aria-valuemin={0}

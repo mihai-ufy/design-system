@@ -87,4 +87,13 @@ describe("Slider", () => {
     await user.tab();
     expect(document.activeElement).not.toBe(input(container));
   });
+  it("keeps a consumer style alongside --ds-slider-pct", () => {
+    const { container } = mount(() => <Slider label="L" style={{ width: "50px" }} />);
+    expect(input(container).style.width).toBe("50px");
+    expect(input(container).style.getPropertyValue("--ds-slider-pct")).toBe("0%");
+  });
+  it("min equal to max does not produce NaN", () => {
+    const { container } = mount(() => <Slider label="L" min={5} max={5} />);
+    expect(input(container).style.getPropertyValue("--ds-slider-pct")).toBe("0%");
+  });
 });

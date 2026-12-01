@@ -32,7 +32,7 @@ function Entry(props: { entry: MenuEntry }) {
   }
   return (
     <DropdownMenu.Item
-      class={`ds-menu__item${e.danger ? " ds-menu__item--danger" : ""}`}
+      class={["ds-menu__item", e.danger && "ds-menu__item--danger"]}
       disabled={e.disabled}
       onSelect={e.onSelect}
       {...(e.href ? { as: "a", href: e.href } : {})}

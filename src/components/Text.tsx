@@ -20,7 +20,7 @@ export function Text(props: TextProps) {
     <Dynamic
       component={props.as ?? "p"}
       {...rest}
-      class={`ds-text ds-text--${props.size ?? "md"} ds-text--${props.weight ?? "regular"} ds-text--${props.color ?? "default"}${props.truncate ? " ds-text--truncate" : ""}${props.mono ? " ds-text--mono" : ""} ${props.class ?? ""}`}
+      class={["ds-text", `ds-text--${props.size ?? "md"}`, `ds-text--${props.weight ?? "regular"}`, `ds-text--${props.color ?? "default"}`, props.truncate && "ds-text--truncate", props.mono && "ds-text--mono", props.class]}
     >
       {props.children}
     </Dynamic>
