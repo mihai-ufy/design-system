@@ -25,7 +25,7 @@ export function CodeBlock(props: CodeBlockProps) {
           {copied() ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre class="ds-codeblock__pre" tabindex="0"><code>
+      <pre class="ds-codeblock__pre" dir="ltr" tabindex="0"><code>
         <For each={lines()}>{(l, i) => (
           <span class="ds-codeblock__line" data-line={props.lineNumbers ? i() + 1 : undefined}>{l}{"\n"}</span>
         )}</For>

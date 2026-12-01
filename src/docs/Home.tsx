@@ -20,7 +20,7 @@ export function Home() {
           <a class="home-link ds-btn ds-btn--primary ds-btn--md ds-btn--square" href={href("/getting-started/installation")}><span class="ds-btn__label">Get started</span></a>
           <a class="home-link ds-btn ds-btn--secondary ds-btn--md ds-btn--square" href={href("/components/button")}><span class="ds-btn__label">Browse components</span></a>
         </div>
-        <pre class="home-code"><code>npm run ds -- docs suggest "settings page with email field"</code></pre>
+        <pre class="home-code" dir="ltr"><code>npm run ds -- docs suggest "settings page with email field"</code></pre>
       </section>
 
       <section class="home-preview" aria-label="Component preview">

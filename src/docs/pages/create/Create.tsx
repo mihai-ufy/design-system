@@ -107,7 +107,7 @@ export default function CreatePage() {
 
         <section class="create-group">
           <h2 class="create-group__title">Export</h2>
-          <pre class="create-css" tabindex="0" aria-label="Generated CSS"><code>{css()}</code></pre>
+          <pre class="create-css" dir="ltr" tabindex="0" aria-label="Generated CSS"><code>{css()}</code></pre>
           <p class="create-hint">Paste into a stylesheet loaded after the library CSS.</p>
         </section>
         </div>

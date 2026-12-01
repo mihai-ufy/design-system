@@ -87,15 +87,15 @@ export function SubagentTool(props: { tool: SubagentToolCall }) {
         <div class="ds-subagent__tool-body">
           <Show when={t().input !== undefined}>
             <div class="ds-subagent__label">Input</div>
-            <pre class="ds-subagent__pre">{fmt(t().input)}</pre>
+            <pre class="ds-subagent__pre" dir="ltr">{fmt(t().input)}</pre>
           </Show>
           <Show when={t().error}>
             <div class="ds-subagent__label">Error</div>
-            <pre class="ds-subagent__pre ds-subagent__pre--error">{t().error}</pre>
+            <pre class="ds-subagent__pre ds-subagent__pre--error" dir="auto">{t().error}</pre>
           </Show>
           <Show when={t().output !== undefined && !t().error}>
             <div class="ds-subagent__label">Output</div>
-            <pre class="ds-subagent__pre">{fmt(t().output)}</pre>
+            <pre class="ds-subagent__pre" dir="ltr">{fmt(t().output)}</pre>
           </Show>
         </div>
       </Collapsible.Content>
