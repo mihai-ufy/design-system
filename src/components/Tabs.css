@@ -3,15 +3,16 @@
 .ds-tabs__list { position: relative; display: flex; gap: var(--ds-space-1); }
 .ds-tabs[data-orientation="vertical"] .ds-tabs__list { flex-direction: column; }
 .ds-tabs__trigger { appearance: none; background: none; border: 0; font: inherit; cursor: pointer; white-space: nowrap;
-  color: var(--ds-text-muted); font-weight: var(--ds-weight-medium); padding: var(--ds-space-2) var(--ds-space-3);
+  color: var(--ds-text-secondary); font-weight: var(--ds-weight-medium); padding: var(--ds-space-2) var(--ds-space-3);
   transition: color var(--ds-duration-fast) var(--ds-ease-standard), background var(--ds-duration-fast) var(--ds-ease-standard); }
 .ds-tabs__trigger:hover:not([data-disabled]) { color: var(--ds-text); }
 .ds-tabs__trigger[data-selected] { color: var(--ds-text); }
-.ds-tabs__trigger:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: -2px; border-radius: var(--ds-radius-sm); }
+.ds-tabs--underline .ds-tabs__trigger[data-selected] { color: var(--ds-primary); }
+.ds-tabs__trigger:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: -1px; box-shadow: var(--ds-ring); border-radius: var(--ds-radius-sm); }
 .ds-tabs__trigger[data-disabled] { opacity: 0.5; cursor: not-allowed; }
 .ds-tabs__indicator { position: absolute; pointer-events: none; transition: all var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-tabs__content { padding: var(--ds-space-4) 0; font-size: var(--ds-text-md); }
-.ds-tabs__content:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; border-radius: var(--ds-radius-sm); }
+.ds-tabs__content:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); border-radius: var(--ds-radius-sm); }
 .ds-tabs[data-orientation="vertical"] .ds-tabs__content { padding: 0 var(--ds-space-4); }
 
 /* underline */
@@ -23,7 +24,7 @@
   height: var(--kb-tabs-indicator-size); transform: translateY(var(--kb-tabs-indicator-offset)); }
 
 /* secondary (segmented) */
-.ds-tabs--secondary .ds-tabs__list { align-self: flex-start; background: var(--ds-primary-soft); padding: var(--ds-space-1); border-radius: var(--ds-radius-md); gap: 0; }
+.ds-tabs--secondary .ds-tabs__list { align-self: flex-start; background: var(--ds-bg-alt); padding: var(--ds-space-1); border-radius: var(--ds-radius-md); gap: 0; }
 .ds-tabs--secondary .ds-tabs__trigger { position: relative; z-index: 1; border-radius: var(--ds-radius-sm); }
 .ds-tabs--secondary .ds-tabs__indicator { background: var(--ds-surface); box-shadow: var(--ds-shadow-sm); border-radius: var(--ds-radius-sm);
   top: var(--ds-space-1); left: 0; height: calc(100% - 2 * var(--ds-space-1)); width: var(--kb-tabs-indicator-size);
@@ -33,5 +34,5 @@
 
 /* sizes */
 .ds-tabs--sm .ds-tabs__trigger { font-size: var(--ds-text-sm); padding: var(--ds-space-1) var(--ds-space-2); }
-.ds-tabs--md .ds-tabs__trigger { font-size: var(--ds-text-md); }
-.ds-tabs--lg .ds-tabs__trigger { font-size: var(--ds-text-lg); padding: var(--ds-space-3) var(--ds-space-4); }
+.ds-tabs--md .ds-tabs__trigger { font-size: var(--ds-text-input); }
+.ds-tabs--lg .ds-tabs__trigger { font-size: var(--ds-text-md); padding: var(--ds-space-3) var(--ds-space-4); }

@@ -136,9 +136,9 @@ test("tokens: all --ds- prefixed, filterable, include dark scope", () => {
   for (const t of all) { assert.match(t.name, /^--ds-/); assert.ok(t.value); }
   const css = readFileSync(join(root, "src/tokens/tokens.css"), "utf8");
   for (const t of all.filter((t) => t.scope === "default").slice(0, 20)) assert.ok(css.includes(t.name));
-  const q = j("tokens", "blue");
+  const q = j("tokens", "indigo");
   assert.ok(q.length > 0 && q.length <= all.length);
   assert.deepEqual(j("tokens", "zzzqqq"), []);
   assert.ok(all.some((t) => t.scope === "dark"));
-  assert.ok(all.every((t) => t.group && t.group !== "ds"), "group should be e.g. blue, not ds");
+  assert.ok(all.every((t) => t.group && t.group !== "ds"), "group should be e.g. indigo, not ds");
 });

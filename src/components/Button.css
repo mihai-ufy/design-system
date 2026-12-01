@@ -1,10 +1,10 @@
 .ds-btn { justify-content: center; position: relative; white-space: nowrap; }
-.ds-btn--secondary:hover:not(:disabled) { background: var(--ds-primary-soft); }
-.ds-btn--danger:hover:not(:disabled) { background: var(--ds-red-600); }
+.ds-btn--secondary:hover:not(:disabled) { background: var(--ds-bg-alt); }
+.ds-btn--danger:hover:not(:disabled) { background: var(--ds-danger-soft); }
 .ds-btn--pill { border-radius: var(--ds-radius-full); }
 .ds-btn--circle { border-radius: var(--ds-radius-full); aspect-ratio: 1; padding-inline: 0; }
-.ds-btn--circle.ds-btn--sm { width: 28px; }
-.ds-btn--circle.ds-btn--md { width: 36px; }
+.ds-btn--circle.ds-btn--sm { width: 32px; }
+.ds-btn--circle.ds-btn--md { width: 38px; }
 .ds-btn--circle.ds-btn--lg { width: 44px; }
 .ds-btn--full { display: flex; width: 100%; }
 .ds-btn__affix { display: inline-flex; align-items: center; }

@@ -4,11 +4,12 @@ import "./Radius.css";
 
 const tokens = [
   ["--ds-radius-xs", "2px", "Hairline details, focus rings, tags"],
-  ["--ds-radius-sm", "4px", "Inline elements, nested containers"],
-  ["--ds-radius-md", "8px", "Buttons, inputs, menus"],
-  ["--ds-radius-lg", "12px", "Cards, modals, popovers"],
+  ["--ds-radius-sm", "4px", "Tags, badges, inline code, menu items"],
+  ["--ds-radius-md", "6px", "Buttons, inputs, selects"],
+  ["--ds-radius-panel", "8px", "Metadata cards, dropdowns, panels"],
+  ["--ds-radius-lg", "12px", "Kit preview cards, search bar, featured sections"],
   ["--ds-radius-xl", "16px", "Large panels and hero surfaces"],
-  ["--ds-radius-full", "999px", "Pills, avatars, switches"],
+  ["--ds-radius-full", "999px", "Chips, avatars, status dots, switches"],
 ];
 
 export default function RadiusPage() {

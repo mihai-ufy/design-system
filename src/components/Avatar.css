@@ -1,9 +1,9 @@
 .ds-avatar { --ds-avatar-size: 32px; position: relative; display: inline-flex; align-items: center; justify-content: center;
   flex: none; width: var(--ds-avatar-size); height: var(--ds-avatar-size); overflow: hidden; vertical-align: middle;
-  background: var(--ds-primary-soft); color: var(--ds-primary); border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-full); font-size: calc(var(--ds-avatar-size) * 0.4); font-weight: 600; line-height: 1;
+  background: var(--ds-bg-alt); color: var(--ds-text-secondary); border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-full); font-size: calc(var(--ds-avatar-size) * 0.4); font-weight: var(--ds-weight-medium); line-height: 1;
   user-select: none; box-sizing: border-box; }
-.ds-avatar--square { border-radius: var(--ds-radius-md); }
+.ds-avatar--square { border-radius: var(--ds-radius-panel); }
 .ds-avatar--xs { --ds-avatar-size: 20px; }
 .ds-avatar--sm { --ds-avatar-size: 24px; }
 .ds-avatar--md { --ds-avatar-size: 32px; }

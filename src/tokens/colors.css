@@ -1,5 +1,5 @@
 :root {
-  --ds-blue-300: #8fabfa; --ds-blue-700: #2447a8;
-  --ds-red-600: #b32d2d; --ds-green-600: #17783f;
-  --ds-gray-100: #eceef2; --ds-gray-300: #c3c8d1; --ds-gray-700: #3d434d;
+  --ds-indigo-300: #a5b4fc; --ds-indigo-700: #3730a3;
+  --ds-red-600: #dc2626; --ds-green-600: #059669; --ds-amber-600: #d97706;
+  --ds-gray-100: #f3f3f5; --ds-gray-300: #c9c9d1; --ds-gray-700: #3f3f46;
 }
