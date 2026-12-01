@@ -1,4 +1,5 @@
-import { splitProps, type JSX } from "solid-js";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
 
 export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary" | "ghost" | "danger";
@@ -6,14 +7,14 @@ export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement>
 }
 
 export function Button(props: ButtonProps) {
-  const [local, rest] = splitProps(props, ["variant", "size", "class", "children"]);
+  const rest = omit(props, "variant", "size", "class", "children");
   return (
     <button
       type="button"
       {...rest}
-      class={`ds-btn ds-btn--${local.variant ?? "primary"} ds-btn--${local.size ?? "md"} ${local.class ?? ""}`}
+      class={`ds-btn ds-btn--${props.variant ?? "primary"} ds-btn--${props.size ?? "md"} ${props.class ?? ""}`}
     >
-      {local.children}
+      {props.children}
     </button>
   );
 }
