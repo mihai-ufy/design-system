@@ -16,5 +16,6 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
 .docs-nav a:hover { background: var(--ds-bg); }
 .docs-nav a[aria-current="page"] { background: var(--ds-primary-soft); color: var(--ds-primary); }
 .docs-main { padding: var(--ds-space-6); max-width: 820px; }
+.docs-main:has(.home) { max-width: 1040px; }
 .docs-page__crumb { margin: 0; font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
 .docs-page__title { margin: var(--ds-space-1) 0 var(--ds-space-6); }

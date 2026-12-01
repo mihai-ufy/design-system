@@ -2,6 +2,7 @@ import { For, Show, createMemo } from "solid-js";
 import { Dynamic } from "@solidjs/web";
 import { NAV, ROUTES } from "./nav";
 import { href, path } from "./router";
+import { Home } from "./Home";
 import "./docs.css";
 
 export function App() {
@@ -37,8 +38,10 @@ export function App() {
         </For>
       </nav>
       <main class="docs-main">
-        <Show when={current()} fallback={<p>Page not found.</p>}>
-          {(route) => <Dynamic component={route().component} />}
+        <Show when={path() !== "/"} fallback={<Home />}>
+          <Show when={current()} fallback={<p>Page not found.</p>}>
+            {(route) => <Dynamic component={route().component} />}
+          </Show>
         </Show>
       </main>
     </div>
