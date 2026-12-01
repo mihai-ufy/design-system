@@ -15,7 +15,7 @@ export function Marker(props: MarkerProps) {
     <div
       {...rest}
       data-variant={variant()}
-      class={`ds-marker ds-marker--${variant()} ${props.class ?? ""}`.trim()}
+      class={["ds-marker", `ds-marker--${variant()}`, props.class]}
     />
   );
 }
@@ -25,7 +25,7 @@ export interface MarkerIconProps extends JSX.HTMLAttributes<HTMLSpanElement> {}
 /** Decorative icon slot; hidden from assistive tech. */
 export function MarkerIcon(props: MarkerIconProps) {
   const rest = omit(props, "class");
-  return <span {...rest} aria-hidden="true" class={`ds-marker__icon ${props.class ?? ""}`.trim()} />;
+  return <span {...rest} aria-hidden="true" class={["ds-marker__icon", props.class]} />;
 }
 
 export interface MarkerContentProps extends JSX.HTMLAttributes<HTMLSpanElement> {
@@ -38,7 +38,7 @@ export function MarkerContent(props: MarkerContentProps) {
   return (
     <span
       {...rest}
-      class={`ds-marker__content${props.shimmer ? " ds-marker__content--shimmer" : ""} ${props.class ?? ""}`.trim()}
+      class={["ds-marker__content", props.shimmer && "ds-marker__content--shimmer", props.class]}
     />
   );
 }

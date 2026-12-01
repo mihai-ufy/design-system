@@ -1,4 +1,4 @@
-import { Show } from "solid-js";
+import { Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button, type ButtonProps } from "../Button";
 import { Tooltip } from "../Tooltip";
@@ -20,13 +20,9 @@ function BookmarkIcon() {
 
 /** A marked point in a conversation: icon, label/actions and a rule. Compose with CheckpointIcon, CheckpointLabel and CheckpointTrigger. */
 export function Checkpoint(props: CheckpointProps) {
+  const rest = omit(props, "active", "class", "children");
   return (
-    <div
-      role="separator"
-      aria-orientation="horizontal"
-      {...props}
-      class={`ds-checkpoint${props.active ? " ds-checkpoint--active" : ""} ${props.class ?? ""}`}
-    >
+    <div {...rest} class={["ds-checkpoint", props.active && "ds-checkpoint--active", props.class]}>
       {props.children}
       <span class="ds-checkpoint__rule" aria-hidden="true" />
     </div>

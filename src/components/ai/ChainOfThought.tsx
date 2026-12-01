@@ -21,7 +21,7 @@ export interface ChainOfThoughtProps {
 export function ChainOfThought(props: ChainOfThoughtProps) {
   return (
     <Collapsible
-      class={`ds-cot ${props.class ?? ""}`}
+      class={["ds-cot", props.class]}
       open={props.open}
       defaultOpen={props.defaultOpen}
       onOpenChange={props.onOpenChange}
@@ -58,7 +58,7 @@ const statusText: Record<ChainOfThoughtStatus, string> = { complete: "Completed"
 export function ChainOfThoughtStep(props: ChainOfThoughtStepProps) {
   const status = () => props.status ?? "complete";
   return (
-    <li class={`ds-cot__step ds-cot__step--${status()}`} aria-current={status() === "active" ? "step" : undefined}>
+    <li class={["ds-cot__step", `ds-cot__step--${status()}`]} aria-current={status() === "active" ? "step" : undefined}>
       <span class="ds-cot__marker" aria-hidden="true">
         <Show when={props.icon} fallback={
           <Show when={status() === "active"} fallback={
@@ -82,7 +82,6 @@ export function ChainOfThoughtStep(props: ChainOfThoughtStepProps) {
 
 export interface ChainOfThoughtSearchResultsProps {
   results: string[];
-  onSelect?: (result: string) => void;
 }
 
 /** Row of badges for sources a step searched. */
