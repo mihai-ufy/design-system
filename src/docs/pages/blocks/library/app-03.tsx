@@ -43,10 +43,10 @@ export default function App03() {
                 style={{ display: "grid", gap: "var(--ds-space-1)", width: "100%", "text-align": "left", padding: "var(--ds-space-3)", border: 0, "border-bottom": "1px solid var(--ds-border)", background: sel() === m.id ? "var(--ds-primary-soft)" : "transparent", color: "var(--ds-text)", font: "inherit", cursor: "pointer" }}>
                 <span style={{ display: "flex", "justify-content": "space-between", gap: "var(--ds-space-2)" }}>
                   <span style={{ "font-weight": m.unread ? 700 : 500 }}>{m.from}</span>
-                  <span style={{ color: "var(--ds-text-muted)", "font-size": "var(--ds-text-xs)" }}>{m.time}</span>
+                  <Text as="span" size="xs" color="muted">{m.time}</Text>
                 </span>
-                <span style={{ "font-size": "var(--ds-text-sm)" }}>{m.subject}</span>
-                <span style={{ "font-size": "var(--ds-text-xs)", color: "var(--ds-text-muted)", overflow: "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" }}>{m.body}</span>
+                <Text as="span" size="sm">{m.subject}</Text>
+                <Text as="span" size="xs" color="muted" truncate>{m.body}</Text>
               </button>
             )}</For>
           </div>

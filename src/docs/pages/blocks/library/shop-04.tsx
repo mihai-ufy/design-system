@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Button, Card, Checkbox, Select, Separator, TextField } from "../../../../index";
+import { Button, Card, Checkbox, Select, Separator, Text, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Checkout with payment form", category: "Commerce", description: "Order summary beside a payment card form with billing details.", height: 700 };
@@ -23,13 +23,13 @@ export default function Shop04() {
         </form>
       </Card>
       <Card title="Order summary">
-        <div style={{ display: "grid", gap: "var(--ds-space-3)", color: "var(--ds-text)" }}>
+        <div style={{ display: "grid", gap: "var(--ds-space-3)" }}>
           <For each={lines}>{(l) => (
-            <div style={{ display: "flex", "justify-content": "space-between", color: l[0].match(/Ship|Tax/) ? "var(--ds-text-muted)" : "var(--ds-text)" }}><span>{l[0]}</span><span>{l[1]}</span></div>
+            <Text as="div" color={l[0].match(/Ship|Tax/) ? "muted" : "default"} style={{ display: "flex", "justify-content": "space-between" }}><span>{l[0]}</span><span>{l[1]}</span></Text>
           )}</For>
           <Separator />
-          <div style={{ display: "flex", "justify-content": "space-between", "font-size": "1.125rem" }}><strong>Total</strong><strong>$263.52</strong></div>
-          <p style={{ margin: 0, color: "var(--ds-text-muted)", "font-size": "0.875rem" }}>Payments are encrypted and processed securely.</p>
+          <Text as="div" size="lg" style={{ display: "flex", "justify-content": "space-between" }}><strong>Total</strong><strong>$263.52</strong></Text>
+          <Text size="sm" color="muted">Payments are encrypted and processed securely.</Text>
         </div>
       </Card>
     </div>

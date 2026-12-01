@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Badge, Button, Card, Progress, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../index";
+import { Badge, Button, Card, Progress, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Billing plan and invoices", category: "Settings", description: "Current plan with usage meters and an invoice history table.", height: 720 };
@@ -20,8 +20,8 @@ export default function Set06() {
         <div style={{ display: "grid", gap: "var(--ds-space-4)" }}>
           <div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-3)", "flex-wrap": "wrap" }}>
             <div style={{ display: "grid", gap: "2px" }}>
-              <span style={{ color: "var(--ds-text)", "font-size": "1.25rem" }}>Pro <Badge tone="info" size="sm">Monthly</Badge></span>
-              <span style={{ color: "var(--ds-text-muted)" }}>$49 per month - renews Dec 01, 2026</span>
+              <Text as="span" size="lg">Pro <Badge tone="info" size="sm">Monthly</Badge></Text>
+              <Text as="span" color="muted">$49 per month - renews Dec 01, 2026</Text>
             </div>
             <div style={{ display: "flex", gap: "var(--ds-space-2)" }}>
               <Button variant="secondary" size="sm">Change plan</Button>

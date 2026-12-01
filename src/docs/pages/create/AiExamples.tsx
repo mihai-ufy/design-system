@@ -1,6 +1,6 @@
 import { For, createSignal } from "solid-js";
 import type { Example } from "./Examples";
-import { Button, Icon } from "../../../index";
+import { Button, Icon, Stack, Text } from "../../../index";
 import { Chat, ChatMessage, ChatInput } from "../../../components/ai/Chat";
 import { Message, MessageContent, MessageActions, MessageAction, MessageBranch } from "../../../components/ai/Message";
 import { PromptInput } from "../../../components/ai/PromptInput";
@@ -112,18 +112,18 @@ export const AI_EXAMPLES: Example[] = [
       <ChatMessage role="assistant">Open Settings, choose Security, then press Reset password. We will email you a link.</ChatMessage>
     </Chat>
   ) },
-  { title: "AI · Message", padding: "md", render: () => <div class="create-stack"><MessageDemo /></div> },
+  { title: "AI · Message", padding: "md", render: () => <Stack><MessageDemo /></Stack> },
   { title: "AI · Prompt input", padding: "md", render: () => (
-    <div class="create-stack">
+    <Stack>
       <Suggestions label="Suggestions">
         <For each={["Summarize this", "Write tests", "Explain the error"]}>{(s) => <Suggestion suggestion={s} />}</For>
       </Suggestions>
       <SubmitDemo />
       <ModelDemo />
-    </div>
+    </Stack>
   ) },
   { title: "AI · Reasoning", padding: "md", render: () => (
-    <div class="create-stack">
+    <Stack>
       <Reasoning duration={12} defaultOpen>{"Compared three caching strategies and picked stale-while-revalidate for its simplicity."}</Reasoning>
       <ChainOfThought defaultOpen title="Thought for 6 seconds">
         <ChainOfThoughtStep label="Understand the question" description="Which regions declined in Q3?" status="complete" />
@@ -132,16 +132,16 @@ export const AI_EXAMPLES: Example[] = [
         </ChainOfThoughtStep>
         <ChainOfThoughtStep label="Draft the answer" status="active" />
       </ChainOfThought>
-    </div>
+    </Stack>
   ) },
   { title: "AI · Plan & queue", padding: "md", render: () => (
-    <div class="create-stack">
+    <Stack>
       <Plan title="Migrate auth" steps={planSteps} actions={<Button size="sm">Approve plan</Button>} />
       <Queue items={queueItems} />
-    </div>
+    </Stack>
   ) },
   { title: "AI · Task", padding: "md", render: () => (
-    <div class="create-stack">
+    <Stack>
       <Task><TaskTrigger title="Fix token refresh bug" status="running" meta="2/3" />
         <TaskContent>
           <TaskItem status="done">Read <TaskItemFile>auth/session.ts</TaskItemFile></TaskItem>
@@ -150,10 +150,10 @@ export const AI_EXAMPLES: Example[] = [
         </TaskContent></Task>
       <Task defaultOpen={false}><TaskTrigger title="Install dependencies" status="done" meta="2 steps" />
         <TaskContent><TaskItem>Resolved 214 packages</TaskItem></TaskContent></Task>
-    </div>
+    </Stack>
   ) },
   { title: "AI · Tool call", padding: "md", render: () => (
-    <div class="create-stack">
+    <Stack>
       <Tool defaultOpen>
         <ToolHeader name="web_search" state="output-available" duration="1.2s" />
         <ToolContent>
@@ -162,31 +162,31 @@ export const AI_EXAMPLES: Example[] = [
         </ToolContent>
       </Tool>
       <ConfirmDemo />
-    </div>
+    </Stack>
   ) },
   { title: "AI · Subagent", padding: "md", render: () => (
-    <div class="create-stack">
+    <Stack>
       <Subagent name="researcher" status="completed" duration={12.4} defaultOpen tools={[
         { id: "1", name: "web_search", status: "completed", input: { query: "solid 2.0" }, output: "12 results" },
         { id: "2", name: "summarize", status: "completed", input: { maxWords: 80 }, output: "Summary generated." },
       ]} />
       <Subagent name="deployer" status="error" error="Deployment timed out after 30s." />
-    </div>
+    </Stack>
   ) },
   { title: "AI · Terminal", padding: "md", render: () => (
-    <div class="create-stack">
+    <Stack>
       <Terminal title="Shell" command="npm run build" output={"vite v6 building for production...\n✓ 41 modules transformed.\ndist/index.js  18.2 kB\n"} maxHeight={160} />
       <StackTrace trace={TRACE} />
-    </div>
+    </Stack>
   ) },
   { title: "AI · Test results", padding: "md", render: () => <TestResults suites={suites} /> },
   { title: "AI · Changes", padding: "md", render: () => <FileTree files={files} /> },
   { title: "AI · Sources", padding: "md", render: () => (
-    <div class="create-stack">
-      <p style={{ margin: 0 }}>
+    <Stack>
+      <Text>
         Requests can be cancelled{" "}
         <InlineCitation><InlineCitationText>with an AbortSignal</InlineCitationText><InlineCitationCard sources={[mdn, spec]} /></InlineCitation>.
-      </p>
+      </Text>
       <Sources defaultOpen>
         <SourcesTrigger count={2} />
         <SourcesContent>
@@ -194,17 +194,17 @@ export const AI_EXAMPLES: Example[] = [
           <Source href={spec.url} title={spec.title} />
         </SourcesContent>
       </Sources>
-    </div>
+    </Stack>
   ) },
   { title: "AI · Context & checkpoint", padding: "md", render: () => (
-    <div class="create-stack">
+    <Stack>
       <AiContext usedTokens={42_000} maxTokens={200_000} usage={{ input: 29_000, output: 8_000, reasoning: 4_000, cached: 17_000 }} pricing={{ input: 3, output: 15 }} modelId="claude-sonnet-5-5" />
       <AiContextContent usedTokens={185_000} maxTokens={200_000} usage={{ input: 140_000, output: 45_000 }} modelId="near limit" />
       <Checkpoint>
         <CheckpointIcon /><CheckpointLabel>Before refactor</CheckpointLabel>
         <CheckpointTrigger tooltip="Restore checkpoint" aria-label="Restore checkpoint">Restore</CheckpointTrigger>
       </Checkpoint>
-    </div>
+    </Stack>
   ) },
   { title: "AI · Trace", padding: "md", render: () => (
     <Trace>

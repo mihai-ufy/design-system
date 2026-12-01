@@ -1,5 +1,5 @@
-import { For } from "solid-js";
-import { Avatar, Badge, Button, Card } from "../../../../index";
+import { For, Show } from "solid-js";
+import { Avatar, Badge, Button, Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Activity feed", category: "Dashboard", description: "Recent activity timeline with avatars and event badges.", height: 520 };
@@ -18,18 +18,21 @@ export default function Dash04() {
     <div style={{ padding: "var(--ds-space-6)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
       <Card title="Recent activity" style={{ "max-width": "560px", margin: "0 auto" }}
         footer={<Button variant="secondary" size="sm">View all activity</Button>}>
-        <ul style={{ "list-style": "none", margin: 0, padding: 0, display: "grid" }}>
+        <ItemGroup>
           <For each={items}>{(a, i) => (
-            <li style={{ display: "flex", gap: "var(--ds-space-3)", padding: "var(--ds-space-3) 0", "border-top": i() ? "1px solid var(--ds-border)" : "none", "align-items": "flex-start" }}>
-              <Avatar name={a.who} size="sm" />
-              <div style={{ flex: 1, "min-width": 0, color: "var(--ds-text)" }}>
-                <div><strong>{a.who}</strong> <span style={{ color: "var(--ds-text-muted)" }}>{a.what}</span> {a.target}</div>
-                <div style={{ color: "var(--ds-text-muted)", "font-size": "0.8125rem" }}>{a.time}</div>
-              </div>
-              <Badge tone={a.tone} size="sm">{a.tag}</Badge>
-            </li>
+            <>
+              <Show when={i()}><ItemSeparator /></Show>
+              <Item size="sm">
+                <ItemMedia><Avatar name={a.who} size="sm" /></ItemMedia>
+                <ItemContent>
+                  <div><strong>{a.who}</strong> <Text as="span" color="muted">{a.what}</Text> {a.target}</div>
+                  <ItemDescription>{a.time}</ItemDescription>
+                </ItemContent>
+                <ItemActions><Badge tone={a.tone} size="sm">{a.tag}</Badge></ItemActions>
+              </Item>
+            </>
           )}</For>
-        </ul>
+        </ItemGroup>
       </Card>
     </div>
   );

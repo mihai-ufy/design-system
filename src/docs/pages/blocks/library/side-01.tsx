@@ -36,7 +36,7 @@ export default function Side01() {
           <SidebarTrigger />
           <Text weight="semibold">{active()}</Text>
         </div>
-        <div style={{ padding: "var(--ds-space-6)", color: "var(--ds-text-muted)" }}>Content for {active()} goes here.</div>
+        <Text color="muted" style={{ padding: "var(--ds-space-6)" }}>Content for {active()} goes here.</Text>
       </SidebarInset>
     </SidebarProvider>
   );

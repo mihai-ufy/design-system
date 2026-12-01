@@ -1,5 +1,5 @@
 import { For, createSignal } from "solid-js";
-import { Badge, Icon, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarSeparator, SidebarTrigger, Text, type IconName } from "../../../../index";
+import { Icon, KeyboardInput, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarSeparator, SidebarTrigger, Text, type IconName } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Collapsible icon rail", category: "Sidebar", description: "Sidebar that shrinks to an icon rail; toggle with the trigger or Ctrl/Cmd+B.", height: 480 };
@@ -39,9 +39,9 @@ export default function Side02() {
         <div style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-2)", padding: "var(--ds-space-3)", "border-bottom": "1px solid var(--ds-border)" }}>
           <SidebarTrigger />
           <Text weight="semibold">{active()}</Text>
-          <Badge tone="neutral" mono>Ctrl+B</Badge>
+          <KeyboardInput keys={["Ctrl", "B"]} size="sm" />
         </div>
-        <div style={{ padding: "var(--ds-space-6)", color: "var(--ds-text-muted)" }}>Collapse the rail to give content more room.</div>
+        <Text color="muted" style={{ padding: "var(--ds-space-6)" }}>Collapse the rail to give content more room.</Text>
       </SidebarInset>
     </SidebarProvider>
   );

@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Button, Separator, TextField } from "../../../../index";
+import { Button, Separator, Text, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "CTA banner with footer", category: "Marketing", description: "Call-to-action banner with newsletter signup above a multi-column footer.", height: 620 };
@@ -35,7 +35,7 @@ export default function Mkt06() {
           )}</For>
         </div>
         <Separator />
-        <span style={{ color: "var(--ds-text-muted)", "font-size": "0.875rem" }}>2026 Acme, Inc. All rights reserved.</span>
+        <Text as="span" size="sm" color="muted">2026 Acme, Inc. All rights reserved.</Text>
       </footer>
     </div>
   );

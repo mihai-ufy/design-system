@@ -1,4 +1,4 @@
-import { Badge, DataTable } from "../../../../index";
+import { Badge, Card, DataTable } from "../../../../index";
 import type { DataTableColumn } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
@@ -25,10 +25,10 @@ const columns: DataTableColumn<Order>[] = [
 export default function Data01() {
   return (
     <div style={{ padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
-      <div style={{ background: "var(--ds-surface)", border: "1px solid var(--ds-border)", "border-radius": "var(--ds-radius-lg)", padding: "var(--ds-space-4)" }}>
+      <Card>
         <DataTable columns={columns} data={data} getRowId={(r) => r.id} selectable filterable filterPlaceholder="Search invoices..."
           pageSizeOptions={[5, 10]} defaultSort={{ id: "date", direction: "desc" }} aria-label="Invoices" />
-      </div>
+      </Card>
     </div>
   );
 }

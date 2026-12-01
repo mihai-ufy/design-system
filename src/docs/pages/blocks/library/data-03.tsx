@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Avatar, Badge, Icon, Menu, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../index";
+import { Avatar, Badge, Entity, Icon, Menu, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Users table with actions menu", category: "Data", description: "Team members with avatar, role, status and a per-row menu.", height: 460 };
@@ -28,13 +28,7 @@ export default function Data03() {
           <For each={users}>{(u) => (
             <TableRow>
               <TableCell>
-                <div style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-3)" }}>
-                  <Avatar name={u.name} size="sm" />
-                  <div style={{ display: "grid" }}>
-                    <span style={{ color: "var(--ds-text)" }}>{u.name}</span>
-                    <span style={{ color: "var(--ds-text-muted)", "font-size": "0.8125rem" }}>{u.email}</span>
-                  </div>
-                </div>
+                <Entity title={u.name} subtitle={u.email} media={<Avatar name={u.name} size="sm" />} />
               </TableCell>
               <TableCell>{u.role}</TableCell>
               <TableCell><Badge tone={u.active ? "success" : "neutral"} size="sm">{u.active ? "Active" : "Suspended"}</Badge></TableCell>
