@@ -41,7 +41,7 @@ describe("Field", () => {
   });
   it("required shows marker and passes required", () => {
     const { container } = mount(() => <Field label="X" required>{(a) => <input {...a} />}</Field>);
-    expect(container.querySelector(".ds-formfield__required")).not.toBeNull();
+    expect(container.querySelector(".ds-formfield__label .ds-label__required")).not.toBeNull();
     expect(container.querySelector("input")!.required).toBe(true);
   });
   it("disabled is passed to the control", () => {

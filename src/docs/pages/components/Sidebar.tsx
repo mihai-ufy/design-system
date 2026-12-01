@@ -4,6 +4,7 @@ import {
   SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel,
   SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, SidebarInset, SidebarSeparator,
 } from "../../../components/Sidebar";
+import { KeyboardInput } from "../../../components/KeyboardInput";
 import "./Sidebar.css";
 
 const props: PropRow[] = [
@@ -43,7 +44,7 @@ function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right"; 
         </Sidebar>
         <SidebarInset>
           <div class="sbd__bar"><SidebarTrigger /><span>Dashboard</span></div>
-          <div class="sbd__body">Press Ctrl/Cmd+B or use the trigger.</div>
+          <div class="sbd__body">Press <KeyboardInput keys={["Ctrl", "B"]} size="sm" /> or <KeyboardInput keys={["⌘", "B"]} size="sm" />, or use the trigger.</div>
         </SidebarInset>
       </SidebarProvider>
     </div>

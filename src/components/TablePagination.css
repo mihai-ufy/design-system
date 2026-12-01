@@ -2,12 +2,7 @@
 .ds-table-pagination__summary { flex: 1 1 auto; min-width: 0; }
 .ds-table-pagination__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3) var(--ds-space-6); }
 .ds-table-pagination__size { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-text); font-weight: var(--ds-weight-medium); white-space: nowrap; }
-.ds-table-pagination__select-wrap { position: relative; display: inline-flex; }
-.ds-table-pagination__select { appearance: none; height: 32px; padding-block: 0; padding-inline: var(--ds-space-3) 28px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);
-  background: var(--ds-surface); color: var(--ds-text); font: inherit; font-weight: var(--ds-weight-regular); cursor: pointer; }
-.ds-table-pagination__select:hover { border-color: var(--ds-neutral); }
-.ds-table-pagination__select:focus-visible { border-color: var(--ds-primary); outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }
-.ds-table-pagination__select-wrap .ds-table-pagination__icon { position: absolute; inset-inline-end: 8px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--ds-text-secondary); }
+.ds-table-pagination__size .ds-native-select { width: auto; font-weight: var(--ds-weight-regular); }
 .ds-table-pagination__status { color: var(--ds-text); font-weight: var(--ds-weight-medium); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ds-table-pagination__nav { display: inline-flex; align-items: center; gap: var(--ds-space-2); }
 .ds-table-pagination__btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);

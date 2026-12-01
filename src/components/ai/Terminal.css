@@ -21,7 +21,6 @@
   background: var(--ds-text); animation: ds-terminal-blink 1s steps(1) infinite; }
 @keyframes ds-terminal-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ds-terminal__cursor { animation: none; } }
-.ds-terminal__jump { position: absolute; bottom: var(--ds-space-3); inset-inline-end: var(--ds-space-4); padding: var(--ds-space-1) var(--ds-space-3);
-  font: inherit; font-size: var(--ds-text-xs); border-radius: var(--ds-radius-full); border: 1px solid var(--ds-border);
-  background: var(--ds-surface); color: var(--ds-text); box-shadow: var(--ds-shadow-sm); cursor: pointer; }
-.ds-terminal__jump:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }
+/* Opaque so the jump button stays readable over output; beats .ds-btn--secondary's transparent background. */
+.ds-terminal .ds-terminal__jump { position: absolute; bottom: var(--ds-space-3); inset-inline-end: var(--ds-space-4); background: var(--ds-surface); box-shadow: var(--ds-shadow-sm); }
+.ds-terminal .ds-terminal__jump:hover:not(:disabled) { background: var(--ds-bg-alt); }

@@ -1,6 +1,7 @@
 import "./TablePagination.css";
 import { createUniqueId, For, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { NativeSelect } from "./NativeSelect";
 import { useControllable } from "./useControllable";
 
 export interface TablePaginationProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
@@ -62,13 +63,10 @@ export function TablePagination(props: TablePaginationProps) {
         <Show when={options().length > 0}>
           <div class="ds-table-pagination__size">
             <label for={selectId}>Rows per page</label>
-            <span class="ds-table-pagination__select-wrap">
-              <select id={selectId} class="ds-table-pagination__select" value={String(size())}
-                onChange={(e) => changeSize(Number(e.currentTarget.value))}>
-                <For each={sizes()}>{(n) => <option value={String(n)} selected={n === size()}>{n}</option>}</For>
-              </select>
-              <Icon d="m4 6 4 4 4-4" />
-            </span>
+            <NativeSelect id={selectId} size="sm" value={String(size())}
+              onChange={(e) => changeSize(Number(e.currentTarget.value))}>
+              <For each={sizes()}>{(n) => <option value={String(n)} selected={n === size()}>{n}</option>}</For>
+            </NativeSelect>
           </div>
         </Show>
         <span class="ds-table-pagination__status">Page {page()} of {pages()}</span>

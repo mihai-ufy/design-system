@@ -23,7 +23,8 @@
 .ds-sidebar__button:disabled { opacity: .5; cursor: not-allowed; }
 .ds-sidebar__icon { display: inline-flex; flex: none; }
 .ds-sidebar__label { overflow: hidden; text-overflow: ellipsis; }
-.ds-sidebar__separator { height: 1px; margin-inline: var(--ds-space-2); background: var(--ds-border); flex: none; }
+/* Separator is width: 100%; auto keeps the inline margins inside the sidebar. */
+.ds-separator.ds-sidebar__separator { width: auto; margin-inline: var(--ds-space-2); }
 .ds-sidebar__trigger { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0;
   border-radius: var(--ds-radius-md); background: transparent; color: var(--ds-text-secondary); cursor: pointer; }
 .ds-sidebar__trigger:hover { background: var(--ds-bg-alt); color: var(--ds-text); }

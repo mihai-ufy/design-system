@@ -1,8 +1,9 @@
-import { createEffect, createMemo, createSignal, onCleanup, For, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "../Button";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
+import { createCopy } from "../Snippet";
 import "./Terminal.css";
 
 export interface TerminalProps {
@@ -58,7 +59,7 @@ const stripAnsi = (s: string) => s.replace(ANSI, "");
 export function Terminal(props: TerminalProps) {
   let scroller!: HTMLDivElement;
   const [stick, setStick] = createSignal(true);
-  const [copied, setCopied] = createSignal(false);
+  const [copied, copy] = createCopy();
   const spans = createMemo(() => parseAnsi(props.output));
 
   createEffect(
@@ -75,14 +76,6 @@ export function Terminal(props: TerminalProps) {
     if (e.key === "End") { scroller.scrollTop = scroller.scrollHeight; }
     else if (e.key === "Home") { scroller.scrollTop = 0; }
   };
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  onCleanup(() => clearTimeout(timer));
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(stripAnsi(props.output)); } catch { /* ignore */ }
-    setCopied(true);
-    clearTimeout(timer);
-    timer = setTimeout(() => setCopied(false), 1500);
-  };
 
   return (
     <div class={`ds-terminal ${props.class ?? ""}`}>
@@ -97,7 +90,7 @@ export function Terminal(props: TerminalProps) {
         <Show when={props.streaming}>
           <Badge tone="info" size="sm"><Spinner size="sm" /> Running</Badge>
         </Show>
-        <Button size="sm" variant="ghost" onClick={copy} disabled={!props.output} aria-label="Copy output">
+        <Button size="sm" variant="ghost" onClick={() => copy(stripAnsi(props.output))} disabled={!props.output} aria-label="Copy output">
           {copied() ? "Copied" : "Copy"}
         </Button>
         <Show when={props.onClear}>
@@ -123,9 +116,10 @@ export function Terminal(props: TerminalProps) {
         </pre>
       </div>
       <Show when={!stick() && props.streaming}>
-        <button type="button" class="ds-terminal__jump" onClick={() => { scroller.scrollTop = scroller.scrollHeight; setStick(true); }}>
+        <Button class="ds-terminal__jump" size="sm" variant="secondary" shape="pill"
+          onClick={() => { scroller.scrollTop = scroller.scrollHeight; setStick(true); }}>
           Jump to latest
-        </button>
+        </Button>
       </Show>
     </div>
   );

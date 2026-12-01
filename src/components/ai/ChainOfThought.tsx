@@ -3,6 +3,7 @@ import { Show, For } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
+import { StatusDot } from "../StatusDot";
 import "./ChainOfThought.css";
 
 export type ChainOfThoughtStatus = "complete" | "active" | "pending";
@@ -62,7 +63,7 @@ export function ChainOfThoughtStep(props: ChainOfThoughtStepProps) {
       <span class="ds-cot__marker" aria-hidden="true">
         <Show when={props.icon} fallback={
           <Show when={status() === "active"} fallback={
-            <Show when={status() === "complete"} fallback={<span class="ds-cot__dot" />}>
+            <Show when={status() === "complete"} fallback={<StatusDot tone="neutral" />}>
               <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
             </Show>

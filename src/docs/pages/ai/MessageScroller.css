@@ -1,5 +1,3 @@
 .msc__canvas { gap: var(--ds-space-3); align-items: stretch; }
 .msc__demo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-3); width: 100%; max-width: 560px; margin-inline: auto; }
 .msc__frame { height: 280px; max-width: 560px; width: 100%; margin-inline: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); background: var(--ds-bg); }
-.msc__msg { padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-md); background: var(--ds-bg-alt); color: var(--ds-text); font-size: var(--ds-text-sm); max-width: 80%; }
-.msc__msg--user { align-self: flex-end; border: 1px solid var(--ds-border); background: transparent; }

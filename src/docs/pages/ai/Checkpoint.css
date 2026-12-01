@@ -1,5 +1,1 @@
-.cpd__msg { padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-md); background: var(--ds-bg-alt);
-  font-size: var(--ds-text-sm); max-width: 85%; }
-.cpd__msg--user { align-self: flex-end; color: var(--ds-text); }
-.cpd__msg--ai { align-self: flex-start; color: var(--ds-text-secondary); }
 .cpd__actions { display: flex; gap: var(--ds-space-2); align-items: center; }

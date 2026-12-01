@@ -1,6 +1,7 @@
 import "./Field.css";
 import { createUniqueId, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Label } from "./Label";
 
 /** Attributes to spread onto the form control so it is wired to the label, description and error. */
 export interface FieldControlProps {
@@ -49,10 +50,7 @@ export function Field(props: FieldProps) {
       role="group"
       class={["ds-formfield", `ds-formfield--${props.orientation ?? "vertical"}`, props.error && "ds-formfield--invalid", props.disabled && "ds-formfield--disabled", props.class]}
     >
-      <label class="ds-formfield__label" for={id()}>
-        {props.label}
-        <Show when={props.required}><span class="ds-formfield__required" aria-hidden="true"> *</span></Show>
-      </label>
+      <Label class="ds-formfield__label" for={id()} required={props.required} disabled={props.disabled}>{props.label}</Label>
       <div class="ds-formfield__body">
         <div class="ds-formfield__control">{kids()}</div>
         <Show when={props.description}><p id={descId()} class="ds-formfield__description">{props.description}</p></Show>

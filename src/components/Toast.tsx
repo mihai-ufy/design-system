@@ -1,6 +1,7 @@
 import { Toast as KToast, toaster } from "@kobalte/core/toast";
 import type { JSX } from "@solidjs/web";
 import "./Toast.css";
+import { Button } from "./Button";
 import { useOverlayDir } from "./overlayDir";
 
 export type ToastType = "default" | "success" | "error" | "info" | "warning";
@@ -32,8 +33,9 @@ function ToastView(props: ToastViewProps) {
         {props.description && <KToast.Description class="ds-toast__description">{props.description}</KToast.Description>}
       </div>
       {props.action && (
-        <button
-          type="button"
+        <Button
+          variant="secondary"
+          size="sm"
           class="ds-toast__action"
           onClick={() => {
             props.onAction?.();
@@ -41,7 +43,7 @@ function ToastView(props: ToastViewProps) {
           }}
         >
           {props.action}
-        </button>
+        </Button>
       )}
       <KToast.CloseButton class="ds-toast__close" aria-label="Dismiss">×</KToast.CloseButton>
     </KToast>

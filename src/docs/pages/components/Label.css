@@ -1,3 +1,2 @@
 .lbl__demo { gap: var(--ds-space-2); }
 .lbl__demo > * { box-sizing: border-box; width: 100%; max-width: 320px; }
-.lbl__demo .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }

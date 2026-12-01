@@ -1,6 +1,7 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import "./Task.css";
 
@@ -88,9 +89,9 @@ export function TaskItem(props: TaskItemProps) {
 /** Inline file chip used inside a TaskItem. */
 export function TaskItemFile(props: { children?: JSX.Element }) {
   return (
-    <span class="ds-task__file">
+    <Badge mono size="sm" tone="outline" class="ds-task__file">
       <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5l3 3v9.5H4z M9 1.75v3h3" /></svg>
       {props.children}
-    </span>
+    </Badge>
   );
 }

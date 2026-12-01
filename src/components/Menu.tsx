@@ -1,6 +1,7 @@
 import { DropdownMenu } from "@kobalte/core/dropdown-menu";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import "./Button.css";
 import "./Menu.css";
 import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
 
@@ -49,7 +50,7 @@ export function Menu(props: MenuProps) {
   const dir = useOverlayDir();
   return (
     <RtlLocale><DropdownMenu placement={resolvePlacement(props.placement ?? "bottom-start", dir()) as never} gutter={4}>
-      <DropdownMenu.Trigger class={props.triggerClass ?? "ds-menu__trigger"} disabled={props.disabled} aria-label={props["aria-label"]}>
+      <DropdownMenu.Trigger class={props.triggerClass ?? "ds-btn ds-btn--secondary ds-btn--md ds-btn--square ds-menu__trigger"} disabled={props.disabled} aria-label={props["aria-label"]}>
         {props.trigger}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

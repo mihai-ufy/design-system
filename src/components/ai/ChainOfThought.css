@@ -19,7 +19,6 @@
   border-radius: 50%; border: 1px solid var(--ds-border); background: var(--ds-bg); color: var(--ds-text-secondary); }
 .ds-cot__step--complete .ds-cot__marker { background: var(--ds-success-soft); border-color: transparent; color: var(--ds-success-text); }
 .ds-cot__step--active .ds-cot__marker { border-color: var(--ds-focus); color: var(--ds-text); }
-.ds-cot__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ds-neutral); }
 .ds-cot__body { min-width: 0; flex: 1; }
 .ds-cot__label { font-size: var(--ds-text-sm); font-weight: var(--ds-weight-medium); line-height: 20px; }
 .ds-cot__step--pending .ds-cot__label { color: var(--ds-text-muted); font-weight: var(--ds-weight-regular, 400); }

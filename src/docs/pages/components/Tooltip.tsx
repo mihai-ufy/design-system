@@ -30,15 +30,15 @@ export default function TooltipPage() {
         <Code code={`import { Tooltip } from "design-system";
 
 <Tooltip content="Delete item" placement="bottom">
-  <button aria-label="Delete">…</button>
+  <Button aria-label="Delete">…</Button>
 </Tooltip>`} />
       </Section>
 
       <Section title="Placement" description="The tooltip flips to the opposite side when there is no room.">
-        <Example minHeight={160} code={`<Tooltip content="Placed top" placement="top"><Button>top</Button></Tooltip>
-<Tooltip content="Placed right" placement="right"><Button>right</Button></Tooltip>
-<Tooltip content="Placed bottom" placement="bottom"><Button>bottom</Button></Tooltip>
-<Tooltip content="Placed left" placement="left"><Button>left</Button></Tooltip>`}>
+        <Example minHeight={160} code={`<Tooltip content="Placed top" placement="top"><Button variant="secondary">top</Button></Tooltip>
+<Tooltip content="Placed right" placement="right"><Button variant="secondary">right</Button></Tooltip>
+<Tooltip content="Placed bottom" placement="bottom"><Button variant="secondary">bottom</Button></Tooltip>
+<Tooltip content="Placed left" placement="left"><Button variant="secondary">left</Button></Tooltip>`}>
           <For each={["top", "right", "bottom", "left"] as const}>{(p) => (
             <Tooltip content={`Placed ${p}`} placement={p}><Button variant="secondary">{p}</Button></Tooltip>
           )}</For>
@@ -52,15 +52,15 @@ export default function TooltipPage() {
       </Section>
 
       <Section title="Delay" description="Tune how long hover must last before the tooltip opens.">
-        <Example minHeight={160} code={`<Tooltip openDelay={0} content="Instant"><Button>No delay</Button></Tooltip>
-<Tooltip openDelay={800} content="Slow to appear"><Button>800ms</Button></Tooltip>`}>
+        <Example minHeight={160} code={`<Tooltip openDelay={0} content="Instant"><Button variant="secondary">No delay</Button></Tooltip>
+<Tooltip openDelay={800} content="Slow to appear"><Button variant="secondary">800ms</Button></Tooltip>`}>
           <Tooltip openDelay={0} content="Instant"><Button variant="secondary">No delay</Button></Tooltip>
           <Tooltip openDelay={800} content="Slow to appear"><Button variant="secondary">800ms</Button></Tooltip>
         </Example>
       </Section>
 
       <Section title="Disabled">
-        <Example minHeight={160} code={`<Tooltip disabled content="Never shown"><Button>Tooltip disabled</Button></Tooltip>`}>
+        <Example minHeight={160} code={`<Tooltip disabled content="Never shown"><Button variant="secondary">Tooltip disabled</Button></Tooltip>`}>
           <Tooltip disabled content="Never shown"><Button variant="secondary">Tooltip disabled</Button></Tooltip>
         </Example>
       </Section>
