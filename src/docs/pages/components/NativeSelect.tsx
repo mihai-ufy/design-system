@@ -61,7 +61,7 @@ const fruit = [{ value: "apple", label: "Apple" }, …];
         </Example>
       </Section>
 
-      <Section title="Sizes">
+      <Section title="Sizes" description="Match the height of neighbouring inputs and buttons.">
         <Example code={`<NativeSelect size="sm" aria-label="Small" options={fruit} />
 <NativeSelect size="md" aria-label="Medium" options={fruit} />
 <NativeSelect size="lg" aria-label="Large" options={fruit} />`}>

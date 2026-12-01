@@ -1,6 +1,7 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { DoDont, DocTable, Example, Section } from "../../kit";
+import { Button } from "../../../components/Button";
 import "./Icons.css";
 
 const PATHS: Record<string, string> = {
@@ -53,9 +54,11 @@ export default function IconsPage() {
       </Section>
 
       <Section title="Sizes" description="Four sizes, all drawn with the same stroke weight.">
-        <Example class="icons__row" code={`width: var(--ds-icon-size-md);
-height: var(--ds-icon-size-md);
-stroke-width: var(--ds-icon-stroke);`} lang="css">
+        <Example class="icons__row" minHeight={160} code={`.icon {
+  width: var(--ds-icon-size-md);
+  height: var(--ds-icon-size-md);
+  stroke-width: var(--ds-icon-stroke);
+}`} lang="css">
           <For each={SIZES}>{(s) => <div><Icon name="search" size={s[0]} />{s[0]}</div>}</For>
         </Example>
         <DocTable columns={["Size", "Token", "Value", "Use"]}>
@@ -65,9 +68,8 @@ stroke-width: var(--ds-icon-stroke);`} lang="css">
       </Section>
 
       <Section title="Color" description={<>Icons take their color from <code>currentColor</code>.</>}>
-        <Example class="icons__row" code={`<span style="color: var(--ds-primary)"><InfoIcon /></span>
-<span style="color: var(--ds-success)"><CheckIcon /></span>
-<span style="color: var(--ds-danger)"><WarningIcon /></span>`}>
+        <Example class="icons__row" minHeight={160} lang="css" code={`.status-ok    { color: var(--ds-success); } /* the svg strokes with currentColor */
+.status-error { color: var(--ds-danger); }`}>
           <div style={{ color: "var(--ds-text)" }}><Icon name="info" size="lg" />text</div>
           <div><Icon name="info" size="lg" />muted</div>
           <div style={{ color: "var(--ds-primary)" }}><Icon name="info" size="lg" />primary</div>
@@ -76,9 +78,11 @@ stroke-width: var(--ds-icon-stroke);`} lang="css">
         </Example>
       </Section>
 
-      <Section title="In context" description="Small icons sit beside a label with a space-2 gap.">
-        <Example class="icons__ctx" code={`<button><PlusIcon size="sm" />New project</button>`}>
-          <button class="icons__btn" type="button"><Icon name="plus" size="sm" />New project</button>
+      <Section title="In context" description="Small icons sit beside a label with a space-2 gap; Button takes them through its prefix prop.">
+        <Example class="icons__ctx" minHeight={160} code={`<Button prefix={<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>}>
+  New project
+</Button>`}>
+          <Button prefix={<Icon name="plus" size="sm" />}>New project</Button>
           <span><Icon name="arrow" size="sm" />Continue</span>
           <span class="icons__muted"><Icon name="settings" size="sm" />Settings</span>
         </Example>

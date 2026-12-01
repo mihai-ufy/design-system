@@ -17,8 +17,8 @@ const props: PropRow[] = [
 export default function AvatarPage() {
   return (
     <PageShell title="Avatar" section="Components" description="Represents a person or entity with an image, falling back to initials when none is available.">
-      <Example code={`<Avatar name="Ada Lovelace" src="/ada.png" />`}>
-        <Avatar name="Ada Lovelace" src={IMG} />
+      <Example code={`<Avatar name="Ada Lovelace" src="/ada.png" size="lg" />`}>
+        <Avatar name="Ada Lovelace" src={IMG} size="lg" />
       </Example>
 
       <Section title="Usage">
@@ -30,7 +30,8 @@ export default function AvatarPage() {
       <Section title="Image and fallback" description="Initials appear when there is no src or the image fails to load.">
         <Example code={`<Avatar name="Ada Lovelace" src="/ada.png" />
 <Avatar name="Grace Hopper" />
-<Avatar name="Alan Turing" src="/broken.png" />`}>
+<Avatar name="Alan Turing" src="/broken.png" />
+<Avatar name="Linus" />`}>
           <Avatar name="Ada Lovelace" src={IMG} />
           <Avatar name="Grace Hopper" />
           <Avatar name="Alan Turing" src="/broken.png" />
@@ -39,35 +40,38 @@ export default function AvatarPage() {
       </Section>
 
       <Section title="Sizes">
-        <Example code={`<Avatar name="Ada Lovelace" size="xs" />
-<Avatar name="Ada Lovelace" size="sm" />
-<Avatar name="Ada Lovelace" size="md" />
-<Avatar name="Ada Lovelace" size="lg" />
-<Avatar name="Ada Lovelace" size="xl" />`}>
+        <Example code={`<Avatar name="Ada Lovelace" src="/ada.png" size="xs" />
+<Avatar name="Ada Lovelace" src="/ada.png" size="sm" />
+<Avatar name="Ada Lovelace" src="/ada.png" size="md" />
+<Avatar name="Ada Lovelace" src="/ada.png" size="lg" />
+<Avatar name="Ada Lovelace" src="/ada.png" size="xl" />`}>
           <For each={["xs", "sm", "md", "lg", "xl"] as const}>{(s) => <Avatar name="Ada Lovelace" size={s} src={IMG} />}</For>
         </Example>
       </Section>
 
       <Section title="Shapes">
-        <Example code={`<Avatar name="Ada Lovelace" size="lg" />
-<Avatar name="Ada Lovelace" size="lg" shape="square" />`}>
+        <Example code={`<Avatar name="Ada Lovelace" src="/ada.png" size="lg" />
+<Avatar name="Ada Lovelace" src="/ada.png" size="lg" shape="square" />
+<Avatar name="Grace Hopper" size="lg" shape="square" />`}>
           <Avatar name="Ada Lovelace" src={IMG} size="lg" />
           <Avatar name="Ada Lovelace" src={IMG} size="lg" shape="square" />
           <Avatar name="Grace Hopper" size="lg" shape="square" />
         </Example>
       </Section>
 
-      <Section title="Group" description="Stacks avatars for participants.">
+      <Section title="Group" description={<>Stacks avatars for participants; summarize the rest with a <code>fallback</code> count.</>}>
         <Example code={`<AvatarGroup>
   <Avatar name="Ada Lovelace" />
   <Avatar name="Grace Hopper" />
   <Avatar name="Alan Turing" />
+  <Avatar name="2 more people" fallback="+2" />
 </AvatarGroup>`}>
           <AvatarGroup>
             <Avatar name="Ada Lovelace" src={IMG} />
             <Avatar name="Grace Hopper" />
             <Avatar name="Alan Turing" />
             <Avatar name="Margaret Hamilton" />
+            <Avatar name="2 more people" fallback="+2" />
           </AvatarGroup>
         </Example>
       </Section>

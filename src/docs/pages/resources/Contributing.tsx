@@ -3,7 +3,8 @@ import { Code, DocTable, Section } from "../../kit";
 
 const structure = [
   ["src/tokens", "CSS variables (--ds-*) with a [data-theme=\"dark\"] override"],
-  ["src/components", "Component sources and components.css"],
+  ["src/components", "Component sources, each with its own Name.css; shared base styles in components.css"],
+  ["tests", "One Vitest file per component (tests/Name.test.tsx)"],
   ["src/index.ts", "Public exports; also imports token and component CSS"],
   ["src/docs/nav.ts", "Single source of truth for docs sections and pages"],
   ["src/docs/pages/<section>/<Page>.tsx", "One docs page per nav entry, rendered with PageShell"],
@@ -12,6 +13,7 @@ const structure = [
 ];
 
 const component = `import type { JSX } from "@solidjs/web";
+import "./Badge.css";
 
 export function Badge(props: { tone?: "neutral" | "info"; children: JSX.Element }) {
   return <span class={\`ds-badge ds-badge--\${props.tone ?? "neutral"}\`}>{props.children}</span>;
@@ -34,11 +36,12 @@ export default function ContributingPage() {
         />
       </Section>
 
-      <Section title="Adding a component" description="Five steps, from source file to docs page.">
+      <Section title="Adding a component" description="Six steps, from source file to docs page.">
         <ol>
           <li>Create <code>src/components/Name.tsx</code>. Import JSX types from <code>@solidjs/web</code>. This is Solid 2.0, so use <code>omit</code> instead of <code>splitProps</code>.</li>
-          <li>Add styles to <code>src/components/components.css</code> under a <code>ds-name</code> class prefix, with BEM-style modifiers such as <code>ds-name--variant</code>.</li>
+          <li>Add styles in <code>src/components/Name.css</code>, imported from the component, under a <code>ds-name</code> class prefix with BEM-style modifiers such as <code>ds-name--variant</code>.</li>
           <li>Export the component, and its props type if it has one, from <code>src/index.ts</code>.</li>
+          <li>Add tests in <code>tests/Name.test.tsx</code>.</li>
           <li>Add a registry entry (see below).</li>
           <li>Add a docs page (see below).</li>
         </ol>
@@ -63,7 +66,7 @@ export default function ContributingPage() {
       </Section>
 
       <Section title="Before you open a pull request">
-        <Code lang="bash" code={"npm run typecheck\nnpm run build\nnpm run ds -- validate"} />
+        <Code lang="bash" code={"npm run typecheck\nnpm test\nnpm run build\nnpm run ds -- validate"} />
       </Section>
 
       <Section title="Conventions">

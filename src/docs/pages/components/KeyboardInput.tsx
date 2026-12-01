@@ -10,7 +10,7 @@ const props: PropRow[] = [
 
 export default function KeyboardInputPage() {
   return (
-    <PageShell title="KeyboardInput" section="Components" description="Renders a key or shortcut as a keycap.">
+    <PageShell title="Keyboard input" section="Components" description="Renders a key or shortcut as a keycap.">
       <Example code={`<KeyboardInput keys={["⌘", "K"]} />`}>
         <KeyboardInput keys={["⌘", "K"]} />
       </Example>
@@ -31,9 +31,15 @@ export default function KeyboardInputPage() {
         </Example>
       </Section>
 
+      <Section title="In text" description="Keycaps sit on the text baseline, so they can be used inline in hints and tooltips.">
+        <Example code={`<p>Press <KeyboardInput size="sm" keys={["⌘", "K"]} /> to open the command menu.</p>`}>
+          <p style={{ margin: 0 }}>Press <KeyboardInput size="sm" keys={["⌘", "K"]} /> to open the command menu.</p>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
-          do={["Show platform-appropriate keys."]}
+          do={["Show platform-appropriate keys (⌘ on macOS, Ctrl elsewhere).", "Use the small size inline in text and menus."]}
           dont={["Use it for clickable buttons; it is not interactive."]}
         />
       </Section>

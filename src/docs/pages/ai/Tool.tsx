@@ -6,12 +6,14 @@ import { Button } from "../../../components/Button";
 import "./Tool.css";
 
 const props: PropRow[] = [
-  ["Tool: open / defaultOpen / onOpenChange", "boolean / (open: boolean) => void", "false", "Controlled or uncontrolled expansion of the call."],
+  ["Tool: open / defaultOpen", "boolean", "false", "Controlled or initial expanded state."],
+  ["Tool: onOpenChange", "(open: boolean) => void", "-", "Called when the call is expanded or collapsed."],
   ["ToolHeader: name", "string", "-", "Tool identifier shown in monospace."],
   ["ToolHeader: state", "ToolState", "-", "input-streaming, input-available, approval-requested, output-available, output-error or output-denied."],
   ["ToolHeader: duration", "string", "-", "Optional elapsed time label."],
   ["ToolInput: input", "unknown", "-", "Parameters, pretty-printed as JSON."],
-  ["ToolOutput: output / errorText", "unknown / string", "-", "Result as JSON, or an error message (announced with role=alert)."],
+  ["ToolOutput: output", "unknown", "-", "Result; strings are shown as-is, other values pretty-printed as JSON."],
+  ["ToolOutput: errorText", "string", "-", "Error message, announced with role=alert. Takes precedence over output."],
 ];
 
 const input = { query: "solidjs 2.0 release notes", max_results: 3 };

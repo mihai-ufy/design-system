@@ -1,30 +1,41 @@
 import { createSignal, For, onCleanup } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Chat, ChatMessage, ChatInput } from "../../../components/ai/Chat";
 
 interface Msg { id: number; role: "user" | "assistant" | "system"; text: string; streaming?: boolean }
 
 const REPLY = "Sure. The thread follows new tokens while you are at the bottom. Scroll up while I am typing and it will hold your position, then use Jump to latest to catch up. Here is some extra text so this reply is long enough to overflow the viewport and demonstrate the behaviour clearly.";
 
-const props: PropRow[] = [
-  ["Chat.label", "string", '"Conversation"', "Accessible name of the log region."],
-  ["Chat.height", "string", '"28rem"', "Height of the scroll viewport."],
-  ["Chat.threshold", "number", "32", "Pixels from the bottom still treated as 'at bottom'."],
-  ["Chat.footer", "JSX.Element", "-", "Pinned area below the thread, usually a ChatInput."],
-  ["ChatMessage.role", '"user" | "assistant" | "system"', "-", "Controls alignment and styling."],
-  ["ChatMessage.name", "string", "role based", "Name used for the avatar and label."],
-  ["ChatMessage.streaming", "boolean", "false", "Shows a caret and sets aria-busy; with no children shows typing dots."],
-  ["ChatMessage.meta", "JSX.Element", "-", "Small line under the bubble."],
-  ["ChatInput.onSend", "(text: string) => void", "-", "Called on Enter or Send."],
-  ["ChatInput.busy / onStop", "boolean / () => void", "-", "Swaps Send for a Stop button."],
+const chatProps: PropRow[] = [
+  ["label", "string", '"Conversation"', "Accessible name of the log region."],
+  ["height", "string", '"28rem"', "Height of the scroll viewport."],
+  ["threshold", "number", "32", "Pixels from the bottom still treated as 'at bottom'."],
+  ["footer", "JSX.Element", "-", "Pinned area below the thread, usually a ChatInput."],
+  ["class", "string", "-", "Extra class names."],
+];
+
+const messageProps: PropRow[] = [
+  ["role", '"user" | "assistant" | "system"', "-", "Controls alignment and styling. System messages render as a centred note."],
+  ["name", "string", '"You" / "Assistant"', "Name used for the avatar and label."],
+  ["streaming", "boolean", "false", "Shows a caret and sets aria-busy; with no children shows typing dots."],
+  ["meta", "JSX.Element", "-", "Small line under the bubble, e.g. a timestamp."],
+];
+
+const inputProps: PropRow[] = [
+  ["onSend", "(text: string) => void", "-", "Called on Enter or Send with the trimmed text."],
+  ["busy", "boolean", "false", "Swaps Send for a Stop button."],
+  ["onStop", "() => void", "-", "Called by the Stop button."],
+  ["placeholder", "string", '"Send a message..."', "Placeholder of the field."],
+  ["label", "string", '"Message"', "Accessible name of the field."],
 ];
 
 export default function ChatPage() {
-  let id = 3;
+  let id = 4;
   const [msgs, setMsgs] = createSignal<Msg[]>([
     { id: 1, role: "system", text: "Today" },
     { id: 2, role: "user", text: "Can you explain how the chat thread handles scrolling?" },
+    { id: 3, role: "assistant", text: "It sticks to the bottom while new content arrives. Send a message below to see a reply stream in." },
   ]);
   const [busy, setBusy] = createSignal(false);
   let timer: ReturnType<typeof setInterval> | undefined;
@@ -83,6 +94,22 @@ export default function ChatPage() {
 </Chat>`} />
       </Section>
 
+      <Section title="Messages" description={<>Use <code>meta</code> for timestamps; a streaming message with no text yet shows typing dots.</>}>
+        <Example align="stretch" padding="sm" code={`<Chat height="16rem">
+  <ChatMessage role="system">Yesterday</ChatMessage>
+  <ChatMessage role="user" meta="10:42">Is the deploy done?</ChatMessage>
+  <ChatMessage role="assistant" name="Ops bot" meta="10:43">Yes, all checks passed.</ChatMessage>
+  <ChatMessage role="assistant" name="Ops bot" streaming />
+</Chat>`}>
+          <Chat height="16rem" label="Messages example">
+            <ChatMessage role="system">Yesterday</ChatMessage>
+            <ChatMessage role="user" meta="10:42">Is the deploy done?</ChatMessage>
+            <ChatMessage role="assistant" name="Ops bot" meta="10:43">Yes, all checks passed.</ChatMessage>
+            <ChatMessage role="assistant" name="Ops bot" streaming />
+          </Chat>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={[<>Render one <code>ChatMessage</code> per message and update its children as tokens arrive.</>, <>Put the composer in the <code>footer</code> so it stays visible.</>]}
@@ -100,7 +127,9 @@ export default function ChatPage() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="Chat"><PropsTable rows={chatProps} /></SubSection>
+        <SubSection title="ChatMessage"><PropsTable rows={messageProps} /></SubSection>
+        <SubSection title="ChatInput"><PropsTable rows={inputProps} /></SubSection>
       </Section>
     </PageShell>
   );

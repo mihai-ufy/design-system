@@ -14,31 +14,31 @@ export default function LabelPage() {
   return (
     <PageShell title="Label" section="Components" description={<>A native <code>&lt;label&gt;</code> that names a form control.</>}>
       <Example layout="column" class="lbl__demo" code={`<Label for="email">Email</Label>
-<input id="email" type="text" placeholder="you@example.com" />`}>
+<input class="ds-input" id="email" type="text" placeholder="you@example.com" />`}>
         <Label for="lbl-email">Email</Label>
-        <input id="lbl-email" type="text" placeholder="you@example.com" />
+        <input class="ds-input" id="lbl-email" type="text" placeholder="you@example.com" />
       </Example>
 
       <Section title="Usage">
         <Code code={`import { Label } from "design-system";
 
 <Label for="name">Name</Label>
-<input id="name" />`} />
+<input class="ds-input" id="name" />`} />
       </Section>
 
       <Section title="Required" description={<>Shows an asterisk; also set <code>required</code> on the control.</>}>
         <Example layout="column" class="lbl__demo" code={`<Label for="name" required>Full name</Label>
-<input id="name" type="text" required />`}>
+<input class="ds-input" id="name" type="text" required />`}>
           <Label for="lbl-name" required>Full name</Label>
-          <input id="lbl-name" type="text" required />
+          <input class="ds-input" id="lbl-name" type="text" required />
         </Example>
       </Section>
 
       <Section title="Disabled" description="The label dims when the control right after it is disabled.">
         <Example layout="column" class="lbl__demo" code={`<Label for="off">Disabled field</Label>
-<input id="off" type="text" disabled value="Cannot edit" />`}>
+<input class="ds-input" id="off" type="text" disabled value="Cannot edit" />`}>
           <Label for="lbl-off">Disabled field</Label>
-          <input id="lbl-off" type="text" disabled value="Cannot edit" />
+          <input class="ds-input" id="lbl-off" type="text" disabled value="Cannot edit" />
         </Example>
       </Section>
 

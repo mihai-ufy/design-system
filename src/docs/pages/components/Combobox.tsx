@@ -2,6 +2,7 @@ import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Combobox } from "../../../components/Combobox";
+import "./Combobox.css";
 
 const fruits = ["Apple", "Banana", "Cherry", "Grape", "Mango", "Orange", "Peach"].map((f) => ({ value: f.toLowerCase(), label: f }));
 
@@ -26,7 +27,7 @@ export default function ComboboxPage() {
   const [v, setV] = createSignal<string | null>(null);
   return (
     <PageShell title="Combobox" section="Components" description="A Select you can type into; use it when the list is long enough that filtering beats scrolling.">
-      <Example minHeight={340} align="stretch" code={`const [v, setV] = createSignal<string | null>(null);
+      <Example minHeight={380} class="comboboxp__demo" code={`const [v, setV] = createSignal<string | null>(null);
 
 <Combobox
   label="Fruit"
@@ -48,7 +49,7 @@ ${optionsSnippet}
       </Section>
 
       <Section title="Error and disabled" description={<>Use <code>error</code> to mark the field invalid and <code>disabled</code> to lock it.</>}>
-        <Example minHeight={160} code={`<Combobox label="Required" options={fruits} error="Pick a fruit." />
+        <Example minHeight={380} class="comboboxp__demo" code={`<Combobox label="Required" options={fruits} error="Pick a fruit." />
 <Combobox label="Locked" options={fruits} disabled defaultValue="mango" />`}>
           <Combobox label="Required" options={fruits} error="Pick a fruit." />
           <Combobox label="Locked" options={fruits} disabled defaultValue="mango" />

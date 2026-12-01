@@ -3,7 +3,7 @@ import type { JSX } from "@solidjs/web";
 import "./Toast.css";
 import { useOverlayDir } from "./overlayDir";
 
-export type ToastType = "default" | "success" | "error" | "info";
+export type ToastType = "default" | "success" | "error" | "info" | "warning";
 
 export interface ToastProps {
   title?: JSX.Element;
@@ -69,6 +69,7 @@ export const toast = {
   success: (o: ToastProps | string) => show({ ...(typeof o === "string" ? { title: o } : o), type: "success" }),
   error: (o: ToastProps | string) => show({ ...(typeof o === "string" ? { title: o } : o), type: "error" }),
   info: (o: ToastProps | string) => show({ ...(typeof o === "string" ? { title: o } : o), type: "info" }),
+  warning: (o: ToastProps | string) => show({ ...(typeof o === "string" ? { title: o } : o), type: "warning" }),
   dismiss: (id: number) => toaster.dismiss(id),
   clear: () => toaster.clear(),
 };

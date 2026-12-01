@@ -88,6 +88,7 @@ export function Questionnaire(props: QuestionnaireProps) {
       onSubmit={(e) => { e.preventDefault(); isLast() ? submit() : next(); }}
     >
       <Show when={total() > 0}>
+        <Show when={total() > 1}>
         <div
           class="ds-questionnaire__progress"
           role="progressbar"
@@ -102,6 +103,7 @@ export function Questionnaire(props: QuestionnaireProps) {
             <span class="ds-questionnaire__bar" style={{ width: `${((step() + 1) / total()) * 100}%` }} />
           </span>
         </div>
+        </Show>
         <fieldset class="ds-questionnaire__item" aria-describedby={[item().description && `${uid}-d`, `${uid}-e`].filter(Boolean).join(" ")} aria-required={item().required ? "true" : undefined}>
           <legend class="ds-questionnaire__title">{item().prompt}</legend>
           <Show when={item().description}><p id={`${uid}-d`} class="ds-questionnaire__description">{item().description}</p></Show>
@@ -136,7 +138,7 @@ export function Questionnaire(props: QuestionnaireProps) {
           <p id={`${uid}-e`} class="ds-questionnaire__error" role="alert">{error()}</p>
         </fieldset>
         <div class="ds-questionnaire__actions">
-          <Button size="sm" variant="ghost" disabled={step() === 0} onClick={() => go(step() - 1)}>Previous</Button>
+          <Show when={total() > 1}><Button size="sm" variant="ghost" disabled={step() === 0} onClick={() => go(step() - 1)}>Previous</Button></Show>
           <span class="ds-questionnaire__spacer" />
           <Show when={!item().required}><Button size="sm" variant="ghost" onClick={skip}>Skip</Button></Show>
           <Show when={!isLast()} fallback={<Button size="sm" type="submit">Submit</Button>}>

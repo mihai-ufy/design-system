@@ -2,3 +2,4 @@
 .asr__cell { width: 170px; }
 .asr__box { border-radius: var(--ds-radius-md); background: var(--ds-surface-muted, var(--ds-border));
   color: var(--ds-text-muted); display: flex; align-items: center; justify-content: center; font-size: var(--ds-text-sm); height: 100%; }
+.asr__cell--hero { width: min(100%, 420px); }

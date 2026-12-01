@@ -1,0 +1,2 @@
+.shm__canvas > * { width: 100%; max-width: 480px; margin-inline: auto; }
+.shm__canvas p { margin: 0 0 var(--ds-space-2); }

@@ -3,7 +3,7 @@
 .ds-status-dot--neutral { --ds-dot-color: var(--ds-text-muted); }
 .ds-status-dot--info { --ds-dot-color: var(--ds-primary); }
 .ds-status-dot--success { --ds-dot-color: var(--ds-success); }
-.ds-status-dot--warning { --ds-dot-color: var(--ds-warning, #f5a623); }
+.ds-status-dot--warning { --ds-dot-color: var(--ds-warning); }
 .ds-status-dot--danger { --ds-dot-color: var(--ds-danger); }
 .ds-status-dot--pulse { animation: ds-status-dot-pulse 1.6s ease-out infinite; }
 @keyframes ds-status-dot-pulse {

@@ -40,11 +40,13 @@ export default function SpinnerPage() {
         </Example>
       </Section>
 
-      <Section title="In a button" description="Use a small, current-colored spinner next to the label.">
-        <Example code={`<Button disabled>
-  <Spinner size="sm" color="current" label="Saving" /> Saving
-</Button>`}>
-          <Button disabled><Spinner size="sm" color="current" label="Saving" /> Saving</Button>
+      <Section title="With text" description={<>Pair a small spinner with a status line. For buttons, use Button's <code>loading</code> prop instead.</>}>
+        <Example code={`<Spinner size="sm" label="Loading results" />
+<span>Loading results…</span>
+
+<Button loading>Saving</Button>`}>
+          <span class="spn__text"><Spinner size="sm" label="Loading results" /><span aria-hidden="true">Loading results…</span></span>
+          <Button loading>Saving</Button>
         </Example>
       </Section>
 

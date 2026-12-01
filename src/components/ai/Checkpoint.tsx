@@ -44,8 +44,9 @@ export interface CheckpointTriggerProps extends ButtonProps {
 
 /** Ghost button (with optional tooltip) that restores the conversation to this checkpoint. */
 export function CheckpointTrigger(props: CheckpointTriggerProps) {
+  const rest = omit(props, "tooltip", "children");
   const btn = () => (
-    <Button variant="ghost" size="sm" {...props}>
+    <Button variant="ghost" size="sm" {...rest}>
       {props.children}
     </Button>
   );

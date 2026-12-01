@@ -22,7 +22,7 @@ const props: PropRow[] = [
 export default function MultiSelectPage() {
   const [v, setV] = createSignal<string[]>(["rust"]);
   return (
-    <PageShell title="MultiSelect" section="Components" description="Picks several options from a searchable list; chosen items appear as chips that can be removed individually.">
+    <PageShell title="Multi select" section="Components" description="Picks several options from a searchable list; chosen items appear as chips that can be removed individually.">
       <Example minHeight={340} code={`const [value, setValue] = createSignal<string[]>(["rust"]);
 
 <MultiSelect
@@ -45,9 +45,9 @@ const langs = [{ value: "rust", label: "Rust" }, …];
       </Section>
 
       <Section title="Error and disabled" description="error marks the field invalid; disabled locks the current selection.">
-        <Example minHeight={260} code={`<MultiSelect label="Required" options={langs} error="Select at least one." />
+        <Example minHeight={260} code={`<MultiSelect label="Required" placeholder="Pick languages..." options={langs} error="Select at least one." />
 <MultiSelect label="Locked" options={langs} disabled defaultValue={["go", "zig"]} />`}>
-          <MultiSelect label="Required" options={langs} error="Select at least one." />
+          <MultiSelect label="Required" placeholder="Pick languages..." options={langs} error="Select at least one." />
           <MultiSelect label="Locked" options={langs} disabled defaultValue={["go", "zig"]} />
         </Example>
       </Section>

@@ -1,6 +1,9 @@
 .ds-filetree { list-style: none; margin: 0; padding: var(--ds-space-1); font-family: var(--ds-font); font-size: var(--ds-text-sm);
   color: var(--ds-text); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .ds-filetree li { list-style: none; }
+/* Doubled class beats host prose rules such as `li + li { margin-top }`. */
+.ds-filetree.ds-filetree { margin: 0; padding: var(--ds-space-1); }
+.ds-filetree.ds-filetree li { margin: 0; }
 .ds-filetree__item { display: flex; align-items: center; gap: var(--ds-space-2); min-height: 28px; padding-block: var(--ds-space-1);
   padding-inline-end: var(--ds-space-2); border-radius: var(--ds-radius-sm); cursor: pointer; user-select: none; outline: none; }
 .ds-filetree__item:hover { background: var(--ds-bg-alt); }

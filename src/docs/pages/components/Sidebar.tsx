@@ -21,13 +21,13 @@ const props: PropRow[] = [
 
 const Dot = () => <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="4" /></svg>;
 
-function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right" }) {
+function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right"; defaultOpen?: boolean }) {
   const side = p.side ?? "left";
   return (
     <div class="sbd__box">
-      <SidebarProvider>
+      <SidebarProvider defaultOpen={p.defaultOpen}>
         <Sidebar collapsible={p.collapsible} side={side} aria-label="Example sidebar">
-          <SidebarHeader><strong>Acme</strong></SidebarHeader>
+          <SidebarHeader><div class="sbd__brand"><span class="sbd__logo" aria-hidden="true">A</span><strong>Acme</strong></div></SidebarHeader>
           <SidebarSeparator />
           <SidebarContent>
             <SidebarGroup>
@@ -50,7 +50,7 @@ function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right" }
   );
 }
 
-const demoCode = (attrs: string) => `<SidebarProvider>
+const demoCode = (attrs: string, provider = "") => `<SidebarProvider${provider}>
   <Sidebar${attrs} aria-label="Main">
     <SidebarHeader>Acme</SidebarHeader>
     <SidebarContent>
@@ -97,9 +97,9 @@ export default function SidebarPage() {
 </SidebarProvider>`} />
       </Section>
 
-      <Section title="Icon rail" description={<>Use <code>collapsible="icon"</code> to shrink to icons instead of hiding.</>}>
-        <Example align="stretch" padding="none" minHeight={320} code={demoCode(' collapsible="icon"')}>
-          <Demo collapsible="icon" />
+      <Section title="Icon rail" description={<>Use <code>collapsible="icon"</code> to shrink to icons instead of hiding; this one starts collapsed.</>}>
+        <Example align="stretch" padding="none" minHeight={320} code={demoCode(' collapsible="icon"', " defaultOpen={false}")}>
+          <Demo collapsible="icon" defaultOpen={false} />
         </Example>
       </Section>
 

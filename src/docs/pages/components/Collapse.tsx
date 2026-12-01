@@ -10,7 +10,7 @@ const items = [
 ];
 
 const collapseProps: PropRow[] = [
-  ["title", "JSX.Element", "-", "Trigger label."],
+  ["title", "JSX.Element", "required", "Trigger label."],
   ["open / defaultOpen", "boolean", "-", "Controlled / initial state."],
   ["onOpenChange", "(open: boolean) => void", "-", "Called on toggle."],
   ["disabled", "boolean", "false", "Prevents toggling."],
@@ -18,8 +18,9 @@ const collapseProps: PropRow[] = [
 ];
 
 const groupProps: PropRow[] = [
-  ["items", "{ value, title, content, disabled? }[]", "-", "Sections."],
+  ["items", "CollapseGroupItem[]", "required", "Sections: { value, title, content, disabled? }."],
   ["type", '"single" | "multiple"', '"single"', "Whether one or several items can be open."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size for every item."],
   ["value / defaultValue", "string[]", "-", "Open item values."],
   ["onChange", "(value: string[]) => void", "-", "Called when open items change."],
 ];
@@ -45,7 +46,7 @@ export default function CollapsePage() {
 <Collapse title="Details" defaultOpen>Hidden content</Collapse>`} />
       </Section>
 
-      <Section title="Sizes">
+      <Section title="Sizes" description={<><code>size</code> sets the trigger height and type size; match it to the surrounding density.</>}>
         <Example align="stretch" code={`<Collapse size="sm" title="Size sm" defaultOpen>…</Collapse>
 <Collapse size="md" title="Size md" defaultOpen>…</Collapse>
 <Collapse size="lg" title="Size lg" defaultOpen>…</Collapse>`}>

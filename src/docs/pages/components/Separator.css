@@ -1,2 +1,5 @@
-.sep__canvas { max-width: 100%; gap: var(--ds-space-3); }
+.sep__canvas > * { width: 100%; max-width: 320px; }
+.sep__canvas { gap: var(--ds-space-3); }
+.sep__card { display: flex; flex-direction: column; gap: var(--ds-space-3); width: 100%; max-width: 320px; }
+.sep__muted { color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
 .sep__inline { display: flex; align-items: center; gap: var(--ds-space-4); height: 24px; }

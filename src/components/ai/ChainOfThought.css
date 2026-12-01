@@ -27,3 +27,6 @@
 .ds-cot__extra { margin-top: var(--ds-space-2); }
 .ds-cot__results { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ds-space-1); }
 .ds-cot__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Reset list-item margins so host prose styles (e.g. `li + li`) don't shift steps or badges. */
+.ds-cot .ds-cot__steps > .ds-cot__step, .ds-cot .ds-cot__results > li { margin: 0; }
+.ds-cot .ds-cot__results { padding: 0; }

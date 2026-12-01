@@ -16,7 +16,7 @@ export default function AccessibilityPage() {
     <PageShell
       title="Accessibility"
       section="Resources"
-      description="Components are built on native elements first and Kobalte primitives where a custom widget is needed. This page covers what the system provides and what stays your responsibility."
+      description="What the system provides for accessibility, and what stays your responsibility."
     >
       <Section
         title="Focus ring"
@@ -57,7 +57,7 @@ export default function AccessibilityPage() {
       <Section title="Reduced motion" description={<>Under <code>prefers-reduced-motion: reduce</code>, the motion tokens <code>--ds-duration-instant</code> through <code>--ds-duration-slow</code> all become 0ms.</>}>
         <p>Use these tokens for any transition or animation you write.</p>
         <Note tone="warning" title="Known gap">
-          The current component stylesheet uses fixed 0.15s transitions for color and thumb movement rather than the tokens, so those short transitions are not yet disabled.
+          A few stylesheets (Checkbox, Item) still use fixed 150ms transitions rather than the tokens, so those short transitions are not yet disabled.
         </Note>
       </Section>
 

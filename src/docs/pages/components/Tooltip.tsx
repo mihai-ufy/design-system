@@ -12,7 +12,9 @@ const props: PropRow[] = [
   ["closeDelay", "number", "0", "Milliseconds before closing."],
   ["inverted", "boolean", "false", "Dark style on a light surface, light on dark."],
   ["disabled", "boolean", "false", "Prevents the tooltip from opening."],
-  ["open / defaultOpen / onOpenChange", "boolean / boolean / (open) => void", "-", "Controlled and uncontrolled state."],
+  ["open", "boolean", "-", "Open state (controlled)."],
+  ["defaultOpen", "boolean", "false", "Initial open state when uncontrolled."],
+  ["onOpenChange", "(open: boolean) => void", "-", "Called when the tooltip opens or closes."],
 ];
 
 export default function TooltipPage() {

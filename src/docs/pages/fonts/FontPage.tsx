@@ -57,7 +57,7 @@ export function FontPage(props: { id: FontId }) {
   const glyphs = createMemo(() => GLYPH_GROUPS.flatMap(([, g]) => [...g]));
 
   return (
-    <PageShell title={font().name} section="Fonts">
+    <PageShell title={font().name} section="Fonts" description={`${font().tagline} ${font().use}`}>
       <div class="fp">
         <div class="fp__top">
           <Tabs
@@ -85,7 +85,7 @@ export function FontPage(props: { id: FontId }) {
           </div>
         </section>
 
-        <Section title={`About ${active().name}`} id="about" description={`${font().tagline} ${font().use}`}>
+        <Section title={`About ${active().name}`} id="about">
         <div class="fp__stats">
           <For each={stats(active())}>{([label, value]) => (
             <div class="fp__stat"><strong style={{ "font-family": family() }}>{value}</strong><span>{label}</span></div>

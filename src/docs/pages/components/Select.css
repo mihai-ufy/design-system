@@ -1,1 +1,2 @@
 .sel__row { align-items: flex-end; gap: var(--ds-space-4); }
+.sel__row > .ds-select { width: 220px; max-width: 100%; }

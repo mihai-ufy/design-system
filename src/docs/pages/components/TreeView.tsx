@@ -23,8 +23,8 @@ const nodes: TreeNode[] = [
 export default function TreeViewPage() {
   const [sel, setSel] = createSignal("");
   return (
-    <PageShell title="TreeView" section="Components" description="Shows hierarchical data, such as a file system, with expandable branches.">
-      <Example code={`const nodes: TreeNode[] = [
+    <PageShell title="Tree view" section="Components" description="Shows hierarchical data, such as a file system, with expandable branches.">
+      <Example layout="column" minHeight={260} code={`const nodes: TreeNode[] = [
   { id: "src", label: "src", children: [
     { id: "components", label: "components", children: […] },
     { id: "index", label: "index.ts" },
@@ -34,7 +34,7 @@ export default function TreeViewPage() {
 
 <TreeView label="Project files" nodes={nodes} defaultExpanded={["src"]} onSelect={setSel} />`}>
         <TreeView label="Project files" nodes={nodes} defaultExpanded={["src"]} onSelect={setSel} />
-        <span>Selected: {sel() || "none"}</span>
+        <span>Selected: <code>{sel() || "none"}</code></span>
       </Example>
 
       <Section title="Usage">

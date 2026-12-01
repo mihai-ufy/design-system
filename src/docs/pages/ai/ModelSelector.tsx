@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { ModelSelector, ModelSelectorBar, ReasoningEffortSelector, type ModelOption, type ReasoningEffort } from "../../../components/ai/ModelSelector";
 import "./ModelSelector.css";
 
@@ -13,14 +13,22 @@ const models: ModelOption[] = [
   { id: "legacy", name: "Legacy 4", provider: "OpenAI", description: "Deprecated", context: "128K", disabled: true },
 ];
 
-const props: PropRow[] = [
-  ["models", "ModelOption[]", "-", "Models to list; grouped by provider in first-seen order."],
-  ["value / defaultValue", "string", "first model", "Selected model id (controlled / uncontrolled)."],
+const modelProps: PropRow[] = [
+  ["models", "ModelOption[]", "-", "Models to list: { id, name, provider, description?, context?, efforts?, disabled?, badge? }. Grouped by provider in first-seen order."],
+  ["value", "string", "-", "Selected model id (controlled)."],
+  ["defaultValue", "string", "first model", "Initial model id when uncontrolled."],
   ["onChange", "(id: string) => void", "-", "Called when a model is chosen."],
-  ["efforts (effort menu)", "ReasoningEffort[]", "all four", "Efforts offered by ReasoningEffortSelector; the trigger disables when empty."],
-  ["value / onChange (effort menu)", "ReasoningEffort", "medium", "Selected effort: low, medium, high or max."],
   ["disabled", "boolean", "false", "Disables the trigger."],
-  ["aria-label", "string", "Select model", "Accessible name of the trigger."],
+  ["aria-label", "string", '"Select model"', "Accessible name of the trigger."],
+];
+
+const effortProps: PropRow[] = [
+  ["efforts", "ReasoningEffort[]", "all four", "Efforts offered; the trigger disables when empty."],
+  ["value", "ReasoningEffort", "-", 'Selected effort (controlled): "low" | "medium" | "high" | "max".'],
+  ["defaultValue", "ReasoningEffort", '"medium"', "Initial effort when uncontrolled."],
+  ["onChange", "(effort: ReasoningEffort) => void", "-", "Called when an effort is chosen."],
+  ["disabled", "boolean", "false", "Disables the trigger."],
+  ["aria-label", "string", '"Reasoning effort"', "Accessible name of the trigger."],
 ];
 
 export default function ModelSelectorPage() {
@@ -49,14 +57,20 @@ export default function ModelSelectorPage() {
         <Code code={`import { ModelSelector } from "design-system";
 
 const models = [
-  { id: "sonnet", name: "Sonnet", provider: "Anthropic", description: "Fast and balanced", context: "200K" },
+  {
+    id: "sonnet",
+    name: "Sonnet",
+    provider: "Anthropic",
+    description: "Fast and balanced",
+    context: "200K",
+  },
   …
 ];
 
-<ModelSelector models={models} defaultValue="sonnet" onChange={(id) => setModel(id)} />`} />
+<ModelSelector models={models} defaultValue="sonnet" onChange={setModel} />`} />
       </Section>
 
-      <Section title="Model menu only" description="Use ModelSelector on its own, or disabled.">
+      <Section title="Model menu only" description={<>Use <code>ModelSelector</code> on its own, or <code>disabled</code>.</>}>
         <Example minHeight={260} code={`<ModelSelector models={models.slice(0, 3)} defaultValue="opus" />
 <ModelSelector models={models} disabled />`}>
           <ModelSelector models={models.slice(0, 3)} defaultValue="opus" />
@@ -80,7 +94,9 @@ const models = [
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="ModelSelector"><PropsTable rows={modelProps} /></SubSection>
+        <SubSection title="ReasoningEffortSelector"><PropsTable rows={effortProps} /></SubSection>
+        <SubSection title="ModelSelectorBar" description={<>Groups the two menus (<code>role="group"</code>, labelled "Model settings"). Takes only <code>children</code>.</>} />
       </Section>
     </PageShell>
   );

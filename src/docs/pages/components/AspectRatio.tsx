@@ -17,7 +17,7 @@ export default function AspectRatioPage() {
       <Example class="asr__demo" code={`<AspectRatio ratio={16 / 9}>
   <img src="…" alt="…" />
 </AspectRatio>`}>
-        <div class="asr__cell"><AspectRatio ratio={16 / 9}><Box label="16 / 9" /></AspectRatio></div>
+        <div class="asr__cell asr__cell--hero"><AspectRatio ratio={16 / 9}><Box label="16 / 9" /></AspectRatio></div>
       </Example>
 
       <Section title="Usage">

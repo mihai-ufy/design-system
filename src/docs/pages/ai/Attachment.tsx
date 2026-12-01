@@ -1,7 +1,8 @@
-import { createSignal, For } from "solid-js";
+import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Attachment } from "../../../components/ai/Attachment";
+import { Button } from "../../../components/Button";
 
 const img = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#8b5cf6"/><circle cx="40" cy="40" r="20" fill="#fff" opacity=".7"/></svg>');
 
@@ -17,9 +18,10 @@ const props: PropRow[] = [
 ];
 
 export default function AttachmentPage() {
-  const [files, setFiles] = createSignal(["report.pdf", "notes.txt", "data.csv"]);
+  const initial = ["report.pdf", "notes.txt", "data.csv"];
+  const [files, setFiles] = createSignal(initial);
   return (
-    <PageShell title="Attachment" section="AI" description="Shows a file or image attached to a message, with an optional remove action.">
+    <PageShell title="Attachment" section="AI Elements" description="Shows a file or image attached to a message, with an optional remove action.">
       <Example code={`<Attachment name="report.pdf" mediaType="application/pdf" description="1.2 MB" />
 <Attachment name="photo.png" mediaType="image/png" url={url} />`}>
         <Attachment name="report.pdf" mediaType="application/pdf" description="1.2 MB" />
@@ -37,11 +39,21 @@ export default function AttachmentPage() {
   <Attachment name={f} onRemove={() => setFiles((l) => l.filter((x) => x !== f))} />
 )}</For>`}>
           <For each={files()}>{(f) => <Attachment name={f} onRemove={() => setFiles((l) => l.filter((x) => x !== f))} />}</For>
+          <Show when={files().length === 0}>
+            <Button size="sm" variant="secondary" onClick={() => setFiles(initial)}>Reset</Button>
+          </Show>
         </Example>
       </Section>
 
       <Section title="Card" description="A larger tile for galleries and sent messages.">
-        <Example code={`<Attachment variant="card" name="photo.png" mediaType="image/png" url={url} description="80 KB" onRemove={() => {}} />
+        <Example code={`<Attachment
+  variant="card"
+  name="photo.png"
+  mediaType="image/png"
+  url={url}
+  description="80 KB"
+  onRemove={remove}
+/>
 <Attachment variant="card" name="spec.pdf" mediaType="application/pdf" description="2 MB" />`}>
           <Attachment variant="card" name="photo.png" mediaType="image/png" url={img} description="80 KB" onRemove={() => {}} />
           <Attachment variant="card" name="spec.pdf" mediaType="application/pdf" description="2 MB" />

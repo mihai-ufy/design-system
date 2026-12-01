@@ -21,12 +21,12 @@ export default function InputGroupPage() {
     <PageShell title="Input group" section="Components" description="Combines an input or textarea with text, icons and buttons in one bordered field with a shared focus ring.">
       <Example align="stretch" code={`<InputGroup aria-label="Website">
   <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
-  <InputGroupInput placeholder="example.com" aria-label="Domain" />
+  <InputGroupInput placeholder="example" aria-label="Domain" />
   <InputGroupAddon align="end"><InputGroupText>.com</InputGroupText></InputGroupAddon>
 </InputGroup>`}>
         <InputGroup aria-label="Website">
           <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
-          <InputGroupInput placeholder="example.com" aria-label="Domain" />
+          <InputGroupInput placeholder="example" aria-label="Domain" />
           <InputGroupAddon align="end"><InputGroupText>.com</InputGroupText></InputGroupAddon>
         </InputGroup>
       </Example>

@@ -1,5 +1,5 @@
 .ds-checkpoint { display: flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-text-muted);
-  font-size: var(--ds-text-sm); overflow: hidden; }
+  font-size: var(--ds-text-sm); min-width: 0; }
 .ds-checkpoint__icon { display: inline-flex; flex: none; }
 .ds-checkpoint__label { font-size: var(--ds-text-xs); white-space: nowrap; }
 .ds-checkpoint__rule { flex: 1; height: 1px; background: var(--ds-border); }

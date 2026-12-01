@@ -6,7 +6,7 @@ export default function InstallationPage() {
     <PageShell
       title="Installation"
       section="Getting started"
-      description="Set up a project with the SolidJS 2.0 library built on Kobalte, import its styles and learn the day-to-day commands."
+      description="Set up a Solid 2.0 project, import the library and learn the day-to-day commands."
     >
       <Section title="Prerequisites">
         <ul>
@@ -17,14 +17,14 @@ export default function InstallationPage() {
       </Section>
 
       <Section title="Install dependencies" description="Runtime dependencies first, then build tooling.">
-        <Code lang="bash" code={`npm install solid-js @solidjs/web @kobalte/core`} />
-        <Code lang="bash" code={`npm install -D vite vite-plugin-solid typescript`} />
+        <Code lang="bash" code={`npm install solid-js @solidjs/web @kobalte/core
+npm install -D vite vite-plugin-solid@next typescript`} />
         <DocTable
           columns={["Package", "Version", "Purpose"]}
           rows={[
             [<code>solid-js</code>, "^2.0.4", "Reactive core"],
             [<code>@solidjs/web</code>, "^2.0.4", "DOM renderer and JSX types"],
-            [<code>@kobalte/core</code>, "^2.0.0", "Accessible primitives behind components such as Switch"],
+            [<code>@kobalte/core</code>, "^2.0.0", "Accessible primitives behind overlays, menus and form controls"],
             [<code>vite-plugin-solid</code>, "^3.0.0-next.27", "JSX compilation for Solid 2.0"],
             [<code>vite</code>, "^6.0.0", "Dev server and bundler"],
           ]}
@@ -41,35 +41,32 @@ export default defineConfig({
       </Section>
 
       <Section
-        title="Import the library and CSS"
-        description={<><code>src/index.ts</code> is the single entry point and loads the token and component stylesheets as side effects.</>}
+        title="Import the library"
+        description={<>Everything is exported from one entry point, <code>src/index.ts</code>, published as <code>design-system</code>.</>}
       >
-        <Code lang="tsx" code={`import "./tokens/tokens.css";
-import "./components/components.css";`} />
+        <p>Importing it also loads the token and component stylesheets as side effects, so there is no separate CSS import.</p>
+        <Code code={`import { Button, Card, TextField } from "design-system";`} />
         <p>
-          Exports: <code>Button</code>, <code>TextField</code>, <code>Card</code>, <code>Badge</code> and <code>Switch</code>, plus the{" "}
-          <code>ButtonProps</code>, <code>TextFieldProps</code> and <code>SwitchProps</code> types.
+          Every component has a page under Components, and <code>npm run ds -- docs list</code> prints the full
+          list from the terminal.
         </p>
-        <Code code={`import { Button, Card, TextField } from "./index";`} />
       </Section>
 
       <Section title="First component">
-        <Code code={`import { Button, Card, TextField } from "./index";
+        <Code code={`import { Button, Card, TextField } from "design-system";
 
 export function Subscribe() {
   return (
     <Card title="Newsletter">
       <TextField label="Email" type="email" hint="We never share it" />
-      <Button variant="primary" onClick={() => alert("Subscribed")}>
-        Subscribe
-      </Button>
+      <Button onClick={() => alert("Subscribed")}>Subscribe</Button>
     </Card>
   );
 }`} />
         <p>
           <code>Button</code> accepts <code>variant</code> (<code>primary</code>, <code>secondary</code>, <code>ghost</code>,{" "}
-          <code>danger</code>) and <code>size</code> (<code>sm</code>, <code>md</code>, <code>lg</code>). <code>TextField</code> requires a{" "}
-          <code>label</code>.
+          <code>danger</code>) and <code>size</code> (<code>sm</code>, <code>md</code>, <code>lg</code>). <code>TextField</code> needs a{" "}
+          <code>label</code> (or an <code>aria-label</code>).
         </p>
       </Section>
 
@@ -102,7 +99,7 @@ npm run ds -- validate`} />
           <li><code>tokens</code> lists CSS variables from <code>tokens.css</code>, optionally filtered.</li>
           <li><code>validate</code> fails if the exports in <code>src/index.ts</code> and the registry drift apart.</li>
         </ul>
-        <p>You can also run it with <code>node cli/ds.mjs</code>. Components marked <code>planned</code> in the registry are documented but not implemented, so do not import them.</p>
+        <p>You can also run it with <code>node cli/ds.mjs</code>.</p>
       </Section>
     </PageShell>
   );

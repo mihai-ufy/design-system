@@ -1,4 +1,7 @@
 .ty__family { margin: 0; }
-.ty__sample { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
+.ty__row { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: var(--ds-space-4); }
+.ty__row > code { color: var(--ds-text-muted); font-size: var(--ds-text-xs); }
+.ty__sample { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: var(--ds-leading-tight); color: var(--ds-text); }
+.ty__sample--display { font-family: var(--ds-font-display); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-display); }
 .ty__weights { gap: var(--ds-space-6); font-size: var(--ds-text-xl); }
 .ty__relaxed { margin: 0; max-width: 60ch; line-height: var(--ds-leading-relaxed); }
