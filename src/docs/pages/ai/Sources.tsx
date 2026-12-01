@@ -1,6 +1,6 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, DocTable, Example, Section } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Sources, SourcesTrigger, SourcesContent, Source } from "../../../components/ai/Sources";
 import { Button } from "../../../components/Button";
 import "./Sources.css";
@@ -11,12 +11,29 @@ const mock = [
   { href: "https://kobalte.dev/docs/core/overview/introduction", title: "Kobalte - Introduction" },
 ];
 
-const rows = [
-  ["Sources", "open, defaultOpen, onOpenChange, class", "Collapsible root wrapping the trigger and content."],
-  ["SourcesTrigger", "count: number, children?", "Toggle button. Defaults to \"Used N sources\"."],
-  ["SourcesContent", "children", "Animated list container."],
-  ["Source", "href: string, title?: string, children?", "Link row opening in a new tab; children replace the default icon and title."],
-  ["SourcesList", "sources: {href, title}[], defaultOpen?", "Shortcut that renders everything from data."],
+const api: { name: string; desc: string; rows: PropRow[] }[] = [
+  { name: "Sources", desc: "Collapsible root wrapping the trigger and content.", rows: [
+    ["open", "boolean", "-", "Controlled open state."],
+    ["defaultOpen", "boolean", "false", "Initial open state when uncontrolled."],
+    ["onOpenChange", "(open: boolean) => void", "-", "Called when the list opens or closes."],
+    ["class", "string", "-", "Extra class names."],
+  ] },
+  { name: "SourcesTrigger", desc: "Toggle button.", rows: [
+    ["count", "number", "-", "Number of sources, used for the default label."],
+    ["children", "JSX.Element", '"Used N sources"', "Replaces the default label."],
+  ] },
+  { name: "SourcesContent", desc: "Animated list container.", rows: [
+    ["children", "JSX.Element", "-", "Source items."],
+  ] },
+  { name: "Source", desc: "Link row that opens in a new tab.", rows: [
+    ["href", "string", "-", "Link target."],
+    ["title", "string", "href", "Link text."],
+    ["children", "JSX.Element", "-", "Replaces the default icon and title."],
+  ] },
+  { name: "SourcesList", desc: "Shortcut that renders everything from data.", rows: [
+    ["sources", "{ href, title }[]", "-", "Links to list."],
+    ["defaultOpen", "boolean", "false", "Initial open state."],
+  ] },
 ];
 
 export default function SourcesPage() {
@@ -52,7 +69,7 @@ export default function SourcesPage() {
 <SourcesList sources={[{ href: "https://docs.solidjs.com/", title: "SolidJS Documentation" }]} />`} />
       </Section>
 
-      <Section title="Controlled" description="Drive the open state with open and onOpenChange.">
+      <Section title="Controlled" description={<>Drive the open state with <code>open</code> and <code>onOpenChange</code>.</>}>
         <Example
           layout="column"
           align="stretch"
@@ -60,7 +77,7 @@ export default function SourcesPage() {
           class="src__demo"
           code={`const [open, setOpen] = createSignal(false);
 
-<Button onClick={() => setOpen(!open())}>{open() ? "Collapse" : "Expand"}</Button>
+<Button size="sm" variant="secondary" onClick={() => setOpen(!open())}>{open() ? "Collapse" : "Expand"}</Button>
 <Sources open={open()} onOpenChange={setOpen}>
   <SourcesTrigger count={2} />
   <SourcesContent>
@@ -70,8 +87,8 @@ export default function SourcesPage() {
 </Sources>`}
         >
           <div class="src__bar">
-            <Button onClick={() => setOpen(!open())}>{open() ? "Collapse" : "Expand"}</Button>
-            <span>State: {open() ? "open" : "closed"}</span>
+            <Button size="sm" variant="secondary" onClick={() => setOpen(!open())}>{open() ? "Collapse" : "Expand"}</Button>
+            <span class="src__state">State: {open() ? "open" : "closed"}</span>
           </div>
           <Sources open={open()} onOpenChange={setOpen}>
             <SourcesTrigger count={2} />
@@ -101,11 +118,12 @@ export default function SourcesPage() {
         </ul>
       </Section>
 
-      <Section title="API reference" description="Parts and their props.">
-        <DocTable
-          columns={["Part", "Props", "Description"]}
-          rows={rows.map((r) => [<code>{r[0]}</code>, <code>{r[1]}</code>, r[2]])}
-        />
+      <Section title="API reference">
+        <For each={api}>{(part) => (
+          <SubSection title={part.name} description={part.desc}>
+            <PropsTable rows={part.rows} />
+          </SubSection>
+        )}</For>
       </Section>
     </PageShell>
   );

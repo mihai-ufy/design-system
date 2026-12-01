@@ -1,17 +1,24 @@
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../../../components/Resizable";
 import "./Resizable.css";
 
-const props: PropRow[] = [
-  ["ResizablePanelGroup direction", '"horizontal" | "vertical"', '"horizontal"', "Layout axis of the panels."],
-  ["ResizablePanelGroup onLayout", "(sizes: number[]) => void", "-", "Called with all panel sizes (percent) after each change."],
-  ["ResizablePanel defaultSize", "number", "-", "Initial size in percent. Panels without one share the remainder equally."],
-  ["ResizablePanel minSize", "number", "0", "Minimum size in percent."],
-  ["ResizablePanel maxSize", "number", "100", "Maximum size in percent."],
-  ["ResizableHandle withHandle", "boolean", "false", "Show a visible grip on the divider."],
-  ["ResizableHandle disabled", "boolean", "false", "Prevent resizing and remove it from the tab order."],
-  ["class", "string", "-", "Extra class names (all parts)."],
+const groupProps: PropRow[] = [
+  ["direction", '"horizontal" | "vertical"', '"horizontal"', "Layout axis of the panels."],
+  ["onLayout", "(sizes: number[]) => void", "-", "Called with all panel sizes (percent) after each change."],
+  ["class", "string", "-", "Extra class names."],
+];
+const panelProps: PropRow[] = [
+  ["defaultSize", "number", "-", "Initial size in percent. Panels without one share the remainder equally."],
+  ["minSize", "number", "0", "Minimum size in percent."],
+  ["maxSize", "number", "100", "Maximum size in percent."],
+  ["class", "string", "-", "Extra class names."],
+];
+const handleProps: PropRow[] = [
+  ["withHandle", "boolean", "false", "Show a visible grip on the divider."],
+  ["disabled", "boolean", "false", "Prevent resizing and remove it from the tab order."],
+  ["aria-label", "string", "-", "Describes what the handle resizes."],
+  ["class", "string", "-", "Extra class names."],
 ];
 
 const Cell = (p: { children: string }) => <div class="rsz__cell">{p.children}</div>;
@@ -107,7 +114,9 @@ export default function ResizablePage() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="ResizablePanelGroup"><PropsTable rows={groupProps} label="ResizablePanelGroup props" /></SubSection>
+        <SubSection title="ResizablePanel"><PropsTable rows={panelProps} label="ResizablePanel props" /></SubSection>
+        <SubSection title="ResizableHandle"><PropsTable rows={handleProps} label="ResizableHandle props" /></SubSection>
       </Section>
     </PageShell>
   );

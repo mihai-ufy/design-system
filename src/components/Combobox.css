@@ -1,4 +1,6 @@
-.ds-combobox { position: relative; width: 100%; }
+.ds-combobox { width: 100%; }
+/* The listbox is anchored to the control (not the whole field) so it opens right under the input, above hint/error text. */
+.ds-combobox__anchor { position: relative; }
 .ds-combobox__control { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1); padding: 0 var(--ds-space-3); background: var(--ds-surface);
   color: var(--ds-text); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); transition: border-color var(--ds-duration-fast) var(--ds-ease-standard); }
 .ds-combobox__control:hover:not(.ds-combobox__control--disabled) { border-color: var(--ds-text-muted); }
@@ -11,7 +13,7 @@
   background: var(--ds-bg-alt); color: var(--ds-text); border-radius: var(--ds-radius-sm); font-size: var(--ds-text-xs); line-height: 22px; }
 .ds-combobox__chip-remove { font: inherit; padding: 0 2px; border: 0; background: transparent; color: var(--ds-text-muted); cursor: pointer; border-radius: var(--ds-radius-xs); }
 .ds-combobox__chip-remove:hover:not(:disabled) { color: var(--ds-text); }
-.ds-combobox__list { position: absolute; top: 100%; inset-inline: 0; z-index: 50; margin: var(--ds-space-1) 0 0; padding: var(--ds-space-1); list-style: none;
+.ds-combobox__anchor > .ds-combobox__list { position: absolute; top: 100%; inset-inline: 0; z-index: 50; margin: var(--ds-space-1) 0 0; padding: var(--ds-space-1); list-style: none;
   max-height: 240px; overflow-y: auto; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); box-shadow: var(--ds-shadow-md); }
 .ds-combobox__option { display: flex; justify-content: space-between; gap: var(--ds-space-2); padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-sm); cursor: pointer; }
 .ds-combobox__option[data-active] { background: var(--ds-primary-soft); color: var(--ds-primary); }

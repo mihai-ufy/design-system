@@ -1,0 +1,2 @@
+.sdot__row { display: inline-flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-text-sm); }
+.sdot__tones { column-gap: var(--ds-space-6); }

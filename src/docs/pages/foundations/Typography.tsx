@@ -17,11 +17,11 @@ const sizes = [
 ];
 const weights = [
   ["--ds-weight-regular", "400", "Body text"],
-  ["--ds-weight-medium", "500", "Labels, buttons"],
+  ["--ds-weight-medium", "500", "Labels, buttons (--ds-weight-semibold is an alias)"],
   ["--ds-weight-bold", "700", "General Sans display and headings only"],
 ];
 const leadings = [
-  ["--ds-leading-tight", "1.2", "Large headings"],
+  ["--ds-leading-tight", "1.15", "Large headings"],
   ["--ds-leading-normal", "1.5", "UI text and short copy"],
   ["--ds-leading-relaxed", "1.7", "Long-form reading"],
 ];
@@ -54,21 +54,22 @@ font-family: var(--ds-font-mono);`}
         </Example>
       </Section>
 
-      <Section title="Type scale">
-        <DocTable columns={["Token", "Value", "Preview", "Use"]}>
-          <For each={sizes}>{(s) => (
-            <tr>
-              <td><code>{s[0]}</code></td>
-              <td>{s[1]}</td>
-              <td><div class="ty__sample" style={{ "font-size": `var(${s[0]})` }}>Design systems</div></td>
-              <td>{s[2]}</td>
-            </tr>
+      <Section title="Type scale" description="Ten sizes from an 11px overline to a 72px display headline.">
+        <Example layout="column" align="stretch" label="Type scale" code={`font-size: var(--ds-text-md);`} lang="css">
+          <For each={sizes}>{(s, i) => (
+            <div class="ty__row">
+              <code>{s[0].replace("--ds-text-", "")}</code>
+              <span class={["ty__sample", i() >= 7 && "ty__sample--display"]} style={{ "font-size": `var(${s[0]})` }}>Design systems</span>
+            </div>
           )}</For>
+        </Example>
+        <DocTable columns={["Token", "Value", "Use"]}>
+          <For each={sizes}>{(s) => <tr><td><code>{s[0]}</code></td><td>{s[1]}</td><td>{s[2]}</td></tr>}</For>
         </DocTable>
       </Section>
 
       <Section title="Weights">
-        <Example class="ty__weights" code={`font-weight: var(--ds-weight-medium);`} lang="css">
+        <Example class="ty__weights" minHeight={140} code={`font-weight: var(--ds-weight-medium);`} lang="css">
           <For each={weights}>{(w) => <span style={{ "font-weight": `var(${w[0]})` }}>{w[1]} Aa</span>}</For>
         </Example>
         <DocTable columns={["Token", "Value", "Use for"]}>
@@ -77,7 +78,7 @@ font-family: var(--ds-font-mono);`}
       </Section>
 
       <Section title="Line height" description="Relaxed leading gives long paragraphs room to breathe.">
-        <Example code={`line-height: var(--ds-leading-relaxed);`} lang="css">
+        <Example minHeight={140} code={`line-height: var(--ds-leading-relaxed);`} lang="css">
           <p class="ty__relaxed">
             Relaxed leading gives long paragraphs room to breathe, which helps readers keep their place across
             several lines of text.

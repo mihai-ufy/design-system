@@ -1,7 +1,6 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { DocTable, Example, Section } from "../../kit";
-import "../../../tokens/spacing.css";
 import "./Spacing.css";
 
 const scale = [
@@ -12,7 +11,11 @@ const scale = [
   ["--ds-space-5", "20px", "Roomy control groups"],
   ["--ds-space-6", "24px", "Section padding, page gutters"],
   ["--ds-space-8", "32px", "Separation between sections"],
+  ["--ds-space-10", "40px", "Large gaps inside hero sections"],
   ["--ds-space-12", "48px", "Page-level breathing room"],
+  ["--ds-space-16", "64px", "Space between page bands"],
+  ["--ds-space-20", "80px", "Marketing section padding"],
+  ["--ds-space-24", "96px", "Hero and landing page padding"],
 ];
 
 export default function SpacingPage() {
@@ -22,7 +25,7 @@ export default function SpacingPage() {
       section="Foundations"
       description="Spacing follows a 4px base unit; a small set of steps keeps layouts rhythmic and components related."
     >
-      <Section title="Scale">
+      <Section title="Scale" description="Steps from 4px to 96px; most UI only needs space-1 to space-6.">
         <DocTable columns={["Token", "Value", "Preview", "Typical use"]}>
           <For each={scale}>
             {(row) => (
@@ -39,6 +42,7 @@ export default function SpacingPage() {
 
       <Section title="Gap" description="Use gap on flex and grid containers rather than margins on children.">
         <Example
+          minHeight={160}
           lang="css"
           code={`.group {
   display: flex;
@@ -53,6 +57,7 @@ export default function SpacingPage() {
 
       <Section title="Padding" description={<>Outer padding (<code>--ds-space-6</code>) is larger than inner padding (<code>--ds-space-3</code>).</>}>
         <Example
+          minHeight={160}
           lang="css"
           code={`.outer { padding: var(--ds-space-6); }
 .inner { padding: var(--ds-space-3); }`}

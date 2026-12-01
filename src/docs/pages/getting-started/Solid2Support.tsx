@@ -29,7 +29,11 @@ export interface ButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement>
 
 export function Button(props: ButtonProps) {
   const rest = omit(props, "variant", "class", "children");
-  return <button type="button" {...rest} class={\`ds-btn \${props.class ?? ""}\`}>{props.children}</button>;
+  return (
+    <button type="button" {...rest} class={["ds-btn", \`ds-btn--\${props.variant ?? "primary"}\`, props.class]}>
+      {props.children}
+    </button>
+  );
 }`} />
       </Section>
 
@@ -38,15 +42,15 @@ export function Button(props: ButtonProps) {
         description={<><code>@kobalte/core 2.0.0</code> declares Solid 2 peers and is our headless layer.</>}
       >
         <p>
-          The <code>Switch</code> component wraps Kobalte's Switch and works with our Solid 2 setup. Other
-          Kobalte-backed components (Tabs, Tooltip, Collapse) are planned and not yet implemented.
+          Switch, Checkbox, Tabs, Tooltip, Popover, Menu, Modal, Drawer, Toast and other overlay and menu components wrap
+          Kobalte primitives and run on our Solid 2 setup.
         </p>
         <DocTable
           columns={["Library", "Status"]}
           rows={[
-            ["@kobalte/core 2.0.0", "Ready"],
-            ["@zag-js/solid", <>Only the <code>next</code> tag</>],
-            ["@ark-ui/solid, corvu", "Solid 1 only"],
+            [<><code>@kobalte/core</code> 2.0.0</>, "Ready"],
+            [<code>@zag-js/solid</code>, <>Only the <code>next</code> tag</>],
+            [<><code>@ark-ui/solid</code>, <code>corvu</code></>, "Solid 1 only"],
           ]}
         />
         <p>Peer ranges are not runtime verification, so smoke-test third-party libraries before adopting them.</p>

@@ -12,14 +12,20 @@ const props: PropRow[] = [
 export default function SeparatorPage() {
   return (
     <PageShell title="Separator" section="Components" description="Visually or semantically divides content, horizontally or vertically.">
-      <Example layout="column" align="stretch" class="sep__canvas" code={`<strong>Design System</strong>
+      <Example code={`<strong>Design System</strong>
 <span>Accessible, themeable components.</span>
 <Separator />
-<span>Below the divider.</span>`}>
-        <strong>Design System</strong>
-        <span>Accessible, themeable components.</span>
-        <Separator />
-        <span>Below the divider.</span>
+<div style={{ display: "flex", "align-items": "center", gap: "16px", height: "20px" }}>
+  <span>Blog</span><Separator orientation="vertical" />
+  <span>Docs</span><Separator orientation="vertical" />
+  <span>Source</span>
+</div>`}>
+        <div class="sep__card">
+          <strong>Design System</strong>
+          <span class="sep__muted">Accessible, themeable components.</span>
+          <Separator />
+          <div class="sep__inline"><span>Blog</span><Separator orientation="vertical" /><span>Docs</span><Separator orientation="vertical" /><span>Source</span></div>
+        </div>
       </Example>
 
       <Section title="Usage">
@@ -29,7 +35,7 @@ export default function SeparatorPage() {
       </Section>
 
       <Section title="Vertical" description="Splits inline items such as nav links; it fills the height of a flex row.">
-        <Example code={`<div style={{ display: "flex", gap: "16px", height: "24px" }}>
+        <Example code={`<div style={{ display: "flex", "align-items": "center", gap: "16px", height: "24px" }}>
   <span>Blog</span><Separator orientation="vertical" />
   <span>Docs</span><Separator orientation="vertical" />
   <span>Source</span>
@@ -43,7 +49,7 @@ export default function SeparatorPage() {
       </Section>
 
       <Section title="Semantic" description={<>Set <code>decorative={"{false}"}</code> when the division matters to non-visual users.</>}>
-        <Example layout="column" align="stretch" class="sep__canvas" code={`<span>Section one</span>
+        <Example layout="column" class="sep__canvas" code={`<span>Section one</span>
 <Separator decorative={false} aria-label="End of section one" />
 <span>Section two</span>`}>
           <span>Section one</span>

@@ -6,7 +6,8 @@ import { ToggleGroup } from "../../../components/ToggleGroup";
 const props: PropRow[] = [
   ["items", "{ value, label, disabled?, aria-label? }[]", "-", "The toggle buttons."],
   ["type", '"single" | "multiple"', '"single"', "One pressed item at a time, or any number."],
-  ["value / defaultValue", "string | string[]", "-", "Controlled / initial pressed value (array when multiple)."],
+  ["value", "string | string[]", "-", "Pressed value (controlled); an array when multiple."],
+  ["defaultValue", "string | string[]", "-", "Initial pressed value when uncontrolled."],
   ["onChange", "(value) => void", "-", "string (undefined when cleared) for single, string[] for multiple."],
   ["variant", '"default" | "outline"', '"default"', "Outline adds borders."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Button height."],
@@ -49,7 +50,7 @@ export default function ToggleGroupPage() {
 <ToggleGroup items={items} value={value()} onChange={setValue} aria-label="Alignment" />`} />
       </Section>
 
-      <Section title="Single" description="One pressed item at a time; onChange receives undefined when cleared.">
+      <Section title="Single" description={<>One pressed item at a time; <code>onChange</code> receives <code>undefined</code> when cleared.</>}>
         <Example code={`const [al, setAl] = createSignal<string | undefined>("left");
 
 <ToggleGroup items={align} value={al()} onChange={setAl} aria-label="Alignment" />`}>
@@ -58,7 +59,7 @@ export default function ToggleGroupPage() {
         </Example>
       </Section>
 
-      <Section title="Multiple" description="Any number of items can be pressed; value is an array.">
+      <Section title="Multiple" description={<>Any number of items can be pressed; <code>value</code> is an array.</>}>
         <Example code={`const [fmt, setFmt] = createSignal<string[]>(["bold"]);
 
 <ToggleGroup type="multiple" items={text} value={fmt()} onChange={setFmt}

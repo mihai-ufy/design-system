@@ -48,7 +48,7 @@ export default function InputOtpPage() {
       </Section>
 
       <Section title="Alphanumeric, invalid and disabled" description={<>Use <code>type="text"</code> to accept letters as well as digits.</>}>
-        <Example code={`<InputOtp length={5} type="text" defaultValue="A1B" />
+        <Example layout="column" code={`<InputOtp length={5} type="text" defaultValue="A1B" />
 <InputOtp length={4} invalid defaultValue="12" />
 <InputOtp length={4} disabled defaultValue="1234" />`}>
           <InputOtp length={5} type="text" defaultValue="A1B" />
@@ -69,7 +69,7 @@ export default function InputOtpPage() {
           <li>Slots are wrapped in <code>role="group"</code> with an <code>aria-label</code>; each slot is labelled "Digit n of N" ("Character n of N" for <code>type="text"</code>).</li>
           <li>The group is a single Tab stop: only the slot where the next character goes is in the tab order.</li>
           <li>Tapping or clicking a slot past the first empty one moves focus to the first empty one, so the code never has gaps.</li>
-          <li>The first slot has <code>autocomplete="one-time-code"</code> and <code>inputmode="numeric"</code> for OS code suggestions; the whole code can be autofilled into it.</li>
+          <li>The first slot has <code>autocomplete="one-time-code"</code> and <code>inputmode="numeric"</code> (<code>"text"</code> for <code>type="text"</code>) for OS code suggestions; the whole code can be autofilled into it.</li>
           <li>Autocorrect, autocapitalize and spellcheck are off so phone keyboards do not alter the code.</li>
           <li>Arrow keys move between filled slots; Backspace clears and steps back, including on Android keyboards.</li>
           <li>Slots shrink on narrow screens but stay at least 28px wide and 48px tall, above the 24px minimum target size.</li>

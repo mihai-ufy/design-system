@@ -10,23 +10,23 @@ const props: PropRow[] = [
 ];
 
 const links = (names: string[]) => (
-  <ul class="navm__links">{names.map((n) => <li><a href="#">{n}</a></li>)}</ul>
+  <ul class="navm__links">{names.map((n) => <li><a href="#/components/navigation-menu">{n}</a></li>)}</ul>
 );
 
 export default function NavigationMenuPage() {
   return (
-    <PageShell title="Navigation Menu" section="Components" description="A collection of links and disclosure panels for site navigation.">
+    <PageShell title="Navigation menu" section="Components" description="A collection of links and disclosure panels for site navigation.">
       <Example align="stretch" minHeight={260} class="navm" code={`<NavigationMenu aria-label="Example" items={[
-  { value: "home", label: "Home", href: "#", active: true },
+  { value: "home", label: "Home", href: "/", active: true },
   { value: "components", label: "Components", content: <Links /> },
   { value: "guides", label: "Guides", content: <Links /> },
-  { value: "docs", label: "Docs", href: "#" },
+  { value: "docs", label: "Docs", href: "/docs" },
 ]} />`}>
         <NavigationMenu aria-label="Example" items={[
-          { value: "home", label: "Home", href: "#", active: true },
+          { value: "home", label: "Home", href: "#/components/navigation-menu", active: true },
           { value: "components", label: "Components", content: links(["Button", "Card", "Dialog"]) },
           { value: "guides", label: "Guides", content: links(["Getting started", "Theming"]) },
-          { value: "docs", label: "Docs", href: "#" },
+          { value: "docs", label: "Docs", href: "#/getting-started/introduction" },
         ]} />
       </Example>
 
@@ -48,7 +48,7 @@ export default function NavigationMenuPage() {
   { value: "b", label: "Unavailable", content: "Hidden", disabled: true },
 ]} />`}>
           <NavigationMenu aria-label="With disabled" items={[
-            { value: "a", label: "Available", href: "#" },
+            { value: "a", label: "Available", href: "#/components/navigation-menu" },
             { value: "b", label: "Unavailable", content: "Hidden", disabled: true },
           ]} />
         </Example>

@@ -1,4 +1,4 @@
-.sp-bar { display: block; height: var(--ds-space-3); background: var(--ds-primary); border-radius: var(--ds-radius-sm); }
+.sp-bar { display: block; height: 8px; background: var(--ds-primary); border-radius: var(--ds-radius-xs); }
 .sp-gap { display: flex; align-items: center; gap: var(--ds-space-4); }
 .sp-box { background: var(--ds-primary-soft); color: var(--ds-primary); border-radius: var(--ds-radius-sm);
   padding: var(--ds-space-2) var(--ds-space-4); font-size: var(--ds-text-sm); }

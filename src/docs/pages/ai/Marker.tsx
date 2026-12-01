@@ -1,13 +1,20 @@
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Marker, MarkerIcon, MarkerContent } from "../../../components/ai/Marker";
 
-const props: PropRow[] = [
-  ["Marker: variant", '"default" | "border" | "separator"', '"default"', "Inline note, note with bottom rule, or centered label between rules."],
-  ["Marker: role", "string", "-", 'Forwarded. Use role="status" for live progress markers.'],
-  ["Marker: class", "string", "-", "Extra class names."],
-  ["MarkerIcon", "children", "-", "Decorative icon slot, aria-hidden."],
-  ["MarkerContent: shimmer", "boolean", "false", "Animates the text for streaming/in-progress (static under reduced motion)."],
+const markerProps: PropRow[] = [
+  ["variant", '"default" | "border" | "separator"', '"default"', "Inline note, note with bottom rule, or centred label between rules."],
+  ["role", "string", "-", 'Forwarded. Use role="status" for live progress markers.'],
+  ["class", "string", "-", "Extra class names. Other div attributes are forwarded."],
+];
+
+const iconProps: PropRow[] = [
+  ["children", "JSX.Element", "-", "Decorative icon (aria-hidden), sized to 14px."],
+];
+
+const contentProps: PropRow[] = [
+  ["shimmer", "boolean", "false", "Animates the text for streaming/in-progress (static under reduced motion)."],
+  ["children", "JSX.Element", "-", "The marker text."],
 ];
 
 const Dot = () => (
@@ -16,9 +23,19 @@ const Dot = () => (
 
 export default function MarkerPage() {
   return (
-    <PageShell title="Marker" section="AI" description="Adds inline status updates, system notes and labeled dividers to a conversation timeline.">
-      <Example align="stretch" layout="column" code={`<Marker variant="separator"><MarkerContent>Today</MarkerContent></Marker>`}>
+    <PageShell title="Marker" section="AI Elements" description="Adds inline status updates, system notes and labeled dividers to a conversation timeline.">
+      <Example align="stretch" layout="column" code={`<Marker variant="separator"><MarkerContent>Today</MarkerContent></Marker>
+<Marker>
+  <MarkerIcon><ClockIcon /></MarkerIcon>
+  <MarkerContent>Conversation resumed</MarkerContent>
+</Marker>
+<Marker role="status">
+  <MarkerIcon><ClockIcon /></MarkerIcon>
+  <MarkerContent shimmer>Searching the web</MarkerContent>
+</Marker>`}>
         <Marker variant="separator"><MarkerContent>Today</MarkerContent></Marker>
+        <Marker><MarkerIcon><Dot /></MarkerIcon><MarkerContent>Conversation resumed</MarkerContent></Marker>
+        <Marker role="status"><MarkerIcon><Dot /></MarkerIcon><MarkerContent shimmer>Searching the web</MarkerContent></Marker>
       </Example>
 
       <Section title="Usage">
@@ -39,8 +56,13 @@ export default function MarkerPage() {
       </Section>
 
       <Section title="Default and border" description="An inline note, optionally with a bottom rule.">
-        <Example align="stretch" layout="column" code={`<Marker><MarkerIcon><ClockIcon /></MarkerIcon><MarkerContent>Conversation resumed</MarkerContent></Marker>
-<Marker variant="border"><MarkerContent>Model switched to Sonnet</MarkerContent></Marker>`}>
+        <Example align="stretch" layout="column" code={`<Marker>
+  <MarkerIcon><ClockIcon /></MarkerIcon>
+  <MarkerContent>Conversation resumed</MarkerContent>
+</Marker>
+<Marker variant="border">
+  <MarkerContent>Model switched to Sonnet</MarkerContent>
+</Marker>`}>
           <Marker><MarkerIcon><Dot /></MarkerIcon><MarkerContent>Conversation resumed</MarkerContent></Marker>
           <Marker variant="border"><MarkerContent>Model switched to Sonnet</MarkerContent></Marker>
         </Example>
@@ -71,7 +93,9 @@ export default function MarkerPage() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="Marker"><PropsTable rows={markerProps} /></SubSection>
+        <SubSection title="MarkerIcon"><PropsTable rows={iconProps} /></SubSection>
+        <SubSection title="MarkerContent"><PropsTable rows={contentProps} /></SubSection>
       </Section>
     </PageShell>
   );

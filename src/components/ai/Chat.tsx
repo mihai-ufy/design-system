@@ -120,7 +120,8 @@ export interface ChatInputProps {
 export function ChatInput(props: ChatInputProps) {
   let ta!: HTMLTextAreaElement;
   const [text, setText] = createSignal("");
-  const fit = () => { ta.style.height = "auto"; ta.style.height = `${Math.min(ta.scrollHeight, 160)}px`; };
+  // border-box sizing: add the borders back so the last line isn't clipped.
+  const fit = () => { ta.style.height = "auto"; ta.style.height = `${Math.min(ta.scrollHeight + ta.offsetHeight - ta.clientHeight, 160)}px`; };
   const send = () => {
     const v = text().trim();
     if (!v || props.busy) return;

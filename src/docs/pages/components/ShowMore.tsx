@@ -1,6 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { ShowMore } from "../../../components/ShowMore";
+import "./ShowMore.css";
 
 const props: PropRow[] = [
   ["collapsedHeight", "number", "80", "Collapsed height in px."],
@@ -14,8 +15,8 @@ const props: PropRow[] = [
 
 export default function ShowMorePage() {
   return (
-    <PageShell title="ShowMore" section="Components" description="Clamps long content and lets users expand it.">
-      <Example align="stretch" code={`<ShowMore>
+    <PageShell title="Show more" section="Components" description="Clamps long content and lets users expand it.">
+      <Example align="stretch" class="shm__canvas" code={`<ShowMore>
   <p>Design systems keep interfaces consistent. …</p>
   <p>Each component documents props, usage and accessibility. …</p>
   <p>Extra paragraph that is hidden until the content is expanded.</p>
@@ -31,6 +32,16 @@ export default function ShowMorePage() {
         <Code code={`import { ShowMore } from "design-system";
 
 <ShowMore collapsedHeight={80} moreLabel="Read more">…</ShowMore>`} />
+      </Section>
+
+      <Section title="Height and labels" description={<>Set the clamp with <code>collapsedHeight</code> and the toggle text with <code>moreLabel</code> and <code>lessLabel</code>.</>}>
+        <Example align="stretch" class="shm__canvas" code={`<ShowMore collapsedHeight={48} moreLabel="Read more" lessLabel="Read less">
+  <p>Release notes: faster builds, a new Sidebar, …</p>
+</ShowMore>`}>
+          <ShowMore collapsedHeight={48} moreLabel="Read more" lessLabel="Read less">
+            <p>Release notes: faster builds, a new Sidebar with an icon rail, keyboard-resizable panels, and a refreshed docs site with copyable examples on every page. Popovers and menus now follow the text direction.</p>
+          </ShowMore>
+        </Example>
       </Section>
 
       <Section title="Guidelines">

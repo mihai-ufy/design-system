@@ -33,9 +33,9 @@ export default function TextPage() {
 <Text size="sm">Small</Text>
 <Text size="md">Medium</Text>
 <Text size="lg">Large</Text>
-<Text size="xl" weight="semibold" as="h3">Extra large</Text>`}>
+<Text size="xl">Extra large</Text>`}>
           <Stack gap={1}>
-            <Text size="xs">Extra small</Text><Text size="sm">Small</Text><Text size="md">Medium</Text><Text size="lg">Large</Text><Text size="xl" weight="semibold" as="h3">Extra large</Text>
+            <Text size="xs">Extra small</Text><Text size="sm">Small</Text><Text size="md">Medium</Text><Text size="lg">Large</Text><Text size="xl">Extra large</Text>
           </Stack>
         </Example>
       </Section>
@@ -46,18 +46,16 @@ export default function TextPage() {
 <Text as="span" color="primary">Primary</Text>
 <Text as="span" color="danger">Danger</Text>
 <Text as="span" color="success">Success</Text>`}>
-          <Stack direction="row" gap={4} wrap>
-            <Text as="span">Default</Text><Text as="span" color="muted">Muted</Text><Text as="span" color="primary">Primary</Text><Text as="span" color="danger">Danger</Text><Text as="span" color="success">Success</Text>
-          </Stack>
+          <Text as="span">Default</Text><Text as="span" color="muted">Muted</Text><Text as="span" color="primary">Primary</Text><Text as="span" color="danger">Danger</Text><Text as="span" color="success">Success</Text>
         </Example>
       </Section>
 
       <Section title="Truncate and mono" description="Cut long text to one line, or switch to a monospace font.">
         <Example layout="column" code={`<div style={{ width: "220px" }}>
-  <Text truncate>This long sentence is cut off with an ellipsis.</Text>
+  <Text truncate title="This long sentence is cut off with an ellipsis.">This long sentence is cut off with an ellipsis.</Text>
 </div>
 <Text mono size="sm">const x = 1;</Text>`}>
-          <div style={{ width: "220px" }}><Text truncate>This long sentence is cut off with an ellipsis.</Text></div>
+          <div style={{ width: "220px" }}><Text truncate title="This long sentence is cut off with an ellipsis.">This long sentence is cut off with an ellipsis.</Text></div>
           <Text mono size="sm">const x = 1;</Text>
         </Example>
       </Section>

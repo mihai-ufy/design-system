@@ -5,9 +5,11 @@ import { Textarea } from "../../../components/Textarea";
 import "./Textarea.css";
 
 const props: PropRow[] = [
-  ["label", "string", "required", "Visible label and accessible name."],
-  ["hint / error", "string", "-", "Helper text; error also marks the field invalid."],
-  ["value / defaultValue", "string", "-", "Controlled / initial text."],
+  ["label", "string", "-", "Required. Visible label and accessible name."],
+  ["hint", "string", "-", "Helper text below the field."],
+  ["error", "string", "-", "Error message; marks the field invalid and replaces the hint."],
+  ["value", "string", "-", "Text (controlled)."],
+  ["defaultValue", "string", '""', "Initial text when uncontrolled."],
   ["resize", '"none" | "vertical" | "both"', '"vertical"', "User resize handle."],
   ["autoResize", "boolean", "false", "Grow with content."],
   ["maxLength", "number", "-", "Native limit plus a live counter."],
@@ -19,11 +21,11 @@ export default function TextareaPage() {
   const [text, setText] = createSignal("");
   return (
     <PageShell title="Textarea" section="Components" description="Collects multi-line text such as comments and descriptions, sharing its label, hint and error styling with TextField.">
-      <Example code={`const [text, setText] = createSignal("");
+      <Example class="tap__hero" code={`const [text, setText] = createSignal("");
 
-<Textarea label="Comment" placeholder="Write something..." value={text()} onChange={setText}
+<Textarea label="Comment" placeholder="Write something…" value={text()} onChange={setText}
   hint={\`\${text().length} characters\`} />`}>
-        <Textarea label="Comment" placeholder="Write something..." hint={`${text().length} characters`} value={text()} onChange={setText} />
+        <Textarea label="Comment" placeholder="Write something…" hint={`${text().length} characters`} value={text()} onChange={setText} />
       </Example>
 
       <Section title="Usage">
@@ -32,7 +34,7 @@ export default function TextareaPage() {
 <Textarea label="Message" rows={4} />`} />
       </Section>
 
-      <Section title="Counter and auto-resize" description="maxLength adds a live counter; autoResize grows the field with its content.">
+      <Section title="Counter and auto-resize" description={<><code>maxLength</code> adds a live counter; <code>autoResize</code> grows the field with its content.</>}>
         <Example class="tap__demo" align="stretch" code={`<Textarea label="Bio" maxLength={120} hint="Keep it short." />
 <Textarea label="Notes" autoResize rows={1} placeholder="Grows as you type" />`}>
           <Textarea label="Bio" maxLength={120} hint="Keep it short." />
@@ -42,9 +44,9 @@ export default function TextareaPage() {
 
       <Section title="Error and disabled">
         <Example class="tap__demo" align="stretch" code={`<Textarea label="Message" error="Message is required." />
-<Textarea label="Locked" disabled defaultValue="Read only for now" />`}>
+<Textarea label="Locked" disabled defaultValue="Comments are closed for this thread." />`}>
           <Textarea label="Message" error="Message is required." />
-          <Textarea label="Locked" disabled defaultValue="Read only for now" />
+          <Textarea label="Locked" disabled defaultValue="Comments are closed for this thread." />
         </Example>
       </Section>
 

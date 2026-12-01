@@ -12,7 +12,7 @@ const props: PropRow[] = [
 export default function RelativeTimeCardPage() {
   const ago = (ms: number) => new Date(Date.now() - ms);
   return (
-    <PageShell title="RelativeTimeCard" section="Components" description="Shows a friendly relative time and reveals the exact date on hover or focus.">
+    <PageShell title="Relative time card" section="Components" description="Shows a friendly relative time and reveals the exact date on hover or focus.">
       <Example minHeight={160} code={`<RelativeTimeCard date={new Date(Date.now() - 5 * 60e3)} />
 <RelativeTimeCard date={new Date(Date.now() - 3 * 3600e3)} />
 <RelativeTimeCard date={new Date(Date.now() - 40 * 86400e3)} />
@@ -27,6 +27,16 @@ export default function RelativeTimeCardPage() {
         <Code code={`import { RelativeTimeCard } from "design-system";
 
 <RelativeTimeCard date={comment.createdAt} />`} />
+      </Section>
+
+      <Section title="Locale" description={<>Pass a BCP 47 <code>locale</code> to format the text and the exact date in another language.</>}>
+        <Example minHeight={160} code={`<RelativeTimeCard date={date} locale="fr" />
+<RelativeTimeCard date={date} locale="de" />
+<RelativeTimeCard date={date} locale="ja" />`}>
+          <RelativeTimeCard date={ago(3 * 86400e3)} locale="fr" />
+          <RelativeTimeCard date={ago(3 * 86400e3)} locale="de" />
+          <RelativeTimeCard date={ago(3 * 86400e3)} locale="ja" />
+        </Example>
       </Section>
 
       <Section title="Guidelines">

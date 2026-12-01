@@ -1,6 +1,7 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { DocTable, Example, Section } from "../../kit";
+import { Button } from "../../../components/Button";
 import "./Motion.css";
 
 const durations = [
@@ -10,10 +11,10 @@ const durations = [
   ["--ds-duration-slow", "400ms", "Modals, page-level transitions"],
 ];
 const eases = [
-  ["--ds-ease-standard", "Elements moving between two on-screen states"],
-  ["--ds-ease-enter", "Elements entering: fast start, soft landing"],
-  ["--ds-ease-exit", "Elements leaving: gentle start, quick finish"],
-  ["--ds-ease-linear", "Progress bars and spinners only"],
+  ["--ds-ease-standard", "cubic-bezier(0.2, 0, 0, 1)", "Elements moving between two on-screen states"],
+  ["--ds-ease-enter", "cubic-bezier(0, 0, 0, 1)", "Elements entering: fast start, soft landing"],
+  ["--ds-ease-exit", "cubic-bezier(0.3, 0, 1, 1)", "Elements leaving: gentle start, quick finish"],
+  ["--ds-ease-linear", "linear", "Progress bars and spinners only"],
 ];
 
 export default function MotionPage() {
@@ -41,8 +42,8 @@ export default function MotionPage() {
       </Section>
 
       <Section title="Easing">
-        <DocTable columns={["Token", "Use for"]}>
-          <For each={eases}>{(e) => <tr><td><code>{e[0]}</code></td><td>{e[1]}</td></tr>}</For>
+        <DocTable columns={["Token", "Value", "Use for"]}>
+          <For each={eases}>{(e) => <tr><td><code>{e[0]}</code></td><td><code>{e[1]}</code></td><td>{e[2]}</td></tr>}</For>
         </DocTable>
       </Section>
 
@@ -62,7 +63,7 @@ export default function MotionPage() {
           lang="css"
         >
           <div ref={demo} style={{ "--ds-travel": `${travel()}px` }}>
-            <button class="motion__btn" type="button" onClick={play}>Play</button>
+            <Button class="motion__btn" size="sm" onClick={play}>{on() ? "Reset" : "Play"}</Button>
             <For each={durations}>{(d) => (
               <div class="motion__row">
                 <span>{d[0].replace("--ds-", "")}</span>

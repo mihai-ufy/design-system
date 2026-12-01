@@ -2,6 +2,7 @@ import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Radio } from "../../../components/Radio";
+import "./Radio.css";
 
 const plans = [
   { value: "free", label: "Free" },
@@ -30,7 +31,13 @@ export default function RadioPage() {
     <PageShell title="Radio" section="Components" description="Lets people choose exactly one option from a short list; options are native radio inputs, so they post with forms.">
       <Example code={`const [plan, setPlan] = createSignal("pro");
 
-<Radio label="Plan" options={plans} value={plan()} onChange={setPlan} hint={\`Selected: \${plan()}\`} />`}>
+<Radio
+  label="Plan"
+  options={plans}
+  value={plan()}
+  onChange={setPlan}
+  hint={\`Selected: \${plan()}\`}
+/>`}>
         <Radio label="Plan" options={plans} value={plan()} onChange={setPlan} hint={`Selected: ${plan()}`} />
       </Example>
 
@@ -45,7 +52,7 @@ const plans = [
 <Radio label="Plan" options={plans} defaultValue="free" />`} />
       </Section>
 
-      <Section title="Horizontal and small" description="Use orientation and size for compact choices.">
+      <Section title="Horizontal and small" description={<>Use <code>orientation</code> and <code>size</code> for compact choices.</>}>
         <Example code={`<Radio label="Density" size="sm" orientation="horizontal" defaultValue="a"
   options={[
     { value: "a", label: "Compact" },
@@ -57,8 +64,8 @@ const plans = [
         </Example>
       </Section>
 
-      <Section title="Error and disabled" description="error marks the group invalid; disabled applies to every option.">
-        <Example code={`<Radio label="Required choice" error="Choose one option." options={plans} />
+      <Section title="Error and disabled" description={<><code>error</code> marks the group invalid; <code>disabled</code> applies to every option.</>}>
+        <Example class="rad__row" code={`<Radio label="Required choice" error="Choose one option." options={plans} />
 <Radio label="Locked" disabled defaultValue="free" options={plans} />`}>
           <Radio label="Required choice" error="Choose one option." options={plans} />
           <Radio label="Locked" disabled defaultValue="free" options={plans} />

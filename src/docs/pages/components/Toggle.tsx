@@ -4,7 +4,8 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Toggle } from "../../../components/Toggle";
 
 const props: PropRow[] = [
-  ["pressed / defaultPressed", "boolean", "false", "Controlled / initial state."],
+  ["pressed", "boolean", "-", "Pressed state (controlled)."],
+  ["defaultPressed", "boolean", "false", "Initial state when uncontrolled."],
   ["variant", '"default" | "outline"', '"default"', "Outline adds a border."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Button height."],
   ["disabled", "boolean", "false", "Prevents interaction."],

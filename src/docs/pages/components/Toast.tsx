@@ -6,7 +6,7 @@ import { Toaster, toast } from "../../../components/Toast";
 const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Short headline of the message."],
   ["description", "JSX.Element", "-", "Supporting detail."],
-  ["type", '"default" | "success" | "error" | "info"', '"default"', "Sets the accent color."],
+  ["type", '"default" | "success" | "error" | "info" | "warning"', '"default"', "Sets the accent color."],
   ["action", "string", "-", "Label of an optional action button."],
   ["onAction", "() => void", "-", "Called when the action is clicked; the toast then dismisses."],
   ["duration", "number", "5000", "Milliseconds before auto-dismiss."],
@@ -35,21 +35,23 @@ toast.dismiss(id);`} />
       </Section>
 
       <Section title="Types" description="Shorthand helpers set the accent color; a plain string is a title.">
-        <Example code={`<Button onClick={() => toast.success("Deployment ready")}>Success</Button>
-<Button onClick={() => toast.error({ title: "Build failed", description: "Check the logs for details." })}>Error</Button>
-<Button onClick={() => toast.info("A new version is available")}>Info</Button>`}>
+        <Example code={`<Button variant="secondary" onClick={() => toast.success("Deployment ready")}>Success</Button>
+<Button variant="secondary" onClick={() => toast.error({ title: "Build failed", description: "Check the logs for details." })}>Error</Button>
+<Button variant="secondary" onClick={() => toast.warning("Usage is at 90% of your plan")}>Warning</Button>
+<Button variant="secondary" onClick={() => toast.info("A new version is available")}>Info</Button>`}>
           <Button variant="secondary" onClick={() => toast.success("Deployment ready")}>Success</Button>
           <Button variant="secondary" onClick={() => toast.error({ title: "Build failed", description: "Check the logs for details." })}>Error</Button>
+          <Button variant="secondary" onClick={() => toast.warning("Usage is at 90% of your plan")}>Warning</Button>
           <Button variant="secondary" onClick={() => toast.info("A new version is available")}>Info</Button>
         </Example>
       </Section>
 
       <Section title="With action" description="Offer a single follow-up such as Undo.">
-        <Example code={`toast.show({
+        <Example code={`<Button variant="secondary" onClick={() => toast.show({
   title: "Message archived",
   action: "Undo",
   onAction: () => toast.success("Restored"),
-});`}>
+})}>Show with action</Button>`}>
           <Button variant="secondary" onClick={() => toast.show({ title: "Message archived", action: "Undo", onAction: () => toast.success("Restored") })}>Show with action</Button>
         </Example>
       </Section>
@@ -70,7 +72,7 @@ toast.dismiss(id);`} />
         </ul>
       </Section>
 
-      <Section title="API reference" description={<>Options passed to <code>toast.show</code>, <code>toast.success</code>, <code>toast.error</code> and <code>toast.info</code>.</>}>
+      <Section title="API reference" description={<>Options passed to <code>toast.show</code>, <code>toast.success</code>, <code>toast.error</code>, <code>toast.warning</code> and <code>toast.info</code>.</>}>
         <PropsTable rows={props} />
       </Section>
     </PageShell>

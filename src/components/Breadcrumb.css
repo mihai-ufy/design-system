@@ -1,4 +1,5 @@
 .ds-breadcrumb { font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
+.ds-breadcrumb .ds-breadcrumb__list > li { margin: 0; }
 .ds-breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; }
 .ds-breadcrumb__item { display: inline-flex; align-items: center; gap: var(--ds-space-1); }
 .ds-breadcrumb__link { color: inherit; text-decoration: none; border-radius: var(--ds-radius-sm); transition: color 120ms; }

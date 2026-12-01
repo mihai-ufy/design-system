@@ -1,6 +1,6 @@
 import { For, createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell } from "../../../components/Table";
 import { TablePagination } from "../../../components/TablePagination";
 import type { TableProps } from "../../../components/Table";
@@ -44,7 +44,7 @@ const invoices = [
   ["INV003", "Unpaid", "Bank transfer", 350],
   ["INV004", "Paid", "Credit card", 450],
 ] as const;
-const usd = (n: number) => `$${n.toFixed(2)}`;
+const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
 function FooterDemo() {
   return (
@@ -122,7 +122,10 @@ const props: PropRow[] = [
   ["hoverable", "boolean", "false", "Highlight the row under the pointer."],
   ["caption", "JSX.Element", "-", "Visible caption rendered below the table."],
   ["aria-label", "string", '"Scrollable table"', "Accessible name for the scroll region."],
-  ["TableCell / TableHeaderCell align", '"start" | "center" | "end"', '"start"', "Text alignment; use end for numbers."],
+];
+
+const cellProps: PropRow[] = [
+  ["align", '"start" | "center" | "end"', '"start"', "Text alignment; use end for numbers."],
 ];
 
 const tableCode = (attrs = "") => `<Table aria-label="Deployments"${attrs}>
@@ -238,7 +241,12 @@ const rows = () => items.slice((page() - 1) * size(), page() * size());
       </Section>
 
       <Section title="API reference" description={<>Parts: <code>TableHead</code>, <code>TableBody</code>, <code>TableFooter</code>, <code>TableRow</code>, <code>TableCell</code>, <code>TableHeaderCell</code>.</>}>
-        <PropsTable rows={props} />
+        <SubSection title="Table" description="Also accepts every native table attribute.">
+          <PropsTable rows={props} />
+        </SubSection>
+        <SubSection title="TableCell, TableHeaderCell" description="Also accept every native td / th attribute.">
+          <PropsTable rows={cellProps} />
+        </SubSection>
       </Section>
     </PageShell>
   );

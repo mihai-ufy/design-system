@@ -8,7 +8,7 @@ const props: PropRow[] = [
   ["tone", '"primary" | "success" | "danger"', '"primary"', "Arc color."],
   ["size", '"sm" | "md" | "lg"', '"md"', "40px, 64px or 96px."],
   ["label", "string", '"Gauge"', "Accessible name."],
-  ["showValue", "boolean", "true", "Show the value in the center."],
+  ["showValue", "boolean", "true", "Show the percentage of max in the center."],
 ];
 
 export default function GaugePage() {
@@ -32,7 +32,7 @@ export default function GaugePage() {
         </Example>
       </Section>
 
-      <Section title="Sizes">
+      <Section title="Sizes" description="40px, 64px or 96px; the number scales with the ring.">
         <Example code={`<Gauge size="sm" value={50} />
 <Gauge size="md" value={50} />
 <Gauge size="lg" value={50} />`}>

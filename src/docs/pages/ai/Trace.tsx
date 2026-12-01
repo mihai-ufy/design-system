@@ -16,7 +16,7 @@ const props: PropRow[] = [
   ["TraceTitle", "children", "-", "One line; truncates."],
   ["TraceDescription", "children", "-", "Secondary text such as a count or duration. Does not truncate."],
   ["TraceLink: href / target", "string", "-", 'Anchor wrapping a TraceLine. target="_blank" adds an arrow and "(opens in a new tab)" for screen readers.'],
-  ["TraceCollapsible: open / defaultOpen", "boolean", "defaultOpen = false", "Controlled or initial expanded state."],
+  ["TraceCollapsible: open / defaultOpen", "boolean", "false", "Controlled or initial expanded state."],
   ["TraceCollapsible: onOpenChange", "(open: boolean) => void", "-", "Called when the user toggles the row."],
   ["TraceCollapsibleTrigger", "children", "-", "Toggle button wrapping a TraceLine; adds a chevron."],
   ["TraceCollapsibleContent: keepMounted", "boolean", "false", "Keep detail mounted while closed to preserve nested state."],
@@ -42,7 +42,7 @@ function Live() {
   };
   return (
     <>
-      <div class="trc__row"><Button size="sm" onClick={start}>{running() ? "Restart" : "Run command"}</Button></div>
+      <div class="trc__row"><Button size="sm" variant="secondary" onClick={start}>{running() ? "Restart" : "Run command"}</Button></div>
       <Trace>
         <TraceCollapsible open={open() ?? running()} onOpenChange={setOpen}>
           <TraceCollapsibleTrigger>
@@ -98,7 +98,7 @@ export default function TracePage() {
 </Trace>`} />
       </Section>
 
-      <Section title="Expandable" description="Wrap a line in TraceCollapsibleTrigger to reveal details.">
+      <Section title="Expandable" description={<>Wrap a line in <code>TraceCollapsibleTrigger</code> to reveal details.</>}>
         <Example align="stretch" class="trc__demo" code={`<Trace>
   <TraceCollapsible>
     <TraceCollapsibleTrigger>
@@ -118,7 +118,7 @@ export default function TracePage() {
         </Example>
       </Section>
 
-      <Section title="Nested" description="Collapsibles can contain lines and further collapsibles; keepMounted preserves nested state.">
+      <Section title="Nested" description={<>Collapsibles can contain lines and further collapsibles; <code>keepMounted</code> preserves nested state.</>}>
         <Example align="stretch" class="trc__demo" code={`<Trace>
   <TraceCollapsible defaultOpen>
     <TraceCollapsibleTrigger>
@@ -152,7 +152,7 @@ export default function TracePage() {
         </Example>
       </Section>
 
-      <Section title="Links" description="TraceLink wraps a line in an anchor; external links get an arrow.">
+      <Section title="Links" description={<><code>TraceLink</code> wraps a line in an anchor; external links get an arrow.</>}>
         <Example align="stretch" class="trc__demo" code={`<Trace>
   <TraceLink href="#/ai/trace"><TraceLine>…</TraceLine></TraceLink>
   <TraceLink href="https://ui.shadcn.com/docs/components/base/trace" target="_blank">
@@ -191,7 +191,7 @@ export default function TracePage() {
         </Example>
       </Section>
 
-      <Section title="Popover" description="Open details in a Popover using the ds-trace__trigger class.">
+      <Section title="Popover" description={<>Open details in a Popover; give its trigger the <code>ds-trace__trigger</code> class.</>}>
         <Example align="stretch" minHeight={280} class="trc__demo" code={`<Trace>
   <Popover triggerClass="ds-trace__trigger" title="Edited src/config.ts" trigger={
     <TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceDescription>+4 -1</TraceDescription></TraceLine>

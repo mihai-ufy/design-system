@@ -2,11 +2,11 @@ import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { SplitButton } from "../../../components/SplitButton";
 
-const items = [{ label: "Publish and share" }, { label: "Schedule..." }, { type: "separator" as const }, { label: "Save as draft" }];
+const items = [{ label: "Publish and share" }, { label: "Schedule…" }, { type: "separator" as const }, { label: "Save as draft" }];
 
 const itemsCode = `const items = [
   { label: "Publish and share" },
-  { label: "Schedule..." },
+  { label: "Schedule…" },
   { type: "separator" },
   { label: "Save as draft" },
 ];`;

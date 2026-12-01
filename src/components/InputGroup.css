@@ -14,6 +14,10 @@
 .ds-input-group__control::placeholder { color: var(--ds-text-muted); }
 .ds-input-group__control:disabled { cursor: not-allowed; }
 .ds-input-group__textarea { resize: vertical; min-height: 64px; flex-basis: 100%; }
+/* With a textarea, addons become full-width rows above (start) or below (end) the text. */
+.ds-input-group:has(textarea) > .ds-input-group__addon { box-sizing: border-box; flex-basis: 100%; padding: var(--ds-space-2) var(--ds-space-3); }
+.ds-input-group:has(textarea) > .ds-input-group__addon--start { padding-block-end: 0; }
+.ds-input-group:has(textarea) > .ds-input-group__addon--end { padding-block-start: 0; justify-content: flex-end; }
 
 .ds-input-group__addon { display: flex; align-items: center; gap: var(--ds-space-2); flex: none;
   padding-inline: var(--ds-space-3); color: var(--ds-text-muted); font-size: var(--ds-text-sm); cursor: text; }

@@ -1,2 +1,3 @@
 .src__demo { max-width: 560px; margin-inline: auto; width: 100%; justify-content: flex-start; }
 .src__bar { display: flex; gap: var(--ds-space-3); align-items: center; }
+.src__state { font-size: var(--ds-text-sm); color: var(--ds-text-secondary); }

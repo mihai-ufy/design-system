@@ -1,1 +1,2 @@
 .sdp__row { align-items: flex-start; gap: var(--ds-space-6); }
+.sdp__row > * { width: 300px; max-width: 100%; }

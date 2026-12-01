@@ -9,7 +9,7 @@ const props: PropRow[] = [
   ["defaultPage", "number", "1", "Initial page (uncontrolled)."],
   ["onChange", "(page: number) => void", "-", "Called when the page changes."],
   ["siblings", "number", "1", "Pages shown on each side of the current page."],
-  ["showLabels", "boolean", "false", "Show \"Previous\"/\"Next\" text beside the arrow icons."],
+  ["showLabels", "boolean", "false", "Show \"Previous\"/\"Next\" text beside the arrow icons (hidden below 480px)."],
   ["class", "string", "-", "Extra class names."],
 ];
 
@@ -19,9 +19,10 @@ export default function PaginationPage() {
     <PageShell title="Pagination" section="Components" description="Moves between pages of a long list, collapsing distant pages into ellipses.">
       <Example layout="column" code={`const [page, setPage] = createSignal(5);
 
-<Pagination total={20} page={page()} onChange={setPage} />`}>
+<Pagination total={20} page={page()} onChange={setPage} />
+<p>Page {page()} of 20</p>`}>
         <Pagination total={20} page={page()} onChange={setPage} />
-        <span>Page {page()}</span>
+        <span style={{ color: "var(--ds-text-muted)", "font-size": "var(--ds-text-sm)" }}>Page {page()} of 20</span>
       </Example>
 
       <Section title="Usage">
@@ -36,13 +37,13 @@ export default function PaginationPage() {
         </Example>
       </Section>
 
-      <Section title="More siblings" description="siblings sets how many pages show on each side of the current one.">
+      <Section title="More siblings" description={<><code>siblings</code> sets how many pages show on each side of the current one.</>}>
         <Example code={`<Pagination total={30} defaultPage={15} siblings={2} />`}>
           <Pagination total={30} defaultPage={15} siblings={2} />
         </Example>
       </Section>
 
-      <Section title="With labels" description="showLabels adds Previous and Next text beside the arrows.">
+      <Section title="With labels" description={<><code>showLabels</code> adds Previous and Next text beside the arrows; it is hidden on narrow screens.</>}>
         <Example code={`<Pagination total={10} defaultPage={3} showLabels />`}>
           <Pagination total={10} defaultPage={3} showLabels />
         </Example>

@@ -1,27 +1,44 @@
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
+import { Button } from "../../../components/Button";
 import { Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemSeparator } from "../../../components/Item";
 
-const props: PropRow[] = [
-  ["Item.variant", '"default" | "outline" | "muted"', '"default"', "Visual style: transparent, bordered, or filled."],
-  ["Item.size", '"default" | "sm"', '"default"', "Padding and gap density."],
-  ["Item.href", "string", "-", "Renders the item as an <a> link. Also accepts target and rel."],
-  ["Item.as", '"div" | "li" | "button" | "section"', '"div"', "Element to render when no href is set. Use button for clickable rows."],
-  ["Item.disabled", "boolean", "false", "Dims the item and removes interaction; a disabled link renders as a non-link."],
-  ["ItemMedia.variant", '"default" | "icon" | "image"', '"default"', "Icon gives a bordered square; image crops to a rounded thumbnail."],
-  ["ItemGroup / ItemContent / ItemTitle / ItemDescription / ItemActions / ItemSeparator", "HTML attributes", "-", "Layout parts. All accept class and native attributes."],
+const itemProps: PropRow[] = [
+  ["variant", '"default" | "outline" | "muted"', '"default"', "Visual style: transparent, bordered, or filled."],
+  ["size", '"default" | "sm"', '"default"', "Padding and gap density."],
+  ["href", "string", "-", "Renders the item as an <a> link. Also accepts target and rel."],
+  ["as", '"div" | "li" | "button" | "section"', '"div"', "Element to render when no href is set. Use button for clickable rows."],
+  ["disabled", "boolean", "false", "Dims the item and removes interaction; a disabled link renders as a non-link."],
 ];
+const mediaProps: PropRow[] = [
+  ["variant", '"default" | "icon" | "image"', '"default"', "Icon gives a bordered square; image crops to a rounded thumbnail."],
+];
+const partProps: PropRow[] = [
+  ["ItemGroup", "div attributes", "-", "List container (role=\"list\")."],
+  ["ItemContent", "div attributes", "-", "Column holding the title and description; takes the free space."],
+  ["ItemTitle / ItemDescription", "div / p attributes", "-", "Title and muted supporting text."],
+  ["ItemActions", "div attributes", "-", "Trailing buttons or controls."],
+  ["ItemSeparator", "div attributes", "-", "Divider between items in a group."],
+];
+
+const ShieldIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.75 2.75 3.5v4c0 3.25 2.25 5.5 5.25 6.75 3-1.25 5.25-3.5 5.25-6.75v-4L8 1.75Z" /><path d="M8 5.5v3M8 10.75v.01" /></svg>
+);
 
 export default function ItemPage() {
   return (
     <PageShell title="Item" section="Components" description="A flexible row for a title, description, media and actions; a building block for lists, settings and menus.">
       <Example align="stretch" code={`<Item variant="outline">
   <ItemContent>
-    <ItemTitle>Outline</ItemTitle>
-    <ItemDescription>Bordered.</ItemDescription>
+    <ItemTitle>Two-factor authentication</ItemTitle>
+    <ItemDescription>Verify your identity with a code when you sign in.</ItemDescription>
   </ItemContent>
+  <ItemActions><Button variant="secondary" size="sm">Enable</Button></ItemActions>
 </Item>`}>
-        <Item variant="outline"><ItemContent><ItemTitle>Outline</ItemTitle><ItemDescription>Bordered.</ItemDescription></ItemContent></Item>
+        <Item variant="outline">
+          <ItemContent><ItemTitle>Two-factor authentication</ItemTitle><ItemDescription>Verify your identity with a code when you sign in.</ItemDescription></ItemContent>
+          <ItemActions><Button variant="secondary" size="sm">Enable</Button></ItemActions>
+        </Item>
       </Example>
 
       <Section title="Usage">
@@ -47,20 +64,20 @@ export default function ItemPage() {
 
       <Section title="Media and actions" description="Add an ItemMedia before the content and ItemActions after it.">
         <Example align="stretch" layout="column" code={`<Item variant="outline">
-  <ItemMedia variant="icon">*</ItemMedia>
+  <ItemMedia variant="icon"><ShieldIcon /></ItemMedia>
   <ItemContent>
     <ItemTitle>Security alert</ItemTitle>
     <ItemDescription>New login from an unknown device.</ItemDescription>
   </ItemContent>
-  <ItemActions><button type="button">Review</button></ItemActions>
+  <ItemActions><Button variant="secondary" size="sm">Review</Button></ItemActions>
 </Item>
 <Item variant="outline" size="sm">
   <ItemContent><ItemTitle>Small item</ItemTitle></ItemContent>
 </Item>`}>
           <Item variant="outline">
-            <ItemMedia variant="icon">*</ItemMedia>
+            <ItemMedia variant="icon"><ShieldIcon /></ItemMedia>
             <ItemContent><ItemTitle>Security alert</ItemTitle><ItemDescription>New login from an unknown device.</ItemDescription></ItemContent>
-            <ItemActions><button type="button">Review</button></ItemActions>
+            <ItemActions><Button variant="secondary" size="sm">Review</Button></ItemActions>
           </Item>
           <Item variant="outline" size="sm">
             <ItemContent><ItemTitle>Small item</ItemTitle></ItemContent>
@@ -83,11 +100,11 @@ export default function ItemPage() {
   </Item>
 </ItemGroup>`}>
           <ItemGroup>
-            <Item href="#item-a"><ItemContent><ItemTitle>Profile</ItemTitle><ItemDescription>Link item.</ItemDescription></ItemContent></Item>
+            <Item href="#/components/item"><ItemContent><ItemTitle>Profile</ItemTitle><ItemDescription>Link item.</ItemDescription></ItemContent></Item>
             <ItemSeparator />
             <Item as="button" onClick={() => {}}><ItemContent><ItemTitle>Billing</ItemTitle><ItemDescription>Button item.</ItemDescription></ItemContent></Item>
             <ItemSeparator />
-            <Item href="#x" disabled><ItemContent><ItemTitle>Disabled</ItemTitle></ItemContent></Item>
+            <Item href="#/components/item" disabled><ItemContent><ItemTitle>Disabled</ItemTitle></ItemContent></Item>
           </ItemGroup>
         </Example>
       </Section>
@@ -109,7 +126,15 @@ export default function ItemPage() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="Item" description="The row itself; also accepts native attributes and class.">
+          <PropsTable rows={itemProps} />
+        </SubSection>
+        <SubSection title="ItemMedia" description="Icon, avatar or image before the content.">
+          <PropsTable rows={mediaProps} />
+        </SubSection>
+        <SubSection title="Other parts" description="Layout parts; each accepts class and native attributes.">
+          <PropsTable rows={partProps} />
+        </SubSection>
       </Section>
     </PageShell>
   );

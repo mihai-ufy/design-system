@@ -1,19 +1,28 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Button } from "../../../components/Button";
 import { ChainOfThought, ChainOfThoughtStep, ChainOfThoughtSearchResults } from "../../../components/ai/ChainOfThought";
 import "./ChainOfThought.css";
 
-const props: PropRow[] = [
+const rootProps: PropRow[] = [
   ["title", "JSX.Element", '"Chain of Thought"', "Summary shown in the trigger."],
-  ["open / defaultOpen", "boolean", "false", "Controlled / initial expanded state."],
+  ["open", "boolean", "-", "Controlled expanded state."],
+  ["defaultOpen", "boolean", "false", "Initial expanded state when uncontrolled."],
   ["onOpenChange", "(open: boolean) => void", "-", "Called when the user toggles the panel."],
-  ["Step: label", "JSX.Element", "-", "Step heading."],
-  ["Step: description", "JSX.Element", "-", "Secondary text under the label."],
-  ["Step: status", '"complete" | "active" | "pending"', '"complete"', "Marker style; active shows a spinner."],
-  ["Step: icon", "JSX.Element", "-", "Custom marker icon."],
-  ["SearchResults: results", "string[]", "-", "Source names rendered as badges."],
+  ["class", "string", "-", "Extra class names."],
+];
+
+const stepProps: PropRow[] = [
+  ["label", "JSX.Element", "-", "Step heading."],
+  ["description", "JSX.Element", "-", "Secondary text under the label."],
+  ["status", '"complete" | "active" | "pending"', '"complete"', "Marker style; active shows a spinner."],
+  ["icon", "JSX.Element", "-", "Custom marker icon."],
+  ["children", "JSX.Element", "-", "Extra content under the step, e.g. search results."],
+];
+
+const resultsProps: PropRow[] = [
+  ["results", "string[]", "-", "Source names rendered as badges."],
 ];
 
 export default function ChainOfThoughtPage() {
@@ -22,7 +31,11 @@ export default function ChainOfThoughtPage() {
   return (
     <PageShell title="Chain of Thought" section="AI Elements" description="A collapsible summary that expands to show the steps an agent took to reach an answer.">
       <Example layout="column" align="stretch" minHeight={380} code={`<ChainOfThought defaultOpen title="Thinking...">
-  <ChainOfThoughtStep label="Understand the question" description="User asks which regions had declining revenue in Q3." status="complete" />
+  <ChainOfThoughtStep
+    label="Understand the question"
+    description="User asks which regions had declining revenue in Q3."
+    status="complete"
+  />
   <ChainOfThoughtStep label="Searching sources" status="active">
     <ChainOfThoughtSearchResults results={["finance.q3.csv", "regions.json"]} />
   </ChainOfThoughtStep>
@@ -50,7 +63,7 @@ export default function ChainOfThoughtPage() {
 </ChainOfThought>`} />
       </Section>
 
-      <Section title="Collapsed by default" description="Without defaultOpen only the summary is visible.">
+      <Section title="Collapsed by default" description={<>Without <code>defaultOpen</code> only the summary is visible.</>}>
         <Example align="stretch" code={`<ChainOfThought title="Thought for 3 seconds">
   <ChainOfThoughtStep label="Read the file" description="src/index.ts, 142 lines." />
   <ChainOfThoughtStep label="Apply the fix" />
@@ -78,7 +91,9 @@ export default function ChainOfThoughtPage() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="ChainOfThought"><PropsTable rows={rootProps} /></SubSection>
+        <SubSection title="ChainOfThoughtStep"><PropsTable rows={stepProps} /></SubSection>
+        <SubSection title="ChainOfThoughtSearchResults"><PropsTable rows={resultsProps} /></SubSection>
       </Section>
     </PageShell>
   );

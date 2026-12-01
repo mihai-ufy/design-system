@@ -4,7 +4,7 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Switch } from "../../../components/Switch";
 
 const props: PropRow[] = [
-  ["label", "JSX.Element", "required", "Visible label, also the accessible name."],
+  ["label", "JSX.Element", "-", "Required. Visible label, also the accessible name."],
   ["checked", "boolean", "-", "Controlled state."],
   ["defaultChecked", "boolean", "false", "Initial state when uncontrolled."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Track and thumb size."],
@@ -17,7 +17,7 @@ export default function SwitchPage() {
   const [on, setOn] = createSignal(false);
   return (
     <PageShell title="Switch" section="Components" description="Toggles a single setting between on and off, taking effect immediately.">
-      <Example code={`const [on, setOn] = createSignal(false);
+      <Example layout="column" code={`const [on, setOn] = createSignal(false);
 
 <Switch label="Notifications" checked={on()} onChange={setOn} />
 <span>State: {on() ? "on" : "off"}</span>`}>

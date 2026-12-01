@@ -79,7 +79,7 @@ export default function PromptInputPage() {
       </Section>
 
       <Section title="Disabled" description="Use it when the user cannot chat yet, for example before signing in.">
-        <Example align="stretch" code={`<PromptInput disabled placeholder="Sign in to chat" />`}>
+        <Example layout="column" align="stretch" class="pip__demo" code={`<PromptInput disabled placeholder="Sign in to chat" />`}>
           <PromptInput disabled placeholder="Sign in to chat" />
         </Example>
       </Section>

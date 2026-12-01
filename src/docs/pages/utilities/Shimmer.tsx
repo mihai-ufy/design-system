@@ -1,6 +1,6 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DocTable, Example, Section } from "../../kit";
+import { Code, DoDont, DocTable, Example, Section } from "../../kit";
 import "../../../theme/shimmer.css";
 import "./Shimmer.css";
 
@@ -27,11 +27,7 @@ export default function ShimmerPage() {
 import "./theme/shimmer.css";
 
 <span class="ds-shimmer">Thinking...</span>`} />
-        <ul>
-          <li>Import <code>src/theme/shimmer.css</code>, then add <code>ds-shimmer</code> to an inline text element.</li>
-          <li>Override the variables on the element or any ancestor to tune speed and colour.</li>
-          <li>Do remove the class once loading finishes; don't leave it on static text.</li>
-        </ul>
+        <p>Import <code>src/theme/shimmer.css</code> once, then add <code>ds-shimmer</code> to an inline text element. Override the variables on the element or any ancestor to tune speed and colour.</p>
       </Section>
 
       <Section title="Custom duration" description={<>Set <code>--ds-shimmer-duration</code> to speed up or slow down the sweep.</>}>
@@ -44,6 +40,13 @@ import "./theme/shimmer.css";
         <Example code={`<span class="ds-shimmer" style="--ds-shimmer-base: var(--ds-text-muted); --ds-shimmer-highlight: var(--ds-focus)">Searching the web...</span>`}>
           <span class="ds-shimmer shm__demo shm__demo--accent">Searching the web...</span>
         </Example>
+      </Section>
+
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it on short status text such as \"Thinking...\".", "Remove the class once loading finishes."]}
+          dont={["Leave it on static text.", "Apply it to long paragraphs or interactive controls."]}
+        />
       </Section>
 
       <Section title="Accessibility">

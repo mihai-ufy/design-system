@@ -3,11 +3,11 @@ import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Badge, type BadgeProps } from "../../../components/Badge";
 
-const tones: NonNullable<BadgeProps["tone"]>[] = ["neutral", "info", "success", "danger", "solid", "outline"];
+const tones: NonNullable<BadgeProps["tone"]>[] = ["neutral", "info", "success", "warning", "danger", "solid", "outline"];
 const sizes: NonNullable<BadgeProps["size"]>[] = ["sm", "md", "lg"];
 
 const props: PropRow[] = [
-  ["tone", '"neutral" | "info" | "success" | "danger" | "solid" | "outline"', '"neutral"', "Color treatment."],
+  ["tone", '"neutral" | "info" | "success" | "warning" | "danger" | "solid" | "outline"', '"neutral"', "Color treatment."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Badge size."],
   ["mono", "boolean", "false", "Use the monospace font, good for versions and counts."],
   ["class", "string", "-", "Extra class names."],
@@ -31,6 +31,7 @@ export default function BadgePage() {
         <Example code={`<Badge tone="neutral">neutral</Badge>
 <Badge tone="info">info</Badge>
 <Badge tone="success">success</Badge>
+<Badge tone="warning">warning</Badge>
 <Badge tone="danger">danger</Badge>
 <Badge tone="solid">solid</Badge>
 <Badge tone="outline">outline</Badge>`}>
@@ -55,10 +56,10 @@ export default function BadgePage() {
       </Section>
 
       <Section title="In context">
-        <Example code={`<span>Deployment</span><Badge tone="success">Ready</Badge>
-<span>Build</span><Badge tone="danger">Failed</Badge>`}>
-          <span>Deployment</span><Badge tone="success">Ready</Badge>
-          <span>Build</span><Badge tone="danger">Failed</Badge>
+        <Example layout="column" code={`<span>Deployment <Badge tone="success">Ready</Badge></span>
+<span>Build <Badge tone="danger">Failed</Badge></span>`}>
+          <span>Deployment <Badge tone="success">Ready</Badge></span>
+          <span>Build <Badge tone="danger">Failed</Badge></span>
         </Example>
       </Section>
 

@@ -1,4 +1,4 @@
-import { For, createSignal, onCleanup } from "solid-js";
+import { For, createSignal, onCleanup, untrack } from "solid-js";
 import { Button, Slider, Select, Toaster } from "../../../index";
 import {
   ACCENTS, BASES, FONTS, PRESETS, DEFAULT_THEME, applyTheme, randomTheme, loadTheme, saveTheme, themeToCss, resetTheme,
@@ -18,7 +18,7 @@ export default function CreatePage() {
     applyTheme(next);
     saveTheme(next);
   };
-  applyTheme(theme());
+  untrack(() => applyTheme(theme()));
   // Leaving the page restores the stock theme so other docs pages are unaffected.
   onCleanup(resetTheme);
 

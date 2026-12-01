@@ -9,3 +9,5 @@
 .ds-pagination__label { margin-inline: var(--ds-space-1); }
 .ds-pagination__icon { flex: none; }
 [dir="rtl"] .ds-pagination__icon { transform: scaleX(-1); }
+/* Narrow screens: keep the arrows, drop the Previous/Next text (the buttons keep their aria-label). */
+@media (max-width: 480px) { .ds-pagination__label { display: none; } }

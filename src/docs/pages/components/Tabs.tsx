@@ -5,15 +5,16 @@ import { Tabs } from "../../../components/Tabs";
 import "./Tabs.css";
 
 const items = [
-  { value: "overview", label: "Overview", content: "Overview content." },
-  { value: "usage", label: "Usage", content: "Usage content." },
-  { value: "settings", label: "Settings", content: "Settings content." },
+  { value: "overview", label: "Overview", content: "Traffic, deployments and alerts for this project at a glance." },
+  { value: "usage", label: "Usage", content: "Requests, bandwidth and build minutes for the current billing period." },
+  { value: "settings", label: "Settings", content: "Domains, environment variables and team access." },
 ];
-const withDisabled = [...items, { value: "beta", label: "Beta", content: "Beta", disabled: true }];
+const withDisabled = [...items, { value: "beta", label: "Beta", content: "Beta features.", disabled: true }];
 
 const props: PropRow[] = [
   ["items", "TabItem[]", "-", "Tabs: { value, label, content?, disabled? }."],
-  ["value / defaultValue", "string", "first tab", "Controlled / initial selected tab."],
+  ["value", "string", "-", "Selected tab (controlled)."],
+  ["defaultValue", "string", "first tab", "Initially selected tab when uncontrolled."],
   ["onChange", "(value: string) => void", "-", "Called when selection changes."],
   ["variant", '"underline" | "secondary"', '"underline"', "Visual style."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size."],
@@ -23,8 +24,8 @@ const props: PropRow[] = [
 ];
 
 const itemsCode = `const items = [
-  { value: "overview", label: "Overview", content: "Overview content." },
-  { value: "usage", label: "Usage", content: "Usage content." },
+  { value: "overview", label: "Overview", content: "Traffic, deployments and alerts…" },
+  { value: "usage", label: "Usage", content: "Requests, bandwidth and build minutes…" },
   …
 ];`;
 
@@ -59,10 +60,10 @@ ${itemsCode}
         </Example>
       </Section>
 
-      <Section title="Disabled tab" description="Set disabled on an item to skip it.">
+      <Section title="Disabled tab" description={<>Set <code>disabled</code> on an item to skip it.</>}>
         <Example class="tbs__demo" align="stretch" code={`const items = [
   …,
-  { value: "beta", label: "Beta", content: "Beta", disabled: true },
+  { value: "beta", label: "Beta", content: "Beta features.", disabled: true },
 ];
 
 <Tabs items={items} />`}>
@@ -85,9 +86,9 @@ ${itemsCode}
 
       <Section title="Accessibility">
         <ul>
-          <li>Built on Kobalte: roles tablist, tab and tabpanel with aria-selected and aria-controls.</li>
-          <li>Arrow keys move between tabs (axis follows orientation); Home and End jump to ends.</li>
-          <li>Focus rings use focus-visible. Provide an aria-label on the list.</li>
+          <li>Built on Kobalte: roles <code>tablist</code>, <code>tab</code> and <code>tabpanel</code> with <code>aria-selected</code> and <code>aria-controls</code>.</li>
+          <li>Arrow keys move between tabs (the axis follows <code>orientation</code>); Home and End jump to the ends.</li>
+          <li>Focus rings appear on keyboard focus only. Give the list an <code>aria-label</code>.</li>
         </ul>
       </Section>
 

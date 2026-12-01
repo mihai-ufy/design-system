@@ -51,7 +51,7 @@ export default function TestResultsPage() {
 />`} />
       </Section>
 
-      <Section title="Failures only" description="Start with a filter applied using defaultFilter.">
+      <Section title="Failures only" description={<>Start with a filter applied using <code>defaultFilter</code>.</>}>
         <Example align="stretch" padding="sm" code={`<TestResults suites={suites} defaultFilter="failed" label="Failed tests" />`}>
           <TestResults suites={suites} defaultFilter="failed" label="Failed tests" />
         </Example>

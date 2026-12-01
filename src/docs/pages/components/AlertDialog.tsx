@@ -7,14 +7,15 @@ import { Button } from "../../../components/Button";
 const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Dialog title (required). Labels the dialog."],
   ["description", "JSX.Element", "-", "Explains the consequence. Sets aria-describedby."],
-  ["trigger", "JSX.Element", "-", "Element that opens the dialog."],
+  ["trigger", "JSX.Element", "-", "Button that opens the dialog."],
   ["children", "JSX.Element", "-", "Optional extra content above the buttons."],
   ["variant", '"default" | "danger"', '"default"', "danger styles the action as destructive."],
   ["actionLabel", "JSX.Element", '"Continue"', "Label of the confirming button."],
   ["cancelLabel", "JSX.Element", '"Cancel"', "Label of the dismissing button."],
   ["onAction", "() => void", "-", "Called when the action is chosen; the dialog then closes."],
   ["onCancel", "() => void", "-", "Called when Cancel is chosen; the dialog then closes."],
-  ["open / defaultOpen", "boolean", "-", "Controlled / initial open state."],
+  ["open", "boolean", "-", "Controlled open state."],
+  ["defaultOpen", "boolean", "false", "Initial open state (uncontrolled)."],
   ["onOpenChange", "(open: boolean) => void", "-", "Fires whenever the open state changes."],
 ];
 
@@ -65,14 +66,14 @@ export default function AlertDialogPage() {
 
       <Section title="Alert dialog vs Modal" description="Pick by how much the user has to decide.">
         <ul>
-          <li><strong>AlertDialog</strong>: confirmation of one decision. role="alertdialog", no close button, backdrop click ignored, focus starts on Cancel.</li>
-          <li><strong>Modal</strong>: general dialog with arbitrary content or forms. role="dialog", close button, backdrop click and Escape dismiss.</li>
+          <li><strong>AlertDialog</strong>: confirmation of one decision. <code>role="alertdialog"</code>, no close button, backdrop click ignored, focus starts on Cancel.</li>
+          <li><strong>Modal</strong>: general dialog with arbitrary content or forms. <code>role="dialog"</code>, close button, backdrop click and Escape dismiss.</li>
         </ul>
       </Section>
 
       <Section title="Guidelines">
         <DoDont
-          do={["State the consequence and name the action with a verb (\"Delete\", not \"OK\").", "Use variant=\"danger\" for irreversible actions."]}
+          do={["State the consequence and name the action with a verb (\"Delete\", not \"OK\").", <>Use <code>variant="danger"</code> for irreversible actions.</>]}
           dont={["Use it for forms or rich content; use Modal.", "Use it for non-blocking feedback; use Toast."]}
         />
       </Section>

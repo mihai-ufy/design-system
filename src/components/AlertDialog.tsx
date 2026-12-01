@@ -25,9 +25,15 @@ export interface AlertDialogProps {
 /** Modal that interrupts for confirmation. No close button; outside click does not dismiss. */
 export function AlertDialog(props: AlertDialogProps) {
   const dir = useOverlayDir();
+  // The trigger prop is usually a Button, so the wrapper span stays out of the tab order and forwards
+  // focus (e.g. when the dialog closes) to the focusable element inside it: no nested, double tab stop.
+  const forwardFocus = (e: FocusEvent) => {
+    if (e.target !== e.currentTarget) return;
+    (e.currentTarget as HTMLElement).querySelector<HTMLElement>("button, a[href], input, select, textarea, [tabindex]")?.focus({ preventScroll: true });
+  };
   return (
     <RtlLocale><Kobalte open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
-      {props.trigger && <Kobalte.Trigger as="span" class="ds-alert-dialog__trigger">{props.trigger}</Kobalte.Trigger>}
+      {props.trigger && <Kobalte.Trigger as="span" class="ds-alert-dialog__trigger" tabindex={-1} role="presentation" onFocus={forwardFocus}>{props.trigger}</Kobalte.Trigger>}
       <Kobalte.Portal>
         <Kobalte.Overlay class="ds-alert-dialog__overlay" />
         <div class="ds-alert-dialog__positioner" dir={dir()}>

@@ -1,6 +1,15 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Phone } from "../../../components/Phone";
+import { Skeleton } from "../../../components/Skeleton";
+import "./Phone.css";
+
+const Row = () => (
+  <div class="phn__row">
+    <Skeleton shape="circle" width={32} />
+    <div class="phn__lines"><Skeleton width="70%" /><Skeleton width="90%" /></div>
+  </div>
+);
 
 const props: PropRow[] = [
   ["width", "number", "240", "Frame width in px; height follows a 9:19 ratio."],
@@ -11,8 +20,15 @@ const props: PropRow[] = [
 export default function PhonePage() {
   return (
     <PageShell title="Phone" section="Components" description="Frames mobile content in a device outline.">
-      <Example code={`<Phone>Mobile screen content</Phone>`}>
-        <Phone>Mobile screen content</Phone>
+      <Example code={`<Phone>
+  <InboxScreen />
+</Phone>`}>
+        <Phone>
+          <div class="phn__screen">
+            <p class="phn__title">Inbox</p>
+            <Row /><Row /><Row /><Row />
+          </div>
+        </Phone>
       </Example>
 
       <Section title="Usage">
@@ -21,7 +37,7 @@ export default function PhonePage() {
 <Phone width={240}>Mobile screen content</Phone>`} />
       </Section>
 
-      <Section title="Width" description="The height follows a 9:19 ratio.">
+      <Section title="Width" description={<>Set <code>width</code> in px; the height follows a 9:19 ratio.</>}>
         <Example code={`<Phone width={180}>Smaller</Phone>`}>
           <Phone width={180}>Smaller</Phone>
         </Example>

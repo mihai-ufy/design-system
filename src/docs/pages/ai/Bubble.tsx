@@ -1,18 +1,30 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Bubble, BubbleContent, BubbleReactions, BubbleGroup } from "../../../components/ai/Bubble";
 
 const variants = ["default", "secondary", "muted", "tinted", "outline", "ghost", "destructive"] as const;
 
-const props: PropRow[] = [
-  ["Bubble variant", '"default" | "secondary" | "muted" | "tinted" | "outline" | "ghost" | "destructive"', '"default"', "Visual style. Ghost is unframed and drops the 80% max-width."],
-  ["Bubble align", '"start" | "end"', '"start"', "Side of the container the bubble sits on."],
-  ["BubbleContent href", "string", "-", "Renders an anchor instead of a div, making the bubble a link."],
-  ["BubbleReactions side", '"top" | "bottom"', '"bottom"', "Edge of the bubble the reactions overlap."],
-  ["BubbleReactions align", '"start" | "end"', '"end"', "Horizontal anchor along the bubble edge."],
-  ["BubbleGroup", "div props", "-", "Groups consecutive bubbles from one sender (role=\"group\")."],
-  ["class", "string", "-", "Extra class names on any part."],
+const bubbleProps: PropRow[] = [
+  ["variant", "BubbleVariant", '"default"', 'Visual style: "default" | "secondary" | "muted" | "tinted" | "outline" | "ghost" | "destructive". Ghost is unframed and drops the 80% max-width.'],
+  ["align", '"start" | "end"', '"start"', "Side of the container the bubble sits on."],
+  ["class", "string", "-", "Extra class names."],
+];
+
+const contentProps: PropRow[] = [
+  ["href", "string", "-", "Renders an anchor instead of a div, making the bubble a link."],
+  ["class", "string", "-", "Extra class names."],
+];
+
+const reactionsProps: PropRow[] = [
+  ["side", '"top" | "bottom"', '"bottom"', "Edge of the bubble the reactions overlap."],
+  ["align", '"start" | "end"', '"end"', "Horizontal anchor along the bubble edge."],
+  ["aria-label", "string", "-", "Accessible name of the reactions group."],
+];
+
+const groupProps: PropRow[] = [
+  ["aria-label", "string", "-", "Accessible name, e.g. the sender. Renders role=\"group\"."],
+  ["class", "string", "-", "Extra class names."],
 ];
 
 export default function BubblePage() {
@@ -98,7 +110,10 @@ export default function BubblePage() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="Bubble"><PropsTable rows={bubbleProps} /></SubSection>
+        <SubSection title="BubbleContent"><PropsTable rows={contentProps} /></SubSection>
+        <SubSection title="BubbleReactions"><PropsTable rows={reactionsProps} /></SubSection>
+        <SubSection title="BubbleGroup"><PropsTable rows={groupProps} /></SubSection>
       </Section>
     </PageShell>
   );

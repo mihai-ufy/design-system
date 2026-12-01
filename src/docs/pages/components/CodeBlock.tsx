@@ -3,7 +3,7 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { CodeBlock } from "../../../components/CodeBlock";
 
 const props: PropRow[] = [
-  ["code", "string", "-", "Code to display and copy (required)."],
+  ["code", "string", "required", "Code to display and copy."],
   ["language", "string", "-", "Label shown in the header."],
   ["filename", "string", "-", "File name shown in the header; takes precedence over language."],
   ["lineNumbers", "boolean", "false", "Show line numbers."],

@@ -20,3 +20,8 @@
 [dir="rtl"] .ds-table-pagination__btn .ds-table-pagination__icon { transform: scaleX(-1); }
 /* Like shadcn: first/last jump buttons only where there is room. */
 @media (max-width: 640px) { .ds-table-pagination__btn--edge { display: none; } }
+/* Narrow: rows-per-page on its own line, then "Page X of Y" at the start and the buttons at the end. */
+@media (max-width: 640px) {
+  .ds-table-pagination__controls { flex: 1 1 100%; justify-content: space-between; }
+  .ds-table-pagination__size { flex: 1 1 100%; }
+}

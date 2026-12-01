@@ -13,8 +13,8 @@ const props: PropRow[] = [
 export default function NotePage() {
   return (
     <PageShell title="Note" section="Components" description="A callout that draws attention to contextual information.">
-      <Example layout="column" align="stretch" code={`<Note tone="info">Heads up.</Note>`}>
-        <Note tone="info">Heads up.</Note>
+      <Example layout="column" align="stretch" code={`<Note tone="info">Deploys are paused during Sunday's maintenance window.</Note>`}>
+        <Note tone="info">Deploys are paused during Sunday's maintenance window.</Note>
       </Example>
 
       <Section title="Usage">

@@ -1,16 +1,25 @@
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../../../components/Accordion";
 import "./Accordion.css";
 
-const props: PropRow[] = [
-  ["Accordion type", '"single" | "multiple"', '"single"', "Whether one or several items can be open at once."],
-  ["Accordion collapsible", "boolean", "true", "Single mode only: allow closing the open item."],
-  ["Accordion value / defaultValue", "string[]", "-", "Controlled / initial open item values."],
-  ["Accordion onValueChange", "(value: string[]) => void", "-", "Called when open items change."],
-  ["AccordionItem value", "string", "required", "Unique identifier of the item."],
-  ["AccordionItem disabled", "boolean", "false", "Disable a single item."],
-  ["class", "string", "-", "Extra class names on every part."],
+const accordionProps: PropRow[] = [
+  ["type", '"single" | "multiple"', '"single"', "Whether one or several items can be open at once."],
+  ["collapsible", "boolean", "true", "Single mode only: allow closing the open item."],
+  ["value", "string[]", "-", "Controlled open item values."],
+  ["defaultValue", "string[]", "-", "Initially open item values (uncontrolled)."],
+  ["onValueChange", "(value: string[]) => void", "-", "Called when open items change."],
+  ["class", "string", "-", "Extra class names."],
+];
+
+const itemProps: PropRow[] = [
+  ["value", "string", "required", "Unique identifier of the item."],
+  ["disabled", "boolean", "false", "Disable a single item."],
+  ["class", "string", "-", "Extra class names."],
+];
+
+const partProps: PropRow[] = [
+  ["class", "string", "-", "Extra class names."],
 ];
 
 const Items = () => (
@@ -86,7 +95,9 @@ export default function AccordionPage() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="Accordion"><PropsTable rows={accordionProps} /></SubSection>
+        <SubSection title="AccordionItem"><PropsTable rows={itemProps} /></SubSection>
+        <SubSection title="AccordionTrigger, AccordionContent"><PropsTable rows={partProps} /></SubSection>
       </Section>
     </PageShell>
   );

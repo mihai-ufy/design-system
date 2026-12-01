@@ -44,7 +44,7 @@ export default function StackTracePage() {
 <StackTrace trace={error.stack} />`} />
       </Section>
 
-      <Section title="Collapsed, all frames" description="Internal frames (node_modules, node:) are hidden by default; defaultShowInternal reveals them.">
+      <Section title="Collapsed, all frames" description={<>Internal frames (<code>node_modules</code>, <code>node:</code>) are hidden by default; <code>defaultShowInternal</code> reveals them.</>}>
         <Example align="stretch" class="stk__demo" code={`<StackTrace trace={trace} defaultOpen={false} defaultShowInternal />`}>
           <StackTrace trace={TRACE} defaultOpen={false} defaultShowInternal />
         </Example>
