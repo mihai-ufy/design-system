@@ -37,17 +37,21 @@ export function PageShell(props: { title: string; section: string; children?: JS
   };
   return (
     <article class="docs-page">
-      <p class="docs-page__crumb">{props.section}</p>
-      <h1 class="docs-page__title">{props.title}</h1>
-      <div class="docs-page__tools">
-        <button type="button" class="docs-page__md-btn" aria-pressed={md() !== null ? "true" : "false"} onClick={toggle}>
-          {md() !== null ? "View page" : "View as markdown"}
-        </button>
-        <Show when={md() !== null}>
-          <button type="button" class="docs-page__md-btn" onClick={copy}>{copied() ? "Copied" : "Copy"}</button>
-        </Show>
-        <span class="docs-page__pager">{pager("prev")}{pager("next")}</span>
-      </div>
+      <header class="docs-page__header">
+        <div class="docs-page__heading">
+          <h1 class="docs-page__title">{props.title}</h1>
+          <p class="docs-page__crumb">{props.section}</p>
+        </div>
+        <div class="docs-page__tools">
+          <Show when={md() !== null}>
+            <button type="button" class="docs-page__md-btn" onClick={copy}>{copied() ? "Copied" : "Copy"}</button>
+          </Show>
+          <button type="button" class="docs-page__md-btn" aria-pressed={md() !== null ? "true" : "false"} onClick={toggle}>
+            {md() !== null ? "View page" : "View as markdown"}
+          </button>
+          <span class="docs-page__pager">{pager("prev")}{pager("next")}</span>
+        </div>
+      </header>
       <Show when={md() !== null}>
         <pre class="docs-page__md"><code>{md()}</code></pre>
       </Show>
