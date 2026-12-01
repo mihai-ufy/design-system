@@ -7,7 +7,7 @@ import {
 import { EXAMPLES } from "./Examples";
 import "./Create.css";
 
-const FRAME_W = 360, GAP = 40, COLS = 4, MIN_K = 0.1, MAX_K = 2;
+const FRAME_W = 360, GAP = 40, COLS = 8, MIN_K = 0.1, MAX_K = 2;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 interface Item { id: number; ex: number; pos: () => { x: number; y: number }; setPos: (p: { x: number; y: number }) => void }
@@ -32,7 +32,7 @@ export default function CreatePage() {
   onCleanup(resetTheme);
 
   const [items, setItems] = createSignal<Item[]>(shuffled().map(makeItem));
-  const [view, setView] = createSignal({ x: 40, y: 40, k: 0.8 });
+  const [view, setView] = createSignal({ x: 40, y: 40, k: 0.5 });
   const [panning, setPanning] = createSignal(false);
   const [dragId, setDragId] = createSignal<number | null>(null);
   let canvas!: HTMLDivElement;
@@ -52,7 +52,7 @@ export default function CreatePage() {
   };
   const fitTo = (w: number, h: number) => {
     const r = canvas.getBoundingClientRect();
-    const k = clamp(Math.min((r.width - 80) / w, (r.height - 80) / h), MIN_K, 1);
+    const k = 0.5;
     setView({ k, x: (r.width - w * k) / 2, y: 40 });
   };
   const fit = () => {
