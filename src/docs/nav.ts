@@ -134,6 +134,7 @@ export const NAV: NavSection[] = [
       { title: "Terminal", path: "/ai/terminal", component: lazy(() => import("./pages/ai/Terminal")) },
       { title: "Test Results", path: "/ai/test-results", component: lazy(() => import("./pages/ai/TestResults")) },
       { title: "Tool", path: "/ai/tool", component: lazy(() => import("./pages/ai/Tool")) },
+      { title: "Trace", path: "/ai/trace", component: lazy(() => import("./pages/ai/Trace")) },
     ],
   },
   {
