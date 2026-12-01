@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Card, Separator, Switch } from "../../../../index";
+import { Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle, Separator, Switch } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Notification preferences", category: "Settings", description: "Grouped notification toggles per channel using Switches.", height: 600 };
@@ -27,15 +27,19 @@ export default function Set02() {
             <div style={{ display: "grid", gap: "var(--ds-space-4)" }}>
               {gi() > 0 && <Separator />}
               <h3 style={{ margin: 0, "font-size": "var(--ds-text-sm, 0.875rem)", color: "var(--ds-text-muted)", "text-transform": "uppercase", "letter-spacing": "0.04em" }}>{g.title}</h3>
-              <For each={g.items}>{(item) => (
-                <div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-4)" }}>
-                  <div style={{ display: "grid", gap: "2px", "min-width": 0 }}>
-                    <span style={{ color: "var(--ds-text)" }}>{item.label}</span>
-                    <span style={{ color: "var(--ds-text-muted)", "font-size": "0.875rem" }}>{item.hint}</span>
-                  </div>
-                  <Switch label={<span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>{item.label}</span>} checked={state()[item.id]} onChange={(v) => toggle(item.id, v)} />
-                </div>
-              )}</For>
+              <ItemGroup>
+                <For each={g.items}>{(item) => (
+                  <Item size="sm">
+                    <ItemContent>
+                      <ItemTitle>{item.label}</ItemTitle>
+                      <ItemDescription>{item.hint}</ItemDescription>
+                    </ItemContent>
+                    <ItemActions>
+                      <Switch label={<span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>{item.label}</span>} checked={state()[item.id]} onChange={(v) => toggle(item.id, v)} />
+                    </ItemActions>
+                  </Item>
+                )}</For>
+              </ItemGroup>
             </div>
           )}</For>
         </div>

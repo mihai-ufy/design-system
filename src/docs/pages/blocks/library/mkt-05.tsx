@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../../../../index";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "FAQ accordion", category: "Marketing", description: "Frequently asked questions in a single-open accordion.", height: 520 };
@@ -17,7 +17,7 @@ export default function Mkt05() {
     <div style={{ padding: "var(--ds-space-8) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg)", "min-height": "100%", "box-sizing": "border-box" }}>
       <div style={{ "max-width": "680px", margin: "0 auto" }}>
         <h2 style={{ margin: "0 0 var(--ds-space-2)", "text-align": "center", color: "var(--ds-text)", "font-size": "clamp(1.5rem, 6cqi, 2rem)" }}>Frequently asked questions</h2>
-        <p style={{ margin: "0 0 var(--ds-space-6)", "text-align": "center", color: "var(--ds-text-muted)" }}>Can't find the answer? Reach out to our support team.</p>
+        <Text color="muted" style={{ margin: "0 0 var(--ds-space-6)", "text-align": "center" }}>Can't find the answer? Reach out to our support team.</Text>
         <Accordion type="single" defaultValue={["q0"]}>
           <For each={faqs}>{(f, i) => (
             <AccordionItem value={`q${i()}`}>

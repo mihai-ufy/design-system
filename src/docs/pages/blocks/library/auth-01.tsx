@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Card, Checkbox, Separator, TextField } from "../../../../index";
+import { Button, Card, Checkbox, Separator, Text, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Sign up", category: "Authentication", description: "Create-account card with name, email, password confirmation and terms.", height: 640 };
@@ -12,7 +12,7 @@ export default function Auth01() {
     <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", "place-items": "center", "min-height": "100%", padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
       <Card title="Create your account" style={{ width: "100%", "max-width": "454px", "box-sizing": "border-box" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-4)" }} onSubmit={(e) => e.preventDefault()}>
-          <p style={{ margin: 0, color: "var(--ds-text-muted)" }}>Start your 14-day free trial. No credit card required.</p>
+          <Text color="muted">Start your 14-day free trial. No credit card required.</Text>
           <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(150px, 1fr))", gap: "var(--ds-space-3)" }}>
             <TextField label="First name" placeholder="Ada" autocomplete="given-name" />
             <TextField label="Last name" placeholder="Lovelace" autocomplete="family-name" />
@@ -23,9 +23,9 @@ export default function Auth01() {
           <Checkbox label="I agree to the Terms of Service and Privacy Policy" />
           <Button type="submit">Create account</Button>
           <Separator />
-          <p style={{ margin: 0, "text-align": "center", color: "var(--ds-text-muted)" }}>
+          <Text color="muted" style={{ "text-align": "center" }}>
             Already have an account? <a href="#/blocks" style={{ color: "var(--ds-primary)" }}>Sign in</a>
-          </p>
+          </Text>
         </form>
       </Card>
     </div>

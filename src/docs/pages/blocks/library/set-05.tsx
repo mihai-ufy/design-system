@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { AlertDialog, Badge, Button, Card, CodeBlock, Icon, Snippet } from "../../../../index";
+import { AlertDialog, Badge, Button, Card, CodeBlock, Icon, Snippet, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "API keys", category: "Settings", description: "Key list with copyable snippets, usage example and revoke confirmation.", height: 700 };
@@ -15,20 +15,20 @@ export default function Set05() {
       <Card title="API keys">
         <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", gap: "var(--ds-space-4)" }}>
           <div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-3)", "flex-wrap": "wrap" }}>
-            <span style={{ color: "var(--ds-text-muted)" }}>Keep your keys secret. Revoked keys stop working immediately.</span>
+            <Text as="span" color="muted">Keep your keys secret. Revoked keys stop working immediately.</Text>
             <Button size="sm" prefix={<Icon name="plus" size="sm" />}>Create key</Button>
           </div>
           <For each={keys()}>{(k) => (
-            <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", gap: "var(--ds-space-2)", padding: "var(--ds-space-3)", border: "1px solid var(--ds-border)", "border-radius": "var(--ds-radius-md)" }}>
+            <Card padding="sm" style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", gap: "var(--ds-space-2)" }}>
               <div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-2)", "flex-wrap": "wrap" }}>
-                <span style={{ color: "var(--ds-text)" }}>{k.name} <Badge size="sm" tone={k.key.includes("live") ? "success" : "neutral"}>{k.key.includes("live") ? "Live" : "Test"}</Badge></span>
+                <Text as="span">{k.name} <Badge size="sm" tone={k.key.includes("live") ? "success" : "neutral"}>{k.key.includes("live") ? "Live" : "Test"}</Badge></Text>
                 <AlertDialog variant="danger" title={`Revoke "${k.name}"?`} description="Any application using this key will immediately lose access. This cannot be undone."
                   actionLabel="Revoke key" cancelLabel="Cancel" onAction={() => setKeys((l) => l.filter((x) => x.id !== k.id))}
                   trigger={<Button variant="danger" size="sm">Revoke</Button>} />
               </div>
               <Snippet text={`${k.key}...`} prompt="" />
-              <span style={{ color: "var(--ds-text-muted)", "font-size": "0.8125rem" }}>Created {k.created} - Last used {k.used}</span>
-            </div>
+              <Text as="span" size="sm" color="muted">Created {k.created} - Last used {k.used}</Text>
+            </Card>
           )}</For>
         </div>
       </Card>

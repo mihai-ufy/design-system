@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Badge, Button, Card, Separator, Switch, TextField } from "../../../../index";
+import { Badge, Button, Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemSeparator, ItemTitle, Switch, Text, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Security settings", category: "Settings", description: "Change password, two-factor authentication and active sessions.", height: 720 };
@@ -26,27 +26,27 @@ export default function Set03() {
       <Card title="Two-factor authentication">
         <div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-4)", "flex-wrap": "wrap" }}>
           <div style={{ display: "grid", gap: "4px" }}>
-            <span style={{ color: "var(--ds-text)" }}>Authenticator app <Badge tone={tfa() ? "success" : "neutral"} size="sm">{tfa() ? "Enabled" : "Disabled"}</Badge></span>
-            <span style={{ color: "var(--ds-text-muted)", "font-size": "0.875rem" }}>Require a one-time code when signing in.</span>
+            <Text as="span">Authenticator app <Badge tone={tfa() ? "success" : "neutral"} size="sm">{tfa() ? "Enabled" : "Disabled"}</Badge></Text>
+            <Text as="span" size="sm" color="muted">Require a one-time code when signing in.</Text>
           </div>
           <Switch label="Enable two-factor authentication" checked={tfa()} onChange={setTfa} />
         </div>
       </Card>
       <Card title="Active sessions">
-        <div style={{ display: "grid", gap: "var(--ds-space-3)" }}>
+        <ItemGroup>
           <For each={sessions()}>{(s, i) => (
-            <div style={{ display: "grid", gap: "var(--ds-space-3)" }}>
-              {i() > 0 && <Separator />}
-              <div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-3)", "flex-wrap": "wrap" }}>
-                <div style={{ display: "grid", gap: "2px" }}>
-                  <span style={{ color: "var(--ds-text)" }}>{s.device} {s.current && <Badge tone="info" size="sm">This device</Badge>}</span>
-                  <span style={{ color: "var(--ds-text-muted)", "font-size": "0.875rem" }}>{s.place} - {s.when}</span>
-                </div>
-                {!s.current && <Button variant="secondary" size="sm" onClick={() => setSessions((l) => l.filter((x) => x.id !== s.id))}>Sign out</Button>}
-              </div>
-            </div>
+            <>
+              {i() > 0 && <ItemSeparator />}
+              <Item size="sm">
+                <ItemContent>
+                  <ItemTitle>{s.device} {s.current && <Badge tone="info" size="sm">This device</Badge>}</ItemTitle>
+                  <ItemDescription>{s.place} - {s.when}</ItemDescription>
+                </ItemContent>
+                {!s.current && <ItemActions><Button variant="secondary" size="sm" onClick={() => setSessions((l) => l.filter((x) => x.id !== s.id))}>Sign out</Button></ItemActions>}
+              </Item>
+            </>
           )}</For>
-        </div>
+        </ItemGroup>
       </Card>
     </div>
   );

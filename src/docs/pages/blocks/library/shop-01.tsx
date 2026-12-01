@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Badge, Button, Card, Icon } from "../../../../index";
+import { Badge, Button, Card, Icon, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Product card grid", category: "Commerce", description: "Responsive grid of product cards with gradient imagery, price and add-to-cart.", height: 640 };
@@ -26,7 +26,7 @@ export default function Shop01() {
             <div style={{ display: "grid", gap: "var(--ds-space-3)", padding: "var(--ds-space-3)" }}>
               <div style={{ display: "flex", "justify-content": "space-between", gap: "var(--ds-space-2)" }}>
                 <strong style={{ color: "var(--ds-text)" }}>{p.name}</strong>
-                <span style={{ color: "var(--ds-text)" }}>{p.price}</span>
+                <Text as="span">{p.price}</Text>
               </div>
               <Button size="sm" variant="secondary" fullWidth prefix={<Icon name="shopping-cart" size="sm" />}>Add to cart</Button>
             </div>

@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Avatar, Card, Icon } from "../../../../index";
+import { Avatar, Card, Icon, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Testimonials", category: "Marketing", description: "Customer quotes with avatars in a responsive grid.", height: 520 };
@@ -30,7 +30,7 @@ export default function Mkt04() {
                 <Avatar name={q.name} />
                 <span style={{ display: "grid" }}>
                   <strong style={{ color: "var(--ds-text)" }}>{q.name}</strong>
-                  <span style={{ color: "var(--ds-text-muted)", "font-size": "0.875rem" }}>{q.role}</span>
+                  <Text as="span" size="sm" color="muted">{q.role}</Text>
                 </span>
               </figcaption>
             </figure>

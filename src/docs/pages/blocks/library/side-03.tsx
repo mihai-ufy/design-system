@@ -33,7 +33,7 @@ export default function Side03() {
                 <Avatar name="Maya Chen" size="sm" />
                 <span style={{ display: "grid", "text-align": "left", "min-width": 0 }}>
                   <span style={{ "font-weight": 600, color: "var(--ds-text)" }}>Maya Chen</span>
-                  <span style={{ "font-size": "var(--ds-text-xs)", color: "var(--ds-text-muted)" }}>maya@studio.dev</span>
+                  <Text as="span" size="xs" color="muted">maya@studio.dev</Text>
                 </span>
               </>
             }
