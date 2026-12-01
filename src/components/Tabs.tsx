@@ -41,9 +41,13 @@ export function Tabs(props: TabsProps) {
         )}</For>
         <KTabs.Indicator class="ds-tabs__indicator" />
       </KTabs.List>
-      <For each={props.items}>{(item) => (
-        <KTabs.Content class="ds-tabs__content" value={item.value}>{item.content}</KTabs.Content>
-      )}</For>
+      {/* Panels stay mounted and share one grid cell, so the container keeps the height of the
+          tallest panel and switching tabs never remounts content or shifts the layout. */}
+      <div class="ds-tabs__panels">
+        <For each={props.items}>{(item) => (
+          <KTabs.Content class="ds-tabs__content" value={item.value} forceMount>{item.content}</KTabs.Content>
+        )}</For>
+      </div>
     </KTabs>
   );
 }
