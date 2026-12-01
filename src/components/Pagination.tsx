@@ -1,0 +1,45 @@
+import "./Pagination.css";
+import { createSignal, For, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
+
+export interface PaginationProps extends Omit<JSX.HTMLAttributes<HTMLElement>, "onChange"> {
+  /** Total number of pages. */
+  total: number;
+  /** Current page, 1-based (controlled). */
+  page?: number;
+  defaultPage?: number;
+  onChange?: (page: number) => void;
+  /** Pages shown on each side of the current page. */
+  siblings?: number;
+}
+
+const ELLIPSIS = 0;
+
+function range(page: number, total: number, sib: number): number[] {
+  const set = new Set([1, total]);
+  for (let i = page - sib; i <= page + sib; i++) if (i > 0 && i <= total) set.add(i);
+  const out: number[] = [];
+  [...set].sort((a, b) => a - b).forEach((n, i, a) => {
+    if (i && n - a[i - 1] === 2) out.push(n - 1);
+    else if (i && n - a[i - 1] > 2) out.push(ELLIPSIS);
+    out.push(n);
+  });
+  return out;
+}
+
+export function Pagination(props: PaginationProps) {
+  const rest = omit(props, "total", "page", "defaultPage", "onChange", "siblings", "class");
+  const [inner, setInner] = createSignal(props.defaultPage ?? 1);
+  const page = () => Math.min(Math.max(props.page ?? inner(), 1), Math.max(props.total, 1));
+  const go = (p: number) => { if (p < 1 || p > props.total || p === page()) return; setInner(p); props.onChange?.(p); };
+  return (
+    <nav aria-label="Pagination" {...rest} class={`ds-pagination ${props.class ?? ""}`}>
+      <button type="button" class="ds-pagination__item" aria-label="Previous page" disabled={page() <= 1} onClick={() => go(page() - 1)}>‹</button>
+      <For each={range(page(), props.total, props.siblings ?? 1)}>{(n, i) => n === ELLIPSIS
+        ? <span class="ds-pagination__ellipsis" aria-hidden="true">…</span>
+        : <button type="button" class="ds-pagination__item" aria-label={`Page ${n}`} aria-current={n === page() ? "page" : undefined} onClick={() => go(n)}>{n}</button>}
+      </For>
+      <button type="button" class="ds-pagination__item" aria-label="Next page" disabled={page() >= props.total} onClick={() => go(page() + 1)}>›</button>
+    </nav>
+  );
+}

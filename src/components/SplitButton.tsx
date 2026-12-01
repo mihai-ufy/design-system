@@ -1,0 +1,33 @@
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { Button, type ButtonProps } from "./Button";
+import { Menu, type MenuEntry } from "./Menu";
+import "./SplitButton.css";
+
+export interface SplitButtonProps extends Omit<ButtonProps, "shape" | "suffix"> {
+  /** Secondary actions shown in the dropdown. */
+  items: MenuEntry[];
+  /** Accessible name of the dropdown toggle. */
+  menuLabel?: string;
+  children?: JSX.Element;
+}
+
+/** Primary action button joined to a dropdown of related actions. */
+export function SplitButton(props: SplitButtonProps) {
+  const rest = omit(props, "items", "menuLabel", "class");
+  const variant = () => props.variant ?? "primary";
+  const size = () => props.size ?? "md";
+  return (
+    <span class={`ds-split ${props.class ?? ""}`}>
+      <Button {...rest} class="ds-split__main" />
+      <Menu
+        items={props.items}
+        placement="bottom-end"
+        disabled={!!props.disabled}
+        aria-label={props.menuLabel ?? "More actions"}
+        triggerClass={`ds-btn ds-btn--${variant()} ds-btn--${size()} ds-btn--square ds-split__toggle`}
+        trigger={<span aria-hidden="true">▾</span>}
+      />
+    </span>
+  );
+}

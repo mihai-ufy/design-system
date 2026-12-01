@@ -1,0 +1,35 @@
+import "./RelativeTimeCard.css";
+import { omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { Tooltip } from "./Tooltip";
+
+export interface RelativeTimeCardProps extends JSX.TimeHTMLAttributes<HTMLTimeElement> {
+  /** The date to display. */
+  date: Date | string | number;
+  locale?: string;
+  /** Reference "now" (useful for tests and docs). */
+  now?: Date | number;
+}
+
+const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
+  ["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60], ["second", 1],
+];
+
+export function formatRelative(date: Date, now: Date | number, locale?: string) {
+  const diff = Math.round((date.getTime() - +now) / 1000);
+  const [unit, secs] = UNITS.find(([, s]) => Math.abs(diff) >= s) ?? UNITS[UNITS.length - 1];
+  return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(Math.round(diff / secs), unit);
+}
+
+/** Relative time ("3 hours ago") with the absolute date in a hover/focus card. */
+export function RelativeTimeCard(props: RelativeTimeCardProps) {
+  const rest = omit(props, "date", "locale", "now", "class");
+  const d = () => new Date(props.date);
+  return (
+    <Tooltip content={d().toLocaleString(props.locale, { dateStyle: "full", timeStyle: "short" })}>
+      <time {...rest} tabindex="0" datetime={d().toISOString()} class={`ds-reltime ${props.class ?? ""}`}>
+        {formatRelative(d(), props.now ?? Date.now(), props.locale)}
+      </time>
+    </Tooltip>
+  );
+}

@@ -1,0 +1,8 @@
+.ds-pagination { display: inline-flex; align-items: center; gap: var(--ds-space-1); font-size: var(--ds-text-sm); }
+.ds-pagination__item { min-width: 32px; height: 32px; padding: 0 var(--ds-space-2); border: 1px solid transparent; border-radius: var(--ds-radius-md);
+  background: transparent; color: var(--ds-text); font: inherit; cursor: pointer; touch-action: manipulation; }
+.ds-pagination__item:hover:not(:disabled) { background: var(--ds-primary-soft); }
+.ds-pagination__item[aria-current="page"] { background: var(--ds-primary); color: #fff; }
+.ds-pagination__item:disabled { opacity: 0.4; cursor: not-allowed; }
+.ds-pagination__item:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 1px; }
+.ds-pagination__ellipsis { min-width: 24px; text-align: center; color: var(--ds-text-muted); }

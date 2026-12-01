@@ -657,6 +657,7 @@
       "category": "feedback",
       "description": "Indeterminate loading indicator.",
       "useWhen": [
+        "show loading indicator",
         "button or small area pending",
         "unknown duration"
       ],
@@ -946,269 +947,1962 @@
     },
     {
       "name": "Book",
-      "status": "planned",
+      "status": "available",
       "category": "layout",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Book cover card with title and subtitle.",
+      "keywords": [
+        "book",
+        "cover",
+        "doc",
+        "card"
+      ],
+      "import": "Book",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Cover title."
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "description": "Secondary line."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "description": "Cover color (CSS).",
+          "default": "var(--ds-primary)"
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "description": "Width in px.",
+          "default": "180"
+        }
+      ],
+      "useWhen": [
+        "showing a book/doc cover",
+        "featured resource tile"
+      ],
+      "related": [
+        "Card",
+        "Entity"
+      ]
     },
     {
       "name": "Browser",
-      "status": "planned",
+      "status": "available",
       "category": "layout",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Browser window frame wrapping content.",
+      "keywords": [
+        "browser",
+        "window",
+        "frame",
+        "mockup",
+        "preview"
+      ],
+      "import": "Browser",
+      "props": [
+        {
+          "name": "url",
+          "type": "string",
+          "description": "Address bar text."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Content inside the frame."
+        }
+      ],
+      "useWhen": [
+        "mockup of a page",
+        "preview a site or screenshot"
+      ],
+      "related": [
+        "Phone",
+        "Card"
+      ]
     },
     {
       "name": "Calendar",
-      "status": "planned",
+      "status": "available",
       "category": "forms",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Month grid date picker.",
+      "keywords": [
+        "calendar",
+        "date",
+        "picker",
+        "month"
+      ],
+      "import": "Calendar",
+      "props": [
+        {
+          "name": "value",
+          "type": "Date | null",
+          "description": "Controlled date."
+        },
+        {
+          "name": "defaultValue",
+          "type": "Date | null",
+          "description": "Initial date."
+        },
+        {
+          "name": "onChange",
+          "type": "(date: Date) => void",
+          "description": "Called on selection."
+        },
+        {
+          "name": "min",
+          "type": "Date",
+          "description": "Earliest selectable date."
+        },
+        {
+          "name": "max",
+          "type": "Date",
+          "description": "Latest selectable date."
+        },
+        {
+          "name": "weekStart",
+          "type": "0 | 1",
+          "description": "First weekday (0 Sunday, 1 Monday).",
+          "default": "0"
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "description": "Locale for names."
+        }
+      ],
+      "useWhen": [
+        "pick a single date",
+        "date constraints needed"
+      ],
+      "related": [
+        "TextField",
+        "RelativeTimeCard"
+      ]
     },
     {
       "name": "Capacity",
-      "status": "planned",
+      "status": "available",
       "category": "data-display",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Segmented usage bar.",
+      "keywords": [
+        "capacity",
+        "usage",
+        "quota",
+        "segments",
+        "meter"
+      ],
+      "import": "Capacity",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current value."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "Maximum value.",
+          "default": "100"
+        },
+        {
+          "name": "segments",
+          "type": "number",
+          "description": "Number of segments.",
+          "default": "10"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label.",
+          "default": "Capacity"
+        }
+      ],
+      "useWhen": [
+        "show quota or usage",
+        "coarse fill level"
+      ],
+      "related": [
+        "Progress",
+        "Gauge"
+      ]
     },
     {
       "name": "Choicebox",
-      "status": "planned",
+      "status": "available",
       "category": "forms",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Selectable card-style option group.",
+      "keywords": [
+        "choicebox",
+        "choice",
+        "card",
+        "option",
+        "select"
+      ],
+      "import": "Choicebox",
+      "props": [
+        {
+          "name": "options",
+          "type": "ChoiceboxOption[]",
+          "description": "Options {value,label,description?,disabled?}."
+        },
+        {
+          "name": "label",
+          "type": "JSX.Element",
+          "description": "Group label."
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "description": "Controlled selected values."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "description": "Initial selected values."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "description": "Allow multiple selection."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disable all."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class.",
+          "default": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string[]) => void",
+          "description": "Called on change."
+        }
+      ],
+      "useWhen": [
+        "choose with descriptions per option",
+        "single or multiple choice cards"
+      ],
+      "related": [
+        "Radio",
+        "Checkbox"
+      ]
     },
     {
       "name": "CodeBlock",
-      "status": "planned",
+      "status": "available",
       "category": "layout",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Code display block with optional filename and line numbers.",
+      "keywords": [
+        "code",
+        "block",
+        "syntax",
+        "pre",
+        "filename"
+      ],
+      "import": "CodeBlock",
+      "props": [
+        {
+          "name": "code",
+          "type": "string",
+          "description": "Code text."
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "description": "Language label.",
+          "default": ""
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "description": "Header filename."
+        },
+        {
+          "name": "lineNumbers",
+          "type": "boolean",
+          "description": "Show line numbers."
+        }
+      ],
+      "useWhen": [
+        "show multi-line code",
+        "code with a filename"
+      ],
+      "related": [
+        "Snippet",
+        "Card"
+      ]
     },
     {
       "name": "Combobox",
-      "status": "planned",
+      "status": "available",
       "category": "forms",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Searchable single-select input.",
+      "keywords": [
+        "combobox",
+        "autocomplete",
+        "search",
+        "select",
+        "filter"
+      ],
+      "import": "Combobox",
+      "props": [
+        {
+          "name": "options",
+          "type": "ComboboxOption[]",
+          "description": "Options {value,label,disabled?}."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Field label."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Help text."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Placeholder."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disable."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class.",
+          "default": ""
+        },
+        {
+          "name": "filter",
+          "type": "(option, query) => boolean",
+          "description": "Custom filter."
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "description": "Controlled value."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "description": "Initial value."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string | null) => void",
+          "description": "Called on change."
+        }
+      ],
+      "useWhen": [
+        "long option list needs filtering",
+        "single value from many"
+      ],
+      "related": [
+        "Select",
+        "MultiSelect"
+      ]
     },
     {
       "name": "CommandMenu",
-      "status": "planned",
+      "status": "available",
       "category": "navigation",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Command palette dialog with search.",
+      "keywords": [
+        "command",
+        "palette",
+        "search",
+        "cmdk",
+        "shortcut"
+      ],
+      "import": "CommandMenu",
+      "props": [
+        {
+          "name": "items",
+          "type": "CommandItem[]",
+          "description": "Items {id,label,group?,shortcut?,icon?,keywords?,onSelect?}."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Controlled open."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "Initially open.",
+          "default": "false"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Open change handler."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Search placeholder.",
+          "default": "Type a command or search..."
+        },
+        {
+          "name": "hotkey",
+          "type": "boolean",
+          "description": "Toggle with Cmd/Ctrl+K."
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "description": "Text when no matches.",
+          "default": "No results found."
+        }
+      ],
+      "useWhen": [
+        "global quick actions",
+        "keyboard-driven navigation"
+      ],
+      "related": [
+        "Modal",
+        "KeyboardInput"
+      ]
     },
     {
       "name": "ContextCard",
-      "status": "planned",
+      "status": "available",
       "category": "overlay",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Hover card showing rich context for a trigger.",
+      "keywords": [
+        "hover",
+        "card",
+        "preview",
+        "context",
+        "link"
+      ],
+      "import": "ContextCard",
+      "props": [
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Trigger element."
+        },
+        {
+          "name": "content",
+          "type": "JSX.Element",
+          "description": "Card content."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Link href for trigger."
+        },
+        {
+          "name": "placement",
+          "type": "\"bottom-start\" | \"bottom\" | \"bottom-end\" | \"top-start\" | \"top\" | \"top-end\" | \"right\" | \"left\"",
+          "description": "Card placement.",
+          "default": "bottom-start"
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "description": "Open delay ms.",
+          "default": "300"
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "description": "Close delay ms.",
+          "default": "200"
+        }
+      ],
+      "useWhen": [
+        "preview on hover of a link/mention",
+        "extra details without click"
+      ],
+      "related": [
+        "Popover",
+        "Tooltip"
+      ]
     },
     {
       "name": "Description",
-      "status": "planned",
+      "status": "available",
       "category": "data-display",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Title with hint and content, for labeled setting blocks.",
+      "keywords": [
+        "description",
+        "title",
+        "hint",
+        "setting",
+        "label"
+      ],
+      "import": "Description",
+      "props": [
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "Title."
+        },
+        {
+          "name": "hint",
+          "type": "JSX.Element",
+          "description": "Secondary hint."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Content."
+        }
+      ],
+      "useWhen": [
+        "settings row with title and hint",
+        "labeled content block"
+      ],
+      "related": [
+        "Text",
+        "Card"
+      ]
     },
     {
       "name": "Drawer",
-      "status": "planned",
+      "status": "available",
       "category": "overlay",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Edge-anchored panel dialog.",
+      "keywords": [
+        "drawer",
+        "sheet",
+        "panel",
+        "side",
+        "dialog"
+      ],
+      "import": "Drawer",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Controlled open."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "Initially open."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Open change handler."
+        },
+        {
+          "name": "trigger",
+          "type": "JSX.Element",
+          "description": "Trigger element."
+        },
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "Title."
+        },
+        {
+          "name": "description",
+          "type": "JSX.Element",
+          "description": "Description."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Body."
+        },
+        {
+          "name": "actions",
+          "type": "JSX.Element",
+          "description": "Footer actions."
+        },
+        {
+          "name": "side",
+          "type": "\"left\" | \"right\" | \"bottom\"",
+          "description": "Edge to attach to.",
+          "default": "right"
+        }
+      ],
+      "useWhen": [
+        "secondary flow without leaving page",
+        "mobile bottom sheet"
+      ],
+      "related": [
+        "Modal",
+        "Popover"
+      ]
     },
     {
       "name": "EmptyState",
-      "status": "planned",
+      "status": "available",
       "category": "feedback",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Placeholder for empty lists or views.",
+      "keywords": [
+        "empty",
+        "placeholder",
+        "no data",
+        "blank"
+      ],
+      "import": "EmptyState",
+      "props": [
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "Title."
+        },
+        {
+          "name": "description",
+          "type": "JSX.Element",
+          "description": "Explanation."
+        },
+        {
+          "name": "icon",
+          "type": "JSX.Element",
+          "description": "Icon."
+        },
+        {
+          "name": "action",
+          "type": "JSX.Element",
+          "description": "Call-to-action."
+        }
+      ],
+      "useWhen": [
+        "no data yet",
+        "guide user to first action"
+      ],
+      "related": [
+        "Note",
+        "Card"
+      ]
     },
     {
       "name": "Entity",
-      "status": "planned",
+      "status": "available",
       "category": "data-display",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Row with avatar/media, title, subtitle and action.",
+      "keywords": [
+        "entity",
+        "avatar",
+        "row",
+        "list",
+        "item"
+      ],
+      "import": "Entity",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Title."
+        },
+        {
+          "name": "subtitle",
+          "type": "JSX.Element",
+          "description": "Subtitle."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "description": "Avatar image URL."
+        },
+        {
+          "name": "media",
+          "type": "JSX.Element",
+          "description": "Custom media instead of avatar."
+        },
+        {
+          "name": "action",
+          "type": "JSX.Element",
+          "description": "Trailing action."
+        }
+      ],
+      "useWhen": [
+        "list of users, projects or items",
+        "avatar with text and action"
+      ],
+      "related": [
+        "Avatar",
+        "Card"
+      ]
     },
     {
       "name": "ErrorMessage",
-      "status": "planned",
+      "status": "available",
       "category": "feedback",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Inline error text.",
+      "keywords": [
+        "error",
+        "message",
+        "validation",
+        "invalid"
+      ],
+      "import": "ErrorMessage",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "description": "Text size.",
+          "default": "sm"
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Message."
+        }
+      ],
+      "useWhen": [
+        "field or section error text"
+      ],
+      "related": [
+        "Note",
+        "TextField"
+      ]
     },
     {
       "name": "Feedback",
-      "status": "planned",
+      "status": "available",
       "category": "feedback",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Rating and comment form.",
+      "keywords": [
+        "feedback",
+        "rating",
+        "comment",
+        "survey"
+      ],
+      "import": "Feedback",
+      "props": [
+        {
+          "name": "onSubmit",
+          "type": "(rating: number, comment: string) => void",
+          "description": "Submit handler."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Form label.",
+          "default": "How was your experience?"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Comment placeholder.",
+          "default": "Tell us more (optional)"
+        }
+      ],
+      "useWhen": [
+        "collect rating and comment",
+        "page feedback widget"
+      ],
+      "related": [
+        "Textarea",
+        "Popover"
+      ]
     },
     {
       "name": "Gauge",
-      "status": "planned",
+      "status": "available",
       "category": "feedback",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Circular value gauge.",
+      "keywords": [
+        "gauge",
+        "score",
+        "circular",
+        "meter",
+        "percent"
+      ],
+      "import": "Gauge",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current value."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "Maximum value.",
+          "default": "100"
+        },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"success\" | \"danger\"",
+          "description": "Color tone.",
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size.",
+          "default": "md"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label.",
+          "default": "Gauge"
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "description": "Show value text."
+        }
+      ],
+      "useWhen": [
+        "show a score or percentage",
+        "single metric against max"
+      ],
+      "related": [
+        "Progress",
+        "Capacity"
+      ]
     },
     {
       "name": "KeyboardInput",
-      "status": "planned",
+      "status": "available",
       "category": "forms",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Keyboard key hint (kbd).",
+      "keywords": [
+        "kbd",
+        "keyboard",
+        "shortcut",
+        "key",
+        "hotkey"
+      ],
+      "import": "KeyboardInput",
+      "props": [
+        {
+          "name": "keys",
+          "type": "string[]",
+          "description": "Keys to render."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "description": "Size.",
+          "default": "md"
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Custom key content."
+        }
+      ],
+      "useWhen": [
+        "show shortcuts",
+        "document key combos"
+      ],
+      "related": [
+        "CommandMenu",
+        "Tooltip"
+      ]
     },
     {
       "name": "LoadingDots",
-      "status": "planned",
+      "status": "available",
       "category": "feedback",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Animated three-dot loading indicator.",
+      "keywords": [
+        "loading",
+        "dots",
+        "pending",
+        "typing"
+      ],
+      "import": "LoadingDots",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size.",
+          "default": "md"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label.",
+          "default": "Loading"
+        }
+      ],
+      "useWhen": [
+        "inline pending text",
+        "chat or typing wait"
+      ],
+      "related": [
+        "Spinner",
+        "Skeleton"
+      ]
     },
     {
       "name": "MultiSelect",
-      "status": "planned",
+      "status": "available",
       "category": "forms",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Searchable multi-select with chips; also accepts Combobox props (options, label, hint, error, placeholder, disabled, name, filter).",
+      "keywords": [
+        "multiselect",
+        "multiple",
+        "tags",
+        "chips",
+        "select"
+      ],
+      "import": "MultiSelect",
+      "props": [
+        {
+          "name": "value",
+          "type": "string[]",
+          "description": "Controlled values."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "description": "Initial values."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string[]) => void",
+          "description": "Called on change."
+        }
+      ],
+      "useWhen": [
+        "choose several from a list",
+        "tag-like selection"
+      ],
+      "related": [
+        "Combobox",
+        "Select"
+      ]
     },
     {
       "name": "Note",
-      "status": "planned",
+      "status": "available",
       "category": "feedback",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Inline callout with tone.",
+      "keywords": [
+        "note",
+        "callout",
+        "alert",
+        "banner",
+        "info"
+      ],
+      "import": "Note",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+          "description": "Tone.",
+          "default": "neutral"
+        },
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "Title."
+        },
+        {
+          "name": "action",
+          "type": "JSX.Element",
+          "description": "Action element."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Body."
+        }
+      ],
+      "useWhen": [
+        "static info/warning in content",
+        "callout with optional action"
+      ],
+      "related": [
+        "Toast",
+        "ErrorMessage"
+      ]
     },
     {
       "name": "Pagination",
-      "status": "planned",
+      "status": "available",
       "category": "navigation",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Page navigation control.",
+      "keywords": [
+        "pagination",
+        "pages",
+        "paging",
+        "next",
+        "previous"
+      ],
+      "import": "Pagination",
+      "props": [
+        {
+          "name": "total",
+          "type": "number",
+          "description": "Total pages."
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "description": "Controlled page (1-based)."
+        },
+        {
+          "name": "defaultPage",
+          "type": "number",
+          "description": "Initial page.",
+          "default": "1"
+        },
+        {
+          "name": "onChange",
+          "type": "(page: number) => void",
+          "description": "Page change handler."
+        },
+        {
+          "name": "siblings",
+          "type": "number",
+          "description": "Pages shown beside current.",
+          "default": "1"
+        }
+      ],
+      "useWhen": [
+        "paged lists or tables",
+        "large result sets"
+      ],
+      "related": [
+        "Table",
+        "Tabs"
+      ]
     },
     {
       "name": "Phone",
-      "status": "planned",
+      "status": "available",
       "category": "layout",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Phone device frame wrapping content.",
+      "keywords": [
+        "phone",
+        "mobile",
+        "device",
+        "frame",
+        "mockup"
+      ],
+      "import": "Phone",
+      "props": [
+        {
+          "name": "width",
+          "type": "number",
+          "description": "Width in px.",
+          "default": "240"
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Screen content."
+        }
+      ],
+      "useWhen": [
+        "mobile mockup",
+        "preview responsive UI"
+      ],
+      "related": [
+        "Browser",
+        "Card"
+      ]
     },
     {
       "name": "Popover",
-      "status": "planned",
+      "status": "available",
       "category": "overlay",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Click-triggered floating panel.",
+      "keywords": [
+        "popover",
+        "popup",
+        "floating",
+        "overlay",
+        "dropdown"
+      ],
+      "import": "Popover",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Controlled open."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "Initially open."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Open change handler."
+        },
+        {
+          "name": "trigger",
+          "type": "JSX.Element",
+          "description": "Trigger element."
+        },
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "Title."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Content."
+        },
+        {
+          "name": "placement",
+          "type": "\"bottom-start\" | \"bottom\" | \"bottom-end\" | \"top-start\" | \"top\" | \"top-end\" | \"right\" | \"left\"",
+          "description": "Placement.",
+          "default": "bottom-start"
+        },
+        {
+          "name": "triggerClass",
+          "type": "string",
+          "description": "Class for trigger wrapper.",
+          "default": "ds-popover__trigger"
+        },
+        {
+          "name": "arrow",
+          "type": "boolean",
+          "description": "Show arrow."
+        }
+      ],
+      "useWhen": [
+        "extra content or controls on click",
+        "anchored menu-like panel"
+      ],
+      "related": [
+        "Tooltip",
+        "Menu",
+        "Drawer"
+      ]
     },
     {
       "name": "Progress",
-      "status": "planned",
+      "status": "available",
       "category": "feedback",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Determinate or indeterminate progress bar.",
+      "keywords": [
+        "progress",
+        "bar",
+        "loading",
+        "percent"
+      ],
+      "import": "Progress",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current value; omit for indeterminate.",
+          "default": "0"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "Maximum value.",
+          "default": "100"
+        },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"success\" | \"danger\"",
+          "description": "Color tone.",
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size.",
+          "default": "md"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label.",
+          "default": "Progress"
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "description": "Show value text."
+        }
+      ],
+      "useWhen": [
+        "upload/task progress",
+        "known completion fraction"
+      ],
+      "related": [
+        "Spinner",
+        "Gauge"
+      ]
     },
     {
       "name": "Radio",
-      "status": "planned",
+      "status": "available",
       "category": "forms",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Single-choice radio group.",
+      "keywords": [
+        "radio",
+        "group",
+        "choice",
+        "option",
+        "form"
+      ],
+      "import": "Radio",
+      "props": [
+        {
+          "name": "options",
+          "type": "RadioOption[]",
+          "description": "Options {value,label,description?,disabled?}."
+        },
+        {
+          "name": "label",
+          "type": "JSX.Element",
+          "description": "Group label."
+        },
+        {
+          "name": "hint",
+          "type": "JSX.Element",
+          "description": "Help text."
+        },
+        {
+          "name": "error",
+          "type": "JSX.Element",
+          "description": "Error message."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Controlled value."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial value.",
+          "default": ""
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "description": "Layout.",
+          "default": "vertical"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "description": "Size.",
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disable all."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Mark required."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class.",
+          "default": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "description": "Called on change."
+        }
+      ],
+      "useWhen": [
+        "one choice from few options",
+        "options with descriptions"
+      ],
+      "related": [
+        "Select",
+        "Choicebox",
+        "Checkbox"
+      ]
     },
     {
       "name": "RelativeTimeCard",
-      "status": "planned",
+      "status": "available",
       "category": "overlay",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Relative time text with hover card of absolute time.",
+      "keywords": [
+        "time",
+        "relative",
+        "date",
+        "ago",
+        "timestamp"
+      ],
+      "import": "RelativeTimeCard",
+      "props": [
+        {
+          "name": "date",
+          "type": "Date | string | number",
+          "description": "Timestamp."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "description": "Locale."
+        },
+        {
+          "name": "now",
+          "type": "Date | number",
+          "description": "Reference time."
+        }
+      ],
+      "useWhen": [
+        "show 'x minutes ago'",
+        "timestamps in feeds"
+      ],
+      "related": [
+        "Tooltip",
+        "ContextCard"
+      ]
     },
     {
       "name": "Scroller",
-      "status": "planned",
+      "status": "available",
       "category": "navigation",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Scroll container with edge fade masks.",
+      "keywords": [
+        "scroll",
+        "scroller",
+        "overflow",
+        "fade",
+        "container"
+      ],
+      "import": "Scroller",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "description": "Scroll axis.",
+          "default": "vertical"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Content."
+        }
+      ],
+      "useWhen": [
+        "overflowing lists",
+        "horizontal scrolling rows"
+      ],
+      "related": [
+        "ShowMore",
+        "Table"
+      ]
     },
     {
       "name": "ShowMore",
-      "status": "planned",
+      "status": "available",
       "category": "navigation",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Collapsible content with expand toggle.",
+      "keywords": [
+        "show more",
+        "expand",
+        "collapse",
+        "clamp",
+        "truncate"
+      ],
+      "import": "ShowMore",
+      "props": [
+        {
+          "name": "collapsedHeight",
+          "type": "number",
+          "description": "Collapsed height in px.",
+          "default": "80"
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "description": "Controlled expanded."
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "description": "Initially expanded.",
+          "default": "false"
+        },
+        {
+          "name": "onChange",
+          "type": "(expanded: boolean) => void",
+          "description": "Change handler."
+        },
+        {
+          "name": "moreLabel",
+          "type": "string",
+          "description": "Expand label.",
+          "default": "Show more"
+        },
+        {
+          "name": "lessLabel",
+          "type": "string",
+          "description": "Collapse label.",
+          "default": "Show less"
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Content."
+        }
+      ],
+      "useWhen": [
+        "clamp long content",
+        "expand/collapse text"
+      ],
+      "related": [
+        "Collapse",
+        "Scroller"
+      ]
     },
     {
       "name": "Slider",
-      "status": "planned",
+      "status": "available",
       "category": "forms",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Range input for a numeric value.",
+      "keywords": [
+        "slider",
+        "range",
+        "number",
+        "input"
+      ],
+      "import": "Slider",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Field label."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Controlled value."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "description": "Initial value."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "description": "Minimum.",
+          "default": "0"
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "Maximum.",
+          "default": "100"
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "description": "Step.",
+          "default": "1"
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "description": "Show current value."
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "description": "Value formatter."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) => void",
+          "description": "Change handler."
+        }
+      ],
+      "useWhen": [
+        "pick a number in a range",
+        "continuous adjustments"
+      ],
+      "related": [
+        "TextField",
+        "Progress"
+      ]
     },
     {
       "name": "Snippet",
-      "status": "planned",
+      "status": "available",
       "category": "layout",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Copyable command or text snippet.",
+      "keywords": [
+        "snippet",
+        "copy",
+        "command",
+        "clipboard",
+        "terminal"
+      ],
+      "import": "Snippet",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Text to display and copy."
+        },
+        {
+          "name": "prompt",
+          "type": "string",
+          "description": "Prompt prefix (e.g. $).",
+          "default": "$"
+        },
+        {
+          "name": "onCopy",
+          "type": "(text: string) => void",
+          "description": "Called after copy."
+        }
+      ],
+      "useWhen": [
+        "show a shell command to copy",
+        "one-line copyable text"
+      ],
+      "related": [
+        "CodeBlock",
+        "Button"
+      ]
     },
     {
       "name": "SplitButton",
-      "status": "planned",
+      "status": "available",
       "category": "forms",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Button with attached dropdown menu.",
+      "keywords": [
+        "split",
+        "button",
+        "menu",
+        "dropdown",
+        "actions"
+      ],
+      "import": "SplitButton",
+      "props": [
+        {
+          "name": "items",
+          "type": "MenuEntry[]",
+          "description": "Menu entries."
+        },
+        {
+          "name": "menuLabel",
+          "type": "string",
+          "description": "Accessible label for menu trigger.",
+          "default": "More actions"
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Button label."
+        },
+        {
+          "name": "...ButtonProps",
+          "type": "ButtonProps",
+          "description": "Button props except shape and suffix."
+        }
+      ],
+      "useWhen": [
+        "primary action plus alternatives"
+      ],
+      "related": [
+        "Button",
+        "Menu"
+      ]
     },
     {
       "name": "Stack",
-      "status": "planned",
+      "status": "available",
       "category": "layout",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Flex layout helper with gap.",
+      "keywords": [
+        "stack",
+        "flex",
+        "layout",
+        "gap",
+        "row",
+        "column"
+      ],
+      "import": "Stack",
+      "props": [
+        {
+          "name": "direction",
+          "type": "\"row\" | \"column\"",
+          "description": "Flex direction.",
+          "default": "column"
+        },
+        {
+          "name": "gap",
+          "type": "1 | 2 | 3 | 4 | 5 | 6",
+          "description": "Spacing step.",
+          "default": "3"
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+          "description": "Cross-axis alignment.",
+          "default": "stretch"
+        },
+        {
+          "name": "justify",
+          "type": "\"start\" | \"center\" | \"end\" | \"between\"",
+          "description": "Main-axis distribution.",
+          "default": "start"
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "description": "Allow wrapping."
+        }
+      ],
+      "useWhen": [
+        "arrange children in row or column",
+        "consistent spacing"
+      ],
+      "related": [
+        "Card",
+        "Text"
+      ]
     },
     {
       "name": "StatusDot",
-      "status": "planned",
+      "status": "available",
       "category": "feedback",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Colored status indicator dot.",
+      "keywords": [
+        "status",
+        "dot",
+        "indicator",
+        "health",
+        "pulse"
+      ],
+      "import": "StatusDot",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
+          "description": "Tone.",
+          "default": "neutral"
+        },
+        {
+          "name": "pulse",
+          "type": "boolean",
+          "description": "Animate pulse."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible/visible label."
+        }
+      ],
+      "useWhen": [
+        "show online/health state",
+        "inline status with label"
+      ],
+      "related": [
+        "Badge",
+        "Note"
+      ]
     },
     {
       "name": "Text",
-      "status": "planned",
+      "status": "available",
       "category": "layout",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Typography primitive.",
+      "keywords": [
+        "text",
+        "typography",
+        "heading",
+        "font",
+        "paragraph"
+      ],
+      "import": "Text",
+      "props": [
+        {
+          "name": "as",
+          "type": "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"label\" | \"strong\" | \"em\"",
+          "description": "Element tag.",
+          "default": "p"
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "description": "Size.",
+          "default": "md"
+        },
+        {
+          "name": "weight",
+          "type": "\"regular\" | \"medium\" | \"semibold\"",
+          "description": "Weight.",
+          "default": "regular"
+        },
+        {
+          "name": "color",
+          "type": "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\"",
+          "description": "Color.",
+          "default": "default"
+        },
+        {
+          "name": "truncate",
+          "type": "boolean",
+          "description": "Ellipsis overflow."
+        },
+        {
+          "name": "mono",
+          "type": "boolean",
+          "description": "Monospace font."
+        }
+      ],
+      "useWhen": [
+        "consistent text styles",
+        "heading or muted text"
+      ],
+      "related": [
+        "Stack",
+        "Description"
+      ]
     },
     {
       "name": "Textarea",
-      "status": "planned",
+      "status": "available",
       "category": "forms",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Multi-line text input.",
+      "keywords": [
+        "textarea",
+        "multiline",
+        "input",
+        "text",
+        "form"
+      ],
+      "import": "Textarea",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Field label."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Help text."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Controlled value."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial value.",
+          "default": ""
+        },
+        {
+          "name": "resize",
+          "type": "\"none\" | \"vertical\" | \"both\"",
+          "description": "Resize handle.",
+          "default": "vertical"
+        },
+        {
+          "name": "autoResize",
+          "type": "boolean",
+          "description": "Grow with content."
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "description": "Max characters."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "description": "Change handler."
+        }
+      ],
+      "useWhen": [
+        "long-form text",
+        "auto-growing comment box"
+      ],
+      "related": [
+        "TextField",
+        "Feedback"
+      ]
     },
     {
       "name": "ThemeSwitcher",
-      "status": "planned",
+      "status": "available",
       "category": "navigation",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Light/dark/system theme selector.",
+      "keywords": [
+        "theme",
+        "dark",
+        "light",
+        "system",
+        "switcher"
+      ],
+      "import": "ThemeSwitcher",
+      "props": [
+        {
+          "name": "defaultValue",
+          "type": "Theme",
+          "description": "Initial theme.",
+          "default": "system"
+        },
+        {
+          "name": "onChange",
+          "type": "(theme: Theme) => void",
+          "description": "Change handler."
+        }
+      ],
+      "useWhen": [
+        "let users change theme"
+      ],
+      "related": [
+        "Toggle",
+        "Tabs"
+      ]
     },
     {
       "name": "Toggle",
-      "status": "planned",
+      "status": "available",
       "category": "forms",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Pressable toggle button.",
+      "keywords": [
+        "toggle",
+        "pressed",
+        "button",
+        "toolbar"
+      ],
+      "import": "Toggle",
+      "props": [
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "description": "Controlled pressed."
+        },
+        {
+          "name": "defaultPressed",
+          "type": "boolean",
+          "description": "Initially pressed.",
+          "default": "false"
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\"",
+          "description": "Style variant.",
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size.",
+          "default": "md"
+        },
+        {
+          "name": "onChange",
+          "type": "(pressed: boolean) => void",
+          "description": "Change handler."
+        }
+      ],
+      "useWhen": [
+        "on/off toolbar-style button",
+        "pressed state button"
+      ],
+      "related": [
+        "Switch",
+        "Button"
+      ]
     },
     {
       "name": "TreeView",
-      "status": "planned",
+      "status": "available",
       "category": "navigation",
-      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
-      "keywords": []
+      "description": "Hierarchical expandable tree.",
+      "keywords": [
+        "tree",
+        "hierarchy",
+        "nested",
+        "files",
+        "expand"
+      ],
+      "import": "TreeView",
+      "props": [
+        {
+          "name": "nodes",
+          "type": "TreeNode[]",
+          "description": "Tree nodes."
+        },
+        {
+          "name": "selected",
+          "type": "string",
+          "description": "Selected node id."
+        },
+        {
+          "name": "onSelect",
+          "type": "(id: string) => void",
+          "description": "Selection handler."
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string[]",
+          "description": "Initially expanded ids."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label."
+        }
+      ],
+      "useWhen": [
+        "file or nested navigation",
+        "hierarchical data"
+      ],
+      "related": [
+        "Collapse",
+        "Menu"
+      ]
     }
   ]
 }
