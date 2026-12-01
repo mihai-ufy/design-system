@@ -1,6 +1,6 @@
 import { Errored, For, Loading, Show, createMemo, createSignal } from "solid-js";
 import { Dynamic } from "@solidjs/web";
-import { NAV, ROUTES, TOP_NAV, CREATE_PATH } from "./nav";
+import { NAV, ROUTES, TOP_NAV, CREATE_PATH, BLOCKS_PATH } from "./nav";
 import { href, path } from "./router";
 import { ThemeSwitcher } from "../components/ThemeSwitcher";
 import { CommandMenu } from "../components/CommandMenu";
@@ -40,7 +40,7 @@ export function App() {
     </For>
   );
   return (
-    <div class={path() === CREATE_PATH ? "docs docs--wide" : "docs"}>
+    <div class={path() === CREATE_PATH || path() === BLOCKS_PATH ? "docs docs--wide" : "docs"}>
       <header class="docs-header">
         <button type="button" class="docs-header__menu" aria-label="Open menu" aria-haspopup="dialog" onClick={() => setMenuOpen(true)}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" /></svg>
