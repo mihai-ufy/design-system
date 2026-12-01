@@ -1,3 +1,23 @@
+import { always, extract } from "@antithesishq/bombadil";
+import type { State } from "@antithesishq/bombadil/browser";
 import { pageProperties } from "../shared.ts";
 export * from "@antithesishq/bombadil/browser/defaults";
 export const { page_never_blank } = pageProperties("/components/split-button");
+
+const splits = extract((s: State) =>
+  [...s.document.querySelectorAll(".ds-split")].map((r) => {
+    const toggle = r.querySelector(".ds-split__toggle") as HTMLElement | null;
+    const main = r.querySelector(".ds-split__main") as HTMLElement | null;
+    return {
+      hasBoth: !!toggle && !!main,
+      toggleLabel: toggle?.getAttribute("aria-label") ?? "",
+      expanded: toggle?.getAttribute("aria-expanded") ?? null,
+      haspopup: toggle?.getAttribute("aria-haspopup") ?? null,
+      mainName: ((main?.textContent ?? "").trim() || main?.getAttribute("aria-label")) ?? "",
+    };
+  }));
+export const split_has_main_and_toggle = always(() => splits.current.every((x) => x.hasBoth));
+export const split_toggle_labelled = always(() => splits.current.every((x) => x.toggleLabel.length > 0));
+export const split_toggle_expanded_is_boolean = always(() =>
+  splits.current.every((x) => x.expanded === "true" || x.expanded === "false"));
+export const split_main_named = always(() => splits.current.every((x) => x.mainName.length > 0));

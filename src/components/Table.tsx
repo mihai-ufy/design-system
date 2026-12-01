@@ -16,7 +16,7 @@ export function Table(props: TableProps) {
     <div class="ds-table-wrap" tabindex="0" role="region" aria-label={props["aria-label"] ?? "Scrollable table"}>
       <table
         {...rest}
-        class={`ds-table ds-table--${props.size ?? "md"}${props.striped ? " ds-table--striped" : ""}${props.hoverable ? " ds-table--hoverable" : ""} ${props.class ?? ""}`}
+        class={["ds-table", `ds-table--${props.size ?? "md"}`, props.striped && "ds-table--striped", props.hoverable && "ds-table--hoverable", props.class]}
       >
         {props.caption ? <caption class="ds-table__caption">{props.caption}</caption> : null}
         {props.children}
@@ -27,13 +27,13 @@ export function Table(props: TableProps) {
 
 export interface TableSectionProps extends JSX.HTMLAttributes<HTMLTableSectionElement> {}
 export function TableHead(props: TableSectionProps) {
-  return <thead {...omit(props, "class")} class={`ds-table__head ${props.class ?? ""}`} />;
+  return <thead {...omit(props, "class")} class={["ds-table__head", props.class]} />;
 }
 export function TableBody(props: TableSectionProps) {
-  return <tbody {...omit(props, "class")} class={`ds-table__body ${props.class ?? ""}`} />;
+  return <tbody {...omit(props, "class")} class={["ds-table__body", props.class]} />;
 }
 export function TableRow(props: JSX.HTMLAttributes<HTMLTableRowElement>) {
-  return <tr {...omit(props, "class")} class={`ds-table__row ${props.class ?? ""}`} />;
+  return <tr {...omit(props, "class")} class={["ds-table__row", props.class]} />;
 }
 
 type Align = "start" | "center" | "end";
@@ -41,11 +41,11 @@ export interface TableCellProps extends Omit<JSX.TdHTMLAttributes<HTMLTableCellE
   align?: Align;
 }
 export function TableCell(props: TableCellProps) {
-  return <td {...omit(props, "align", "class")} class={`ds-table__td${props.align && props.align !== "start" ? ` ds-table__td--${props.align}` : ""} ${props.class ?? ""}`} />;
+  return <td {...omit(props, "align", "class")} class={["ds-table__td", props.align && props.align !== "start" && `ds-table__td--${props.align}`, props.class]} />;
 }
 export interface TableHeaderCellProps extends Omit<JSX.ThHTMLAttributes<HTMLTableCellElement>, "align"> {
   align?: Align;
 }
 export function TableHeaderCell(props: TableHeaderCellProps) {
-  return <th scope="col" {...omit(props, "align", "class")} class={`ds-table__th${props.align && props.align !== "start" ? ` ds-table__th--${props.align}` : ""} ${props.class ?? ""}`} />;
+  return <th scope="col" {...omit(props, "align", "class")} class={["ds-table__th", props.align && props.align !== "start" && `ds-table__th--${props.align}`, props.class]} />;
 }

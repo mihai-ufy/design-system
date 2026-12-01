@@ -16,7 +16,7 @@ export function Spinner(props: SpinnerProps) {
       {...rest}
       role="status"
       aria-label={props.label ?? "Loading"}
-      class={`ds-spinner ds-spinner--${props.size ?? "md"} ${props.color && props.color !== "muted" ? `ds-spinner--${props.color}` : ""} ${props.class ?? ""}`}
+      class={["ds-spinner", `ds-spinner--${props.size ?? "md"}`, props.color && props.color !== "muted" && `ds-spinner--${props.color}`, props.class]}
     >
       <svg class="ds-spinner__svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
         <circle class="ds-spinner__track" cx="12" cy="12" r="9.5" />
