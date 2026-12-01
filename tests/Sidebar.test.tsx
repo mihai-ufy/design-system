@@ -102,3 +102,36 @@ describe("Sidebar", () => {
     expect(container.querySelector(".ds-sidebar__content.c")).toBeTruthy();
   });
 });
+
+describe("Sidebar narrow provider", () => {
+  it("starts closed below 640px, shows a scrim when opened, closes on scrim click and Escape", async () => {
+    const callbacks: (() => void)[] = [];
+    const RO = globalThis.ResizeObserver;
+    const rect = HTMLElement.prototype.getBoundingClientRect;
+    (globalThis as any).ResizeObserver = class { constructor(cb: () => void) { callbacks.push(cb); } observe() {} disconnect() {} };
+    HTMLElement.prototype.getBoundingClientRect = function () { return { width: this.classList.contains("ds-sidebar-provider") ? 375 : 0 } as DOMRect; };
+    try {
+      const { container } = mount(demo());
+      callbacks.forEach((cb) => cb());
+      await Promise.resolve();
+      const nav = () => container.querySelector(".ds-sidebar")!;
+      const scrim = () => container.querySelector(".ds-sidebar-provider__scrim") as HTMLElement | null;
+      expect(nav().getAttribute("data-state")).toBe("collapsed");
+      expect(scrim()).toBeNull();
+      (container.querySelector(".ds-sidebar__trigger") as HTMLElement).click();
+      await Promise.resolve();
+      expect(nav().getAttribute("data-state")).toBe("expanded");
+      scrim()!.click();
+      await Promise.resolve();
+      expect(nav().getAttribute("data-state")).toBe("collapsed");
+      (container.querySelector(".ds-sidebar__trigger") as HTMLElement).click();
+      await Promise.resolve();
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      await Promise.resolve();
+      expect(nav().getAttribute("data-state")).toBe("collapsed");
+    } finally {
+      (globalThis as any).ResizeObserver = RO;
+      HTMLElement.prototype.getBoundingClientRect = rect;
+    }
+  });
+});
