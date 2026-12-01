@@ -36,7 +36,7 @@ export const LIBRARIES = [
 ];
 
 export const MAP = {
-  lucide: {},
+  lucide: { filter: "funnel" },
   tabler: {
     zap: "bolt", reply: "arrow-back-up", "star-filled": "star-filled", "square-filled": "square-filled",
     "arrow-up-down": "arrows-up-down", "book-open": "book", "bot": "robot", "chevrons-up-down": "selector",

@@ -17,6 +17,15 @@ To add a page: create the file in `src/docs/pages/...` and add one line to `nav.
 
 Design language: editorial precision (indigo `#6366F1` interactive color, General Sans display, DM Sans body, JetBrains Mono code, flat bordered cards that lift on hover). Tokens live in `src/tokens`; `[data-theme="dark"]` overrides them.
 
+## Icons
+
+Components draw icons through one semantic layer (`src/icons`): `<Icon name="search" />` takes a Lucide-vocabulary name (`ICON_NAMES`) and the active set decides the glyph. We render SVG data ourselves because `lucide-solid` and friends require Solid 1.x.
+
+- Library choice: Lucide (default, bundled), Tabler, Phosphor, Remix or Hugeicons. Swap app-wide with `<IconProvider set={tabler}>` (`import { tabler } from "design-system/icons/tabler"`); patch single glyphs with `<IconProvider icons={{ x: MyX }}>` (Solid component or SVG markup string). Docs: Foundations > Icons.
+- `#/icons` is a gallery of the full catalogs (lazy chunks built from the `@iconify-json/*` dev dependencies by the `icon-catalog` plugin in `vite.config.ts`): search, copy SVG / Solid component, and pick the docs-wide library.
+- Regenerate the sets after editing `scripts/icons/map.mjs`: `npm run icons:gen` (`node scripts/icons/gen.mjs`; `--check` only reports missing mappings).
+- Package entry points (`exports` in package.json, pointing at source): `design-system`, `design-system/icons`, `design-system/icons/<set>`.
+
 ## Hosting
 
 Deployed on Cloudflare: https://design-system.sentimentbox.workers.dev/

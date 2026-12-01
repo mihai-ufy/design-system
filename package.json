@@ -3,6 +3,12 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./icons": "./src/icons/index.ts",
+    "./icons/*": "./src/icons/sets/*.ts",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
@@ -11,7 +17,8 @@
     "test:cli": "node --test cli/test/*.test.mjs",
     "test": "vitest run",
     "test:mutation": "stryker run",
-    "test:bombadil": "node tests/bombadil/run.mjs"
+    "test:bombadil": "node tests/bombadil/run.mjs",
+    "icons:gen": "node scripts/icons/gen.mjs"
   },
   "dependencies": {
     "@kobalte/core": "^2.0.0",

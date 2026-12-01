@@ -1,6 +1,6 @@
 import { Errored, For, Loading, Show, createMemo, createSignal } from "solid-js";
 import { Dynamic } from "@solidjs/web";
-import { NAV, ROUTES, TOP_NAV, CREATE_PATH, BLOCKS_PATH } from "./nav";
+import { NAV, ROUTES, TOP_NAV, CREATE_PATH, BLOCKS_PATH, ICONS_PATH } from "./nav";
 import { href, path } from "./router";
 import { ThemeSwitcher, ThemeToggle } from "../components/ThemeSwitcher";
 import { CommandMenu } from "../components/CommandMenu";
@@ -12,7 +12,7 @@ import "./docs.css";
 
 export function App() {
   const current = createMemo(() => ROUTES.find((r) => r.path === path()));
-  const wide = () => path() === CREATE_PATH || path() === BLOCKS_PATH;
+  const wide = () => path() === CREATE_PATH || path() === BLOCKS_PATH || path() === ICONS_PATH;
   // ThemeSwitcher applies data-theme before onChange; persist the resolved value.
   const persistTheme = () => {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
