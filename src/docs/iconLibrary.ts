@@ -6,11 +6,12 @@ import { createSignal } from "solid-js";
 import { DEFAULT_ICON_LIBRARY, ICON_LIBRARIES, lucide, type IconLibrary, type IconSet } from "../icons";
 
 const KEY = "ds-icon-library";
+const byId = (id: string | null) => ICON_LIBRARIES.find((l) => l.id === id);
 
 function stored(): string {
   try {
-    const v = localStorage.getItem(KEY);
-    if (v && ICON_LIBRARIES.some((l) => l.id === v)) return v;
+    const lib = byId(localStorage.getItem(KEY));
+    if (lib) return lib.id;
   } catch {}
   return DEFAULT_ICON_LIBRARY;
 }
@@ -21,12 +22,12 @@ const [iconSet, setIconSetSignal] = createSignal<IconSet>(lucide);
 /** Id of the selected library ("lucide", "tabler", ...). */
 export { libraryId as iconLibraryId, iconSet };
 
-export const iconLibrary = (): IconLibrary => ICON_LIBRARIES.find((l) => l.id === libraryId()) ?? ICON_LIBRARIES[0];
+export const iconLibrary = (): IconLibrary => byId(libraryId()) ?? ICON_LIBRARIES[0];
 
 let request = 0;
 /** Select a library: updates the id immediately and swaps the set once its chunk has loaded. */
 export function setIconLibrary(id: string) {
-  const lib = ICON_LIBRARIES.find((l) => l.id === id);
+  const lib = byId(id);
   if (!lib) return;
   setLibraryIdSignal(id);
   const mine = ++request;

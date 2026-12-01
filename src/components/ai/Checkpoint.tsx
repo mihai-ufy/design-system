@@ -10,10 +10,6 @@ export interface CheckpointProps extends JSX.HTMLAttributes<HTMLDivElement> {
   active?: boolean;
 }
 
-function BookmarkIcon() {
-  return <Icon name="bookmark" size="xs" />;
-}
-
 /** A marked point in a conversation: icon, label/actions and a rule. Compose with CheckpointIcon, CheckpointLabel and CheckpointTrigger. */
 export function Checkpoint(props: CheckpointProps) {
   const rest = omit(props, "active", "class", "children");
@@ -26,7 +22,7 @@ export function Checkpoint(props: CheckpointProps) {
 }
 
 export function CheckpointIcon(props: { children?: JSX.Element }) {
-  return <span class="ds-checkpoint__icon"><Show when={props.children} fallback={<BookmarkIcon />}>{props.children}</Show></span>;
+  return <span class="ds-checkpoint__icon"><Show when={props.children} fallback={<Icon name="bookmark" size="xs" />}>{props.children}</Show></span>;
 }
 
 export function CheckpointLabel(props: { children?: JSX.Element }) {

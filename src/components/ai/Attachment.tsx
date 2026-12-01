@@ -36,12 +36,7 @@ export function Attachment(props: AttachmentProps) {
       class={["ds-attachment", `ds-attachment--${variant()}`, props.class]}
     >
       <span class="ds-attachment__preview" aria-hidden="true">
-        <Show
-          when={image()}
-          fallback={
-            <Icon name="file" size="sm" />
-          }
-        >
+        <Show when={image()} fallback={<Icon name="file" size="sm" />}>
           <img class="ds-attachment__img" src={props.url} alt="" />
         </Show>
       </span>

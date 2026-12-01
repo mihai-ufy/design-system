@@ -1,4 +1,4 @@
-import { For, Show, createEffect, createMemo, createSignal, onSettled } from "solid-js";
+import { For, Show, createEffect, createSignal, onSettled } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { href } from "../../router";
 import { Button, Card, CollapseGroup, Select, Slider, Tabs, Textarea, Toggle, KeyboardInput } from "../../../index";
@@ -8,6 +8,8 @@ import "./fonts.css";
 
 const SAMPLE = "The quick brown fox jumps over the lazy dog";
 const LINK_ID = "ds-font-showcase";
+const GLYPHS = GLYPH_GROUPS.flatMap(([, g]) => [...g]);
+const codePoint = (g: string) => `U+${g.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`;
 
 /** Load every showcased family from Google Fonts once; browsers only fetch the files a page actually renders. */
 function loadFonts() {
@@ -54,7 +56,6 @@ export function FontPage(props: { id: FontId }) {
   const guidePct = (v: number) => `${((m()[0] - v) / (m()[0] - m()[3])) * 100}%`;
 
   createEffect(family, () => { document.fonts.ready.then(() => marker && measure()); });
-  const glyphs = createMemo(() => GLYPH_GROUPS.flatMap(([, g]) => [...g]));
 
   return (
     <PageShell title={font().name} section="Fonts" description={`${font().tagline} ${font().use}`}>
@@ -129,12 +130,12 @@ export function FontPage(props: { id: FontId }) {
               <dt>x-height</dt><dd>{m()[1]}</dd>
               <dt>Baseline</dt><dd>{m()[2]}</dd>
               <dt>Descender</dt><dd>{m()[3]}</dd>
-              <dt>Code point</dt><dd>U+{selected().codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}</dd>
+              <dt>Code point</dt><dd>{codePoint(selected())}</dd>
             </dl>
           </div>
           <div class="fp__glyphs" style={{ "font-family": family() }} role="listbox" aria-label="Glyphs">
-            <For each={glyphs()}>{(g) => (
-              <button type="button" role="option" aria-selected={selected() === g ? "true" : "false"} class="fp__glyph" title={`U+${g.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`} onClick={() => setSelected(g)}>{g}</button>
+            <For each={GLYPHS}>{(g) => (
+              <button type="button" role="option" aria-selected={selected() === g ? "true" : "false"} class="fp__glyph" title={codePoint(g)} onClick={() => setSelected(g)}>{g}</button>
             )}</For>
           </div>
         </div>

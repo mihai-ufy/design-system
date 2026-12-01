@@ -39,7 +39,7 @@ const STATUS_LABEL: Record<PlanStepStatus, string> = {
 
 function StepIcon(props: { status: PlanStepStatus }) {
   return (
-    <span class={`ds-plan__icon ds-plan__icon--${props.status}`} aria-hidden="true">
+    <span class={["ds-plan__icon", `ds-plan__icon--${props.status}`]} aria-hidden="true">
       <Show when={props.status === "active"}><Spinner size="sm" color="current" label="In progress" /></Show>
       <Show when={props.status === "done"}>
         <Icon name="check" size="xs" class="ds-plan__glyph" />
@@ -63,7 +63,7 @@ function PlanStepItem(props: { step: PlanStep; index: number; onToggle?: PlanPro
     </span>
   );
   return (
-    <li class={`ds-plan__step ds-plan__step--${s().status}`} aria-current={s().status === "active" ? "step" : undefined}>
+    <li class={["ds-plan__step", `ds-plan__step--${s().status}`]} aria-current={s().status === "active" ? "step" : undefined}>
       <div class="ds-plan__row">
         <Show when={toggleable()} fallback={<StepIcon status={s().status} />}>
           <button
@@ -97,7 +97,7 @@ export function Plan(props: PlanProps) {
   const hasError = () => props.steps.some((s) => s.status === "error");
   return (
     <Collapsible
-      class={`ds-plan ${props.class ?? ""}`}
+      class={["ds-plan", props.class]}
       open={props.open} defaultOpen={props.defaultOpen ?? true} onOpenChange={props.onOpenChange}
     >
       <div class="ds-plan__header">

@@ -63,10 +63,11 @@ export function Terminal(props: TerminalProps) {
   const [copied, copy] = createCopy();
   const spans = createMemo(() => parseAnsi(props.output));
 
+  const toEnd = () => { scroller.scrollTop = scroller.scrollHeight; };
   createEffect(
     () => props.output,
     () => {
-      if (stick() && scroller) scroller.scrollTop = scroller.scrollHeight;
+      if (stick() && scroller) toEnd();
     },
   );
 
@@ -74,12 +75,12 @@ export function Terminal(props: TerminalProps) {
     setStick(scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 24);
   };
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === "End") { scroller.scrollTop = scroller.scrollHeight; }
-    else if (e.key === "Home") { scroller.scrollTop = 0; }
+    if (e.key === "End") toEnd();
+    else if (e.key === "Home") scroller.scrollTop = 0;
   };
 
   return (
-    <div class={`ds-terminal ${props.class ?? ""}`}>
+    <div class={["ds-terminal", props.class]}>
       <div class="ds-terminal__header">
         <span class="ds-terminal__title">
           <Icon name="terminal" size="xs" />
@@ -117,7 +118,7 @@ export function Terminal(props: TerminalProps) {
       </div>
       <Show when={!stick() && props.streaming}>
         <Button class="ds-terminal__jump" size="sm" variant="secondary" shape="pill"
-          onClick={() => { scroller.scrollTop = scroller.scrollHeight; setStick(true); }}>
+          onClick={() => { toEnd(); setStick(true); }}>
           Jump to latest
         </Button>
       </Show>

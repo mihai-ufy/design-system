@@ -1,5 +1,5 @@
 .sfd__box { height: 160px; width: 100%; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); background: var(--ds-surface); }
-.sfd__item { margin: 0; padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); }
+.sfd__item { padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); }
 .sfd__x { width: 100%; }
 .sfd__chips { display: flex; gap: var(--ds-space-2); width: max-content; padding: var(--ds-space-3); }
 .sfd__chip { padding: var(--ds-space-1) var(--ds-space-3); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); white-space: nowrap; }

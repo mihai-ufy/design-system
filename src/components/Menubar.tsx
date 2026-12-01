@@ -6,7 +6,6 @@ import "./Menubar.css";
 import { Icon } from "../icons";
 import { RtlLocale, useOverlayDir } from "./overlayDir";
 
-
 export interface MenubarProps {
   children?: JSX.Element;
   class?: string;
@@ -69,7 +68,6 @@ export function MenubarItem(props: MenubarItemProps) {
   );
 }
 
-const Check = () => <Icon name="check" size="xs" />;
 /** Radio indicator: a filled dot, not a semantic icon, so it stays drawn here. */
 const Dot = () => <svg viewBox="0 0 16 16" width="8" height="8" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6" /></svg>;
 
@@ -83,7 +81,7 @@ export function MenubarCheckboxItem(props: MenubarCheckboxItemProps) {
   return (
     <KMenubar.CheckboxItem {...rest} class={["ds-menu__item ds-menubar__check-item", props.class]}>
       <span class="ds-menubar__indicator">
-        <KMenubar.ItemIndicator><Check /></KMenubar.ItemIndicator>
+        <KMenubar.ItemIndicator><Icon name="check" size="xs" /></KMenubar.ItemIndicator>
       </span>
       {props.children}
     </KMenubar.CheckboxItem>

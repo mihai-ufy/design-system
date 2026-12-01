@@ -1,5 +1,5 @@
 import { Collapsible } from "@kobalte/core/collapsible";
-import { Show, For } from "solid-js";
+import { For, Match, Show, Switch } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons";
 import { Badge } from "../Badge";
@@ -56,13 +56,11 @@ export function ChainOfThoughtStep(props: ChainOfThoughtStepProps) {
   return (
     <li class={["ds-cot__step", `ds-cot__step--${status()}`]} aria-current={status() === "active" ? "step" : undefined}>
       <span class="ds-cot__marker" aria-hidden="true">
-        <Show when={props.icon} fallback={
-          <Show when={status() === "active"} fallback={
-            <Show when={status() === "complete"} fallback={<StatusDot tone="neutral" />}>
-              <Icon name="check" size="xs" class="ds-cot__check" />
-            </Show>
-          }><Spinner size="sm" color="current" /></Show>
-        }>{props.icon}</Show>
+        <Switch fallback={<StatusDot tone="neutral" />}>
+          <Match when={props.icon}>{props.icon}</Match>
+          <Match when={status() === "active"}><Spinner size="sm" color="current" /></Match>
+          <Match when={status() === "complete"}><Icon name="check" size="xs" class="ds-cot__check" /></Match>
+        </Switch>
       </span>
       <div class="ds-cot__body">
         <div class="ds-cot__label">

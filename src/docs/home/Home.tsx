@@ -134,7 +134,7 @@ export function Home(props: { onSearch?: () => void }) {
           <div class="home-split__actions">
             <a class="home-btn ds-btn ds-btn--secondary ds-btn--md ds-btn--square" href={href("/components/button")}><span class="ds-btn__label">Browse components</span></a>
             <a class="home-btn ds-btn ds-btn--ghost ds-btn--md ds-btn--square" href={href("/create")}><span class="ds-btn__label">Make a theme</span></a>
-            <button type="button" class="home-btn ds-btn ds-btn--ghost ds-btn--md ds-btn--square" onClick={() => props.onSearch?.()}><span class="ds-btn__label">Search the docs</span></button>
+            <Button variant="ghost" class="home-btn" onClick={() => props.onSearch?.()}>Search the docs</Button>
           </div>
         </div>
       </section>

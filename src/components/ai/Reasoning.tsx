@@ -25,18 +25,6 @@ export interface ReasoningProps {
 
 const AUTO_CLOSE_MS = 1000;
 
-function Chevron() {
-  return (
-    <Icon name="chevron-down" size="sm" class="ds-reasoning__icon" />
-  );
-}
-
-function Brain() {
-  return (
-    <Icon name="brain" size="sm" />
-  );
-}
-
 /** Collapsible panel that shows a model's thinking; opens while streaming and folds away when done. */
 export function Reasoning(props: ReasoningProps) {
   const [measured, setMeasured] = createSignal<number | undefined>();
@@ -66,15 +54,15 @@ export function Reasoning(props: ReasoningProps) {
     : seconds() === undefined ? "Thought for a few seconds" : `Thought for ${seconds()} second${seconds() === 1 ? "" : "s"}`);
 
   return (
-    <Collapsible class={`ds-reasoning ${props.class ?? ""}`} open={open()} onOpenChange={set}>
+    <Collapsible class={["ds-reasoning", props.class]} open={open()} onOpenChange={set}>
       <Collapsible.Trigger class="ds-reasoning__trigger">
         <span class="ds-reasoning__lead">
-          <Show when={props.streaming} fallback={<Brain />}>
+          <Show when={props.streaming} fallback={<Icon name="brain" size="sm" />}>
             <Spinner size="sm" label="Thinking" />
           </Show>
         </span>
-        <span class={`ds-reasoning__label ${props.streaming ? "ds-reasoning__label--shimmer" : ""}`}>{label()}</span>
-        <Chevron />
+        <span class={["ds-reasoning__label", props.streaming && "ds-reasoning__label--shimmer"]}>{label()}</span>
+        <Icon name="chevron-down" size="sm" class="ds-reasoning__icon" />
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-reasoning__content">
         <div class="ds-reasoning__body">{props.children}</div>

@@ -30,7 +30,7 @@ export function Modal(props: ModalProps) {
       <Dialog.Portal>
         <Dialog.Overlay class="ds-modal__overlay" />
         <div class="ds-modal__positioner" dir={dir()}>
-          <Dialog.Content class={`ds-modal ds-modal--${props.size ?? "md"}`}>
+          <Dialog.Content class={["ds-modal", `ds-modal--${props.size ?? "md"}`]}>
             <div class="ds-modal__header">
               <Dialog.Title class="ds-modal__title">{props.title}</Dialog.Title>
               {props.description && <Dialog.Description class="ds-modal__description">{props.description}</Dialog.Description>}

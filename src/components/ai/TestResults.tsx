@@ -116,11 +116,11 @@ export function TestResults(props: TestResultsProps): JSX.Element {
       .filter((x) => x.tests.length > 0),
   );
   return (
-    <section class={`ds-tr ${props.class ?? ""}`} aria-label={props.label ?? "Test results"}>
+    <section class={["ds-tr", props.class]} aria-label={props.label ?? "Test results"}>
       <TestSummary suites={props.suites} />
       <div class="ds-tr__filters" role="group" aria-label="Filter by status">
         <For each={filters()}>{(f) => (
-          <button type="button" class="ds-tr__filter" aria-pressed={active() === f ? "true" : "false"} onClick={() => { setFilter(f); }}>
+          <button type="button" class="ds-tr__filter" aria-pressed={active() === f ? "true" : "false"} onClick={() => setFilter(f)}>
             {f === "all" ? "All" : LABEL[f]}
             <span class="ds-tr__count">{f === "all" ? counts().total : counts()[f]}</span>
           </button>

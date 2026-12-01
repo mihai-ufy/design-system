@@ -56,7 +56,7 @@ function BlockFrame(props: { block: BlockEntry }) {
           <Button size="sm" variant="secondary" onClick={() => copy(props.block.code)}>{copied() ? "Copied" : "Copy code"}</Button>
         </div>
       </header>
-      <Show when={view() === "preview"} fallback={<CodeBlock class="blocks__code" code={props.block.code} language="tsx" filename={`${props.block.file}.tsx`} />}>
+      <Show when={view() === "preview"} fallback={<CodeBlock class="blocks__code" code={props.block.code} language="tsx" filename={`${props.block.id}.tsx`} />}>
         <div ref={stage} class="blocks__stage" style={{ "--blocks-h": `${props.block.meta.height ?? 480}px` }}>
           <div class="blocks__viewport" style={{ width: VIEWPORTS[vp()] }} data-viewport={vp()}>
             <Show when={seen()}><props.block.component /></Show>

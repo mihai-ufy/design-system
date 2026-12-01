@@ -3,7 +3,6 @@ import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons";
 
-
 export interface BreadcrumbProps extends JSX.HTMLAttributes<HTMLElement> {
   /** Accessible name of the navigation landmark. */
   label?: string;

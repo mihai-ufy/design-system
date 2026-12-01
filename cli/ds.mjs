@@ -72,7 +72,7 @@ function score(c, terms, phrase) {
     if (hay.cat.includes(t)) s += 1;
     if (hay.avoid.includes(t)) s -= 1;
   }
-  if (c.status === "available") s += s > 0 ? 0.5 : 0;
+  if (c.status === "available" && s > 0) s += 0.5;
   return s;
 }
 
@@ -92,11 +92,9 @@ function line(c) {
 function tokens() {
   const css = readFileSync(join(root, "src/tokens/tokens.css"), "utf8");
   const out = [];
-  let scope = "default";
   for (const block of css.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
-    const sel = block[1].trim();
     if (!block[2].includes("--ds-")) continue;
-    scope = sel.includes("dark") ? "dark" : "default";
+    const scope = block[1].includes("dark") ? "dark" : "default";
     for (const m of block[2].matchAll(/(--ds-[\w-]+)\s*:\s*([^;]+);/g)) {
       const name = m[1], group = name.split("-")[3];
       out.push({ name, value: m[2].trim(), scope, group });
@@ -134,7 +132,7 @@ function validate() {
     else if (c.status !== "available") errors.push(`${e} is exported but status is "${c.status}"`);
   }
   for (const c of registry.components) {
-    if (c.status === "available") for (const e of c.exports ?? [c.import]) if (!exported.includes(e)) errors.push(`${c.name} marked available but ${e} not exported`);
+    if (c.status === "available") for (const e of c.exports ?? [c.import]) if (!sources.has(e)) errors.push(`${c.name} marked available but ${e} not exported`);
     if (c.status === "available" && !c.props) errors.push(`${c.name} has no props documented`);
   }
   return { ok: !errors.length, exported, sources: Object.fromEntries([...sources].map(([k, f]) => [k, f.slice(root.length + 1)])), errors };
