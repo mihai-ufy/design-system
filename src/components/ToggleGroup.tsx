@@ -19,7 +19,7 @@ export interface ToggleGroupProps extends Omit<JSX.HTMLAttributes<HTMLDivElement
   value?: string | string[];
   defaultValue?: string | string[];
   /** Receives a string (or undefined when cleared) for single, a string[] for multiple. */
-  onChange?: (value: any) => void;
+  onChange?: (value: string | string[] | undefined) => void;
   variant?: "default" | "outline";
   size?: "sm" | "md" | "lg";
   orientation?: "horizontal" | "vertical";
@@ -29,13 +29,14 @@ export interface ToggleGroupProps extends Omit<JSX.HTMLAttributes<HTMLDivElement
 /** A set of toggle buttons sharing one selection model, with roving keyboard focus (Kobalte ToggleGroup). */
 export function ToggleGroup(props: ToggleGroupProps) {
   const rest = omit(props, "items", "type", "value", "defaultValue", "onChange", "variant", "size", "orientation", "disabled", "class");
+  const multiple = () => props.type === "multiple";
   return (
     <KToggleGroup
-      {...(rest as any)}
-      multiple={props.type === "multiple"}
-      value={props.value as any}
-      defaultValue={props.defaultValue as any}
-      onChange={(v: any) => props.onChange?.(props.type === "multiple" ? v : v ?? undefined)}
+      {...rest}
+      multiple={multiple()}
+      value={props.value as never}
+      defaultValue={props.defaultValue as never}
+      onChange={(v: unknown) => props.onChange?.((multiple() ? v : v ?? undefined) as string | string[] | undefined)}
       orientation={props.orientation ?? "horizontal"}
       disabled={props.disabled}
       class={`ds-togglegroup ds-togglegroup--${props.variant ?? "default"} ds-togglegroup--${props.orientation ?? "horizontal"} ${props.class ?? ""}`}
