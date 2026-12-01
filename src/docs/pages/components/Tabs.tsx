@@ -1,5 +1,6 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Tabs } from "../../../components/Tabs";
 import "./Tabs.css";
 
@@ -10,67 +11,89 @@ const items = [
 ];
 const withDisabled = [...items, { value: "beta", label: "Beta", content: "Beta", disabled: true }];
 
-const props = [
-  ["items", "TabItem[]", "Tabs: { value, label, content?, disabled? }."],
-  ["value / defaultValue", "string", "Controlled / initial selected tab (defaults to first)."],
-  ["onChange", "(value: string) => void", "Called when selection changes."],
-  ["variant", '"underline" | "secondary"', "Visual style. Default underline."],
-  ["size", '"sm" | "md" | "lg"', "Trigger size. Default md."],
-  ["orientation", '"horizontal" | "vertical"', "Layout and arrow-key axis."],
-  ["disabled", "boolean", "Disables all tabs."],
-  ["aria-label", "string", "Accessible name for the tab list."],
+const props: PropRow[] = [
+  ["items", "TabItem[]", "-", "Tabs: { value, label, content?, disabled? }."],
+  ["value / defaultValue", "string", "first tab", "Controlled / initial selected tab."],
+  ["onChange", "(value: string) => void", "-", "Called when selection changes."],
+  ["variant", '"underline" | "secondary"', '"underline"', "Visual style."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size."],
+  ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Layout and arrow-key axis."],
+  ["disabled", "boolean", "false", "Disables all tabs."],
+  ["aria-label", "string", "-", "Accessible name for the tab list."],
 ];
+
+const itemsCode = `const items = [
+  { value: "overview", label: "Overview", content: "Overview content." },
+  { value: "usage", label: "Usage", content: "Usage content." },
+  …
+];`;
 
 export default function TabsPage() {
   return (
-    <PageShell title="Tabs" section="Components">
-      <div class="tbs">
-        <p>Tabs switch between related views within the same context without leaving the page.</p>
+    <PageShell title="Tabs" section="Components" description="Switches between related views within the same context without leaving the page.">
+      <Example class="tbs__demo" align="stretch" code={`<Tabs items={items} aria-label="Underline tabs" />`}>
+        <Tabs items={items} aria-label="Underline tabs" />
+      </Example>
 
-        <h2>Underline</h2>
-        <div class="tbs__demo"><Tabs items={items} aria-label="Underline tabs" /></div>
+      <Section title="Usage">
+        <Code code={`import { Tabs } from "design-system";
 
-        <h2>Secondary</h2>
-        <div class="tbs__demo"><Tabs items={items} variant="secondary" aria-label="Secondary tabs" /></div>
+${itemsCode}
 
-        <h2>Sizes</h2>
-        <div class="tbs__demo">
+<Tabs items={items} aria-label="Sections" />`} />
+      </Section>
+
+      <Section title="Secondary" description="A filled style for tabs inside cards or toolbars.">
+        <Example class="tbs__demo" align="stretch" code={`<Tabs items={items} variant="secondary" aria-label="Secondary tabs" />`}>
+          <Tabs items={items} variant="secondary" aria-label="Secondary tabs" />
+        </Example>
+      </Section>
+
+      <Section title="Sizes">
+        <Example class="tbs__demo" layout="column" align="stretch" code={`<Tabs items={items} size="sm" />
+<Tabs items={items} size="md" />
+<Tabs items={items} size="lg" />`}>
           <For each={["sm", "md", "lg"] as const}>{(s) => (
             <Tabs items={items} size={s} aria-label={`${s} tabs`} />
           )}</For>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Disabled tab</h2>
-        <div class="tbs__demo"><Tabs items={withDisabled} aria-label="Tabs with disabled" /></div>
+      <Section title="Disabled tab" description="Set disabled on an item to skip it.">
+        <Example class="tbs__demo" align="stretch" code={`const items = [
+  …,
+  { value: "beta", label: "Beta", content: "Beta", disabled: true },
+];
 
-        <h2>Vertical</h2>
-        <div class="tbs__demo"><Tabs items={items} orientation="vertical" aria-label="Vertical tabs" /></div>
+<Tabs items={items} />`}>
+          <Tabs items={withDisabled} aria-label="Tabs with disabled" />
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Vertical" description="Stacks the list beside the panel; arrow keys follow the vertical axis.">
+        <Example class="tbs__demo" align="stretch" code={`<Tabs items={items} orientation="vertical" aria-label="Vertical tabs" />`}>
+          <Tabs items={items} orientation="vertical" aria-label="Vertical tabs" />
+        </Example>
+      </Section>
 
-        <h2>Guidance</h2>
-        <ul>
-          <li>Do keep labels short (one or two words) and parallel in structure.</li>
-          <li>Do use tabs for peer views of the same content type.</li>
-          <li>Don't use tabs for step-by-step flows or navigation between pages; use links.</li>
-          <li>Don't nest tabs or use more than about six; consider a menu instead.</li>
-        </ul>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Keep labels short (one or two words) and parallel in structure.", "Use tabs for peer views of the same content type."]}
+          dont={["Use tabs for step-by-step flows or navigation between pages; use links.", "Nest tabs or use more than about six; consider a menu instead."]}
+        />
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Built on Kobalte: roles tablist, tab and tabpanel with aria-selected and aria-controls.</li>
           <li>Arrow keys move between tabs (axis follows orientation); Home and End jump to ends.</li>
           <li>Focus rings use focus-visible. Provide an aria-label on the list.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

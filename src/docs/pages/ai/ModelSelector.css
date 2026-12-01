@@ -1,8 +1,2 @@
-.msel p { color: var(--ds-text-muted); line-height: 1.6; }
-.msel h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
-.msel__row { display: flex; gap: var(--ds-space-4); align-items: center; flex-wrap: wrap; padding: var(--ds-space-4);
-  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
+.msel__row { align-items: center; gap: var(--ds-space-4); }
 .msel__out { color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
-.msel table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.msel th, .msel td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
-.msel ul { color: var(--ds-text-muted); line-height: 1.7; }

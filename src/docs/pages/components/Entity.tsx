@@ -1,10 +1,9 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Entity } from "../../../components/Entity";
 import { Button } from "../../../components/Button";
-import "./Entity.css";
 
-const props = [
+const props: PropRow[] = [
   ["title", "string", "-", "Primary text; also the avatar name."],
   ["subtitle", "JSX.Element", "-", "Secondary text below the title."],
   ["src", "string", "-", "Avatar image URL; initials are the fallback."],
@@ -15,43 +14,44 @@ const props = [
 
 export default function EntityPage() {
   return (
-    <PageShell title="Entity" section="Components">
-      <div class="ent">
-        <p>Entity represents a person, team or project as an avatar with a title and subtitle.</p>
+    <PageShell title="Entity" section="Components" description="Represents a person, team or project as an avatar with a title and subtitle.">
+      <Example code={`<Entity title="Ada Lovelace" subtitle="ada@example.com" />`}>
+        <Entity title="Ada Lovelace" subtitle="ada@example.com" />
+      </Example>
 
-        <h2>Default</h2>
-        <div class="ent__row">
-          <Entity title="Ada Lovelace" subtitle="ada@example.com" />
-        </div>
+      <Section title="Usage">
+        <Code code={`import { Entity } from "design-system";
 
-        <h2>With action</h2>
-        <div class="ent__row">
+<Entity title="Ada Lovelace" subtitle="ada@example.com" src="/ada.png" />`} />
+      </Section>
+
+      <Section title="With action" description="The action slot holds trailing content such as a button.">
+        <Example code={`<Entity
+  title="Platform team"
+  subtitle="12 members"
+  action={<Button size="sm" variant="secondary">Invite</Button>}
+/>`}>
           <Entity title="Platform team" subtitle="12 members" action={<Button size="sm" variant="secondary">Invite</Button>} />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it in lists of people, teams or projects.", "Keep the subtitle short; long text is truncated."]}
+          dont={["Put more than one action in the action slot."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it in lists of people, teams or projects.</li>
-          <li>Do keep the subtitle short; long text is truncated.</li>
-          <li>Don't put more than one action in the action slot.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>The avatar exposes the title as its name; the text is plain content.</li>
           <li>Interactive actions must be real buttons or links.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

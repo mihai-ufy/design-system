@@ -1,82 +1,86 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Tooltip } from "../../../components/Tooltip";
-import "./Tooltip.css";
+import { Button } from "../../../components/Button";
 
-const props = [
-  ["content", "JSX.Element", "required", "Content shown in the tooltip"],
-  ["children", "JSX.Element", "required", "Trigger element; must be focusable"],
-  ["placement", '"top" | "bottom" | "left" | "right"', '"top"', "Preferred side; flips if there is no room"],
-  ["openDelay", "number", "300", "Milliseconds before opening on hover"],
-  ["closeDelay", "number", "0", "Milliseconds before closing"],
-  ["inverted", "boolean", "false", "Dark style on a light surface, light on dark"],
-  ["disabled", "boolean", "false", "Prevents the tooltip from opening"],
-  ["open / defaultOpen / onOpenChange", "boolean / boolean / (open) => void", "-", "Controlled and uncontrolled state"],
+const props: PropRow[] = [
+  ["content", "JSX.Element", "required", "Content shown in the tooltip."],
+  ["children", "JSX.Element", "required", "Trigger element; must be focusable."],
+  ["placement", '"top" | "bottom" | "left" | "right"', '"top"', "Preferred side; flips if there is no room."],
+  ["openDelay", "number", "300", "Milliseconds before opening on hover."],
+  ["closeDelay", "number", "0", "Milliseconds before closing."],
+  ["inverted", "boolean", "false", "Dark style on a light surface, light on dark."],
+  ["disabled", "boolean", "false", "Prevents the tooltip from opening."],
+  ["open / defaultOpen / onOpenChange", "boolean / boolean / (open) => void", "-", "Controlled and uncontrolled state."],
 ];
 
 export default function TooltipPage() {
   return (
-    <PageShell title="Tooltip" section="Components">
-      <div class="tt">
-        <p>A tooltip shows a short, non-interactive hint when an element is hovered or focused. Built on Kobalte, so it opens on keyboard focus and closes with Escape.</p>
+    <PageShell title="Tooltip" section="Components" description="Shows a short, non-interactive hint when an element is hovered or focused; opens on keyboard focus and closes with Escape.">
+      <Example minHeight={160} code={`<Tooltip content="Copy to clipboard">
+  <Button variant="secondary">Copy</Button>
+</Tooltip>`}>
+        <Tooltip content="Copy to clipboard"><Button variant="secondary">Copy</Button></Tooltip>
+      </Example>
 
-        <h2>Default</h2>
-        <div class="tt__row">
-          <Tooltip content="Copy to clipboard"><button class="ds-btn ds-btn--secondary ds-btn--md">Copy</button></Tooltip>
-        </div>
+      <Section title="Usage">
+        <Code code={`import { Tooltip } from "design-system";
 
-        <h2>Placement</h2>
-        <div class="tt__row">
+<Tooltip content="Delete item" placement="bottom">
+  <button aria-label="Delete">…</button>
+</Tooltip>`} />
+      </Section>
+
+      <Section title="Placement" description="The tooltip flips to the opposite side when there is no room.">
+        <Example minHeight={160} code={`<Tooltip content="Placed top" placement="top"><Button>top</Button></Tooltip>
+<Tooltip content="Placed right" placement="right"><Button>right</Button></Tooltip>
+<Tooltip content="Placed bottom" placement="bottom"><Button>bottom</Button></Tooltip>
+<Tooltip content="Placed left" placement="left"><Button>left</Button></Tooltip>`}>
           <For each={["top", "right", "bottom", "left"] as const}>{(p) => (
-            <Tooltip content={`Placed ${p}`} placement={p}><button class="ds-btn ds-btn--secondary ds-btn--md">{p}</button></Tooltip>
+            <Tooltip content={`Placed ${p}`} placement={p}><Button variant="secondary">{p}</Button></Tooltip>
           )}</For>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Inverted</h2>
-        <div class="tt__row">
-          <Tooltip inverted content="Inverted tooltip"><button class="ds-btn ds-btn--secondary ds-btn--md">Hover me</button></Tooltip>
-        </div>
+      <Section title="Inverted" description="Dark on a light surface, light on dark.">
+        <Example minHeight={160} code={`<Tooltip inverted content="Inverted tooltip"><Button variant="secondary">Hover me</Button></Tooltip>`}>
+          <Tooltip inverted content="Inverted tooltip"><Button variant="secondary">Hover me</Button></Tooltip>
+        </Example>
+      </Section>
 
-        <h2>Delay</h2>
-        <div class="tt__row">
-          <Tooltip openDelay={0} content="Instant"><button class="ds-btn ds-btn--secondary ds-btn--md">No delay</button></Tooltip>
-          <Tooltip openDelay={800} content="Slow to appear"><button class="ds-btn ds-btn--secondary ds-btn--md">800ms</button></Tooltip>
-        </div>
+      <Section title="Delay" description="Tune how long hover must last before the tooltip opens.">
+        <Example minHeight={160} code={`<Tooltip openDelay={0} content="Instant"><Button>No delay</Button></Tooltip>
+<Tooltip openDelay={800} content="Slow to appear"><Button>800ms</Button></Tooltip>`}>
+          <Tooltip openDelay={0} content="Instant"><Button variant="secondary">No delay</Button></Tooltip>
+          <Tooltip openDelay={800} content="Slow to appear"><Button variant="secondary">800ms</Button></Tooltip>
+        </Example>
+      </Section>
 
-        <h2>Disabled</h2>
-        <div class="tt__row">
-          <Tooltip disabled content="Never shown"><button class="ds-btn ds-btn--secondary ds-btn--md">Tooltip disabled</button></Tooltip>
-        </div>
+      <Section title="Disabled">
+        <Example minHeight={160} code={`<Tooltip disabled content="Never shown"><Button>Tooltip disabled</Button></Tooltip>`}>
+          <Tooltip disabled content="Never shown"><Button variant="secondary">Tooltip disabled</Button></Tooltip>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(r) => (
-              <tr><td><code>{r[0]}</code></td><td><code>{r[1]}</code></td><td>{r[2]}</td><td>{r[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Keep text to a few words that clarify an icon or truncated label.", "Attach it to elements that can receive keyboard focus."]}
+          dont={["Put links, buttons or essential information inside; use a popover or dialog instead.", "Rely on a tooltip on touch devices, where hover is unavailable."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <h3>Do</h3>
-        <ul>
-          <li>Keep text to a few words that clarify an icon or truncated label.</li>
-          <li>Attach it to elements that can receive keyboard focus.</li>
-        </ul>
-        <h3>Don't</h3>
-        <ul>
-          <li>Put links, buttons or essential information inside; use a popover or dialog instead.</li>
-          <li>Rely on a tooltip on touch devices, where hover is unavailable.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>The trigger references the content through <code>aria-describedby</code> while open.</li>
           <li>Opens on focus and hover; Escape dismisses it.</li>
           <li>Animation is disabled with <code>prefers-reduced-motion</code>.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

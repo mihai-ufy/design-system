@@ -1,6 +1,7 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
-import "./Accessibility.css";
+import { Button } from "../../../components/Button";
+import { Note } from "../../../components/Note";
+import { DocTable, Example, Section } from "../../kit";
 
 const checklist = [
   ["Button", "Native <button>; type defaults to \"button\"; focus-visible ring.", "Give icon-only buttons an aria-label."],
@@ -12,56 +13,70 @@ const checklist = [
 
 export default function AccessibilityPage() {
   return (
-    <PageShell title="Accessibility" section="Resources">
-      <div class="a11y">
-        <p>Components are built on native elements first and Kobalte primitives where a custom widget is needed. This page describes what the system provides and what stays your responsibility.</p>
-
-        <h2>Focus ring</h2>
-        <p>Interactive components show a 2px outline in <code>--ds-focus</code> with a 2px offset, only for <code>:focus-visible</code>, so mouse clicks stay quiet while keyboard users always see where they are. Never remove the outline without a replacement.</p>
-        <div class="a11y__demo">
-          <button class="a11y__btn">Tab to me</button>
-          <button class="a11y__btn">Then me</button>
-        </div>
+    <PageShell
+      title="Accessibility"
+      section="Resources"
+      description="Components are built on native elements first and Kobalte primitives where a custom widget is needed. This page covers what the system provides and what stays your responsibility."
+    >
+      <Section
+        title="Focus ring"
+        description={<>Interactive components show a 2px <code>--ds-focus</code> outline with a 2px offset, only for <code>:focus-visible</code>.</>}
+      >
+        <Example
+          code={`<Button variant="secondary">Tab to me</Button>
+<Button variant="secondary">Then me</Button>`}
+        >
+          <Button variant="secondary">Tab to me</Button>
+          <Button variant="secondary">Then me</Button>
+        </Example>
+        <p>Mouse clicks stay quiet while keyboard users always see where they are. Never remove the outline without a replacement.</p>
         <p>For Switch the real input is visually hidden, so the ring is drawn on the sibling control: <code>.ds-switch__input:focus-visible + .ds-switch__control</code>.</p>
+      </Section>
 
-        <h2>Color contrast</h2>
-        <p>Text and UI colors come from semantic tokens (<code>--ds-text</code>, <code>--ds-text-muted</code>, <code>--ds-primary</code>) with separate values for the dark theme. Aim for 4.5:1 for body text and 3:1 for large text and component boundaries (WCAG AA). Measure when you combine tokens in new ways, particularly muted text on tinted surfaces and the <code>-soft</code> badge backgrounds. State is never conveyed by color alone: errors also add a text message and <code>aria-invalid</code>.</p>
+      <Section title="Color contrast" description={<>Text and UI colors come from semantic tokens (<code>--ds-text</code>, <code>--ds-text-muted</code>, <code>--ds-primary</code>) with separate values for the dark theme.</>}>
+        <p>Aim for 4.5:1 for body text and 3:1 for large text and component boundaries (WCAG AA). Measure when you combine tokens in new ways, particularly muted text on tinted surfaces and the <code>-soft</code> badge backgrounds. State is never conveyed by color alone: errors also add a text message and <code>aria-invalid</code>.</p>
+      </Section>
 
-        <h2>Keyboard support</h2>
-        <p>Native controls keep native behavior: Tab and Shift+Tab move focus, Enter or Space activate a Button, and disabled buttons leave the tab order. Switch, built on Kobalte, toggles with Space. Keep tab order matching visual order and do not use positive <code>tabindex</code> values.</p>
+      <Section title="Keyboard support" description="Native controls keep native behavior.">
+        <p>Tab and Shift+Tab move focus, Enter or Space activate a Button, and disabled buttons leave the tab order. Switch, built on Kobalte, toggles with Space. Keep tab order matching visual order and do not use positive <code>tabindex</code> values.</p>
+      </Section>
 
-        <h2>Kobalte primitives</h2>
-        <p>Where a widget needs roles, state and keyboard handling that HTML lacks, the system wraps Kobalte rather than reimplementing it. Switch, Checkbox, Select, Menu, Modal, Tabs, and Tooltip are built this way. Kobalte exposes state as data attributes (<code>data-checked</code>, <code>data-disabled</code>) which the styles use, so visual and accessible state cannot drift apart. Overlays and composite widgets rely on Kobalte for focus trapping and return of focus.</p>
+      <Section title="Kobalte primitives" description="Where a widget needs roles, state and keyboard handling that HTML lacks, the system wraps Kobalte rather than reimplementing it.">
+        <p>Switch, Checkbox, Select, Menu, Modal, Tabs, and Tooltip are built this way. Kobalte exposes state as data attributes (<code>data-checked</code>, <code>data-disabled</code>) which the styles use, so visual and accessible state cannot drift apart. Overlays and composite widgets rely on Kobalte for focus trapping and return of focus.</p>
+      </Section>
 
-        <h2>ARIA labelling</h2>
+      <Section title="ARIA labelling">
         <ul>
           <li>Prefer visible labels. TextField requires <code>label</code> and links it with <code>for</code> and a generated id.</li>
           <li>Hints and errors are tied to the input with <code>aria-describedby</code>.</li>
           <li>Use <code>aria-label</code> only when there is no visible text, such as icon buttons. Extra attributes pass through to the underlying element.</li>
           <li>Do not add ARIA roles that duplicate native semantics.</li>
         </ul>
+      </Section>
 
-        <h2>Reduced motion</h2>
-        <p>Under <code>prefers-reduced-motion: reduce</code>, the motion tokens <code>--ds-duration-instant</code> through <code>--ds-duration-slow</code> all become 0ms. Use these tokens for any transition or animation you write. Note that the current component stylesheet uses fixed 0.15s transitions for color and thumb movement rather than the tokens, so those short transitions are not yet disabled.</p>
+      <Section title="Reduced motion" description={<>Under <code>prefers-reduced-motion: reduce</code>, the motion tokens <code>--ds-duration-instant</code> through <code>--ds-duration-slow</code> all become 0ms.</>}>
+        <p>Use these tokens for any transition or animation you write.</p>
+        <Note tone="warning" title="Known gap">
+          The current component stylesheet uses fixed 0.15s transitions for color and thumb movement rather than the tokens, so those short transitions are not yet disabled.
+        </Note>
+      </Section>
 
-        <h2>Per-component checklist</h2>
-        <table>
-          <thead><tr><th>Component</th><th>Built in</th><th>You provide</th></tr></thead>
-          <tbody>
-            <For each={checklist}>{(r) => (
-              <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Per-component checklist" description="What each component builds in, and what you still provide.">
+        <DocTable
+          wrap
+          columns={["Component", "Built in", "You provide"]}
+          rows={checklist.map((r) => [<strong>{r[0]}</strong>, r[1], r[2]])}
+        />
+      </Section>
 
-        <h2>Before you ship</h2>
+      <Section title="Before you ship">
         <ul>
           <li>Complete the main flow using only the keyboard.</li>
           <li>Check focus is visible on every stop, in light and dark themes.</li>
           <li>Check contrast of any custom token pairing.</li>
           <li>Test with a screen reader and with reduced motion enabled.</li>
         </ul>
-      </div>
+      </Section>
     </PageShell>
   );
 }

@@ -1,9 +1,9 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Separator } from "../../../components/Separator";
 import "./Separator.css";
 
-const props = [
+const props: PropRow[] = [
   ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Direction of the line. Vertical fills the height of a flex row."],
   ["decorative", "boolean", "true", "When true renders role=\"none\". Set false for role=\"separator\" (with aria-orientation when vertical)."],
   ["class", "string", "-", "Extra class names."],
@@ -11,58 +11,65 @@ const props = [
 
 export default function SeparatorPage() {
   return (
-    <PageShell title="Separator" section="Components">
-      <div class="sep">
-        <p>Separator visually or semantically divides content, horizontally or vertically.</p>
+    <PageShell title="Separator" section="Components" description="Visually or semantically divides content, horizontally or vertically.">
+      <Example layout="column" align="stretch" class="sep__canvas" code={`<strong>Design System</strong>
+<span>Accessible, themeable components.</span>
+<Separator />
+<span>Below the divider.</span>`}>
+        <strong>Design System</strong>
+        <span>Accessible, themeable components.</span>
+        <Separator />
+        <span>Below the divider.</span>
+      </Example>
 
-        <h2>Horizontal</h2>
-        <div class="sep__box">
-          <strong>Design System</strong>
-          <span>Accessible, themeable components.</span>
-          <Separator />
-          <span>Below the divider.</span>
-        </div>
+      <Section title="Usage">
+        <Code code={`import { Separator } from "design-system";
 
-        <h2>Vertical</h2>
-        <div class="sep__box">
+<Separator />`} />
+      </Section>
+
+      <Section title="Vertical" description="Splits inline items such as nav links; it fills the height of a flex row.">
+        <Example code={`<div style={{ display: "flex", gap: "16px", height: "24px" }}>
+  <span>Blog</span><Separator orientation="vertical" />
+  <span>Docs</span><Separator orientation="vertical" />
+  <span>Source</span>
+</div>`}>
           <div class="sep__inline">
             <span>Blog</span><Separator orientation="vertical" />
             <span>Docs</span><Separator orientation="vertical" />
             <span>Source</span>
           </div>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Semantic</h2>
-        <div class="sep__box">
+      <Section title="Semantic" description={<>Set <code>decorative={"{false}"}</code> when the division matters to non-visual users.</>}>
+        <Example layout="column" align="stretch" class="sep__canvas" code={`<span>Section one</span>
+<Separator decorative={false} aria-label="End of section one" />
+<span>Section two</span>`}>
           <span>Section one</span>
           <Separator decorative={false} aria-label="End of section one" />
           <span>Section two</span>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it to group related content or split inline items such as nav links.", "Prefer spacing alone when grouping is already clear."]}
+          dont={["Use it as a border for a container; style the container instead."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it to group related content or split inline items such as nav links.</li>
-          <li>Do prefer spacing alone when grouping is already clear.</li>
-          <li>Don't use it as a border for a container; style the container instead.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Decorative by default: <code>role="none"</code>, ignored by assistive tech.</li>
           <li>With <code>decorative={"{false}"}</code> it renders <code>role="separator"</code>; vertical adds <code>aria-orientation="vertical"</code> (horizontal is the implicit default).</li>
           <li>Use semantic separators only when the division is meaningful to non-visual users.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

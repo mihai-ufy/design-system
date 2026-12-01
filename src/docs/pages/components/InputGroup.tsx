@@ -1,51 +1,78 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "../../../components/InputGroup";
-import "./InputGroup.css";
 
-const props = [
-  ["InputGroup: disabled", "boolean", "false", "Disables the contained controls and dims the group."],
-  ["InputGroup: invalid", "boolean", "false", "Danger border and ring; sets aria-invalid on contained input/textarea."],
-  ["InputGroupAddon: align", '"start" | "end"', '"start"', "Side of the control the addon sits on. Clicking it focuses the control."],
+const groupProps: PropRow[] = [
+  ["disabled", "boolean", "false", "Disables the contained controls and dims the group."],
+  ["invalid", "boolean", "false", "Danger border and ring; sets aria-invalid on contained input/textarea."],
+  ["class", "string", "-", "Extra class names."],
+];
+const addonProps: PropRow[] = [
+  ["align", '"start" | "end"', '"start"', "Side of the control the addon sits on. Clicking it focuses the control."],
+];
+const partProps: PropRow[] = [
   ["InputGroupInput / InputGroupTextarea", "native attributes", "-", "Borderless control that fills the group."],
   ["InputGroupText", "span attributes", "-", "Muted static text such as a prefix, unit or character count."],
   ["InputGroupButton", "ButtonProps", 'variant "ghost", size "sm"', "Compact button for use inside an addon."],
-  ["class", "string", "-", "Extra class names (all parts)."],
 ];
 
 export default function InputGroupPage() {
   return (
-    <PageShell title="Input group" section="Components">
-      <div class="ig">
-        <p>InputGroup combines an input or textarea with text, icons and buttons in one bordered field with a shared focus ring.</p>
+    <PageShell title="Input group" section="Components" description="Combines an input or textarea with text, icons and buttons in one bordered field with a shared focus ring.">
+      <Example align="stretch" code={`<InputGroup aria-label="Website">
+  <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
+  <InputGroupInput placeholder="example.com" aria-label="Domain" />
+  <InputGroupAddon align="end"><InputGroupText>.com</InputGroupText></InputGroupAddon>
+</InputGroup>`}>
+        <InputGroup aria-label="Website">
+          <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
+          <InputGroupInput placeholder="example.com" aria-label="Domain" />
+          <InputGroupAddon align="end"><InputGroupText>.com</InputGroupText></InputGroupAddon>
+        </InputGroup>
+      </Example>
 
-        <h2>Prefix and suffix</h2>
-        <div class="ig__box">
-          <InputGroup aria-label="Website">
-            <InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon>
-            <InputGroupInput placeholder="example.com" aria-label="Domain" />
-            <InputGroupAddon align="end"><InputGroupText>.com</InputGroupText></InputGroupAddon>
-          </InputGroup>
-        </div>
+      <Section title="Usage">
+        <Code code={`import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "design-system";
 
-        <h2>With button</h2>
-        <div class="ig__box">
+<InputGroup>
+  <InputGroupAddon><InputGroupText>$</InputGroupText></InputGroupAddon>
+  <InputGroupInput aria-label="Amount" />
+</InputGroup>`} />
+      </Section>
+
+      <Section title="With button" description="Put a compact button inside an end addon for inline actions.">
+        <Example align="stretch" code={`<InputGroup aria-label="Search">
+  <InputGroupInput placeholder="Search..." aria-label="Search" />
+  <InputGroupAddon align="end"><InputGroupButton>Search</InputGroupButton></InputGroupAddon>
+</InputGroup>`}>
           <InputGroup aria-label="Search">
             <InputGroupInput placeholder="Search..." aria-label="Search" />
             <InputGroupAddon align="end"><InputGroupButton>Search</InputGroupButton></InputGroupAddon>
           </InputGroup>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Textarea</h2>
-        <div class="ig__box">
+      <Section title="Textarea" description="Works with a textarea, for example to show a character count.">
+        <Example align="stretch" code={`<InputGroup aria-label="Message">
+  <InputGroupTextarea placeholder="Write a message" aria-label="Message" />
+  <InputGroupAddon align="end"><InputGroupText>0 / 280</InputGroupText></InputGroupAddon>
+</InputGroup>`}>
           <InputGroup aria-label="Message">
             <InputGroupTextarea placeholder="Write a message" aria-label="Message" />
             <InputGroupAddon align="end"><InputGroupText>0 / 280</InputGroupText></InputGroupAddon>
           </InputGroup>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>States</h2>
-        <div class="ig__box">
+      <Section title="States" description="Invalid and disabled apply to the whole group.">
+        <Example align="stretch" layout="column" code={`<InputGroup invalid>
+  <InputGroupAddon><InputGroupText>@</InputGroupText></InputGroupAddon>
+  <InputGroupInput aria-label="Invalid username" value="bad name" />
+</InputGroup>
+<InputGroup disabled>
+  <InputGroupAddon><InputGroupText>@</InputGroupText></InputGroupAddon>
+  <InputGroupInput aria-label="Disabled username" value="locked" />
+</InputGroup>`}>
           <InputGroup invalid>
             <InputGroupAddon><InputGroupText>@</InputGroupText></InputGroupAddon>
             <InputGroupInput aria-label="Invalid username" value="bad name" />
@@ -54,33 +81,36 @@ export default function InputGroupPage() {
             <InputGroupAddon><InputGroupText>@</InputGroupText></InputGroupAddon>
             <InputGroupInput aria-label="Disabled username" value="locked" />
           </InputGroup>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Part: prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it for units, protocols, currency symbols, and inline actions like copy or search.", "Give the control a label (aria-label or an associated label)."]}
+          dont={["Put long forms or multiple inputs into one group."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it for units, protocols, currency symbols, and inline actions like copy or search.</li>
-          <li>Do give the control a label (aria-label or an associated label).</li>
-          <li>Don't put long forms or multiple inputs into one group.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>The root has <code>role="group"</code>; give it an <code>aria-label</code> when it needs a name.</li>
           <li>Focus ring appears on the group via <code>:focus-within</code>, so keyboard focus is always visible.</li>
           <li>Icon-only <code>InputGroupButton</code> needs an <code>aria-label</code>.</li>
           <li>Invalid state sets <code>aria-invalid</code> on the control; disabled sets the native disabled attribute.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <SubSection title="InputGroup" description="The bordered container.">
+          <PropsTable rows={groupProps} />
+        </SubSection>
+        <SubSection title="InputGroupAddon" description="Holds text, icons or a button beside the control.">
+          <PropsTable rows={addonProps} />
+        </SubSection>
+        <SubSection title="Other parts" description="Each also accepts its native attributes and class.">
+          <PropsTable rows={partProps} />
+        </SubSection>
+      </Section>
     </PageShell>
   );
 }

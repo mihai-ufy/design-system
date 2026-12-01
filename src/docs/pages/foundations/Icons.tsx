@@ -1,5 +1,6 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { DoDont, DocTable, Example, Section } from "../../kit";
 import "./Icons.css";
 
 const PATHS: Record<string, string> = {
@@ -30,53 +31,71 @@ const SIZES = [
 
 export default function IconsPage() {
   return (
-    <PageShell title="Icons" section="Foundations">
-      <div class="icons">
-        <p>Icons are simple outline glyphs drawn on a 24px grid with rounded caps and joins. They inherit the surrounding text color through <code>currentColor</code>, so they follow themes automatically.</p>
-
-        <h2>Library</h2>
-        <div class="icons__grid">
+    <PageShell
+      title="Icons"
+      section="Foundations"
+      description={<>Simple outline glyphs on a 24px grid with rounded caps and joins; they inherit the text color through <code>currentColor</code>, so they follow themes automatically.</>}
+    >
+      <Section title="Library" description="The glyphs used across the docs.">
+        <Example
+          align="stretch"
+          class="icons__grid"
+          label="Icon library"
+          code={`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 5v14M5 12h14" />
+</svg>`}
+        >
           <For each={Object.keys(PATHS)}>
             {(n) => <div class="icons__cell"><Icon name={n} size="lg" />{n}</div>}
           </For>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Sizes</h2>
-        <div class="icons__row">
+      <Section title="Sizes" description="Four sizes, all drawn with the same stroke weight.">
+        <Example class="icons__row" code={`width: var(--ds-icon-size-md);
+height: var(--ds-icon-size-md);
+stroke-width: var(--ds-icon-stroke);`} lang="css">
           <For each={SIZES}>{(s) => <div><Icon name="search" size={s[0]} />{s[0]}</div>}</For>
-        </div>
-        <table class="icons__table">
-          <thead><tr><th>Size</th><th>Token</th><th>Value</th><th>Use</th></tr></thead>
-          <tbody>
-            <For each={SIZES}>{(s) => <tr><td>{s[0]}</td><td><code>{s[1]}</code></td><td>{s[2]}</td><td>{s[3]}</td></tr>}</For>
-            <tr><td>stroke</td><td><code>--ds-icon-stroke</code></td><td>1.5</td><td>Line weight for all sizes</td></tr>
-          </tbody>
-        </table>
+        </Example>
+        <DocTable columns={["Size", "Token", "Value", "Use"]}>
+          <For each={SIZES}>{(s) => <tr><td>{s[0]}</td><td><code>{s[1]}</code></td><td>{s[2]}</td><td>{s[3]}</td></tr>}</For>
+          <tr><td>stroke</td><td><code>--ds-icon-stroke</code></td><td>1.5</td><td>Line weight for all sizes</td></tr>
+        </DocTable>
+      </Section>
 
-        <h2>Color</h2>
-        <div class="icons__row">
+      <Section title="Color" description={<>Icons take their color from <code>currentColor</code>.</>}>
+        <Example class="icons__row" code={`<span style="color: var(--ds-primary)"><InfoIcon /></span>
+<span style="color: var(--ds-success)"><CheckIcon /></span>
+<span style="color: var(--ds-danger)"><WarningIcon /></span>`}>
           <div style={{ color: "var(--ds-text)" }}><Icon name="info" size="lg" />text</div>
           <div><Icon name="info" size="lg" />muted</div>
           <div style={{ color: "var(--ds-primary)" }}><Icon name="info" size="lg" />primary</div>
           <div style={{ color: "var(--ds-success)" }}><Icon name="check" size="lg" />success</div>
           <div style={{ color: "var(--ds-danger)" }}><Icon name="warning" size="lg" />danger</div>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>In context</h2>
-        <div class="icons__row icons__ctx">
+      <Section title="In context" description="Small icons sit beside a label with a space-2 gap.">
+        <Example class="icons__ctx" code={`<button><PlusIcon size="sm" />New project</button>`}>
           <button class="icons__btn" type="button"><Icon name="plus" size="sm" />New project</button>
           <span><Icon name="arrow" size="sm" />Continue</span>
           <span class="icons__muted"><Icon name="settings" size="sm" />Settings</span>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Guidelines</h2>
-        <ul>
-          <li class="icons__ok">Do pair icon-only buttons with an <code>aria-label</code>.</li>
-          <li class="icons__ok">Do match icon size to the adjacent text and keep a <code>--ds-space-2</code> gap.</li>
-          <li class="icons__bad">Don't mix filled and outline styles or change stroke width per icon.</li>
-          <li class="icons__bad">Don't rely on color alone to convey meaning; add a label.</li>
-        </ul>
-      </div>
+      <Section title="Guidelines">
+        <DoDont
+          do={[
+            <>Pair icon-only buttons with an <code>aria-label</code>.</>,
+            <>Match icon size to the adjacent text and keep a <code>--ds-space-2</code> gap.</>,
+          ]}
+          dont={[
+            "Mix filled and outline styles or change stroke width per icon.",
+            "Rely on color alone to convey meaning; add a label.",
+          ]}
+        />
+      </Section>
     </PageShell>
   );
 }

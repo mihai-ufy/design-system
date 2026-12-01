@@ -1,7 +1,7 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Collapse, CollapseGroup } from "../../../components/Collapse";
-import "./Collapse.css";
 
 const items = [
   { value: "a", title: "What is a design system?", content: "A shared set of tokens, components and guidelines." },
@@ -9,68 +9,97 @@ const items = [
   { value: "c", title: "Disabled item", content: "Hidden", disabled: true },
 ];
 
-const props = [
-  ["Collapse.title", "JSX.Element", "Trigger label"],
-  ["Collapse.open / defaultOpen", "boolean", "Controlled / initial state"],
-  ["Collapse.onOpenChange", "(open: boolean) => void", "Called on toggle"],
-  ["Collapse.disabled", "boolean", "Prevents toggling"],
-  ["Collapse.size", "'sm' | 'md' | 'lg'", "Default 'md'"],
-  ["CollapseGroup.items", "{ value, title, content, disabled? }[]", "Sections"],
-  ["CollapseGroup.type", "'single' | 'multiple'", "Default 'single'"],
-  ["CollapseGroup.value / defaultValue", "string[]", "Open item values"],
-  ["CollapseGroup.onChange", "(value: string[]) => void", "Called when open items change"],
+const collapseProps: PropRow[] = [
+  ["title", "JSX.Element", "-", "Trigger label."],
+  ["open / defaultOpen", "boolean", "-", "Controlled / initial state."],
+  ["onOpenChange", "(open: boolean) => void", "-", "Called on toggle."],
+  ["disabled", "boolean", "false", "Prevents toggling."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size."],
 ];
+
+const groupProps: PropRow[] = [
+  ["items", "{ value, title, content, disabled? }[]", "-", "Sections."],
+  ["type", '"single" | "multiple"', '"single"', "Whether one or several items can be open."],
+  ["value / defaultValue", "string[]", "-", "Open item values."],
+  ["onChange", "(value: string[]) => void", "-", "Called when open items change."],
+];
+
+const itemsSnippet = `const items = [
+  { value: "a", title: "What is a design system?", content: "…" },
+  { value: "b", title: "Can I use it with Solid?", content: "…" },
+  { value: "c", title: "Disabled item", content: "…", disabled: true },
+];`;
 
 export default function CollapsePage() {
   return (
-    <PageShell title="Collapse" section="Components">
-      <div class="col">
-        <p>Collapse shows and hides a section of content. Use it to keep dense pages scannable while leaving details one click away.</p>
+    <PageShell title="Collapse" section="Components" description="Shows and hides a section of content, keeping dense pages scannable with details one click away.">
+      <Example align="stretch" code={`<Collapse title="Release notes">
+  Version 2.0 ships with new tokens and components.
+</Collapse>`}>
+        <Collapse title="Release notes">Version 2.0 ships with new tokens and components.</Collapse>
+      </Example>
 
-        <h2>Default</h2>
-        <div class="col__demo">
-          <Collapse title="Release notes">Version 2.0 ships with new tokens and components.</Collapse>
-        </div>
+      <Section title="Usage">
+        <Code code={`import { Collapse, CollapseGroup } from "design-system";
 
-        <h2>Sizes</h2>
-        <div class="col__demo">
+<Collapse title="Details" defaultOpen>Hidden content</Collapse>`} />
+      </Section>
+
+      <Section title="Sizes">
+        <Example align="stretch" code={`<Collapse size="sm" title="Size sm" defaultOpen>…</Collapse>
+<Collapse size="md" title="Size md" defaultOpen>…</Collapse>
+<Collapse size="lg" title="Size lg" defaultOpen>…</Collapse>`}>
           <For each={["sm", "md", "lg"] as const}>{(s) => (
             <Collapse size={s} title={`Size ${s}`} defaultOpen>Content for the {s} size.</Collapse>
           )}</For>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>States</h2>
-        <div class="col__demo">
+      <Section title="States" description="Open by default, or disabled.">
+        <Example align="stretch" code={`<Collapse title="Open by default" defaultOpen>Initially expanded.</Collapse>
+<Collapse title="Disabled" disabled>Not reachable.</Collapse>`}>
           <Collapse title="Open by default" defaultOpen>Initially expanded.</Collapse>
           <Collapse title="Disabled" disabled>Not reachable.</Collapse>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Accordion (single)</h2>
-        <p>Only one item is open at a time.</p>
-        <div class="col__demo"><CollapseGroup items={items} defaultValue={["a"]} /></div>
+      <Section title="Accordion (single)" description="Only one item is open at a time.">
+        <Example align="stretch" code={`${itemsSnippet}
 
-        <h2>Accordion (multiple)</h2>
-        <div class="col__demo"><CollapseGroup type="multiple" items={items} /></div>
+<CollapseGroup items={items} defaultValue={["a"]} />`}>
+          <CollapseGroup items={items} defaultValue={["a"]} />
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td></tr>}</For>
-          </tbody>
-        </table>
+      <Section title="Accordion (multiple)" description={<>Set <code>type="multiple"</code> to allow several open items.</>}>
+        <Example align="stretch" code={`<CollapseGroup type="multiple" items={items} />`}>
+          <CollapseGroup type="multiple" items={items} />
+        </Example>
+      </Section>
 
-        <h2>Usage</h2>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use clear, short titles that describe the hidden content.", "Use a group when sections are related, like an FAQ."]}
+          dont={["Hide critical information or required form fields inside a collapse.", "Nest collapses more than one level deep."]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
-          <li>Do: use clear, short titles that describe the hidden content.</li>
-          <li>Do: use a group when sections are related, like an FAQ.</li>
-          <li>Don't: hide critical information or required form fields inside a collapse.</li>
-          <li>Don't: nest collapses more than one level deep.</li>
+          <li>The trigger is a real button with <code>aria-expanded</code> and <code>aria-controls</code>.</li>
+          <li>Enter and Space toggle it; in a group, arrow keys, Home and End move focus between triggers.</li>
+          <li>Animation is disabled with reduced motion.</li>
         </ul>
+      </Section>
 
-        <h2>Accessibility</h2>
-        <p>The trigger is a real button with <code>aria-expanded</code> and <code>aria-controls</code>. Enter and Space toggle it; in a group, arrow keys, Home and End move focus between triggers. Animation is disabled with reduced motion.</p>
-      </div>
+      <Section title="API reference">
+        <SubSection title="Collapse" description="A single collapsible section.">
+          <PropsTable rows={collapseProps} />
+        </SubSection>
+        <SubSection title="CollapseGroup" description="A set of related sections, as an accordion.">
+          <PropsTable rows={groupProps} />
+        </SubSection>
+      </Section>
     </PageShell>
   );
 }

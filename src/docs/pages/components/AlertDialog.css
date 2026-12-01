@@ -1,7 +1,0 @@
-.adg p { color: var(--ds-text-muted); line-height: 1.6; }
-.adg h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
-.adg__row { display: flex; gap: var(--ds-space-4); align-items: center; flex-wrap: wrap; padding: var(--ds-space-4);
-  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
-.adg table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.adg th, .adg td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
-.adg ul { color: var(--ds-text-muted); line-height: 1.7; }

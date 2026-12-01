@@ -1,5 +1,6 @@
 import { For, createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell } from "../../../components/Table";
 import { TablePagination } from "../../../components/TablePagination";
 import type { TableProps } from "../../../components/Table";
@@ -115,7 +116,7 @@ function PaginatedDemo() {
   );
 }
 
-const props = [
+const props: PropRow[] = [
   ["size", '"sm" | "md" | "lg"', '"md"', "Cell padding density."],
   ["striped", "boolean", "false", "Alternate row backgrounds."],
   ["hoverable", "boolean", "false", "Highlight the row under the pointer."],
@@ -124,62 +125,121 @@ const props = [
   ["TableCell / TableHeaderCell align", '"start" | "center" | "end"', '"start"', "Text alignment; use end for numbers."],
 ];
 
+const tableCode = (attrs = "") => `<Table aria-label="Deployments"${attrs}>
+  <TableHead>
+    <TableRow>
+      <TableHeaderCell>Project</TableHeaderCell>
+      <TableHeaderCell>Status</TableHeaderCell>
+      <TableHeaderCell>Region</TableHeaderCell>
+      <TableHeaderCell align="end">Requests</TableHeaderCell>
+    </TableRow>
+  </TableHead>
+  <TableBody>
+    <TableRow>
+      <TableCell>api-gateway</TableCell>
+      <TableCell>Ready</TableCell>
+      <TableCell>us-east-1</TableCell>
+      <TableCell align="end">124</TableCell>
+    </TableRow>
+    …
+  </TableBody>
+</Table>`;
+
+const E = { align: "stretch", padding: "sm" } as const;
+
 export default function TablePage() {
   return (
-    <PageShell title="Table" section="Components">
-      <div class="tbl">
-        <p>Tables present structured data in rows and columns. The components wrap native table elements so semantics stay intact.</p>
-
-        <h2>Default</h2>
+    <PageShell title="Table" section="Components" description="Presents structured data in rows and columns, wrapping native table elements so semantics stay intact.">
+      <Example {...E} code={tableCode()}>
         <Demo />
+      </Example>
 
-        <h2>Sizes</h2>
-        <div class="tbl__stack">
+      <Section title="Usage">
+        <Code code={`import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "design-system";
+
+<Table aria-label="Deployments">
+  <TableHead>
+    <TableRow><TableHeaderCell>Project</TableHeaderCell></TableRow>
+  </TableHead>
+  <TableBody>
+    <TableRow><TableCell>api-gateway</TableCell></TableRow>
+  </TableBody>
+</Table>`} />
+      </Section>
+
+      <Section title="Sizes" description="Pick the padding density that matches the surrounding UI.">
+        <Example {...E} layout="column" code={`<Table size="sm">…</Table>
+<Table size="md">…</Table>
+<Table size="lg">…</Table>`}>
           <Demo size="sm" />
           <Demo size="md" />
           <Demo size="lg" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Striped</h2>
-        <Demo striped />
+      <Section title="Striped" description="Alternate row backgrounds to help scanning wide rows.">
+        <Example {...E} code={`<Table striped>…</Table>`}>
+          <Demo striped />
+        </Example>
+      </Section>
 
-        <h2>Hoverable</h2>
-        <Demo hoverable />
+      <Section title="Hoverable" description="Highlight the row under the pointer.">
+        <Example {...E} code={`<Table hoverable>…</Table>`}>
+          <Demo hoverable />
+        </Example>
+      </Section>
 
-        <h2>With caption</h2>
-        <Demo caption="Deployments in the last 24 hours" />
+      <Section title="With caption">
+        <Example {...E} code={`<Table caption="Deployments in the last 24 hours">…</Table>`}>
+          <Demo caption="Deployments in the last 24 hours" />
+        </Example>
+      </Section>
 
-        <h2>With footer</h2>
-        <FooterDemo />
+      <Section title="With footer" description="Use TableFooter for totals and summaries.">
+        <Example {...E} code={`<Table aria-label="Invoices" caption="A list of your recent invoices.">
+  <TableHead>…</TableHead>
+  <TableBody>…</TableBody>
+  <TableFooter>
+    <TableRow>
+      <TableCell colspan={3}>Total</TableCell>
+      <TableCell align="end">$1,200.00</TableCell>
+    </TableRow>
+  </TableFooter>
+</Table>`}>
+          <FooterDemo />
+        </Example>
+      </Section>
 
-        <h2>With pagination</h2>
-        <p>Pair Table with <a href="#/components/table-pagination">TablePagination</a> and slice the rows yourself (or fetch a page from the server). For sorting, filtering and selection as well, use <a href="#/components/data-table">DataTable</a>.</p>
-        <PaginatedDemo />
+      <Section title="With pagination" description={<>Pair Table with <a href="#/components/table-pagination">TablePagination</a> and slice the rows yourself, or fetch a page from the server. For sorting, filtering and selection as well, use <a href="#/components/data-table">DataTable</a>.</>}>
+        <Example {...E} code={`const [page, setPage] = createSignal(1);
+const [size, setSize] = createSignal(5);
+const rows = () => items.slice((page() - 1) * size(), page() * size());
 
-        <h2>Props</h2>
-        <table class="tbl__props">
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
-        <p>Parts: <code>TableHead</code>, <code>TableBody</code>, <code>TableFooter</code>, <code>TableRow</code>, <code>TableCell</code>, <code>TableHeaderCell</code>.</p>
+<Table aria-label="Deployments">…</Table>
+<TablePagination count={items.length} page={page()} onPageChange={setPage}
+  pageSize={size()} onPageSizeChange={setSize} pageSizeOptions={[5, 10, 20]} />`}>
+          <PaginatedDemo />
+        </Example>
+      </Section>
 
-        <h2>Usage</h2>
-        <div class="tbl__dd">
-          <div><strong class="tbl__do">Do</strong><p>Right-align numeric columns and keep headers short.</p></div>
-          <div><strong class="tbl__dont">Don't</strong><p>Use tables for page layout, or cram long prose into cells.</p></div>
-        </div>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Right-align numeric columns and keep headers short."]}
+          dont={["Use tables for page layout, or cram long prose into cells."]}
+        />
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Header cells render <code>th</code> with <code>scope="col"</code>; use <code>TableHeaderCell</code> for headers only.</li>
           <li>The wrapper is a focusable region so keyboard users can scroll wide tables; give it an <code>aria-label</code>.</li>
           <li>Provide a caption or label so screen readers announce what the table contains.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference" description={<>Parts: <code>TableHead</code>, <code>TableBody</code>, <code>TableFooter</code>, <code>TableRow</code>, <code>TableCell</code>, <code>TableHeaderCell</code>.</>}>
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

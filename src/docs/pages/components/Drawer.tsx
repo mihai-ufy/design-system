@@ -1,60 +1,74 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Drawer } from "../../../components/Drawer";
 import { Button } from "../../../components/Button";
-import "./Drawer.css";
 
-const props = [
-  ['open / defaultOpen', 'boolean', '-', 'Controlled / initial open state.'],
-  ['onOpenChange', '(open: boolean) => void', '-', 'Called when the drawer opens or closes.'],
-  ['trigger', 'JSX.Element', '-', 'Element that opens the drawer.'],
-  ['title', 'JSX.Element', 'required', 'Heading; also the accessible name.'],
-  ['description', 'JSX.Element', '-', 'Supporting text under the title.'],
-  ['actions', 'JSX.Element', '-', 'Footer buttons.'],
-  ['side', '\'left\' | \'right\' | \'bottom\'', '\'right\'', 'Edge the drawer attaches to.'],
-  ['children', 'JSX.Element', '-', 'Body content.'],
+const props: PropRow[] = [
+  ["open / defaultOpen", "boolean", "-", "Controlled / initial open state."],
+  ["onOpenChange", "(open: boolean) => void", "-", "Called when the drawer opens or closes."],
+  ["trigger", "JSX.Element", "-", "Element that opens the drawer."],
+  ["title", "JSX.Element", "required", "Heading; also the accessible name."],
+  ["description", "JSX.Element", "-", "Supporting text under the title."],
+  ["actions", "JSX.Element", "-", "Footer buttons."],
+  ["side", "'left' | 'right' | 'bottom'", "'right'", "Edge the drawer attaches to."],
+  ["children", "JSX.Element", "-", "Body content."],
 ];
 
 export default function DrawerPage() {
   return (
-    <PageShell title="Drawer" section="Components">
-      <div class="drw">
-        <p>Drawer is a panel that slides in from the edge of the screen for secondary tasks such as filters, details or settings. It is modal: focus is trapped and the page behind is inert.</p>
-        <h2>Sides</h2>
-        <div class="drw__row">
+    <PageShell title="Drawer" section="Components" description="A modal panel that slides in from the edge of the screen for secondary tasks such as filters, details or settings.">
+      <Example code={`<Drawer
+  trigger={<Button variant="secondary">Open drawer</Button>}
+  title="Filters"
+  description="Narrow the list of results."
+  actions={<Button>Apply</Button>}
+>
+  Drawer content goes here.
+</Drawer>`}>
+        <Drawer trigger={<Button variant="secondary">Open drawer</Button>} title="Filters" description="Narrow the list of results." actions={<Button>Apply</Button>}>
+          Drawer content goes here.
+        </Drawer>
+      </Example>
+
+      <Section title="Usage">
+        <Code code={`import { Drawer } from "design-system";
+
+<Drawer trigger={<Button>Open</Button>} title="Filters">…</Drawer>`} />
+      </Section>
+
+      <Section title="Sides" description="The drawer attaches to the right edge by default; use left or bottom when it suits the layout.">
+        <Example code={`<Drawer side="left" trigger={<Button variant="secondary">Open left</Button>} title="Filters" actions={<Button>Apply</Button>}>
+  Drawer content goes here.
+</Drawer>`}>
           <For each={["right", "left", "bottom"] as const}>{(s) => (
             <Drawer side={s} trigger={<Button variant="secondary">Open {s}</Button>} title="Filters" description="Narrow the list of results."
               actions={<Button>Apply</Button>}>
               Drawer content goes here.
             </Drawer>
           )}</For>
-        </div>
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+        </Example>
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it for contextual tasks that should keep the page visible behind.</li>
-          <li>Do put the primary action in <code>actions</code>.</li>
-          <li>Don't use it for short confirmations; use Modal.</li>
-          <li>Don't nest drawers.</li>
-        </ul>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it for contextual tasks that should keep the page visible behind.", <>Put the primary action in <code>actions</code>.</>]}
+          dont={["Use it for short confirmations; use Modal.", "Nest drawers."]}
+        />
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Built on a dialog: <code>role="dialog"</code>, focus trap, Escape and overlay click close it, and focus returns to the trigger.</li>
           <li>The title and description are linked via <code>aria-labelledby</code> and <code>aria-describedby</code>.</li>
           <li>The close button has an accessible name.</li>
           <li>Slide animation is disabled with <code>prefers-reduced-motion</code>.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

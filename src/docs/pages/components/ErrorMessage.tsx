@@ -1,50 +1,45 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { ErrorMessage } from "../../../components/ErrorMessage";
-import "./ErrorMessage.css";
 
-const props = [["size","\"sm\" | \"md\"","\"sm\"","Text size."]];
+const props: PropRow[] = [["size", '"sm" | "md"', '"sm"', "Text size."]];
 
 export default function ErrorMessagePage() {
   return (
-    <PageShell title="ErrorMessage" section="Components">
-      <div class="err">
-        <p>ErrorMessage is inline error text, typically shown below a form field.</p>
+    <PageShell title="ErrorMessage" section="Components" description="Inline error text, typically shown below a form field.">
+      <Example code={`<ErrorMessage>Email is required.</ErrorMessage>`}>
+        <ErrorMessage>Email is required.</ErrorMessage>
+      </Example>
 
-        <h2>Default</h2>
-        <div class="err__row">
-          <ErrorMessage>Email is required.</ErrorMessage>
-        </div>
+      <Section title="Usage">
+        <Code code={`import { ErrorMessage } from "design-system";
 
-        <h2>Medium</h2>
-        <div class="err__row">
+<ErrorMessage>Email is required.</ErrorMessage>`} />
+      </Section>
+
+      <Section title="Medium" description={<>Use <code>size="md"</code> for messages that are not tied to a single field.</>}>
+        <Example code={`<ErrorMessage size="md">Could not save changes.</ErrorMessage>`}>
           <ErrorMessage size="md">Could not save changes.</ErrorMessage>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Say what went wrong and how to fix it.", <>Link it to its field with <code>aria-describedby</code>.</>]}
+          dont={["Show it before the user has interacted.", "Use it for non-error info; use Note."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do say what went wrong and how to fix it.</li>
-          <li>Do link it to its field with aria-describedby.</li>
-          <li>Don&apos;t show it before the user has interacted.</li>
-          <li>Don&apos;t use it for non-error info; use Note.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Renders <code>role="alert"</code> so it is announced when inserted.</li>
           <li>The icon is hidden from assistive tech.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

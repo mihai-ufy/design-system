@@ -1,10 +1,10 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Spinner } from "../../../components/Spinner";
 import { Button } from "../../../components/Button";
 import "./Spinner.css";
 
-const props = [
+const props: PropRow[] = [
   ["size", '"sm" | "md" | "lg"', '"md"', "14px, 20px or 32px."],
   ["color", '"muted" | "primary" | "current"', '"muted"', "current inherits the surrounding text color."],
   ["label", "string", '"Loading"', "Accessible name announced by screen readers."],
@@ -13,50 +13,59 @@ const props = [
 
 export default function SpinnerPage() {
   return (
-    <PageShell title="Spinner" section="Components">
-      <div class="spn">
-        <p>Spinner indicates that something is loading and its duration is unknown. Use it for short waits; prefer a skeleton for content layout.</p>
+    <PageShell title="Spinner" section="Components" description="Indicates that something is loading and its duration is unknown; prefer a skeleton for content layout.">
+      <Example code={`<Spinner />`}>
+        <Spinner />
+      </Example>
 
-        <h2>Sizes</h2>
-        <div class="spn__row">
+      <Section title="Usage">
+        <Code code={`import { Spinner } from "design-system";
+
+<Spinner size="sm" label="Saving" />`} />
+      </Section>
+
+      <Section title="Sizes">
+        <Example code={`<Spinner size="sm" />
+<Spinner size="md" />
+<Spinner size="lg" />`}>
           <Spinner size="sm" /><Spinner size="md" /><Spinner size="lg" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Colors</h2>
-        <div class="spn__row">
-          <Spinner /><Spinner color="primary" /><span style={{ color: "var(--ds-danger, crimson)" }}><Spinner color="current" /></span>
-        </div>
+      <Section title="Colors" description={<><code>current</code> inherits the surrounding text color.</>}>
+        <Example code={`<Spinner />
+<Spinner color="primary" />
+<span style={{ color: "crimson" }}><Spinner color="current" /></span>`}>
+          <Spinner /><Spinner color="primary" /><span class="spn__danger"><Spinner color="current" /></span>
+        </Example>
+      </Section>
 
-        <h2>In a button</h2>
-        <div class="spn__row">
+      <Section title="In a button" description="Use a small, current-colored spinner next to the label.">
+        <Example code={`<Button disabled>
+  <Spinner size="sm" color="current" label="Saving" /> Saving
+</Button>`}>
           <Button disabled><Spinner size="sm" color="current" label="Saving" /> Saving</Button>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Show a spinner for waits of roughly one second or more.", "Pair it with text when the action is not obvious."]}
+          dont={["Use it for known progress; use a progress bar instead.", "Stack many spinners on one screen."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do show a spinner for waits of roughly one second or more.</li>
-          <li>Do pair it with text when the action is not obvious.</li>
-          <li>Don't use it for known progress; use a progress bar instead.</li>
-          <li>Don't stack many spinners on one screen.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Renders with <code>role="status"</code> and an <code>aria-label</code>; customize it with <code>label</code>.</li>
           <li>The SVG is hidden from assistive tech.</li>
           <li>With <code>prefers-reduced-motion: reduce</code> the rotation slows to a gentle 3s turn rather than stopping, so loading remains visible.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

@@ -1,5 +1,6 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { DocTable, Example, Section } from "../../kit";
 import "./Materials.css";
 
 const materials = [
@@ -14,19 +15,23 @@ const materials = [
 
 export default function MaterialsPage() {
   return (
-    <PageShell title="Materials" section="Foundations">
-      <section class="mat-section">
-        <h2>Overview</h2>
-        <p>
-          Materials describe how a surface looks and how high it sits above the page. Each one pairs a border ring,
-          a shadow and a corner radius, so elevation reads consistently in light and dark themes.
-        </p>
-      </section>
-
-      <section class="mat-section">
-        <h2>Surface levels</h2>
-        <p>Ordered from flush with the page to floating furthest above it.</p>
-        <div class="mat-grid">
+    <PageShell
+      title="Materials"
+      section="Foundations"
+      description="Materials describe how a surface looks and how high it sits: each pairs a border ring, a shadow and a corner radius so elevation reads consistently in light and dark."
+    >
+      <Section title="Surface levels" description="Ordered from flush with the page to floating furthest above it.">
+        <Example
+          align="stretch"
+          class="mat-grid"
+          label="Surface levels"
+          lang="css"
+          code={`.card {
+  background: var(--ds-material-base);
+  box-shadow: var(--ds-material-medium);
+  border-radius: var(--ds-radius-md);
+}`}
+        >
           <For each={materials}>
             {(m) => (
               <div class={`mat-card mat-card--${m.name}`}>
@@ -35,36 +40,31 @@ export default function MaterialsPage() {
               </div>
             )}
           </For>
-        </div>
-      </section>
+        </Example>
+      </Section>
 
-      <section class="mat-section">
-        <h2>Tokens</h2>
-        <table class="mat-table">
-          <thead><tr><th>Token</th><th>Radius</th><th>Use for</th></tr></thead>
-          <tbody>
-            <For each={materials}>
-              {(m) => (
-                <tr>
-                  <td><code>--ds-material-{m.name}</code></td>
-                  <td><code>var({m.radius})</code></td>
-                  <td>{m.use}</td>
-                </tr>
-              )}
-            </For>
-          </tbody>
-        </table>
-      </section>
+      <Section title="Tokens">
+        <DocTable columns={["Token", "Radius", "Use for"]}>
+          <For each={materials}>
+            {(m) => (
+              <tr>
+                <td><code>--ds-material-{m.name}</code></td>
+                <td><code>var({m.radius})</code></td>
+                <td>{m.use}</td>
+              </tr>
+            )}
+          </For>
+        </DocTable>
+      </Section>
 
-      <section class="mat-section">
-        <h2>Usage guidance</h2>
-        <ul class="mat-list">
+      <Section title="Guidelines">
+        <ul>
           <li>Pick the lowest level that still separates the surface from what is behind it.</li>
           <li>Apply the shadow token as <code>box-shadow</code> and pair it with the matching radius.</li>
           <li>Keep floating layers (tooltip, menu, modal) above in-page ones; never nest a higher level inside a lower one.</li>
           <li>Use <code>--ds-material-base</code> as the fill so surfaces follow the active theme.</li>
         </ul>
-      </section>
+      </Section>
     </PageShell>
   );
 }

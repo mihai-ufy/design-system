@@ -1,9 +1,8 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { ShowMore } from "../../../components/ShowMore";
-import "./ShowMore.css";
 
-const props = [
+const props: PropRow[] = [
   ["collapsedHeight", "number", "80", "Collapsed height in px."],
   ["expanded", "boolean", "-", "Controlled state."],
   ["defaultExpanded", "boolean", "false", "Initial state when uncontrolled."],
@@ -15,39 +14,43 @@ const props = [
 
 export default function ShowMorePage() {
   return (
-    <PageShell title="ShowMore" section="Components">
-      <div class="smr">
-        <p>ShowMore clamps long content and lets users expand it.</p>
-        <h2>Examples</h2>
+    <PageShell title="ShowMore" section="Components" description="Clamps long content and lets users expand it.">
+      <Example align="stretch" code={`<ShowMore>
+  <p>Design systems keep interfaces consistent. …</p>
+  <p>Each component documents props, usage and accessibility. …</p>
+  <p>Extra paragraph that is hidden until the content is expanded.</p>
+</ShowMore>`}>
         <ShowMore>
           <p>Design systems keep interfaces consistent. They bundle tokens, components and guidance so teams ship faster.</p>
           <p>Each component documents props, usage and accessibility so it can be adopted with confidence.</p>
           <p>Extra paragraph that is hidden until the content is expanded.</p>
         </ShowMore>
+      </Example>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Usage">
+        <Code code={`import { ShowMore } from "design-system";
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it for optional detail such as long descriptions.</li>
-          <li>Don't hide essential information behind it.</li>
-        </ul>
+<ShowMore collapsedHeight={80} moreLabel="Read more">…</ShowMore>`} />
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it for optional detail such as long descriptions."]}
+          dont={["Hide essential information behind it."]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>The toggle is a native button with <code>aria-expanded</code> and <code>aria-controls</code>.</li>
           <li>Collapsed content stays in the DOM; clipped text is still readable by screen readers.</li>
           <li>The height transition is disabled with <code>prefers-reduced-motion</code>.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

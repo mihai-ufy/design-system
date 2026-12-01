@@ -1,9 +1,9 @@
-import { createSignal, For } from "solid-js";
+import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Pagination } from "../../../components/Pagination";
-import "./Pagination.css";
 
-const props = [
+const props: PropRow[] = [
   ["total", "number", "-", "Total number of pages."],
   ["page", "number", "-", "Current page, 1-based (controlled)."],
   ["defaultPage", "number", "1", "Initial page (uncontrolled)."],
@@ -16,49 +16,56 @@ const props = [
 export default function PaginationPage() {
   const [page, setPage] = createSignal(5);
   return (
-    <PageShell title="Pagination" section="Components">
-      <div class="pgn">
-        <p>Pagination lets people move between pages of a long list, collapsing distant pages into ellipses.</p>
+    <PageShell title="Pagination" section="Components" description="Moves between pages of a long list, collapsing distant pages into ellipses.">
+      <Example layout="column" code={`const [page, setPage] = createSignal(5);
 
-        <h2>Controlled</h2>
-        <div class="pgn__row">
-          <Pagination total={20} page={page()} onChange={setPage} />
-          <span>Page {page()}</span>
-        </div>
+<Pagination total={20} page={page()} onChange={setPage} />`}>
+        <Pagination total={20} page={page()} onChange={setPage} />
+        <span>Page {page()}</span>
+      </Example>
 
-        <h2>Few pages</h2>
-        <div class="pgn__row"><Pagination total={4} /></div>
+      <Section title="Usage">
+        <Code code={`import { Pagination } from "design-system";
 
-        <h2>More siblings</h2>
-        <div class="pgn__row"><Pagination total={30} defaultPage={15} siblings={2} /></div>
+<Pagination total={20} defaultPage={1} onChange={(page) => load(page)} />`} />
+      </Section>
 
-        <h2>With labels</h2>
-        <div class="pgn__row"><Pagination total={10} defaultPage={3} showLabels /></div>
+      <Section title="Few pages" description="With few pages every page number is shown.">
+        <Example code={`<Pagination total={4} />`}>
+          <Pagination total={4} />
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="More siblings" description="siblings sets how many pages show on each side of the current one.">
+        <Example code={`<Pagination total={30} defaultPage={15} siblings={2} />`}>
+          <Pagination total={30} defaultPage={15} siblings={2} />
+        </Example>
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do keep the first and last page reachable.</li>
-          <li>Do reset to page 1 when filters change.</li>
-          <li>Don't use it for a handful of items; show them all.</li>
-        </ul>
+      <Section title="With labels" description="showLabels adds Previous and Next text beside the arrows.">
+        <Example code={`<Pagination total={10} defaultPage={3} showLabels />`}>
+          <Pagination total={10} defaultPage={3} showLabels />
+        </Example>
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Keep the first and last page reachable.", "Reset to page 1 when filters change."]}
+          dont={["Use it for a handful of items; show them all."]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>Rendered as a <code>nav</code> landmark labelled "Pagination".</li>
           <li>The current page has <code>aria-current="page"</code>; every button has an explicit label.</li>
           <li>Previous and next are disabled at the bounds; all controls are native buttons.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

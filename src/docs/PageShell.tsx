@@ -3,9 +3,13 @@ import type { JSX } from "@solidjs/web";
 import { ROUTES } from "./nav";
 import { href, path } from "./router";
 import { toMarkdown } from "./toMarkdown";
+import "./kit/kit.css";
 
-/** Documentation page: title + section breadcrumb, "View as markdown" toggle and prev/next links. */
-export function PageShell(props: { title: string; section: string; children?: JSX.Element }) {
+/**
+ * Documentation page: section eyebrow, title, one-line description, "View as markdown" toggle and prev/next links.
+ * The body gets the shared prose styles (`.docs-prose`); build it from the docs kit (`src/docs/kit`).
+ */
+export function PageShell(props: { title: string; section: string; description?: JSX.Element; children?: JSX.Element }) {
   let body: HTMLDivElement | undefined;
   const [md, setMd] = createSignal<string | null>(null);
   const [copied, setCopied] = createSignal(false);
@@ -39,8 +43,9 @@ export function PageShell(props: { title: string; section: string; children?: JS
     <article class="docs-page">
       <header class="docs-page__header">
         <div class="docs-page__heading">
-          <h1 class="docs-page__title">{props.title}</h1>
           <p class="docs-page__crumb">{props.section}</p>
+          <h1 class="docs-page__title">{props.title}</h1>
+          <Show when={props.description}><p class="docs-page__desc">{props.description}</p></Show>
         </div>
         <div class="docs-page__tools">
           <Show when={md() !== null}>
@@ -55,7 +60,7 @@ export function PageShell(props: { title: string; section: string; children?: JS
       <Show when={md() !== null}>
         <pre class="docs-page__md"><code>{md()}</code></pre>
       </Show>
-      <div ref={body} hidden={md() !== null}>{props.children}</div>
+      <div ref={body} class="docs-prose" hidden={md() !== null}>{props.children}</div>
     </article>
   );
 }

@@ -1,8 +1,11 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, Section } from "../../kit";
+import { Button } from "../../../components/Button";
 import { NAV } from "../../nav";
 import { generateLlmsTxt } from "../../llms";
 import registry from "../../../../cli/registry.json";
+import "./LlmsTxt.css";
 
 const text = generateLlmsTxt(NAV, registry.components);
 
@@ -20,22 +23,28 @@ export default function LlmsTxtPage() {
     URL.revokeObjectURL(url);
   };
   return (
-    <PageShell title="llms.txt" section="Getting started">
-      <p>
-        <code>llms.txt</code> is a plain-text summary of this design system for LLMs and coding agents. It is generated from the docs navigation
-        (<code>src/docs/nav.ts</code>) and the component registry (<code>cli/registry.json</code>), so it always matches the pages and components.
-      </p>
-      <p>
-        It is published at <a href="./llms.txt"><code>/llms.txt</code></a> on the deployed site and served by the dev server. Components with
-        status <code>planned</code> are listed in the nav but left out of the reference.
-      </p>
-      <p style={{ display: "flex", gap: "var(--ds-space-2)" }}>
-        <button type="button" onClick={copy}>{copied() ? "Copied" : "Copy"}</button>
-        <button type="button" onClick={download}>Download</button>
-      </p>
-      <pre style={{ background: "var(--ds-surface)", border: "1px solid var(--ds-border)", "border-radius": "var(--ds-radius-md)", padding: "var(--ds-space-4)", overflow: "auto", "max-height": "32rem", "font-size": "var(--ds-text-sm)" }}>
-        <code>{text}</code>
-      </pre>
+    <PageShell
+      title="llms.txt"
+      section="Getting started"
+      description="A plain-text summary of this design system for LLMs and coding agents, generated from the docs navigation and the component registry."
+    >
+      <Section
+        title="Where it comes from"
+        description={<>Generated from <code>src/docs/nav.ts</code> and <code>cli/registry.json</code>, so it always matches the pages and components.</>}
+      >
+        <p>
+          It is published at <a href="./llms.txt"><code>/llms.txt</code></a> on the deployed site and served by the dev server. Components with
+          status <code>planned</code> are listed in the nav but left out of the reference.
+        </p>
+      </Section>
+
+      <Section title="Contents">
+        <div class="llms__actions">
+          <Button variant="secondary" size="sm" onClick={copy}>{copied() ? "Copied" : "Copy"}</Button>
+          <Button variant="secondary" size="sm" onClick={download}>Download</Button>
+        </div>
+        <Code class="llms__code" lang="text" code={text} />
+      </Section>
     </PageShell>
   );
 }

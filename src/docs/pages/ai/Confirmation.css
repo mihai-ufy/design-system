@@ -1,8 +1,3 @@
-.cnf p { color: var(--ds-text-muted); line-height: 1.6; }
-.cnf h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
-.cnf__stack { display: flex; flex-direction: column; gap: var(--ds-space-4); max-width: 480px; }
+.cnf__stack { max-width: 480px; margin-inline: auto; width: 100%; }
 .cnf__reset { align-self: flex-start; }
-.cnf code.cnf__path { font-family: var(--ds-font-mono, monospace); color: var(--ds-text); }
-.cnf table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.cnf th, .cnf td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
-.cnf ul { color: var(--ds-text-muted); line-height: 1.7; }
+.cnf__path { font-family: var(--ds-font-mono, monospace); color: var(--ds-text); }

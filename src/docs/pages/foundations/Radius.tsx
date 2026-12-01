@@ -1,5 +1,6 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { DocTable, Example, Section } from "../../kit";
 import "./Radius.css";
 
 const tokens = [
@@ -14,12 +15,13 @@ const tokens = [
 
 export default function RadiusPage() {
   return (
-    <PageShell title="Radius" section="Foundations">
-      <div class="rad">
-        <p>Corner radius sets how soft the interface feels. A small, fixed scale keeps shapes consistent across components.</p>
-
-        <h2>Scale</h2>
-        <div class="rad__grid">
+    <PageShell
+      title="Radius"
+      section="Foundations"
+      description="Corner radius sets how soft the interface feels; a small, fixed scale keeps shapes consistent across components."
+    >
+      <Section title="Scale">
+        <Example align="stretch" class="rad__grid" label="Radius scale">
           <For each={tokens}>{(t) => (
             <div class="rad__cell">
               <div class="rad__swatch" style={{ "border-radius": `var(${t[0]})` }} />
@@ -27,32 +29,48 @@ export default function RadiusPage() {
               <code>{t[1]}</code>
             </div>
           )}</For>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Tokens</h2>
-        <table>
-          <thead><tr><th>Token</th><th>Value</th><th>Use for</th></tr></thead>
-          <tbody>
-            <For each={tokens}>{(t) => (
-              <tr><td><code>{t[0]}</code></td><td>{t[1]}</td><td>{t[2]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Tokens">
+        <DocTable columns={["Token", "Value", "Use for"]}>
+          <For each={tokens}>{(t) => (
+            <tr><td><code>{t[0]}</code></td><td>{t[1]}</td><td>{t[2]}</td></tr>
+          )}</For>
+        </DocTable>
+      </Section>
 
-        <h2>In context</h2>
-        <div class="rad__demo">
-          <button class="rad__btn">Button</button>
+      <Section title="In context" description="Buttons, pills and cards each take the radius that suits their size.">
+        <Example
+          code={`.button { border-radius: var(--ds-radius-md); }
+.pill   { border-radius: var(--ds-radius-full); }
+.card   { border-radius: var(--ds-radius-lg); }`}
+          lang="css"
+        >
+          <button class="rad__btn" type="button">Button</button>
           <span class="rad__pill">Pill</span>
           <div class="rad__card">Card</div>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Nesting</h2>
-        <p>An inner element should use a smaller radius than its container so corners look concentric. Roughly: inner radius = outer radius minus the padding between them.</p>
-        <div class="rad__outer"><div class="rad__inner">Inner (sm) inside outer (lg)</div></div>
+      <Section title="Nesting" description="An inner element uses a smaller radius than its container so corners look concentric: inner radius is roughly the outer radius minus the padding between them.">
+        <Example
+          align="stretch"
+          lang="css"
+          code={`.outer { border-radius: var(--ds-radius-lg); padding: var(--ds-space-3); }
+.inner { border-radius: var(--ds-radius-sm); }`}
+        >
+          <div class="rad__outer"><div class="rad__inner">Inner (sm) inside outer (lg)</div></div>
+        </Example>
+      </Section>
 
-        <h2>Guidance</h2>
-        <p>Use one radius per component family. Reserve full for elements whose height is their diameter. Avoid mixing sharp and rounded corners in the same group.</p>
-      </div>
+      <Section title="Guidelines">
+        <ul>
+          <li>Use one radius per component family.</li>
+          <li>Reserve full for elements whose height is their diameter.</li>
+          <li>Avoid mixing sharp and rounded corners in the same group.</li>
+        </ul>
+      </Section>
     </PageShell>
   );
 }

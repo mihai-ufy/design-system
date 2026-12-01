@@ -1,5 +1,6 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { DocTable, Example, Section } from "../../kit";
 import "./Typography.css";
 
 const sizes = [
@@ -27,75 +28,75 @@ const leadings = [
 
 export default function TypographyPage() {
   return (
-    <PageShell title="Typography" section="Foundations">
-      <div class="ty">
-        <p class="ty__lead">
-          Type is set with a small scale of sizes, weights and three line heights, all exposed as tokens so
-          text stays consistent across components.
-        </p>
-
-        <h2>Font families</h2>
-        <div class="ty__panel">
-          <p style={{ "font-family": "var(--ds-font-display)", "font-weight": 700, "letter-spacing": "-0.03em", "font-size": "var(--ds-text-xl)", margin: 0 }}>
+    <PageShell
+      title="Typography"
+      section="Foundations"
+      description="A small scale of sizes, weights and three line heights, all exposed as tokens so text stays consistent across components."
+    >
+      <Section title="Font families" description="Display for headings, body for UI copy, mono for code.">
+        <Example
+          layout="column"
+          align="stretch"
+          code={`font-family: var(--ds-font-display);
+font-family: var(--ds-font);
+font-family: var(--ds-font-mono);`}
+          lang="css"
+        >
+          <p class="ty__family" style={{ "font-family": "var(--ds-font-display)", "font-weight": 700, "letter-spacing": "-0.03em", "font-size": "var(--ds-text-xl)" }}>
             Display (General Sans): Design systems, shared
           </p>
-          <p style={{ "font-family": "var(--ds-font)", "font-size": "var(--ds-text-md)", margin: "var(--ds-space-2) 0 0" }}>
+          <p class="ty__family" style={{ "font-family": "var(--ds-font)", "font-size": "var(--ds-text-md)" }}>
             Body (DM Sans): The quick brown fox jumps over the lazy dog
           </p>
-          <p style={{ "font-family": "var(--ds-font-mono)", margin: "var(--ds-space-2) 0 0" }}>
+          <p class="ty__family" style={{ "font-family": "var(--ds-font-mono)" }}>
             Code (JetBrains Mono): const answer = 42;
           </p>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Type scale</h2>
-        <table class="ty__table">
-          <thead><tr><th>Token</th><th>Value</th><th>Preview</th><th>Use</th></tr></thead>
-          <tbody>
-            <For each={sizes}>{(s) => (
-              <tr>
-                <td><code>{s[0]}</code></td>
-                <td>{s[1]}</td>
-                <td><div class="ty__sample" style={{ "font-size": `var(${s[0]})` }}>Design systems</div></td>
-                <td>{s[2]}</td>
-              </tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Type scale">
+        <DocTable columns={["Token", "Value", "Preview", "Use"]}>
+          <For each={sizes}>{(s) => (
+            <tr>
+              <td><code>{s[0]}</code></td>
+              <td>{s[1]}</td>
+              <td><div class="ty__sample" style={{ "font-size": `var(${s[0]})` }}>Design systems</div></td>
+              <td>{s[2]}</td>
+            </tr>
+          )}</For>
+        </DocTable>
+      </Section>
 
-        <h2>Weights</h2>
-        <div class="ty__panel ty__weights">
+      <Section title="Weights">
+        <Example class="ty__weights" code={`font-weight: var(--ds-weight-medium);`} lang="css">
           <For each={weights}>{(w) => <span style={{ "font-weight": `var(${w[0]})` }}>{w[1]} Aa</span>}</For>
-        </div>
-        <table class="ty__table">
-          <tbody>
-            <For each={weights}>{(w) => <tr><td><code>{w[0]}</code></td><td>{w[1]}</td><td>{w[2]}</td></tr>}</For>
-          </tbody>
-        </table>
+        </Example>
+        <DocTable columns={["Token", "Value", "Use for"]}>
+          <For each={weights}>{(w) => <tr><td><code>{w[0]}</code></td><td>{w[1]}</td><td>{w[2]}</td></tr>}</For>
+        </DocTable>
+      </Section>
 
-        <h2>Line height</h2>
-        <table class="ty__table">
-          <tbody>
-            <For each={leadings}>{(l) => (
-              <tr><td><code>{l[0]}</code></td><td>{l[1]}</td><td>{l[2]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
-        <div class="ty__panel" style={{ "margin-top": "var(--ds-space-3)" }}>
-          <p style={{ "line-height": "var(--ds-leading-relaxed)", margin: 0, "max-width": "60ch" }}>
+      <Section title="Line height" description="Relaxed leading gives long paragraphs room to breathe.">
+        <Example code={`line-height: var(--ds-leading-relaxed);`} lang="css">
+          <p class="ty__relaxed">
             Relaxed leading gives long paragraphs room to breathe, which helps readers keep their place across
             several lines of text.
           </p>
-        </div>
+        </Example>
+        <DocTable columns={["Token", "Value", "Use for"]}>
+          <For each={leadings}>{(l) => <tr><td><code>{l[0]}</code></td><td>{l[1]}</td><td>{l[2]}</td></tr>}</For>
+        </DocTable>
+      </Section>
 
-        <h2>Usage</h2>
-        <ul class="ty__ul">
+      <Section title="Guidelines">
+        <ul>
           <li>Use at most three sizes on a single screen to keep hierarchy clear.</li>
           <li>Pair larger sizes with tight leading and tracking; keep body text at normal or relaxed.</li>
           <li>Limit line length to roughly 45 to 75 characters.</li>
           <li>Use the mono family for code, identifiers and tabular values only.</li>
           <li>Prefer weight over size to emphasize inline text.</li>
         </ul>
-      </div>
+      </Section>
     </PageShell>
   );
 }

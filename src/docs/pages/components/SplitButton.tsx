@@ -1,53 +1,81 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { SplitButton } from "../../../components/SplitButton";
-import "./SplitButton.css";
 
 const items = [{ label: "Publish and share" }, { label: "Schedule..." }, { type: "separator" as const }, { label: "Save as draft" }];
 
-const props = [
-  ['items', 'MenuEntry[]', 'required', 'Dropdown entries (same shape as Menu).'],
-  ['menuLabel', 'string', '\'More actions\'', 'Accessible name of the toggle.'],
-  ['variant', '\'primary\' | \'secondary\' | \'ghost\' | \'danger\'', '\'primary\'', 'Button style.'],
-  ['size', '\'sm\' | \'md\' | \'lg\'', '\'md\'', 'Button size.'],
-  ['...ButtonProps', '-', '-', 'Other Button props apply to the main button.'],
+const itemsCode = `const items = [
+  { label: "Publish and share" },
+  { label: "Schedule..." },
+  { type: "separator" },
+  { label: "Save as draft" },
+];`;
+
+const props: PropRow[] = [
+  ["items", "MenuEntry[]", "-", "Required. Dropdown entries, same shape as Menu items."],
+  ["menuLabel", "string", '"More actions"', "Accessible name of the dropdown toggle."],
+  ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "Button style, shared by both halves."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Button size, shared by both halves."],
+  ["disabled", "boolean", "false", "Disables the main button and the toggle."],
+  ["...ButtonProps", "ButtonProps", "-", "Other Button props (onClick, loading, prefix…) apply to the main button."],
 ];
 
 export default function SplitButtonPage() {
   return (
-    <PageShell title="Split button" section="Components">
-      <div class="spl">
-        <p>SplitButton pairs a primary action with a dropdown of related alternatives.</p>
-        <h2>Variants</h2>
-        <div class="spl__row">
-          <SplitButton onClick={() => {}} items={items}>Publish</SplitButton>
+    <PageShell title="Split button" section="Components" description="Pairs a primary action with a dropdown of related alternatives.">
+      <Example minHeight={260} code={`${itemsCode}
+
+<SplitButton items={items} onClick={publish}>Publish</SplitButton>`}>
+        <SplitButton onClick={() => {}} items={items}>Publish</SplitButton>
+      </Example>
+
+      <Section title="Usage">
+        <Code code={`import { SplitButton } from "design-system";
+
+<SplitButton items={[{ label: "Save as draft" }]} onClick={publish}>Publish</SplitButton>`} />
+      </Section>
+
+      <Section title="Variants" description="Both halves share the Button variant.">
+        <Example minHeight={260} code={`<SplitButton items={items}>Publish</SplitButton>
+<SplitButton variant="secondary" items={items}>Publish</SplitButton>`}>
+          <SplitButton items={items}>Publish</SplitButton>
           <SplitButton variant="secondary" items={items}>Publish</SplitButton>
+        </Example>
+      </Section>
+
+      <Section title="Sizes">
+        <Example minHeight={260} code={`<SplitButton size="sm" items={items}>Small</SplitButton>
+<SplitButton size="md" items={items}>Medium</SplitButton>
+<SplitButton size="lg" items={items}>Large</SplitButton>`}>
           <SplitButton size="sm" items={items}>Small</SplitButton>
+          <SplitButton size="md" items={items}>Medium</SplitButton>
+          <SplitButton size="lg" items={items}>Large</SplitButton>
+        </Example>
+      </Section>
+
+      <Section title="Disabled" description="Disables the main action and the toggle together.">
+        <Example code={`<SplitButton disabled items={items}>Disabled</SplitButton>`}>
           <SplitButton disabled items={items}>Disabled</SplitButton>
-        </div>
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+        </Example>
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do make the most common action the main button.</li>
-          <li>Don't put unrelated actions in the dropdown.</li>
-          <li>Don't use it with only one alternative; use two buttons.</li>
-        </ul>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Make the most common action the main button."]}
+          dont={["Put unrelated actions in the dropdown.", "Use it with only one alternative; use two buttons."]}
+        />
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Two separate buttons: the main action and a menu toggle labelled by <code>menuLabel</code>.</li>
           <li>The menu supports arrow keys, Enter and Escape and returns focus to the toggle.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

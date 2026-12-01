@@ -1,7 +1,4 @@
 .docs-main:has(.fp) { max-width: 1120px; }
-.fp h2 { margin: var(--ds-space-12, 4rem) 0 var(--ds-space-4); font-size: var(--ds-text-xl); }
-.fp p { color: var(--ds-text-muted); line-height: 1.6; }
-.fp__lead { max-width: 60ch; font-size: var(--ds-text-md); }
 .fp__top { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-4); margin-bottom: var(--ds-space-6); flex-wrap: wrap; }
 .fp__get { text-decoration: none; }
 
@@ -55,5 +52,5 @@
 .fp__weightName { color: var(--ds-text-muted); font-size: var(--ds-text-sm); } .fp__weightName code { margin-inline-start: var(--ds-space-2); }
 .fp__weightSample { font-size: 2.25rem; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .fp__weightRow { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-1); } .fp__weightSample { font-size: 1.75rem; } }
-.fp .ds-snippet, .fp .ds-codeblock, .fp .ds-collapse-group { margin-top: var(--ds-space-4); }
-.fp__hint { margin-top: var(--ds-space-6); font-size: var(--ds-text-sm); }
+.fp .ds-collapse-group { margin-top: var(--ds-space-4); }
+.fp__hint { margin-top: var(--ds-space-6); font-size: var(--ds-text-sm); color: var(--ds-text-muted); }

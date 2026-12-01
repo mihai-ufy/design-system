@@ -1,9 +1,8 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Description } from "../../../components/Description";
-import "./Description.css";
 
-const props = [
+const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Label of the field."],
   ["hint", "JSX.Element", "-", "Extra help shown in a tooltip beside the title."],
   ["children", "JSX.Element", "-", "The description content."],
@@ -12,38 +11,37 @@ const props = [
 
 export default function DescriptionPage() {
   return (
-    <PageShell title="Description" section="Components">
-      <div class="dsc">
-        <p>Description pairs a label with its value or explanatory text, optionally with a hint tooltip.</p>
+    <PageShell title="Description" section="Components" description="Pairs a label with its value or explanatory text, optionally with a hint tooltip.">
+      <Example code={`<Description title="Region">Frankfurt (fra1)</Description>
+<Description title="Build time" hint="Total time spent building, excluding the queue.">
+  42 seconds
+</Description>`}>
+        <Description title="Region">Frankfurt (fra1)</Description>
+        <Description title="Build time" hint="Total time spent building, excluding the queue.">42 seconds</Description>
+      </Example>
 
-        <h2>Default</h2>
-        <div class="dsc__row">
-          <Description title="Region">Frankfurt (fra1)</Description>
-          <Description title="Build time" hint="Total time spent building, excluding the queue.">42 seconds</Description>
-        </div>
+      <Section title="Usage">
+        <Code code={`import { Description } from "design-system";
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+<Description title="Region">Frankfurt (fra1)</Description>`} />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do keep titles to one or two words.</li>
-          <li>Do put long explanations in <code>hint</code>.</li>
-          <li>Don't put essential information only in the hint.</li>
-        </ul>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Keep titles to one or two words.", <>Put long explanations in <code>hint</code>.</>]}
+          dont={["Put essential information only in the hint."]}
+        />
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>The hint trigger is focusable and labelled "More information"; the tooltip opens on focus and hover.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

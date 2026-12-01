@@ -1,7 +1,1 @@
-.icp p { color: var(--ds-text-muted); line-height: 1.6; }
-.icp h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
-.icp__demo { padding: var(--ds-space-5); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
-.icp__demo p { color: var(--ds-text); line-height: 1.9; margin: 0; }
-.icp table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.icp th, .icp td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
-.icp ul { color: var(--ds-text-muted); line-height: 1.7; }
+.icp__text { margin: 0; line-height: 1.9; color: var(--ds-text); text-align: start; }

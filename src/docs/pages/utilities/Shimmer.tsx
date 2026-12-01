@@ -1,5 +1,6 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DocTable, Example, Section } from "../../kit";
 import "../../../theme/shimmer.css";
 import "./Shimmer.css";
 
@@ -12,43 +13,54 @@ const rows = [
 
 export default function ShimmerPage() {
   return (
-    <PageShell title="Shimmer" section="Utilities">
-      <div class="shm">
-        <p>Shimmer is a CSS utility that sweeps a highlight across text to signal that something is loading or in progress.</p>
+    <PageShell
+      title="Shimmer"
+      section="Utilities"
+      description="A CSS utility that sweeps a highlight across text to signal that something is loading or in progress."
+    >
+      <Example code={`<span class="ds-shimmer">Thinking...</span>`}>
+        <span class="ds-shimmer shm__demo">Thinking...</span>
+      </Example>
 
-        <h2>Default</h2>
-        <div class="shm__row"><span class="ds-shimmer shm__demo">Thinking...</span></div>
+      <Section title="Usage">
+        <Code lang="tsx" code={`// Not in the default bundle: import it once next to your app entry.
+import "./theme/shimmer.css";
 
-        <h2>Custom duration</h2>
-        <div class="shm__row"><span class="ds-shimmer shm__demo shm__demo--fast">Generating response...</span></div>
-
-        <h2>Custom colours</h2>
-        <div class="shm__row"><span class="ds-shimmer shm__demo shm__demo--accent">Searching the web...</span></div>
-
-        <h2>Classes and variables</h2>
-        <table>
-          <thead><tr><th>Name</th><th>Kind</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={rows}>{(r) => (
-              <tr><td><code>{r[0]}</code></td><td>{r[1]}</td><td><code>{r[2]}</code></td><td>{r[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
-
-        <h2>Usage</h2>
+<span class="ds-shimmer">Thinking...</span>`} />
         <ul>
           <li>Import <code>src/theme/shimmer.css</code>, then add <code>ds-shimmer</code> to an inline text element.</li>
           <li>Override the variables on the element or any ancestor to tune speed and colour.</li>
           <li>Do remove the class once loading finishes; don't leave it on static text.</li>
         </ul>
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Custom duration" description={<>Set <code>--ds-shimmer-duration</code> to speed up or slow down the sweep.</>}>
+        <Example code={`<span class="ds-shimmer" style="--ds-shimmer-duration: 0.9s">Generating response...</span>`}>
+          <span class="ds-shimmer shm__demo shm__demo--fast">Generating response...</span>
+        </Example>
+      </Section>
+
+      <Section title="Custom colours" description={<>Set <code>--ds-shimmer-base</code> and <code>--ds-shimmer-highlight</code>.</>}>
+        <Example code={`<span class="ds-shimmer" style="--ds-shimmer-base: var(--ds-text-muted); --ds-shimmer-highlight: var(--ds-focus)">Searching the web...</span>`}>
+          <span class="ds-shimmer shm__demo shm__demo--accent">Searching the web...</span>
+        </Example>
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>Under <code>prefers-reduced-motion: reduce</code> the animation stops and the text uses the base colour.</li>
           <li>Text is made transparent to show the gradient, so keep base and highlight colours at sufficient contrast.</li>
           <li>The effect is visual only; announce status changes with <code>aria-busy</code> or a live region.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference" description="Classes and variables.">
+        <DocTable columns={["Name", "Kind", "Default", "Description"]} wrap>
+          <For each={rows}>{(r) => (
+            <tr><td><code>{r[0]}</code></td><td>{r[1]}</td><td><code>{r[2]}</code></td><td>{r[3]}</td></tr>
+          )}</For>
+        </DocTable>
+      </Section>
     </PageShell>
   );
 }
