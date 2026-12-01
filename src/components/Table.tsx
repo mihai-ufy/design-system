@@ -32,6 +32,9 @@ export function TableHead(props: TableSectionProps) {
 export function TableBody(props: TableSectionProps) {
   return <tbody {...omit(props, "class")} class={["ds-table__body", props.class]} />;
 }
+export function TableFooter(props: TableSectionProps) {
+  return <tfoot {...omit(props, "class")} class={["ds-table__foot", props.class]} />;
+}
 export function TableRow(props: JSX.HTMLAttributes<HTMLTableRowElement>) {
   return <tr {...omit(props, "class")} class={["ds-table__row", props.class]} />;
 }
