@@ -3,6 +3,7 @@ import { Dynamic } from "@solidjs/web";
 import { NAV, ROUTES, TOP_NAV, CREATE_PATH } from "./nav";
 import { href, path } from "./router";
 import { ThemeSwitcher } from "../components/ThemeSwitcher";
+import { CommandMenu } from "../components/CommandMenu";
 import { Drawer } from "../components/Drawer";
 import { Home } from "./Home";
 import "./docs.css";
@@ -14,6 +15,10 @@ export function App() {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
   };
   const [menuOpen, setMenuOpen] = createSignal(false);
+  const searchItems = [
+    ...NAV.flatMap((s) => s.items.map((i) => ({ id: i.path, label: i.title, group: s.title, keywords: s.title, onSelect: () => { window.location.hash = href(i.path); } }))),
+    ...TOP_NAV.map((i) => ({ id: i.path, label: i.title, group: "Pages", onSelect: () => { window.location.hash = href(i.path); } })),
+  ];
   const NavLinks = () => (
     <For each={NAV}>
       {(section) => (
@@ -59,6 +64,7 @@ export function App() {
           <NavLinks />
         </nav>
       </Drawer>
+      <CommandMenu items={searchItems} placeholder="Search components and pages..." emptyText="No matching pages." />
       <main class="docs-main">
         <Show when={path() !== "/"} fallback={<Home />}>
           <Show when={current()} fallback={<p>Page not found.</p>}>
