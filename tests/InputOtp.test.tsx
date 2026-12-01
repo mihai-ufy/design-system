@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { flush } from "solid-js";
-import { mount } from "./helpers";
+import { mount, settle } from "./helpers";
 import { InputOtp } from "../src/components/InputOtp";
 
 const slots = (c: HTMLElement) => Array.from(c.querySelectorAll<HTMLInputElement>("input.ds-input-otp__slot"));
@@ -49,13 +49,67 @@ describe("InputOtp", () => {
     expect(slots(container)[0].value).toBe("");
     expect(document.activeElement).toBe(slots(container)[0]);
   });
-  it("arrow keys move focus", async () => {
-    const { container, user } = mount(() => <InputOtp length={3} />);
+  it("arrow keys move focus, but not past the first empty slot", async () => {
+    const { container, user } = mount(() => <InputOtp length={4} defaultValue="12" />);
     await user.click(slots(container)[1]);
     await user.keyboard("{ArrowLeft}");
     expect(document.activeElement).toBe(slots(container)[0]);
-    await user.keyboard("{ArrowRight}{ArrowRight}");
+    await user.keyboard("{ArrowRight}{ArrowRight}{ArrowRight}");
     expect(document.activeElement).toBe(slots(container)[2]);
+  });
+  it("tapping a slot past the first empty one focuses the first empty one", async () => {
+    const { container, user } = mount(() => <InputOtp length={4} defaultValue="1" />);
+    await user.click(slots(container)[3]);
+    expect(document.activeElement).toBe(slots(container)[1]);
+    await user.keyboard("2");
+    expect(slots(container).map((s) => s.value)).toEqual(["1", "2", "", ""]);
+  });
+  it("is a single tab stop on the slot where input goes next", async () => {
+    const { container, user } = mount(() => <><button>before</button><InputOtp length={4} defaultValue="12" /><button>after</button></>);
+    expect(slots(container).map((s) => s.tabIndex)).toEqual([-1, -1, 0, -1]);
+    await user.click(container.querySelector("button")!);
+    await user.tab();
+    expect(document.activeElement).toBe(slots(container)[2]);
+    await user.tab();
+    expect(document.activeElement!.textContent).toBe("after");
+  });
+  it("accepts a whole code autofilled into one slot (no maxlength)", async () => {
+    const onComplete = vi.fn();
+    const { container } = mount(() => <InputOtp length={4} onComplete={onComplete} />);
+    const first = slots(container)[0];
+    expect(first.hasAttribute("maxlength")).toBe(false);
+    first.value = "1234";
+    first.dispatchEvent(new Event("input", { bubbles: true }));
+    await settle();
+    expect(slots(container).map((s) => s.value).join("")).toBe("1234");
+    expect(onComplete).toHaveBeenCalledWith("1234");
+  });
+  it("typing into a filled slot replaces it even when the selection was lost", async () => {
+    const { container } = mount(() => <InputOtp length={3} defaultValue="12" />);
+    const el = slots(container)[0];
+    el.focus();
+    el.value = "17"; el.setSelectionRange(2, 2); // caret after the old "1", as after a tap on a phone
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    await settle();
+    expect(slots(container).map((s) => s.value)).toEqual(["7", "2", ""]);
+    expect(document.activeElement).toBe(slots(container)[1]);
+  });
+  it("clears on an input event that empties the slot (Android Backspace)", async () => {
+    const { container } = mount(() => <InputOtp length={3} defaultValue="12" />);
+    const el = slots(container)[1];
+    el.focus();
+    el.value = "";
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    await settle();
+    expect(slots(container).map((s) => s.value)).toEqual(["1", "", ""]);
+  });
+  it("turns off autocorrect and labels text slots as characters", () => {
+    const { container } = mount(() => <InputOtp length={2} type="text" />);
+    const el = slots(container)[0];
+    expect(el.getAttribute("autocorrect")).toBe("off");
+    expect(el.getAttribute("autocapitalize")).toBe("off");
+    expect(el.getAttribute("spellcheck")).toBe("false");
+    expect(el.getAttribute("aria-label")).toBe("Character 1 of 2");
   });
   it("paste distributes digits and fires onComplete", () => {
     const onComplete = vi.fn(), onChange = vi.fn();
