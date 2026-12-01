@@ -1,12 +1,57 @@
+import { Show, createMemo, createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { ROUTES } from "./nav";
+import { href, path } from "./router";
+import { toMarkdown } from "./toMarkdown";
 
-/** Empty documentation page: title + section breadcrumb, content to be added. */
+/** Documentation page: title + section breadcrumb, "View as markdown" toggle and prev/next links. */
 export function PageShell(props: { title: string; section: string; children?: JSX.Element }) {
+  let body: HTMLDivElement | undefined;
+  const [md, setMd] = createSignal<string | null>(null);
+  const [copied, setCopied] = createSignal(false);
+  const index = createMemo(() => ROUTES.findIndex((r) => r.path === path()));
+  const prev = () => (index() > 0 ? ROUTES[index() - 1] : undefined);
+  const next = () => (index() >= 0 ? ROUTES[index() + 1] : undefined);
+  const toggle = () => {
+    if (md() !== null) return setMd(null);
+    setMd(body ? toMarkdown(body, props.title) : "");
+  };
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(md() ?? ""); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
+  };
+  const arrow = (d: string) => (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>
+  );
+  const pager = (dir: "prev" | "next") => {
+    const item = () => (dir === "prev" ? prev() : next());
+    const label = dir === "prev" ? "Previous page" : "Next page";
+    return (
+      <Show when={item()} fallback={<span class="docs-page__nav-btn" aria-disabled="true" aria-label={label}>{arrow(dir === "prev" ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5")}</span>}>
+        {(it) => (
+          <a class="docs-page__nav-btn" href={href(it().path)} aria-label={`${label}: ${it().title}`} title={it().title}>
+            {arrow(dir === "prev" ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5")}
+          </a>
+        )}
+      </Show>
+    );
+  };
   return (
     <article class="docs-page">
       <p class="docs-page__crumb">{props.section}</p>
       <h1 class="docs-page__title">{props.title}</h1>
-      {props.children}
+      <div class="docs-page__tools">
+        <button type="button" class="docs-page__md-btn" aria-pressed={md() !== null ? "true" : "false"} onClick={toggle}>
+          {md() !== null ? "View page" : "View as markdown"}
+        </button>
+        <Show when={md() !== null}>
+          <button type="button" class="docs-page__md-btn" onClick={copy}>{copied() ? "Copied" : "Copy"}</button>
+        </Show>
+        <span class="docs-page__pager">{pager("prev")}{pager("next")}</span>
+      </div>
+      <Show when={md() !== null}>
+        <pre class="docs-page__md"><code>{md()}</code></pre>
+      </Show>
+      <div ref={body} hidden={md() !== null}>{props.children}</div>
     </article>
   );
 }
