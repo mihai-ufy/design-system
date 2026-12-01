@@ -1,0 +1,8 @@
+.sel p, .sel li { color: var(--ds-text-muted); line-height: 1.6; }
+.sel h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.sel__row { display: flex; gap: var(--ds-space-4); align-items: flex-end; flex-wrap: wrap; padding: var(--ds-space-4);
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
+.sel table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.sel th, .sel td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.sel__dd { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-4); }
+.sel__dd > div { padding: var(--ds-space-3); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
