@@ -78,4 +78,11 @@ describe("Drawer", () => {
     setO(false); await settle();
     expect(dlg()).toBeNull();
   });
+  it("onOpenAutoFocus can take over initial focus", async () => {
+    const fn = vi.fn((e: Event) => { e.preventDefault(); (document.querySelector("#second") as HTMLElement).focus(); });
+    mount(() => <Drawer defaultOpen title="x" onOpenAutoFocus={fn}><button>first</button><button id="second">second</button></Drawer>);
+    await settle();
+    await vi.waitFor(() => expect(fn).toHaveBeenCalledTimes(1)); // the focus trap waits for a paint
+    expect(document.activeElement?.id).toBe("second");
+  });
 });
