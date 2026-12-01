@@ -138,6 +138,14 @@ export const NAV: NavSection[] = [
     ],
   },
   {
+    id: "utilities",
+    title: "Utilities",
+    items: [
+      { title: "Scroll fade", path: "/utilities/scroll-fade", component: lazy(() => import("./pages/utilities/ScrollFade")) },
+      { title: "Shimmer", path: "/utilities/shimmer", component: lazy(() => import("./pages/utilities/Shimmer")) },
+    ],
+  },
+  {
     id: "resources",
     title: "Resources",
     items: [
