@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Button, Card, Separator } from "../../../../index";
+import { Button, Card, Icon, Separator } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Shopping cart", category: "Commerce", description: "Cart line items with quantity steppers, remove and live subtotal.", height: 560 };
@@ -28,9 +28,9 @@ export default function Shop03() {
               </div>
               <div style={{ flex: "1 0 auto", display: "flex", "align-items": "center", "justify-content": "space-between", gap: "var(--ds-space-3)" }}>
                 <div style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-2)", color: "var(--ds-text)" }}>
-                  <Button size="sm" variant="secondary" aria-label={`Decrease ${it.name}`} onClick={() => setQty(it.id, -1)}>-</Button>
+                  <Button size="sm" variant="secondary" aria-label={`Decrease ${it.name}`} onClick={() => setQty(it.id, -1)}><Icon name="minus" size="sm" /></Button>
                   <span aria-live="polite" style={{ "min-width": "1.5rem", "text-align": "center" }}>{it.qty}</span>
-                  <Button size="sm" variant="secondary" aria-label={`Increase ${it.name}`} onClick={() => setQty(it.id, 1)}>+</Button>
+                  <Button size="sm" variant="secondary" aria-label={`Increase ${it.name}`} onClick={() => setQty(it.id, 1)}><Icon name="plus" size="sm" /></Button>
                 </div>
                 <div style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-3)" }}>
                   <strong style={{ "min-width": "64px", "text-align": "right", color: "var(--ds-text)" }}>${it.price * it.qty}</strong>

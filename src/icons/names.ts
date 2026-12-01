@@ -42,6 +42,9 @@ export const ICON_NAMES = [
   "trash-2",
   "filter",
   "log-out",
+  "reply",
+  "archive",
+  "link",
   "info",
   "circle-alert",
   "triangle-alert",
@@ -85,6 +88,10 @@ export const ICON_NAMES = [
   "shopping-cart",
   "globe",
   "github",
+  "zap",
+  "shield",
+  "star-filled",
+  "square-filled",
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

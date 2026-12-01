@@ -2,6 +2,7 @@ import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Message, MessageContent, MessageActions, MessageAction, MessageBranch } from "../../../components/ai/Message";
+import { Icon } from "../../../icons";
 
 const versions = [
   "A signal is a reactive value: reading it inside an effect subscribes that effect, and writing it re-runs only the subscribers.",
@@ -35,10 +36,6 @@ const branchProps: PropRow[] = [
   ["onIndexChange", "(index: number) => void", "-", "Called when the version changes."],
 ];
 
-const icon = (d: string) => (
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>
-);
-
 export default function MessagePage() {
   const [idx, setIdx] = createSignal(0);
   const [liked, setLiked] = createSignal(false);
@@ -69,9 +66,9 @@ export default function MessagePage() {
           <MessageContent>{versions[idx()]}</MessageContent>
           <MessageActions>
             <MessageBranch count={versions.length} index={idx()} onIndexChange={setIdx} />
-            <MessageAction label={copied() ? "Copied" : "Copy"} onClick={copy}>{icon("M5 5V2.5h8.5V11H11M2.5 5h8.5v8.5H2.5z")}</MessageAction>
-            <MessageAction label="Helpful" pressed={liked()} onClick={() => setLiked(!liked())}>{icon("M5 7v6.5H2.5V7zM5 7l3-5c1.5 0 2 1 1.7 2.5L9.3 6.5h3.7a1 1 0 0 1 1 1.2l-1 4.8a1 1 0 0 1-1 .8H5")}</MessageAction>
-            <MessageAction label="Regenerate" onClick={() => setIdx((idx() + 1) % versions.length)}>{icon("M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2v3h-3")}</MessageAction>
+            <MessageAction label={copied() ? "Copied" : "Copy"} onClick={copy}><Icon name="copy" size="xs" /></MessageAction>
+            <MessageAction label="Helpful" pressed={liked()} onClick={() => setLiked(!liked())}><Icon name="thumbs-up" size="xs" /></MessageAction>
+            <MessageAction label="Regenerate" onClick={() => setIdx((idx() + 1) % versions.length)}><Icon name="refresh-cw" size="xs" /></MessageAction>
           </MessageActions>
         </Message>
       </Example>
@@ -104,7 +101,7 @@ export default function MessagePage() {
             <MessageContent>Signals hold state and track who reads them.</MessageContent>
             <MessageActions>
               <MessageBranch count={3} defaultIndex={2} />
-              <MessageAction label="Copy" onClick={() => navigator.clipboard?.writeText("Signals hold state and track who reads them.")}>{icon("M5 5V2.5h8.5V11H11M2.5 5h8.5v8.5H2.5z")}</MessageAction>
+              <MessageAction label="Copy" onClick={() => navigator.clipboard?.writeText("Signals hold state and track who reads them.")}><Icon name="copy" size="xs" /></MessageAction>
             </MessageActions>
           </Message>
         </Example>

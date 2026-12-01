@@ -1,7 +1,7 @@
 import { For, Show } from "solid-js";
 import { NAV } from "./nav";
 import { href } from "./router";
-import { Button, Badge, Card, Switch, TextField, Avatar, AvatarGroup } from "../index";
+import { Button, Badge, Card, Switch, TextField, Avatar, AvatarGroup, Icon } from "../index";
 import "./Home.css";
 
 const colors = ["primary", "success", "danger", "text", "text-muted", "border", "surface", "bg"];
@@ -68,7 +68,7 @@ export function Home() {
                 </For>
               </ul>
               <Show when={s.items.length > 5}>
-                <a class="home-more" href={href(s.items[5].path)}>{s.items.length - 5} more →</a>
+                <a class="home-more" href={href(s.items[5].path)}>{s.items.length - 5} more <Icon name="arrow-right" size="xs" class="ds-icon--mirror-rtl" /></a>
               </Show>
             </Card>
           )}

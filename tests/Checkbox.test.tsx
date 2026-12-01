@@ -58,11 +58,11 @@ describe("Checkbox", () => {
     const { container } = mount(() => <Checkbox label="x" indeterminate />);
     await settle();
     expect(input(container).indeterminate).toBe(true);
-    expect(container.querySelector(".ds-checkbox__icon path")!.getAttribute("d")).toBe("M2.5 6h7");
+    expect(container.querySelector(".ds-checkbox__icon")!.getAttribute("data-icon")).toBe("minus");
   });
   it("check icon path when checked and not indeterminate", () => {
     const { container } = mount(() => <Checkbox label="x" defaultChecked />);
-    expect(container.querySelector(".ds-checkbox__icon path")!.getAttribute("d")).toContain("l2.5 2.5");
+    expect(container.querySelector(".ds-checkbox__icon")!.getAttribute("data-icon")).toBe("check");
   });
   it("renders description", () => {
     const { container } = mount(() => <Checkbox label="x" description="More info" />);

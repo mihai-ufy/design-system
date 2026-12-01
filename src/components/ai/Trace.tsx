@@ -1,6 +1,7 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { createContext, createSignal, omit, Show, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import "./Trace.css";
 
 export type TraceStatus = "running" | "error" | "pending";
@@ -75,7 +76,7 @@ export function TraceCollapsibleTrigger(props: { children?: JSX.Element; class?:
   return (
     <Collapsible.Trigger class={`ds-trace__trigger ${props.class ?? ""}`}>
       {props.children}
-      <svg class="ds-trace__chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4" /></svg>
+      <Icon name="chevron-right" size="xs" class="ds-trace__chevron" />
     </Collapsible.Trigger>
   );
 }
@@ -112,7 +113,7 @@ export function TraceLink(props: TraceLinkProps) {
     <a {...rest} target={props.target} rel={external() ? "noopener noreferrer" : props.rel} class={`ds-trace__link ${props.class ?? ""}`}>
       {props.children}
       <Show when={external()}>
-        <svg class="ds-trace__arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" /></svg>
+        <Icon name="arrow-up-right" size="xs" class="ds-trace__arrow" />
         <span class="ds-trace__sr">(opens in a new tab)</span>
       </Show>
     </a>

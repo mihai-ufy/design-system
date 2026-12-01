@@ -1,6 +1,7 @@
 import "./NavigationMenu.css";
 import { For, Show, createSignal, createUniqueId, onCleanup, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../icons";
 
 export interface NavigationMenuItem {
   /** Unique key for the item. */
@@ -90,7 +91,7 @@ export function NavigationMenu(props: NavigationMenuProps) {
                 onClick={() => setOpen(open() === item.value ? null : item.value)}
               >
                 {item.label}
-                <svg class="ds-navigation-menu__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                <Icon name="chevron-down" size="sm" class="ds-navigation-menu__chevron" />
               </button>
               <div
                 id={`${uid}-${item.value}`}

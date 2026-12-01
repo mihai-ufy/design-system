@@ -2,7 +2,9 @@
   background: var(--ds-surface); color: var(--ds-text); font-size: var(--ds-text-sm); }
 .ds-calendar__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--ds-space-2); }
 .ds-calendar__title { font-weight: 600; }
-.ds-calendar__nav { width: 28px; height: 28px; border: 0; border-radius: var(--ds-radius-md); background: transparent; color: var(--ds-text); cursor: pointer; font-size: var(--ds-text-lg); touch-action: manipulation; }
+.ds-calendar__nav { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--ds-radius-md); background: transparent; color: var(--ds-text); cursor: pointer; touch-action: manipulation; }
+/* SVG chevrons are not bidi-mirrored like the old ‹ › glyphs were, so flip them for RTL. */
+[dir="rtl"] .ds-calendar__nav-icon { transform: scaleX(-1); }
 .ds-calendar__nav:hover { background: var(--ds-primary-soft); }
 .ds-calendar__row { display: grid; grid-template-columns: repeat(7, 36px); }
 .ds-calendar__weekday { text-align: center; color: var(--ds-text-muted); font-size: var(--ds-text-xs); padding: var(--ds-space-1) 0; }

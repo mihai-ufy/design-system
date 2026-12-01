@@ -1,4 +1,4 @@
-import { Button, Checkbox, TextField } from "../../../../index";
+import { Button, Checkbox, Icon, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Split-screen login", category: "Authentication", description: "Login form beside a branded gradient panel with a testimonial.", height: 600 };
@@ -24,7 +24,7 @@ export default function Auth02() {
       </div>
       <div style={{ display: "flex", "flex-direction": "column", "justify-content": "space-between", padding: "var(--ds-space-8)", "min-height": "260px", color: "#fff", background: "linear-gradient(135deg, var(--ds-primary), color-mix(in srgb, var(--ds-primary) 35%, #000))" }}>
         <div style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-2)", "font-weight": 600 }}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z" /><path d="m2 17 10 5 10-5M2 12l10 5 10-5" /></svg>
+          <Icon name="layers" size={22} />
           Acme Inc
         </div>
         <blockquote style={{ margin: 0 }}>

@@ -1,6 +1,7 @@
 import "./DataTable.css";
 import { createMemo, createRenderEffect, createSignal, For, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../icons";
 import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "./Table";
 import { Pagination } from "./Pagination";
 import { TablePagination } from "./TablePagination";
@@ -148,7 +149,7 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
                 {c.sortable ? (
                   <button type="button" class="ds-datatable__sort" onClick={() => toggleSort(c.id)}>
                     {c.header}
-                    <span class="ds-datatable__sort-icon" aria-hidden="true">{sort()?.id === c.id ? (sort()!.direction === "asc" ? "↑" : "↓") : "↕"}</span>
+                    <span class="ds-datatable__sort-icon" aria-hidden="true"><Icon name={sort()?.id === c.id ? (sort()!.direction === "asc" ? "arrow-up" : "arrow-down") : "chevrons-up-down"} size="xs" /></span>
                   </button>
                 ) : c.header}
               </TableHeaderCell>

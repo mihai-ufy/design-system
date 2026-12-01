@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Badge, Button, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, Choicebox, Radio } from "../../../../index";
+import { Badge, Button, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, Choicebox, Icon, Radio } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Product detail with options", category: "Commerce", description: "Image carousel with size Choicebox, color Radio and add-to-cart.", height: 660 };
@@ -36,8 +36,8 @@ export default function Shop02() {
           { value: "sand", label: "Sand" }, { value: "forest", label: "Forest" }, { value: "slate", label: "Slate" },
         ]} />
         <div style={{ display: "flex", gap: "var(--ds-space-3)", "flex-wrap": "wrap" }}>
-          <Button size="lg">Add to cart</Button>
-          <Button size="lg" variant="secondary">Save for later</Button>
+          <Button size="lg" prefix={<Icon name="shopping-cart" size="sm" />}>Add to cart</Button>
+          <Button size="lg" variant="secondary" prefix={<Icon name="heart" size="sm" />}>Save for later</Button>
         </div>
       </div>
     </div>

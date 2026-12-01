@@ -1,6 +1,7 @@
 import { Select as KSelect } from "@kobalte/core/select";
 import type { JSX } from "@solidjs/web";
 import "./Select.css";
+import { Icon } from "../icons";
 
 export interface SelectOption {
   value: string;
@@ -43,7 +44,7 @@ export function Select(props: SelectProps) {
       itemComponent={(p) => (
         <KSelect.Item item={p.item} class="ds-select__item">
           <KSelect.ItemLabel>{p.item.rawValue.label}</KSelect.ItemLabel>
-          <KSelect.ItemIndicator class="ds-select__check">✓</KSelect.ItemIndicator>
+          <KSelect.ItemIndicator class="ds-select__check"><Icon name="check" size="sm" /></KSelect.ItemIndicator>
         </KSelect.Item>
       )}
     >
@@ -53,7 +54,7 @@ export function Select(props: SelectProps) {
         <KSelect.Value<SelectOption> class="ds-select__value">
           {(state) => state.selectedOption()?.label}
         </KSelect.Value>
-        <KSelect.Icon class="ds-select__icon">▾</KSelect.Icon>
+        <KSelect.Icon class="ds-select__icon"><Icon name="chevron-down" size="sm" /></KSelect.Icon>
       </KSelect.Trigger>
       {props.description && <KSelect.Description class="ds-select__hint">{props.description}</KSelect.Description>}
       {props.error && <KSelect.ErrorMessage class="ds-select__error">{props.error}</KSelect.ErrorMessage>}

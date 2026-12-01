@@ -8,6 +8,7 @@
  *
  * To add an icon: add its Lucide name to NAMES, add a mapping in MAP for any library whose
  * name differs (the default is the same name; Remix defaults to `<name>-line`), then rerun.
+ * `<base>-filled` names are solid variants: stroke sets fill the base glyph automatically.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -47,12 +48,15 @@ for (const lib of LIBRARIES) {
   const map = MAP[lib.id] ?? {};
   const out = [];
   for (const name of NAMES) {
-    const source = map[name] ?? lib.defaultName(name);
+    // "<base>-filled" names in stroke sets default to the base glyph painted solid; filled sets map to their solid variant.
+    const solid = name.endsWith("-filled") && map[name] === undefined && lib.stroke;
+    const source = map[name] ?? lib.defaultName(solid ? name.slice(0, -"-filled".length) : name);
     const icon = lookup(json, source);
     if (!icon) { problems.push(`${lib.id}: "${name}" -> "${source}" not found`); continue; }
     if ((icon.width ?? w) !== w || (icon.height ?? h) !== h) problems.push(`${lib.id}: "${source}" has a non-standard size`);
     let body = transform(icon, w, h);
     if (lib.stroke) body = body.replace(/\s*stroke-width="[^"]*"/g, "");
+    if (solid) body = body.replace(/fill="none"/g, 'fill="currentColor"');
     out.push(`  ${JSON.stringify(name)}: ${JSON.stringify(body)},`);
   }
   const file = `${header}import type { IconSet } from "../types";

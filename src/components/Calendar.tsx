@@ -2,6 +2,7 @@ import "./Calendar.css";
 import { createSignal, For, omit, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
+import { Icon } from "../icons";
 
 export interface CalendarProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Selected date (controlled). */
@@ -70,11 +71,11 @@ export function Calendar(props: CalendarProps) {
   return (
     <div {...rest} class={["ds-calendar", props.class]}>
       <div class="ds-calendar__header">
-        <button type="button" class="ds-calendar__nav" aria-label="Previous month" onClick={() => shiftMonth(-1)}>‹</button>
+        <button type="button" class="ds-calendar__nav" aria-label="Previous month" onClick={() => shiftMonth(-1)}><Icon name="chevron-left" size="sm" class="ds-calendar__nav-icon" /></button>
         <div class="ds-calendar__title" aria-live="polite">
           {focus().toLocaleDateString(props.locale, { month: "long", year: "numeric" })}
         </div>
-        <button type="button" class="ds-calendar__nav" aria-label="Next month" onClick={() => shiftMonth(1)}>›</button>
+        <button type="button" class="ds-calendar__nav" aria-label="Next month" onClick={() => shiftMonth(1)}><Icon name="chevron-right" size="sm" class="ds-calendar__nav-icon" /></button>
       </div>
       <div ref={grid} class="ds-calendar__grid" role="grid" aria-label="Calendar" onKeyDown={onKey}>
         <div role="row" class="ds-calendar__row">

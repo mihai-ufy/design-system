@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { AlertDialog, Badge, Button, Card, CodeBlock, Snippet } from "../../../../index";
+import { AlertDialog, Badge, Button, Card, CodeBlock, Icon, Snippet } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "API keys", category: "Settings", description: "Key list with copyable snippets, usage example and revoke confirmation.", height: 700 };
@@ -16,7 +16,7 @@ export default function Set05() {
         <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", gap: "var(--ds-space-4)" }}>
           <div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-3)", "flex-wrap": "wrap" }}>
             <span style={{ color: "var(--ds-text-muted)" }}>Keep your keys secret. Revoked keys stop working immediately.</span>
-            <Button size="sm">Create key</Button>
+            <Button size="sm" prefix={<Icon name="plus" size="sm" />}>Create key</Button>
           </div>
           <For each={keys()}>{(k) => (
             <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", gap: "var(--ds-space-2)", padding: "var(--ds-space-3)", border: "1px solid var(--ds-border)", "border-radius": "var(--ds-radius-md)" }}>

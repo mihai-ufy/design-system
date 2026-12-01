@@ -2,6 +2,7 @@ import "./Choicebox.css";
 import { createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
+import { Icon } from "../icons";
 
 export interface ChoiceboxOption {
   value: string;
@@ -55,7 +56,9 @@ export function Choicebox(props: ChoiceboxProps) {
               <span class="ds-choicebox__title">{o.label}</span>
               <Show when={o.description}><span class="ds-choicebox__description">{o.description}</span></Show>
             </span>
-            <span class={["ds-choicebox__mark", props.multiple && "ds-choicebox__mark--square"]} aria-hidden="true" />
+            <span class={["ds-choicebox__mark", props.multiple && "ds-choicebox__mark--square"]} aria-hidden="true">
+              <Show when={props.multiple}><Icon name="check" size={12} class="ds-choicebox__check" /></Show>
+            </span>
           </label>
         )}</For>
       </div>

@@ -49,7 +49,7 @@ export function Icon(props: IconProps) {
             width={px()}
             height={px()}
             class={cls()}
-            style={props.style}
+            style={px() === undefined ? props.style : { width: `${px()}px`, height: `${px()}px`, ...props.style }}
             data-icon={props.name}
             {...a11y()}
             innerHTML={r.def}

@@ -6,7 +6,7 @@ import { ThemeSwitcher, ThemeToggle } from "../components/ThemeSwitcher";
 import { CommandMenu } from "../components/CommandMenu";
 import { Home } from "./Home";
 import { PageLoading } from "./PageLoading";
-import { IconProvider } from "../icons";
+import { Icon, IconProvider } from "../icons";
 import { iconSet } from "./iconLibrary";
 import "./docs.css";
 
@@ -101,7 +101,7 @@ export function App() {
         <nav id="docs-menu" class="docs-menu" aria-label="Documentation menu" ref={menuPanel}
           onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMenu(false); }}>
           <button type="button" class="docs-menu__search" onClick={openSearch}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+            <Icon name="search" size="sm" />
             Search documentation
           </button>
           <div class="docs-menu__group">

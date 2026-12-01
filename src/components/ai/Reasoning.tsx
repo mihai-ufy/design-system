@@ -1,6 +1,7 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Spinner } from "../Spinner";
 import { useControllable } from "../useControllable";
 import "./Reasoning.css";
@@ -26,20 +27,13 @@ const AUTO_CLOSE_MS = 1000;
 
 function Chevron() {
   return (
-    <svg class="ds-reasoning__icon" viewBox="0 0 16 16" width="16" height="16" fill="none"
-      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 6l4 4 4-4" />
-    </svg>
+    <Icon name="chevron-down" size="sm" class="ds-reasoning__icon" />
   );
 }
 
 function Brain() {
   return (
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M6 2.5a2 2 0 0 0-2 2 2 2 0 0 0-1.5 3.3A2.2 2.2 0 0 0 4 11a2 2 0 0 0 4 .5V3.5A1.5 1.5 0 0 0 6 2.5z" />
-      <path d="M10 2.5a2 2 0 0 1 2 2 2 2 0 0 1 1.5 3.3A2.2 2.2 0 0 1 12 11a2 2 0 0 1-4 .5" />
-    </svg>
+    <Icon name="brain" size="sm" />
   );
 }
 

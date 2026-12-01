@@ -114,9 +114,11 @@ describe("ThemeToggle", () => {
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(fn).toHaveBeenLastCalledWith("dark");
     expect(btn(container).getAttribute("aria-label")).toBe("Switch to light theme");
+    expect(btn(container).querySelector("svg")!.getAttribute("data-icon")).toBe("sun");
     await user.click(btn(container)); await settle();
     expect(document.documentElement.dataset.theme).toBe("light");
     expect(fn).toHaveBeenLastCalledWith("light");
+    expect(btn(container).querySelector("svg")!.getAttribute("data-icon")).toBe("moon");
   });
   it("from system, flips what the OS shows", async () => {
     mm(true);

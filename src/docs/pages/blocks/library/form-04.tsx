@@ -1,4 +1,4 @@
-import { Avatar, Button, Card, Field, NativeSelect, Switch, Textarea, TextField } from "../../../../index";
+import { Avatar, Button, Card, Field, Icon, NativeSelect, Switch, Textarea, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Profile edit", category: "Forms", description: "Edit avatar, display name, role, bio and visibility.", height: 700 };
@@ -11,7 +11,7 @@ export default function Form04() {
           <div style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-4)", "flex-wrap": "wrap" }}>
             <Avatar name="Ada Lovelace" size="xl" />
             <div style={{ display: "flex", gap: "var(--ds-space-2)" }}>
-              <Button type="button" variant="secondary" size="sm">Upload photo</Button>
+              <Button type="button" variant="secondary" size="sm" prefix={<Icon name="upload" size="sm" />}>Upload photo</Button>
               <Button type="button" variant="ghost" size="sm">Remove</Button>
             </div>
           </div>
