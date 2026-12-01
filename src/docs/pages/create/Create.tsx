@@ -78,8 +78,9 @@ export default function CreatePage() {
 
         <section class="create-group">
           <h2>Font</h2>
-          <Select label="Font family" value={theme().font} options={FONTS.map((f) => ({ value: f.value, label: f.name }))}
-            onChange={(v) => v && update({ font: v })} />
+          {/* Option values are names, not CSS stacks: Kobalte puts values into a CSS attribute selector, and the quotes in a font stack break it. */}
+          <Select label="Font family" value={FONTS.find((f) => f.value === theme().font)?.name} options={FONTS.map((f) => ({ value: f.name, label: f.name }))}
+            onChange={(v) => { const f = FONTS.find((x) => x.name === v); if (f) update({ font: f.value }); }} />
         </section>
 
         <section class="create-group">
