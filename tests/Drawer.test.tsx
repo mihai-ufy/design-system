@@ -85,4 +85,13 @@ describe("Drawer", () => {
     await vi.waitFor(() => expect(fn).toHaveBeenCalledTimes(1)); // the focus trap waits for a paint
     expect(document.activeElement?.id).toBe("second");
   });
+  it("focuses the first tabbable on open without scrolling the page", async () => {
+    const focus = vi.spyOn(HTMLElement.prototype, "focus");
+    mount(() => <Drawer defaultOpen title="x" actions={<button id="apply">Apply</button>}><input id="first" /></Drawer>);
+    await settle();
+    await vi.waitFor(() => expect(document.activeElement?.id).toBe("first"));
+    const call = focus.mock.contexts.findIndex((el) => (el as HTMLElement).id === "first");
+    expect(focus.mock.calls[call][0]).toEqual({ preventScroll: true });
+    focus.mockRestore();
+  });
 });
