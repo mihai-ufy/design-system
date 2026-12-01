@@ -1,6 +1,7 @@
 import { Dialog } from "@kobalte/core/dialog";
 import type { JSX } from "@solidjs/web";
 import "./Modal.css";
+import { RtlLocale, useOverlayDir } from "./overlayDir";
 
 export interface ModalProps {
   open?: boolean;
@@ -21,12 +22,13 @@ export interface ModalProps {
 
 /** Styled wrapper around Kobalte's Dialog with title / body / actions parts. */
 export function Modal(props: ModalProps) {
+  const dir = useOverlayDir();
   return (
-    <Dialog open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
+    <RtlLocale><Dialog open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
       {props.trigger && <Dialog.Trigger as="span" class="ds-modal__trigger">{props.trigger}</Dialog.Trigger>}
       <Dialog.Portal>
         <Dialog.Overlay class="ds-modal__overlay" />
-        <div class="ds-modal__positioner">
+        <div class="ds-modal__positioner" dir={dir()}>
           <Dialog.Content class={`ds-modal ds-modal--${props.size ?? "md"}`}>
             <div class="ds-modal__header">
               <Dialog.Title class="ds-modal__title">{props.title}</Dialog.Title>
@@ -40,6 +42,6 @@ export function Modal(props: ModalProps) {
           </Dialog.Content>
         </div>
       </Dialog.Portal>
-    </Dialog>
+    </Dialog></RtlLocale>
   );
 }

@@ -10,3 +10,4 @@
 .ds-gauge__track { stroke: var(--ds-border); }
 .ds-gauge__arc { stroke: var(--ds-gauge-color); transition: stroke-dasharray var(--ds-duration-base, 200ms) var(--ds-ease-standard, ease); }
 .ds-gauge__value { position: relative; font-weight: 600; color: var(--ds-text); font-variant-numeric: tabular-nums; }
+[dir="rtl"] .ds-gauge__svg { transform: scaleX(-1) rotate(-90deg); }

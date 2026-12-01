@@ -1,5 +1,5 @@
 .ds-textfield__control { display: flex; align-items: center; gap: var(--ds-space-2); background: var(--ds-surface); color: var(--ds-text);
-  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); padding: 0 14px; font-size: var(--ds-text-input);
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); padding-block: 0; padding-inline: 14px; font-size: var(--ds-text-input);
   transition: border-color var(--ds-duration-fast), box-shadow var(--ds-duration-fast); }
 .ds-textfield__control:hover:not(.ds-textfield__control--disabled) { border-color: var(--ds-neutral); }
 .ds-textfield__control:focus-within { border-color: var(--ds-primary); box-shadow: var(--ds-ring); }
@@ -10,7 +10,7 @@
 .ds-textfield__input:disabled { cursor: not-allowed; }
 .ds-textfield__affix { display: inline-flex; align-items: center; color: var(--ds-neutral); white-space: nowrap; flex: none; }
 .ds-textfield--sm .ds-textfield__control .ds-textfield__input { padding: 6px 0; font-size: var(--ds-text-sm); }
-.ds-textfield--sm .ds-textfield__control { padding: 0 var(--ds-space-2); }
+.ds-textfield--sm .ds-textfield__control { padding-inline: var(--ds-space-2); }
 .ds-textfield--lg .ds-textfield__control .ds-textfield__input { padding: 12px 0; font-size: var(--ds-text-md); }
-.ds-textfield--lg .ds-textfield__control { padding: 0 var(--ds-space-4); }
+.ds-textfield--lg .ds-textfield__control { padding-inline: var(--ds-space-4); }
 .ds-textfield__control .ds-textfield__input:focus, .ds-textfield__control .ds-textfield__input:focus-visible { box-shadow: none; outline: none; border: 0; }

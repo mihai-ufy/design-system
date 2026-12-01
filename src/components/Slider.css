@@ -13,3 +13,5 @@
 .ds-slider__input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
 .ds-slider__input:focus-visible::-moz-range-thumb { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
 .ds-slider__input:disabled { opacity: .5; cursor: not-allowed; }
+.ds-slider__input:dir(rtl)::-webkit-slider-runnable-track, [dir="rtl"] .ds-slider__input::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--ds-primary) var(--ds-slider-pct), var(--ds-border) var(--ds-slider-pct)); }

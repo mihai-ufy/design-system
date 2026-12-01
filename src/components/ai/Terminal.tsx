@@ -90,7 +90,7 @@ export function Terminal(props: TerminalProps) {
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l4 4-4 4M8 12h5" /></svg>
           {props.title ?? "Terminal"}
         </span>
-        <Show when={props.command}><code class="ds-terminal__cmd">{props.command}</code></Show>
+        <Show when={props.command}><code class="ds-terminal__cmd" dir="ltr">{props.command}</code></Show>
         <span class="ds-terminal__spacer" />
         <Show when={props.streaming}>
           <Badge tone="info" size="sm"><Spinner size="sm" /> Running</Badge>
@@ -113,7 +113,7 @@ export function Terminal(props: TerminalProps) {
         onScroll={onScroll}
         onKeyDown={onKey}
       >
-        <pre class="ds-terminal__pre">
+        <pre class="ds-terminal__pre" dir="ltr">
           <Show when={props.output} fallback={<span class="ds-terminal__dim">No output yet.</span>}>
             <For each={spans()}>{(s) => <span class={s.cls}>{s.text}</span>}</For>
           </Show>

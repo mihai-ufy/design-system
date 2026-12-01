@@ -17,6 +17,6 @@
 .ds-bubble__reactions > * + * { margin-inline-start: calc(var(--ds-space-1) * -1); }
 .ds-bubble__reactions--bottom { top: 100%; margin-top: calc(var(--ds-space-2) * -1); }
 .ds-bubble__reactions--top { bottom: 100%; margin-bottom: calc(var(--ds-space-2) * -1); }
-.ds-bubble__reactions--end { right: var(--ds-space-2); }
-.ds-bubble__reactions--start { left: var(--ds-space-2); }
+.ds-bubble__reactions--end { inset-inline-end: var(--ds-space-2); }
+.ds-bubble__reactions--start { inset-inline-start: var(--ds-space-2); }
 .ds-bubble-group { display: flex; flex-direction: column; gap: var(--ds-space-1); width: 100%; }

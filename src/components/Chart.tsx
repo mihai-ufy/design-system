@@ -1,5 +1,6 @@
 import "./Chart.css";
 import { createSignal, For, Show, omit, onCleanup } from "solid-js";
+import { useDirection } from "./Direction";
 import type { JSX } from "@solidjs/web";
 
 export interface ChartSeries {
@@ -51,6 +52,10 @@ export function Chart(props: ChartProps) {
     if (typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(update); ro.observe(el); }
   };
   const [active, setActive] = createSignal<number | null>(null);
+  const dirCtx = useDirection();
+  const rtl = () => dirCtx() === "rtl" || document.documentElement.dir === "rtl";
+  /** Mirror a viewBox x coordinate in RTL. */
+  const mx = (v: number) => (rtl() ? W() - v : v);
   const type = () => props.type ?? "line";
   const xKey = () => props.xKey ?? "label";
   const H = () => props.height ?? 260;
@@ -64,7 +69,8 @@ export function Chart(props: ChartProps) {
   const ih = () => H() - M.t - M.b;
   const band = () => iw() / Math.max(1, n());
   const bar = () => type() === "bar";
-  const x = (i: number) => M.l + (bar() ? band() * (i + 0.5) : n() > 1 ? (iw() * i) / (n() - 1) : iw() / 2);
+  const x0 = (i: number) => M.l + (bar() ? band() * (i + 0.5) : n() > 1 ? (iw() * i) / (n() - 1) : iw() / 2);
+  const x = (i: number) => mx(x0(i));
   const y = (v: number) => M.t + ih() - (v / max()) * ih();
   const ticks = () => [0, 1, 2, 3, 4].map((t) => (max() * t) / 4);
   const path = (s: number) => props.data.map((r, i) => `${i ? "L" : "M"}${x(i)},${y(val(r, s))}`).join(" ");
@@ -73,8 +79,9 @@ export function Chart(props: ChartProps) {
 
   const onKey = (e: KeyboardEvent) => {
     const cur = active();
-    if (e.key === "ArrowRight") { e.preventDefault(); setActive(cur === null ? 0 : Math.min(n() - 1, cur + 1)); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); setActive(cur === null ? n() - 1 : Math.max(0, cur - 1)); }
+    const fwd = rtl() ? "ArrowLeft" : "ArrowRight", back = rtl() ? "ArrowRight" : "ArrowLeft";
+    if (e.key === fwd) { e.preventDefault(); setActive(cur === null ? 0 : Math.min(n() - 1, cur + 1)); }
+    else if (e.key === back) { e.preventDefault(); setActive(cur === null ? n() - 1 : Math.max(0, cur - 1)); }
     else if (e.key === "Home") { e.preventDefault(); setActive(0); }
     else if (e.key === "End") { e.preventDefault(); setActive(n() - 1); }
     else if (e.key === "Escape") setActive(null);
@@ -94,10 +101,10 @@ export function Chart(props: ChartProps) {
       >
         <svg class="ds-chart__svg" width={W()} height={H()} viewBox={`0 0 ${W()} ${H()}`} aria-hidden="true">
           <Show when={props.grid !== false}>
-            <For each={ticks()}>{(t) => <line class="ds-chart__grid" x1={M.l} x2={W() - M.r} y1={y(t)} y2={y(t)} />}</For>
+            <For each={ticks()}>{(t) => <line class="ds-chart__grid" x1={mx(M.l)} x2={mx(W() - M.r)} y1={y(t)} y2={y(t)} />}</For>
           </Show>
-          <line class="ds-chart__axis" x1={M.l} x2={W() - M.r} y1={y(0)} y2={y(0)} />
-          <For each={ticks()}>{(t) => <text class="ds-chart__tick" x={M.l - 6} y={y(t) + 4} text-anchor="end">{fmt(t)}</text>}</For>
+          <line class="ds-chart__axis" x1={mx(M.l)} x2={mx(W() - M.r)} y1={y(0)} y2={y(0)} />
+          <For each={ticks()}>{(t) => <text class="ds-chart__tick" x={mx(M.l - 6)} y={y(t) + 4} text-anchor={rtl() ? "start" : "end"}>{fmt(t)}</text>}</For>
           <For each={props.data}>{(r, i) => <text class="ds-chart__tick" x={x(i())} y={H() - 8} text-anchor="middle">{String(r[xKey()])}</text>}</For>
           <Show when={bar()}>
             <For each={props.series}>{(_s, si) => (
@@ -105,7 +112,7 @@ export function Chart(props: ChartProps) {
                 <rect
                   class="ds-chart__bar" fill={color(si())} rx="3"
                   opacity={active() === null || active() === i() ? 1 : 0.5}
-                  x={x(i()) - (barW() * props.series.length) / 2 + barW() * si()} width={barW()}
+                  x={mx(x0(i()) - (barW() * props.series.length) / 2 + barW() * si()) - (rtl() ? barW() : 0)} width={barW()}
                   y={y(val(r, si()))} height={y(0) - y(val(r, si()))}
                 />
               )}</For>
@@ -127,7 +134,7 @@ export function Chart(props: ChartProps) {
           </Show>
           <Show when={props.tooltip !== false}>
             <For each={props.data}>{(_r, i) => (
-              <rect class="ds-chart__hit" x={bar() || n() < 2 ? M.l + band() * i() : x(i()) - iw() / (n() - 1) / 2} y={M.t}
+              <rect class="ds-chart__hit" x={mx(bar() || n() < 2 ? M.l + band() * i() : x0(i()) - iw() / (n() - 1) / 2) - (rtl() ? (bar() || n() < 2 ? band() : iw() / (n() - 1)) : 0)} y={M.t}
                 width={bar() || n() < 2 ? band() : iw() / (n() - 1)} height={ih()} onMouseEnter={() => setActive(i())} />
             )}</For>
           </Show>

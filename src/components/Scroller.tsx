@@ -15,7 +15,7 @@ export function Scroller(props: ScrollerProps) {
   let el!: HTMLDivElement;
   const horizontal = () => props.orientation === "horizontal";
   const update = () => {
-    const [pos, size, view] = horizontal() ? [el.scrollLeft, el.scrollWidth, el.clientWidth] : [el.scrollTop, el.scrollHeight, el.clientHeight];
+    const [pos, size, view] = horizontal() ? [Math.abs(el.scrollLeft), el.scrollWidth, el.clientWidth] : [el.scrollTop, el.scrollHeight, el.clientHeight];
     setEdge({ start: pos > 0, end: pos + view < size - 1 });
   };
   onSettled(update);

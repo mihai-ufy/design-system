@@ -1,5 +1,7 @@
 import { Tabs as KTabs } from "@kobalte/core/tabs";
+import { I18nProvider } from "@kobalte/core/i18n";
 import { For } from "solid-js";
+import { useDirection } from "./Direction";
 import type { JSX } from "@solidjs/web";
 import "./Tabs.css";
 
@@ -24,7 +26,10 @@ export interface TabsProps {
 
 /** Styled wrapper around Kobalte's Tabs. */
 export function Tabs(props: TabsProps) {
+  const ctxDir = useDirection();
+  const rtl = () => ctxDir() === "rtl" || (typeof document !== "undefined" && document.documentElement.dir === "rtl");
   return (
+    <I18nProvider locale={rtl() ? "ar" : "en"}>
     <KTabs
       class={`ds-tabs ds-tabs--${props.variant ?? "underline"} ds-tabs--${props.size ?? "md"}`}
       value={props.value}
@@ -49,5 +54,6 @@ export function Tabs(props: TabsProps) {
         )}</For>
       </div>
     </KTabs>
+    </I18nProvider>
   );
 }

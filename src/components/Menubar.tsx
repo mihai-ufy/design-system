@@ -3,6 +3,7 @@ import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Menu.css";
 import "./Menubar.css";
+import { RtlLocale, useOverlayDir } from "./overlayDir";
 
 const cx = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
@@ -20,7 +21,8 @@ export interface MenubarProps {
 /** Horizontal desktop-style menu bar built on Kobalte's Menubar. Compose with MenubarMenu, MenubarTrigger, MenubarContent, ... */
 export function Menubar(props: MenubarProps) {
   const rest = omit(props, "class", "children");
-  return <KMenubar {...rest} class={cx("ds-menubar", props.class)}>{props.children}</KMenubar>;
+  const dir = useOverlayDir();
+  return <RtlLocale><KMenubar {...rest} dir={dir()} class={cx("ds-menubar", props.class)}>{props.children}</KMenubar></RtlLocale>;
 }
 
 export interface MenubarMenuProps {
@@ -40,17 +42,18 @@ export function MenubarTrigger(props: ClassChildren) {
 }
 
 export function MenubarContent(props: ClassChildren) {
+  const dir = useOverlayDir();
   const rest = omit(props, "class", "children");
   return (
     <KMenubar.Portal>
-      <KMenubar.Content {...rest} class={cx("ds-menu ds-menubar__content", props.class)}>{props.children}</KMenubar.Content>
+      <KMenubar.Content {...rest} dir={dir()} class={cx("ds-menu ds-menubar__content", props.class)}>{props.children}</KMenubar.Content>
     </KMenubar.Portal>
   );
 }
 
 export interface MenubarItemProps extends ClassChildren {
   onSelect?: () => void;
-  /** Left padding to align with items that have indicators. */
+  /** Start padding to align with items that have indicators. */
   inset?: boolean;
   danger?: boolean;
 }
@@ -145,10 +148,11 @@ export function MenubarSubTrigger(props: ClassChildren & { inset?: boolean }) {
 }
 
 export function MenubarSubContent(props: ClassChildren) {
+  const dir = useOverlayDir();
   const rest = omit(props, "class", "children");
   return (
     <KMenubar.Portal>
-      <KMenubar.SubContent {...rest} class={cx("ds-menu ds-menubar__content", props.class)}>{props.children}</KMenubar.SubContent>
+      <KMenubar.SubContent {...rest} dir={dir()} class={cx("ds-menu ds-menubar__content", props.class)}>{props.children}</KMenubar.SubContent>
     </KMenubar.Portal>
   );
 }

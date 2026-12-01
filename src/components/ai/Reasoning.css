@@ -18,7 +18,7 @@
 .ds-reasoning__content[data-closed] { animation: ds-reasoning-up var(--ds-duration-base) var(--ds-ease-exit); }
 .ds-reasoning__body {
   margin-top: var(--ds-space-2); padding: var(--ds-space-1) 0 var(--ds-space-1) var(--ds-space-4);
-  border-left: 2px solid var(--ds-border); color: var(--ds-text-secondary); font-size: var(--ds-text-sm);
+  border-inline-start: 2px solid var(--ds-border); color: var(--ds-text-secondary); font-size: var(--ds-text-sm);
   line-height: var(--ds-leading-relaxed); white-space: pre-wrap;
 }
 @keyframes ds-reasoning-shimmer { to { background-position: -150% 0; } }

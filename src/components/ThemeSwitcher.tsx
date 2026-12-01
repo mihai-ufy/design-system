@@ -28,7 +28,8 @@ export function ThemeSwitcher(props: ThemeSwitcherProps) {
   const [value, setValue] = createSignal<Theme>(props.defaultValue ?? ((document.documentElement.dataset.theme as Theme | undefined) === "dark" || document.documentElement.dataset.theme === "light" ? (document.documentElement.dataset.theme as Theme) : "system"));
   const select = (v: Theme) => { setValue(v); apply(v); props.onChange?.(v); };
   const onKeyDown = (e: KeyboardEvent) => {
-    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
+    const step = (rtl ? e.key === "ArrowLeft" : e.key === "ArrowRight") || e.key === "ArrowDown" ? 1 : (rtl ? e.key === "ArrowRight" : e.key === "ArrowLeft") || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
     const next = OPTIONS[(OPTIONS.findIndex((o) => o.value === value()) + step + OPTIONS.length) % OPTIONS.length].value;

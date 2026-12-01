@@ -22,19 +22,19 @@
 
 /* underline */
 .ds-tabs--underline .ds-tabs__list { border-bottom: 1px solid var(--ds-border); gap: var(--ds-space-2); }
-.ds-tabs--underline[data-orientation="vertical"] .ds-tabs__list { border-bottom: 0; border-right: 1px solid var(--ds-border); }
-.ds-tabs--underline .ds-tabs__indicator { background: var(--ds-primary); left: 0; bottom: -1px; height: 2px;
+.ds-tabs--underline[data-orientation="vertical"] .ds-tabs__list { border-bottom: 0; border-inline-end: 1px solid var(--ds-border); }
+.ds-tabs--underline .ds-tabs__indicator { background: var(--ds-primary); inset-inline-start: 0; bottom: -1px; height: 2px;
   width: var(--kb-tabs-indicator-size); transform: translateX(var(--kb-tabs-indicator-offset)); }
-.ds-tabs--underline[data-orientation="vertical"] .ds-tabs__indicator { left: auto; right: -1px; bottom: auto; top: 0; width: 2px;
+.ds-tabs--underline[data-orientation="vertical"] .ds-tabs__indicator { inset-inline-start: auto; inset-inline-end: -1px; bottom: auto; top: 0; width: 2px;
   height: var(--kb-tabs-indicator-size); transform: translateY(var(--kb-tabs-indicator-offset)); }
 
 /* secondary (segmented) */
 .ds-tabs--secondary .ds-tabs__list { align-self: flex-start; background: var(--ds-bg-alt); padding: var(--ds-space-1); border-radius: var(--ds-radius-md); gap: 0; }
 .ds-tabs--secondary .ds-tabs__trigger { position: relative; z-index: 1; border-radius: var(--ds-radius-sm); }
 .ds-tabs--secondary .ds-tabs__indicator { background: var(--ds-surface); box-shadow: var(--ds-shadow-sm); border-radius: var(--ds-radius-sm);
-  top: var(--ds-space-1); left: 0; height: calc(100% - 2 * var(--ds-space-1)); width: var(--kb-tabs-indicator-size);
+  top: var(--ds-space-1); inset-inline-start: 0; height: calc(100% - 2 * var(--ds-space-1)); width: var(--kb-tabs-indicator-size);
   transform: translateX(var(--kb-tabs-indicator-offset)); }
-.ds-tabs--secondary[data-orientation="vertical"] .ds-tabs__indicator { top: 0; left: var(--ds-space-1); width: calc(100% - 2 * var(--ds-space-1));
+.ds-tabs--secondary[data-orientation="vertical"] .ds-tabs__indicator { top: 0; inset-inline-start: var(--ds-space-1); width: calc(100% - 2 * var(--ds-space-1));
   height: var(--kb-tabs-indicator-size); transform: translateY(var(--kb-tabs-indicator-offset)); }
 
 /* sizes */

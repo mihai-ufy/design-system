@@ -2,7 +2,7 @@
   color: var(--ds-text); font-family: var(--ds-font); overflow: hidden; }
 .ds-stacktrace__header { display: flex; align-items: center; gap: var(--ds-space-2); padding-inline-end: var(--ds-space-2); }
 .ds-stacktrace__toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--ds-space-2);
-  padding: var(--ds-space-3); background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+  padding: var(--ds-space-3); background: none; border: 0; color: inherit; font: inherit; cursor: pointer; text-align: start; }
 .ds-stacktrace__toggle:hover { background: var(--ds-bg-alt); }
 .ds-stacktrace__toggle:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }
 .ds-stacktrace__chev { flex: none; color: var(--ds-text-secondary); transition: transform var(--ds-duration-base) var(--ds-ease-standard); }
@@ -13,7 +13,7 @@
   font-size: var(--ds-text-xs, 12px); color: var(--ds-text-secondary); border-bottom: 1px solid var(--ds-border); cursor: pointer; }
 .ds-stacktrace__frames { list-style: none; margin: 0; padding: var(--ds-space-1) 0; font-family: var(--ds-font-mono, monospace); font-size: var(--ds-text-xs, 12px); }
 .ds-stacktrace__frame-btn { display: flex; flex-wrap: wrap; gap: var(--ds-space-1) var(--ds-space-3); width: 100%;
-  padding: var(--ds-space-1) var(--ds-space-3); background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  padding: var(--ds-space-1) var(--ds-space-3); background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 .ds-stacktrace__frame-btn:disabled { cursor: default; }
 .ds-stacktrace__frame-btn:not(:disabled):hover { background: var(--ds-surface); }
 .ds-stacktrace__frame-btn:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }
@@ -22,3 +22,5 @@
 .ds-stacktrace__loc { color: var(--ds-text-secondary); word-break: break-all; }
 .ds-stacktrace__frame--internal .ds-stacktrace__fn { color: var(--ds-text-secondary); }
 .ds-stacktrace__frame--internal .ds-stacktrace__loc { opacity: 0.7; }
+[dir="rtl"] .ds-stacktrace__toggle[aria-expanded="true"] .ds-stacktrace__chev { transform: rotate(-90deg); }
+[dir="rtl"] .ds-stacktrace__chev { transform: scaleX(-1); }

@@ -4,6 +4,7 @@ import type { JSX } from "@solidjs/web";
 import "./Modal.css";
 import "./Menu.css";
 import "./CommandMenu.css";
+import { RtlLocale, useOverlayDir } from "./overlayDir";
 
 export interface CommandItem {
   id: string;
@@ -30,6 +31,7 @@ export interface CommandMenuProps {
 
 /** Searchable command palette. Type to filter, arrows to move, Enter to run, Esc to close. */
 export function CommandMenu(props: CommandMenuProps) {
+  const dir = useOverlayDir();
   const [inner, setInner] = createSignal(props.defaultOpen ?? false);
   const [query, setQuery] = createSignal("");
   const [active, setActive] = createSignal(0);
@@ -58,10 +60,10 @@ export function CommandMenu(props: CommandMenuProps) {
   };
 
   return (
-    <Dialog open={open()} onOpenChange={setOpen}>
+    <RtlLocale><Dialog open={open()} onOpenChange={setOpen}>
       <Dialog.Portal>
         <Dialog.Overlay class="ds-modal__overlay" />
-        <div class="ds-modal__positioner ds-cmd__positioner">
+        <div class="ds-modal__positioner ds-cmd__positioner" dir={dir()}>
           <Dialog.Content class="ds-cmd" aria-label="Command menu">
             <input
               class="ds-cmd__input" role="combobox" aria-expanded="true" aria-controls="ds-cmd-list" aria-autocomplete="list"
@@ -91,6 +93,6 @@ export function CommandMenu(props: CommandMenuProps) {
           </Dialog.Content>
         </div>
       </Dialog.Portal>
-    </Dialog>
+    </Dialog></RtlLocale>
   );
 }
