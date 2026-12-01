@@ -21,16 +21,19 @@ export function Icon(props: IconProps) {
   const set = useIconSet();
   const resolved = () => resolveIcon(set(), props.name);
   const px = () => (typeof props.size === "number" ? props.size : undefined);
-  const cls = () => {
+  // Size classes go on every icon; the fill/stroke reset only on SVG-string icons, so plugged-in components keep their own paint.
+  const cls = (svg: boolean) => {
     const s = resolved().set;
     return [
       "ds-icon",
       px() === undefined && `ds-icon--${props.size ?? "md"}`,
-      s.stroke ? "ds-icon--stroke" : "ds-icon--fill",
+      svg && "ds-icon--svg",
+      svg && (s.stroke ? "ds-icon--stroke" : "ds-icon--fill"),
       `ds-icon--${s.id}`,
       props.class,
     ].filter(Boolean).join(" ");
   };
+  const style = () => (px() === undefined ? props.style : { width: `${px()}px`, height: `${px()}px`, ...props.style });
   const a11y = (): Pick<IconRenderProps, "aria-hidden" | "aria-label" | "role"> =>
     props.label ? { role: "img", "aria-label": props.label } : { "aria-hidden": "true" };
 
@@ -40,7 +43,7 @@ export function Icon(props: IconProps) {
         const r = resolved();
         if (typeof r.def === "function") {
           const Custom = r.def;
-          return <Custom class={cls()} size={px()} {...a11y()} />;
+          return <Custom class={cls(false)} size={px()} style={style()} data-icon={props.name} {...a11y()} />;
         }
         return (
           <svg
@@ -48,8 +51,8 @@ export function Icon(props: IconProps) {
             viewBox={r.set.viewBox}
             width={px()}
             height={px()}
-            class={cls()}
-            style={px() === undefined ? props.style : { width: `${px()}px`, height: `${px()}px`, ...props.style }}
+            class={cls(true)}
+            style={style()}
             data-icon={props.name}
             {...a11y()}
             innerHTML={r.def}

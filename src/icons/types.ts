@@ -8,6 +8,8 @@ export interface IconRenderProps {
   class: string;
   /** Rendered size in px, or undefined to let CSS (`--ds-icon-size-*`) decide. */
   size?: number;
+  style?: JSX.CSSProperties;
+  "data-icon"?: string;
   "aria-hidden"?: "true";
   "aria-label"?: string;
   role?: "img";

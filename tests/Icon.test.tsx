@@ -48,4 +48,18 @@ describe("Icon", () => {
   it("Lucide covers every semantic name", () => {
     for (const n of ICON_NAMES) expect(lucide.icons[n], n).toBeTruthy();
   });
+
+  it("gives component icons size, style and data-icon but not the SVG paint reset", () => {
+    const { container } = mount(() => (
+      <IconProvider icons={{ x: (p) => <i class={p.class} style={p.style} data-icon={p["data-icon"]} /> }}>
+        <Icon name="x" size={32} style={{ color: "red" }} />
+      </IconProvider>
+    ));
+    const el = container.querySelector("i")!;
+    expect(el.classList.contains("ds-icon")).toBe(true);
+    expect(el.classList.contains("ds-icon--svg")).toBe(false);
+    expect(el.style.width).toBe("32px");
+    expect(el.style.color).toBe("red");
+    expect(el.getAttribute("data-icon")).toBe("x");
+  });
 });

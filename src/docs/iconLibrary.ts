@@ -29,9 +29,16 @@ export function setIconLibrary(id: string) {
   const lib = ICON_LIBRARIES.find((l) => l.id === id);
   if (!lib) return;
   setLibraryIdSignal(id);
-  try { localStorage.setItem(KEY, id); } catch {}
   const mine = ++request;
-  lib.load().then((set) => { if (mine === request) setIconSetSignal(() => set); });
+  lib.load().then(
+    (set) => {
+      if (mine !== request) return;
+      setIconSetSignal(() => set);
+      try { localStorage.setItem(KEY, id); } catch {}
+    },
+    // Chunk failed (offline, stale deploy): roll the selection back to the set actually drawn.
+    () => { if (mine === request) setLibraryIdSignal(iconSet().id); },
+  );
 }
 
 if (libraryId() !== DEFAULT_ICON_LIBRARY) setIconLibrary(libraryId());

@@ -24,7 +24,13 @@ function lookup(json, name) {
   if (!icon && alias) {
     const parent = lookup(json, alias.parent);
     if (!parent) return undefined;
-    icon = { ...parent, ...alias, body: parent.body };
+    // Iconify alias transforms stack on the parent's: flips toggle, rotations add.
+    icon = {
+      ...parent, ...alias, body: parent.body,
+      hFlip: !!parent.hFlip !== !!alias.hFlip,
+      vFlip: !!parent.vFlip !== !!alias.vFlip,
+      rotate: ((parent.rotate ?? 0) + (alias.rotate ?? 0)) % 4,
+    };
   }
   return icon;
 }
@@ -34,7 +40,7 @@ function transform(icon, w, h) {
   const ops = [];
   if (icon.hFlip) ops.push(`translate(${w} 0) scale(-1 1)`);
   if (icon.vFlip) ops.push(`translate(0 ${h}) scale(1 -1)`);
-  if (icon.rotate) ops.push(`rotate(${icon.rotate * 90} ${w / 2} ${h / 2})`);
+  if (icon.rotate) ops.unshift(`rotate(${icon.rotate * 90} ${w / 2} ${h / 2})`);
   if (ops.length) body = `<g transform="${ops.join(" ")}">${body}</g>`;
   return body;
 }

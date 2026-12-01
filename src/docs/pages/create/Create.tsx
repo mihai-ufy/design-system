@@ -36,7 +36,7 @@ export default function CreatePage() {
   const [copied, setCopied] = createSignal<"" | "css" | "icons">("");
   // Each library card previews its glyphs in that library, so load every set (non-Lucide sets are lazy chunks).
   const [sets, setSets] = createSignal<Record<string, IconSet>>({});
-  for (const lib of ICON_LIBRARIES) lib.load().then((s) => setSets((prev) => ({ ...prev, [lib.id]: s })));
+  for (const lib of ICON_LIBRARIES) lib.load().then((s) => setSets((prev) => ({ ...prev, [lib.id]: s })), () => {});
   const update = (patch: Partial<ThemeConfig>) => {
     const next = { ...theme(), ...patch };
     setTheme(next);
