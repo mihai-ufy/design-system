@@ -8,6 +8,7 @@ import "./tokens/spacing.css";
 import "./tokens/typography.css";
 import "./tokens/colors.css";
 import "./components/components.css";
+import "./theme/scroll-fade.css";
 export { Button, type ButtonProps } from "./components/Button";
 export { TextField, type TextFieldProps } from "./components/TextField";
 export { Card } from "./components/Card";
