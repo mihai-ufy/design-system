@@ -98,3 +98,48 @@ decorative Spinner) would unlock about 15 more reuse changes. They are API decis
 | Scroller | chips are outline Badges (slightly smaller text) |
 | Sidebar page | shortcut shown as keycaps |
 | Tooltip page | code strings only |
+
+---
+
+# Follow-up pass: Blocks and Create pages
+
+Date: 2026-12-01. Scope: the Blocks page (`src/docs/pages/blocks/Blocks.tsx` and all 60 blocks in `library/`) and the Create page
+(`Create.tsx`, `Examples.tsx`, `AiExamples.tsx`). Same question as above, same method: three subagents on separate block groups, the
+page shells by hand, before/after screenshots of each changed block's stage.
+
+## Page shells
+| Where | Before | After |
+| --- | --- | --- |
+| Blocks › category filters | raw `<button class="blocks__chip" aria-pressed>` with copied toggle styles | `Toggle variant="outline"` |
+| Blocks › hero lead, block descriptions | `<p>`/`<span>` styled in page CSS | `Text color="muted"` |
+| Create › Presets, Random | `create-chip` buttons | `Button size="sm" variant="secondary"`, Random is `variant="ghost"` with an `Icon` prefix |
+| Create › Base color | `create-chip` buttons with `aria-pressed` | `ToggleGroup variant="outline" size="sm"` (single choice, roving focus) |
+| Create › Accent swatches | raw round buttons with `aria-pressed` | `Toggle size="sm"` each holding a color dot |
+| Create › Icon library cards | raw buttons styled as cards | vertical `ToggleGroup variant="outline"`, each item holds the name and a preview row |
+| Create › Export | two hand-styled `<pre>` blocks with `h3` labels | `CodeBlock` (`theme.css`, `App.tsx`) with their own copy button; hints are `Text` |
+| Create › preview frames | `create-frame__card` re-creating `.ds-card` | `Card padding="md"/"none"` (keeps `--ds-shadow-sm` so the Shadow control still shows) |
+| Create › examples layout | `create-stack` / `create-row` / `create-stat` page classes | `Stack` (column, row wrap) |
+| Create › "Verify code" Field | `<input class="create-native">`, a class that didn't exist (unstyled input) | `class="ds-input"` like the Field docs |
+| Create › StatusDots followed by their own text | `label="Online"` + visible "Online" (read twice) | decorative dots |
+| Create › AI Sources paragraph | `<p style={{ margin: 0 }}>` | `Text` |
+
+## Blocks (41 of 60 changed)
+- Muted/caption paragraphs and spans in almost every block → `Text` (`color`, `size`, `as`), with layout-only styles left on `style`.
+- Hand-built row lists → `Item`/`ItemGroup`/`ItemSeparator`: app-01 mega-menu links (`Item href`), dash-04 activity feed, data-05 paginated list (in a `Card padding="none"`), set-02 notification toggles, set-03 sessions, set-04 members.
+- data-01 and set-05 bordered surfaces → `Card`; data-03 user cells → `Entity` with an `Avatar`; side-02 "Ctrl+B" mono Badge → `KeyboardInput`.
+- dash-06: the card footer's wrapper didn't grow, so "Upgrade plan" never reached the right edge (`flex: 1`).
+
+Visual changes: Item rows use Item's type scale (title 13px medium, description 13px) and a 12px inset; data-03 names are Entity's 13px semibold; text that was 14px (`0.875rem`) is now Text `sm` (13px); mkt-01's lead is 20px (`lg`, was 18px); set-05 key boxes have the Card radius. Create's Blocks-style chips now look like Toggles (muted text, primary-soft when pressed).
+
+## Considered and skipped
+- **Bold headings and 700-weight text** (every block `h1`–`h3`, hero headings, prices, stat values, unread mail names, the Create panel title). `Text` can't express them: its heaviest weight is `semibold`, which resolves to 500, it resets line-height to 1.5, and it has no size above `xl`. A `weight="bold"` (or a `Heading` component) and a `2xl` size would unlock these.
+- **No 14px Text size** (`--ds-text-input`, used by Button text): app-06's search placeholder stays raw.
+- **No `inherit`/on-primary Text color:** mkt-06 banner text and auth-02's testimonial on a gradient stay raw.
+- **No `VisuallyHidden`:** screen-reader-only spans in data-03, set-02 and shop-05 stay hand-rolled.
+- **No selected state on `Item`:** app-03's mail rows stay `<button aria-pressed>`.
+- **No color picker:** Create's custom accent stays a native `<input type="color">`.
+- **Create section titles** (uppercase overline): Text has no overline style.
+- **Entity** in mkt-04 (shrinks the testimonial name) and set-04 (title can't hold the "You" Badge); **ButtonGroup** for data-02's two buttons (merges their borders); **Item** for app-06 notifications (one sentence, not title + description), shop-03 cart lines (64px thumbnails) and footer link columns.
+- Structural flex/grid wrappers in blocks stay inline styles rather than `Stack`: blocks are copy-paste code and that would be churn without a visual gain. Plain text `<a>` links stay (no Link component).
+
+Results: `npm run typecheck` clean, `npm test` 113 files / 1175 tests pass, `npm run build` ok, `ds validate` ok.

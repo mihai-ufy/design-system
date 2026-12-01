@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Badge, Button, Card, Icon, Switch } from "../../../../index";
+import { Badge, Button, Card, Icon, Switch, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Pricing tiers with billing toggle", category: "Marketing", description: "Three plan cards with a monthly/yearly Switch that updates prices.", height: 640 };
@@ -29,8 +29,8 @@ export default function Mkt03() {
               </div>
               <div>
                 <span style={{ "font-size": "2.5rem", "font-weight": 700, color: "var(--ds-text)" }}>${price(p.monthly)}</span>
-                <span style={{ color: "var(--ds-text-muted)" }}> /month</span>
-                <div style={{ color: "var(--ds-text-muted)", "font-size": "0.875rem" }}>{p.desc}{yearly() && p.monthly ? " Billed yearly." : ""}</div>
+                <Text as="span" color="muted"> /month</Text>
+                <Text size="sm" color="muted">{p.desc}{yearly() && p.monthly ? " Billed yearly." : ""}</Text>
               </div>
               <ul style={{ margin: 0, padding: 0, "list-style": "none", display: "grid", gap: "var(--ds-space-2)", color: "var(--ds-text)" }}>
                 <For each={p.features}>{(f) => (

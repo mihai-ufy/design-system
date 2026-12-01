@@ -1,4 +1,4 @@
-import { Avatar, Button, Icon, Menu, NavigationMenu, Text } from "../../../../index";
+import { Avatar, Button, Icon, Item, ItemContent, ItemDescription, ItemTitle, Menu, NavigationMenu, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Top navbar with NavigationMenu", category: "Application", description: "Application header with logo, mega-menu navigation and account actions.", height: 420 };
@@ -6,9 +6,9 @@ export const meta: BlockMeta = { title: "Top navbar with NavigationMenu", catego
 const links = (xs: string[][]) => (
   <ul style={{ margin: 0, padding: "var(--ds-space-2)", "list-style": "none", display: "grid", gap: "var(--ds-space-1)", "min-width": "240px" }}>
     {xs.map((x) => (
-      <li><a href="#/blocks" style={{ display: "grid", padding: "var(--ds-space-2)", "border-radius": "var(--ds-radius-md)", color: "var(--ds-text)", "text-decoration": "none" }}>
-        <span style={{ "font-weight": 600 }}>{x[0]}</span><span style={{ color: "var(--ds-text-muted)", "font-size": "var(--ds-text-sm)" }}>{x[1]}</span>
-      </a></li>
+      <li><Item href="#/blocks" size="sm">
+        <ItemContent><ItemTitle>{x[0]}</ItemTitle><ItemDescription>{x[1]}</ItemDescription></ItemContent>
+      </Item></li>
     ))}
   </ul>
 );
@@ -52,7 +52,7 @@ export default function App01() {
           <Avatar name="Sam Rivera" size="sm" />
         </div>
       </header>
-      <div style={{ padding: "var(--ds-space-8)", color: "var(--ds-text-muted)" }}>Page content</div>
+      <Text as="div" color="muted" style={{ padding: "var(--ds-space-8)" }}>Page content</Text>
     </div>
   );
 }

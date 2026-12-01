@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Badge, Card, TreeView } from "../../../../index";
+import { Badge, Card, Text, TreeView } from "../../../../index";
 import type { TreeNode } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
@@ -36,7 +36,7 @@ export default function Data06() {
             <Badge tone={isFile() ? "info" : "neutral"} size="sm">{isFile() ? "File" : "Folder"}</Badge>
             {isFile() && <Badge tone="outline" size="sm">.{ext()}</Badge>}
           </div>
-          <span style={{ color: "var(--ds-text-muted)" }}>Last modified 3 days ago by Maya Chen.</span>
+          <Text color="muted">Last modified 3 days ago by Maya Chen.</Text>
         </div>
       </Card>
     </div>

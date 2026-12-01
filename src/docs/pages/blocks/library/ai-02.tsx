@@ -1,6 +1,7 @@
 import { createSignal } from "solid-js";
 import { ModelSelector, ModelSelectorBar, ReasoningEffortSelector, type ModelOption, type ReasoningEffort } from "../../../../components/ai/ModelSelector";
 import { PromptInput } from "../../../../components/ai/PromptInput";
+import { Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Model selector with prompt input", category: "AI", description: "Composer with model and reasoning-effort pickers in the footer.", height: 420 };
@@ -20,7 +21,7 @@ export default function Ai02() {
     <div style={{ display: "grid", "align-content": "center", gap: "var(--ds-space-4)", height: "100%", padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", "box-sizing": "border-box", "max-width": "720px", margin: "0 auto" }}>
       <div style={{ "text-align": "center" }}>
         <h2 style={{ margin: 0, color: "var(--ds-text)" }}>What are you working on?</h2>
-        <p style={{ margin: "var(--ds-space-1) 0 0", color: "var(--ds-text-muted)" }}>{sent() ? `Sent to ${current().name}: "${sent()}"` : "Pick a model, then describe your task."}</p>
+        <Text color="muted" style={{ margin: "var(--ds-space-1) 0 0" }}>{sent() ? `Sent to ${current().name}: "${sent()}"` : "Pick a model, then describe your task."}</Text>
       </div>
       <PromptInput placeholder="Describe your task..." onSubmit={(m) => setSent(m.text)}
         tools={

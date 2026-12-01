@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Card, Chart, Tabs } from "../../../../index";
+import { Card, Chart, Tabs, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Revenue chart with range tabs", category: "Dashboard", description: "Area chart card with 7d / 30d / 12m range switcher.", height: 540 };
@@ -20,7 +20,7 @@ export default function Dash02() {
           <div style={{ display: "flex", "flex-wrap": "wrap", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-3)" }}>
             <div>
               <h3 style={{ margin: 0, color: "var(--ds-text)" }}>Revenue</h3>
-              <div style={{ color: "var(--ds-text-muted)" }}>Total ${total().toLocaleString("en-US")} in the selected period</div>
+              <Text color="muted">Total ${total().toLocaleString("en-US")} in the selected period</Text>
             </div>
             <Tabs variant="secondary" size="sm" aria-label="Date range" value={range()} onChange={setRange}
               items={[{ value: "7d", label: "7 days" }, { value: "30d", label: "30 days" }, { value: "12m", label: "12 months" }]} />

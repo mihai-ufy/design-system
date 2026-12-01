@@ -1,5 +1,5 @@
 import { For, Show, createMemo, createSignal, onSettled } from "solid-js";
-import { Badge, CodeBlock, ToggleGroup, Button, Select, ICON_LIBRARIES } from "../../../index";
+import { Badge, CodeBlock, Toggle, ToggleGroup, Button, Select, Text, ICON_LIBRARIES } from "../../../index";
 import { createCopy } from "../../../components/createCopy";
 import { iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import { BLOCKS, CATEGORIES, type BlockEntry } from "./registry";
@@ -27,7 +27,7 @@ function BlockFrame(props: { block: BlockEntry }) {
         <div class="blocks__item-title">
           <h2 id={`${props.block.id}-title`}>{props.block.meta.title}</h2>
           <Badge>{props.block.meta.category}</Badge>
-          <span class="blocks__item-desc">{props.block.meta.description}</span>
+          <Text as="span" size="sm" color="muted">{props.block.meta.description}</Text>
         </div>
         <div class="blocks__item-tools">
           <Show when={view() === "preview"}>
@@ -79,14 +79,14 @@ export default function BlocksPage() {
     <div class="blocks">
       <header class="blocks__hero">
         <h1>Blocks</h1>
-        <p>Ready-made sections and full pages built only from this design system's components. Preview them at any width, then copy the code.</p>
+        <Text color="muted">Ready-made sections and full pages built only from this design system's components. Preview them at any width, then copy the code.</Text>
       </header>
       <div class="blocks__bar">
         <nav class="blocks__filters" aria-label="Block categories">
           <For each={["All", ...CATEGORIES]}>{(c) => (
-            <button type="button" class="blocks__chip" aria-pressed={category() === c ? "true" : "false"} onClick={() => setCategory(c)}>
+            <Toggle variant="outline" pressed={category() === c} onClick={() => setCategory(c)}>
               {c} <span class="blocks__chip-count">{counts().get(c) ?? 0}</span>
-            </button>
+            </Toggle>
           )}</For>
         </nav>
         {/* Docs-wide preference (shared with Create and the Icons page): every preview redraws with the chosen library. */}

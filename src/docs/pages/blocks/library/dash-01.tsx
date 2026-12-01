@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Badge, Card } from "../../../../index";
+import { Badge, Card, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "KPI stat cards", category: "Dashboard", description: "Row of metric cards with delta badges and sparklines.", height: 320 };
@@ -29,12 +29,12 @@ export default function Dash01() {
           <Card>
             <div style={{ display: "grid", gap: "var(--ds-space-3)" }}>
               <div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-2)" }}>
-                <span style={{ color: "var(--ds-text-muted)" }}>{s.label}</span>
+                <Text as="span" color="muted">{s.label}</Text>
                 <Badge tone={s.up ? "success" : "danger"} size="sm">{s.delta}</Badge>
               </div>
               <div style={{ "font-size": "var(--ds-text-2xl, 1.75rem)", "font-weight": 600, color: "var(--ds-text)" }}>{s.value}</div>
               <Spark points={s.points} />
-              <span style={{ color: "var(--ds-text-muted)", "font-size": "0.8125rem" }}>vs. previous 30 days</span>
+              <Text as="span" size="sm" color="muted">vs. previous 30 days</Text>
             </div>
           </Card>
         )}</For>
