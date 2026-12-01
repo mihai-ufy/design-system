@@ -1,0 +1,88 @@
+import { createSignal, For, Show } from "solid-js";
+import { PageShell } from "../../PageShell";
+import { Button } from "../../../components/Button";
+import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "../../../components/ai/Checkpoint";
+import "./Checkpoint.css";
+
+const props = [
+  ["Checkpoint · active", "boolean", "false", "Highlights the checkpoint as the currently restored point."],
+  ["Checkpoint · children", "JSX.Element", "-", "Icon, label and trigger parts, followed automatically by a rule."],
+  ["CheckpointIcon · children", "JSX.Element", "bookmark", "Custom icon replacing the default bookmark."],
+  ["CheckpointLabel · children", "JSX.Element", "-", "Small muted text, e.g. a timestamp."],
+  ["CheckpointTrigger · tooltip", "JSX.Element", "-", "Tooltip content shown on hover and focus."],
+  ["CheckpointTrigger · onClick", "(e) => void", "-", "Called to restore. Accepts all Button props (variant, size, disabled...)."],
+];
+
+interface Msg { id: number; role: "user" | "ai"; text: string; checkpoint?: string }
+
+const initial: Msg[] = [
+  { id: 1, role: "user", text: "Set up a Solid project with a button component." },
+  { id: 2, role: "ai", text: "Done. I scaffolded the project and added Button with four variants.", checkpoint: "10:02" },
+  { id: 3, role: "user", text: "Now add a dark mode toggle." },
+  { id: 4, role: "ai", text: "Added a theme toggle that persists to localStorage.", checkpoint: "10:09" },
+  { id: 5, role: "user", text: "Rewrite everything in Vue." },
+  { id: 6, role: "ai", text: "Rewriting the components in Vue now...", checkpoint: "10:15" },
+];
+
+export default function CheckpointPage() {
+  const [msgs, setMsgs] = createSignal<Msg[]>(initial);
+  const [active, setActive] = createSignal<number | null>(null);
+  const restore = (id: number) => { setMsgs(initial.filter((m) => m.id <= id)); setActive(id); };
+
+  return (
+    <PageShell title="Checkpoint" section="AI Elements">
+      <div class="cpd">
+        <p>Checkpoint marks a point in a conversation you can return to. Restoring removes everything after it.</p>
+        <h2>Example</h2>
+        <div class="cpd__chat">
+          <For each={msgs()}>{(m) => (
+            <>
+              <div class={`cpd__msg cpd__msg--${m.role}`}>{m.text}</div>
+              <Show when={m.checkpoint}>
+                <Checkpoint active={active() === m.id}>
+                  <CheckpointIcon />
+                  <CheckpointLabel>{m.checkpoint}</CheckpointLabel>
+                  <CheckpointTrigger
+                    tooltip="Restore checkpoint"
+                    aria-label={`Restore checkpoint from ${m.checkpoint}`}
+                    disabled={active() === m.id}
+                    onClick={() => restore(m.id)}
+                  >
+                    {active() === m.id ? "Restored" : "Restore"}
+                  </CheckpointTrigger>
+                </Checkpoint>
+              </Show>
+            </>
+          )}</For>
+        </div>
+        <div class="cpd__actions">
+          <Button variant="secondary" size="sm" onClick={() => { setMsgs(initial); setActive(null); }}>Reset</Button>
+        </div>
+
+        <h2>Props</h2>
+        <table>
+          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+          <tbody>
+            <For each={props}>{(p) => (
+              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
+            )}</For>
+          </tbody>
+        </table>
+
+        <h2>Usage</h2>
+        <ul>
+          <li>Do place a checkpoint after meaningful assistant turns that change state.</li>
+          <li>Do confirm or make restore undoable if it discards content.</li>
+          <li>Don't add one after every message; it becomes noise.</li>
+        </ul>
+
+        <h2>Accessibility</h2>
+        <ul>
+          <li>The checkpoint is a horizontal <code>separator</code>; the trigger is a real button reachable by Tab.</li>
+          <li>Give each trigger a specific <code>aria-label</code> so it is distinguishable in a list.</li>
+          <li>The tooltip appears on focus as well as hover.</li>
+        </ul>
+      </div>
+    </PageShell>
+  );
+}
