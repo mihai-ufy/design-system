@@ -42,7 +42,7 @@ const releases = [
         "Wrote the Getting started pages: Introduction, Installation, Solid 2.0 support and Theming.",
         "Wrote the Foundations pages: Colors, Typography, Spacing, Radius, Materials, Icons, Grid and Motion.",
         "Added research notes on the Solid 2.0 ecosystem.",
-        "Moved hosting from GitHub Pages to Vercel.",
+        "Moved hosting off GitHub Pages.",
       ]],
     ],
   },

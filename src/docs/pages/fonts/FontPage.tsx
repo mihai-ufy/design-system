@@ -1,20 +1,33 @@
 import { For, Show, createEffect, createMemo, createSignal, onSettled } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { href } from "../../router";
-import { Badge, Button, Card, CodeBlock, CollapseGroup, Note, Select, Slider, Snippet, Tabs, Textarea, Toggle, KeyboardInput } from "../../../index";
-import { FONTS, GLYPH_GROUPS, fontById, type FontId } from "./fonts";
+import { Button, Card, CodeBlock, CollapseGroup, Select, Slider, Snippet, Tabs, Textarea, Toggle, KeyboardInput } from "../../../index";
+import { FONTS, GLYPH_GROUPS, WEIGHT_NAMES, familyStack, fontById, fontsourcePackage, googleFontsUrl, type FontFamily, type FontId, type FontSpec } from "./fonts";
 import "./fonts.css";
 
 const SAMPLE = "The quick brown fox jumps over the lazy dog";
+const LINK_ID = "ds-font-showcase";
+
+/** Load every showcased family from Google Fonts once; browsers only fetch the files a page actually renders. */
+function loadFonts() {
+  if (document.getElementById(LINK_ID)) return;
+  const link = Object.assign(document.createElement("link"), { id: LINK_ID, rel: "stylesheet", href: googleFontsUrl(FONTS.flatMap((f) => f.families)) });
+  document.head.append(link);
+}
 
 export function FontPage(props: { id: FontId }) {
   const font = () => fontById(props.id);
-  const [variant, setVariant] = createSignal<string | null>(null);
-  const activeVariant = () => font().variants?.find((v) => v.value === variant()) ?? font().variants?.[0];
-  const family = () => activeVariant()?.family ?? font().family;
+  const [choice, setChoice] = createSignal<string | null>(null);
+  const active = () => font().families.find((f) => f.name === choice()) ?? font().families[0];
+  const family = () => familyStack(font(), active());
+  const familyOptions = () => font().families.map((f) => ({ value: f.name, label: f.name }));
+  const weights = () => active().weights;
+  const hasWeights = () => weights().length > 1;
 
   const [text, setText] = createSignal(SAMPLE);
-  const [weight, setWeight] = createSignal(400);
+  const [weightPick, setWeight] = createSignal(400);
+  // Keep the chosen weight inside the active family's range when switching families.
+  const weight = () => Math.min(weights()[weights().length - 1], Math.max(weights()[0], weightPick()));
   const [size, setSize] = createSignal(56);
   const [spacing, setSpacing] = createSignal(0);
   const [italic, setItalic] = createSignal(false);
@@ -22,13 +35,14 @@ export function FontPage(props: { id: FontId }) {
   const [glyphView, setGlyphView] = createSignal("solid");
   const [selected, setSelected] = createSignal("G");
 
-  const heroStyle = () => ({ "font-family": family(), "font-weight": font().weightRange ? 500 : 400 });
-  const m = () => font().metrics;
+  const heroStyle = () => ({ "font-family": family(), "font-weight": weights().includes(500) ? 500 : 400 });
+  const m = () => active().metrics;
   // Guide positions: measure the real baseline and font size so guides sit exactly on the glyph metrics.
   const [geo, setGeo] = createSignal({ base: 0, px: 0 });
   let heroText!: HTMLDivElement;
   let marker!: HTMLSpanElement;
   const measure = () => setGeo({ base: heroText.offsetTop + marker.offsetTop, px: parseFloat(getComputedStyle(heroText).fontSize) });
+  loadFonts();
   onSettled(() => {
     measure();
     document.fonts.ready.then(measure);
@@ -46,20 +60,16 @@ export function FontPage(props: { id: FontId }) {
       <div class="fp">
         <div class="fp__top">
           <Tabs
-            variant="secondary" aria-label="Geist families" value={props.id}
+            variant="secondary" aria-label="Font categories" value={props.id}
             onChange={(v) => { location.hash = href(fontById(v as FontId).path); }}
-            items={FONTS.map((f) => ({ value: f.id, label: <span style={{ "font-family": f.family }}>{f.id[0].toUpperCase() + f.id.slice(1)}</span> }))}
+            items={FONTS.map((f) => ({ value: f.id, label: <span style={{ "font-family": familyStack(f, f.families[0]) }}>{f.name}</span> }))}
           />
           <a class="fp__get" href="#install"><Button variant="primary" shape="pill" size="sm" suffix={<span aria-hidden="true">↓</span>}>Get it</Button></a>
         </div>
 
-        <Show when={font().isNew}>
-          <Note tone="info" class="fp__new"><Badge tone="solid" size="sm">New</Badge> {font().name} is now available</Note>
-        </Show>
-
         <section class="fp__hero" aria-label={`${font().name} specimen`}>
           <div class="fp__heroBox">
-            <div class="fp__heroText" ref={heroText} style={heroStyle()}>Geist.<span class="fp__baseline" ref={marker} /></div>
+            <div class="fp__heroText" ref={heroText} style={heroStyle()}>{font().name}.<span class="fp__baseline" ref={marker} /></div>
             <Show when={guides()}>
               <For each={m()}>{(v, i) => (
                 <div class="fp__guide" style={{ top: guideTop(v) }}>
@@ -69,38 +79,36 @@ export function FontPage(props: { id: FontId }) {
             </Show>
           </div>
           <div class="fp__heroTools">
-            <Show when={font().variants}>
-              <Select size="sm" label="Variant" value={activeVariant()!.value} options={font().variants!.map((v) => ({ value: v.value, label: v.label }))} onChange={(v) => setVariant(v)} />
-            </Show>
+            <Select size="sm" label="Family" value={active().name} options={familyOptions()} onChange={(v) => setChoice(v)} />
             <Toggle variant="outline" size="sm" pressed={guides()} onChange={setGuides}>Metrics</Toggle>
           </div>
         </section>
 
-        <h2>About {font().name}</h2>
+        <h2>About {active().name}</h2>
         <p class="fp__lead">{font().tagline} {font().use}</p>
         <div class="fp__stats">
-          <For each={font().stats}>{([label, value]) => (
+          <For each={stats(active())}>{([label, value]) => (
             <div class="fp__stat"><strong style={{ "font-family": family() }}>{value}</strong><span>{label}</span></div>
           )}</For>
         </div>
 
-        <h2>The family</h2>
+        <h2>Families</h2>
         <div class="fp__family">
-          <For each={FONTS}>{(f) => (
-            <a href={href(f.path)} class="fp__familyLink" aria-current={f.id === props.id ? "page" : undefined}>
-              <Card variant={f.id === props.id ? "default" : "muted"} interactive padding="md">
-                <div class="fp__aa" style={{ "font-family": f.variants?.[0].family ?? f.family }}>Aa</div>
+          <For each={font().families}>{(f) => (
+            <Card variant={f.name === active().name ? "default" : "muted"} interactive padding="none" class="fp__familyCard">
+              <button type="button" class="fp__pick" aria-pressed={f.name === active().name ? "true" : "false"} onClick={() => setChoice(f.name)}>
+                <span class="fp__aa" style={{ "font-family": familyStack(font(), f) }}>Aa</span>
                 <strong>{f.name}</strong>
-                <span>{f.tagline}</span>
-              </Card>
-            </a>
+                <span class="fp__by">By {f.by}</span>
+              </button>
+            </Card>
           )}</For>
         </div>
 
         <div class="fp__story">
-          <p>At Vercel, we’ve developed Geist, a typeface specifically designed for developers and designers. We began by creating a monospace version that prioritized readability and seamlessly integrated into coding environments.</p>
-          <p>Geist embodies our design principles of simplicity, minimalism, and speed, drawing inspiration from the renowned Swiss design movement.</p>
-          <blockquote style={{ "font-family": family() }}>Geist truly represents the coding and design spirit within Vercel’s creative community.</blockquote>
+          <p>Each {font().name.toLowerCase()} family here comes from a different company or designer. Pick one above and every specimen on this page switches to it.</p>
+          <p>All of them are open source under the SIL Open Font License 1.1. This design system is built with SolidJS and is not affiliated with any of these makers; it only shows their work.</p>
+          <blockquote style={{ "font-family": family() }}>{active().note}</blockquote>
         </div>
 
         <h2>Glyph inspector</h2>
@@ -132,58 +140,57 @@ export function FontPage(props: { id: FontId }) {
         <h2>Playground</h2>
         <Card padding="lg">
           <div class="fp__controls">
-            <Show when={font().variants}>
-              <Select size="sm" label="Variant" value={activeVariant()!.value} options={font().variants!.map((v) => ({ value: v.value, label: v.label }))} onChange={(v) => setVariant(v)} />
-            </Show>
-            <Show when={font().weightRange}>
-              <Slider label="Weight" showValue min={font().weightRange![0]} max={font().weightRange![1]} step={1} value={weight()} onChange={setWeight} />
+            <Select size="sm" label="Family" value={active().name} options={familyOptions()} onChange={(v) => setChoice(v)} />
+            <Show when={hasWeights()}>
+              <Slider label="Weight" showValue min={weights()[0]} max={weights()[weights().length - 1]} step={active().variable ? 1 : weights()[1] - weights()[0]} value={weight()} onChange={setWeight} />
             </Show>
             <Slider label="Size" showValue min={12} max={160} value={size()} onChange={setSize} format={(v) => `${v}px`} />
             <Slider label="Spacing" showValue min={-10} max={30} value={spacing()} onChange={setSpacing} format={(v) => `${v / 100}em`} />
-            <Show when={font().id === "sans" || font().id === "mono"}>
+            <Show when={active().italic}>
               <Toggle variant="outline" size="sm" pressed={italic()} onChange={setItalic}>Italic</Toggle>
             </Show>
           </div>
           <div
             class="fp__play" aria-live="off"
             style={{ "font-family": family(), "font-size": `${size()}px`, "letter-spacing": `${spacing() / 100}em`,
-              "font-weight": font().weightRange ? weight() : 400, "font-style": italic() ? "italic" : "normal" }}
+              "font-weight": weight(), "font-style": italic() && active().italic ? "italic" : "normal" }}
           >{text() || " "}</div>
           <Textarea label="Preview text" rows={2} value={text()} onInput={(e) => setText(e.currentTarget.value)} />
         </Card>
 
-        <Show when={font().weightRange}>
+        <Show when={hasWeights()}>
           <h2>Weights</h2>
           <div class="fp__weights">
-            <For each={font().weights}>{([name, value]) => (
+            <For each={weights()}>{(value) => (
               <div class="fp__weightRow">
-                <span class="fp__weightName">{name} <code>{value}</code></span>
+                <span class="fp__weightName">{WEIGHT_NAMES[value]} <code>{value}</code></span>
                 <span class="fp__weightSample" style={{ "font-family": family(), "font-weight": value }}>Design with precision</span>
               </div>
             )}</For>
           </div>
         </Show>
-        <Show when={font().variants}>
-          <h2>Variants</h2>
-          <div class="fp__variants">
-            <For each={font().variants}>{(v) => (
-              <Card variant="muted" padding="md">
-                <div class="fp__aa" style={{ "font-family": v.family }}>Ag</div>
-                <div class="fp__variantText" style={{ "font-family": v.family }}>Ship it 0123</div>
-                <strong>{v.label}</strong>
+
+        <h2>Other categories</h2>
+        <div class="fp__family">
+          <For each={FONTS.filter((f) => f.id !== props.id)}>{(f) => (
+            <a href={href(f.path)} class="fp__familyLink">
+              <Card variant="muted" interactive padding="md">
+                <div class="fp__aa" style={{ "font-family": familyStack(f, f.families[0]) }}>Aa</div>
+                <strong>{f.name}</strong>
+                <span>{f.tagline}</span>
               </Card>
-            )}</For>
-          </div>
-        </Show>
+            </a>
+          )}</For>
+        </div>
 
         <h2 id="install">How to install</h2>
-        <p class="fp__lead">Geist is open source under the SIL Open Font License 1.1.</p>
-        <Snippet text="npm i geist" />
-        <CodeBlock language="tsx" filename="app/layout.tsx" code={importCode(font().npm, font().id)} />
+        <p class="fp__lead">{active().name} by {active().by} is open source under the SIL Open Font License 1.1. Install it from npm through Fontsource.</p>
+        <Snippet text={`npm i ${fontsourcePackage(active())}`} />
+        <CodeBlock language="tsx" filename="src/index.tsx" code={importCode(font(), active())} />
         <CollapseGroup type="single" items={[
-          { value: "next", title: "Use with Next.js", content: <p>Import the font from <code>{font().npm}</code> and put its <code>variable</code> class name on the <code>&lt;html&gt;</code> element.</p> },
-          { value: "google", title: "Use from Google Fonts", content: <p>{font().id === "serif" ? "Geist Serif is only on npm and GitHub for now." : <>Load <code>{font().name}</code> from Google Fonts with <code>next/font/google</code>.</>}</p> },
-          { value: "zip", title: "Get the zip", content: <p>Download the font files from the <a href="https://github.com/vercel/geist-font/releases/latest" target="_blank" rel="noreferrer">latest GitHub release</a>.</p> },
+          { value: "theme", title: "Use with the theme", content: <p>Set <code>{font().token}</code> to <code>{family()}</code> in your stylesheet, after the design system tokens.</p> },
+          { value: "google", title: "Use from Google Fonts", content: <><p>Skip npm and load {active().name} with a stylesheet link:</p><CodeBlock language="html" code={`<link rel="stylesheet" href="${googleFontsUrl([active()])}" />`} /></> },
+          { value: "files", title: "Download the files", content: <p>Get the font files from the <a href={`https://fonts.google.com/specimen/${active().name.replace(/ /g, "+")}`} target="_blank" rel="noreferrer">{active().name} page on Google Fonts</a>.</p> },
         ]} />
         <p class="fp__hint">Tip: press <KeyboardInput>Tab</KeyboardInput> through the glyph grid, then <KeyboardInput>Enter</KeyboardInput> to inspect one.</p>
       </div>
@@ -191,8 +198,12 @@ export function FontPage(props: { id: FontId }) {
   );
 }
 
-function importCode(npm: string, id: FontId) {
-  const name = id === "sans" ? "GeistSans" : id === "mono" ? "GeistMono" : id === "serif" ? "GeistSerif" : "GeistPixelSquare";
-  const mod = id === "pixel" ? "geist/font/pixel" : npm;
-  return `import { ${name} } from "${mod}";\n\nexport default function Layout({ children }) {\n  return (\n    <html className={${name}.variable}>\n      <body>{children}</body>\n    </html>\n  );\n}`;
+function stats(f: FontFamily): [label: string, value: string][] {
+  return [["By", f.by], ["Weights", String(f.weights.length)], ["Italics", f.italic ? "Yes" : "No"], ["License", "OFL 1.1"]];
+}
+
+function importCode(font: FontSpec, f: FontFamily) {
+  const pkg = fontsourcePackage(f);
+  const files = f.weights.filter((w) => w === 400 || w === 700).map((w) => `import "${pkg}/${w}.css";`).join("\n");
+  return `${files}\nimport { render } from "@solidjs/web";\nimport App from "./App";\n\n// In your CSS: :root { ${font.token}: ${familyStack(font, f)}; }\nrender(() => <App />, document.getElementById("root")!);`;
 }
