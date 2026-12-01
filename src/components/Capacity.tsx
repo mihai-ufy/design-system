@@ -1,0 +1,35 @@
+import "./Capacity.css";
+import { omit, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
+
+export interface CapacityProps extends JSX.HTMLAttributes<HTMLDivElement> {
+  /** Used amount, 0 to max. */
+  value: number;
+  max?: number;
+  /** Number of segments. */
+  segments?: number;
+  label?: string;
+}
+
+export function Capacity(props: CapacityProps) {
+  const rest = omit(props, "value", "max", "segments", "label", "class", "children");
+  const max = () => props.max ?? 100;
+  const n = () => props.segments ?? 10;
+  const filled = () => Math.round((Math.min(max(), Math.max(0, props.value)) / max()) * n());
+  const tone = () => (props.value / max() >= 0.9 ? "danger" : props.value / max() >= 0.7 ? "warning" : "ok");
+  return (
+    <div
+      {...rest}
+      role="meter"
+      aria-label={props.label ?? "Capacity"}
+      aria-valuemin={0}
+      aria-valuemax={max()}
+      aria-valuenow={props.value}
+      class={`ds-capacity ds-capacity--${tone()} ${props.class ?? ""}`}
+    >
+      <For each={Array.from({ length: n() }, (_, i) => i)}>
+        {(i) => <span class={`ds-capacity__seg${i < filled() ? " ds-capacity__seg--on" : ""}`} />}
+      </For>
+    </div>
+  );
+}
