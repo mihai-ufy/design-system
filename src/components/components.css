@@ -10,7 +10,7 @@
 .ds-btn--sm { height: 32px; padding: 0 var(--ds-space-3); }
 .ds-btn--md { height: 38px; padding: 0 var(--ds-space-4); }
 .ds-btn--lg { height: 44px; padding: 0 var(--ds-space-6); font-size: var(--ds-text-md); }
-.ds-btn--primary { background: var(--ds-primary); color: #fff; }
+.ds-btn--primary { background: var(--ds-primary); color: var(--ds-on-primary); }
 .ds-btn--primary:hover:not(:disabled) { background: var(--ds-primary-hover); box-shadow: var(--ds-glow-primary); }
 .ds-btn--primary:focus-visible { box-shadow: var(--ds-ring); }
 .ds-btn--secondary { background: transparent; color: var(--ds-text); border-color: var(--ds-border); }

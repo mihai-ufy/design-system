@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 
 const pre = {
-  background: "var(--ds-color-surface, transparent)",
+  background: "var(--ds-surface)",
   padding: "var(--ds-space-3, 12px)",
   "border-radius": "var(--ds-radius-md, 6px)",
   overflow: "auto",
