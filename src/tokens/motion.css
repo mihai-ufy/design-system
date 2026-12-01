@@ -1,0 +1,13 @@
+:root {
+  --ds-duration-instant: 75ms;
+  --ds-duration-fast: 150ms;
+  --ds-duration-base: 250ms;
+  --ds-duration-slow: 400ms;
+  --ds-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ds-ease-enter: cubic-bezier(0, 0, 0, 1);
+  --ds-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --ds-ease-linear: linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ds-duration-instant: 0ms; --ds-duration-fast: 0ms; --ds-duration-base: 0ms; --ds-duration-slow: 0ms; }
+}
