@@ -1,0 +1,147 @@
+import { DropdownMenu } from "@kobalte/core/dropdown-menu";
+import { createSignal, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { Badge } from "../Badge";
+import "./ModelSelector.css";
+
+export interface ModelOption {
+  id: string;
+  name: string;
+  provider: string;
+  description?: string;
+  /** Context window label, e.g. "200K". */
+  context?: string;
+  /** Efforts this model supports; omit for "no reasoning control". */
+  efforts?: ReasoningEffort[];
+  disabled?: boolean;
+  badge?: string;
+}
+
+export type ReasoningEffort = "low" | "medium" | "high" | "max";
+
+export interface ModelSelectorProps {
+  models: ModelOption[];
+  value?: string;
+  defaultValue?: string;
+  onChange?: (id: string) => void;
+  disabled?: boolean;
+  "aria-label"?: string;
+}
+
+export interface ReasoningEffortSelectorProps {
+  value?: ReasoningEffort;
+  defaultValue?: ReasoningEffort;
+  onChange?: (effort: ReasoningEffort) => void;
+  /** Limits the options shown, e.g. `model.efforts`. */
+  efforts?: ReasoningEffort[];
+  disabled?: boolean;
+  "aria-label"?: string;
+}
+
+const ALL_EFFORTS: ReasoningEffort[] = ["low", "medium", "high", "max"];
+const EFFORT_HINT: Record<ReasoningEffort, string> = {
+  low: "Fastest, minimal thinking",
+  medium: "Balanced speed and depth",
+  high: "Deeper reasoning",
+  max: "Longest thinking, best quality",
+};
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+function Chevron() {
+  return (
+    <svg class="ds-model-selector__chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"
+      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+  );
+}
+function Check() {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
+  );
+}
+
+/** Groups models by provider, preserving first-seen order. */
+function groupByProvider(models: ModelOption[]) {
+  const map = new Map<string, ModelOption[]>();
+  for (const m of models) map.set(m.provider, [...(map.get(m.provider) ?? []), m]);
+  return [...map.entries()];
+}
+
+/** Menu for choosing a model, grouped by provider. Built on Kobalte DropdownMenu radio items. */
+export function ModelSelector(props: ModelSelectorProps) {
+  const [inner, setInner] = createSignal(props.defaultValue ?? props.models[0]?.id);
+  const value = () => props.value ?? inner();
+  const current = () => props.models.find((m) => m.id === value());
+  const set = (id: string) => { setInner(id); props.onChange?.(id); };
+  return (
+    <DropdownMenu placement="bottom-start" gutter={4}>
+      <DropdownMenu.Trigger class="ds-model-selector__trigger" disabled={props.disabled} aria-label={props["aria-label"] ?? "Select model"}>
+        <span class="ds-model-selector__provider-dot" aria-hidden="true">{current()?.provider[0]}</span>
+        <span class="ds-model-selector__name">{current()?.name ?? "Select model"}</span>
+        <Chevron />
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content class="ds-model-selector__content">
+          <DropdownMenu.RadioGroup value={value()} onChange={set}>
+            <For each={groupByProvider(props.models)}>{(g) => (
+              <DropdownMenu.Group>
+                <DropdownMenu.GroupLabel class="ds-model-selector__group">{g[0]}</DropdownMenu.GroupLabel>
+                <For each={g[1]}>{(m) => (
+                  <DropdownMenu.RadioItem class="ds-model-selector__item" value={m.id} disabled={m.disabled}>
+                    <span class="ds-model-selector__text">
+                      <span class="ds-model-selector__title">
+                        {m.name}
+                        <Show when={m.badge}><Badge>{m.badge}</Badge></Show>
+                      </span>
+                      <Show when={m.description}><span class="ds-model-selector__desc">{m.description}</span></Show>
+                    </span>
+                    <Show when={m.context}><span class="ds-model-selector__meta">{m.context}</span></Show>
+                    <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Check /></DropdownMenu.ItemIndicator>
+                  </DropdownMenu.RadioItem>
+                )}</For>
+              </DropdownMenu.Group>
+            )}</For>
+          </DropdownMenu.RadioGroup>
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu>
+  );
+}
+
+/** Menu for choosing reasoning effort. */
+export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
+  const [inner, setInner] = createSignal<ReasoningEffort>(props.defaultValue ?? "medium");
+  const options = () => props.efforts ?? ALL_EFFORTS;
+  const value = () => props.value ?? inner();
+  const set = (v: string) => { setInner(v as ReasoningEffort); props.onChange?.(v as ReasoningEffort); };
+  return (
+    <DropdownMenu placement="bottom-start" gutter={4}>
+      <DropdownMenu.Trigger class="ds-model-selector__trigger" disabled={props.disabled || options().length === 0}
+        aria-label={props["aria-label"] ?? "Reasoning effort"}>
+        <span class="ds-model-selector__label">Effort</span>
+        <span class="ds-model-selector__name">{cap(value())}</span>
+        <Chevron />
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content class="ds-model-selector__content ds-model-selector__content--narrow">
+          <DropdownMenu.RadioGroup value={value()} onChange={set}>
+            <For each={options()}>{(e) => (
+              <DropdownMenu.RadioItem class="ds-model-selector__item" value={e}>
+                <span class="ds-model-selector__text">
+                  <span class="ds-model-selector__title">{cap(e)}</span>
+                  <span class="ds-model-selector__desc">{EFFORT_HINT[e]}</span>
+                </span>
+                <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Check /></DropdownMenu.ItemIndicator>
+              </DropdownMenu.RadioItem>
+            )}</For>
+          </DropdownMenu.RadioGroup>
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu>
+  );
+}
+
+/** Lays the two menus side by side. */
+export function ModelSelectorBar(props: { children: JSX.Element }) {
+  return <div class="ds-model-selector__bar" role="group" aria-label="Model settings">{props.children}</div>;
+}

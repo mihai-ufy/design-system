@@ -1,0 +1,6 @@
+.chatdoc p { color: var(--ds-text-muted); line-height: 1.6; }
+.chatdoc h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.chatdoc table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.chatdoc th, .chatdoc td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.chatdoc ul { color: var(--ds-text-muted); line-height: 1.7; }
+.chatdoc__demo { max-width: 40rem; }
