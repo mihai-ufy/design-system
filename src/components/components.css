@@ -1,0 +1,31 @@
+.ds-btn { font: inherit; font-size: var(--ds-text-sm); font-weight: 600; display: inline-flex; align-items: center; gap: var(--ds-space-2);
+  border: 1px solid transparent; border-radius: var(--ds-radius-md); cursor: pointer; transition: background .15s, border-color .15s; }
+.ds-btn:focus-visible, .ds-input:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+.ds-btn:disabled { opacity: .5; cursor: not-allowed; }
+.ds-btn--sm { padding: var(--ds-space-1) var(--ds-space-3); }
+.ds-btn--md { padding: var(--ds-space-2) var(--ds-space-4); }
+.ds-btn--lg { padding: var(--ds-space-3) var(--ds-space-6); font-size: var(--ds-text-md); }
+.ds-btn--primary { background: var(--ds-primary); color: #fff; }
+.ds-btn--primary:hover:not(:disabled) { background: var(--ds-primary-hover); }
+.ds-btn--secondary { background: var(--ds-surface); color: var(--ds-text); border-color: var(--ds-border); }
+.ds-btn--ghost { background: transparent; color: var(--ds-primary); }
+.ds-btn--ghost:hover:not(:disabled) { background: var(--ds-primary-soft); }
+.ds-btn--danger { background: var(--ds-danger); color: #fff; }
+
+.ds-field { display: flex; flex-direction: column; gap: var(--ds-space-1); font-size: var(--ds-text-sm); }
+.ds-field__label { font-weight: 600; }
+.ds-field__hint { color: var(--ds-text-muted); }
+.ds-field__error { color: var(--ds-danger); }
+.ds-input { font: inherit; padding: var(--ds-space-2) var(--ds-space-3); background: var(--ds-surface); color: var(--ds-text);
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
+.ds-input[aria-invalid="true"] { border-color: var(--ds-danger); }
+
+.ds-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-sm); padding: var(--ds-space-4); }
+.ds-card__title { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+
+.ds-badge { display: inline-block; padding: 2px var(--ds-space-2); border-radius: var(--ds-radius-full); font-size: 0.75rem; font-weight: 600; }
+.ds-badge--neutral { background: var(--ds-border); color: var(--ds-text); }
+.ds-badge--info { background: var(--ds-primary-soft); color: var(--ds-primary); }
+.ds-badge--success { background: var(--ds-success-soft); color: var(--ds-success); }
+.ds-badge--danger { background: var(--ds-danger-soft); color: var(--ds-danger); }
