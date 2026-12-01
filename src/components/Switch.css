@@ -1,0 +1,12 @@
+/* Size modifiers (md is the default defined in components.css). */
+.ds-switch--sm { font-size: var(--ds-text-sm); }
+.ds-switch--sm .ds-switch__control { width: 32px; height: 18px; }
+.ds-switch--sm .ds-switch__thumb { width: 14px; height: 14px; }
+.ds-switch--sm .ds-switch__thumb[data-checked] { transform: translateX(14px); }
+.ds-switch--lg { font-size: var(--ds-text-lg, var(--ds-text-md)); }
+.ds-switch--lg .ds-switch__control { width: 48px; height: 26px; }
+.ds-switch--lg .ds-switch__thumb { width: 22px; height: 22px; }
+.ds-switch--lg .ds-switch__thumb[data-checked] { transform: translateX(22px); }
+@media (prefers-reduced-motion: reduce) {
+  .ds-switch__control, .ds-switch__thumb { transition: none; }
+}

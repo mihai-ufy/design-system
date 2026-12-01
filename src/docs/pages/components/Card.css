@@ -1,0 +1,11 @@
+.cardp p, .cardp li { color: var(--ds-text-muted); line-height: 1.6; }
+.cardp h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.cardp__row { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--ds-space-4); align-items: start; }
+.cardp__row p { margin: 0; }
+.cardp table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.cardp th, .cardp td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; }
+.cardp__dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--ds-space-4); }
+.cardp__do, .cardp__dont { padding: var(--ds-space-3); border-radius: var(--ds-radius-md); border: 1px solid var(--ds-border); }
+.cardp__do { border-left: 3px solid var(--ds-success); }
+.cardp__dont { border-left: 3px solid var(--ds-danger); }
+.cardp__do ul, .cardp__dont ul { margin: var(--ds-space-1) 0 0; padding-left: var(--ds-space-5); }
