@@ -1,13 +1,13 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DocTable, Example, Section } from "../../kit";
+import { Code, DoDont, DocTable, Example, Section } from "../../kit";
 import "./ScrollFade.css";
 
 const classes = [
   [".ds-scroll-fade", "Vertical fade (alias of .ds-scroll-fade-y). Sets overflow-y: auto."],
   [".ds-scroll-fade-y", "Fades the top and bottom edges of a vertical scroll container."],
   [".ds-scroll-fade-x", "Fades the left and right edges of a horizontal scroll container."],
-  ["--ds-scroll-fade-size", "CSS variable for the fade length. Default 2rem."],
+  ["--ds-scroll-fade-size", "Fade length, set on the container or any ancestor. Default 2rem."],
 ];
 const items = Array.from({ length: 20 }, (_, i) => i + 1);
 
@@ -20,7 +20,13 @@ export default function ScrollFadePage() {
     >
       <Example
         align="stretch"
-        code={`<div class="ds-scroll-fade" style="height: 160px" tabindex="0" role="region" aria-label="List">
+        code={`<div
+  class="ds-scroll-fade"
+  style="height: 160px"
+  tabindex="0"
+  role="region"
+  aria-label="List"
+>
   …
 </div>`}
       >
@@ -57,13 +63,11 @@ export default function ScrollFadePage() {
         </Example>
       </Section>
 
-      <Section title="Guidelines">
-        <ul>
-          <li>Do give the container a bounded height or width so it can scroll.</li>
-          <li>Do pick the class matching the scroll axis.</li>
-          <li>Don't use it on content where the edges must stay fully legible, such as sticky headers.</li>
-          <li>Browsers without scroll-driven animations show both edges faded at all times.</li>
-        </ul>
+      <Section title="Guidelines" description="Browsers without scroll-driven animations show both edges faded at all times.">
+        <DoDont
+          do={["Give the container a bounded height or width so it can scroll.", "Pick the class that matches the scroll axis."]}
+          dont={["Use it where the edges must stay fully legible, such as sticky headers.", "Nest two fades on the same axis."]}
+        />
       </Section>
 
       <Section title="Accessibility">

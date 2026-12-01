@@ -6,7 +6,7 @@ const props: PropRow[] = [
   ["children", "JSX.Element", "required", "Trigger content."],
   ["content", "JSX.Element", "required", "Card content."],
   ["href", "string", "-", "Link target of the trigger."],
-  ["placement", "'bottom-start' | 'bottom' | 'bottom-end' | 'top-start' | 'top' | 'top-end' | 'right' | 'left'", "'bottom-start'", "Preferred side."],
+  ["placement", "'bottom-start' | 'bottom' | 'bottom-end' | 'top-start' | 'top' | 'top-end' | 'right' | 'left' | 'start' | 'end'", "'bottom-start'", "Preferred side; start and end follow the text direction."],
   ["openDelay", "number", "300", "Milliseconds before opening."],
   ["closeDelay", "number", "200", "Milliseconds before closing."],
 ];

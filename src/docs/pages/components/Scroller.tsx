@@ -17,7 +17,7 @@ export default function ScrollerPage() {
       <Example align="stretch" class="scr__canvas" code={`<Scroller label="Items" style={{ height: "160px" }}>
   <For each={items}>{(n) => <p>Item {n}</p>}</For>
 </Scroller>`}>
-        <Scroller label="Items" style={{ height: "160px" }}>
+        <Scroller label="Items" class="scr__box" style={{ height: "160px" }}>
           <For each={items}>{(n) => <p class="scr__item">Item {n}</p>}</For>
         </Scroller>
       </Example>

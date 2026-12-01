@@ -5,6 +5,7 @@
 .ds-table--sm .ds-table__th, .ds-table--sm .ds-table__td { padding: var(--ds-space-2) var(--ds-space-3); }
 .ds-table--lg .ds-table__th, .ds-table--lg .ds-table__td { padding: var(--ds-space-4) var(--ds-space-5); }
 .ds-table__th { text-align: start; font-weight: var(--ds-weight-medium); font-size: var(--ds-text-overline); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ds-text-secondary); background: var(--ds-bg); white-space: nowrap; }
+.ds-table__td { white-space: nowrap; }
 .ds-table__row:last-child > .ds-table__td { border-bottom: 0; }
 .ds-table--hoverable .ds-table__body .ds-table__row:hover { background: var(--ds-bg-alt); }
 .ds-table--striped .ds-table__body .ds-table__row:nth-child(even) { background: var(--ds-bg); }

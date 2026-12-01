@@ -19,14 +19,16 @@ const THOUGHT = "The user wants to know why the build fails only in CI.\n\nLocal
 
 export default function ReasoningPage() {
   const [streaming, setStreaming] = createSignal(false);
-  const [text, setText] = createSignal("");
-  const [done, setDone] = createSignal(false);
+  // Start with a finished thought so the demo is not empty; "Run again" replays the stream.
+  const [text, setText] = createSignal(THOUGHT);
+  const [done, setDone] = createSignal(true);
+  const [ran, setRan] = createSignal(false);
   let timer: ReturnType<typeof setInterval> | undefined;
   onCleanup(() => clearInterval(timer));
 
   const run = () => {
     clearInterval(timer);
-    setText(""); setDone(false); setStreaming(true);
+    setText(""); setDone(false); setRan(true); setStreaming(true);
     let i = 0;
     timer = setInterval(() => {
       i = Math.min(THOUGHT.length, i + 4);
@@ -48,10 +50,8 @@ export default function ReasoningPage() {
         class="rsn__demo"
         code={`<Reasoning streaming={streaming()}>{text()}</Reasoning>`}
       >
-        <div class="rsn__row"><Button size="sm" onClick={run} disabled={streaming()}>{done() ? "Run again" : "Start thinking"}</Button></div>
-        <Show when={streaming() || done()}>
-          <Reasoning streaming={streaming()}>{text()}</Reasoning>
-        </Show>
+        <div class="rsn__row"><Button size="sm" variant="secondary" onClick={run} disabled={streaming()}>{streaming() ? "Thinking..." : "Run again"}</Button></div>
+        <Reasoning streaming={streaming()} duration={ran() ? undefined : 6}>{text()}</Reasoning>
         <Show when={done()}>
           <p class="rsn__answer">Add <code>"type": "module"</code> to package.json and pin Node 22 in your workflow.</p>
         </Show>
@@ -63,7 +63,7 @@ export default function ReasoningPage() {
 <Reasoning streaming={isThinking()}>{thoughts()}</Reasoning>`} />
       </Section>
 
-      <Section title="Static" description="Pass duration for a finished thought; defaultOpen shows it expanded.">
+      <Section title="Static" description={<>Pass <code>duration</code> for a finished thought; <code>defaultOpen</code> shows it expanded.</>}>
         <Example
           layout="column"
           align="stretch"

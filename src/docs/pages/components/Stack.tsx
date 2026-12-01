@@ -40,10 +40,10 @@ export default function StackPage() {
       </Section>
 
       <Section title="Wrap" description={<>Add <code>wrap</code> to let a row flow onto new lines.</>}>
-        <Example align="stretch" code={`<Stack direction="row" wrap gap={2}>
+        <Example code={`<Stack direction="row" wrap gap={2} style={{ "max-width": "360px" }}>
   <For each={items}>{(n) => <div>Item {n}</div>}</For>
 </Stack>`}>
-          <Stack direction="row" wrap gap={2}><For each={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}>{(n) => <div class="stk__box">Item {n}</div>}</For></Stack>
+          <Stack direction="row" wrap gap={2} style={{ "max-width": "360px" }}><For each={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}>{(n) => <div class="stk__box">Item {n}</div>}</For></Stack>
         </Example>
       </Section>
 

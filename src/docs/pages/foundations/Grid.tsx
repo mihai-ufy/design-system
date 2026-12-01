@@ -36,7 +36,7 @@ export default function GridPage() {
           lang="css"
         >
           <div class="grid-demo grid-demo--cols">
-            <For each={Array.from({ length: 12 }, (_, i) => i + 1)}>{() => <div class="grid-demo__col" />}</For>
+            <For each={Array.from({ length: 12 }, (_, i) => i + 1)}>{(n) => <div class="grid-demo__col">{n}</div>}</For>
           </div>
         </Example>
       </Section>

@@ -22,7 +22,7 @@ const rich: MenuEntry[] = [
 const props: PropRow[] = [
   ["trigger", "JSX.Element", "-", "Content of the trigger button."],
   ["items", "MenuEntry[]", "-", "Items, separators and groups."],
-  ["placement", "string", '"bottom-start"', "Popover placement."],
+  ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | …', '"bottom-start"', "Panel placement; also right-start, left-start and the logical start-start / end-start."],
   ["disabled", "boolean", "false", "Disables the trigger."],
   ["triggerClass", "string", "-", "Replaces the default trigger styling."],
   ["aria-label", "string", "-", "Accessible name for icon-only triggers."],

@@ -25,7 +25,8 @@ const allTools: SubagentToolCall[] = [
 ];
 
 export default function SubagentPage() {
-  const [step, setStep] = createSignal(0);
+  // Start on a finished run so the demo is not empty; "Run again" replays it.
+  const [step, setStep] = createSignal(4);
   let timer: ReturnType<typeof setInterval> | undefined;
   onCleanup(() => clearInterval(timer));
   const run = () => {
@@ -58,7 +59,7 @@ export default function SubagentPage() {
   tools={[{ id: "1", name: "web_search", status: "completed", input: { query: "…" }, output: "12 results" }]}
 />`}
       >
-        <div class="sub__row"><Button size="sm" onClick={run}>{step() === 0 ? "Start run" : "Restart"}</Button></div>
+        <div class="sub__row"><Button size="sm" variant="secondary" onClick={run} disabled={step() > 0 && step() < 4}>Run again</Button></div>
         <Subagent name="researcher" status={status()} tools={tools()} defaultOpen
           task="Find out what changed in Solid 2.0 async handling."
           result={step() >= 4 ? "Solid 2.0 treats async as first-class: computations may return promises and Loading boundaries handle pending UI." : undefined}

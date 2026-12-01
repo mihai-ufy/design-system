@@ -1,4 +1,4 @@
-import { For } from "solid-js";
+import { For, Show } from "solid-js";
 import { NAV } from "./nav";
 import { href } from "./router";
 import { Button, Badge, Card, Switch, TextField, Avatar, AvatarGroup } from "../index";
@@ -7,19 +7,18 @@ import "./Home.css";
 const colors = ["primary", "success", "danger", "text", "text-muted", "border", "surface", "bg"];
 
 export function Home() {
-  const resources = NAV.find((s) => s.id === "resources")!;
-  const sections = NAV.filter((s) => s.id !== "resources");
   return (
     <div class="home">
       <section class="home-hero">
-        <Badge tone="neutral">v0.1 · SolidJS 2.0</Badge>
+        <Badge tone="neutral">v0.2 · SolidJS 2.0</Badge>
         <h1 class="home-hero__title">Build interfaces with a small, sharp design system.</h1>
         <p class="home-hero__lead">
           Design tokens and accessible components for SolidJS, a docs site, and a CLI that helps coding agents pick the right component.
         </p>
         <div class="home-hero__actions">
-          <a class="home-link" href={href("/getting-started/installation")}><Button>Get started</Button></a>
-          <a class="home-link" href={href("/components/button")}><Button variant="secondary">Browse components</Button></a>
+          {/* Links styled as buttons: a <button> nested in <a> is invalid interactive content. */}
+          <a class="home-link ds-btn ds-btn--primary ds-btn--md ds-btn--square" href={href("/getting-started/installation")}><span class="ds-btn__label">Get started</span></a>
+          <a class="home-link ds-btn ds-btn--secondary ds-btn--md ds-btn--square" href={href("/components/button")}><span class="ds-btn__label">Browse components</span></a>
         </div>
         <pre class="home-code"><code>npm run ds -- docs suggest "settings page with email field"</code></pre>
       </section>
@@ -59,7 +58,7 @@ export function Home() {
       </section>
 
       <section class="home-sections">
-        <For each={sections}>
+        <For each={NAV}>
           {(s) => (
             <Card title={s.title} interactive>
               <p class="home-muted">{s.items.length} pages</p>
@@ -68,16 +67,12 @@ export function Home() {
                   {(i) => <li><a href={href(i.path)}>{i.title}</a></li>}
                 </For>
               </ul>
-              <a class="home-more" href={href(s.items[0].path)}>View all {s.title.toLowerCase()} →</a>
+              <Show when={s.items.length > 5}>
+                <a class="home-more" href={href(s.items[5].path)}>{s.items.length - 5} more →</a>
+              </Show>
             </Card>
           )}
         </For>
-        <Card title={resources.title} interactive>
-          <p class="home-muted">{resources.items.length} pages</p>
-          <ul class="home-list">
-            <For each={resources.items}>{(i) => <li><a href={href(i.path)}>{i.title}</a></li>}</For>
-          </ul>
-        </Card>
       </section>
     </div>
   );

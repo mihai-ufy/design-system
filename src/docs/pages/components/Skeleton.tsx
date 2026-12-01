@@ -29,9 +29,9 @@ export default function SkeletonPage() {
       </Section>
 
       <Section title="Composition" description="Combine shapes to mirror the real content, such as an avatar with two lines of text.">
-        <Example code={`<div style={{ display: "flex", gap: "12px", width: "320px" }}>
+        <Example code={`<div style={{ display: "flex", "align-items": "center", gap: "12px", width: "320px" }}>
   <Skeleton shape="circle" width={44} />
-  <div style={{ flex: 1 }}>
+  <div style={{ flex: 1, display: "flex", "flex-direction": "column", gap: "8px" }}>
     <Skeleton width="60%" />
     <Skeleton width="90%" />
   </div>

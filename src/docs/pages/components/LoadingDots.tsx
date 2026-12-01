@@ -1,6 +1,8 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { LoadingDots } from "../../../components/LoadingDots";
+import { Button } from "../../../components/Button";
+import "./LoadingDots.css";
 
 const props: PropRow[] = [
   ["size", '"sm" | "md" | "lg"', '"md"', "3px, 4px or 6px dots."],
@@ -9,9 +11,9 @@ const props: PropRow[] = [
 
 export default function LoadingDotsPage() {
   return (
-    <PageShell title="LoadingDots" section="Components" description="A compact three-dot loading indicator for inline text and buttons, such as when something is being generated.">
-      <Example code={`<LoadingDots />`}>
-        <LoadingDots />
+    <PageShell title="Loading dots" section="Components" description="A compact three-dot loading indicator for inline text and buttons, such as when something is being generated.">
+      <Example code={`<span>Generating answer <LoadingDots /></span>`}>
+        <span>Generating answer <LoadingDots /></span>
       </Example>
 
       <Section title="Usage">
@@ -20,17 +22,17 @@ export default function LoadingDotsPage() {
 <span>Thinking <LoadingDots /></span>`} />
       </Section>
 
-      <Section title="Sizes">
-        <Example code={`<LoadingDots size="sm" />
+      <Section title="Sizes" description="Match the dot size to the text it sits next to.">
+        <Example class="ldots__sizes" code={`<LoadingDots size="sm" />
 <LoadingDots />
 <LoadingDots size="lg" />`}>
           <LoadingDots size="sm" /><LoadingDots /><LoadingDots size="lg" />
         </Example>
       </Section>
 
-      <Section title="Inline" description="Place it next to short text.">
-        <Example code={`<span>Thinking <LoadingDots /></span>`}>
-          <span>Thinking <LoadingDots /></span>
+      <Section title="In a button" description="Show it inside a disabled button while the action runs.">
+        <Example code={`<Button variant="secondary" disabled>Generating <LoadingDots label="Generating" /></Button>`}>
+          <Button variant="secondary" disabled>Generating <LoadingDots label="Generating" /></Button>
         </Example>
       </Section>
 

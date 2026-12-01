@@ -10,7 +10,7 @@ const props: PropRow[] = [
   ["usage", "{ input, output, reasoning, cached }", "-", "Optional per-category token counts shown as rows."],
   ["pricing", "{ input, output }", "-", "USD per million tokens; adds a total cost row."],
   ["modelId", "string", "-", "Model name shown in the footer."],
-  ["placement", "Popover placement", '"bottom-start"', "Where the panel opens."],
+  ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end"', '"bottom-start"', "Where the panel opens (AiContext only)."],
 ];
 
 export default function AiContextPage() {
@@ -41,14 +41,14 @@ export default function AiContextPage() {
 <AiContext usedTokens={42_000} maxTokens={200_000} />`} />
       </Section>
 
-      <Section title="Inline content" description="AiContextContent renders the panel without the popover trigger.">
+      <Section title="Inline content" description={<><code>AiContextContent</code> renders the panel without the popover trigger.</>}>
         <Example code={`<AiContextContent
   usedTokens={185_000}
   maxTokens={200_000}
   usage={{ input: 140_000, output: 45_000 }}
-  modelId="near limit"
+  modelId="claude-sonnet-5-5"
 />`}>
-          <AiContextContent usedTokens={185_000} maxTokens={max} usage={{ input: 140_000, output: 45_000 }} modelId="near limit" />
+          <AiContextContent usedTokens={185_000} maxTokens={max} usage={{ input: 140_000, output: 45_000 }} modelId="claude-sonnet-5-5" />
         </Example>
       </Section>
 
@@ -67,7 +67,7 @@ export default function AiContextPage() {
         </ul>
       </Section>
 
-      <Section title="API reference">
+      <Section title="API reference" description={<><code>AiContextContent</code> takes the same props except <code>placement</code>.</>}>
         <PropsTable rows={props} />
       </Section>
     </PageShell>

@@ -59,7 +59,7 @@ export default function QuestionnairePage() {
 <Questionnaire items={items} onSubmit={(answers) => reply(answers)} />`} />
       </Section>
 
-      <Section title="Single question" description="One item renders without step navigation.">
+      <Section title="Single question" description="With one item the progress bar and Previous button are hidden.">
         <Example align="stretch" class="qst__demo" code={`<Questionnaire items={[items[0]]} />`}>
           <Questionnaire items={[items[0]]} />
         </Example>

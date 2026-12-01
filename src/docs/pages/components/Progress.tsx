@@ -15,7 +15,7 @@ export default function ProgressPage() {
   return (
     <PageShell title="Progress" section="Components" description="Shows how far a task with a known length has advanced.">
       <Example layout="column" align="stretch" code={`<Progress value={60} label="Upload" />`}>
-        <Progress value={60} label="Upload" />
+        <div style={{ width: "100%", "max-width": "400px", margin: "0 auto", display: "flex", "flex-direction": "column", gap: "var(--ds-space-4)" }}><Progress value={60} label="Upload" /></div>
       </Example>
 
       <Section title="Usage">
@@ -25,18 +25,20 @@ export default function ProgressPage() {
       </Section>
 
       <Section title="Sizes and tones" description="Use success and danger tones for outcomes, and a larger size for emphasis.">
-        <Example layout="column" align="stretch" code={`<Progress size="sm" value={30} />
+        <Example layout="column" align="stretch" code={`<Progress size="sm" value={30} showValue />
 <Progress value={70} tone="success" showValue />
 <Progress size="lg" value={90} tone="danger" showValue />`}>
-          <Progress size="sm" value={30} />
-          <Progress value={70} tone="success" showValue />
-          <Progress size="lg" value={90} tone="danger" showValue />
+          <div style={{ width: "100%", "max-width": "400px", margin: "0 auto", display: "flex", "flex-direction": "column", gap: "var(--ds-space-4)" }}>
+            <Progress size="sm" value={30} showValue />
+            <Progress value={70} tone="success" showValue />
+            <Progress size="lg" value={90} tone="danger" showValue />
+          </div>
         </Example>
       </Section>
 
-      <Section title="Indeterminate" description="Omit value when the length of the task is unknown.">
-        <Example layout="column" align="stretch" code={`<Progress />`}>
-          <Progress />
+      <Section title="Indeterminate" description={<>Omit <code>value</code> when the length of the task is unknown.</>}>
+        <Example layout="column" align="stretch" code={`<Progress label="Loading" />`}>
+          <div style={{ width: "100%", "max-width": "400px", margin: "0 auto", display: "flex", "flex-direction": "column", gap: "var(--ds-space-4)" }}><Progress label="Loading" /></div>
         </Example>
       </Section>
 
@@ -49,8 +51,8 @@ export default function ProgressPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Renders <code>role="progressbar"</code> with aria-valuemin, aria-valuemax and aria-valuenow.</li>
-          <li>aria-valuenow is omitted when indeterminate.</li>
+          <li>Renders <code>role="progressbar"</code> with <code>aria-valuemin</code>, <code>aria-valuemax</code> and <code>aria-valuenow</code>.</li>
+          <li><code>aria-valuenow</code> is omitted when indeterminate.</li>
           <li>Reduced motion slows the indeterminate animation.</li>
         </ul>
       </Section>

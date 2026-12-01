@@ -1,11 +1,13 @@
-.ds-subagent { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font); overflow: hidden; }
+.ds-subagent { container-type: inline-size; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font); overflow: hidden; }
 .ds-subagent__trigger { display: flex; align-items: center; gap: var(--ds-space-3); width: 100%; padding: var(--ds-space-3) var(--ds-space-4);
   background: none; border: 0; color: inherit; font: inherit; font-size: var(--ds-text-sm); cursor: pointer; text-align: start; }
 .ds-subagent__trigger:hover { background: var(--ds-bg-alt); }
 .ds-subagent__trigger:focus-visible, .ds-subagent__tool-trigger:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: -1px; box-shadow: var(--ds-ring); }
 .ds-subagent__icon { display: inline-flex; color: var(--ds-text-muted); }
-.ds-subagent__name { font-weight: var(--ds-weight-medium); }
-.ds-subagent__meta { margin-inline-start: auto; color: var(--ds-text-muted); font-size: var(--ds-text-xs); }
+.ds-subagent__icon, .ds-subagent .ds-badge { flex: none; }
+.ds-subagent__name { min-width: 0; font-weight: var(--ds-weight-medium); overflow-wrap: anywhere; }
+.ds-subagent__meta { margin-inline-start: auto; color: var(--ds-text-muted); font-size: var(--ds-text-xs); white-space: nowrap; }
+.ds-subagent__meta:empty { display: none; }
 .ds-subagent__chevron { color: var(--ds-text-muted); transition: transform .15s; flex: none; }
 [data-expanded] > .ds-subagent__trigger > .ds-subagent__chevron,
 [data-expanded] > .ds-subagent__tool-trigger > .ds-subagent__chevron { transform: rotate(180deg); }
@@ -25,3 +27,10 @@
   background: var(--ds-surface); border: 1px solid var(--ds-border); font-family: var(--ds-font-mono); font-size: var(--ds-text-xs); white-space: pre-wrap; }
 .ds-subagent__pre--error { color: var(--ds-danger, var(--ds-text)); }
 .ds-subagent__error { padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-md); border: 1px solid var(--ds-danger, var(--ds-border)); font-size: var(--ds-text-sm); }
+/* Narrow cards: the tool count and duration move to a second line under the name. */
+@container (max-width: 420px) {
+  .ds-subagent__trigger { flex-wrap: wrap; row-gap: 2px; }
+  .ds-subagent__trigger > .ds-subagent__chevron { margin-inline-start: auto; }
+  .ds-subagent__meta { order: 1; flex-basis: 100%; margin-inline-start: calc(16px + var(--ds-space-3)); }
+  .ds-subagent__meta:empty { display: none; }
+}

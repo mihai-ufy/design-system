@@ -5,7 +5,7 @@ import { TextField } from "../../../components/TextField";
 import "./TextField.css";
 
 const props: PropRow[] = [
-  ["label", "string", "required", "Visible label, linked to the input."],
+  ["label", "string", "-", "Visible label, linked to the input. Required unless you pass aria-label or aria-labelledby."],
   ["hint", "string", "-", "Helper text shown below the field."],
   ["error", "string", "-", "Error message; marks the field invalid and replaces the hint."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Control height and font size."],
@@ -15,11 +15,15 @@ const props: PropRow[] = [
   ["...input attrs", "InputHTMLAttributes", "-", "type, value, placeholder, onInput, etc. are passed to the input."],
 ];
 
+const SearchIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+);
+
 export default function TextFieldPage() {
   const [value, setValue] = createSignal("");
   return (
     <PageShell title="Text field" section="Components" description="Lets people enter and edit a single line of text. Every field has a visible label.">
-      <Example code={`const [value, setValue] = createSignal("");
+      <Example class="tf__hero" code={`const [value, setValue] = createSignal("");
 
 <TextField label="Name" placeholder="Ada Lovelace" value={value()}
   onInput={(e) => setValue(e.currentTarget.value)}
@@ -45,10 +49,10 @@ export default function TextFieldPage() {
 
       <Section title="Prefix and suffix" description="Add context such as a protocol, unit or icon around the input.">
         <Example class="tf__demo" align="stretch" code={`<TextField label="Website" prefix="https://" suffix=".com" placeholder="example" />
-<TextField label="Search" prefix="🔍" placeholder="Search…" type="search" />
+<TextField label="Search" prefix={<SearchIcon />} placeholder="Search…" type="search" />
 <TextField label="Price" prefix="$" suffix="USD" placeholder="0.00" inputmode="decimal" />`}>
           <TextField label="Website" prefix="https://" suffix=".com" placeholder="example" />
-          <TextField label="Search" prefix="🔍" placeholder="Search…" type="search" />
+          <TextField label="Search" prefix={<SearchIcon />} placeholder="Search…" type="search" />
           <TextField label="Price" prefix="$" suffix="USD" placeholder="0.00" inputmode="decimal" />
         </Example>
       </Section>
@@ -56,10 +60,10 @@ export default function TextFieldPage() {
       <Section title="States" description="Hint, error and disabled.">
         <Example class="tf__demo" align="stretch" code={`<TextField label="With hint" hint="We never share your email." type="email" />
 <TextField label="Error" error="Enter a valid email." value="nope" type="email" />
-<TextField label="Disabled" disabled value="Read only value" />`}>
+<TextField label="Disabled" disabled value="acme-prod" />`}>
           <TextField label="With hint" hint="We never share your email." type="email" />
           <TextField label="Error" error="Enter a valid email." value="nope" type="email" />
-          <TextField label="Disabled" disabled value="Read only value" />
+          <TextField label="Disabled" disabled value="acme-prod" />
         </Example>
       </Section>
 

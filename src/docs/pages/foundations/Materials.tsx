@@ -44,7 +44,7 @@ export default function MaterialsPage() {
       </Section>
 
       <Section title="Tokens">
-        <DocTable columns={["Token", "Radius", "Use for"]}>
+        <DocTable wrap columns={["Token", "Radius", "Use for"]}>
           <For each={materials}>
             {(m) => (
               <tr>

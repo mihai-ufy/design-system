@@ -10,7 +10,7 @@ const tokens = [
   ["--ds-radius-panel", "8px", "Metadata cards, dropdowns, panels"],
   ["--ds-radius-lg", "12px", "Kit preview cards, search bar, featured sections"],
   ["--ds-radius-xl", "16px", "Large panels and hero surfaces"],
-  ["--ds-radius-full", "999px", "Chips, avatars, status dots, switches"],
+  ["--ds-radius-full", "9999px", "Chips, avatars, status dots, switches"],
 ];
 
 export default function RadiusPage() {

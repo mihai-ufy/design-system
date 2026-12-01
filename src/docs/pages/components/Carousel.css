@@ -1,5 +1,5 @@
 .car__demo { padding-block: var(--ds-space-6); }
-.car__wrap { width: 100%; max-width: 480px; padding-inline: 56px; }
+.car__wrap { box-sizing: border-box; width: 100%; max-width: 480px; padding-inline: 56px; }
 .car__wrap--v { max-width: 240px; }
 .car__wrap--v .ds-carousel__viewport { height: 160px; }
 .car__slide { display: flex; align-items: center; justify-content: center; height: 140px; margin-inline: var(--ds-space-2);

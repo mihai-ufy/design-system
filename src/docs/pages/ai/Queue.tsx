@@ -52,7 +52,7 @@ export default function QueuePage() {
 <Queue items={[{ id: "1", title: "Write docs" }, { id: "2", title: "Ship", completed: true }]} />`} />
       </Section>
 
-      <Section title="Empty" description="Pass empty to say what is missing.">
+      <Section title="Empty" description={<>Pass <code>empty</code> to say what is missing.</>}>
         <Example align="stretch" code={`<Queue items={[]} empty="No tasks yet." />`}>
           <Queue items={[]} empty="No tasks yet." />
         </Example>

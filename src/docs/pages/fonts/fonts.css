@@ -1,19 +1,25 @@
 .docs-main:has(.fp) { max-width: 1120px; }
 .fp__top { display: flex; justify-content: space-between; align-items: center; gap: var(--ds-space-4); margin-bottom: var(--ds-space-6); flex-wrap: wrap; }
 .fp__get { text-decoration: none; }
+/* Tabs here only switch pages/views; their (empty) panels would add a blank padded row. */
+.fp :is(.fp__top, .fp__inspectorSide) .ds-tabs__panels { display: none; }
+/* Specimens are type samples, not prose: draw them in the full text colour. */
+.fp :is(.fp__heroText, .fp__aa, .fp__story blockquote, .fp__big, .fp__glyphs, .fp__play, .fp__weightSample) { color: var(--ds-text); }
 
 .fp__hero { position: relative; }
-.fp__heroBox { position: relative; padding: 0.1em 0 0.12em; overflow: hidden; font-size: clamp(5rem, 17vw, 14rem); }
+.fp__heroBox { position: relative; padding: 0 0 0.08em; overflow: hidden; font-size: clamp(5rem, 17vw, 14rem); }
 .fp__baseline { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
-.fp__heroText { font-size: 1em; line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; position: relative; }
+.fp__heroText { font-size: 1em; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; position: relative; }
 .fp__guide { position: absolute; inset-inline: 0; border-top: 1px solid var(--ds-border); pointer-events: none; }
 .fp__guideTag { position: absolute; inset-inline-end: 0; top: -9px; padding: 1px 6px; font: 11px var(--ds-font-mono); background: var(--ds-text); color: var(--ds-bg, #fff); }
 .fp__guide--sm { height: 0; }
-.fp__heroTools { display: flex; gap: var(--ds-space-4); align-items: flex-end; margin-top: var(--ds-space-4); }
+.fp__heroTools { display: flex; gap: var(--ds-space-3); align-items: flex-end; margin-top: var(--ds-space-4); }
+.fp__heroTools .ds-select { width: min(100%, 260px); }
+.fp__heroTools .ds-toggle { height: 36px; }
 
-.fp__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--ds-space-4); margin-top: var(--ds-space-6); }
+.fp__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--ds-space-4); }
 .fp__stat { display: flex; flex-direction: column; gap: var(--ds-space-1); padding: var(--ds-space-4); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
-.fp__stat strong { font-size: 2rem; line-height: 1.1; font-weight: 500; overflow-wrap: break-word; }
+.fp__stat strong { color: var(--ds-text); font-size: clamp(1.375rem, 1rem + 1vw, 1.75rem); line-height: 1.1; font-weight: 500; overflow-wrap: break-word; }
 .fp__stat span { color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
 
 .fp__family { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--ds-space-4); }
@@ -23,7 +29,7 @@
 .fp__pick:focus-visible { outline: none; }
 .fp__by { color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
 .fp .fp__aa { display: block; }
-.fp__familyLink .ds-card { height: 100%; display: flex; flex-direction: column; gap: var(--ds-space-1); }
+.fp__familyLink .ds-card { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; gap: var(--ds-space-1); }
 .fp__familyLink span:not(.fp__aa) { color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
 .fp__aa { font-size: 4rem; line-height: 1.1; }
 
@@ -45,6 +51,7 @@
 .fp__glyph:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: -2px; }
 
 .fp__controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--ds-space-4); align-items: end; margin-bottom: var(--ds-space-4); }
+.fp__controls .ds-toggle { justify-self: start; height: 36px; }
 .fp__play { min-height: 8rem; margin-bottom: var(--ds-space-4); line-height: 1.15; overflow-wrap: anywhere; white-space: pre-wrap; }
 
 .fp__weights { border-top: 1px solid var(--ds-border); }
@@ -53,4 +60,5 @@
 .fp__weightSample { font-size: 2.25rem; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .fp__weightRow { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-1); } .fp__weightSample { font-size: 1.75rem; } }
 .fp .ds-collapse-group { margin-top: var(--ds-space-4); }
-.fp__hint { margin-top: var(--ds-space-6); font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
+.fp .ds-collapse__header { margin: 0; }
+.fp .fp__hint { margin-top: var(--ds-space-6); font-size: var(--ds-text-sm); color: var(--ds-text-muted); }

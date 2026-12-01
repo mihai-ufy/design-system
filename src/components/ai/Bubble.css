@@ -13,10 +13,11 @@
 .ds-bubble__content--interactive { cursor: pointer; transition: filter var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-bubble__content--interactive:hover { filter: brightness(0.96); }
 .ds-bubble__content--interactive:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
-.ds-bubble__reactions { position: absolute; display: flex; align-items: center; font-size: var(--ds-text-sm); }
-.ds-bubble__reactions > * + * { margin-inline-start: calc(var(--ds-space-1) * -1); }
+.ds-bubble__reactions { position: absolute; display: flex; align-items: center; gap: 2px; padding: 0 var(--ds-space-1); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-surface); box-shadow: var(--ds-shadow-sm, none); font-size: var(--ds-text-sm); line-height: 1.6; }
 .ds-bubble__reactions--bottom { top: 100%; margin-top: calc(var(--ds-space-2) * -1); }
 .ds-bubble__reactions--top { bottom: 100%; margin-bottom: calc(var(--ds-space-2) * -1); }
+.ds-bubble:has(> .ds-bubble__reactions--bottom) { margin-bottom: var(--ds-space-3); }
+.ds-bubble:has(> .ds-bubble__reactions--top) { margin-top: var(--ds-space-3); }
 .ds-bubble__reactions--end { inset-inline-end: var(--ds-space-2); }
 .ds-bubble__reactions--start { inset-inline-start: var(--ds-space-2); }
 .ds-bubble-group { display: flex; flex-direction: column; gap: var(--ds-space-1); width: 100%; }

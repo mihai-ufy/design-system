@@ -1,1 +1,2 @@
 .tap__demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: start; gap: var(--ds-space-4); }
+.tap__hero > * { width: min(100%, 400px); }

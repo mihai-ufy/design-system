@@ -2,6 +2,7 @@
 .ds-tabs[data-orientation="vertical"] { flex-direction: row; }
 .ds-tabs__list { position: relative; display: flex; gap: var(--ds-space-1); }
 .ds-tabs[data-orientation="vertical"] .ds-tabs__list { flex-direction: column; }
+.ds-tabs[data-orientation="vertical"] .ds-tabs__trigger { text-align: start; }
 .ds-tabs__trigger { appearance: none; background: none; border: 0; font: inherit; cursor: pointer; white-space: nowrap;
   color: var(--ds-text-secondary); font-weight: var(--ds-weight-medium); padding: var(--ds-space-2) var(--ds-space-3);
   transition: color var(--ds-duration-fast) var(--ds-ease-standard), background var(--ds-duration-fast) var(--ds-ease-standard); }

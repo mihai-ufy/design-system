@@ -1,15 +1,18 @@
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { InlineCitation, InlineCitationText, InlineCitationCard, type CitationSource } from "../../../components/ai/InlineCitation";
 import "./InlineCitation.css";
 
-const props: PropRow[] = [
+const cardProps: PropRow[] = [
+  ["sources", "CitationSource[]", "-", "Sources: { title, url, description?, meta? }. The badge shows the first host plus +N."],
+  ["openDelay", "number", "150", "Hover delay in ms before the card opens."],
+  ["children", "JSX.Element", "-", "Replaces the default source carousel."],
+];
+
+const partRows: PropRow[] = [
   ["InlineCitation", "span props", "-", "Inline wrapper around the cited text and its card."],
   ["InlineCitationText", "span props", "-", "Highlights the cited phrase."],
-  ["InlineCitationCard.sources", "CitationSource[]", "-", "Sources: title, url, description?, meta?. Badge shows first host plus +N."],
-  ["InlineCitationCard.openDelay", "number", "150", "Hover delay in ms before the card opens."],
-  ["InlineCitationCard.children", "JSX.Element", "-", "Replaces the default source carousel."],
-  ["InlineCitationSource", "CitationSource", "-", "Standalone source block (title, URL, description)."],
+  ["InlineCitationSource", "CitationSource", "-", "Standalone source block (title, URL, description), e.g. for custom card children."],
 ];
 
 const mdn: CitationSource = { title: "Using the Fetch API", url: "https://developer.mozilla.org/docs/Web/API/Fetch_API/Using_Fetch", description: "Fetch provides a JavaScript interface for accessing and manipulating parts of the HTTP pipeline, such as requests and responses.", meta: "MDN Web Docs" };
@@ -38,11 +41,17 @@ export default function InlineCitationPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { InlineCitation, InlineCitationText, InlineCitationCard } from "design-system";
+        <Code code={`import {
+  InlineCitation,
+  InlineCitationText,
+  InlineCitationCard,
+} from "design-system";
 
 <InlineCitation>
   <InlineCitationText>Responses expose a readable body stream</InlineCitationText>
-  <InlineCitationCard sources={[{ title: "Using the Fetch API", url: "https://…" }]} />
+  <InlineCitationCard
+    sources={[{ title: "Using the Fetch API", url: "https://…" }]}
+  />
 </InlineCitation>`} />
       </Section>
 
@@ -73,7 +82,8 @@ export default function InlineCitationPage() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="InlineCitationCard"><PropsTable rows={cardProps} /></SubSection>
+        <SubSection title="Other parts"><PropsTable rows={partRows} /></SubSection>
       </Section>
     </PageShell>
   );

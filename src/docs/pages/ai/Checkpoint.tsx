@@ -1,17 +1,29 @@
 import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Button } from "../../../components/Button";
 import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "../../../components/ai/Checkpoint";
 import "./Checkpoint.css";
 
-const props: PropRow[] = [
-  ["Checkpoint · active", "boolean", "false", "Highlights the checkpoint as the currently restored point."],
-  ["Checkpoint · children", "JSX.Element", "-", "Icon, label and trigger parts, followed automatically by a rule."],
-  ["CheckpointIcon · children", "JSX.Element", "bookmark", "Custom icon replacing the default bookmark."],
-  ["CheckpointLabel · children", "JSX.Element", "-", "Small muted text, e.g. a timestamp."],
-  ["CheckpointTrigger · tooltip", "JSX.Element", "-", "Tooltip content shown on hover and focus."],
-  ["CheckpointTrigger · onClick", "(e) => void", "-", "Called to restore. Accepts all Button props (variant, size, disabled...)."],
+const checkpointProps: PropRow[] = [
+  ["active", "boolean", "false", "Highlights the checkpoint as the currently restored point."],
+  ["children", "JSX.Element", "-", "Icon, label and trigger parts, followed automatically by a rule."],
+  ["class", "string", "-", "Extra class names. Other div attributes are forwarded."],
+];
+
+const iconProps: PropRow[] = [
+  ["children", "JSX.Element", "bookmark icon", "Custom icon replacing the default bookmark."],
+];
+
+const labelProps: PropRow[] = [
+  ["children", "JSX.Element", "-", "Small muted text, e.g. a timestamp."],
+];
+
+const triggerProps: PropRow[] = [
+  ["tooltip", "JSX.Element", "-", "Tooltip content shown on hover and focus."],
+  ["onClick", "(e: MouseEvent) => void", "-", "Called to restore. All Button props are accepted (variant, size, disabled...)."],
+  ["variant", "ButtonProps[\"variant\"]", '"ghost"', "Button variant."],
+  ["size", "ButtonProps[\"size\"]", '"sm"', "Button size."],
 ];
 
 interface Msg { id: number; role: "user" | "ai"; text: string; checkpoint?: string }
@@ -68,12 +80,19 @@ export default function CheckpointPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "design-system";
+        <Code code={`import {
+  Checkpoint,
+  CheckpointIcon,
+  CheckpointLabel,
+  CheckpointTrigger,
+} from "design-system";
 
 <Checkpoint>
   <CheckpointIcon />
   <CheckpointLabel>10:02</CheckpointLabel>
-  <CheckpointTrigger tooltip="Restore checkpoint" onClick={restore}>Restore</CheckpointTrigger>
+  <CheckpointTrigger tooltip="Restore checkpoint" onClick={restore}>
+    Restore
+  </CheckpointTrigger>
 </Checkpoint>`} />
       </Section>
 
@@ -86,14 +105,17 @@ export default function CheckpointPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>The checkpoint is a horizontal <code>separator</code>; the trigger is a real button reachable by Tab.</li>
+          <li>The rule is decorative (<code>aria-hidden</code>); the trigger is a real button reachable by Tab.</li>
           <li>Give each trigger a specific <code>aria-label</code> so it is distinguishable in a list.</li>
           <li>The tooltip appears on focus as well as hover.</li>
         </ul>
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="Checkpoint"><PropsTable rows={checkpointProps} /></SubSection>
+        <SubSection title="CheckpointIcon"><PropsTable rows={iconProps} /></SubSection>
+        <SubSection title="CheckpointLabel"><PropsTable rows={labelProps} /></SubSection>
+        <SubSection title="CheckpointTrigger"><PropsTable rows={triggerProps} /></SubSection>
       </Section>
     </PageShell>
   );

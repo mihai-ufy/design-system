@@ -1,4 +1,3 @@
-.lbl__demo { align-items: stretch; }
-.lbl__demo > * { width: 100%; max-width: 320px; margin-inline: auto; }
-.lbl__demo input[type="text"] { padding: var(--ds-space-2); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);
-  background: var(--ds-surface); color: var(--ds-text); }
+.lbl__demo { gap: var(--ds-space-2); }
+.lbl__demo > * { box-sizing: border-box; width: 100%; max-width: 320px; }
+.lbl__demo .ds-input:disabled { opacity: 0.5; cursor: not-allowed; }

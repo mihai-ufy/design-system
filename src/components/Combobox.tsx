@@ -68,60 +68,62 @@ export function ComboboxBase(props: ComboboxBaseProps) {
   return (
     <div class={["ds-field ds-combobox", props.class]} style={props.style}>
       <label class="ds-field__label" for={id}>{props.label}</label>
-      <div class={`ds-combobox__control${props.error ? " ds-combobox__control--invalid" : ""}${props.disabled ? " ds-combobox__control--disabled" : ""}`}>
-        <Show when={props.multiple}>
-          <For each={props.selected}>{(v) => (
-            <span class="ds-combobox__chip">
-              {labelOf(v)}
-              <button type="button" class="ds-combobox__chip-remove" tabindex="-1" disabled={props.disabled}
-                aria-label={`Remove ${labelOf(v)}`} onClick={() => props.onSelect(v)}>×</button>
-            </span>
-          )}</For>
-        </Show>
-        <input
-          id={id}
-          class="ds-combobox__input"
-          role="combobox"
-          autocomplete="off"
-          aria-autocomplete="list"
-          aria-expanded={open() ? "true" : "false"}
-          aria-controls={`${id}-list`}
-          aria-activedescendant={open() && shown()[active()] ? `${id}-opt-${shown()[active()].value}` : undefined}
-          aria-invalid={props.error ? "true" : undefined}
-          aria-describedby={props.error || props.hint ? `${id}-desc` : undefined}
-          placeholder={props.selected.length && props.multiple ? undefined : props.placeholder}
-          disabled={props.disabled}
-          value={text()}
-          onInput={(e) => { setQuery(e.currentTarget.value); setTyping(true); setOpen(true); setActive(0); }}
-          onFocus={() => setOpen(true)}
-          onClick={() => setOpen(true)}
-          onBlur={close}
-          onKeyDown={onKeyDown}
-        />
-        <Show when={props.name}>
-          <For each={props.selected}>{(v) => <input type="hidden" name={props.name} value={v} />}</For>
+      <div class="ds-combobox__anchor">
+        <div class={`ds-combobox__control${props.error ? " ds-combobox__control--invalid" : ""}${props.disabled ? " ds-combobox__control--disabled" : ""}`}>
+          <Show when={props.multiple}>
+            <For each={props.selected}>{(v) => (
+              <span class="ds-combobox__chip">
+                {labelOf(v)}
+                <button type="button" class="ds-combobox__chip-remove" tabindex="-1" disabled={props.disabled}
+                  aria-label={`Remove ${labelOf(v)}`} onClick={() => props.onSelect(v)}>×</button>
+              </span>
+            )}</For>
+          </Show>
+          <input
+            id={id}
+            class="ds-combobox__input"
+            role="combobox"
+            autocomplete="off"
+            aria-autocomplete="list"
+            aria-expanded={open() ? "true" : "false"}
+            aria-controls={`${id}-list`}
+            aria-activedescendant={open() && shown()[active()] ? `${id}-opt-${shown()[active()].value}` : undefined}
+            aria-invalid={props.error ? "true" : undefined}
+            aria-describedby={props.error || props.hint ? `${id}-desc` : undefined}
+            placeholder={props.selected.length && props.multiple ? undefined : props.placeholder}
+            disabled={props.disabled}
+            value={text()}
+            onInput={(e) => { setQuery(e.currentTarget.value); setTyping(true); setOpen(true); setActive(0); }}
+            onFocus={() => setOpen(true)}
+            onClick={() => setOpen(true)}
+            onBlur={close}
+            onKeyDown={onKeyDown}
+          />
+          <Show when={props.name}>
+            <For each={props.selected}>{(v) => <input type="hidden" name={props.name} value={v} />}</For>
+          </Show>
+        </div>
+        <Show when={open()}>
+          <ul id={`${id}-list`} role="listbox" aria-multiselectable={props.multiple ? "true" : undefined} aria-label={props.label} class="ds-combobox__list">
+            <For each={shown()} fallback={<li class="ds-combobox__empty">No results</li>}>{(o) => (
+              <li
+                id={`${id}-opt-${o.value}`}
+                role="option"
+                class="ds-combobox__option"
+                aria-selected={props.selected.includes(o.value) ? "true" : "false"}
+                aria-disabled={o.disabled ? "true" : undefined}
+                data-active={shown()[active()] === o ? "" : undefined}
+                onMouseDown={(e) => e.preventDefault()}
+                onMouseMove={() => setActive(shown().indexOf(o))}
+                onClick={() => pick(o)}
+              >
+                {o.label}
+                <Show when={props.selected.includes(o.value)}><span class="ds-combobox__check" aria-hidden="true">✓</span></Show>
+              </li>
+            )}</For>
+          </ul>
         </Show>
       </div>
-      <Show when={open()}>
-        <ul id={`${id}-list`} role="listbox" aria-multiselectable={props.multiple ? "true" : undefined} aria-label={props.label} class="ds-combobox__list">
-          <For each={shown()} fallback={<li class="ds-combobox__empty">No results</li>}>{(o) => (
-            <li
-              id={`${id}-opt-${o.value}`}
-              role="option"
-              class="ds-combobox__option"
-              aria-selected={props.selected.includes(o.value) ? "true" : "false"}
-              aria-disabled={o.disabled ? "true" : undefined}
-              data-active={shown()[active()] === o ? "" : undefined}
-              onMouseDown={(e) => e.preventDefault()}
-              onMouseMove={() => setActive(shown().indexOf(o))}
-              onClick={() => pick(o)}
-            >
-              {o.label}
-              <Show when={props.selected.includes(o.value)}><span class="ds-combobox__check" aria-hidden="true">✓</span></Show>
-            </li>
-          )}</For>
-        </ul>
-      </Show>
       <Show when={props.error || props.hint}>
         <span id={`${id}-desc`} class={props.error ? "ds-field__error" : "ds-field__hint"}>{props.error ?? props.hint}</span>
       </Show>

@@ -7,7 +7,7 @@ import { Badge } from "../../../components/Badge";
 import "./Task.css";
 
 const props: PropRow[] = [
-  ["Task: open / defaultOpen", "boolean", "defaultOpen = true", "Controlled or initial expanded state."],
+  ["Task: open / defaultOpen", "boolean", "true", "Controlled or initial expanded state (defaultOpen is true)."],
   ["Task: onOpenChange", "(open: boolean) => void", "-", "Called when the user toggles the task."],
   ["TaskTrigger: title", "JSX.Element", "-", "Heading of the task."],
   ["TaskTrigger: status", '"pending" | "running" | "done" | "error"', '"pending"', "Leading icon; running shows a spinner."],
@@ -45,7 +45,7 @@ function Live() {
   return (
     <>
       <div class="tsk__row">
-        <Button size="sm" onClick={run}>{n() === 0 && !active() ? "Start task" : "Restart"}</Button>
+        <Button size="sm" variant="secondary" onClick={run}>{n() === 0 && !active() ? "Start task" : "Restart"}</Button>
         <Badge tone={overall() === "done" ? "success" : overall() === "running" ? "info" : "neutral"}>{overall()}</Badge>
       </div>
       <Task>

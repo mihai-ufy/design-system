@@ -13,27 +13,30 @@ const users = Array.from({ length: 57 }, (_, i) => ({
 
 const props: PropRow[] = [
   ["count", "number", "-", "Total number of rows across all pages."],
-  ["page / defaultPage", "number", "1", "Current page, 1-based (controlled / initial)."],
+  ["page", "number", "-", "Current page, 1-based (controlled)."],
+  ["defaultPage", "number", "1", "Initial page when uncontrolled."],
   ["onPageChange", "(page: number) => void", "-", "Called when the page changes."],
-  ["pageSize / defaultPageSize", "number", "first option", "Rows per page (controlled / initial)."],
+  ["pageSize", "number", "-", "Rows per page (controlled)."],
+  ["defaultPageSize", "number", "pageSizeOptions[0]", "Initial rows per page when uncontrolled."],
   ["onPageSizeChange", "(size: number) => void", "-", "Called when rows per page changes. The page moves so the first visible row stays on screen."],
   ["pageSizeOptions", "number[]", "[10, 20, 30, 40, 50]", "Choices for the \"Rows per page\" select; [] hides it."],
   ["children", "JSX.Element", '"Showing a–b of n"', "Start-side summary, e.g. a selection count."],
-  ["class", "string", "-", "Extra class names."],
+  ["class", "string", "-", "Extra class names; other div attributes are passed through."],
 ];
 
 export default function TablePaginationPage() {
   const [page, setPage] = createSignal(1);
-  const [size, setSize] = createSignal(10);
+  const [size, setSize] = createSignal(5);
   const rows = () => users.slice((page() - 1) * size(), page() * size());
   return (
     <PageShell title="Table pagination" section="Components" description="The footer for a paged table: rows per page, current page and first/previous/next/last buttons.">
       <Example align="stretch" padding="sm" code={`const [page, setPage] = createSignal(1);
-const [size, setSize] = createSignal(10);
+const [size, setSize] = createSignal(5);
+const rows = () => users.slice((page() - 1) * size(), page() * size());
 
 <Table aria-label="Users" size="sm">…</Table>
 <TablePagination count={users.length} page={page()} onPageChange={setPage}
-  pageSize={size()} onPageSizeChange={setSize} />`}>
+  pageSize={size()} onPageSizeChange={setSize} pageSizeOptions={[5, 10, 20]} />`}>
         <div class="tbl__stack">
           <Table aria-label="Users" size="sm">
             <TableHead>
@@ -53,7 +56,7 @@ const [size, setSize] = createSignal(10);
               )}</For>
             </TableBody>
           </Table>
-          <TablePagination count={users.length} page={page()} onPageChange={setPage} pageSize={size()} onPageSizeChange={setSize} />
+          <TablePagination count={users.length} page={page()} onPageChange={setPage} pageSize={size()} onPageSizeChange={setSize} pageSizeOptions={[5, 10, 20]} />
         </div>
       </Example>
 
@@ -71,7 +74,7 @@ const [size, setSize] = createSignal(10);
         </Example>
       </Section>
 
-      <Section title="Without rows-per-page" description="Pass an empty pageSizeOptions to hide the select.">
+      <Section title="Without rows-per-page" description={<>Pass an empty <code>pageSizeOptions</code> to hide the select.</>}>
         <Example align="stretch" code={`<TablePagination count={48} defaultPageSize={8} defaultPage={3} pageSizeOptions={[]} />`}>
           <TablePagination count={48} defaultPageSize={8} defaultPage={3} pageSizeOptions={[]} />
         </Example>

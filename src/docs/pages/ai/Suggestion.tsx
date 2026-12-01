@@ -1,6 +1,6 @@
 import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Suggestions, Suggestion } from "../../../components/ai/Suggestion";
 import "./Suggestion.css";
 
@@ -14,13 +14,24 @@ const sample = [
   "What is the difference between SQL and NoSQL?",
 ];
 
-const props: PropRow[] = [
-  ["Suggestions › label", "string", '"Suggestions"', "Accessible name of the group."],
-  ["Suggestion › suggestion", "string", "-", "Prompt text; shown as the label when no children are given."],
-  ["Suggestion › onSuggestionClick", "(s: string) => void", "-", "Called with the prompt on click."],
-  ["Suggestion › variant", '"secondary" | "primary" | "ghost"', '"secondary"', "Button style."],
-  ["Suggestion › size", '"sm" | "md"', '"sm"', "Button size."],
-  ["SuggestionList › items", "string[]", "-", "Shortcut rendering a Suggestions row from strings."],
+const suggestionsProps: PropRow[] = [
+  ["label", "string", '"Suggestions"', "Accessible name of the group."],
+  ["children", "JSX.Element", "-", "Suggestion buttons."],
+];
+
+const suggestionProps: PropRow[] = [
+  ["suggestion", "string", "-", "Prompt text; shown as the label when no children are given."],
+  ["onSuggestionClick", "(suggestion: string) => void", "-", "Called with the prompt on click."],
+  ["variant", '"secondary" | "primary" | "ghost"', '"secondary"', "Button style."],
+  ["size", '"sm" | "md"', '"sm"', "Button size."],
+  ["disabled", "boolean", "false", "Disables the button. Other button attributes are passed through."],
+  ["children", "JSX.Element", "suggestion", "Custom label."],
+];
+
+const listProps: PropRow[] = [
+  ["items", "string[]", "-", "Prompts to render."],
+  ["onSelect", "(suggestion: string) => void", "-", "Called with the clicked prompt."],
+  ["label", "string", '"Suggestions"', "Accessible name of the group."],
 ];
 
 export default function SuggestionPage() {
@@ -59,7 +70,7 @@ export default function SuggestionPage() {
 <SuggestionList items={["Explain quantum computing", "How does machine learning work?"]} onSelect={send} />`} />
       </Section>
 
-      <Section title="Variants" description="Choose the style and size per suggestion; disabled ones are skipped by the click handler.">
+      <Section title="Variants" description={<>Set <code>variant</code> and <code>size</code> per suggestion; disabled ones are skipped by arrow-key navigation.</>}>
         <Example
           align="stretch"
           class="sgd__demo"
@@ -100,7 +111,15 @@ export default function SuggestionPage() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="Suggestions" description="Scrollable row with arrow-key navigation.">
+          <PropsTable rows={suggestionsProps} />
+        </SubSection>
+        <SubSection title="Suggestion" description="One pill button.">
+          <PropsTable rows={suggestionProps} />
+        </SubSection>
+        <SubSection title="SuggestionList" description="Shortcut that renders a row from strings.">
+          <PropsTable rows={listProps} />
+        </SubSection>
       </Section>
     </PageShell>
   );

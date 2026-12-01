@@ -1,5 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DocTable, Section } from "../../kit";
+import { href } from "../../router";
 
 export default function IntroductionPage() {
   return (
@@ -23,8 +24,8 @@ export default function IntroductionPage() {
           wrap
           columns={["Part", "Where", "What it gives you"]}
           rows={[
-            ["Tokens", <code>src/tokens/tokens.css</code>, "Color scales, semantic colors, font, text sizes, spacing, radius and shadows."],
-            ["Components", <code>src/index.ts</code>, "Button, TextField, Card, Badge and Switch (Switch is built on Kobalte)."],
+            ["Tokens", <code>src/tokens/tokens.css</code>, "Color scales, semantic colors, type, spacing, radius, shadows, materials, icons, grid and motion."],
+            ["Components", <code>src/index.ts</code>, "Over 100 components, from Button and TextField to DataTable and Chart; overlays and menus are built on Kobalte."],
             ["Docs", <code>src/docs</code>, "This site: foundations, component pages and guides."],
             [<><code>ds</code> CLI</>, <code>cli/ds.mjs</code>, "Search and lookup of components and tokens from the terminal, with no dependencies."],
           ]}
@@ -52,18 +53,15 @@ export function Example() {
 npm run ds -- docs lookup Button --json
 npm run ds -- tokens primary
 npm run ds -- validate`} />
-        <p>
-          Components marked <code>status: "planned"</code> in the registry are documented but not implemented, and the CLI flags them so they are not imported by mistake.
-        </p>
       </Section>
 
       <Section title="Where to go next">
         <ul>
-          <li><a href="#/getting-started/installation">Installation</a>: add the system to a project.</li>
-          <li><a href="#/getting-started/solid-2.0-support">Solid 2.0 support</a>: what changes from Solid 1.x.</li>
-          <li><a href="#/getting-started/theming">Theming</a>: override tokens and switch to dark mode.</li>
-          <li><a href="#/foundations/colors">Foundations</a>: colors, typography, spacing and radius.</li>
-          <li><a href="#/components/button">Components</a>: start with Button.</li>
+          <li><a href={href("/getting-started/installation")}>Installation</a>: add the system to a project.</li>
+          <li><a href={href("/getting-started/solid-2.0-support")}>Solid 2.0 support</a>: what changes from Solid 1.x.</li>
+          <li><a href={href("/getting-started/theming")}>Theming</a>: override tokens and switch to dark mode.</li>
+          <li><a href={href("/foundations/colors")}>Foundations</a>: colors, typography, spacing, radius and motion.</li>
+          <li><a href={href("/components/button")}>Components</a>: start with Button.</li>
         </ul>
       </Section>
     </PageShell>

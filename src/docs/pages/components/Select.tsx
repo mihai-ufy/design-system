@@ -35,7 +35,7 @@ export default function SelectPage() {
   const [v, setV] = createSignal<string | null>(null);
   return (
     <PageShell title="Select" section="Components" description="Lets people choose one option from a list that opens on demand, with full keyboard navigation, typeahead and screen reader support.">
-      <Example minHeight={260} code={`<Select label="Fruit" options={fruits} placeholder="Choose a fruit" />`}>
+      <Example minHeight={260} class="sel__row" code={`<Select label="Fruit" options={fruits} placeholder="Choose a fruit" />`}>
         <Select label="Fruit" options={fruits} placeholder="Choose a fruit" />
       </Example>
 

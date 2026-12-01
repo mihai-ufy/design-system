@@ -13,7 +13,8 @@ const props: PropRow[] = [
   ["buttonLabel", "string", '"Scroll to latest message"', "Accessible name of the jump button."],
   ["busy", "boolean", "false", "Sets aria-busy while a reply streams so announcements wait for the finished row."],
   ["onAtEndChange", "(atEnd: boolean) => void", "-", "Called when the reader leaves or returns to the bottom."],
-  ["class / children", "string / JSX.Element", "-", "class applies to the frame. Children are the transcript rows."],
+  ["class", "string", "-", "Extra class names on the frame. Other div attributes are forwarded."],
+  ["children", "JSX.Element", "-", "The transcript rows."],
 ];
 
 const seed = Array.from({ length: 12 }, (_, i) => ({ id: i, user: i % 2 === 0, text: i % 2 === 0 ? `Question ${i / 2 + 1}` : `Answer ${(i + 1) / 2}: here is a reply with some detail.` }));
@@ -22,14 +23,14 @@ function Live() {
   const [msgs, setMsgs] = createSignal(seed);
   const add = () => setMsgs((m) => [...m, { id: m.length, user: m.length % 2 === 0, text: `Message ${m.length + 1}` }]);
   return (
-    <>
+    <div class="msc__demo">
       <Button size="sm" onClick={add}>Add message</Button>
       <div class="msc__frame">
         <MessageScroller label="Example conversation">
           <For each={msgs()}>{(m) => <div class={`msc__msg${m.user ? " msc__msg--user" : ""}`}>{m.text}</div>}</For>
         </MessageScroller>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -47,7 +48,7 @@ export default function MessageScrollerPage() {
         <Live />
       </Example>
 
-      <Section title="Usage" description="It fills its parent, so place it in a container with a fixed height. In the example, add messages at the bottom and the view follows; scroll up and it stays put.">
+      <Section title="Usage" description="It fills its parent, so place it in a container with a fixed height.">
         <Code code={`import { MessageScroller } from "design-system";
 
 <div style={{ height: "320px" }}>
@@ -58,7 +59,11 @@ export default function MessageScrollerPage() {
       </Section>
 
       <Section title="Opens at the start" description={<>Set <code>defaultScrollPosition="start"</code> and turn off <code>autoScroll</code> for transcripts you read from the top.</>}>
-        <Example layout="column" align="stretch" minHeight={0} class="msc__canvas" code={`<MessageScroller defaultScrollPosition="start" autoScroll={false} label="Start-anchored log">
+        <Example layout="column" align="stretch" minHeight={0} class="msc__canvas" code={`<MessageScroller
+  defaultScrollPosition="start"
+  autoScroll={false}
+  label="Start-anchored log"
+>
   {rows}
 </MessageScroller>`}>
           <div class="msc__frame">

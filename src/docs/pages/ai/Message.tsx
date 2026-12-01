@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Message, MessageContent, MessageActions, MessageAction, MessageBranch } from "../../../components/ai/Message";
 
 const versions = [
@@ -9,16 +9,30 @@ const versions = [
   "Signals hold state and track who reads them, so updates are fine-grained and skip diffing entirely.",
 ];
 
-const props: PropRow[] = [
-  ["Message.from", '"user" | "assistant"', "-", "Author; user turns align right in a bubble."],
-  ["Message.name / avatar", "string", "-", "Label and image for the avatar and aria-label."],
-  ["Message.showAvatar", "boolean", "false", "Render an avatar beside the turn."],
-  ["MessageAction.label", "string", "-", "Accessible name and tooltip."],
-  ["MessageAction.pressed", "boolean", "-", "Toggle state, sets aria-pressed."],
-  ["MessageAction.onClick", "() => void", "-", "Click handler."],
-  ["MessageBranch.count", "number", "-", "Number of response versions; hidden when 1."],
-  ["MessageBranch.index / defaultIndex", "number", "0", "Controlled / initial version."],
-  ["MessageBranch.onIndexChange", "(i: number) => void", "-", "Called when the version changes."],
+const messageProps: PropRow[] = [
+  ["from", '"user" | "assistant"', "-", "Author; user turns align to the end in a bubble."],
+  ["name", "string", "-", "Author name for the avatar and the article's aria-label."],
+  ["avatar", "string", "-", "Avatar image URL."],
+  ["showAvatar", "boolean", "false", "Render an avatar beside the turn."],
+  ["class", "string", "-", "Extra class names."],
+];
+
+const actionsProps: PropRow[] = [
+  ["label", "string", '"Message actions"', "Accessible name of the toolbar."],
+];
+
+const actionProps: PropRow[] = [
+  ["label", "string", "-", "Accessible name and tooltip."],
+  ["pressed", "boolean", "-", "Toggle state; sets aria-pressed."],
+  ["disabled", "boolean", "false", "Disables the button."],
+  ["onClick", "() => void", "-", "Click handler."],
+];
+
+const branchProps: PropRow[] = [
+  ["count", "number", "-", "Number of response versions; hidden when 1."],
+  ["index", "number", "-", "Controlled version (0-based)."],
+  ["defaultIndex", "number", "0", "Initial version when uncontrolled."],
+  ["onIndexChange", "(index: number) => void", "-", "Called when the version changes."],
 ];
 
 const icon = (d: string) => (
@@ -63,7 +77,12 @@ export default function MessagePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Message, MessageContent, MessageActions, MessageAction } from "design-system";
+        <Code code={`import {
+  Message,
+  MessageContent,
+  MessageActions,
+  MessageAction,
+} from "design-system";
 
 <Message from="assistant">
   <MessageContent>Hello!</MessageContent>
@@ -71,6 +90,24 @@ export default function MessagePage() {
     <MessageAction label="Copy" onClick={copy}>…</MessageAction>
   </MessageActions>
 </Message>`} />
+      </Section>
+
+      <Section title="Actions and versions" description={<>Actions fade in when the turn is hovered or focused; <code>MessageBranch</code> pages through alternative responses.</>}>
+        <Example align="stretch" layout="column" padding="sm" minHeight={0} code={`<Message from="assistant">
+  <MessageContent>Signals hold state and track who reads them.</MessageContent>
+  <MessageActions>
+    <MessageBranch count={3} defaultIndex={2} />
+    <MessageAction label="Copy" onClick={copy}><CopyIcon /></MessageAction>
+  </MessageActions>
+</Message>`}>
+          <Message from="assistant">
+            <MessageContent>Signals hold state and track who reads them.</MessageContent>
+            <MessageActions>
+              <MessageBranch count={3} defaultIndex={2} />
+              <MessageAction label="Copy" onClick={() => navigator.clipboard?.writeText("Signals hold state and track who reads them.")}>{icon("M5 5V2.5h8.5V11H11M2.5 5h8.5v8.5H2.5z")}</MessageAction>
+            </MessageActions>
+          </Message>
+        </Example>
       </Section>
 
       <Section title="Guidelines">
@@ -89,7 +126,10 @@ export default function MessagePage() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="Message"><PropsTable rows={messageProps} /></SubSection>
+        <SubSection title="MessageActions"><PropsTable rows={actionsProps} /></SubSection>
+        <SubSection title="MessageAction"><PropsTable rows={actionProps} /></SubSection>
+        <SubSection title="MessageBranch"><PropsTable rows={branchProps} /></SubSection>
       </Section>
     </PageShell>
   );

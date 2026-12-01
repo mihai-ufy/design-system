@@ -19,6 +19,6 @@
 @keyframes ds-chat-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ds-chat-msg__caret { animation: none; } }
 .ds-chat-input { display: flex; gap: var(--ds-space-2); align-items: flex-end; }
-.ds-chat-input__field { flex: 1; resize: none; height: 2.25rem; min-height: 2.25rem; box-sizing: border-box; line-height: 1.25rem; max-height: 160px; padding: var(--ds-space-2) var(--ds-space-3);
+.ds-chat-input__field { flex: 1; resize: none; height: 2rem; min-height: 2rem; box-sizing: border-box; line-height: 1.25rem; max-height: 160px; padding: 5px var(--ds-space-3);
   font: inherit; font-size: var(--ds-text-md); color: var(--ds-text); background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
 .ds-chat-input__field:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }

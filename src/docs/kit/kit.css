@@ -4,9 +4,9 @@
 /* ---------- Prose (applied to every page body by PageShell) ---------- */
 .docs-prose { color: var(--ds-text-secondary); font-size: var(--ds-text-md); line-height: var(--ds-leading-relaxed); }
 .docs-prose > p:first-child { margin-top: 0; }
-.docs-prose :is(p, ul, ol) { margin-block: 0 var(--ds-space-4); }
-.docs-prose :is(ul, ol) { padding-inline-start: var(--ds-space-5); }
-.docs-prose li + li { margin-top: var(--ds-space-1); }
+.docs-prose :is(p, ul, ol):not(.doc-example__preview *) { margin-block: 0 var(--ds-space-4); }
+.docs-prose :is(ul, ol):not(.doc-example__preview *) { padding-inline-start: var(--ds-space-5); }
+.docs-prose li:not(.doc-example__preview *) + li { margin-top: var(--ds-space-1); }
 .docs-prose li::marker { color: var(--ds-neutral); }
 .docs-prose strong { color: var(--ds-text); font-weight: var(--ds-weight-medium); }
 .docs-prose a:not([class]) { color: var(--ds-text); text-decoration: underline; text-decoration-color: var(--ds-border); text-underline-offset: 3px; }

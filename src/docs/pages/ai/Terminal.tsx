@@ -30,7 +30,8 @@ const lines = [
 ];
 
 export default function TerminalPage() {
-  const [output, setOutput] = createSignal("");
+  // Start with a finished run so the demo is not empty; "Run build" streams it again.
+  const [output, setOutput] = createSignal(lines.join(""));
   const [running, setRunning] = createSignal(false);
   let timer: ReturnType<typeof setInterval> | undefined;
 
@@ -80,7 +81,7 @@ export default function TerminalPage() {
       </Section>
 
       <Section title="Static" description="Finished output with ANSI colours, bold and dim codes.">
-        <Example align="stretch" class="trm__demo" code={`<Terminal title="Output" output={"\u001b[32m✓ built in 3.41s\u001b[0m\n"} />`}>
+        <Example align="stretch" class="trm__demo" code={`<Terminal title="Output" output={"\\u001b[32m✓ built in 3.41s\\u001b[0m\\n"} />`}>
           <Terminal title="Output" output={lines.join("")} />
         </Example>
       </Section>

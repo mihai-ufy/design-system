@@ -11,7 +11,9 @@
 .ds-choicebox__body { display: flex; flex-direction: column; gap: var(--ds-space-1); }
 .ds-choicebox__title { font-weight: var(--ds-weight-semibold); }
 .ds-choicebox__description { color: var(--ds-text-muted); }
-.ds-choicebox__mark { flex: none; box-sizing: border-box; width: 16px; height: 16px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-surface); }
+.ds-choicebox__mark { position: relative; flex: none; box-sizing: border-box; width: 16px; height: 16px; margin-top: 2px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-surface); }
 .ds-choicebox__mark--square { border-radius: var(--ds-radius-sm); }
 .ds-choicebox__input:checked ~ .ds-choicebox__mark { border: 5px solid var(--ds-primary); }
-.ds-choicebox__input:checked ~ .ds-choicebox__mark--square { border-width: 1px; background: var(--ds-primary) radial-gradient(circle, var(--ds-surface) 25%, transparent 30%); }
+.ds-choicebox__input:checked ~ .ds-choicebox__mark--square { border-width: 1px; border-color: var(--ds-primary); background: var(--ds-primary); }
+.ds-choicebox__input:checked ~ .ds-choicebox__mark--square::after { content: ""; position: absolute; left: 4.5px; top: 1.5px; width: 4px; height: 8px;
+  border: solid var(--ds-on-primary); border-width: 0 1.75px 1.75px 0; transform: rotate(45deg); }

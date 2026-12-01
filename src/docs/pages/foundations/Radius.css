@@ -1,5 +1,5 @@
-.rad__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--ds-space-4); min-height: 0; }
-.rad__swatch { height: 80px; background: var(--ds-primary-soft); border: 2px solid var(--ds-primary); }
+.rad__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: var(--ds-space-4); min-height: 0; }
+.rad__swatch { aspect-ratio: 1; background: var(--ds-primary-soft); border: 2px solid var(--ds-primary); }
 .rad__cell { display: flex; flex-direction: column; gap: var(--ds-space-1); font-size: var(--ds-text-sm); }
 .rad__cell code { color: var(--ds-text-muted); }
 .rad__btn { padding: var(--ds-space-2) var(--ds-space-4); border: 1px solid var(--ds-border); background: var(--ds-surface);

@@ -1,5 +1,5 @@
 import "./Calendar.css";
-import { createSignal, For, omit } from "solid-js";
+import { createSignal, For, omit, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 
@@ -27,7 +27,7 @@ export function Calendar(props: CalendarProps) {
     if (props.max && day(d) > day(props.max)) return day(props.max);
     return day(d);
   };
-  const [focus, setFocusRaw] = createSignal(clamp(selected() ?? new Date()));
+  const [focus, setFocusRaw] = createSignal(untrack(() => clamp(selected() ?? new Date())));
   /** Keeps the roving tab stop on an enabled day. */
   const setFocus = (d: Date) => setFocusRaw(clamp(d));
   const ws = () => props.weekStart ?? 0;

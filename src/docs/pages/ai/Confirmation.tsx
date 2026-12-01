@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import {
   Confirmation, ConfirmationTitle, ConfirmationRequest, ConfirmationAccepted,
   ConfirmationRejected, ConfirmationActions, ConfirmationAction, type ConfirmationState,
@@ -8,14 +8,19 @@ import {
 import { Button } from "../../../components/Button";
 import "./Confirmation.css";
 
-const props: PropRow[] = [
-  ["Confirmation.state", '"approval-requested" | "approved" | "denied"', '"approval-requested"', "Which part of the confirmation is visible."],
+const rootProps: PropRow[] = [
+  ["state", '"approval-requested" | "approved" | "denied"', '"approval-requested"', "Which parts are visible: the request and actions, or one of the outcomes."],
+  ["aria-label", "string", "-", "Accessible name of the group, e.g. the tool being approved."],
+  ["class", "string", "-", "Extra class names. Other div attributes are forwarded."],
+];
+
+const partRows: PropRow[] = [
   ["ConfirmationTitle", "div props", "-", "Heading describing the tool being run."],
   ["ConfirmationRequest", "div props", "-", "Content shown only while approval is requested."],
   ["ConfirmationAccepted", "div props", "-", "Status shown after approval (announced via role=status)."],
   ["ConfirmationRejected", "div props", "-", "Status shown after denial (announced via role=status)."],
   ["ConfirmationActions", "div props", "-", "Button row, visible only while approval is requested."],
-  ["ConfirmationAction", "ButtonProps", "size=sm", "A Button; use variant to distinguish approve and deny."],
+  ["ConfirmationAction", "ButtonProps", 'size="sm"', "A Button; use variant to distinguish approve and deny."],
 ];
 
 function Demo(p: { tool: string; path: string; initial?: ConfirmationState }) {
@@ -44,7 +49,9 @@ export default function ConfirmationPage() {
     <PageShell title="Confirmation" section="AI Elements" description="Asks the user to approve or deny a tool call before the assistant runs it, then shows the outcome.">
       <Example align="stretch" layout="column" minHeight={0} class="cnf__stack" code={`<Confirmation state={state()} aria-label="Approval for delete_file">
   <ConfirmationTitle>delete_file</ConfirmationTitle>
-  <ConfirmationRequest>The assistant wants to run delete_file on /var/log/app.log. Allow this action?</ConfirmationRequest>
+  <ConfirmationRequest>
+    The assistant wants to run delete_file on /var/log/app.log. Allow this action?
+  </ConfirmationRequest>
   <ConfirmationAccepted>You approved this tool execution.</ConfirmationAccepted>
   <ConfirmationRejected>You denied this tool execution.</ConfirmationRejected>
   <ConfirmationActions>
@@ -56,7 +63,13 @@ export default function ConfirmationPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Confirmation, ConfirmationTitle, ConfirmationRequest, ConfirmationActions, ConfirmationAction } from "design-system";
+        <Code code={`import {
+  Confirmation,
+  ConfirmationTitle,
+  ConfirmationRequest,
+  ConfirmationActions,
+  ConfirmationAction,
+} from "design-system";
 
 <Confirmation state="approval-requested">
   <ConfirmationTitle>delete_file</ConfirmationTitle>
@@ -92,7 +105,8 @@ export default function ConfirmationPage() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="Confirmation"><PropsTable rows={rootProps} /></SubSection>
+        <SubSection title="Parts" description="Each part accepts the props of the element it renders."><PropsTable rows={partRows} /></SubSection>
       </Section>
     </PageShell>
   );

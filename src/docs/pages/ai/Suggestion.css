@@ -1,5 +1,5 @@
 .sgd__demo { max-width: 720px; margin-inline: auto; width: 100%; }
-.sgd__log { display: flex; flex-direction: column; gap: var(--ds-space-2); min-height: 72px; font-size: var(--ds-text-sm); }
+.sgd__log { display: flex; flex-direction: column; gap: var(--ds-space-2); font-size: var(--ds-text-sm); }
 .sgd__msg { align-self: flex-end; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-lg);
   background: var(--ds-bg-alt); color: var(--ds-text); }
 .sgd__empty { color: var(--ds-text-muted); }

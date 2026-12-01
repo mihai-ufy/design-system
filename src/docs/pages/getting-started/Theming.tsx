@@ -1,16 +1,18 @@
 import { PageShell } from "../../PageShell";
+import { For } from "solid-js";
 import { Code, DocTable, Section } from "../../kit";
+import { href } from "../../router";
+import "./Theming.css";
 
-const groups: [string, string, string][] = [
-  ["Color primitives", "--ds-indigo-500, --ds-indigo-600, --ds-indigo-100, --ds-red-500, --ds-red-100, --ds-green-500, --ds-green-100, --ds-gray-0, --ds-gray-50, --ds-gray-200, --ds-gray-500, --ds-gray-900", "Raw palette values. Semantic tokens reference these."],
-  ["Surfaces and text", "--ds-bg, --ds-surface, --ds-border, --ds-text, --ds-text-muted", "Page background, containers, dividers and text. Overridden in dark mode."],
-  ["Primary", "--ds-primary, --ds-primary-hover, --ds-primary-soft", "Brand actions and their hover and tinted states."],
-  ["Danger and success", "--ds-danger, --ds-danger-soft, --ds-success, --ds-success-soft", "Status colors and their tinted backgrounds."],
-  ["Focus", "--ds-focus", "Focus ring color."],
-  ["Typography", "--ds-font, --ds-text-sm, --ds-text-md, --ds-text-lg", "Font family and font sizes."],
-  ["Space", "--ds-space-1, --ds-space-2, --ds-space-3, --ds-space-4, --ds-space-6", "4px, 8px, 12px, 16px and 24px."],
-  ["Radius", "--ds-radius-sm, --ds-radius-md, --ds-radius-lg, --ds-radius-full", "Corner rounding."],
-  ["Shadow", "--ds-shadow-sm, --ds-shadow-md", "Elevation."],
+const groups: [string, string, string[]][] = [
+  ["Colors", "/foundations/colors", ["--ds-bg", "--ds-bg-alt", "--ds-surface", "--ds-border", "--ds-text", "--ds-text-secondary", "--ds-text-muted", "--ds-primary", "--ds-primary-hover", "--ds-primary-soft", "--ds-on-primary", "--ds-danger", "--ds-success", "--ds-warning", "--ds-focus", "--ds-indigo-500", "…"]],
+  ["Typography", "/foundations/typography", ["--ds-font", "--ds-font-display", "--ds-font-mono", "--ds-text-xs … --ds-text-4xl", "--ds-weight-*", "--ds-leading-*", "--ds-tracking-*"]],
+  ["Spacing", "/foundations/spacing", ["--ds-space-1 … --ds-space-24"]],
+  ["Radius", "/foundations/radius", ["--ds-radius-xs", "--ds-radius-sm", "--ds-radius-md", "--ds-radius-panel", "--ds-radius-lg", "--ds-radius-xl", "--ds-radius-full"]],
+  ["Elevation", "/foundations/materials", ["--ds-shadow-sm", "--ds-shadow-md", "--ds-shadow-lg", "--ds-ring", "--ds-glow-primary", "--ds-material-*"]],
+  ["Icons", "/foundations/icons", ["--ds-icon-size-sm … --ds-icon-size-xl", "--ds-icon-stroke"]],
+  ["Grid", "/foundations/grid", ["--ds-grid-*", "--ds-bp-sm … --ds-bp-xl"]],
+  ["Motion", "/foundations/motion", ["--ds-duration-*", "--ds-ease-*"]],
 ];
 
 export default function ThemingPage() {
@@ -22,10 +24,10 @@ export default function ThemingPage() {
     >
       <Section
         title="How tokens are loaded"
-        description={<><code>src/index.ts</code> imports <code>./tokens/tokens.css</code>, so importing the library brings the tokens in.</>}
+        description={<><code>src/index.ts</code> imports the stylesheets in <code>src/tokens/</code>, so importing the library brings the tokens in.</>}
       >
         <p>
-          The file defines defaults on <code>:root</code> in two layers: color primitives such as{" "}
+          <code>tokens.css</code> defines defaults on <code>:root</code> in two layers: color primitives such as{" "}
           <code>--ds-indigo-500</code>, and semantic tokens such as <code>--ds-primary</code> that point at them.
           Prefer semantic tokens in your own styles so they follow the theme.
         </p>
@@ -43,30 +45,34 @@ export default function ThemingPage() {
         description={<>A <code>[data-theme="dark"]</code> block in the same file overrides only the tokens that change.</>}
       >
         <p>
-          These are <code>--ds-bg</code>, <code>--ds-surface</code>, <code>--ds-border</code>, <code>--ds-text</code>,{" "}
-          <code>--ds-text-muted</code>, <code>--ds-primary-soft</code>, <code>--ds-danger-soft</code> and{" "}
-          <code>--ds-success-soft</code>. Everything else is shared with light mode.
+          It covers surfaces, text, the soft and text variants of each status color, shadows and the focus ring. Everything
+          else, including spacing, radius, type and motion, is shared with light mode.
         </p>
         <Code lang="css" code={`[data-theme="dark"] {
-  --ds-bg: #0e1013; --ds-surface: #181b20; --ds-border: #2a2f37;
-  --ds-text: #eceef2; --ds-text-muted: #9aa1ad;
-  --ds-primary-soft: #1d2a4d; --ds-danger-soft: #3a1c1c; --ds-success-soft: #173323;
+  --ds-bg: #0a0a0b; --ds-surface: #131315; --ds-border: #26262b;
+  --ds-text: #f4f4f5; --ds-text-secondary: #a1a1aa;
+  --ds-primary-hover: #7c7ff5; --ds-primary-soft: rgb(99 102 241 / 0.16);
+  --ds-success-text: #34d399; --ds-danger-text: #f87171;
+  /* … */
 }`} />
       </Section>
 
       <Section
         title="Toggling the theme"
-        description={<>Set the <code>data-theme</code> attribute on the document root, as the docs site's header button does (see <code>src/docs/App.tsx</code>).</>}
+        description={<>Set the <code>data-theme</code> attribute on the document root, or drop in the <a href={href("/components/theme-switcher")}>ThemeSwitcher</a> component.</>}
       >
         <Code code={`const toggleTheme = () => {
   const root = document.documentElement;
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
 };`} />
         <p>
-          Removing the attribute, or setting it to anything other than <code>dark</code>, gives the light defaults. The
-          attribute is not persisted or derived from <code>prefers-color-scheme</code> automatically; add that yourself
-          if you need it.
+          Without the attribute you get the light defaults. <code>ThemeSwitcher</code> offers light, system and dark, and
+          its system option follows <code>prefers-color-scheme</code>. Neither persists the choice; the docs header stores
+          it in <code>localStorage</code> (see <code>src/docs/App.tsx</code>).
         </p>
+        <Code code={`import { ThemeSwitcher } from "design-system";
+
+<ThemeSwitcher onChange={(theme) => localStorage.setItem("theme", theme)} />`} />
       </Section>
 
       <Section
@@ -89,18 +95,19 @@ export default function ThemingPage() {
   <Button>Scoped</Button>
 </div>`} />
         <p>
-          If you change <code>--ds-primary</code>, update <code>--ds-primary-hover</code>, <code>--ds-primary-soft</code>{" "}
-          and <code>--ds-focus</code> too: they are separate tokens and are not derived automatically.
+          If you change <code>--ds-primary</code>, update <code>--ds-primary-hover</code>, <code>--ds-primary-soft</code>,{" "}
+          <code>--ds-focus</code>, <code>--ds-ring</code> and <code>--ds-glow-primary</code> too: they are separate tokens and
+          are not derived automatically.
         </p>
       </Section>
 
       <Section
         title="Theme generator"
-        description={<>Like shadcn's theme builder, the <a href="#/create">Create</a> page generates tokens for you.</>}
+        description={<>The <a href={href("/create")}>Create</a> page generates a full set of tokens for you.</>}
       >
         <p>
-          Pick a preset, base color (Neutral, Slate, Stone, Zinc), accent,
-          radius, shadow strength and font, preview them on many components, and export the resulting CSS. The same
+          Pick a preset, base color (Neutral, Slate, Stone, Zinc), accent, radius, shadow strength and font, preview them
+          on many components, and export the resulting CSS. The same
           engine is in <code>src/theme/theme.ts</code>: <code>themeToCss(config)</code> returns the stylesheet and{" "}
           <code>applyTheme(config)</code> injects it at runtime. Hover, soft and on-primary colors are derived from the
           accent for you, and dark mode is generated alongside light.
@@ -111,11 +118,16 @@ export default function ThemingPage() {
         title="Token groups"
         description={<>You can also list tokens from the command line with <code>ds tokens [query]</code>.</>}
       >
-        <DocTable
-          wrap
-          columns={["Group", "Variables", "Purpose"]}
-          rows={groups.map(([g, v, p]) => [g, <code>{v}</code>, p])}
-        />
+        <DocTable wrap columns={["Group", "Tokens"]}>
+          <For each={groups}>
+            {([g, path, vars]) => (
+              <tr>
+                <td><a href={href(path)}>{g}</a></td>
+                <td><div class="theming__vars"><For each={vars}>{(v) => <code>{v}</code>}</For></div></td>
+              </tr>
+            )}
+          </For>
+        </DocTable>
       </Section>
     </PageShell>
   );

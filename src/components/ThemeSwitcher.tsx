@@ -1,4 +1,4 @@
-import { createSignal, omit } from "solid-js";
+import { createSignal, omit, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./ThemeSwitcher.css";
 
@@ -22,11 +22,22 @@ function apply(theme: Theme) {
   document.documentElement.dataset.theme = dark ? "dark" : "light";
 }
 
+/** Mounted switchers, so that picking a theme in one (e.g. a docs demo) updates the others (e.g. the header). */
+const mounted = new Set<(theme: Theme) => void>();
+
 /** Three-way theme picker (light / system / dark) that sets `data-theme` on the document. */
 export function ThemeSwitcher(props: ThemeSwitcherProps) {
   const rest = omit(props, "defaultValue", "onChange", "class");
   const [value, setValue] = createSignal<Theme>(props.defaultValue ?? ((document.documentElement.dataset.theme as Theme | undefined) === "dark" || document.documentElement.dataset.theme === "light" ? (document.documentElement.dataset.theme as Theme) : "system"));
-  const select = (v: Theme) => { setValue(v); apply(v); props.onChange?.(v); };
+  const sync = (v: Theme) => { if (v !== value()) { setValue(v); props.onChange?.(v); } };
+  mounted.add(sync);
+  onCleanup(() => mounted.delete(sync));
+  const select = (v: Theme) => {
+    setValue(v);
+    apply(v);
+    props.onChange?.(v);
+    for (const other of mounted) if (other !== sync) other(v);
+  };
   const onKeyDown = (e: KeyboardEvent) => {
     const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
     const step = (rtl ? e.key === "ArrowLeft" : e.key === "ArrowRight") || e.key === "ArrowDown" ? 1 : (rtl ? e.key === "ArrowRight" : e.key === "ArrowLeft") || e.key === "ArrowUp" ? -1 : 0;

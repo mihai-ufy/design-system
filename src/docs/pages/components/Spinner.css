@@ -1,1 +1,2 @@
 .spn__danger { color: var(--ds-danger, crimson); display: inline-flex; }
+.spn__text { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
