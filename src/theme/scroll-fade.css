@@ -1,0 +1,41 @@
+/* Scroll fade utility: masks the edges of a scroll container.
+   Size via --ds-scroll-fade-size. Scroll-driven where supported, static fallback otherwise. */
+.ds-scroll-fade,
+.ds-scroll-fade-y,
+.ds-scroll-fade-x {
+  --ds-scroll-fade-size: 2rem;
+  --_fade-start: 0px;
+  --_fade-end: var(--ds-scroll-fade-size);
+}
+.ds-scroll-fade, .ds-scroll-fade-y { overflow-y: auto; }
+.ds-scroll-fade-x { overflow-x: auto; }
+
+.ds-scroll-fade, .ds-scroll-fade-y {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--_fade-start), #000 calc(100% - var(--_fade-end)), transparent 100%);
+}
+.ds-scroll-fade-x {
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--_fade-start), #000 calc(100% - var(--_fade-end)), transparent 100%);
+}
+
+@property --_fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --_fade-end { syntax: "<length>"; inherits: false; initial-value: 2rem; }
+
+@supports (animation-timeline: scroll()) {
+  .ds-scroll-fade, .ds-scroll-fade-y {
+    animation: ds-scroll-fade linear both;
+    animation-timeline: scroll(self block);
+  }
+  .ds-scroll-fade-x {
+    animation: ds-scroll-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+  @keyframes ds-scroll-fade {
+    0% { --_fade-start: 0px; --_fade-end: var(--ds-scroll-fade-size); }
+    10%, 90% { --_fade-start: var(--ds-scroll-fade-size); --_fade-end: var(--ds-scroll-fade-size); }
+    100% { --_fade-start: var(--ds-scroll-fade-size); --_fade-end: 0px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-scroll-fade, .ds-scroll-fade-y, .ds-scroll-fade-x { animation: none; --_fade-start: 0px; --_fade-end: var(--ds-scroll-fade-size); }
+}
