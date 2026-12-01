@@ -1,0 +1,9 @@
+.a11y p, .a11y li { color: var(--ds-text-muted); line-height: 1.6; }
+.a11y h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.a11y table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.a11y th, .a11y td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; }
+.a11y__demo { display: flex; gap: var(--ds-space-4); align-items: center; flex-wrap: wrap; padding: var(--ds-space-4);
+  border: 1px solid var(--ds-border); background: var(--ds-surface); border-radius: var(--ds-radius-lg); }
+.a11y__btn { padding: var(--ds-space-2) var(--ds-space-4); border: 1px solid var(--ds-border); background: var(--ds-surface);
+  color: var(--ds-text); border-radius: var(--ds-radius-md); font: inherit; cursor: pointer; }
+.a11y__btn:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
