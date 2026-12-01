@@ -1,7 +1,6 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { TestResults, type TestSuite } from "../../../components/ai/TestResults";
-import "./TestResults.css";
 
 const suites: TestSuite[] = [
   { name: "auth/session.test.ts", tests: [
@@ -25,7 +24,7 @@ const suites: TestSuite[] = [
   ] },
 ];
 
-const props = [
+const props: PropRow[] = [
   ["suites", "TestSuite[]", "-", "Suites with their tests: { name, tests: { name, status, duration?, error?, stack? }[] }."],
   ["label", "string", '"Test results"', "Accessible name for the region."],
   ["defaultFilter", '"all" | TestStatus', '"all"', "Initial status filter."],
@@ -35,39 +34,50 @@ const props = [
 
 export default function TestResultsPage() {
   return (
-    <PageShell title="Test Results" section="AI Elements">
-      <div class="trp">
-        <p>Test Results summarizes a test run: pass rate, counts, a status filter, collapsible suites, and expandable failure details.</p>
-        <h2>Example</h2>
+    <PageShell
+      title="Test Results"
+      section="AI Elements"
+      description="Summarizes a test run: pass rate, counts, a status filter, collapsible suites, and expandable failure details."
+    >
+      <Example align="stretch" padding="sm" code={`<TestResults suites={suites} />`}>
         <TestResults suites={suites} />
+      </Example>
 
-        <h2>Failures only</h2>
-        <TestResults suites={suites} defaultFilter="failed" label="Failed tests" />
+      <Section title="Usage">
+        <Code code={`import { TestResults } from "design-system";
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+<TestResults
+  suites={[{ name: "auth/session.test.ts", tests: [{ name: "creates a session", status: "passed", duration: 42 }, …] }]}
+/>`} />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do show it after an agent runs tests, so failures are visible without reading raw logs.</li>
-          <li>Do include <code>error</code> and <code>stack</code> for failed tests; they expand in place.</li>
-          <li>Don't use it for live log streaming; use Terminal instead.</li>
-        </ul>
+      <Section title="Failures only" description="Start with a filter applied using defaultFilter.">
+        <Example align="stretch" padding="sm" code={`<TestResults suites={suites} defaultFilter="failed" label="Failed tests" />`}>
+          <TestResults suites={suites} defaultFilter="failed" label="Failed tests" />
+        </Example>
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Guidelines">
+        <DoDont
+          do={[
+            "Show it after an agent runs tests, so failures are visible without reading raw logs.",
+            <>Include <code>error</code> and <code>stack</code> for failed tests; they expand in place.</>,
+          ]}
+          dont={["Use it for live log streaming; use Terminal instead."]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>Rendered as a labelled region; status icons carry text labels, not colour alone.</li>
           <li>Filters are toggle buttons using <code>aria-pressed</code>; failure rows use <code>aria-expanded</code>.</li>
           <li>Everything is reachable with Tab, and Enter or Space toggles suites and rows.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

@@ -1,10 +1,11 @@
-import { createSignal, For, onCleanup, Show } from "solid-js";
+import { createSignal, onCleanup, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Reasoning } from "../../../components/ai/Reasoning";
 import { Button } from "../../../components/Button";
 import "./Reasoning.css";
 
-const props = [
+const props: PropRow[] = [
   ["streaming", "boolean", "false", "True while the model is thinking. Opens the panel and shows a spinner and shimmer."],
   ["duration", "number", "measured", "Seconds spent thinking. If omitted, measured from the streaming flag."],
   ["open / defaultOpen", "boolean", "-", "Controlled or initial open state. Defaults to open when streaming."],
@@ -35,51 +36,67 @@ export default function ReasoningPage() {
   };
 
   return (
-    <PageShell title="Reasoning" section="AI Elements">
-      <div class="rsn">
-        <p>Reasoning streams the agent's thinking as it happens. It opens while the model is thinking, then collapses to a "Thought for N seconds" summary you can reopen.</p>
+    <PageShell
+      title="Reasoning"
+      section="AI Elements"
+      description={'Streams the agent\'s thinking as it happens, then collapses to a "Thought for N seconds" summary you can reopen.'}
+    >
+      <Example
+        layout="column"
+        align="stretch"
+        minHeight={300}
+        class="rsn__demo"
+        code={`<Reasoning streaming={streaming()}>{text()}</Reasoning>`}
+      >
+        <div class="rsn__row"><Button size="sm" onClick={run} disabled={streaming()}>{done() ? "Run again" : "Start thinking"}</Button></div>
+        <Show when={streaming() || done()}>
+          <Reasoning streaming={streaming()}>{text()}</Reasoning>
+        </Show>
+        <Show when={done()}>
+          <p class="rsn__answer">Add <code>"type": "module"</code> to package.json and pin Node 22 in your workflow.</p>
+        </Show>
+      </Example>
 
-        <h2>Live example</h2>
-        <div class="rsn__demo">
-          <div class="rsn__row"><Button size="sm" onClick={run} disabled={streaming()}>{done() ? "Run again" : "Start thinking"}</Button></div>
-          <Show when={streaming() || done()}>
-            <Reasoning streaming={streaming()}>{text()}</Reasoning>
-          </Show>
-          <Show when={done()}>
-            <p class="rsn__answer">Add <code>"type": "module"</code> to package.json and pin Node 22 in your workflow.</p>
-          </Show>
-        </div>
+      <Section title="Usage">
+        <Code code={`import { Reasoning } from "design-system";
 
-        <h2>Static</h2>
-        <div class="rsn__demo">
+<Reasoning streaming={isThinking()}>{thoughts()}</Reasoning>`} />
+      </Section>
+
+      <Section title="Static" description="Pass duration for a finished thought; defaultOpen shows it expanded.">
+        <Example
+          layout="column"
+          align="stretch"
+          class="rsn__demo"
+          code={`<Reasoning duration={12} defaultOpen>Compared three caching strategies…</Reasoning>
+<Reasoning duration={4}>Hidden until expanded.</Reasoning>`}
+        >
           <Reasoning duration={12} defaultOpen>{"Compared three caching strategies and picked stale-while-revalidate for its simplicity."}</Reasoning>
           <Reasoning duration={4}>{"Hidden until expanded."}</Reasoning>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={[
+            "Place it above the assistant's answer within the same message.",
+            <>Pass <code>streaming</code> so it opens and auto-closes on its own.</>,
+          ]}
+          dont={["Put the final answer inside it; keep it for intermediate thinking."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do place it above the assistant's answer within the same message.</li>
-          <li>Do pass <code>streaming</code> so it opens and auto-closes on its own.</li>
-          <li>Don't put the final answer inside it; keep it for intermediate thinking.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>The trigger is a button with <code>aria-expanded</code>; Enter and Space toggle it.</li>
           <li>The spinner exposes a status role labelled "Thinking".</li>
           <li>Shimmer and expand animations are disabled with <code>prefers-reduced-motion</code>.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

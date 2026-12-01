@@ -9,6 +9,7 @@ SolidJS design system: tokens (`src/tokens/tokens.css`, CSS variables with a `[d
 - `src/tokens`, `src/components`: the library (Solid 2.0: `@solidjs/web` JSX, `omit` instead of `splitProps`)
 - `src/docs/nav.ts`: single source of truth for sections/pages (Getting started, Foundations, Components, Resources)
 - `src/docs/pages/<section>/<Page>.tsx`: one empty page per entry, rendered via `PageShell`
+- `src/docs/kit`: the docs kit every page is built from (`Section`, `Example` with folded code, `Code`, 3-column `PropsTable`, `DocTable`, `DoDont`); conventions in `src/docs/kit/README.md`
 - `src/docs/router.ts`: tiny hash router (`#/components/button`)
 
 To add a page: create the file in `src/docs/pages/...` and add one line to `nav.ts`.

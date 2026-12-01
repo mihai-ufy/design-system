@@ -1,9 +1,9 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Checkbox } from "../../../components/Checkbox";
-import "./Checkbox.css";
 
-const props = [
+const props: PropRow[] = [
   ["label", "JSX.Element", "required", "Visible label text."],
   ["description", "JSX.Element", "-", "Secondary text under the label."],
   ["checked", "boolean", "-", "Controlled checked state."],
@@ -26,76 +26,88 @@ export default function CheckboxPage() {
   const toggle = (i: number, v: boolean) => setItems(items().map((x, j) => (j === i ? v : x)));
 
   return (
-    <PageShell title="Checkbox" section="Components">
-      <div class="cbx">
-        <p>A checkbox lets people toggle an option on or off, or pick any number of options from a list. It is built on Kobalte, so keyboard and screen reader behavior come for free.</p>
+    <PageShell title="Checkbox" section="Components" description="Toggles an option on or off, or picks any number of options from a list. Built on Kobalte.">
+      <Example minHeight={120} code={`const [on, setOn] = createSignal(true);
 
-        <h2>Default</h2>
-        <div class="cbx__row">
-          <Checkbox label="Subscribe to updates" checked={on()} onChange={setOn} />
-          <span>State: {on() ? "checked" : "unchecked"}</span>
-        </div>
+<Checkbox label="Subscribe to updates" checked={on()} onChange={setOn} />`}>
+        <Checkbox label="Subscribe to updates" checked={on()} onChange={setOn} />
+        <span>State: {on() ? "checked" : "unchecked"}</span>
+      </Example>
 
-        <h2>Sizes</h2>
-        <div class="cbx__row">
+      <Section title="Usage">
+        <Code code={`import { Checkbox } from "design-system";
+
+<Checkbox label="Accept terms" name="terms" />`} />
+      </Section>
+
+      <Section title="Sizes">
+        <Example minHeight={120} code={`<Checkbox size="sm" label="Small" defaultChecked />
+<Checkbox size="md" label="Medium" defaultChecked />`}>
           <Checkbox size="sm" label="Small" defaultChecked />
           <Checkbox size="md" label="Medium" defaultChecked />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>States</h2>
-        <div class="cbx__row">
+      <Section title="States" description="Unchecked, checked, indeterminate, disabled and invalid.">
+        <Example code={`<Checkbox label="Unchecked" />
+<Checkbox label="Checked" defaultChecked />
+<Checkbox label="Indeterminate" indeterminate />
+<Checkbox label="Disabled" disabled />
+<Checkbox label="Disabled checked" disabled defaultChecked />
+<Checkbox label="Invalid" invalid />`}>
           <Checkbox label="Unchecked" />
           <Checkbox label="Checked" defaultChecked />
           <Checkbox label="Indeterminate" indeterminate />
           <Checkbox label="Disabled" disabled />
           <Checkbox label="Disabled checked" disabled defaultChecked />
           <Checkbox label="Invalid" invalid />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>With description</h2>
-        <div class="cbx__row">
+      <Section title="With description">
+        <Example minHeight={120} code={`<Checkbox label="Email notifications" description="Receive a summary of activity once a day." />`}>
           <Checkbox label="Email notifications" description="Receive a summary of activity once a day." />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Indeterminate group</h2>
-        <p>Use the indeterminate state for a parent checkbox when only some children are selected.</p>
-        <div class="cbx__row">
-          <div class="cbx__col">
-            <Checkbox label="Select all" checked={all()} indeterminate={some() && !all()} onChange={toggleAll} />
-            <For each={["Design", "Engineering", "Marketing"]}>{(n, i) => (
-              <div style={{ "padding-inline-start": "var(--ds-space-6)" }}>
-                <Checkbox label={n} checked={items()[i()]} onChange={(v) => toggle(i(), v)} />
-              </div>
-            )}</For>
-          </div>
-        </div>
+      <Section title="Indeterminate group" description="Use the indeterminate state for a parent checkbox when only some children are selected.">
+        <Example layout="column" code={`<Checkbox
+  label="Select all"
+  checked={all()}
+  indeterminate={some() && !all()}
+  onChange={toggleAll}
+/>
+<For each={["Design", "Engineering", "Marketing"]}>{(n, i) => (
+  <Checkbox label={n} checked={items()[i()]} onChange={(v) => toggle(i(), v)} />
+)}</For>`}>
+          <Checkbox label="Select all" checked={all()} indeterminate={some() && !all()} onChange={toggleAll} />
+          <For each={["Design", "Engineering", "Marketing"]}>{(n, i) => (
+            <div style={{ "padding-inline-start": "var(--ds-space-6)" }}>
+              <Checkbox label={n} checked={items()[i()]} onChange={(v) => toggle(i(), v)} />
+            </div>
+          )}</For>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use checkboxes for independent choices where several can be selected.", "Write labels that describe the option, not the action, e.g. \"Email notifications\"."]}
+          dont={["Use a checkbox for an instant on/off setting; use a Switch.", "Use checkboxes for mutually exclusive options; use radios."]}
+        />
+      </Section>
 
-        <h2>Guidance</h2>
-        <ul>
-          <li>Do use checkboxes for independent choices where several can be selected.</li>
-          <li>Do write labels that describe the option, not the action, for example "Email notifications".</li>
-          <li>Don't use a checkbox for an instant on/off setting; use a Switch.</li>
-          <li>Don't use checkboxes for mutually exclusive options; use radios.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Renders a native checkbox input, so Space toggles it and Tab moves focus.</li>
           <li>The label is associated with the input; clicking the label toggles the checkbox.</li>
           <li>Indeterminate is exposed to assistive tech as a mixed state.</li>
           <li>A visible focus ring appears on keyboard focus only.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

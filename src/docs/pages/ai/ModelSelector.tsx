@@ -1,5 +1,6 @@
-import { createSignal, For } from "solid-js";
+import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { ModelSelector, ModelSelectorBar, ReasoningEffortSelector, type ModelOption, type ReasoningEffort } from "../../../components/ai/ModelSelector";
 import "./ModelSelector.css";
 
@@ -12,7 +13,7 @@ const models: ModelOption[] = [
   { id: "legacy", name: "Legacy 4", provider: "OpenAI", description: "Deprecated", context: "128K", disabled: true },
 ];
 
-const props = [
+const props: PropRow[] = [
   ["models", "ModelOption[]", "-", "Models to list; grouped by provider in first-seen order."],
   ["value / defaultValue", "string", "first model", "Selected model id (controlled / uncontrolled)."],
   ["onChange", "(id: string) => void", "-", "Called when a model is chosen."],
@@ -32,48 +33,55 @@ export default function ModelSelectorPage() {
     if (list.length && !list.includes(effort())) setEffort(list[list.length - 1]);
   };
   return (
-    <PageShell title="Model Selector" section="AI Elements">
-      <div class="msel">
-        <p>Two menus for choosing a model and its reasoning effort. The effort menu follows what the selected model supports.</p>
-        <h2>Example</h2>
-        <div class="msel__row">
-          <ModelSelectorBar>
-            <ModelSelector models={models} value={model()} onChange={pick} />
-            <ReasoningEffortSelector value={effort()} onChange={setEffort} efforts={efforts()} />
-          </ModelSelectorBar>
-          <span class="msel__out">Using <code>{model()}</code> at <code>{effort()}</code> effort</span>
-        </div>
+    <PageShell title="Model Selector" section="AI Elements" description="Two menus for choosing a model and its reasoning effort; the effort menu follows what the selected model supports.">
+      <Example minHeight={360} class="msel__row" code={`<ModelSelectorBar>
+  <ModelSelector models={models} value={model()} onChange={pick} />
+  <ReasoningEffortSelector value={effort()} onChange={setEffort} efforts={efforts()} />
+</ModelSelectorBar>`}>
+        <ModelSelectorBar>
+          <ModelSelector models={models} value={model()} onChange={pick} />
+          <ReasoningEffortSelector value={effort()} onChange={setEffort} efforts={efforts()} />
+        </ModelSelectorBar>
+        <span class="msel__out">Using <code>{model()}</code> at <code>{effort()}</code> effort</span>
+      </Example>
 
-        <h2>Model menu only</h2>
-        <div class="msel__row">
+      <Section title="Usage">
+        <Code code={`import { ModelSelector } from "design-system";
+
+const models = [
+  { id: "sonnet", name: "Sonnet", provider: "Anthropic", description: "Fast and balanced", context: "200K" },
+  …
+];
+
+<ModelSelector models={models} defaultValue="sonnet" onChange={(id) => setModel(id)} />`} />
+      </Section>
+
+      <Section title="Model menu only" description="Use ModelSelector on its own, or disabled.">
+        <Example minHeight={260} code={`<ModelSelector models={models.slice(0, 3)} defaultValue="opus" />
+<ModelSelector models={models} disabled />`}>
           <ModelSelector models={models.slice(0, 3)} defaultValue="opus" />
           <ModelSelector models={models} disabled />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={[<>Pass <code>efforts</code> from the selected model so unsupported levels are never offered.</>, "Reset the effort when the new model does not support the current one."]}
+          dont={["Use it for long lists that need search; use a Combobox instead."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do pass <code>efforts</code> from the selected model so unsupported levels are never offered.</li>
-          <li>Do reset the effort when the new model does not support the current one.</li>
-          <li>Don't use it for long lists that need search; use a Combobox instead.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Built on Kobalte DropdownMenu radio items: arrow keys move, Enter or Space selects, Escape closes.</li>
           <li>Typeahead jumps to matching names; focus returns to the trigger on close.</li>
           <li>The selected item is exposed with <code>aria-checked</code>; disabled models are skipped.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

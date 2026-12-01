@@ -1,5 +1,6 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { DocTable, Example, Section } from "../../kit";
 import "./Motion.css";
 
 const durations = [
@@ -28,45 +29,57 @@ export default function MotionPage() {
     setOn(!on());
   };
   return (
-    <PageShell title="Motion" section="Foundations">
-      <div class="motion">
-        <p>Motion explains change. Keep it short, purposeful and consistent by using shared duration and easing tokens rather than ad hoc values.</p>
+    <PageShell
+      title="Motion"
+      section="Foundations"
+      description="Motion explains change: keep it short, purposeful and consistent by using shared duration and easing tokens rather than ad hoc values."
+    >
+      <Section title="Durations">
+        <DocTable columns={["Token", "Value", "Use for"]}>
+          <For each={durations}>{(d) => <tr><td><code>{d[0]}</code></td><td>{d[1]}</td><td>{d[2]}</td></tr>}</For>
+        </DocTable>
+      </Section>
 
-        <h2>Durations</h2>
-        <table>
-          <thead><tr><th>Token</th><th>Value</th><th>Use for</th></tr></thead>
-          <tbody>
-            <For each={durations}>{(d) => <tr><td><code>{d[0]}</code></td><td>{d[1]}</td><td>{d[2]}</td></tr>}</For>
-          </tbody>
-        </table>
+      <Section title="Easing">
+        <DocTable columns={["Token", "Use for"]}>
+          <For each={eases}>{(e) => <tr><td><code>{e[0]}</code></td><td>{e[1]}</td></tr>}</For>
+        </DocTable>
+      </Section>
 
-        <h2>Easing</h2>
-        <table>
-          <thead><tr><th>Token</th><th>Use for</th></tr></thead>
-          <tbody>
-            <For each={eases}>{(e) => <tr><td><code>{e[0]}</code></td><td>{e[1]}</td></tr>}</For>
-          </tbody>
-        </table>
+      <Section
+        title="Live comparison"
+        description="The demo uses the literal token values so it still plays under reduced motion; the tokens themselves collapse to 0ms in that case."
+      >
+        <Example
+          layout="column"
+          align="stretch"
+          class="motion__demo"
+          code={`.dot {
+  transition-property: transform;
+  transition-duration: var(--ds-duration-base);
+  transition-timing-function: var(--ds-ease-standard);
+}`}
+          lang="css"
+        >
+          <div ref={demo} style={{ "--ds-travel": `${travel()}px` }}>
+            <button class="motion__btn" type="button" onClick={play}>Play</button>
+            <For each={durations}>{(d) => (
+              <div class="motion__row">
+                <span>{d[0].replace("--ds-", "")}</span>
+                <div class="motion__track" data-on={on() ? "" : undefined} style={{ "--ds-dur": d[1] }}><div class="motion__dot" /></div>
+              </div>
+            )}</For>
+            <For each={eases}>{(e) => (
+              <div class="motion__row">
+                <span>{e[0].replace("--ds-", "")}</span>
+                <div class="motion__track" data-on={on() ? "" : undefined} style={{ "--ds-dur": "400ms", "--ds-ease": `var(${e[0]})` }}><div class="motion__dot" /></div>
+              </div>
+            )}</For>
+          </div>
+        </Example>
+      </Section>
 
-        <h2>Live comparison</h2>
-        <p>The demo uses the literal token values so it still plays when your system requests reduced motion; the tokens themselves collapse to 0ms in that case.</p>
-        <div class="motion__demo" ref={demo} style={{ "--ds-travel": `${travel()}px` }}>
-          <button class="motion__btn" onClick={play}>Play</button>
-          <For each={durations}>{(d) => (
-            <div class="motion__row">
-              <span>{d[0].replace("--ds-", "")}</span>
-              <div class="motion__track" data-on={on() ? "" : undefined} style={{ "--ds-dur": d[1] }}><div class="motion__dot" /></div>
-            </div>
-          )}</For>
-          <For each={eases}>{(e) => (
-            <div class="motion__row">
-              <span>{e[0].replace("--ds-", "")}</span>
-              <div class="motion__track" data-on={on() ? "" : undefined} style={{ "--ds-dur": "400ms", "--ds-ease": `var(${e[0]})` }}><div class="motion__dot" /></div>
-            </div>
-          )}</For>
-        </div>
-
-        <h2>Guidelines</h2>
+      <Section title="Guidelines">
         <ul>
           <li>Animate transform and opacity; avoid animating layout properties.</li>
           <li>Entering elements use the enter curve, leaving elements the exit curve, and leaving should be faster.</li>
@@ -74,7 +87,7 @@ export default function MotionPage() {
           <li>Tokens collapse to 0ms under <code>prefers-reduced-motion</code>, so never hard-code durations.</li>
           <li>Never rely on motion alone to convey state.</li>
         </ul>
-      </div>
+      </Section>
     </PageShell>
   );
 }

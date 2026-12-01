@@ -1,5 +1,6 @@
-import { createSignal, For, onCleanup } from "solid-js";
+import { createSignal, onCleanup } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import {
   Trace, TraceLine, TraceIcon, TraceTitle, TraceDescription,
   TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent, TraceLink,
@@ -8,7 +9,7 @@ import { Popover } from "../../../components/Popover";
 import { Button } from "../../../components/Button";
 import "./Trace.css";
 
-const props = [
+const props: PropRow[] = [
   ["Trace: class", "string", "-", "The list. Also styles any trigger or link wrapping a TraceLine."],
   ["TraceLine: status", '"running" | "error" | "pending"', "-", "No status means done. Running shimmers the title."],
   ["TraceIcon", "children", "-", "Decorative, hidden from assistive tech. Before the title it names the action; after it, it is an indicator."],
@@ -40,7 +41,7 @@ function Live() {
     timer = setTimeout(() => setRunning(false), 3500);
   };
   return (
-    <div class="trc__stack">
+    <>
       <div class="trc__row"><Button size="sm" onClick={start}>{running() ? "Restart" : "Run command"}</Button></div>
       <Trace>
         <TraceCollapsible open={open() ?? running()} onOpenChange={setOpen}>
@@ -56,26 +57,56 @@ function Live() {
           </TraceCollapsibleContent>
         </TraceCollapsible>
       </Trace>
-    </div>
+    </>
   );
 }
 
 export default function TracePage() {
   return (
-    <PageShell title="Trace" section="AI Elements">
-      <div class="trc">
-        <p>Trace is a list of rows for the steps an agent takes, such as tool calls, subagent runs or file edits. Each row has an icon, a title, and an optional description and status. Rows can expand, link out, or open a dialog or popover.</p>
+    <PageShell
+      title="Trace"
+      section="AI Elements"
+      description="A list of rows for the steps an agent takes, such as tool calls, subagent runs or file edits, each with an icon, a title and an optional description and status."
+    >
+      <Example
+        align="stretch"
+        class="trc__demo"
+        code={`<Trace>
+  <TraceLine>
+    <TraceIcon><SearchIcon /></TraceIcon>
+    <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
+    <TraceDescription>12 results</TraceDescription>
+  </TraceLine>
+  <TraceLine>
+    <TraceIcon><FileIcon /></TraceIcon>
+    <TraceTitle>Edited src/config.ts</TraceTitle>
+    <TraceIcon><CheckIcon /></TraceIcon>
+  </TraceLine>
+</Trace>`}
+      >
+        <Trace>
+          <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Searched for minimumReleaseAge</TraceTitle><TraceDescription>12 results</TraceDescription></TraceLine>
+          <TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceIcon><CheckIcon /></TraceIcon></TraceLine>
+        </Trace>
+      </Example>
 
-        <h2>Single steps</h2>
-        <div class="trc__stack">
-          <Trace>
-            <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Searched for minimumReleaseAge</TraceTitle><TraceDescription>12 results</TraceDescription></TraceLine>
-            <TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceIcon><CheckIcon /></TraceIcon></TraceLine>
-          </Trace>
-        </div>
+      <Section title="Usage">
+        <Code code={`import { Trace, TraceLine, TraceIcon, TraceTitle, TraceDescription } from "design-system";
 
-        <h2>Expandable</h2>
-        <div class="trc__stack">
+<Trace>
+  <TraceLine><TraceIcon>{icon}</TraceIcon><TraceTitle>Ran pnpm install</TraceTitle></TraceLine>
+</Trace>`} />
+      </Section>
+
+      <Section title="Expandable" description="Wrap a line in TraceCollapsibleTrigger to reveal details.">
+        <Example align="stretch" class="trc__demo" code={`<Trace>
+  <TraceCollapsible>
+    <TraceCollapsibleTrigger>
+      <TraceLine><TraceIcon><TerminalIcon /></TraceIcon><TraceTitle>Ran node --version</TraceTitle></TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent>v24.18.0</TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>`}>
           <Trace>
             <TraceCollapsible>
               <TraceCollapsibleTrigger>
@@ -84,10 +115,24 @@ export default function TracePage() {
               <TraceCollapsibleContent><span class="trc__out">v24.18.0</span></TraceCollapsibleContent>
             </TraceCollapsible>
           </Trace>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Nested</h2>
-        <div class="trc__stack">
+      <Section title="Nested" description="Collapsibles can contain lines and further collapsibles; keepMounted preserves nested state.">
+        <Example align="stretch" class="trc__demo" code={`<Trace>
+  <TraceCollapsible defaultOpen>
+    <TraceCollapsibleTrigger>
+      <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Explored the codebase</TraceTitle><TraceDescription>3 steps</TraceDescription></TraceLine>
+    </TraceCollapsibleTrigger>
+    <TraceCollapsibleContent keepMounted>
+      <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Searched for session refresh</TraceTitle></TraceLine>
+      <TraceCollapsible>
+        <TraceCollapsibleTrigger>…</TraceCollapsibleTrigger>
+        <TraceCollapsibleContent>212 lines</TraceCollapsibleContent>
+      </TraceCollapsible>
+    </TraceCollapsibleContent>
+  </TraceCollapsible>
+</Trace>`}>
           <Trace>
             <TraceCollapsible defaultOpen>
               <TraceCollapsibleTrigger>
@@ -104,18 +149,33 @@ export default function TracePage() {
               </TraceCollapsibleContent>
             </TraceCollapsible>
           </Trace>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Links</h2>
-        <div class="trc__stack">
+      <Section title="Links" description="TraceLink wraps a line in an anchor; external links get an arrow.">
+        <Example align="stretch" class="trc__demo" code={`<Trace>
+  <TraceLink href="#/ai/trace"><TraceLine>…</TraceLine></TraceLink>
+  <TraceLink href="https://ui.shadcn.com/docs/components/base/trace" target="_blank">
+    <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Read the shadcn Trace docs</TraceTitle></TraceLine>
+  </TraceLink>
+</Trace>`}>
           <Trace>
             <TraceLink href="#/ai/trace"><TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Opened the changelog</TraceTitle></TraceLine></TraceLink>
             <TraceLink href="https://ui.shadcn.com/docs/components/base/trace" target="_blank"><TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Read the shadcn Trace docs</TraceTitle></TraceLine></TraceLink>
           </Trace>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Sources</h2>
-        <div class="trc__stack">
+      <Section title="Sources" description="A collapsible whose content is a list of links.">
+        <Example align="stretch" class="trc__demo" code={`<TraceCollapsible>
+  <TraceCollapsibleTrigger>
+    <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Searched the web</TraceTitle><TraceDescription>3 sources</TraceDescription></TraceLine>
+  </TraceCollapsibleTrigger>
+  <TraceCollapsibleContent>
+    <TraceLink href="https://nodejs.org" target="_blank"><TraceLine><TraceTitle>Node.js releases</TraceTitle></TraceLine></TraceLink>
+    …
+  </TraceCollapsibleContent>
+</TraceCollapsible>`}>
           <Trace>
             <TraceCollapsible>
               <TraceCollapsibleTrigger>
@@ -128,10 +188,18 @@ export default function TracePage() {
               </TraceCollapsibleContent>
             </TraceCollapsible>
           </Trace>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Popover</h2>
-        <div class="trc__stack">
+      <Section title="Popover" description="Open details in a Popover using the ds-trace__trigger class.">
+        <Example align="stretch" minHeight={280} class="trc__demo" code={`<Trace>
+  <Popover triggerClass="ds-trace__trigger" title="Edited src/config.ts" trigger={
+    <TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceDescription>+4 -1</TraceDescription></TraceLine>
+  }>
+    - minimumReleaseAge: 0
+    + minimumReleaseAge: 1440
+  </Popover>
+</Trace>`}>
           <Trace>
             <Popover triggerClass="ds-trace__trigger" title="Edited src/config.ts" trigger={
               <TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceDescription>+4 -1</TraceDescription></TraceLine>
@@ -139,33 +207,53 @@ export default function TracePage() {
               <span class="trc__out">- minimumReleaseAge: 0{"\n"}+ minimumReleaseAge: 1440</span>
             </Popover>
           </Trace>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Statuses</h2>
-        <div class="trc__stack">
+      <Section title="Statuses" description="No status means done; running, error and pending change the row's look.">
+        <Example align="stretch" class="trc__demo" code={`<TraceLine>…Ran pnpm install</TraceLine>
+<TraceLine status="running">…Running pnpm build</TraceLine>
+<TraceLine status="error">…Failed to run pnpm lint</TraceLine>
+<TraceLine status="pending">…Waiting to run pnpm deploy</TraceLine>`}>
           <Trace>
             <TraceLine><TraceIcon><TerminalIcon /></TraceIcon><TraceTitle>Ran pnpm install</TraceTitle></TraceLine>
             <TraceLine status="running"><TraceIcon><TerminalIcon /></TraceIcon><TraceTitle>Running pnpm build</TraceTitle></TraceLine>
             <TraceLine status="error"><TraceIcon><TerminalIcon /></TraceIcon><TraceTitle>Failed to run pnpm lint</TraceTitle></TraceLine>
             <TraceLine status="pending"><TraceIcon><TerminalIcon /></TraceIcon><TraceTitle>Waiting to run pnpm deploy</TraceTitle></TraceLine>
           </Trace>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Live example</h2>
-        <Live />
+      <Section title="Live example" description="A row that opens while running and shows its result when done.">
+        <Example layout="column" align="stretch" class="trc__demo" code={`<TraceCollapsible open={open() ?? running()} onOpenChange={setOpen}>
+  <TraceCollapsibleTrigger>
+    <TraceLine status={running() ? "running" : undefined}>
+      <TraceIcon><TerminalIcon /></TraceIcon>
+      <TraceTitle>{running() ? "Running pnpm test" : "Ran pnpm test"}</TraceTitle>
+      <TraceDescription>{running() ? "" : "3.5s"}</TraceDescription>
+    </TraceLine>
+  </TraceCollapsibleTrigger>
+  <TraceCollapsibleContent>{running() ? "Running 42 tests..." : "42 passed"}</TraceCollapsibleContent>
+</TraceCollapsible>`}>
+          <Live />
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Part / prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={[
+            "Write titles as full sentences and state status in the title.",
+            "Use TraceCollapsible for details that are only sometimes needed.",
+          ]}
+          dont={[
+            "Rely on the icon or colour alone to convey status.",
+            "Put long output in a row; link out or use a popover.",
+          ]}
+        />
+      </Section>
 
-        <h2>Accessibility</h2>
-        <ul class="trc__ul">
+      <Section title="Accessibility">
+        <ul>
           <li>A standalone <code>TraceLine</code> is a span and is read as text.</li>
           <li>Inside <code>TraceCollapsibleTrigger</code> it becomes a button with <code>aria-expanded</code>.</li>
           <li>Icons are hidden from assistive tech, so write titles as full sentences, and state status in the title (e.g. "Failed to run pnpm build").</li>
@@ -173,7 +261,11 @@ export default function TracePage() {
           <li>External links announce "(opens in a new tab)".</li>
           <li>The shimmer stops under reduced motion.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

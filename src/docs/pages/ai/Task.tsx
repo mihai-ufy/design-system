@@ -1,11 +1,12 @@
 import { createSignal, For, onCleanup, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Task, TaskTrigger, TaskContent, TaskItem, TaskItemFile, type TaskStatus } from "../../../components/ai/Task";
 import { Button } from "../../../components/Button";
 import { Badge } from "../../../components/Badge";
 import "./Task.css";
 
-const props = [
+const props: PropRow[] = [
   ["Task: open / defaultOpen", "boolean", "defaultOpen = true", "Controlled or initial expanded state."],
   ["Task: onOpenChange", "(open: boolean) => void", "-", "Called when the user toggles the task."],
   ["TaskTrigger: title", "JSX.Element", "-", "Heading of the task."],
@@ -42,7 +43,7 @@ function Live() {
   const status = (i: number): TaskStatus => (i < n() ? "done" : i === n() ? (active() ? "running" : "pending") : "pending");
   const overall = (): TaskStatus => (n() >= steps.length ? "done" : active() || n() > 0 ? "running" : "pending");
   return (
-    <div class="tsk__stack">
+    <>
       <div class="tsk__row">
         <Button size="sm" onClick={run}>{n() === 0 && !active() ? "Start task" : "Restart"}</Button>
         <Badge tone={overall() === "done" ? "success" : overall() === "running" ? "info" : "neutral"}>{overall()}</Badge>
@@ -57,51 +58,93 @@ function Live() {
           )}</For>
         </TaskContent>
       </Task>
-    </div>
+    </>
   );
 }
 
 export default function TaskPage() {
   return (
-    <PageShell title="Task" section="AI Elements">
-      <div class="tsk">
-        <p>Task shows the steps an agent takes as it works. It is a collapsible group with a status icon, a title and a list of steps, which can reference files.</p>
-        <h2>Live example</h2>
+    <PageShell
+      title="Task"
+      section="AI Elements"
+      description="Shows the steps an agent takes as it works: a collapsible group with a status icon, a title and a list of steps that can reference files."
+    >
+      <Example
+        layout="column"
+        align="stretch"
+        minHeight={300}
+        class="tsk__demo"
+        code={`<Task>
+  <TaskTrigger title="Fix token refresh bug" status="running" meta="2/5" />
+  <TaskContent>
+    <TaskItem status="done">Searching the codebase for <TaskItemFile>auth/session.ts</TaskItemFile></TaskItem>
+    <TaskItem status="running">Patching refresh logic to rotate tokens</TaskItem>
+    <TaskItem status="pending">Running the test suite</TaskItem>
+  </TaskContent>
+</Task>`}
+      >
         <Live />
+      </Example>
 
-        <h2>Statuses</h2>
-        <div class="tsk__stack">
+      <Section title="Usage">
+        <Code code={`import { Task, TaskTrigger, TaskContent, TaskItem } from "design-system";
+
+<Task>
+  <TaskTrigger title="Install dependencies" status="done" />
+  <TaskContent><TaskItem>Resolved 214 packages</TaskItem></TaskContent>
+</Task>`} />
+      </Section>
+
+      <Section title="Statuses" description="Each task and step is pending, running, done or error.">
+        <Example
+          layout="column"
+          align="stretch"
+          class="tsk__demo"
+          code={`<Task defaultOpen={false}>
+  <TaskTrigger title="Install dependencies" status="done" meta="2 steps" />
+  <TaskContent>…</TaskContent>
+</Task>
+<Task>
+  <TaskTrigger title="Build project" status="error" meta="failed" />
+  <TaskContent>
+    <TaskItem status="done">Compiled 41 modules</TaskItem>
+    <TaskItem status="error">Type error in <TaskItemFile>api/client.ts</TaskItemFile></TaskItem>
+  </TaskContent>
+</Task>
+<Task defaultOpen={false}>
+  <TaskTrigger title="Deploy preview" status="pending" />
+  <TaskContent>…</TaskContent>
+</Task>`}
+        >
           <Task defaultOpen={false}><TaskTrigger title="Install dependencies" status="done" meta="2 steps" />
             <TaskContent><TaskItem>Resolved 214 packages</TaskItem><TaskItem>Wrote <TaskItemFile>pnpm-lock.yaml</TaskItemFile></TaskItem></TaskContent></Task>
           <Task><TaskTrigger title="Build project" status="error" meta="failed" />
             <TaskContent><TaskItem status="done">Compiled 41 modules</TaskItem><TaskItem status="error">Type error in <TaskItemFile>api/client.ts</TaskItemFile></TaskItem></TaskContent></Task>
           <Task defaultOpen={false}><TaskTrigger title="Deploy preview" status="pending" /><TaskContent><TaskItem status="pending">Waiting for build</TaskItem></TaskContent></Task>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Part / prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={[
+            <>Compose <code>Task</code>, <code>TaskTrigger</code>, <code>TaskContent</code> and <code>TaskItem</code>.</>,
+            "Update item status as work progresses so users can follow along.",
+          ]}
+          dont={["Put long output in steps; link to a Terminal or Tool panel instead."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul class="tsk__ul">
-          <li>Do compose <code>Task</code>, <code>TaskTrigger</code>, <code>TaskContent</code> and <code>TaskItem</code>.</li>
-          <li>Do update item status as work progresses so users can follow along.</li>
-          <li>Don't put long output in steps; link to a Terminal or Tool panel instead.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
-        <ul class="tsk__ul">
+      <Section title="Accessibility">
+        <ul>
           <li>The trigger is a button with <code>aria-expanded</code>, toggled with Enter or Space.</li>
           <li>Status icons carry text labels; the running step has <code>aria-current="step"</code>.</li>
           <li>Steps are an unordered list. Animation is disabled under reduced motion.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

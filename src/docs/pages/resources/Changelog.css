@@ -1,6 +1,0 @@
-.cl p { color: var(--ds-text-muted); line-height: 1.6; }
-.cl h2 { margin: var(--ds-space-6) 0 var(--ds-space-1); font-size: var(--ds-text-lg); display: flex; align-items: center; gap: var(--ds-space-2); }
-.cl__date { color: var(--ds-text-muted); font-size: var(--ds-text-sm); font-weight: normal; }
-.cl__tag { padding: 0 var(--ds-space-2); background: var(--ds-primary-soft); color: var(--ds-primary); border-radius: var(--ds-radius-full); font-size: var(--ds-text-sm); }
-.cl h3 { margin: var(--ds-space-4) 0 var(--ds-space-1); font-size: var(--ds-text-sm); text-transform: uppercase; color: var(--ds-text-muted); }
-.cl ul { margin: 0; padding-inline-start: var(--ds-space-5); line-height: 1.7; }

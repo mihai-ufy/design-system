@@ -1,9 +1,9 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { InlineCitation, InlineCitationText, InlineCitationCard, type CitationSource } from "../../../components/ai/InlineCitation";
 import "./InlineCitation.css";
 
-const props = [
+const props: PropRow[] = [
   ["InlineCitation", "span props", "-", "Inline wrapper around the cited text and its card."],
   ["InlineCitationText", "span props", "-", "Highlights the cited phrase."],
   ["InlineCitationCard.sources", "CitationSource[]", "-", "Sources: title, url, description?, meta?. Badge shows first host plus +N."],
@@ -18,49 +18,63 @@ const spec: CitationSource = { title: "Fetch Living Standard", url: "https://fet
 
 export default function InlineCitationPage() {
   return (
-    <PageShell title="Inline Citation" section="AI Elements">
-      <div class="icp">
-        <p>Inline Citation marks a phrase in AI-written text and reveals its sources in a card on hover or keyboard focus. Multiple sources can be paged through.</p>
-        <h2>Examples</h2>
-        <div class="icp__demo">
-          <p>
-            Modern browsers expose network access through a promise-based API.{" "}
+    <PageShell title="Inline Citation" section="AI Elements" description="Marks a phrase in AI-written text and reveals its sources in a card on hover or keyboard focus.">
+      <Example align="stretch" code={`<InlineCitation>
+  <InlineCitationText>Requests can be cancelled with an AbortSignal</InlineCitationText>
+  <InlineCitationCard sources={[web, mdn, spec]} />
+</InlineCitation>`}>
+        <p class="icp__text">
+          Modern browsers expose network access through a promise-based API.{" "}
+          <InlineCitation>
+            <InlineCitationText>Requests can be cancelled with an AbortSignal</InlineCitationText>
+            <InlineCitationCard sources={[web, mdn, spec]} />
+          </InlineCitation>
+          {" "}and the same primitives underpin the platform's streaming responses.{" "}
+          <InlineCitation>
+            <InlineCitationText>Responses expose a readable body stream</InlineCitationText>
+            <InlineCitationCard sources={[mdn]} />
+          </InlineCitation>
+        </p>
+      </Example>
+
+      <Section title="Usage">
+        <Code code={`import { InlineCitation, InlineCitationText, InlineCitationCard } from "design-system";
+
+<InlineCitation>
+  <InlineCitationText>Responses expose a readable body stream</InlineCitationText>
+  <InlineCitationCard sources={[{ title: "Using the Fetch API", url: "https://…" }]} />
+</InlineCitation>`} />
+      </Section>
+
+      <Section title="Multiple sources" description="Pass several sources to one card; they can be paged through.">
+        <Example minHeight={300} code={`<InlineCitationCard sources={[web, mdn, spec]} />`}>
+          <p class="icp__text">
             <InlineCitation>
-              <InlineCitationText>Requests can be cancelled with an AbortSignal</InlineCitationText>
+              <InlineCitationText>Backed by three sources</InlineCitationText>
               <InlineCitationCard sources={[web, mdn, spec]} />
             </InlineCitation>
-            {" "}and the same primitives underpin the platform's streaming responses.{" "}
-            <InlineCitation>
-              <InlineCitationText>Responses expose a readable body stream</InlineCitationText>
-              <InlineCitationCard sources={[mdn]} />
-            </InlineCitation>
           </p>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Place the card right after the claim it supports.", "Pass several sources to one card when they back the same claim."]}
+          dont={["Hide essential information only inside the hover card; the badge also links to the first source."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do place the card right after the claim it supports.</li>
-          <li>Do pass several sources to one card when they back the same claim.</li>
-          <li>Don't hide essential information only inside the hover card; the badge also links to the first source.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>The badge is a real link with an accessible name listing the host and extra source count.</li>
           <li>The card opens on keyboard focus as well as hover and closes with Escape.</li>
           <li>Carousel buttons are labelled and the current position is announced politely.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

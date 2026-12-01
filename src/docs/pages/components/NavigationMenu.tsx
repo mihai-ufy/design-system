@@ -1,9 +1,9 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { NavigationMenu } from "../../../components/NavigationMenu";
 import "./NavigationMenu.css";
 
-const props = [
+const props: PropRow[] = [
   ["items", "NavigationMenuItem[]", "-", "Top-level entries: { value, label, href?, content?, disabled?, active? }. Items with content become disclosure triggers; others are links."],
   ["aria-label", "string", '"Main"', "Accessible name of the nav landmark."],
   ["class", "string", "-", "Extra class names on the nav element."],
@@ -15,47 +15,53 @@ const links = (names: string[]) => (
 
 export default function NavigationMenuPage() {
   return (
-    <PageShell title="Navigation Menu" section="Components">
-      <div class="navm">
-        <p>A collection of links and disclosure panels for site navigation.</p>
+    <PageShell title="Navigation Menu" section="Components" description="A collection of links and disclosure panels for site navigation.">
+      <Example align="stretch" minHeight={260} class="navm" code={`<NavigationMenu aria-label="Example" items={[
+  { value: "home", label: "Home", href: "#", active: true },
+  { value: "components", label: "Components", content: <Links /> },
+  { value: "guides", label: "Guides", content: <Links /> },
+  { value: "docs", label: "Docs", href: "#" },
+]} />`}>
+        <NavigationMenu aria-label="Example" items={[
+          { value: "home", label: "Home", href: "#", active: true },
+          { value: "components", label: "Components", content: links(["Button", "Card", "Dialog"]) },
+          { value: "guides", label: "Guides", content: links(["Getting started", "Theming"]) },
+          { value: "docs", label: "Docs", href: "#" },
+        ]} />
+      </Example>
 
-        <h2>Basic</h2>
-        <div class="navm__box">
-          <NavigationMenu aria-label="Example" items={[
-            { value: "home", label: "Home", href: "#", active: true },
-            { value: "components", label: "Components", content: links(["Button", "Card", "Dialog"]) },
-            { value: "guides", label: "Guides", content: links(["Getting started", "Theming"]) },
-            { value: "docs", label: "Docs", href: "#" },
-          ]} />
-        </div>
+      <Section title="Usage">
+        <Code code={`import { NavigationMenu } from "design-system";
 
-        <h2>Disabled item</h2>
-        <div class="navm__box">
+<NavigationMenu
+  aria-label="Main"
+  items={[
+    { value: "home", label: "Home", href: "/", active: true },
+    { value: "guides", label: "Guides", content: <GuideLinks /> },
+  ]}
+/>`} />
+      </Section>
+
+      <Section title="Disabled item" description="Disabled items cannot open their panel.">
+        <Example align="stretch" minHeight={120} code={`<NavigationMenu aria-label="With disabled" items={[
+  { value: "a", label: "Available", href: "#" },
+  { value: "b", label: "Unavailable", content: "Hidden", disabled: true },
+]} />`}>
           <NavigationMenu aria-label="With disabled" items={[
             { value: "a", label: "Available", href: "#" },
             { value: "b", label: "Unavailable", content: "Hidden", disabled: true },
           ]} />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it for a few top-level site sections, with links grouped inside panels.", <>Mark the current page with <code>active</code>.</>]}
+          dont={["Use it for application actions (use Dropdown Menu) or in-page switching (use Tabs).", "Nest panels deeply; keep to one level."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it for a few top-level site sections, with links grouped inside panels.</li>
-          <li>Do mark the current page with <code>active</code>.</li>
-          <li>Don't use it for application actions (use Dropdown Menu) or for in-page switching (use Tabs).</li>
-          <li>Don't nest panels deeply; keep to one level.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Renders a <code>nav</code> landmark containing a list; set a unique <code>aria-label</code> if there are several.</li>
           <li>Triggers are buttons with <code>aria-expanded</code> and <code>aria-controls</code> (disclosure pattern).</li>
@@ -63,7 +69,11 @@ export default function NavigationMenuPage() {
           <li>Escape closes the panel and returns focus to its trigger; clicking outside also closes it.</li>
           <li>The current link has <code>aria-current="page"</code>.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

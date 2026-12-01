@@ -1,9 +1,5 @@
-.msc p { color: var(--ds-text-muted); line-height: 1.6; }
-.msc h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
-.msc__row { display: flex; gap: var(--ds-space-3); align-items: center; flex-wrap: wrap; margin-bottom: var(--ds-space-3); }
-.msc__frame { height: 280px; max-width: 560px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); background: var(--ds-bg); }
+.msc__canvas { gap: var(--ds-space-3); align-items: stretch; }
+.msc__canvas > button { align-self: flex-start; }
+.msc__frame { height: 280px; max-width: 560px; width: 100%; margin-inline: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); background: var(--ds-bg); }
 .msc__msg { padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-md); background: var(--ds-bg-muted, var(--ds-border)); color: var(--ds-text); font-size: var(--ds-text-sm); max-width: 80%; }
 .msc__msg--user { align-self: flex-end; border: 1px solid var(--ds-border); background: transparent; }
-.msc table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.msc th, .msc td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
-.msc ul.msc__ul { color: var(--ds-text-muted); line-height: 1.7; }

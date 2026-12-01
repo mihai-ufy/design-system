@@ -1,9 +1,8 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { NativeSelect } from "../../../components/NativeSelect";
-import "./NativeSelect.css";
 
-const props = [
+const props: PropRow[] = [
   ["options", "(Option | Group)[]", "-", "Options as { value, label, disabled? } or groups as { label, options, disabled? }. Omit to pass <option> children."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Control height and text size."],
   ["invalid", "boolean", "false", "Danger border and aria-invalid."],
@@ -26,62 +25,79 @@ const grouped = [
 
 export default function NativeSelectPage() {
   return (
-    <PageShell title="Native select" section="Components">
-      <div class="nsel">
-        <p>Native select is a styled browser <code>&lt;select&gt;</code>. Unlike the custom Select, it opens the platform picker, which is best on mobile and for long lists, and it works with forms and autofill with no extra code.</p>
+    <PageShell title="Native select" section="Components" description={<>A styled browser <code>&lt;select&gt;</code> that opens the platform picker, which is best on mobile and for long lists and works with forms and autofill.</>}>
+      <Example code={`<NativeSelect aria-label="Fruit" placeholder="Choose a fruit" options={fruit} />`}>
+        <NativeSelect aria-label="Fruit" placeholder="Choose a fruit" options={fruit} />
+      </Example>
 
-        <h2>Default</h2>
-        <div class="nsel__row"><NativeSelect aria-label="Fruit" placeholder="Choose a fruit" options={fruit} /></div>
+      <Section title="Usage">
+        <Code code={`import { NativeSelect } from "design-system";
 
-        <h2>Groups</h2>
-        <div class="nsel__row"><NativeSelect aria-label="Food" options={grouped} defaultValue="leek" /></div>
+const fruit = [{ value: "apple", label: "Apple" }, …];
 
-        <h2>Children</h2>
-        <div class="nsel__row">
+<NativeSelect aria-label="Fruit" options={fruit} />`} />
+      </Section>
+
+      <Section title="Groups" description="Pass groups of options to organize long lists.">
+        <Example code={`const grouped = [
+  { label: "Fruit", options: fruit },
+  { label: "Vegetables", options: […] },
+];
+
+<NativeSelect aria-label="Food" options={grouped} defaultValue="leek" />`}>
+          <NativeSelect aria-label="Food" options={grouped} defaultValue="leek" />
+        </Example>
+      </Section>
+
+      <Section title="Children" description="Omit options to pass native option elements.">
+        <Example code={`<NativeSelect aria-label="Plan">
+  <option value="free">Free</option>
+  <option value="pro">Pro</option>
+</NativeSelect>`}>
           <NativeSelect aria-label="Plan">
             <option value="free">Free</option>
             <option value="pro">Pro</option>
           </NativeSelect>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Sizes</h2>
-        <div class="nsel__row">
+      <Section title="Sizes">
+        <Example code={`<NativeSelect size="sm" aria-label="Small" options={fruit} />
+<NativeSelect size="md" aria-label="Medium" options={fruit} />
+<NativeSelect size="lg" aria-label="Large" options={fruit} />`}>
           <NativeSelect size="sm" aria-label="Small" options={fruit} />
           <NativeSelect size="md" aria-label="Medium" options={fruit} />
           <NativeSelect size="lg" aria-label="Large" options={fruit} />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>States</h2>
-        <div class="nsel__row">
+      <Section title="States" description="Disabled and invalid.">
+        <Example code={`<NativeSelect disabled aria-label="Disabled" options={fruit} />
+<NativeSelect invalid aria-label="Invalid" placeholder="Required" options={fruit} />`}>
           <NativeSelect disabled aria-label="Disabled" options={fruit} />
           <NativeSelect invalid aria-label="Invalid" placeholder="Required" options={fruit} />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it for simple choices, mobile-first forms and long lists such as countries.", "Use groups to organize many options."]}
+          dont={["Use it when options need icons, rich content or search; use Select or Combobox."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it for simple choices, mobile-first forms and long lists such as countries.</li>
-          <li>Do use groups to organize many options.</li>
-          <li>Don't use it when options need icons, rich content or search; use Select or Combobox.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>It is a real <code>&lt;select&gt;</code>, so keyboard, typeahead and screen reader behavior come from the browser.</li>
           <li>Always give it a name with a visible label or <code>aria-label</code>.</li>
           <li><code>invalid</code> sets <code>aria-invalid="true"</code>; pair it with error text.</li>
           <li>The chevron is decorative and hidden from assistive tech.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

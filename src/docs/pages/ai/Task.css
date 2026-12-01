@@ -1,7 +1,2 @@
-.tsk p { color: var(--ds-text-muted); line-height: 1.6; }
-.tsk h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.tsk__demo { max-width: 640px; margin-inline: auto; width: 100%; justify-content: flex-start; }
 .tsk__row { display: flex; gap: var(--ds-space-3); align-items: center; flex-wrap: wrap; margin-bottom: var(--ds-space-3); }
-.tsk__stack { display: flex; flex-direction: column; gap: var(--ds-space-3); max-width: 560px; }
-.tsk table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.tsk th, .tsk td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
-.tsk ul.tsk__ul { color: var(--ds-text-muted); line-height: 1.7; }

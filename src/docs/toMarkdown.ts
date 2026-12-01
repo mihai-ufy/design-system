@@ -4,6 +4,7 @@ const clean = (s: string) => s.replace(/\s+/g, " ");
 function inline(node: Node): string {
   if (node.nodeType === Node.TEXT_NODE) return clean(node.textContent ?? "");
   if (!(node instanceof HTMLElement)) return "";
+  if (node.dataset.md === "skip") return "";
   const inner = () => Array.from(node.childNodes).map(inline).join("");
   switch (node.tagName) {
     case "CODE": return "`" + (node.textContent ?? "").replace(/`/g, "'") + "`";
@@ -19,8 +20,13 @@ function inline(node: Node): string {
 const BLOCK = new Set(["P", "UL", "OL", "TABLE", "PRE", "H1", "H2", "H3", "H4", "H5", "H6", "BLOCKQUOTE", "HR"]);
 
 function table(el: HTMLElement): string {
-  const rows = Array.from(el.querySelectorAll("tr")).map((tr) =>
-    Array.from(tr.children).map((c) => inline(c).trim().replace(/\|/g, "\\|")));
+  // Docs kit props tables keep descriptions out of the grid (behind an info button) but export them as a column.
+  const extra = el.dataset.mdDesc;
+  const rows = Array.from(el.querySelectorAll("tr")).map((tr, i) => {
+    const cells = Array.from(tr.children).map((c) => inline(c).trim());
+    if (extra) cells.push(i === 0 ? extra : clean(tr.dataset.desc ?? ""));
+    return cells.map((c) => c.replace(/\|/g, "\\|"));
+  });
   if (!rows.length) return "";
   const cols = Math.max(...rows.map((r) => r.length));
   const pad = (r: string[]) => `| ${Array.from({ length: cols }, (_, i) => r[i] ?? "").join(" | ")} |`;
@@ -44,6 +50,7 @@ function blocks(node: Node, out: string[]) {
       continue;
     }
     const tag = child.tagName;
+    if (child.dataset.md === "skip") continue;
     if (tag === "SCRIPT" || tag === "STYLE" || child.getAttribute("aria-hidden") === "true" && !BLOCK.has(tag)) continue;
     if (/^H[1-6]$/.test(tag)) out.push(`${"#".repeat(Number(tag[1]))} ${inline(child).trim()}`);
     else if (tag === "P") { const t = inline(child).trim(); if (t) out.push(t); }

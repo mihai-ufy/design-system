@@ -1,8 +1,0 @@
-.cal p { color: var(--ds-text-muted); line-height: 1.6; }
-.cal h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
-.cal__row { display: flex; gap: var(--ds-space-6); align-items: center; flex-wrap: wrap; padding: var(--ds-space-4);
-  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
-.cal table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.cal th, .cal td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
-.cal ul { color: var(--ds-text-muted); line-height: 1.7; }
-@media (max-width: 360px) { .cal__row { padding: var(--ds-space-2); } }

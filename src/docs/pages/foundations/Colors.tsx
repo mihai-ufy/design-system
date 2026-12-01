@@ -1,5 +1,6 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { DocTable, Example, Section, SubSection } from "../../kit";
 import "./Colors.css";
 
 const ramps: Record<string, string[]> = {
@@ -28,21 +29,16 @@ const semantic: [string, string, string][] = [
 
 export default function ColorsPage() {
   return (
-    <PageShell title="Colors" section="Foundations">
-      <div class="colors">
-        <p>
-          Color is organised in two layers. Raw palette scales hold the actual values; semantic tokens
-          give them a job. Components should only reach for semantic tokens so light and dark themes
-          stay in sync.
-        </p>
-
-        <h2>Palette</h2>
-        <p>Raw scales. Higher numbers are darker in the light theme.</p>
+    <PageShell
+      title="Colors"
+      section="Foundations"
+      description="Raw palette scales hold the values and semantic tokens give them a job, so components stay in sync across light and dark themes."
+    >
+      <Section title="Palette" description="Raw scales. Higher numbers are darker in the light theme.">
         <For each={Object.entries(ramps)}>
           {([name, steps]) => (
-            <>
-              <h3>{name}</h3>
-              <div class="colors__ramp">
+            <SubSection title={name}>
+              <Example align="stretch" class="colors__ramp" label={`${name} scale`}>
                 <For each={steps}>
                   {(s) => (
                     <div class="colors__chip">
@@ -54,38 +50,41 @@ export default function ColorsPage() {
                     </div>
                   )}
                 </For>
-              </div>
-            </>
+              </Example>
+            </SubSection>
           )}
         </For>
+      </Section>
 
-        <h2>Semantic tokens</h2>
-        <p>These switch values in dark mode. Prefer them in all component styles.</p>
-        <table>
-          <thead>
-            <tr><th>Token</th><th>Role</th><th>Use for</th></tr>
-          </thead>
-          <tbody>
-            <For each={semantic}>
-              {([token, role, use]) => (
-                <tr>
-                  <td><span class="dot" style={{ background: `var(${token})` }} /><code>{token}</code></td>
-                  <td>{role}</td>
-                  <td>{use}</td>
-                </tr>
-              )}
-            </For>
-          </tbody>
-        </table>
+      <Section title="Semantic tokens" description="These switch values in dark mode. Prefer them in all component styles.">
+        <DocTable columns={["Token", "Role", "Use for"]}>
+          <For each={semantic}>
+            {([token, role, use]) => (
+              <tr>
+                <td><span class="colors__dot" style={{ background: `var(${token})` }} /><code>{token}</code></td>
+                <td>{role}</td>
+                <td>{use}</td>
+              </tr>
+            )}
+          </For>
+        </DocTable>
+      </Section>
 
-        <h2>In context</h2>
-        <div class="colors__demo">
-          <div class="colors__alert" style={{ background: "var(--ds-primary-soft)", "border-color": "var(--ds-primary)", color: "var(--ds-text)" }}>Info: your draft was saved.</div>
-          <div class="colors__alert" style={{ background: "var(--ds-success-soft)", "border-color": "var(--ds-success)", color: "var(--ds-text)" }}>Success: deployment finished.</div>
-          <div class="colors__alert" style={{ background: "var(--ds-danger-soft)", "border-color": "var(--ds-danger)", color: "var(--ds-text)" }}>Error: payment failed.</div>
-        </div>
+      <Section title="In context" description="Soft backgrounds with a solid border carry status.">
+        <Example
+          layout="column"
+          align="stretch"
+          code={`<div style="background: var(--ds-primary-soft); border-color: var(--ds-primary)">Info: your draft was saved.</div>
+<div style="background: var(--ds-success-soft); border-color: var(--ds-success)">Success: deployment finished.</div>
+<div style="background: var(--ds-danger-soft); border-color: var(--ds-danger)">Error: payment failed.</div>`}
+        >
+          <div class="colors__alert" style={{ background: "var(--ds-primary-soft)", "border-color": "var(--ds-primary)" }}>Info: your draft was saved.</div>
+          <div class="colors__alert" style={{ background: "var(--ds-success-soft)", "border-color": "var(--ds-success)" }}>Success: deployment finished.</div>
+          <div class="colors__alert" style={{ background: "var(--ds-danger-soft)", "border-color": "var(--ds-danger)" }}>Error: payment failed.</div>
+        </Example>
+      </Section>
 
-        <h2>Usage guidance</h2>
+      <Section title="Guidelines">
         <ul>
           <li>Use semantic tokens in components; reference palette steps only when defining new semantics.</li>
           <li>Never rely on color alone to convey state; pair it with an icon or label.</li>
@@ -93,7 +92,7 @@ export default function ColorsPage() {
           <li>Reserve danger and success for status, not decoration.</li>
           <li>Use soft variants for backgrounds and the solid color for borders and icons.</li>
         </ul>
-      </div>
+      </Section>
     </PageShell>
   );
 }

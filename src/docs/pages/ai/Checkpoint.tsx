@@ -1,10 +1,11 @@
 import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Button } from "../../../components/Button";
 import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "../../../components/ai/Checkpoint";
 import "./Checkpoint.css";
 
-const props = [
+const props: PropRow[] = [
   ["Checkpoint · active", "boolean", "false", "Highlights the checkpoint as the currently restored point."],
   ["Checkpoint · children", "JSX.Element", "-", "Icon, label and trigger parts, followed automatically by a rule."],
   ["CheckpointIcon · children", "JSX.Element", "bookmark", "Custom icon replacing the default bookmark."],
@@ -30,59 +31,70 @@ export default function CheckpointPage() {
   const restore = (id: number) => { setMsgs(initial.filter((m) => m.id <= id)); setActive(id); };
 
   return (
-    <PageShell title="Checkpoint" section="AI Elements">
-      <div class="cpd">
-        <p>Checkpoint marks a point in a conversation you can return to. Restoring removes everything after it.</p>
-        <h2>Example</h2>
-        <div class="cpd__chat">
-          <For each={msgs()}>{(m) => (
-            <>
-              <div class={`cpd__msg cpd__msg--${m.role}`}>{m.text}</div>
-              <Show when={m.checkpoint}>
-                <Checkpoint active={active() === m.id}>
-                  <CheckpointIcon />
-                  <CheckpointLabel>{m.checkpoint}</CheckpointLabel>
-                  <CheckpointTrigger
-                    tooltip="Restore checkpoint"
-                    aria-label={`Restore checkpoint from ${m.checkpoint}`}
-                    disabled={active() === m.id}
-                    onClick={() => restore(m.id)}
-                  >
-                    {active() === m.id ? "Restored" : "Restore"}
-                  </CheckpointTrigger>
-                </Checkpoint>
-              </Show>
-            </>
-          )}</For>
-        </div>
+    <PageShell title="Checkpoint" section="AI Elements" description="Marks a point in a conversation you can return to. Restoring removes everything after it.">
+      <Example align="stretch" layout="column" minHeight={0} class="cpd__chat" code={`<Checkpoint active={active() === id}>
+  <CheckpointIcon />
+  <CheckpointLabel>10:02</CheckpointLabel>
+  <CheckpointTrigger
+    tooltip="Restore checkpoint"
+    aria-label="Restore checkpoint from 10:02"
+    onClick={() => restore(id)}
+  >
+    Restore
+  </CheckpointTrigger>
+</Checkpoint>`}>
+        <For each={msgs()}>{(m) => (
+          <>
+            <div class={`cpd__msg cpd__msg--${m.role}`}>{m.text}</div>
+            <Show when={m.checkpoint}>
+              <Checkpoint active={active() === m.id}>
+                <CheckpointIcon />
+                <CheckpointLabel>{m.checkpoint}</CheckpointLabel>
+                <CheckpointTrigger
+                  tooltip="Restore checkpoint"
+                  aria-label={`Restore checkpoint from ${m.checkpoint}`}
+                  disabled={active() === m.id}
+                  onClick={() => restore(m.id)}
+                >
+                  {active() === m.id ? "Restored" : "Restore"}
+                </CheckpointTrigger>
+              </Checkpoint>
+            </Show>
+          </>
+        )}</For>
         <div class="cpd__actions">
           <Button variant="secondary" size="sm" onClick={() => { setMsgs(initial); setActive(null); }}>Reset</Button>
         </div>
+      </Example>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Usage">
+        <Code code={`import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "design-system";
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do place a checkpoint after meaningful assistant turns that change state.</li>
-          <li>Do confirm or make restore undoable if it discards content.</li>
-          <li>Don't add one after every message; it becomes noise.</li>
-        </ul>
+<Checkpoint>
+  <CheckpointIcon />
+  <CheckpointLabel>10:02</CheckpointLabel>
+  <CheckpointTrigger tooltip="Restore checkpoint" onClick={restore}>Restore</CheckpointTrigger>
+</Checkpoint>`} />
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Place a checkpoint after meaningful assistant turns that change state.", "Confirm or make restore undoable if it discards content."]}
+          dont={["Add one after every message; it becomes noise."]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>The checkpoint is a horizontal <code>separator</code>; the trigger is a real button reachable by Tab.</li>
           <li>Give each trigger a specific <code>aria-label</code> so it is distinguishable in a list.</li>
           <li>The tooltip appears on focus as well as hover.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }
