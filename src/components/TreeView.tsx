@@ -30,7 +30,7 @@ export function TreeView(props: TreeViewProps) {
   const activate = (n: TreeNode) => { select(n.id); if (n.children?.length) toggle(n.id); };
   let root!: HTMLUListElement;
   const items = () => [...root.querySelectorAll<HTMLElement>('[role="treeitem"]')].filter((el) => el.offsetParent !== null);
-  const focusAt = (el?: HTMLElement) => el?.focus();
+  const focusAt = (el?: HTMLElement | null) => el?.focus();
 
   const onKey = (e: KeyboardEvent, n: TreeNode) => {
     const el = e.currentTarget as HTMLElement;
@@ -42,8 +42,8 @@ export function TreeView(props: TreeViewProps) {
     else if (e.key === "ArrowUp") focusAt(list[i - 1]);
     else if (e.key === "Home") focusAt(list[0]);
     else if (e.key === "End") focusAt(list[list.length - 1]);
-    else if (e.key === fwd && has) open().has(n.id) ? focusAt(el.querySelector<HTMLElement>('[role="treeitem"]') ?? undefined) : toggle(n.id, true);
-    else if (e.key === back) open().has(n.id) && has ? toggle(n.id, false) : focusAt(el.parentElement?.closest<HTMLElement>('[role="treeitem"]') ?? undefined);
+    else if (e.key === fwd && has) open().has(n.id) ? focusAt(el.querySelector<HTMLElement>('[role="treeitem"]')) : toggle(n.id, true);
+    else if (e.key === back) open().has(n.id) && has ? toggle(n.id, false) : focusAt(el.parentElement?.closest<HTMLElement>('[role="treeitem"]'));
     else if (e.key === "Enter" || e.key === " ") activate(n);
     else return;
     e.preventDefault(); e.stopPropagation();

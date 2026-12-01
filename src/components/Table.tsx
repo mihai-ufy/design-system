@@ -40,15 +40,18 @@ export function TableRow(props: JSX.HTMLAttributes<HTMLTableRowElement>) {
 }
 
 type Align = "start" | "center" | "end";
+/** `start` is the default alignment, so only center/end get a modifier class. */
+const alignClass = (base: string, align?: Align) => align && align !== "start" && `${base}--${align}`;
+
 export interface TableCellProps extends Omit<JSX.TdHTMLAttributes<HTMLTableCellElement>, "align"> {
   align?: Align;
 }
 export function TableCell(props: TableCellProps) {
-  return <td {...omit(props, "align", "class")} class={["ds-table__td", props.align && props.align !== "start" && `ds-table__td--${props.align}`, props.class]} />;
+  return <td {...omit(props, "align", "class")} class={["ds-table__td", alignClass("ds-table__td", props.align), props.class]} />;
 }
 export interface TableHeaderCellProps extends Omit<JSX.ThHTMLAttributes<HTMLTableCellElement>, "align"> {
   align?: Align;
 }
 export function TableHeaderCell(props: TableHeaderCellProps) {
-  return <th scope="col" {...omit(props, "align", "class")} class={["ds-table__th", props.align && props.align !== "start" && `ds-table__th--${props.align}`, props.class]} />;
+  return <th scope="col" {...omit(props, "align", "class")} class={["ds-table__th", alignClass("ds-table__th", props.align), props.class]} />;
 }

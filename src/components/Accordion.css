@@ -15,6 +15,4 @@
 .ds-accordion__content[data-expanded] { animation: ds-accordion-down var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-accordion__content[data-closed] { animation: ds-accordion-up var(--ds-duration-base) var(--ds-ease-exit); }
 .ds-accordion__body { padding: 0 0 var(--ds-space-4); color: var(--ds-text-secondary); font-size: var(--ds-text-md); line-height: var(--ds-leading-relaxed); }
-@keyframes ds-accordion-down { from { height: 0; } to { height: var(--kb-accordion-content-height); } }
-@keyframes ds-accordion-up { from { height: var(--kb-accordion-content-height); } to { height: 0; } }
 @media (prefers-reduced-motion: reduce) { .ds-accordion__content, .ds-accordion__icon { animation: none !important; transition: none; } }

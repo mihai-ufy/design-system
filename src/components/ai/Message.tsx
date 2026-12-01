@@ -80,9 +80,10 @@ export interface MessageBranchProps {
 /** Previous/next pager for alternative versions of a response. */
 export function MessageBranch(props: MessageBranchProps) {
   const [raw, setIdx] = useControllable<number>(() => props.index, props.defaultIndex ?? 0, (v) => props.onIndexChange?.(v));
-  const idx = () => Math.min(Math.max(raw(), 0), props.count - 1);
+  const clamp = (n: number) => Math.min(Math.max(n, 0), props.count - 1);
+  const idx = () => clamp(raw());
   const go = (n: number) => {
-    const next = Math.min(Math.max(n, 0), props.count - 1);
+    const next = clamp(n);
     if (next !== idx()) setIdx(next);
   };
   return (

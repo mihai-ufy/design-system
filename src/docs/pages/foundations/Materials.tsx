@@ -34,7 +34,7 @@ export default function MaterialsPage() {
         >
           <For each={materials}>
             {(m) => (
-              <div class={`mat-card mat-card--${m.name}`}>
+              <div class="mat-card" style={{ "box-shadow": `var(--ds-material-${m.name})`, "border-radius": `var(${m.radius})` }}>
                 <strong>{m.name}</strong>
                 <code>--ds-material-{m.name}</code>
               </div>

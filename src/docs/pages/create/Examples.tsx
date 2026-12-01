@@ -27,7 +27,6 @@ function IconSheet() {
 
 const BASE_EXAMPLES: Example[] = [
   { title: "Create account", padding: "md", render: () => (
-    <>
     <Stack>
       <TextField label="Name" placeholder="Ada Lovelace" />
       <TextField label="Email" type="email" placeholder="ada@example.com" hint="We never share it." />
@@ -39,10 +38,8 @@ const BASE_EXAMPLES: Example[] = [
         <Button variant="secondary">Cancel</Button>
       </Stack>
     </Stack>
-    </>
   ) },
   { title: "Buttons & badges", padding: "md", render: () => (
-    <>
     <Stack>
       <Stack direction="row" gap={2} align="center" wrap>
         <Button>Primary</Button><Button variant="secondary">Secondary</Button>
@@ -62,11 +59,9 @@ const BASE_EXAMPLES: Example[] = [
         <Button variant="secondary" onClick={() => toast.success("Theme saved")}>Show toast</Button>
       </Stack>
     </Stack>
-    </>
   ) },
   { title: "Icons", padding: "md", render: () => <IconSheet /> },
   { title: "Selection controls", padding: "md", render: () => (
-    <>
     <Stack>
       <Switch label="Notifications" defaultChecked />
       <Switch label="Marketing emails" />
@@ -74,20 +69,16 @@ const BASE_EXAMPLES: Example[] = [
       <Checkbox label="Indeterminate" indeterminate />
       <Radio label="Plan" defaultValue="pro" options={[{ value: "free", label: "Free" }, { value: "pro", label: "Pro", description: "Best for teams" }, { value: "ent", label: "Enterprise" }]} />
     </Stack>
-    </>
   ) },
   { title: "Feedback", padding: "md", render: () => (
-    <>
     <Stack>
       <Note tone="info" title="Heads up">A new version is available.</Note>
       <Note tone="success" title="Deployed">Production is live.</Note>
       <Note tone="warning" title="Careful">Usage is at 90%.</Note>
       <Note tone="danger" title="Failed">The build did not finish.</Note>
     </Stack>
-    </>
   ) },
   { title: "Progress & status", padding: "md", render: () => (
-    <>
     <Stack>
       <Progress value={64} label="Upload" showValue />
       <Progress value={90} tone="success" label="Success" />
@@ -102,10 +93,8 @@ const BASE_EXAMPLES: Example[] = [
         <StatusDot tone="danger" pulse /> Down
       </Stack>
     </Stack>
-    </>
   ) },
   { title: "Navigation", padding: "md", render: () => (
-    <>
     <Stack>
       <Tabs items={[
         { value: "a", label: "Overview", content: <Text>Overview content.</Text> },
@@ -114,10 +103,8 @@ const BASE_EXAMPLES: Example[] = [
       ]} defaultValue="a" aria-label="Sections" />
       <Pagination total={12} defaultPage={4} />
     </Stack>
-    </>
   ) },
   { title: "People", padding: "md", render: () => (
-    <>
     <Stack>
       <Stack direction="row" gap={2} align="center" wrap>
         <Avatar name="Ada Lovelace" size="lg" /><Avatar name="Grace Hopper" /><Avatar name="Alan Turing" shape="square" />
@@ -127,10 +114,8 @@ const BASE_EXAMPLES: Example[] = [
       </AvatarGroup>
       <Textarea label="Bio" placeholder="Tell us about yourself" />
     </Stack>
-    </>
   ) },
   { title: "Overlays", padding: "md", render: () => (
-    <>
     <Stack direction="row" gap={2} align="center" wrap>
       <Modal trigger={<Button variant="secondary">Open modal</Button>} title="Confirm" description="This is a modal dialog."
         actions={<Button>Confirm</Button>}>
@@ -138,10 +123,8 @@ const BASE_EXAMPLES: Example[] = [
       </Modal>
       <Tooltip content="Helpful hint"><Button variant="ghost">Hover me</Button></Tooltip>
     </Stack>
-    </>
   ) },
   { title: "Table", padding: "none", render: () => (
-    <>
     <Table>
       <TableHead><TableRow><TableHeaderCell>Name</TableHeaderCell><TableHeaderCell>Status</TableHeaderCell><TableHeaderCell>Plan</TableHeaderCell></TableRow></TableHead>
       <TableBody>
@@ -150,19 +133,15 @@ const BASE_EXAMPLES: Example[] = [
         <TableRow><TableCell>Initech</TableCell><TableCell><Badge tone="danger">Past due</Badge></TableCell><TableCell>Enterprise</TableCell></TableRow>
       </TableBody>
     </Table>
-    </>
   ) },
   { title: "Loading & empty", padding: "md", render: () => (
-    <>
     <Stack>
       <Skeleton shape="text" width="80%" /><Skeleton shape="text" width="60%" />
       <Stack direction="row" gap={2} align="center" wrap><Skeleton shape="circle" width={40} height={40} /><Skeleton shape="rect" width={120} height={40} /></Stack>
       <EmptyState icon={<Icon name="folder" size="xl" />} title="No projects" description="Create one to get started." action={<Button size="sm">New project</Button>} />
     </Stack>
-    </>
   ) },
   { title: "Typography", padding: "md", render: () => (
-    <>
     <Stack>
       <Text as="h2" size="xl">Heading text</Text>
       <Text>Body text uses the selected font family and base colors.</Text>
@@ -170,7 +149,6 @@ const BASE_EXAMPLES: Example[] = [
       <Text color="primary">Primary colored text.</Text>
       <Collapse title="Collapsible section"><Text>Hidden content.</Text></Collapse>
     </Stack>
-    </>
   ) },
   { title: "Sign in", padding: "md", render: () => (
     <Stack>

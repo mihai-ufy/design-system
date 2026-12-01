@@ -30,7 +30,7 @@ export function Suggestions(props: SuggestionsProps) {
     items[n].focus();
   };
   return (
-    <div {...rest} role="group" aria-label={props.label ?? "Suggestions"} class={`ds-suggestions ${props.class ?? ""}`} onKeyDown={onKeyDown}>
+    <div {...rest} role="group" aria-label={props.label ?? "Suggestions"} class={["ds-suggestions", props.class]} onKeyDown={onKeyDown}>
       {props.children}
     </div>
   );
@@ -53,7 +53,7 @@ export function Suggestion(props: SuggestionProps) {
       shape="pill"
       variant={props.variant ?? "secondary"}
       size={props.size ?? "sm"}
-      class={`ds-suggestion ${props.class ?? ""}`}
+      class={["ds-suggestion", props.class]}
       onClick={() => props.onSuggestionClick?.(props.suggestion)}
     >
       {props.children ?? props.suggestion}

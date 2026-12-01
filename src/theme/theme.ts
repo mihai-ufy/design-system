@@ -71,7 +71,7 @@ export function randomTheme(rand: () => number = Math.random): ThemeConfig {
   };
 }
 
-export function hexToRgb(hex: string): [number, number, number] {
+function hexToRgb(hex: string): [number, number, number] {
   const h = HEX.test(hex) ? hex : DEFAULT_THEME.accent;
   return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
 }

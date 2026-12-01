@@ -26,12 +26,6 @@ export interface QueueProps {
   class?: string;
 }
 
-function Check() {
-  return (
-    <Icon name="check" size="xs" class="ds-queue__check-icon" />
-  );
-}
-
 export function QueueItem(props: { item: QueueItemData; onToggle?: QueueProps["onToggle"]; onRemove?: QueueProps["onRemove"] }) {
   return (
     <li class="ds-queue__item" data-completed={props.item.completed ? "" : undefined}>
@@ -43,7 +37,7 @@ export function QueueItem(props: { item: QueueItemData; onToggle?: QueueProps["o
         class="ds-queue__indicator"
         onClick={() => props.onToggle?.(props.item.id, !props.item.completed)}
       >
-        <Show when={props.item.completed}><Check /></Show>
+        <Show when={props.item.completed}><Icon name="check" size="xs" class="ds-queue__check-icon" /></Show>
       </button>
       <div class="ds-queue__main">
         <span class="ds-queue__title">{props.item.title}</span>
@@ -87,7 +81,7 @@ export function Queue(props: QueueProps) {
   const pending = () => props.items.filter((i) => !i.completed);
   const done = () => props.items.filter((i) => i.completed);
   return (
-    <div class={`ds-queue ${props.class ?? ""}`}>
+    <div class={["ds-queue", props.class]}>
       <Show when={props.items.length} fallback={<p class="ds-queue__none">{props.empty ?? "Queue is empty."}</p>}>
         <QueueSection label={props.pendingLabel ?? "Queued"} tone="info" items={pending()} onToggle={props.onToggle} onRemove={props.onRemove} />
         <QueueSection label={props.completedLabel ?? "Completed"} tone="success" items={done()} onToggle={props.onToggle} onRemove={props.onRemove} />

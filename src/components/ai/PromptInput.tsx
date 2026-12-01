@@ -44,19 +44,8 @@ function formatSize(n: number) {
   return `${(n / 1024 / 1024).toFixed(1)} MB`;
 }
 
-function PaperclipIcon() {
-  return <Icon name="paperclip" size="sm" />;
-}
-function SendIcon() {
-  return <Icon name="arrow-up" size="sm" />;
-}
-/** Filled square: a solid stop glyph reads better than an outline on the primary button. */
-function StopIcon() {
-  return <Icon name="square-filled" size="xs" />;
-}
-function CloseIcon() {
-  return <Icon name="x" size="xs" />;
-}
+/** Screen-reader announcement per status. */
+const STATUS_TEXT: Record<PromptInputStatus, string> = { ready: "", submitted: "Sending", streaming: "Responding", error: "Something went wrong" };
 
 /** Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. */
 export function PromptInput(props: PromptInputProps) {
@@ -69,6 +58,7 @@ export function PromptInput(props: PromptInputProps) {
 
   const status = () => props.status ?? "ready";
   const busy = () => status() === "submitted" || status() === "streaming";
+  const maxFiles = () => props.maxFiles ?? 5;
   const canSend = () => !props.disabled && (text().trim().length > 0 || files().length > 0);
 
   const resize = () => {
@@ -79,9 +69,8 @@ export function PromptInput(props: PromptInputProps) {
 
   const addFiles = (list: FileList | File[] | null | undefined) => {
     if (!list || props.disabled) return;
-    const max = props.maxFiles ?? 5;
     const incoming = Array.from(list).map((f) => ({ id: `pi-${++uid}`, name: f.name, size: f.size, type: f.type, file: f }));
-    setFiles((cur) => [...cur, ...incoming].slice(0, max));
+    setFiles((cur) => [...cur, ...incoming].slice(0, maxFiles()));
   };
 
   const submit = () => {
@@ -96,7 +85,7 @@ export function PromptInput(props: PromptInputProps) {
   return (
     <form
       {...rest}
-      class={`ds-pi${dragging() ? " ds-pi--drag" : ""}${props.disabled ? " ds-pi--disabled" : ""} ${props.class ?? ""}`}
+      class={["ds-pi", dragging() && "ds-pi--drag", props.disabled && "ds-pi--disabled", props.class]}
       aria-label={props["aria-label"] ?? "Message"}
       onSubmit={(e) => { e.preventDefault(); submit(); }}
       onDragOver={(e) => { if (e.dataTransfer?.types.includes("Files")) { e.preventDefault(); setDragging(true); } }}
@@ -111,7 +100,7 @@ export function PromptInput(props: PromptInputProps) {
               <span class="ds-pi__file-name" title={f.name}>{f.name}</span>
               <span class="ds-pi__file-size">{formatSize(f.size)}</span>
               <button type="button" class="ds-pi__file-remove" aria-label={`Remove ${f.name}`}
-                onClick={() => setFiles((cur) => cur.filter((x) => x.id !== f.id))}><CloseIcon /></button>
+                onClick={() => setFiles((cur) => cur.filter((x) => x.id !== f.id))}><Icon name="x" size="xs" /></button>
             </li>
           )}</For>
         </ul>
@@ -138,8 +127,8 @@ export function PromptInput(props: PromptInputProps) {
         <div class="ds-pi__tools">
           <input ref={(el) => (fileInput = el)} type="file" multiple hidden accept={props.accept} tabindex={-1}
             onChange={(e) => { addFiles(e.currentTarget.files); e.currentTarget.value = ""; }} />
-          <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={props.disabled || files().length >= (props.maxFiles ?? 5)}
-            onClick={() => fileInput?.click()}><PaperclipIcon /></Button>
+          <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={props.disabled || files().length >= maxFiles()}
+            onClick={() => fileInput?.click()}><Icon name="paperclip" size="sm" /></Button>
           {props.tools}
         </div>
         <Button
@@ -151,11 +140,12 @@ export function PromptInput(props: PromptInputProps) {
           disabled={props.disabled || (!busy() && !canSend())}
           aria-label={busy() ? "Stop generating" : "Send message"}
         >
-          {status() === "streaming" ? <StopIcon /> : status() === "submitted" ? null : <SendIcon />}
+          {/* Filled square: a solid stop glyph reads better than an outline on the primary button. */}
+          {status() === "streaming" ? <Icon name="square-filled" size="xs" /> : status() === "submitted" ? null : <Icon name="arrow-up" size="sm" />}
         </Button>
       </div>
       <span class="ds-pi__status" role="status" aria-live="polite">
-        {status() === "submitted" ? "Sending" : status() === "streaming" ? "Responding" : status() === "error" ? "Something went wrong" : ""}
+        {STATUS_TEXT[status()]}
       </span>
     </form>
   );

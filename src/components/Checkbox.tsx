@@ -22,7 +22,7 @@ export interface CheckboxProps {
 export function Checkbox(props: CheckboxProps) {
   return (
     <KCheckbox
-      class={`ds-checkbox ds-checkbox--${props.size ?? "md"}`}
+      class={["ds-checkbox", `ds-checkbox--${props.size ?? "md"}`]}
       checked={props.checked}
       defaultChecked={props.defaultChecked}
       indeterminate={props.indeterminate}

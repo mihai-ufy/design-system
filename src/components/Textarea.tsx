@@ -36,7 +36,7 @@ export function Textarea(props: TextareaProps) {
         id={id()}
         value={value()}
         ref={fit}
-        class={`ds-input ds-textarea__input ds-textarea__input--${props.autoResize ? "none" : props.resize ?? "vertical"}`}
+        class={["ds-input ds-textarea__input", `ds-textarea__input--${props.autoResize ? "none" : props.resize ?? "vertical"}`]}
         aria-invalid={props.error ? "true" : undefined}
         aria-describedby={props.error || props.hint ? `${id()}-desc` : undefined}
         onInput={(e) => { setValue(e.currentTarget.value); fit(e.currentTarget); if (typeof props.onInput === "function") props.onInput(e); }}

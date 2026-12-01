@@ -2,7 +2,7 @@ import { For, Show, createMemo, createSignal, onCleanup, onSettled, untrack } fr
 import { Badge, Button, CodeBlock, Drawer, ToggleGroup } from "../../../index";
 import { ICON_LIBRARIES, ICON_NAMES, Icon, type IconLibrary } from "../../../icons";
 import { createCopy } from "../../../components/createCopy";
-import { iconLibraryId, setIconLibrary } from "../../iconLibrary";
+import { iconLibrary, iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import { href } from "../../router";
 import { CREATE_PATH } from "../../nav";
 import { ICON_COUNTS } from "virtual:icon-catalog";
@@ -117,7 +117,7 @@ function IconDetail(props: { lib: IconLibrary; catalog: Catalog; icon: CatalogIc
 }
 
 export default function IconsGallery() {
-  const initial = ICON_LIBRARIES.find((l) => l.id === untrack(iconLibraryId)) ?? ICON_LIBRARIES[0];
+  const initial = untrack(iconLibrary);
   const [lib, setLib] = createSignal<IconLibrary>(initial);
   const [data, setData] = createSignal<SemanticCatalog | null>(null);
   const [failed, setFailed] = createSignal(false);
@@ -156,6 +156,7 @@ export default function IconsGallery() {
     clearTimeout(debounce);
     debounce = setTimeout(() => { setQuery(value); setLimit(PAGE); }, 120);
   };
+  const clearSearch = () => { onInput(""); setQuery(""); };
   onCleanup(() => clearTimeout(debounce));
 
   const semanticOf = (icon: CatalogIcon) => data()?.semantic.get(icon);
@@ -174,7 +175,7 @@ export default function IconsGallery() {
     const t = e.target as HTMLElement;
     const typing = t.closest("input, textarea, [contenteditable]");
     if (e.key === "/" && !typing && !e.metaKey && !e.ctrlKey) { e.preventDefault(); search?.focus(); }
-    else if (e.key === "Escape" && t === search && input()) { onInput(""); setQuery(""); }
+    else if (e.key === "Escape" && t === search && input()) clearSearch();
   };
   document.addEventListener("keydown", onKey);
   onCleanup(() => document.removeEventListener("keydown", onKey));
@@ -193,6 +194,10 @@ export default function IconsGallery() {
     const d = data(), icon = selected();
     return d && icon ? { d, icon } : null;
   };
+  // The selected icon's panel: beside the grid on wide screens, in a bottom Drawer on narrow ones.
+  const renderDetail = (x: () => { d: SemanticCatalog; icon: CatalogIcon }) => (
+    <IconDetail lib={lib()} catalog={x().d.catalog} icon={x().icon} semantic={semanticOf(x().icon)} extra={x().d.extras.includes(x().icon)} />
+  );
 
   return (
     <div class="icons-gallery">
@@ -225,7 +230,7 @@ export default function IconsGallery() {
       <div class="icons-gallery__bar">
         <label class="icons-search">
           <Icon name="search" size="sm" class="icons-search__icon" />
-          <span class="icons-search__label">Search icons</span>
+          <span class="doc-sr">Search icons</span>
           <input ref={search} type="search" placeholder={`Search ${fmt(data()?.catalog.icons.length ?? ICON_COUNTS[lib().prefix] ?? 0)} ${lib().name} icons…`} value={input()}
             onInput={(e) => onInput(e.currentTarget.value)} autocomplete="off" spellcheck={false} />
           <kbd class="icons-search__kbd" aria-hidden="true">/</kbd>
@@ -257,7 +262,7 @@ export default function IconsGallery() {
                 <div class="icons-empty">
                   <Icon name="search" size="xl" />
                   <p>No {lib().name} icon matches “{query()}”.</p>
-                  <Button size="sm" variant="secondary" onClick={() => { onInput(""); setQuery(""); }}>Clear search</Button>
+                  <Button size="sm" variant="secondary" onClick={clearSearch}>Clear search</Button>
                 </div>
               }>
                 <div class="icons-grid">
@@ -291,7 +296,7 @@ export default function IconsGallery() {
                 <p class="icons-detail__hint">Want the whole design system to use {lib().name}? Use it as the default here, or try it in <a href={href(CREATE_PATH)}>Create</a>.</p>
               </div>
             }>
-              {(x) => <IconDetail lib={lib()} catalog={x().d.catalog} icon={x().icon} semantic={semanticOf(x().icon)} extra={x().d.extras.includes(x().icon)} />}
+              {renderDetail}
             </Show>
           </aside>
         </Show>
@@ -299,9 +304,7 @@ export default function IconsGallery() {
 
       <Show when={isNarrow()}>
         <Drawer side="bottom" open={!!detail()} onOpenChange={(o) => { if (!o) setSelected(null); }} title={selected()?.name ?? ""}>
-          <Show when={detail()}>
-            {(x) => <IconDetail lib={lib()} catalog={x().d.catalog} icon={x().icon} semantic={semanticOf(x().icon)} extra={x().d.extras.includes(x().icon)} />}
-          </Show>
+          <Show when={detail()}>{renderDetail}</Show>
         </Drawer>
       </Show>
     </div>

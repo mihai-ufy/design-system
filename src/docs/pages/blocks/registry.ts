@@ -7,7 +7,8 @@ export interface BlockMeta {
   /** Preview stage height in px (default 480). */
   height?: number;
 }
-export interface BlockEntry { id: string; file: string; meta: BlockMeta; component: Component; code: string }
+/** `id` is the file name in ./library (without `.tsx`), also the block's anchor. */
+export interface BlockEntry { id: string; meta: BlockMeta; component: Component; code: string }
 
 /**
  * Every file in ./library is a block: `export const meta: BlockMeta` + a default component.
@@ -19,10 +20,7 @@ const sources = import.meta.glob<string>("./library/*.tsx", { eager: true, query
 const ORDER = ["Application", "Authentication", "Dashboard", "Sidebar", "Settings", "Marketing", "Commerce", "Data", "Forms", "AI"];
 
 export const BLOCKS: BlockEntry[] = Object.entries(modules)
-  .map(([p, m]) => {
-    const file = p.replace("./library/", "").replace(/\.tsx$/, "");
-    return { id: file, file, meta: m.meta, component: m.default, code: sources[p] };
-  })
-  .sort((a, b) => ORDER.indexOf(a.meta.category) - ORDER.indexOf(b.meta.category) || a.file.localeCompare(b.file));
+  .map(([p, m]) => ({ id: p.replace("./library/", "").replace(/\.tsx$/, ""), meta: m.meta, component: m.default, code: sources[p] }))
+  .sort((a, b) => ORDER.indexOf(a.meta.category) - ORDER.indexOf(b.meta.category) || a.id.localeCompare(b.id));
 
 export const CATEGORIES = ORDER.filter((c) => BLOCKS.some((b) => b.meta.category === c));

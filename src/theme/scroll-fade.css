@@ -8,13 +8,12 @@
   --_fade-start: 0px;
   --_fade-end: var(--_fade-size);
 }
-.ds-scroll-fade, .ds-scroll-fade-y { overflow-y: auto; }
-.ds-scroll-fade-x { overflow-x: auto; }
-
 .ds-scroll-fade, .ds-scroll-fade-y {
+  overflow-y: auto;
   mask-image: linear-gradient(to bottom, transparent 0, #000 var(--_fade-start), #000 calc(100% - var(--_fade-end)), transparent 100%);
 }
 .ds-scroll-fade-x {
+  overflow-x: auto;
   mask-image: linear-gradient(to right, transparent 0, #000 var(--_fade-start), #000 calc(100% - var(--_fade-end)), transparent 100%);
 }
 /* Mirror the horizontal fade in RTL so "start" is always the side you scroll from. */

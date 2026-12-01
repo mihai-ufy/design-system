@@ -68,9 +68,9 @@ export function Chart(props: ChartProps) {
   const iw = () => W() - M.l - M.r;
   const ih = () => H() - M.t - M.b;
   const band = () => iw() / Math.max(1, n());
-  /** Width of each point's hover target: a bar band, or the gap between line points. */
-  const hitW = () => (bar() || n() < 2 ? band() : iw() / (n() - 1));
   const bar = () => type() === "bar";
+  /** Width of each point's hover target, centred on the point: a bar band, or the gap between line points. */
+  const hitW = () => (bar() || n() < 2 ? band() : iw() / (n() - 1));
   const x0 = (i: number) => M.l + (bar() ? band() * (i + 0.5) : n() > 1 ? (iw() * i) / (n() - 1) : iw() / 2);
   const x = (i: number) => mx(x0(i));
   const y = (v: number) => M.t + ih() - (v / max()) * ih();
@@ -136,7 +136,7 @@ export function Chart(props: ChartProps) {
           </Show>
           <Show when={props.tooltip !== false}>
             <For each={props.data}>{(_r, i) => (
-              <rect class="ds-chart__hit" x={mx(bar() || n() < 2 ? M.l + band() * i() : x0(i()) - hitW() / 2) - (rtl() ? hitW() : 0)} y={M.t}
+              <rect class="ds-chart__hit" x={mx(x0(i()) - hitW() / 2) - (rtl() ? hitW() : 0)} y={M.t}
                 width={hitW()} height={ih()} onMouseEnter={() => setActive(i())} />
             )}</For>
           </Show>

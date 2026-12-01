@@ -19,7 +19,6 @@ export function useSidebar(): SidebarContextValue {
   return ctx;
 }
 
-
 export interface SidebarProviderProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Controlled open state. */
   open?: boolean;
@@ -87,7 +86,7 @@ export function Sidebar(props: SidebarProps) {
     <nav
       aria-label={props["aria-label"] ?? "Sidebar"}
       {...rest}
-      class={[`ds-sidebar ds-sidebar--${side()}`, props.class]}
+      class={["ds-sidebar", `ds-sidebar--${side()}`, props.class]}
       data-side={side()}
       data-collapsible={collapsible()}
       data-state={collapsed() ? "collapsed" : "expanded"}

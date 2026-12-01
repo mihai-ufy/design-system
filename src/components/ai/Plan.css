@@ -17,15 +17,14 @@
 .ds-plan__label, .ds-plan__step-collapse { flex: 1; min-width: 0; padding-top: 1px; }
 .ds-plan__step-title { font-size: var(--ds-text-md); line-height: 1.4; }
 .ds-plan__num { color: var(--ds-text-secondary); font-variant-numeric: tabular-nums; }
-.ds-plan__step--done .ds-plan__step-title, .ds-plan__step--skipped .ds-plan__step-title { color: var(--ds-text-secondary); }
+.ds-plan__step--done .ds-plan__step-title, .ds-plan__step--skipped .ds-plan__step-title, .ds-plan__step--pending .ds-plan__step-title { color: var(--ds-text-secondary); }
 .ds-plan__step--done .ds-plan__step-title { text-decoration: line-through; text-decoration-color: var(--ds-border-strong, var(--ds-border)); }
 .ds-plan__step--active .ds-plan__step-title { font-weight: var(--ds-weight-medium); }
-.ds-plan__step--pending .ds-plan__step-title { color: var(--ds-text-secondary); }
 .ds-plan__step-trigger { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-2); width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; border-radius: var(--ds-radius-sm); }
 .ds-plan__detail { overflow: hidden; }
 .ds-plan__detail[data-expanded] { animation: ds-collapse-down var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-plan__detail[data-closed] { animation: ds-collapse-up var(--ds-duration-base) var(--ds-ease-exit); }
-.ds-plan__detail-body { padding: var(--ds-space-1) 0 var(--ds-space-1); color: var(--ds-text-secondary); font-size: var(--ds-text-sm); line-height: var(--ds-leading-relaxed); }
+.ds-plan__detail-body { padding: var(--ds-space-1) 0; color: var(--ds-text-secondary); font-size: var(--ds-text-sm); line-height: var(--ds-leading-relaxed); }
 .ds-plan__check { flex: none; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; line-height: 0; }
 .ds-plan__check:hover .ds-plan__icon--pending { border-color: var(--ds-text-secondary); }
 .ds-plan__icon { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ds-border); color: var(--ds-text-secondary); box-sizing: border-box; }

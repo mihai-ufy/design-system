@@ -19,6 +19,15 @@ export function App() {
   const NavLink = (props: { path: string; title: string }) => (
     <a href={href(props.path)} aria-current={path() === props.path ? "page" : undefined}>{props.title}</a>
   );
+  // One titled list of links, in the sidebar (`docs-nav`) or the mobile menu (`docs-menu`).
+  const NavGroup = (props: { block: "docs-nav" | "docs-menu"; title: string; items: { path: string; title: string }[] }) => (
+    <div class={`${props.block}__group`}>
+      <h2 class={`${props.block}__title`}>{props.title}</h2>
+      <ul>
+        <For each={props.items}>{(item) => <li><NavLink path={item.path} title={item.title} /></li>}</For>
+      </ul>
+    </div>
+  );
   // ThemeSwitcher applies data-theme before onChange; persist the resolved value.
   const persistTheme = () => {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
@@ -63,20 +72,6 @@ export function App() {
     ...NAV.flatMap((s) => s.items.map((i) => ({ id: i.path, label: i.title, group: s.title, keywords: s.title, onSelect: go(i.path) }))),
     ...TOP_NAV.map((i) => ({ id: i.path, label: i.title, group: "Pages", onSelect: go(i.path) })),
   ];
-  const NavLinks = () => (
-    <For each={NAV}>
-      {(section) => (
-        <div class="docs-nav__section">
-          <h2 class="docs-nav__title">{section.title}</h2>
-          <ul>
-            <For each={section.items}>
-              {(item) => <li><NavLink path={item.path} title={item.title} /></li>}
-            </For>
-          </ul>
-        </div>
-      )}
-    </For>
-  );
   return (
     <IconProvider set={iconSet()}>
     <div class={wide() ? "docs docs--wide" : "docs"}>
@@ -96,7 +91,7 @@ export function App() {
         <ThemeToggle class="docs-header__toggle" onChange={persistTheme} />
       </header>
       <nav class="docs-nav" aria-label="Documentation">
-        <NavLinks />
+        <For each={NAV}>{(section) => <NavGroup block="docs-nav" title={section.title} items={section.items} />}</For>
       </nav>
       <Show when={menuOpen()}>
         <nav id="docs-menu" class="docs-menu" aria-label="Documentation menu" ref={menuPanel}
@@ -105,22 +100,8 @@ export function App() {
             <Icon name="search" size="sm" />
             Search documentation
           </button>
-          <div class="docs-menu__group">
-            <h2 class="docs-menu__title">Menu</h2>
-            <ul>
-              <For each={[{ path: "/", title: "Home" }, ...TOP_NAV]}>{(item) => <li><NavLink path={item.path} title={item.title} /></li>}</For>
-            </ul>
-          </div>
-          <For each={NAV}>
-            {(section) => (
-              <div class="docs-menu__group">
-                <h2 class="docs-menu__title">{section.title}</h2>
-                <ul>
-                  <For each={section.items}>{(item) => <li><NavLink path={item.path} title={item.title} /></li>}</For>
-                </ul>
-              </div>
-            )}
-          </For>
+          <NavGroup block="docs-menu" title="Menu" items={[{ path: "/", title: "Home" }, ...TOP_NAV]} />
+          <For each={NAV}>{(section) => <NavGroup block="docs-menu" title={section.title} items={section.items} />}</For>
         </nav>
       </Show>
       <CommandMenu items={searchItems} open={searchOpen()} onOpenChange={setSearchOpen} placeholder="Search components and pages..." emptyText="No matching pages." />

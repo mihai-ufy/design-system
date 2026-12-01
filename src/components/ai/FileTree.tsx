@@ -71,12 +71,6 @@ function countFiles(n: Node): number {
 const TONE = { added: "success", modified: "warning", deleted: "danger" } as const;
 const LETTER = { added: "A", modified: "M", deleted: "D" } as const;
 
-function NodeIcon(props: { folder: boolean; open: boolean }) {
-  return (
-    <Icon name={props.folder ? (props.open ? "folder-open" : "folder") : "file"} size="sm" class="ds-filetree__icon" />
-  );
-}
-
 /** Folder tree of files an agent changed. Roving-tabindex tree with full keyboard support. */
 export function FileTree(props: FileTreeProps): JSX.Element {
   const tree = createMemo(() => buildFileTree(props.files));
@@ -158,7 +152,7 @@ export function FileTree(props: FileTreeProps): JSX.Element {
             <div
               role="treeitem"
               data-path={n().path}
-              class={`ds-filetree__item${!n().folder && selected() === n().path ? " ds-filetree__item--selected" : ""}`}
+              class={["ds-filetree__item", !n().folder && selected() === n().path && "ds-filetree__item--selected"]}
               style={{ "padding-inline-start": `calc(var(--ds-space-2) + ${row().level - 1} * var(--ds-space-4))` }}
               tabindex={tabbable() === n().path ? 0 : -1}
               aria-level={row().level}
@@ -172,8 +166,8 @@ export function FileTree(props: FileTreeProps): JSX.Element {
             >
               <Icon name="chevron-right" size="xs"
                 class={`ds-filetree__chev${open() ? " ds-filetree__chev--open" : ""}${n().folder ? "" : " ds-filetree__chev--hidden"}`} />
-              <NodeIcon folder={n().folder} open={open()} />
-              <span class={`ds-filetree__name${n().status === "deleted" ? " ds-filetree__name--deleted" : ""}`}>{n().name}</span>
+              <Icon name={n().folder ? (open() ? "folder-open" : "folder") : "file"} size="sm" class="ds-filetree__icon" />
+              <span class={["ds-filetree__name", n().status === "deleted" && "ds-filetree__name--deleted"]}>{n().name}</span>
               <Show when={n().folder}>
                 <span class="ds-filetree__count">{countFiles(n())}</span>
               </Show>

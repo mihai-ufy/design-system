@@ -6,7 +6,6 @@ import { Button, type ButtonProps } from "./Button";
 const GroupContext = createContext<{ disabled: () => boolean; invalid: () => boolean }>();
 const useGroup = () => useContext(GroupContext);
 
-
 export interface InputGroupProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Disables the contained input/textarea/buttons and dims the group. */
   disabled?: boolean;
