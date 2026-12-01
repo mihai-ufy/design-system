@@ -1,0 +1,37 @@
+/**
+ * Docs-wide icon library choice (picked in Create, the Icons gallery or Blocks), persisted in localStorage.
+ * App.tsx wraps every page in `<IconProvider set={iconSet()}>`, so all docs pages draw with it.
+ */
+import { createSignal } from "solid-js";
+import { DEFAULT_ICON_LIBRARY, ICON_LIBRARIES, lucide, type IconLibrary, type IconSet } from "../icons";
+
+const KEY = "ds-icon-library";
+
+function stored(): string {
+  try {
+    const v = localStorage.getItem(KEY);
+    if (v && ICON_LIBRARIES.some((l) => l.id === v)) return v;
+  } catch {}
+  return DEFAULT_ICON_LIBRARY;
+}
+
+const [libraryId, setLibraryIdSignal] = createSignal(stored());
+const [iconSet, setIconSetSignal] = createSignal<IconSet>(lucide);
+
+/** Id of the selected library ("lucide", "tabler", ...). */
+export { libraryId as iconLibraryId, iconSet };
+
+export const iconLibrary = (): IconLibrary => ICON_LIBRARIES.find((l) => l.id === libraryId()) ?? ICON_LIBRARIES[0];
+
+let request = 0;
+/** Select a library: updates the id immediately and swaps the set once its chunk has loaded. */
+export function setIconLibrary(id: string) {
+  const lib = ICON_LIBRARIES.find((l) => l.id === id);
+  if (!lib) return;
+  setLibraryIdSignal(id);
+  try { localStorage.setItem(KEY, id); } catch {}
+  const mine = ++request;
+  lib.load().then((set) => { if (mine === request) setIconSetSignal(() => set); });
+}
+
+if (libraryId() !== DEFAULT_ICON_LIBRARY) setIconLibrary(libraryId());

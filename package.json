@@ -20,6 +20,11 @@
   },
   "devDependencies": {
     "@antithesishq/bombadil": "^0.8.0",
+    "@iconify-json/hugeicons": "^1.2.36",
+    "@iconify-json/lucide": "^1.2.163",
+    "@iconify-json/ph": "^1.2.2",
+    "@iconify-json/ri": "^1.2.10",
+    "@iconify-json/tabler": "^1.2.49",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@testing-library/dom": "^10.4.2",

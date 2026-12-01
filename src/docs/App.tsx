@@ -6,6 +6,8 @@ import { ThemeSwitcher, ThemeToggle } from "../components/ThemeSwitcher";
 import { CommandMenu } from "../components/CommandMenu";
 import { Home } from "./Home";
 import { PageLoading } from "./PageLoading";
+import { IconProvider } from "../icons";
+import { iconSet } from "./iconLibrary";
 import "./docs.css";
 
 export function App() {
@@ -75,6 +77,7 @@ export function App() {
     </For>
   );
   return (
+    <IconProvider set={iconSet()}>
     <div class={wide() ? "docs docs--wide" : "docs"}>
       <header class="docs-header">
         <button type="button" class="docs-header__menu" ref={menuButton} aria-label={menuOpen() ? "Close menu" : "Open menu"}
@@ -139,5 +142,6 @@ export function App() {
         </Show>
       </main>
     </div>
+    </IconProvider>
   );
 }
