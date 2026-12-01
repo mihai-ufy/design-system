@@ -14,3 +14,4 @@
 .ds-filetree__name--deleted { text-decoration: line-through; color: var(--ds-text-secondary); }
 .ds-filetree__count { color: var(--ds-text-secondary); font-size: var(--ds-text-xs, 12px); }
 .ds-filetree__badge { flex: none; }
+[dir="rtl"] .ds-filetree__chev:not(.ds-filetree__chev--open) { transform: rotate(180deg); }

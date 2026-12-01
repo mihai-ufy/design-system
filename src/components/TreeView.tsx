@@ -33,12 +33,14 @@ export function TreeView(props: TreeViewProps) {
     const el = e.currentTarget as HTMLElement;
     const list = items(), i = list.indexOf(el);
     const has = !!n.children?.length;
+    const rtl = getComputedStyle(root).direction === "rtl";
+    const fwd = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft";
     if (e.key === "ArrowDown") focusAt(list[i + 1]);
     else if (e.key === "ArrowUp") focusAt(list[i - 1]);
     else if (e.key === "Home") focusAt(list[0]);
     else if (e.key === "End") focusAt(list[list.length - 1]);
-    else if (e.key === "ArrowRight" && has) open().has(n.id) ? focusAt(el.querySelector<HTMLElement>('[role="treeitem"]') ?? undefined) : toggle(n.id, true);
-    else if (e.key === "ArrowLeft") open().has(n.id) && has ? toggle(n.id, false) : focusAt(el.parentElement?.closest<HTMLElement>('[role="treeitem"]') ?? undefined);
+    else if (e.key === fwd && has) open().has(n.id) ? focusAt(el.querySelector<HTMLElement>('[role="treeitem"]') ?? undefined) : toggle(n.id, true);
+    else if (e.key === back) open().has(n.id) && has ? toggle(n.id, false) : focusAt(el.parentElement?.closest<HTMLElement>('[role="treeitem"]') ?? undefined);
     else if (e.key === "Enter" || e.key === " ") { setSel(n.id); props.onSelect?.(n.id); if (has) toggle(n.id); }
     else return;
     e.preventDefault(); e.stopPropagation();

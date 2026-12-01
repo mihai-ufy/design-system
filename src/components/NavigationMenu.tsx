@@ -46,8 +46,9 @@ export function NavigationMenu(props: NavigationMenuProps) {
     const top = controls().filter((c) => !c.closest(".ds-navigation-menu__panel"));
     const i = top.indexOf(target);
     let next: HTMLElement | undefined;
-    if (e.key === "ArrowRight") next = top[(i + 1) % top.length];
-    else if (e.key === "ArrowLeft") next = top[(i - 1 + top.length) % top.length];
+    const rtl = getComputedStyle(root).direction === "rtl";
+    if (e.key === (rtl ? "ArrowLeft" : "ArrowRight")) next = top[(i + 1) % top.length];
+    else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) next = top[(i - 1 + top.length) % top.length];
     else if (e.key === "Home") next = top[0];
     else if (e.key === "End") next = top[top.length - 1];
     if (next) { e.preventDefault(); next.focus(); }

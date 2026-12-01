@@ -2,6 +2,7 @@ import { Dialog } from "@kobalte/core/dialog";
 import type { JSX } from "@solidjs/web";
 import "./Modal.css";
 import "./Drawer.css";
+import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export interface DrawerProps {
   open?: boolean;
@@ -14,17 +15,23 @@ export interface DrawerProps {
   children?: JSX.Element;
   /** Action buttons, right-aligned in the footer. */
   actions?: JSX.Element;
-  side?: "left" | "right" | "bottom";
+  /** "start"/"end" follow the text direction; "left"/"right" are physical. */
+  side?: "start" | "end" | "left" | "right" | "bottom";
 }
 
 /** Edge-anchored panel built on Kobalte's Dialog; shares the overlay with Modal. */
 export function Drawer(props: DrawerProps) {
+  const dir = useOverlayDir();
+  const side = () => {
+    const s = props.side ?? "end";
+    return s === "bottom" ? s : resolvePlacement(s, dir());
+  };
   return (
-    <Dialog open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
+    <RtlLocale><Dialog open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
       {props.trigger && <Dialog.Trigger as="span" class="ds-modal__trigger">{props.trigger}</Dialog.Trigger>}
       <Dialog.Portal>
         <Dialog.Overlay class="ds-modal__overlay" />
-        <Dialog.Content class={`ds-drawer ds-drawer--${props.side ?? "right"}`}>
+        <Dialog.Content class={`ds-drawer ds-drawer--${side()}`} dir={dir()}>
           <div class="ds-drawer__header">
             <Dialog.Title class="ds-drawer__title">{props.title}</Dialog.Title>
             {props.description && <Dialog.Description class="ds-drawer__description">{props.description}</Dialog.Description>}
@@ -34,6 +41,6 @@ export function Drawer(props: DrawerProps) {
           <Dialog.CloseButton class="ds-modal__close" aria-label="Close">×</Dialog.CloseButton>
         </Dialog.Content>
       </Dialog.Portal>
-    </Dialog>
+    </Dialog></RtlLocale>
   );
 }

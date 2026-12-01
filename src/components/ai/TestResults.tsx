@@ -103,7 +103,7 @@ export function TestRow(props: { test: TestCase; onSelect?: () => void }) {
         <Show when={open()}>
           <div class="ds-tr__error" role="group" aria-label="Failure details">
             <Show when={props.test.error}><p class="ds-tr__error-msg">{props.test.error}</p></Show>
-            <Show when={props.test.stack}><pre class="ds-tr__stack">{props.test.stack}</pre></Show>
+            <Show when={props.test.stack}><pre class="ds-tr__stack" dir="ltr">{props.test.stack}</pre></Show>
           </div>
         </Show>
       </Show>

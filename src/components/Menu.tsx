@@ -2,6 +2,7 @@ import { DropdownMenu } from "@kobalte/core/dropdown-menu";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Menu.css";
+import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export type MenuEntry =
   | { type?: "item"; label: JSX.Element; onSelect?: () => void; disabled?: boolean; danger?: boolean; shortcut?: string; icon?: JSX.Element; href?: string }
@@ -12,7 +13,7 @@ export interface MenuProps {
   /** Content of the trigger button (or use `triggerClass` to restyle). */
   trigger: JSX.Element;
   items: MenuEntry[];
-  placement?: "bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "right-start" | "left-start";
+  placement?: "bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "right-start" | "left-start" | "start-start" | "end-start";
   disabled?: boolean;
   triggerClass?: string;
   "aria-label"?: string;
@@ -45,16 +46,17 @@ function Entry(props: { entry: MenuEntry }) {
 
 /** Dropdown menu built on Kobalte's DropdownMenu. */
 export function Menu(props: MenuProps) {
+  const dir = useOverlayDir();
   return (
-    <DropdownMenu placement={props.placement ?? "bottom-start"} gutter={4}>
+    <RtlLocale><DropdownMenu placement={resolvePlacement(props.placement ?? "bottom-start", dir()) as never} gutter={4}>
       <DropdownMenu.Trigger class={props.triggerClass ?? "ds-menu__trigger"} disabled={props.disabled} aria-label={props["aria-label"]}>
         {props.trigger}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content class="ds-menu">
+        <DropdownMenu.Content class="ds-menu" dir={dir()}>
           <For each={props.items}>{(e) => <Entry entry={e} />}</For>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
-    </DropdownMenu>
+    </DropdownMenu></RtlLocale>
   );
 }

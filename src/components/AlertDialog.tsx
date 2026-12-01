@@ -2,6 +2,7 @@ import { AlertDialog as Kobalte } from "@kobalte/core/alert-dialog";
 import type { JSX } from "@solidjs/web";
 import { Button } from "./Button";
 import "./AlertDialog.css";
+import { RtlLocale, useOverlayDir } from "./overlayDir";
 
 export interface AlertDialogProps {
   open?: boolean;
@@ -23,12 +24,13 @@ export interface AlertDialogProps {
 
 /** Modal that interrupts for confirmation. No close button; outside click does not dismiss. */
 export function AlertDialog(props: AlertDialogProps) {
+  const dir = useOverlayDir();
   return (
-    <Kobalte open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
+    <RtlLocale><Kobalte open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
       {props.trigger && <Kobalte.Trigger as="span" class="ds-alert-dialog__trigger">{props.trigger}</Kobalte.Trigger>}
       <Kobalte.Portal>
         <Kobalte.Overlay class="ds-alert-dialog__overlay" />
-        <div class="ds-alert-dialog__positioner">
+        <div class="ds-alert-dialog__positioner" dir={dir()}>
           <Kobalte.Content class="ds-alert-dialog" onInteractOutside={(e: Event) => e.preventDefault()}>
             <div class="ds-alert-dialog__header">
               <Kobalte.Title class="ds-alert-dialog__title">{props.title}</Kobalte.Title>
@@ -46,6 +48,6 @@ export function AlertDialog(props: AlertDialogProps) {
           </Kobalte.Content>
         </div>
       </Kobalte.Portal>
-    </Kobalte>
+    </Kobalte></RtlLocale>
   );
 }

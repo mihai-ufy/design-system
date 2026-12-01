@@ -1,13 +1,14 @@
 import { Tooltip as KTooltip } from "@kobalte/core/tooltip";
 import type { JSX } from "@solidjs/web";
 import "./Tooltip.css";
+import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export interface TooltipProps {
   /** Tooltip content. */
   content: JSX.Element;
   /** The element that triggers the tooltip (should be focusable). */
   children: JSX.Element;
-  placement?: "top" | "bottom" | "left" | "right";
+  placement?: "top" | "bottom" | "left" | "right" | "start" | "end";
   /** Delay before opening, in ms. */
   openDelay?: number;
   closeDelay?: number;
@@ -33,9 +34,10 @@ function forwardFocus(type: "focus" | "blur") {
 
 /** Styled wrapper around Kobalte's Tooltip. */
 export function Tooltip(props: TooltipProps) {
+  const dir = useOverlayDir();
   return (
-    <KTooltip
-      placement={props.placement ?? "top"}
+    <RtlLocale><KTooltip
+      placement={resolvePlacement(props.placement ?? "top", dir()) as never}
       openDelay={props.openDelay ?? 300}
       closeDelay={props.closeDelay ?? 0}
       disabled={props.disabled}
@@ -48,10 +50,10 @@ export function Tooltip(props: TooltipProps) {
         {props.children}
       </KTooltip.Trigger>
       <KTooltip.Portal>
-        <KTooltip.Content class={`ds-tooltip${props.inverted ? " ds-tooltip--inverted" : ""}`}>
+        <KTooltip.Content class={`ds-tooltip${props.inverted ? " ds-tooltip--inverted" : ""}`} dir={dir()}>
           {props.content}
         </KTooltip.Content>
       </KTooltip.Portal>
-    </KTooltip>
+    </KTooltip></RtlLocale>
   );
 }

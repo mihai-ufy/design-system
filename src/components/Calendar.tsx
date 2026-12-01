@@ -50,9 +50,10 @@ export function Calendar(props: CalendarProps) {
     queueMicrotask(() => grid.querySelector<HTMLElement>('[tabindex="0"]')?.focus());
   };
   const onKey = (e: KeyboardEvent) => {
+    const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
     const f = focus();
     const k: Record<string, Date> = {
-      ArrowLeft: add(f, -1), ArrowRight: add(f, 1), ArrowUp: add(f, -7), ArrowDown: add(f, 7),
+      ArrowLeft: add(f, rtl ? 1 : -1), ArrowRight: add(f, rtl ? -1 : 1), ArrowUp: add(f, -7), ArrowDown: add(f, 7),
       PageUp: new Date(f.getFullYear(), f.getMonth() - 1, f.getDate()),
       PageDown: new Date(f.getFullYear(), f.getMonth() + 1, f.getDate()),
       Home: add(f, -((f.getDay() - ws() + 7) % 7)),

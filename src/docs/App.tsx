@@ -14,6 +14,13 @@ export function App() {
   const persistTheme = () => {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
   };
+  const [rtl, setRtl] = createSignal(document.documentElement.dir === "rtl");
+  const toggleRtl = () => {
+    const next = !rtl();
+    document.documentElement.dir = next ? "rtl" : "ltr";
+    setRtl(next);
+    try { localStorage.setItem("ds-dir", next ? "rtl" : "ltr"); } catch {}
+  };
   const [menuOpen, setMenuOpen] = createSignal(false);
   const searchItems = [
     ...NAV.flatMap((s) => s.items.map((i) => ({ id: i.path, label: i.title, group: s.title, keywords: s.title, onSelect: () => { window.location.hash = href(i.path); } }))),
@@ -51,6 +58,7 @@ export function App() {
             {(item) => <a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>{item.title}</a>}
           </For>
         </nav>
+        <button type="button" class="docs-header__dir" aria-pressed={rtl() ? "true" : "false"} aria-label="Toggle right-to-left layout" onClick={toggleRtl}>{rtl() ? "RTL" : "LTR"}</button>
         <ThemeSwitcher onChange={persistTheme} />
       </header>
       <nav class="docs-nav" aria-label="Documentation">

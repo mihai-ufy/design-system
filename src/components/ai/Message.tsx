@@ -91,8 +91,9 @@ export function MessageBranch(props: MessageBranchProps) {
         role="group"
         aria-label="Response versions"
         onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") go(idx() - 1);
-          else if (e.key === "ArrowRight") go(idx() + 1);
+          const d = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
+          if (e.key === "ArrowLeft") go(idx() - d);
+          else if (e.key === "ArrowRight") go(idx() + d);
         }}
       >
         <Button variant="ghost" size="sm" shape="circle" aria-label="Previous version" disabled={idx() <= 0} onClick={() => go(idx() - 1)}>

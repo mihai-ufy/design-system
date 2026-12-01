@@ -4,6 +4,7 @@ import type { JSX } from "@solidjs/web";
 import type { MenuEntry } from "./Menu";
 import "./Menu.css";
 import "./ContextMenu.css";
+import { RtlLocale, useOverlayDir } from "./overlayDir";
 
 export interface ContextMenuProps {
   /** The area that responds to right-click (or long-press on touch). */
@@ -42,16 +43,17 @@ function Entry(props: { entry: MenuEntry }) {
 
 /** Right-click menu built on Kobalte's ContextMenu; shares MenuEntry and styling with Menu. */
 export function ContextMenu(props: ContextMenuProps) {
+  const dir = useOverlayDir();
   return (
-    <KContextMenu>
+    <RtlLocale><KContextMenu>
       <KContextMenu.Trigger class={props.triggerClass ?? "ds-context-menu__trigger"} disabled={props.disabled}>
         {props.children}
       </KContextMenu.Trigger>
       <KContextMenu.Portal>
-        <KContextMenu.Content class="ds-menu">
+        <KContextMenu.Content class="ds-menu" dir={dir()}>
           <For each={props.items}>{(e) => <Entry entry={e} />}</For>
         </KContextMenu.Content>
       </KContextMenu.Portal>
-    </KContextMenu>
+    </KContextMenu></RtlLocale>
   );
 }
