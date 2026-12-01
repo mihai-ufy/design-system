@@ -64,6 +64,7 @@
 .fp__weightRow { display: grid; grid-template-columns: 180px 1fr; align-items: baseline; gap: var(--ds-space-4); padding: var(--ds-space-3) 0; border-bottom: 1px solid var(--ds-border); }
 .fp__weightName { color: var(--ds-text-muted); font-size: var(--ds-text-sm); } .fp__weightName code { margin-left: var(--ds-space-2); }
 .fp__weightSample { font-size: 2.25rem; line-height: 1.2; }
+@media (max-width: 768px) { .fp__weightRow { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-1); } .fp__weightSample { font-size: 1.75rem; overflow-wrap: anywhere; } }
 .fp__variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--ds-space-4); }
 .fp__variantText { font-size: 1.25rem; margin-bottom: var(--ds-space-2); }
 .fp .ds-snippet, .fp .ds-codeblock, .fp .ds-collapse-group { margin-top: var(--ds-space-4); }

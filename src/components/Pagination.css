@@ -1,4 +1,4 @@
-.ds-pagination { display: inline-flex; align-items: center; gap: var(--ds-space-1); font-size: var(--ds-text-sm); }
+.ds-pagination { display: inline-flex; flex-wrap: wrap; max-width: 100%; align-items: center; gap: var(--ds-space-1); font-size: var(--ds-text-sm); }
 .ds-pagination__item { min-width: 32px; height: 32px; padding: 0 var(--ds-space-2); border: 1px solid transparent; border-radius: var(--ds-radius-md);
   background: transparent; color: var(--ds-text); font: inherit; cursor: pointer; touch-action: manipulation; }
 .ds-pagination__item:hover:not(:disabled) { background: var(--ds-primary-soft); }

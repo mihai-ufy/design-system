@@ -78,3 +78,12 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
   background: var(--ds-bg-alt); font-family: var(--ds-font-mono, monospace); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
 .docs-header__dir { margin-inline-end: var(--ds-space-2); padding: var(--ds-space-1) var(--ds-space-2); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-text-secondary); font: inherit; font-size: var(--ds-text-sm, 13px); cursor: pointer; }
 .docs-header__dir[aria-pressed="true"] { background: var(--ds-primary-soft); color: var(--ds-primary); }
+/* A page must never be wider than the screen. Up to tablet width (where the main column is at its
+   narrowest) wide doc tables scroll sideways in their own box; component tables (.ds-*) handle their own
+   overflow. On phones long inline code may also break. */
+@media (max-width: 1100px) {
+  .docs-main table:not([class*="ds-"]) { display: block; max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 768px) {
+  .docs-main p code, .docs-main li code { overflow-wrap: anywhere; }
+}
