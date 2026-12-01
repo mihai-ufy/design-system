@@ -29,7 +29,7 @@ export function Snippet(props: SnippetProps) {
   const [copied, copy] = createCopy();
   return (
     <div {...rest} class={["ds-snippet", props.class]}>
-      <code class="ds-snippet__text" data-prompt={props.prompt ?? "$"}>{props.text}</code>
+      <code class="ds-snippet__text" dir="ltr" data-prompt={props.prompt ?? "$"}>{props.text}</code>
       <button
         type="button"
         class="ds-snippet__copy"

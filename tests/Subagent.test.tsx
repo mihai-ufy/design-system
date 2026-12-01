@@ -27,6 +27,15 @@ describe("Subagent", () => {
     await settle();
     expect(container.textContent).toContain("found");
   });
+  it("tool input/output read left to right; errors follow their own text", async () => {
+    const { container, user, settle } = mount(() => <Subagent name="r" tools={tools} defaultOpen />);
+    const triggers = container.querySelectorAll<HTMLButtonElement>(".ds-subagent__tool-trigger");
+    await user.click(triggers[0]); await user.click(triggers[1]);
+    await settle();
+    const pres = [...container.querySelectorAll("pre")];
+    expect(pres.filter((p) => !p.classList.contains("ds-subagent__pre--error")).map((p) => p.getAttribute("dir"))).toEqual(["ltr", "ltr"]);
+    expect(container.querySelector(".ds-subagent__pre--error")!.getAttribute("dir")).toBe("auto");
+  });
   it("tools without detail are not expandable", () => {
     const { container } = mount(() => <Subagent name="r" tools={tools} defaultOpen />);
     const triggers = container.querySelectorAll<HTMLButtonElement>(".ds-subagent__tool-trigger");

@@ -75,14 +75,17 @@ function CopyButton(props: { code: string }) {
   );
 }
 
-/** Standalone highlighted code block with a copy button (imports, setup, CSS, shell commands). */
+/**
+ * Standalone highlighted code block with a copy button (imports, setup, CSS, shell commands).
+ * Code always reads left to right (`dir="ltr"` on the `<pre>`); the title and copy button follow the page direction.
+ */
 export function Code(props: CodeProps) {
   const code = () => props.code.replace(/^\n+|\s+$/g, "");
   return (
     <div class={["doc-code", props.class]}>
       <Show when={props.title}><div class="doc-code__title">{props.title}</div></Show>
       <CopyButton code={code()} />
-      <pre class="doc-code__pre" tabindex="0"><code>{highlight(code(), props.lang ?? "tsx")}</code></pre>
+      <pre class="doc-code__pre" dir="ltr" tabindex="0"><code>{highlight(code(), props.lang ?? "tsx")}</code></pre>
     </div>
   );
 }
@@ -130,7 +133,7 @@ export function Example(props: ExampleProps) {
       <Show when={code()}>
         <div class="doc-example__code" data-open={expanded() ? "true" : "false"} data-foldable={foldable() ? "true" : "false"}>
           <Show when={expanded()}><CopyButton code={code()} /></Show>
-          <pre id={id} class="doc-code__pre" tabindex={expanded() ? "0" : "-1"}><code>{highlight(code(), props.lang ?? "tsx")}</code></pre>
+          <pre id={id} class="doc-code__pre" dir="ltr" tabindex={expanded() ? "0" : "-1"}><code>{highlight(code(), props.lang ?? "tsx")}</code></pre>
           <Show when={foldable()}>
             <div class="doc-example__fold" data-md="skip">
               <button type="button" class="doc-example__toggle" aria-expanded={open() ? "true" : "false"} aria-controls={id} onClick={() => setOpen(!open())}>
