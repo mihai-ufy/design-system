@@ -95,4 +95,16 @@ describe("TextField", () => {
     await user.click(container.querySelector("label")!);
     expect(document.activeElement).toBe(input(container));
   });
+
+  it("renders no label element when named by aria-label", () => {
+    const { container } = mount(() => <TextField aria-label="Search" />);
+    expect(container.querySelector("label")).toBeNull();
+    expect(input(container).getAttribute("aria-label")).toBe("Search");
+  });
+
+  it("requires label unless aria-label or aria-labelledby is given (type-level)", () => {
+    // @ts-expect-error neither label nor aria-label
+    void (() => <TextField />);
+    void (() => <TextField aria-labelledby="x" />);
+  });
 });

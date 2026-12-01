@@ -1,0 +1,21 @@
+.blocks { max-width: 1280px; margin-inline: auto; padding: var(--ds-space-10, 40px) var(--ds-space-6) var(--ds-space-16); box-sizing: border-box; }
+.blocks__hero h1 { margin: 0 0 var(--ds-space-2); font-family: var(--ds-font-display); letter-spacing: -0.02em; }
+.blocks__hero p { margin: 0; max-width: 60ch; color: var(--ds-text-muted); }
+.blocks__filters { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin: var(--ds-space-6) 0; position: sticky; top: 56px; z-index: 5; padding: var(--ds-space-3) 0; background: var(--ds-bg); }
+.blocks__chip { font: inherit; font-size: var(--ds-text-input); padding: 6px 12px; border: 1px solid var(--ds-border); border-radius: 999px; background: transparent; color: var(--ds-text-secondary); cursor: pointer; }
+.blocks__chip:hover { color: var(--ds-text); }
+.blocks__chip[aria-pressed="true"] { background: var(--ds-primary); border-color: var(--ds-primary); color: var(--ds-on-primary); }
+.blocks__chip:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+.blocks__chip-count { opacity: .65; font-variant-numeric: tabular-nums; margin-left: 4px; }
+.blocks__list { display: grid; gap: var(--ds-space-10, 40px); }
+.blocks__item { min-width: 0; scroll-margin-top: 120px; }
+.blocks__item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-3); margin-bottom: var(--ds-space-3); }
+.blocks__item-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); min-width: 0; }
+.blocks__item-title h2 { margin: 0; font-size: var(--ds-text-md, 16px); }
+.blocks__item-desc { color: var(--ds-text-muted); font-size: var(--ds-text-input); }
+.blocks__item-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); }
+.blocks__stage { height: var(--blocks-h); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg, 12px); background: var(--ds-bg-alt); overflow: auto; display: flex; justify-content: center; }
+.blocks__viewport { flex: none; max-width: 100%; min-height: 100%; background: var(--ds-bg); box-sizing: border-box; container-type: inline-size; transition: width var(--ds-duration-fast) var(--ds-ease-standard); }
+.blocks__viewport[data-viewport="tablet"], .blocks__viewport[data-viewport="mobile"] { border-inline: 1px solid var(--ds-border); }
+.blocks__code { max-height: 640px; overflow: auto; }
+@media (max-width: 720px) { .blocks { padding-inline: var(--ds-space-4); } .blocks__filters { top: 0; position: static; } }

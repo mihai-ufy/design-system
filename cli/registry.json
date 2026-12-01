@@ -4337,6 +4337,1319 @@
         "SidebarSeparator",
         "useSidebar"
       ]
+    },
+    {
+      "name": "AiContext",
+      "status": "available",
+      "category": "ai",
+      "description": "Context-window indicator: a compact trigger that opens a usage breakdown.",
+      "useWhen": [
+        "building ai context UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "context"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "usedTokens",
+          "type": "number",
+          "description": "Tokens currently in the context window."
+        },
+        {
+          "name": "maxTokens",
+          "type": "number",
+          "description": "Size of the model's context window."
+        },
+        {
+          "name": "usage",
+          "type": "AiContextUsage",
+          "description": "usage."
+        },
+        {
+          "name": "modelId",
+          "type": "string",
+          "description": "model Id."
+        },
+        {
+          "name": "pricing",
+          "type": "{ input: number; output: number }",
+          "description": "Cost per million tokens (USD) for input/output; enables a cost row."
+        },
+        {
+          "name": "placement",
+          "type": "\"bottom-start\" | \"bottom\" | \"bottom-end\" | \"top-start\" | \"top\" | \"top-end\"",
+          "description": "placement."
+        }
+      ],
+      "import": "AiContext",
+      "exports": [
+        "AiContextContent",
+        "AiContext"
+      ]
+    },
+    {
+      "name": "Attachment",
+      "status": "available",
+      "category": "ai",
+      "description": "File or image attachment with an optional remove action.",
+      "useWhen": [
+        "building attachment UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "attachment"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "File name shown in the chip."
+        },
+        {
+          "name": "mediaType",
+          "type": "string",
+          "description": "Media type, e.g. \"image/png\". Used to choose the preview/icon."
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "description": "Image URL; rendered as a thumbnail when the media type is an image."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Secondary text such as a file size."
+        },
+        {
+          "name": "variant",
+          "type": "\"chip\" | \"card\"",
+          "description": "\"chip\" is compact inline; \"card\" is a larger tile."
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "description": "Shows a remove button when provided."
+        },
+        {
+          "name": "removeLabel",
+          "type": "string",
+          "description": "Accessible label for the remove button. Defaults to \"Remove <name>\"."
+        }
+      ],
+      "import": "Attachment",
+      "exports": [
+        "Attachment"
+      ]
+    },
+    {
+      "name": "Bubble",
+      "status": "available",
+      "category": "ai",
+      "description": "Chat message bubble surface. Compose with BubbleContent, BubbleReactions, BubbleGroup.",
+      "useWhen": [
+        "building bubble UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "bubble"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "variant",
+          "type": "BubbleVariant",
+          "description": "variant."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "description": "Side of the container the bubble sits on."
+        }
+      ],
+      "import": "Bubble",
+      "exports": [
+        "Bubble",
+        "BubbleContent",
+        "BubbleReactions",
+        "BubbleGroup"
+      ]
+    },
+    {
+      "name": "ChainOfThought",
+      "status": "available",
+      "category": "ai",
+      "description": "Collapsible summary that expands to reveal the agent's reasoning steps.",
+      "useWhen": [
+        "building chain of thought UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "chain",
+        "of",
+        "thought"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "Summary shown in the trigger."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "children."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "open."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "default Open."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "on Open Change."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        }
+      ],
+      "import": "ChainOfThought",
+      "exports": [
+        "ChainOfThought",
+        "ChainOfThoughtStep",
+        "ChainOfThoughtSearchResults"
+      ]
+    },
+    {
+      "name": "Chat",
+      "status": "available",
+      "category": "ai",
+      "description": "Chat component for AI interfaces.",
+      "useWhen": [
+        "building chat UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "chat"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name for the conversation log."
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "description": "Pixel distance from the bottom within which the thread is considered \"at bottom\"."
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "description": "Height of the scroll viewport (CSS value)."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "children."
+        },
+        {
+          "name": "footer",
+          "type": "JSX.Element",
+          "description": "Pinned below the thread, e.g. a ChatInput."
+        }
+      ],
+      "import": "Chat",
+      "exports": [
+        "Chat",
+        "ChatMessage",
+        "ChatInput"
+      ]
+    },
+    {
+      "name": "Checkpoint",
+      "status": "available",
+      "category": "ai",
+      "description": "A marked point in a conversation: icon, label/actions and a rule. Compose with CheckpointIcon, CheckpointLabel and CheckpointTrigger.",
+      "useWhen": [
+        "building checkpoint UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "checkpoint"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "active",
+          "type": "boolean",
+          "description": "Marks this checkpoint as the one currently restored/active."
+        }
+      ],
+      "import": "Checkpoint",
+      "exports": [
+        "Checkpoint",
+        "CheckpointIcon",
+        "CheckpointLabel",
+        "CheckpointTrigger"
+      ]
+    },
+    {
+      "name": "Confirmation",
+      "status": "available",
+      "category": "ai",
+      "description": "Root: asks the user to approve or deny a tool call. Parts react to `state` via CSS.",
+      "useWhen": [
+        "building confirmation UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "confirmation"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "state",
+          "type": "ConfirmationState",
+          "description": "Current approval state; parts show or hide themselves accordingly."
+        }
+      ],
+      "import": "Confirmation",
+      "exports": [
+        "Confirmation",
+        "ConfirmationTitle",
+        "ConfirmationRequest",
+        "ConfirmationAccepted",
+        "ConfirmationRejected",
+        "ConfirmationActions",
+        "ConfirmationAction"
+      ]
+    },
+    {
+      "name": "FileTree",
+      "status": "available",
+      "category": "ai",
+      "description": "Folder tree of files an agent changed. Roving-tabindex tree with full keyboard support.",
+      "useWhen": [
+        "building file tree UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "file",
+        "tree"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "files",
+          "type": "FileChange[]",
+          "description": "Changed files, as slash-separated paths."
+        },
+        {
+          "name": "selected",
+          "type": "string",
+          "description": "Controlled selected path."
+        },
+        {
+          "name": "onSelect",
+          "type": "(path: string) => void",
+          "description": "on Select."
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string[]",
+          "description": "Folder paths expanded initially. Defaults to all folders."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        }
+      ],
+      "import": "FileTree",
+      "exports": [
+        "buildFileTree",
+        "FileTree"
+      ]
+    },
+    {
+      "name": "InlineCitation",
+      "status": "available",
+      "category": "ai",
+      "description": "Wrapper for a cited phrase and its source badge.",
+      "useWhen": [
+        "building inline citation UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "inline",
+        "citation"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Content."
+        }
+      ],
+      "import": "InlineCitation",
+      "exports": [
+        "InlineCitation",
+        "InlineCitationText",
+        "InlineCitationCard",
+        "InlineCitationSource"
+      ]
+    },
+    {
+      "name": "Marker",
+      "status": "available",
+      "category": "ai",
+      "description": "Inline status/note/divider in a conversation timeline. Pass role=\"status\" for live progress markers.",
+      "useWhen": [
+        "building marker UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "marker"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"border\" | \"separator\"",
+          "description": "default: inline note. border: adds a bottom rule. separator: centered label between rules."
+        }
+      ],
+      "import": "Marker",
+      "exports": [
+        "Marker",
+        "MarkerIcon",
+        "MarkerContent"
+      ]
+    },
+    {
+      "name": "Message",
+      "status": "available",
+      "category": "ai",
+      "description": "A single conversation turn. Compose with MessageContent, MessageActions and MessageBranch.",
+      "useWhen": [
+        "building message UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "message"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "from",
+          "type": "\"user\" | \"assistant\"",
+          "description": "Who authored the turn; user messages align right in a filled bubble."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Display name, used for the avatar and accessible label."
+        },
+        {
+          "name": "avatar",
+          "type": "string",
+          "description": "avatar."
+        },
+        {
+          "name": "showAvatar",
+          "type": "boolean",
+          "description": "Show an avatar beside the message."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "children."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        }
+      ],
+      "import": "Message",
+      "exports": [
+        "Message",
+        "MessageContent",
+        "MessageActions",
+        "MessageAction",
+        "MessageBranch"
+      ]
+    },
+    {
+      "name": "MessageScroller",
+      "status": "available",
+      "category": "ai",
+      "description": "Chat transcript container: sticks to the bottom as messages arrive and offers a \"scroll to latest\" button when scrolled away.",
+      "useWhen": [
+        "building message scroller UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "message",
+        "scroller"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "autoScroll",
+          "type": "boolean",
+          "description": "Follow new content while the reader is at the bottom. Scrolling away releases follow mode. Default true."
+        },
+        {
+          "name": "defaultScrollPosition",
+          "type": "\"start\" | \"end\"",
+          "description": "Where the transcript opens. Default \"end\"."
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "description": "Pixels from the bottom still counted as \"at the end\". Default 24."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name of the scrollable log. Default \"Messages\"."
+        },
+        {
+          "name": "buttonLabel",
+          "type": "string",
+          "description": "Accessible name of the jump button. Default \"Scroll to latest message\"."
+        },
+        {
+          "name": "busy",
+          "type": "boolean",
+          "description": "Set while a reply streams so screen readers wait for the completed row."
+        },
+        {
+          "name": "onAtEndChange",
+          "type": "(atEnd: boolean) => void",
+          "description": "Called when the reader moves away from / back to the end."
+        }
+      ],
+      "import": "MessageScroller",
+      "exports": [
+        "MessageScroller"
+      ]
+    },
+    {
+      "name": "ModelSelector",
+      "status": "available",
+      "category": "ai",
+      "description": "Menu for choosing a model, grouped by provider. Built on Kobalte DropdownMenu radio items.",
+      "useWhen": [
+        "building model selector UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "model",
+        "selector"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "models",
+          "type": "ModelOption[]",
+          "description": "models."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "value."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "default Value."
+        },
+        {
+          "name": "onChange",
+          "type": "(id: string) => void",
+          "description": "on Change."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "disabled."
+        }
+      ],
+      "import": "ModelSelector",
+      "exports": [
+        "ModelSelector",
+        "ReasoningEffortSelector",
+        "ModelSelectorBar"
+      ]
+    },
+    {
+      "name": "Plan",
+      "status": "available",
+      "category": "ai",
+      "description": "Agent plan: collapsible card with a title, progress and an ordered list of steps.",
+      "useWhen": [
+        "building plan UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "plan"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "title."
+        },
+        {
+          "name": "description",
+          "type": "JSX.Element",
+          "description": "description."
+        },
+        {
+          "name": "steps",
+          "type": "PlanStep[]",
+          "description": "steps."
+        },
+        {
+          "name": "onStepToggle",
+          "type": "(id: string, done: boolean) => void",
+          "description": "Called when a step's checkbox is toggled (done <-> pending). Omit for a read-only plan."
+        },
+        {
+          "name": "actions",
+          "type": "JSX.Element",
+          "description": "Actions rendered in the footer (e.g. Approve / Reject buttons)."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "open."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "default Open."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "on Open Change."
+        },
+        {
+          "name": "streaming",
+          "type": "boolean",
+          "description": "Show the shimmer/spinner while the agent is still drafting the plan."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        }
+      ],
+      "import": "Plan",
+      "exports": [
+        "Plan"
+      ]
+    },
+    {
+      "name": "PromptInput",
+      "status": "available",
+      "category": "ai",
+      "description": "Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button.",
+      "useWhen": [
+        "building prompt input UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "prompt",
+        "input"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "onSubmit",
+          "type": "(message: PromptInputMessage) => void",
+          "description": "Called with the trimmed text and attachments when the user sends. The field is cleared afterwards."
+        },
+        {
+          "name": "onStop",
+          "type": "() => void",
+          "description": "Called when the submit button is pressed while streaming."
+        },
+        {
+          "name": "status",
+          "type": "PromptInputStatus",
+          "description": "status."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "placeholder."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "disabled."
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "description": "max Files."
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "description": "Value for the file input's accept attribute."
+        },
+        {
+          "name": "tools",
+          "type": "JSX.Element",
+          "description": "Extra controls rendered in the footer, left of the submit button."
+        }
+      ],
+      "import": "PromptInput",
+      "exports": [
+        "PromptInput"
+      ]
+    },
+    {
+      "name": "Questionnaire",
+      "status": "available",
+      "category": "ai",
+      "description": "Step-by-step question flow: one fieldset at a time, with progress, validation and Previous / Skip / Next / Submit.",
+      "useWhen": [
+        "building questionnaire UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "questionnaire"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "QuestionnaireItem[]",
+          "description": "items."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(answers: QuestionnaireAnswers) => void",
+          "description": "Called with the answers once the last question is submitted. Skipped questions are omitted."
+        },
+        {
+          "name": "onStepChange",
+          "type": "(index: number) => void",
+          "description": "Called whenever the active step changes."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name of the form."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        }
+      ],
+      "import": "Questionnaire",
+      "exports": [
+        "Questionnaire"
+      ]
+    },
+    {
+      "name": "Queue",
+      "status": "available",
+      "category": "ai",
+      "description": "Todo-style queue split into pending and completed sections.",
+      "useWhen": [
+        "building queue UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "queue"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "items",
+          "type": "QueueItemData[]",
+          "description": "All items; split into pending and completed sections."
+        },
+        {
+          "name": "onToggle",
+          "type": "(id: string, completed: boolean) => void",
+          "description": "on Toggle."
+        },
+        {
+          "name": "onRemove",
+          "type": "(id: string) => void",
+          "description": "on Remove."
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "description": "pending Label."
+        },
+        {
+          "name": "completedLabel",
+          "type": "string",
+          "description": "completed Label."
+        },
+        {
+          "name": "empty",
+          "type": "JSX.Element",
+          "description": "Message when there are no items at all."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        }
+      ],
+      "import": "Queue",
+      "exports": [
+        "QueueItem",
+        "QueueSection",
+        "Queue"
+      ]
+    },
+    {
+      "name": "Reasoning",
+      "status": "available",
+      "category": "ai",
+      "description": "Collapsible panel that shows a model's thinking; opens while streaming and folds away when done.",
+      "useWhen": [
+        "building reasoning UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "reasoning"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "streaming",
+          "type": "boolean",
+          "description": "True while the model is still thinking. Opens the panel automatically."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "Seconds spent thinking. When omitted it is measured from the streaming flag."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "default Open."
+        },
+        {
+          "name": "autoClose",
+          "type": "boolean",
+          "description": "Collapse automatically shortly after streaming ends. Default true."
+        },
+        {
+          "name": "label",
+          "type": "JSX.Element",
+          "description": "Override the trigger label."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "on Open Change."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "children."
+        }
+      ],
+      "import": "Reasoning",
+      "exports": [
+        "Reasoning"
+      ]
+    },
+    {
+      "name": "Sources",
+      "status": "available",
+      "category": "ai",
+      "description": "Collapsible list of links the agent used for a reply.",
+      "useWhen": [
+        "building sources UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "sources"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "children."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "open."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "default Open."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "on Open Change."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        }
+      ],
+      "import": "Sources",
+      "exports": [
+        "Sources",
+        "SourcesTrigger",
+        "SourcesContent",
+        "Source",
+        "SourcesList"
+      ]
+    },
+    {
+      "name": "StackTrace",
+      "status": "available",
+      "category": "ai",
+      "description": "Failed tool call with a collapsible, filterable list of stack frames.",
+      "useWhen": [
+        "building stack trace UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "stack",
+        "trace"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "trace",
+          "type": "string",
+          "description": "Raw stack trace text (V8 format)."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "Whether the frames list starts expanded."
+        },
+        {
+          "name": "defaultShowInternal",
+          "type": "boolean",
+          "description": "Whether internal (node_modules / node:) frames start visible."
+        },
+        {
+          "name": "onFrameClick",
+          "type": "(frame: StackFrame) => void",
+          "description": "Called when a frame with a file location is clicked."
+        }
+      ],
+      "import": "StackTrace",
+      "exports": [
+        "parseStackTrace",
+        "StackTrace"
+      ]
+    },
+    {
+      "name": "Subagent",
+      "status": "available",
+      "category": "ai",
+      "description": "Collapsible card showing a subagent run: task, tool calls and result.",
+      "useWhen": [
+        "building subagent UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "subagent"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Subagent name, e.g. \"researcher\"."
+        },
+        {
+          "name": "task",
+          "type": "JSX.Element",
+          "description": "Short description of the delegated task."
+        },
+        {
+          "name": "status",
+          "type": "SubagentStatus",
+          "description": "status."
+        },
+        {
+          "name": "tools",
+          "type": "SubagentToolCall[]",
+          "description": "Tool calls made by the subagent."
+        },
+        {
+          "name": "result",
+          "type": "JSX.Element",
+          "description": "Final result text (or any node)."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message shown when status is \"error\"."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "Run time in seconds."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "open."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "default Open."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "on Open Change."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "children."
+        }
+      ],
+      "import": "Subagent",
+      "exports": [
+        "SubagentTool",
+        "Subagent"
+      ]
+    },
+    {
+      "name": "Suggestion",
+      "status": "available",
+      "category": "ai",
+      "description": "A single pill button that sends a short prompt.",
+      "useWhen": [
+        "building suggestion UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "suggestion"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "suggestion",
+          "type": "string",
+          "description": "The prompt text sent on click. Also used as the label if no children."
+        },
+        {
+          "name": "onSuggestionClick",
+          "type": "(suggestion: string) => void",
+          "description": "on Suggestion Click."
+        },
+        {
+          "name": "variant",
+          "type": "\"secondary\" | \"primary\" | \"ghost\"",
+          "description": "variant."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "description": "size."
+        }
+      ],
+      "import": "Suggestion",
+      "exports": [
+        "Suggestions",
+        "Suggestion",
+        "SuggestionList"
+      ]
+    },
+    {
+      "name": "Task",
+      "status": "available",
+      "category": "ai",
+      "description": "Collapsible group of steps an agent takes. Compose with TaskTrigger and TaskContent.",
+      "useWhen": [
+        "building task UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "task"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "children."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "open."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "default Open."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "on Open Change."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        }
+      ],
+      "import": "Task",
+      "exports": [
+        "Task",
+        "TaskTrigger",
+        "TaskContent",
+        "TaskItem",
+        "TaskItemFile"
+      ]
+    },
+    {
+      "name": "Terminal",
+      "status": "available",
+      "category": "ai",
+      "description": "Terminal output panel with ANSI colours, auto-scroll, copy and clear.",
+      "useWhen": [
+        "building terminal UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "terminal"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "output",
+          "type": "string",
+          "description": "Raw output, may contain ANSI SGR colour codes."
+        },
+        {
+          "name": "streaming",
+          "type": "boolean",
+          "description": "Shows a spinner and a blinking cursor while output is arriving."
+        },
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "title."
+        },
+        {
+          "name": "command",
+          "type": "string",
+          "description": "The command that was run, shown in the header."
+        },
+        {
+          "name": "onClear",
+          "type": "() => void",
+          "description": "Called when the Clear button is pressed; Clear is hidden when omitted."
+        },
+        {
+          "name": "maxHeight",
+          "type": "number",
+          "description": "Max height of the scroll area in px."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        }
+      ],
+      "import": "Terminal",
+      "exports": [
+        "parseAnsi",
+        "Terminal"
+      ]
+    },
+    {
+      "name": "TestResults",
+      "status": "available",
+      "category": "ai",
+      "description": "Full test run view with status filter, collapsible suites and failure details.",
+      "useWhen": [
+        "building test results UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "test",
+        "results"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "suites",
+          "type": "TestSuite[]",
+          "description": "suites."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label for the region."
+        },
+        {
+          "name": "defaultFilter",
+          "type": "TestStatus | \"all\"",
+          "description": "Initial status filter."
+        },
+        {
+          "name": "onTestSelect",
+          "type": "(suite: TestSuite, test: TestCase) => void",
+          "description": "on Test Select."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        }
+      ],
+      "import": "TestResults",
+      "exports": [
+        "TestSummary",
+        "TestRow",
+        "TestResults"
+      ]
+    },
+    {
+      "name": "Tool",
+      "status": "available",
+      "category": "ai",
+      "description": "Collapsible container for one tool call.",
+      "useWhen": [
+        "building tool UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "tool"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "children."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "open."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "default Open."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "on Open Change."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "class."
+        }
+      ],
+      "import": "Tool",
+      "exports": [
+        "Tool",
+        "ToolStatus",
+        "ToolHeader",
+        "ToolContent",
+        "ToolInput",
+        "ToolOutput"
+      ]
+    },
+    {
+      "name": "Trace",
+      "status": "available",
+      "category": "ai",
+      "description": "List of rows for the steps an agent takes. Also styles any trigger or link wrapping a TraceLine.",
+      "useWhen": [
+        "building trace UI in an AI or chat interface"
+      ],
+      "keywords": [
+        "ai",
+        "trace"
+      ],
+      "related": [],
+      "props": [
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Content."
+        }
+      ],
+      "import": "Trace",
+      "exports": [
+        "Trace",
+        "TraceLine",
+        "TraceIcon",
+        "TraceTitle",
+        "TraceDescription",
+        "TraceCollapsible",
+        "TraceCollapsibleTrigger",
+        "TraceCollapsibleContent",
+        "TraceLink"
+      ]
     }
   ]
 }
