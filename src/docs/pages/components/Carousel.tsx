@@ -2,14 +2,27 @@ import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "../../../components/Carousel";
+import { Avatar } from "../../../components/Avatar";
+import { Badge } from "../../../components/Badge";
+import { Button } from "../../../components/Button";
+import { Card } from "../../../components/Card";
+import { Checkbox } from "../../../components/Checkbox";
+import { Menu } from "../../../components/Menu";
+import { Progress } from "../../../components/Progress";
+import { Select } from "../../../components/Select";
+import { Slider } from "../../../components/Slider";
+import { Switch } from "../../../components/Switch";
+import { TextField } from "../../../components/TextField";
+import { Tooltip } from "../../../components/Tooltip";
 import "./Carousel.css";
 
 const props: PropRow[] = [
   ["Carousel orientation", '"horizontal" | "vertical"', '"horizontal"', "Scroll axis; also selects which arrow keys navigate."],
   ["Carousel class", "string", "-", "Extra class names on the root region."],
-  ["CarouselContent", "div props", "-", "Scroll-snap viewport. Focusable (tabindex 0) so arrow keys work."],
-  ["CarouselItem", "div props", "-", "One slide (role=group, aria-roledescription=slide). Full width by default; override flex-basis for multiple per view."],
-  ["CarouselPrevious / CarouselNext", "button props", "-", "Scroll one viewport. Auto-disabled at the ends. Children replace the default arrow icon."],
+  ["--ds-carousel-control-offset", "CSS length", "var(--ds-space-2)", "Inset of the prev/next buttons. Negative values (e.g. -44px) move them outside the slides."],
+  ["CarouselContent", "div props", "-", "Scroll-snap viewport. Focusable (tabindex 0) so arrow keys, Home and End work."],
+  ["CarouselItem", "div props", "-", "One slide (role=group, aria-roledescription=slide, labelled \"n of m\" unless you pass aria-label). Full width by default; set flex-basis for several per view."],
+  ["CarouselPrevious / CarouselNext", "button props", "-", "Page by one viewport and land on a slide; rapid clicks add up. aria-disabled at the ends so focus stays put. Children replace the default arrow icon."],
 ];
 
 const slides = [1, 2, 3, 4, 5];
@@ -57,6 +70,63 @@ export default function CarouselPage() {
         </Example>
       </Section>
 
+      <Section title="With cards" description="Set a flex-basis on CarouselItem for several cards per view; controls inside keep their own arrow keys.">
+        <Example class="car__demo" code={`<Carousel aria-label="Project cards" style={{ "--ds-carousel-control-offset": "-44px" }}>
+  <CarouselContent>
+    <CarouselItem style={{ "flex-basis": "50%" }}>
+      <Card title="Design review" footer={<Button size="sm">Join</Button>}>
+        <TextField label="Note" placeholder="Add a note" />
+      </Card>
+    </CarouselItem>
+    …
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>`}>
+          <div class="car__wrap car__wrap--cards">
+            <Carousel aria-label="Project cards">
+              <CarouselContent>
+                <CarouselItem class="car__cell">
+                  <Card class="car__card" title="Design review" footer={<><Badge tone="info" size="sm">Today, 14:00</Badge><Button size="sm">Join</Button></>}>
+                    <div class="car__people">
+                      <Avatar name="Ada Lovelace" size="sm" />
+                      <Avatar name="Grace Hopper" size="sm" />
+                      <Avatar name="Alan Turing" size="sm" />
+                    </div>
+                    <TextField label="Note" placeholder="Add a note" />
+                  </Card>
+                </CarouselItem>
+                <CarouselItem class="car__cell">
+                  <Card class="car__card" title="Playback" footer={<><span>Living room</span><Tooltip content="Sync with all speakers"><Button size="sm" variant="secondary">Sync</Button></Tooltip></>}>
+                    <Slider label="Volume" defaultValue={40} showValue format={(v) => `${v}%`} />
+                    <Switch label="Shuffle" size="sm" />
+                  </Card>
+                </CarouselItem>
+                <CarouselItem class="car__cell">
+                  <Card class="car__card" title="Release 2.4" footer={<><Badge tone="success" size="sm">On track</Badge><Menu aria-label="Release actions" trigger="⋯" items={[{ label: "Edit" }, { label: "Duplicate" }, { type: "separator" }, { label: "Archive", danger: true }]} /></>}>
+                    <Progress label="Tasks done" value={68} showValue />
+                    <Checkbox label="Notify me on ship" size="sm" />
+                  </Card>
+                </CarouselItem>
+                <CarouselItem class="car__cell">
+                  <Card class="car__card" title="Workspace" footer={<><span>3 of 5 seats</span><Button size="sm" variant="ghost">Invite</Button></>}>
+                    <Select label="Plan" size="sm" defaultValue="team" options={[{ value: "free", label: "Free" }, { value: "team", label: "Team" }, { value: "enterprise", label: "Enterprise" }]} />
+                    <Switch label="Single sign-on" size="sm" defaultChecked />
+                  </Card>
+                </CarouselItem>
+                <CarouselItem class="car__cell">
+                  <Card class="car__card" title="Storage" footer={<><span>Renews 1 Jan</span><Button size="sm" variant="secondary">Upgrade</Button></>}>
+                    <Progress label="Used" value={82} showValue />
+                    <Checkbox label="Warn me at 90%" size="sm" defaultChecked />
+                  </Card>
+                </CarouselItem>
+              </CarouselContent>
+              <CarouselPrevious /><CarouselNext />
+            </Carousel>
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use it for browsable media or cards where each item stands alone.", <>Give the carousel an <code>aria-label</code>.</>]}
@@ -67,8 +137,10 @@ export default function CarouselPage() {
       <Section title="Accessibility">
         <ul>
           <li>Root is <code>role="region"</code> with <code>aria-roledescription="carousel"</code>; slides are groups with <code>aria-roledescription="slide"</code>.</li>
-          <li>Focus the viewport and press Left/Right (Up/Down when vertical) to move between slides.</li>
-          <li>Buttons are labelled "Previous slide" / "Next slide" and disabled at the ends.</li>
+          <li>Focus the viewport and press Left/Right (Up/Down when vertical) to move between slides; Home and End jump to the ends. Arrow keys inside slide controls (text fields, sliders, menus) are left to those controls.</li>
+          <li>Tabbing to a control in a hidden slide scrolls that slide into view.</li>
+          <li>Buttons are labelled "Previous slide" / "Next slide" and use <code>aria-disabled</code> at the ends, so a focused button keeps focus.</li>
+          <li>A visually hidden live region announces "Slide n of m" after each move.</li>
           <li>Smooth scrolling is disabled under <code>prefers-reduced-motion</code>.</li>
         </ul>
       </Section>

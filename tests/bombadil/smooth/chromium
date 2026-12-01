@@ -1,0 +1,8 @@
+#!/bin/bash
+# Bombadil launches Chrome with --disable-smooth-scrolling, which hides bugs that only happen mid-animation
+# (e.g. rapid clicks on a carousel). run.mjs puts this directory first on PATH when BOMBADIL_SMOOTH=1:
+# drop that flag and hand over to the next chromium on PATH.
+here=$(cd "$(dirname "$0")" && pwd)
+PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -vxF "$here" | paste -sd: -)
+args=(); for a in "$@"; do [ "$a" = "--disable-smooth-scrolling" ] || args+=("$a"); done
+exec chromium "${args[@]}"
