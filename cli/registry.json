@@ -311,7 +311,11 @@
           "description": "Custom fallback content."
         }
       ],
-      "import": "Avatar"
+      "import": "Avatar",
+      "exports": [
+        "Avatar",
+        "AvatarGroup"
+      ]
     },
     {
       "name": "Checkbox",
@@ -436,7 +440,11 @@
           "description": "Accordion built from {value,title,content} items."
         }
       ],
-      "import": "Collapse"
+      "import": "Collapse",
+      "exports": [
+        "Collapse",
+        "CollapseGroup"
+      ]
     },
     {
       "name": "Menu",
@@ -785,7 +793,15 @@
           "description": "Compose the table."
         }
       ],
-      "import": "Table"
+      "import": "Table",
+      "exports": [
+        "Table",
+        "TableHead",
+        "TableBody",
+        "TableRow",
+        "TableCell",
+        "TableHeaderCell"
+      ]
     },
     {
       "name": "Tabs",
@@ -873,7 +889,11 @@
           "description": "Mount once at app root."
         }
       ],
-      "import": "Toast"
+      "import": "Toaster, toast",
+      "exports": [
+        "Toaster",
+        "toast"
+      ]
     },
     {
       "name": "Tooltip",

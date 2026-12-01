@@ -97,7 +97,7 @@ function tokens() {
     if (!block[2].includes("--ds-")) continue;
     scope = sel.includes("dark") ? "dark" : "default";
     for (const m of block[2].matchAll(/(--ds-[\w-]+)\s*:\s*([^;]+);/g)) {
-      const name = m[1], group = name.split("-")[2];
+      const name = m[1], group = name.split("-")[3];
       out.push({ name, value: m[2].trim(), scope, group });
     }
   }
@@ -109,13 +109,14 @@ function validate() {
   const exported = [...src.matchAll(/export\s*\{\s*([^}]*?)\s*(?:,\s*type[^}]*)?\}\s*from/g)]
     .flatMap((m) => m[1].split(",").map((x) => x.trim()).filter((x) => x && !x.startsWith("type ")));
   const errors = [];
+  const owner = new Map(registry.components.flatMap((c) => (c.exports ?? (c.import ? [c.import] : [])).map((e) => [e, c])));
   for (const e of exported) {
-    const c = find(e);
+    const c = owner.get(e);
     if (!c) errors.push(`export ${e} missing from registry`);
     else if (c.status !== "available") errors.push(`${e} is exported but status is "${c.status}"`);
   }
   for (const c of registry.components) {
-    if (c.status === "available" && !exported.includes(c.import)) errors.push(`${c.name} marked available but not exported`);
+    if (c.status === "available") for (const e of c.exports ?? [c.import]) if (!exported.includes(e)) errors.push(`${c.name} marked available but ${e} not exported`);
     if (c.status === "available" && !c.props) errors.push(`${c.name} has no props documented`);
   }
   return { ok: !errors.length, exported, errors };
