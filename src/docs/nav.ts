@@ -12,6 +12,7 @@ export const NAV: NavSection[] = [
       { title: "Installation", path: "/getting-started/installation", component: lazy(() => import("./pages/getting-started/Installation")) },
       { title: "Solid 2.0 support", path: "/getting-started/solid-2.0-support", component: lazy(() => import("./pages/getting-started/Solid2Support")) },
       { title: "Theming", path: "/getting-started/theming", component: lazy(() => import("./pages/getting-started/Theming")) },
+      { title: "llms.txt", path: "/getting-started/llms-txt", component: lazy(() => import("./pages/getting-started/LlmsTxt")) },
     ],
   },
   {
