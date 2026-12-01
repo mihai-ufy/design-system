@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { mount, settle } from "./helpers";
-import { ThemeSwitcher } from "../src/components/ThemeSwitcher";
+import { ThemeSwitcher, ThemeToggle } from "../src/components/ThemeSwitcher";
 
 const radios = (c: HTMLElement) => [...c.querySelectorAll('[role="radio"]')] as HTMLElement[];
 const checked = (c: HTMLElement) => radios(c).filter((r) => r.getAttribute("aria-checked") === "true").map((r) => r.dataset.value);
 const mm = (dark: boolean) => vi.stubGlobal("matchMedia", (q: string) => ({ matches: dark, media: q, addEventListener() {}, removeEventListener() {} }));
 
-beforeEach(() => { delete document.documentElement.dataset.theme; mm(false); });
+beforeEach(() => { delete document.documentElement.dataset.theme; document.head.querySelector('meta[name="theme-color"]')?.remove(); mm(false); });
 
 describe("ThemeSwitcher", () => {
   it("radiogroup with three labelled radios, default system", () => {
@@ -92,5 +92,55 @@ describe("ThemeSwitcher", () => {
     radios(container)[0].focus();
     await user.keyboard("{Enter}"); await settle();
     expect(fn).toHaveBeenCalledWith("light");
+  });
+});
+
+describe("ThemeToggle", () => {
+  const btn = (c: HTMLElement) => c.querySelector("button")!;
+  it("icon button labelled with the theme it switches to", () => {
+    const { container } = mount(() => <ThemeToggle class="c" />);
+    const b = btn(container);
+    expect(b.type).toBe("button");
+    expect(b.className).toContain("ds-theme-toggle");
+    expect(b.className).toContain("c");
+    expect(b.getAttribute("aria-label")).toBe("Switch to dark theme");
+    expect(b.title).toBe("Switch to dark theme");
+    expect(b.querySelector("svg")!.getAttribute("aria-hidden")).toBe("true");
+  });
+  it("flips light and dark, fires onChange", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <ThemeToggle onChange={fn} />);
+    await user.click(btn(container)); await settle();
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(fn).toHaveBeenLastCalledWith("dark");
+    expect(btn(container).getAttribute("aria-label")).toBe("Switch to light theme");
+    await user.click(btn(container)); await settle();
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(fn).toHaveBeenLastCalledWith("light");
+  });
+  it("from system, flips what the OS shows", async () => {
+    mm(true);
+    document.documentElement.dataset.theme = "dark";
+    const { container, user } = mount(() => <ThemeToggle />);
+    expect(btn(container).getAttribute("aria-label")).toBe("Switch to light theme");
+    await user.click(btn(container)); await settle();
+    expect(document.documentElement.dataset.theme).toBe("light");
+  });
+  it("stays in sync with ThemeSwitcher both ways", async () => {
+    const { container, user } = mount(() => <><ThemeSwitcher /><ThemeToggle /></>);
+    await user.click(container.querySelector<HTMLElement>(".ds-theme-toggle")!); await settle();
+    expect(checked(container)).toEqual(["dark"]);
+    await user.click(radios(container)[0]); await settle();
+    expect(container.querySelector(".ds-theme-toggle")!.getAttribute("aria-label")).toBe("Switch to dark theme");
+  });
+  it("updates meta theme-color when the page has one", async () => {
+    const meta = document.createElement("meta");
+    meta.name = "theme-color"; meta.content = "#ffffff";
+    document.head.appendChild(meta);
+    document.documentElement.style.setProperty("--ds-surface", "#123456");
+    const { container, user } = mount(() => <ThemeToggle />);
+    await user.click(btn(container)); await settle();
+    expect(meta.content).toBe("#123456");
+    document.documentElement.style.removeProperty("--ds-surface");
   });
 });

@@ -62,7 +62,7 @@ export { Stack, type StackProps } from "./components/Stack";
 export { StatusDot, type StatusDotProps } from "./components/StatusDot";
 export { Text, type TextProps } from "./components/Text";
 export { Textarea, type TextareaProps } from "./components/Textarea";
-export { ThemeSwitcher, type Theme, type ThemeSwitcherProps } from "./components/ThemeSwitcher";
+export { ThemeSwitcher, ThemeToggle, type Theme, type ThemeSwitcherProps, type ThemeToggleProps } from "./components/ThemeSwitcher";
 export { Toggle, type ToggleProps } from "./components/Toggle";
 export { TreeView, type TreeNode, type TreeViewProps } from "./components/TreeView";
 export { AlertDialog, type AlertDialogProps } from "./components/AlertDialog";

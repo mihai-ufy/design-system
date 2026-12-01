@@ -36,6 +36,8 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
 .docs-header__menu { display: none; align-items: center; justify-content: center; width: 36px; height: 36px; margin-inline-end: var(--ds-space-2);
   padding: 0; border: 0; border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-text); cursor: pointer; }
 .docs-header__menu:hover { background: var(--ds-bg-alt); }
+/* Desktop shows the light/system/dark pill; phones get shadcn's single one-tap toggle. */
+.docs-header .docs-header__toggle { display: none; }
 /* Mobile list menu: the docs nav inside a start-side Drawer */
 .ds-drawer:has(.docs-nav--drawer) { width: min(320px, 85vw); }
 .ds-drawer:has(.docs-nav--drawer) .ds-drawer__header { display: flex; align-items: center; height: 56px; box-sizing: border-box;
@@ -63,6 +65,8 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
   .docs-header { padding: 0 var(--ds-space-3); background: var(--ds-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .docs-header__menu { display: inline-flex; }
   .docs-header__nav { display: none; }
+  .docs-header .docs-header__theme { display: none; }
+  .docs-header .docs-header__toggle { display: inline-grid; margin-inline-end: calc(-1 * var(--ds-space-1)); }
   .docs-main { padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-12, 48px); max-width: none; }
   .docs--wide .docs-main { padding: 0; }
 }

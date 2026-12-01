@@ -138,9 +138,17 @@ export function applyTheme(t: ThemeConfig): void {
   let el = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
   if (!el) { el = document.createElement("style"); el.id = STYLE_ID; document.head.appendChild(el); }
   el.textContent = themeToCss(t);
+  syncThemeColor();
 }
 
-export function resetTheme(): void { document.getElementById(STYLE_ID)?.remove(); }
+export function resetTheme(): void { document.getElementById(STYLE_ID)?.remove(); syncThemeColor(); }
+
+/** Point `<meta name="theme-color">` (if present) at the current surface colour, so a phone's browser bar matches the page. */
+export function syncThemeColor(): void {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const surface = getComputedStyle(document.documentElement).getPropertyValue("--ds-surface").trim();
+  if (meta && surface) meta.content = surface;
+}
 
 const KEY = "ds-theme-config";
 export function loadTheme(): ThemeConfig {
