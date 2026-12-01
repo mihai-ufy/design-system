@@ -6,10 +6,12 @@ import { ThemeSwitcher } from "../components/ThemeSwitcher";
 import { CommandMenu } from "../components/CommandMenu";
 import { Drawer } from "../components/Drawer";
 import { Home } from "./Home";
+import { PageLoading } from "./PageLoading";
 import "./docs.css";
 
 export function App() {
   const current = createMemo(() => ROUTES.find((r) => r.path === path()));
+  const wide = () => path() === CREATE_PATH || path() === BLOCKS_PATH;
   // ThemeSwitcher applies data-theme before onChange; persist the resolved value.
   const persistTheme = () => {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
@@ -60,7 +62,7 @@ export function App() {
     </For>
   );
   return (
-    <div class={path() === CREATE_PATH || path() === BLOCKS_PATH ? "docs docs--wide" : "docs"}>
+    <div class={wide() ? "docs docs--wide" : "docs"}>
       <header class="docs-header">
         <button type="button" class="docs-header__menu" aria-label="Open menu" aria-haspopup="dialog" onClick={() => setMenuOpen(true)}>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" /></svg>
@@ -100,7 +102,7 @@ export function App() {
           <Show when={current()} fallback={<p>Page not found.</p>}>
             {(route) => (
               <Errored fallback={<p>Failed to load this page. Try reloading.</p>}>
-                <Loading fallback={<p>Loading…</p>}>
+                <Loading fallback={<PageLoading route={route()} wide={wide()} />}>
                   <Dynamic component={route().component} />
                 </Loading>
               </Errored>
