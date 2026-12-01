@@ -2,6 +2,7 @@ import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Button } from "../../../components/Button";
+import { Bubble, BubbleContent } from "../../../components/ai/Bubble";
 import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "../../../components/ai/Checkpoint";
 import "./Checkpoint.css";
 
@@ -57,7 +58,7 @@ export default function CheckpointPage() {
 </Checkpoint>`}>
         <For each={msgs()}>{(m) => (
           <>
-            <div class={`cpd__msg cpd__msg--${m.role}`}>{m.text}</div>
+            <Bubble variant="secondary" align={m.role === "user" ? "end" : "start"}><BubbleContent>{m.text}</BubbleContent></Bubble>
             <Show when={m.checkpoint}>
               <Checkpoint active={active() === m.id}>
                 <CheckpointIcon />

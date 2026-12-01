@@ -1,6 +1,7 @@
 import "./Sidebar.css";
 import { createContext, createSignal, onCleanup, omit, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Separator } from "./Separator";
 import { useControllable } from "./useControllable";
 
 interface SidebarContextValue {
@@ -188,5 +189,5 @@ export function SidebarInset(props: JSX.HTMLAttributes<HTMLElement>) {
 
 export function SidebarSeparator(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class");
-  return <div role="none" {...rest} class={cx("ds-sidebar__separator", props.class)} />;
+  return <Separator {...rest} class={cx("ds-sidebar__separator", props.class)} />;
 }

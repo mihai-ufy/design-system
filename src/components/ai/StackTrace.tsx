@@ -1,7 +1,9 @@
-import { createSignal, createMemo, createUniqueId, onCleanup, For, Show } from "solid-js";
+import { createSignal, createMemo, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Badge } from "../Badge";
 import { Button } from "../Button";
+import { Checkbox } from "../Checkbox";
+import { createCopy } from "../Snippet";
 import "./StackTrace.css";
 
 export interface StackFrame {
@@ -65,19 +67,10 @@ export function StackTrace(props: StackTraceProps) {
   const parsed = createMemo(() => parseStackTrace(props.trace));
   const [open, setOpen] = createSignal(props.defaultOpen ?? true);
   const [showInternal, setShowInternal] = createSignal(props.defaultShowInternal ?? false);
-  const [copied, setCopied] = createSignal(false);
+  const [copied, copy] = createCopy();
   const visible = createMemo(() => parsed().frames.filter((f) => showInternal() || !f.internal));
   const hidden = () => parsed().frames.length - parsed().frames.filter((f) => !f.internal).length;
   const id = `ds-st-${createUniqueId()}`;
-
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  onCleanup(() => clearTimeout(timer));
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(props.trace); } catch { /* ignore */ }
-    setCopied(true);
-    clearTimeout(timer);
-    timer = setTimeout(() => setCopied(false), 1500);
-  };
 
   return (
     <div class={`ds-stacktrace ${props.class ?? ""}`} role="group" aria-label="Stack trace">
@@ -91,17 +84,17 @@ export function StackTrace(props: StackTraceProps) {
           <Badge tone="danger" mono size="sm">{parsed().type}</Badge>
           <span class="ds-stacktrace__message">{parsed().message}</span>
         </button>
-        <Button size="sm" variant="ghost" onClick={copy} aria-label="Copy stack trace">
+        <Button size="sm" variant="ghost" onClick={() => copy(props.trace)} aria-label="Copy stack trace">
           {copied() ? "Copied" : "Copy"}
         </Button>
       </div>
       <Show when={open()}>
         <div class="ds-stacktrace__body" id={id}>
           <Show when={hidden() > 0}>
-            <label class="ds-stacktrace__filter">
-              <input type="checkbox" checked={showInternal()} onChange={(e) => setShowInternal(e.currentTarget.checked)} />
-              Show {hidden()} internal frame{hidden() === 1 ? "" : "s"}
-            </label>
+            <div class="ds-stacktrace__filter">
+              <Checkbox size="sm" checked={showInternal()} onChange={setShowInternal}
+                label={`Show ${hidden()} internal frame${hidden() === 1 ? "" : "s"}`} />
+            </div>
           </Show>
           <ol class="ds-stacktrace__frames" dir="ltr">
             <For each={visible()}>{(f) => (

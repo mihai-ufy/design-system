@@ -10,8 +10,8 @@
 .ds-stacktrace__message { min-width: 0; font-size: var(--ds-text-sm); overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .ds-stacktrace__toggle .ds-badge { flex: none; }
 .ds-stacktrace__body { border-top: 1px solid var(--ds-border); background: var(--ds-bg-alt); }
-.ds-stacktrace__filter { display: flex; align-items: center; gap: var(--ds-space-2); padding: var(--ds-space-2) var(--ds-space-3);
-  font-size: var(--ds-text-xs, 12px); color: var(--ds-text-secondary); border-bottom: 1px solid var(--ds-border); cursor: pointer; }
+.ds-stacktrace__filter { padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); }
+.ds-stacktrace__filter .ds-checkbox { font-size: var(--ds-text-xs, 12px); color: var(--ds-text-secondary); }
 .ds-stacktrace__frames { list-style: none; margin: 0; padding: var(--ds-space-1) 0; font-family: var(--ds-font-mono, monospace); font-size: var(--ds-text-xs, 12px); }
 .ds-stacktrace__frame-btn { display: flex; flex-wrap: wrap; gap: var(--ds-space-1) var(--ds-space-3); width: 100%;
   padding: var(--ds-space-1) var(--ds-space-3); background: none; border: 0; color: inherit; font: inherit; text-align: start; cursor: pointer; }

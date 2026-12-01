@@ -2,6 +2,7 @@ import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Pagination } from "../../../components/Pagination";
+import { Text } from "../../../components/Text";
 
 const props: PropRow[] = [
   ["total", "number", "-", "Total number of pages."],
@@ -20,9 +21,9 @@ export default function PaginationPage() {
       <Example layout="column" code={`const [page, setPage] = createSignal(5);
 
 <Pagination total={20} page={page()} onChange={setPage} />
-<p>Page {page()} of 20</p>`}>
+<Text size="sm" color="muted">Page {page()} of 20</Text>`}>
         <Pagination total={20} page={page()} onChange={setPage} />
-        <span style={{ color: "var(--ds-text-muted)", "font-size": "var(--ds-text-sm)" }}>Page {page()} of 20</span>
+        <Text size="sm" color="muted">Page {page()} of 20</Text>
       </Example>
 
       <Section title="Usage">

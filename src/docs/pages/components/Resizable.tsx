@@ -1,5 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
+import { Card } from "../../../components/Card";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../../../components/Resizable";
 import "./Resizable.css";
 
@@ -31,13 +32,13 @@ export default function ResizablePage() {
   <ResizableHandle aria-label="Resize panels" />
   <ResizablePanel defaultSize={50} minSize={20}>Two</ResizablePanel>
 </ResizablePanelGroup>`}>
-        <div class="rsz__box">
+        <Card padding="none" class="rsz__box">
           <ResizablePanelGroup direction="horizontal">
             <ResizablePanel defaultSize={50} minSize={20}><Cell>One</Cell></ResizablePanel>
             <ResizableHandle aria-label="Resize panels" />
             <ResizablePanel defaultSize={50} minSize={20}><Cell>Two</Cell></ResizablePanel>
           </ResizablePanelGroup>
-        </div>
+        </Card>
       </Example>
 
       <Section title="Usage">
@@ -56,13 +57,13 @@ export default function ResizablePage() {
   <ResizableHandle withHandle aria-label="Resize header" />
   <ResizablePanel defaultSize={75}>Content</ResizablePanel>
 </ResizablePanelGroup>`}>
-          <div class="rsz__box">
+          <Card padding="none" class="rsz__box">
             <ResizablePanelGroup direction="vertical">
               <ResizablePanel defaultSize={25}><Cell>Header</Cell></ResizablePanel>
               <ResizableHandle withHandle aria-label="Resize header" />
               <ResizablePanel defaultSize={75}><Cell>Content</Cell></ResizablePanel>
             </ResizablePanelGroup>
-          </div>
+          </Card>
         </Example>
       </Section>
 
@@ -78,7 +79,7 @@ export default function ResizablePage() {
     </ResizablePanelGroup>
   </ResizablePanel>
 </ResizablePanelGroup>`}>
-          <div class="rsz__box rsz__box--tall">
+          <Card padding="none" class="rsz__box rsz__box--tall">
             <ResizablePanelGroup direction="horizontal">
               <ResizablePanel defaultSize={25} minSize={15} maxSize={40}><Cell>Sidebar</Cell></ResizablePanel>
               <ResizableHandle withHandle aria-label="Resize sidebar" />
@@ -90,7 +91,7 @@ export default function ResizablePage() {
                 </ResizablePanelGroup>
               </ResizablePanel>
             </ResizablePanelGroup>
-          </div>
+          </Card>
         </Example>
       </Section>
 

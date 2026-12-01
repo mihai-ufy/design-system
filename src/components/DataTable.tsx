@@ -4,6 +4,7 @@ import type { JSX } from "@solidjs/web";
 import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "./Table";
 import { Pagination } from "./Pagination";
 import { TablePagination } from "./TablePagination";
+import { TextField } from "./TextField";
 
 export interface DataTableColumn<T> {
   /** Unique column id; also the default key into the row. */
@@ -118,7 +119,7 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
   return (
     <div {...rest} class={["ds-datatable", props.class]}>
       <Show when={props.filterable}>
-        <input
+        <TextField
           type="search"
           class="ds-datatable__filter"
           placeholder={props.filterPlaceholder ?? "Filter..."}

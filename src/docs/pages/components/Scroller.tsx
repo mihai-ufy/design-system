@@ -1,6 +1,7 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Badge } from "../../../components/Badge";
 import { Scroller } from "../../../components/Scroller";
 import "./Scroller.css";
 
@@ -31,11 +32,11 @@ export default function ScrollerPage() {
       <Section title="Horizontal" description={<>Set <code>orientation="horizontal"</code> for rows that overflow sideways.</>}>
         <Example align="stretch" class="scr__canvas" code={`<Scroller orientation="horizontal" label="Chips">
   <div style={{ display: "flex", width: "max-content" }}>
-    <For each={items}>{(n) => <span>Chip {n}</span>}</For>
+    <For each={items}>{(n) => <Badge tone="outline">Chip {n}</Badge>}</For>
   </div>
 </Scroller>`}>
           <Scroller orientation="horizontal" label="Chips">
-            <div class="scr__chips"><For each={items}>{(n) => <span class="scr__chip">Chip {n}</span>}</For></div>
+            <div class="scr__chips"><For each={items}>{(n) => <Badge tone="outline">Chip {n}</Badge>}</For></div>
           </Scroller>
         </Example>
       </Section>

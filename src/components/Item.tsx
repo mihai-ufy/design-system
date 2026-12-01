@@ -1,6 +1,7 @@
 import "./Item.css";
 import { omit, createContext, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Separator } from "./Separator";
 
 
 const InGroup = createContext(false);
@@ -87,5 +88,5 @@ export function ItemActions(props: JSX.HTMLAttributes<HTMLDivElement>) {
 
 export function ItemSeparator(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
-  return <div role="none" {...rest} class={cx("ds-item__separator", props.class)} />;
+  return <Separator {...rest} class={cx("ds-item__separator", props.class)} />;
 }
