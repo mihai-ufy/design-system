@@ -8,7 +8,9 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "ds": "node cli/ds.mjs",
-    "test:cli": "node --test cli/test/*.test.mjs"
+    "test:cli": "node --test cli/test/*.test.mjs",
+    "test": "vitest run",
+    "test:mutation": "stryker run"
   },
   "dependencies": {
     "@kobalte/core": "^2.0.0",
@@ -16,9 +18,15 @@
     "solid-js": "^2.0.4"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/user-event": "^14.6.13",
+    "jsdom": "^31.0.1",
     "typescript": "^5.6.0",
     "vite": "^6.0.0",
-    "vite-plugin-solid": "^3.0.0-next.27"
+    "vite-plugin-solid": "^3.0.0-next.27",
+    "vitest": "^5.1.2"
   },
   "bin": {
     "ds": "cli/ds.mjs"

@@ -1,5 +1,5 @@
 import "./Feedback.css";
-import { omit, createSignal, For, Show } from "solid-js";
+import { omit, createSignal, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "./Button";
 
@@ -20,6 +20,7 @@ export interface FeedbackProps extends Omit<JSX.HTMLAttributes<HTMLFormElement>,
 
 export function Feedback(props: FeedbackProps) {
   const rest = omit(props, "onSubmit", "label", "placeholder", "class", "children");
+  const labelId = `ds-feedback-label-${createUniqueId()}`;
   const [rating, setRating] = createSignal(0);
   const [comment, setComment] = createSignal("");
   const [sent, setSent] = createSignal(false);
@@ -32,8 +33,8 @@ export function Feedback(props: FeedbackProps) {
   return (
     <form {...rest} class={`ds-feedback ${props.class ?? ""}`} onSubmit={submit}>
       <Show when={!sent()} fallback={<p class="ds-feedback__thanks" role="status">Thanks for your feedback!</p>}>
-        <div class="ds-feedback__title" id="ds-feedback-label">{props.label ?? "How was your experience?"}</div>
-        <div class="ds-feedback__ratings" role="radiogroup" aria-labelledby="ds-feedback-label">
+        <div class="ds-feedback__title" id={labelId}>{props.label ?? "How was your experience?"}</div>
+        <div class="ds-feedback__ratings" role="radiogroup" aria-labelledby={labelId}>
           <For each={RATINGS}>
             {(r, i) => (
               <button
