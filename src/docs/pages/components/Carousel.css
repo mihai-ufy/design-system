@@ -1,0 +1,11 @@
+.car p { color: var(--ds-text-muted); line-height: 1.6; }
+.car h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.car__wrap { padding: var(--ds-space-4) 56px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
+.car__wrap--v { max-width: 240px; }
+.car__wrap--v .ds-carousel__viewport { height: 160px; }
+.car__slide { display: flex; align-items: center; justify-content: center; height: 140px; margin-inline: var(--ds-space-2);
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-bg-alt); color: var(--ds-text); font-size: var(--ds-text-lg); }
+.car__wrap--v .car__slide { margin: 0 0 var(--ds-space-2); height: 150px; }
+.car table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.car th, .car td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.car ul { color: var(--ds-text-muted); line-height: 1.7; }
