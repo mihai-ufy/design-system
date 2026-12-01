@@ -64,7 +64,8 @@ export function ThemeSwitcher(props: ThemeSwitcherProps) {
   const [value, select] = useTheme(props.defaultValue ?? htmlTheme() ?? "system", (v) => props.onChange?.(v));
   const onKeyDown = (e: KeyboardEvent) => {
     const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
-    const step = (rtl ? e.key === "ArrowLeft" : e.key === "ArrowRight") || e.key === "ArrowDown" ? 1 : (rtl ? e.key === "ArrowRight" : e.key === "ArrowLeft") || e.key === "ArrowUp" ? -1 : 0;
+    const fwd = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft";
+    const step = e.key === fwd || e.key === "ArrowDown" ? 1 : e.key === back || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
     const next = OPTIONS[(OPTIONS.findIndex((o) => o.value === value()) + step + OPTIONS.length) % OPTIONS.length].value;

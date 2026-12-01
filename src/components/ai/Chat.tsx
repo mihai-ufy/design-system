@@ -92,7 +92,7 @@ export function ChatMessage(props: ChatMessageProps) {
       when={props.role !== "system"}
       fallback={<div class="ds-chat-msg ds-chat-msg--system">{props.children}</div>}
     >
-      <article class={`ds-chat-msg ds-chat-msg--${props.role}`} aria-label={`${name()} message`} aria-busy={props.streaming ? "true" : undefined}>
+      <article class={["ds-chat-msg", `ds-chat-msg--${props.role}`]} aria-label={`${name()} message`} aria-busy={props.streaming ? "true" : undefined}>
         <Avatar name={name()} size="sm" />
         <div class="ds-chat-msg__main">
           <div class="ds-chat-msg__bubble">

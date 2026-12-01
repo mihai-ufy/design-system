@@ -1,5 +1,5 @@
 import { Collapsible } from "@kobalte/core/collapsible";
-import { Show, createMemo } from "solid-js";
+import { Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons";
 import { Badge } from "../Badge";
@@ -36,7 +36,7 @@ export interface ToolProps {
 export function Tool(props: ToolProps) {
   return (
     <Collapsible
-      class={`ds-tool ${props.class ?? ""}`}
+      class={["ds-tool", props.class]}
       open={props.open}
       defaultOpen={props.defaultOpen}
       onOpenChange={props.onOpenChange}
@@ -55,7 +55,7 @@ export interface ToolHeaderProps {
 }
 
 export function ToolStatus(props: { state: ToolState }) {
-  const meta = createMemo(() => STATE_META[props.state]);
+  const meta = () => STATE_META[props.state];
   return (
     <Badge tone={meta().tone} size="sm" class="ds-tool__status" data-state={props.state}>
       <Show when={props.state === "input-available"}><Spinner size="sm" color="current" label="Running" /></Show>

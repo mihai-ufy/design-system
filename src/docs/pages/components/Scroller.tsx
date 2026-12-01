@@ -15,7 +15,7 @@ const items = Array.from({ length: 20 }, (_, i) => i + 1);
 export default function ScrollerPage() {
   return (
     <PageShell title="Scroller" section="Components" description="A scroll container that fades its edges to hint that more content is available.">
-      <Example align="stretch" class="scr__canvas" code={`<Scroller label="Items" style={{ height: "160px" }}>
+      <Example align="stretch" code={`<Scroller label="Items" style={{ height: "160px" }}>
   <For each={items}>{(n) => <p>Item {n}</p>}</For>
 </Scroller>`}>
         <Scroller label="Items" class="scr__box" style={{ height: "160px" }}>
@@ -30,7 +30,7 @@ export default function ScrollerPage() {
       </Section>
 
       <Section title="Horizontal" description={<>Set <code>orientation="horizontal"</code> for rows that overflow sideways.</>}>
-        <Example align="stretch" class="scr__canvas" code={`<Scroller orientation="horizontal" label="Chips">
+        <Example align="stretch" code={`<Scroller orientation="horizontal" label="Chips">
   <div style={{ display: "flex", width: "max-content" }}>
     <For each={items}>{(n) => <Badge tone="outline">Chip {n}</Badge>}</For>
   </div>

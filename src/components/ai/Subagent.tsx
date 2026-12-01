@@ -47,18 +47,6 @@ const STATUS: Record<SubagentStatus, { label: string; tone: "neutral" | "info" |
   error: { label: "Error", tone: "danger" },
 };
 
-function Chevron() {
-  return (
-    <Icon name="chevron-down" size="sm" class="ds-subagent__chevron" />
-  );
-}
-
-function BotIcon() {
-  return (
-    <Icon name="bot" size="sm" />
-  );
-}
-
 const fmt = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v, null, 2));
 
 /** A single tool call row inside a Subagent. Expands to show input and output. */
@@ -74,7 +62,7 @@ export function SubagentTool(props: { tool: SubagentToolCall }) {
           <Spinner size="sm" label="Running" />
         </Show>
         <code class="ds-subagent__tool-name">{t().name}</code>
-        <Show when={hasDetail()}><Chevron /></Show>
+        <Show when={hasDetail()}><Icon name="chevron-down" size="sm" class="ds-subagent__chevron" /></Show>
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-subagent__tool-content">
         <div class="ds-subagent__tool-body">
@@ -103,13 +91,13 @@ export function Subagent(props: SubagentProps) {
   const count = () => props.tools?.length ?? 0;
   return (
     <Collapsible
-      class={`ds-subagent ds-subagent--${status()} ${props.class ?? ""}`}
+      class={["ds-subagent", `ds-subagent--${status()}`, props.class]}
       open={props.open}
       defaultOpen={props.defaultOpen}
       onOpenChange={props.onOpenChange}
     >
       <Collapsible.Trigger class="ds-subagent__trigger">
-        <span class="ds-subagent__icon"><BotIcon /></span>
+        <span class="ds-subagent__icon"><Icon name="bot" size="sm" /></span>
         <span class="ds-subagent__name">{props.name}</span>
         <Badge tone={s().tone} size="sm">
           <Show when={status() === "running"}><Spinner size="sm" color="current" label="Running" /></Show>
@@ -119,7 +107,7 @@ export function Subagent(props: SubagentProps) {
           <Show when={count() > 0}>{count()} tool call{count() === 1 ? "" : "s"}</Show>
           <Show when={props.duration !== undefined}>{count() > 0 ? " · " : ""}{props.duration}s</Show>
         </span>
-        <Chevron />
+        <Icon name="chevron-down" size="sm" class="ds-subagent__chevron" />
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-subagent__content">
         <div class="ds-subagent__body">

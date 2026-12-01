@@ -12,7 +12,7 @@ function inline(node: Node): string {
     case "EM": case "I": { const t = inner().trim(); return t ? `*${t}*` : ""; }
     case "A": { const t = inner().trim(); const h = node.getAttribute("href"); return h && t ? `[${t}](${h})` : t; }
     case "BR": return "\n";
-    case "SCRIPT": case "STYLE": case "SVG": case "svg": return "";
+    case "SCRIPT": case "STYLE": return "";
     default: return inner();
   }
 }

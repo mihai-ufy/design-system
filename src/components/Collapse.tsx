@@ -42,7 +42,7 @@ function Chevron() {
 export function Collapse(props: CollapseProps) {
   return (
     <Collapsible
-      class={`ds-collapse ds-collapse--${props.size ?? "md"}`}
+      class={["ds-collapse", `ds-collapse--${props.size ?? "md"}`]}
       open={props.open}
       defaultOpen={props.defaultOpen}
       disabled={props.disabled}
@@ -61,11 +61,10 @@ export function Collapse(props: CollapseProps) {
 
 /** Grouped collapses (accordion), built on Kobalte Accordion. */
 export function CollapseGroup(props: CollapseGroupProps) {
-  const multiple = () => props.type === "multiple";
   return (
     <Accordion
-      class={`ds-collapse-group ds-collapse--${props.size ?? "md"}`}
-      multiple={multiple()}
+      class={["ds-collapse-group", `ds-collapse--${props.size ?? "md"}`]}
+      multiple={props.type === "multiple"}
       collapsible
       value={props.value}
       defaultValue={props.defaultValue}

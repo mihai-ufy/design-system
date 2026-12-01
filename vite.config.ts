@@ -3,6 +3,7 @@ import { defineConfig, type Plugin } from "vite";
 import solid from "vite-plugin-solid";
 import { generateLlmsTxt, parseNavSource } from "./src/docs/llms";
 import { buildCatalog, VARIANT_FILTERS, type IconifyJSON } from "./src/docs/pages/icons/catalog";
+import { LIBRARIES } from "./scripts/icons/map.mjs";
 
 /** Serves /llms.txt in dev and emits it on build, generated from nav.ts and cli/registry.json. */
 function llmsTxt(): Plugin {
@@ -33,7 +34,7 @@ function llmsTxt(): Plugin {
  */
 function iconCatalog(): Plugin {
   const ID = "virtual:icon-catalog";
-  const PREFIXES = ["lucide", "tabler", "ph", "ri", "hugeicons"];
+  const PREFIXES: string[] = LIBRARIES.map((l) => l.prefix);
   const cache = new Map<string, ReturnType<typeof buildCatalog>>();
   const catalog = (prefix: string) => {
     if (!cache.has(prefix)) {

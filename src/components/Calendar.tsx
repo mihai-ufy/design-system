@@ -23,21 +23,20 @@ const add = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.ge
 export function Calendar(props: CalendarProps) {
   const rest = omit(props, "value", "defaultValue", "onChange", "min", "max", "weekStart", "locale", "class");
   const [selected, select] = useControllable<Date | null>(() => props.value, props.defaultValue ?? null, (d) => d && props.onChange?.(d));
-  const clamp = (d: Date) => {
-    if (props.min && day(d) < day(props.min)) return day(props.min);
-    if (props.max && day(d) > day(props.max)) return day(props.max);
-    return day(d);
-  };
+  const beforeMin = (d: Date) => !!props.min && day(d) < day(props.min);
+  const afterMax = (d: Date) => !!props.max && day(d) > day(props.max);
+  const disabled = (d: Date) => beforeMin(d) || afterMax(d);
+  const clamp = (d: Date) => day(beforeMin(d) ? props.min! : afterMax(d) ? props.max! : d);
   const [focus, setFocusRaw] = createSignal(untrack(() => clamp(selected() ?? new Date())));
   /** Keeps the roving tab stop on an enabled day. */
   const setFocus = (d: Date) => setFocusRaw(clamp(d));
   const ws = () => props.weekStart ?? 0;
-  const disabled = (d: Date) => (!!props.min && day(d) < day(props.min)) || (!!props.max && day(d) > day(props.max));
+  /** First day of the week containing d. */
+  const weekOf = (d: Date) => add(d, -((d.getDay() - ws() + 7) % 7));
 
   const days = () => {
     const f = focus();
-    const first = new Date(f.getFullYear(), f.getMonth(), 1);
-    const start = add(first, -((first.getDay() - ws() + 7) % 7));
+    const start = weekOf(new Date(f.getFullYear(), f.getMonth(), 1));
     return Array.from({ length: 42 }, (_, i) => add(start, i));
   };
   const weekdays = () =>
@@ -62,8 +61,8 @@ export function Calendar(props: CalendarProps) {
       ArrowLeft: add(f, rtl ? 1 : -1), ArrowRight: add(f, rtl ? -1 : 1), ArrowUp: add(f, -7), ArrowDown: add(f, 7),
       PageUp: new Date(f.getFullYear(), f.getMonth() - 1, f.getDate()),
       PageDown: new Date(f.getFullYear(), f.getMonth() + 1, f.getDate()),
-      Home: add(f, -((f.getDay() - ws() + 7) % 7)),
-      End: add(f, 6 - ((f.getDay() - ws() + 7) % 7)),
+      Home: weekOf(f),
+      End: add(weekOf(f), 6),
     };
     if (k[e.key]) { e.preventDefault(); move(k[e.key]); }
   };

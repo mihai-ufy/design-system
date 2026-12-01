@@ -44,7 +44,7 @@ function Live() {
 export default function MessageScrollerPage() {
   return (
     <PageShell title="Message Scroller" section="AI Elements" description="The scroll container for a chat transcript: it stays pinned to the newest message and offers a jump button when the reader scrolls up.">
-      <Example layout="column" align="stretch" minHeight={0} class="msc__canvas" code={`const [msgs, setMsgs] = createSignal([{ user: true, text: "Question 1" }, …]);
+      <Example layout="column" align="stretch" minHeight={0} code={`const [msgs, setMsgs] = createSignal([{ user: true, text: "Question 1" }, …]);
 const add = () => setMsgs((m) => [...m, { user: m.length % 2 === 0, text: \`Message \${m.length + 1}\` }]);
 
 <Button size="sm" onClick={add}>Add message</Button>
@@ -71,7 +71,7 @@ const add = () => setMsgs((m) => [...m, { user: m.length % 2 === 0, text: \`Mess
       </Section>
 
       <Section title="Opens at the start" description={<>Set <code>defaultScrollPosition="start"</code> and turn off <code>autoScroll</code> for transcripts you read from the top.</>}>
-        <Example layout="column" align="stretch" minHeight={0} class="msc__canvas" code={`<MessageScroller
+        <Example layout="column" align="stretch" minHeight={0} code={`<MessageScroller
   defaultScrollPosition="start"
   autoScroll={false}
   label="Start-anchored log"

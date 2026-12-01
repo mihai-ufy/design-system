@@ -1,3 +1,2 @@
 .cardp__demo > * { width: 100%; max-width: 380px; }
 .cardp__row { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--ds-space-4); align-items: start; }
-.cardp__row p { margin: 0; }

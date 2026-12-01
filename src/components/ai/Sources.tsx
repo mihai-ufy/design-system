@@ -32,22 +32,10 @@ export interface SourceProps {
   children?: JSX.Element;
 }
 
-function Chevron() {
-  return (
-    <Icon name="chevron-down" size="xs" class="ds-sources__chevron" />
-  );
-}
-
-function BookIcon() {
-  return (
-    <Icon name="book-open" size="xs" class="ds-sources__icon" />
-  );
-}
-
 /** Collapsible list of links the agent used for a reply. */
 export function Sources(props: SourcesProps) {
   return (
-    <Collapsible class={`ds-sources ${props.class ?? ""}`} open={props.open} defaultOpen={props.defaultOpen}
+    <Collapsible class={["ds-sources", props.class]} open={props.open} defaultOpen={props.defaultOpen}
       onOpenChange={props.onOpenChange}>
       {props.children}
     </Collapsible>
@@ -60,7 +48,7 @@ export function SourcesTrigger(props: SourcesTriggerProps) {
       <Show when={props.children} fallback={<span>Used {props.count} {props.count === 1 ? "source" : "sources"}</span>}>
         {props.children}
       </Show>
-      <Chevron />
+      <Icon name="chevron-down" size="xs" class="ds-sources__chevron" />
     </Collapsible.Trigger>
   );
 }
@@ -77,7 +65,7 @@ export function Source(props: SourceProps) {
   return (
     <li class="ds-sources__item">
       <a class="ds-sources__link" href={props.href} target="_blank" rel="noreferrer noopener">
-        <Show when={props.children} fallback={<><BookIcon /><span class="ds-sources__title">{props.title ?? props.href}</span></>}>
+        <Show when={props.children} fallback={<><Icon name="book-open" size="xs" class="ds-sources__icon" /><span class="ds-sources__title">{props.title ?? props.href}</span></>}>
           {props.children}
         </Show>
       </a>

@@ -74,10 +74,10 @@ export function StackTrace(props: StackTraceProps) {
   const id = `ds-st-${createUniqueId()}`;
 
   return (
-    <div class={`ds-stacktrace ${props.class ?? ""}`} role="group" aria-label="Stack trace">
+    <div class={["ds-stacktrace", props.class]} role="group" aria-label="Stack trace">
       <div class="ds-stacktrace__header">
         <button type="button" class="ds-stacktrace__toggle" aria-expanded={open() ? "true" : "false"} aria-controls={id}
-          onClick={() => setOpen(!open())}>
+          onClick={() => setOpen((o) => !o)}>
           <Icon name="chevron-right" size="sm" class="ds-stacktrace__chev" />
           <Badge tone="danger" mono size="sm">{parsed().type}</Badge>
           <span class="ds-stacktrace__message">{parsed().message}</span>
@@ -96,7 +96,7 @@ export function StackTrace(props: StackTraceProps) {
           </Show>
           <ol class="ds-stacktrace__frames" dir="ltr">
             <For each={visible()}>{(f) => (
-              <li class={f.internal ? "ds-stacktrace__frame ds-stacktrace__frame--internal" : "ds-stacktrace__frame"}>
+              <li class={["ds-stacktrace__frame", f.internal && "ds-stacktrace__frame--internal"]}>
                 <Show when={f.file} fallback={<span class="ds-stacktrace__fn">{f.raw}</span>}>
                   <button type="button" class="ds-stacktrace__frame-btn" disabled={!props.onFrameClick}
                     onClick={() => props.onFrameClick?.(f)}>

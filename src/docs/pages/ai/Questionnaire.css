@@ -1,2 +1,2 @@
 .qst__demo { max-width: 560px; margin-inline: auto; width: 100%; }
-.qst__out { margin: 0; font-size: var(--ds-text-xs, 12px); overflow: auto; }
+.qst__out { margin: 0; font-size: var(--ds-text-xs); overflow: auto; }

@@ -17,7 +17,8 @@ export function Capacity(props: CapacityProps) {
   const n = () => props.segments ?? 10;
   const clamped = () => Math.min(max(), Math.max(0, props.value));
   const filled = () => Math.round((clamped() / max()) * n());
-  const tone = () => (props.value / max() >= 0.9 ? "danger" : props.value / max() >= 0.7 ? "warning" : "ok");
+  const ratio = () => props.value / max();
+  const tone = () => (ratio() >= 0.9 ? "danger" : ratio() >= 0.7 ? "warning" : "ok");
   return (
     <div
       {...rest}

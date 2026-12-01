@@ -20,7 +20,7 @@ export interface TaskProps {
 export function Task(props: TaskProps) {
   return (
     <Collapsible
-      class={`ds-task ${props.class ?? ""}`}
+      class={["ds-task", props.class]}
       open={props.open}
       defaultOpen={props.defaultOpen ?? true}
       onOpenChange={props.onOpenChange}
@@ -39,7 +39,7 @@ export interface TaskTriggerProps {
 
 function StatusIcon(props: { status: TaskStatus }) {
   return (
-    <span class={`ds-task__status ds-task__status--${props.status}`} data-status={props.status}>
+    <span class={["ds-task__status", `ds-task__status--${props.status}`]} data-status={props.status}>
       <Show when={props.status === "running"}><Spinner size="sm" color="current" label="In progress" /></Show>
       <Show when={props.status === "done"}>
         <Icon name="check" size="sm" label="Completed" />
@@ -80,7 +80,7 @@ export interface TaskItemProps extends JSX.HTMLAttributes<HTMLLIElement> {
 export function TaskItem(props: TaskItemProps) {
   const rest = omit(props, "status", "class", "children");
   return (
-    <li {...rest} class={`ds-task__item ds-task__item--${props.status ?? "done"} ${props.class ?? ""}`}
+    <li {...rest} class={["ds-task__item", `ds-task__item--${props.status ?? "done"}`, props.class]}
       aria-current={props.status === "running" ? "step" : undefined}>
       {props.children}
     </li>

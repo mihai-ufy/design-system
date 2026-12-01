@@ -42,13 +42,13 @@ font-family: var(--ds-font);
 font-family: var(--ds-font-mono);`}
           lang="css"
         >
-          <p class="ty__family" style={{ "font-family": "var(--ds-font-display)", "font-weight": 700, "letter-spacing": "-0.03em", "font-size": "var(--ds-text-xl)" }}>
+          <p style={{ "font-family": "var(--ds-font-display)", "font-weight": 700, "letter-spacing": "-0.03em", "font-size": "var(--ds-text-xl)" }}>
             Display (General Sans): Design systems, shared
           </p>
-          <p class="ty__family" style={{ "font-family": "var(--ds-font)", "font-size": "var(--ds-text-md)" }}>
+          <p style={{ "font-family": "var(--ds-font)", "font-size": "var(--ds-text-md)" }}>
             Body (DM Sans): The quick brown fox jumps over the lazy dog
           </p>
-          <p class="ty__family" style={{ "font-family": "var(--ds-font-mono)" }}>
+          <p style={{ "font-family": "var(--ds-font-mono)" }}>
             Code (JetBrains Mono): const answer = 42;
           </p>
         </Example>

@@ -12,7 +12,6 @@
 .ds-btn--lg { height: 44px; padding: 0 var(--ds-space-6); font-size: var(--ds-text-md); }
 .ds-btn--primary { background: var(--ds-primary); color: var(--ds-on-primary); }
 .ds-btn--primary:hover:not(:disabled) { background: var(--ds-primary-hover); box-shadow: var(--ds-glow-primary); }
-.ds-btn--primary:focus-visible { box-shadow: var(--ds-ring); }
 .ds-btn--secondary { background: transparent; color: var(--ds-text); border-color: var(--ds-border); }
 .ds-btn--ghost { background: transparent; color: var(--ds-text-secondary); }
 .ds-btn--ghost:hover:not(:disabled) { color: var(--ds-text); }

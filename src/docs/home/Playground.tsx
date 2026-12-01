@@ -119,6 +119,16 @@ export function Playground() {
     if (busy()) return;
     const me = ++run;
     const live = () => alive && me === run;
+    // Reveals `text` word by word; false once the run is stopped or replaced.
+    const stream = async (text: string, ms: number, set: (s: string) => void) => {
+      const words = text.split(" ");
+      for (let i = 1; i <= words.length; i++) {
+        await sleep(ms);
+        if (!live()) return false;
+        set(words.slice(0, i).join(" "));
+      }
+      return true;
+    };
     const [reasoning, setReasoning] = createSignal("");
     const [thinking, setThinking] = createSignal(false);
     const [thought, setThought] = createSignal<number | undefined>();
@@ -147,12 +157,7 @@ export function Playground() {
     setStatus("streaming");
     setThinking(true);
     const started = Date.now();
-    const thoughtWords = s.reasoning.split(" ");
-    for (let i = 1; i <= thoughtWords.length; i++) {
-      await sleep(28);
-      if (!live()) return;
-      setReasoning(thoughtWords.slice(0, i).join(" "));
-    }
+    if (!(await stream(s.reasoning, 28, setReasoning))) return;
     await sleep(350);
     if (!live()) return;
     setThought(Math.max(1, Math.round((Date.now() - started) / 1000)));
@@ -167,12 +172,7 @@ export function Playground() {
     }
     if (s.plan) setPlan(true);
     await sleep(250);
-    const words = s.answer.split(" ");
-    for (let i = 1; i <= words.length; i++) {
-      await sleep(32);
-      if (!live()) return;
-      setText(words.slice(0, i).join(" "));
-    }
+    if (!(await stream(s.answer, 32, setText))) return;
     setUsed((u) => u + s.tokens);
     finish(false);
   };

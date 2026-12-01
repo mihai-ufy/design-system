@@ -175,7 +175,7 @@ export default function CreatePage() {
             <Button size="sm" variant="secondary" onClick={() => copy(icons(), "icons")}>{copied() === "icons" ? "Copied" : "Copy icons"}</Button>
           </Show>
           <Button size="sm" variant="ghost" class="create-panel__reset" onClick={() => { update(DEFAULT_THEME); setIconLibrary(DEFAULT_ICON_LIBRARY); }}>Reset</Button>
-          <span class="create-sr" role="status" aria-live="polite">{copied() === "css" ? "CSS copied to clipboard" : copied() === "icons" ? "Icon setup copied to clipboard" : ""}</span>
+          <span class="doc-sr" role="status" aria-live="polite">{copied() === "css" ? "CSS copied to clipboard" : copied() === "icons" ? "Icon setup copied to clipboard" : ""}</span>
         </footer>
       </aside>
     </div>

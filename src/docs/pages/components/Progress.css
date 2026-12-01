@@ -1,0 +1,2 @@
+.prg__demo { gap: var(--ds-space-4); }
+.prg__demo > * { max-width: 400px; margin-inline: auto; }

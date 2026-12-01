@@ -12,7 +12,7 @@ export interface TraceProps extends JSX.HTMLAttributes<HTMLDivElement> {}
 /** List of rows for the steps an agent takes. Also styles any trigger or link wrapping a TraceLine. */
 export function Trace(props: TraceProps) {
   const rest = omit(props, "class", "children");
-  return <div {...rest} class={`ds-trace ${props.class ?? ""}`}>{props.children}</div>;
+  return <div {...rest} class={["ds-trace", props.class]}>{props.children}</div>;
 }
 
 export interface TraceLineProps extends JSX.HTMLAttributes<HTMLSpanElement> {
@@ -24,7 +24,7 @@ export interface TraceLineProps extends JSX.HTMLAttributes<HTMLSpanElement> {
 export function TraceLine(props: TraceLineProps) {
   const rest = omit(props, "class", "children", "status");
   return (
-    <span {...rest} class={`ds-trace__line ${props.class ?? ""}`} data-status={props.status} aria-busy={props.status === "running" ? "true" : undefined}>
+    <span {...rest} class={["ds-trace__line", props.class]} data-status={props.status} aria-busy={props.status === "running" ? "true" : undefined}>
       {props.children}
     </span>
   );
@@ -32,17 +32,17 @@ export function TraceLine(props: TraceLineProps) {
 
 /** Decorative icon. Before the title it names the action; after it, it is an indicator. */
 export function TraceIcon(props: { children?: JSX.Element; class?: string }) {
-  return <span class={`ds-trace__icon ${props.class ?? ""}`} aria-hidden="true">{props.children}</span>;
+  return <span class={["ds-trace__icon", props.class]} aria-hidden="true">{props.children}</span>;
 }
 
 /** One line of text. Truncates, and shimmers while the line is running. */
 export function TraceTitle(props: { children?: JSX.Element; class?: string }) {
-  return <span class={`ds-trace__title ${props.class ?? ""}`}>{props.children}</span>;
+  return <span class={["ds-trace__title", props.class]}>{props.children}</span>;
 }
 
 /** Secondary text such as a count or duration. Does not truncate. */
 export function TraceDescription(props: { children?: JSX.Element; class?: string }) {
-  return <span class={`ds-trace__description ${props.class ?? ""}`}>{props.children}</span>;
+  return <span class={["ds-trace__description", props.class]}>{props.children}</span>;
 }
 
 export interface TraceCollapsibleProps {
@@ -69,7 +69,7 @@ export function TraceCollapsible(props: TraceCollapsibleProps) {
 /** Toggle button wrapping a TraceLine. Adds a chevron after the line. */
 export function TraceCollapsibleTrigger(props: { children?: JSX.Element; class?: string }) {
   return (
-    <Collapsible.Trigger class={`ds-trace__trigger ${props.class ?? ""}`}>
+    <Collapsible.Trigger class={["ds-trace__trigger", props.class]}>
       {props.children}
       <Icon name="chevron-right" size="xs" class="ds-trace__chevron" />
     </Collapsible.Trigger>
@@ -89,9 +89,9 @@ export function TraceCollapsibleContent(props: TraceCollapsibleContentProps) {
   return (
     <Show
       when={props.keepMounted}
-      fallback={<Collapsible.Content class={`ds-trace__content ${props.class ?? ""}`}>{inner()}</Collapsible.Content>}
+      fallback={<Collapsible.Content class={["ds-trace__content", props.class]}>{inner()}</Collapsible.Content>}
     >
-      <div class={`ds-trace__content ${props.class ?? ""}`} hidden={!open()}>{inner()}</div>
+      <div class={["ds-trace__content", props.class]} hidden={!open()}>{inner()}</div>
     </Show>
   );
 }
@@ -105,7 +105,7 @@ export function TraceLink(props: TraceLinkProps) {
   const rest = omit(props, "class", "children", "target", "rel");
   const external = () => props.target === "_blank";
   return (
-    <a {...rest} target={props.target} rel={external() ? "noopener noreferrer" : props.rel} class={`ds-trace__link ${props.class ?? ""}`}>
+    <a {...rest} target={props.target} rel={external() ? "noopener noreferrer" : props.rel} class={["ds-trace__link", props.class]}>
       {props.children}
       <Show when={external()}>
         <Icon name="arrow-up-right" size="xs" class="ds-trace__arrow" />

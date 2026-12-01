@@ -21,6 +21,8 @@ import "./kit.css";
  */
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+/** Drops leading blank lines and trailing whitespace, so template-literal snippets can start on their own line. */
+const trimCode = (code: string) => code.replace(/^\n+|\s+$/g, "");
 
 export interface SectionProps {
   /** Heading text; also the anchor id unless `id` is given. */
@@ -67,9 +69,7 @@ function CopyButton(props: { code: string }) {
   const [copied, copy] = createCopy();
   return (
     <button type="button" class="doc-code__copy" aria-label={copied() ? "Copied" : "Copy code"} title="Copy" onClick={() => copy(props.code)}>
-      <Show when={copied()} fallback={<Icon name="copy" size="xs" />}>
-        <Icon name="check" size="xs" />
-      </Show>
+      <Icon name={copied() ? "check" : "copy"} size="xs" />
     </button>
   );
 }
@@ -79,7 +79,7 @@ function CopyButton(props: { code: string }) {
  * Code always reads left to right (`dir="ltr"` on the `<pre>`); the title and copy button follow the page direction.
  */
 export function Code(props: CodeProps) {
-  const code = () => props.code.replace(/^\n+|\s+$/g, "");
+  const code = () => trimCode(props.code);
   return (
     <div class={["doc-code", props.class]}>
       <Show when={props.title}><div class="doc-code__title">{props.title}</div></Show>
@@ -112,7 +112,7 @@ export interface ExampleProps {
 export function Example(props: ExampleProps) {
   const [open, setOpen] = createSignal(false);
   const id = createUniqueId();
-  const code = () => (props.code ?? "").replace(/^\n+|\s+$/g, "");
+  const code = () => trimCode(props.code ?? "");
   // Short snippets are shown whole; longer ones fold to a few lines behind "View code".
   const foldable = () => code().split("\n").length > 4;
   const expanded = () => open() || !foldable();
@@ -191,9 +191,7 @@ export function DoDont(props: { do: JSX.Element[]; dont: JSX.Element[] }) {
   const card = (kind: "do" | "dont", items: JSX.Element[]) => (
     <div class="doc-dodont__card" data-kind={kind}>
       <p class="doc-dodont__label">
-        <Show when={kind === "do"} fallback={<Icon name="x" size="xs" />}>
-          <Icon name="check" size="xs" />
-        </Show>
+        <Icon name={kind === "do" ? "check" : "x"} size="xs" />
         {kind === "do" ? "Do" : "Don't"}
       </p>
       <ul><For each={items}>{(it) => <li>{it}</li>}</For></ul>

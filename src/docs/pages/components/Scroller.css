@@ -1,5 +1,4 @@
-.scr__canvas > * { min-width: 0; }
-.scr__item { margin: 0; padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); }
+.scr__item { padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); }
 .scr__chips { display: flex; gap: var(--ds-space-2); width: max-content; padding: var(--ds-space-3); }
 .scr__box { width: 100%; max-width: 360px; margin-inline: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); }
 .scr__item:last-child { border-bottom: 0; }

@@ -36,13 +36,11 @@ function lookup(json, name) {
 }
 
 function transform(icon, w, h) {
-  let body = icon.body;
   const ops = [];
+  if (icon.rotate) ops.push(`rotate(${icon.rotate * 90} ${w / 2} ${h / 2})`);
   if (icon.hFlip) ops.push(`translate(${w} 0) scale(-1 1)`);
   if (icon.vFlip) ops.push(`translate(0 ${h}) scale(1 -1)`);
-  if (icon.rotate) ops.unshift(`rotate(${icon.rotate * 90} ${w / 2} ${h / 2})`);
-  if (ops.length) body = `<g transform="${ops.join(" ")}">${body}</g>`;
-  return body;
+  return ops.length ? `<g transform="${ops.join(" ")}">${icon.body}</g>` : icon.body;
 }
 
 const problems = [];
