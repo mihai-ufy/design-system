@@ -2,22 +2,21 @@ import { Errored, For, Loading, Show, createMemo } from "solid-js";
 import { Dynamic } from "@solidjs/web";
 import { NAV, ROUTES } from "./nav";
 import { href, path } from "./router";
+import { ThemeSwitcher } from "../components/ThemeSwitcher";
 import { Home } from "./Home";
 import "./docs.css";
 
 export function App() {
   const current = createMemo(() => ROUTES.find((r) => r.path === path()));
-  const toggleTheme = () => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    try { localStorage.setItem("ds-theme", next); } catch {}
+  // ThemeSwitcher applies data-theme before onChange; persist the resolved value.
+  const persistTheme = () => {
+    try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
   };
   return (
     <div class="docs">
       <header class="docs-header">
         <a class="docs-header__brand" href="#/">Design System</a>
-        <button type="button" class="docs-header__theme" onClick={toggleTheme}>Toggle theme</button>
+        <ThemeSwitcher onChange={persistTheme} />
       </header>
       <nav class="docs-nav" aria-label="Documentation">
         <For each={NAV}>
