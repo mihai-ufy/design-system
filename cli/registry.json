@@ -1,0 +1,74 @@
+{
+  "package": "design-system",
+  "components": [
+    {
+      "name": "Button", "status": "available", "category": "actions", "import": "Button",
+      "description": "Triggers an action (submit, save, delete, open a dialog). Renders a native <button>.",
+      "useWhen": ["primary or secondary page action", "submit a form", "destructive confirmation", "low-emphasis toolbar action (ghost)"],
+      "avoidWhen": ["navigating to another page (use a link)"],
+      "keywords": ["cta", "submit", "click", "action", "save", "delete", "link-button"],
+      "props": [
+        { "name": "variant", "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"", "default": "primary", "description": "Visual emphasis. Use one primary per view; danger for destructive actions." },
+        { "name": "size", "type": "\"sm\" | \"md\" | \"lg\"", "default": "md", "description": "Button size." },
+        { "name": "children", "type": "JSX.Element", "description": "Label content." },
+        { "name": "...JSX.ButtonHTMLAttributes", "type": "native", "description": "onClick, disabled, type (defaults to \"button\"; set \"submit\" in forms), aria-*, etc." }
+      ],
+      "example": "<Button variant=\"primary\" onClick={save}>Save</Button>",
+      "related": ["Modal", "Menu"]
+    },
+    {
+      "name": "TextField", "status": "available", "category": "forms", "import": "TextField",
+      "description": "Labelled single-line text input with optional hint and error message, wired up with aria-describedby / aria-invalid.",
+      "useWhen": ["collect short free text, email, password, number", "form field needing validation feedback"],
+      "avoidWhen": ["choose from fixed options (use Select)", "boolean values (use Checkbox or Switch)"],
+      "keywords": ["input", "form", "field", "email", "password", "validation", "label", "error"],
+      "props": [
+        { "name": "label", "type": "string", "required": true, "description": "Visible label; always required for accessibility." },
+        { "name": "hint", "type": "string", "description": "Helper text under the input." },
+        { "name": "error", "type": "string", "description": "Error message; replaces hint and sets aria-invalid." },
+        { "name": "...JSX.InputHTMLAttributes", "type": "native", "description": "type, value, onInput, placeholder, disabled, id, etc." }
+      ],
+      "example": "<TextField label=\"Email\" type=\"email\" hint=\"We never share it\" error={err()} />",
+      "related": ["Select", "Checkbox", "Switch"]
+    },
+    {
+      "name": "Card", "status": "available", "category": "layout", "import": "Card",
+      "description": "Surface container with optional title that groups related content.",
+      "useWhen": ["group related content or settings", "dashboard tiles", "form sections"],
+      "avoidWhen": ["tabular data (use Table)", "overlay content (use Modal)"],
+      "keywords": ["container", "panel", "surface", "box", "section", "tile"],
+      "props": [
+        { "name": "title", "type": "string", "description": "Optional heading rendered as <h3>." },
+        { "name": "children", "type": "JSX.Element", "required": true, "description": "Card content." }
+      ],
+      "example": "<Card title=\"Profile\">...</Card>",
+      "related": ["Table", "Collapse"]
+    },
+    {
+      "name": "Badge", "status": "available", "category": "data-display", "import": "Badge",
+      "description": "Small inline label conveying status or category.",
+      "useWhen": ["status of an item (paid, failed, draft)", "counts or categories next to a label"],
+      "avoidWhen": ["interactive actions (use Button)", "transient feedback (use Toast)"],
+      "keywords": ["status", "tag", "chip", "label", "pill"],
+      "props": [
+        { "name": "tone", "type": "\"neutral\" | \"info\" | \"success\" | \"danger\"", "default": "neutral", "description": "Semantic colour." },
+        { "name": "children", "type": "JSX.Element", "required": true, "description": "Badge text." }
+      ],
+      "example": "<Badge tone=\"success\">Paid</Badge>",
+      "related": ["Table", "Avatar"]
+    },
+    { "name": "Avatar", "status": "planned", "category": "data-display", "description": "User or entity image with initials fallback.", "useWhen": ["show a user identity", "lists of people"], "keywords": ["user", "profile", "picture", "image"], "related": ["Badge", "Menu"] },
+    { "name": "Checkbox", "status": "planned", "category": "forms", "description": "Boolean or multi-select choice, submitted with a form.", "useWhen": ["agree to terms", "select multiple options", "table row selection"], "keywords": ["check", "boolean", "multi-select", "form"], "related": ["Switch", "TextField"] },
+    { "name": "Collapse", "status": "planned", "category": "layout", "description": "Expandable/collapsible section (accordion).", "useWhen": ["progressive disclosure", "FAQ", "advanced settings"], "keywords": ["accordion", "expand", "disclosure", "faq"], "related": ["Card", "Tabs"] },
+    { "name": "Menu", "status": "planned", "category": "navigation", "description": "Dropdown list of actions anchored to a trigger.", "useWhen": ["row actions (more menu)", "user account menu"], "keywords": ["dropdown", "context", "actions", "popover", "kebab"], "related": ["Button", "Select"] },
+    { "name": "Modal", "status": "planned", "category": "overlay", "description": "Dialog that blocks the page to request a decision or input.", "useWhen": ["confirm destructive action", "short focused form"], "avoidWhen": ["non-blocking messages (use Toast)"], "keywords": ["dialog", "popup", "confirm", "overlay"], "related": ["Button", "Toast"] },
+    { "name": "Select", "status": "planned", "category": "forms", "description": "Choose one option from a list.", "useWhen": ["pick from 5+ fixed options", "country, currency, role"], "keywords": ["dropdown", "picker", "option", "combobox", "form"], "related": ["TextField", "Menu"] },
+    { "name": "Skeleton", "status": "planned", "category": "feedback", "description": "Placeholder shaped like content while it loads.", "useWhen": ["initial page or card load", "layout-stable loading"], "keywords": ["loading", "placeholder", "shimmer"], "related": ["Spinner"] },
+    { "name": "Spinner", "status": "planned", "category": "feedback", "description": "Indeterminate loading indicator.", "useWhen": ["button or small area pending", "unknown duration"], "keywords": ["loading", "progress", "busy", "pending"], "related": ["Skeleton", "Button"] },
+    { "name": "Switch", "status": "planned", "category": "forms", "description": "Toggle that applies immediately.", "useWhen": ["enable/disable a setting instantly"], "keywords": ["toggle", "on", "off", "setting", "boolean"], "related": ["Checkbox"] },
+    { "name": "Table", "status": "planned", "category": "data-display", "description": "Rows and columns of structured data.", "useWhen": ["lists of records", "comparing attributes", "admin/data pages"], "keywords": ["grid", "rows", "columns", "data", "list"], "related": ["Badge", "Card", "Menu"] },
+    { "name": "Tabs", "status": "planned", "category": "navigation", "description": "Switch between related views in the same context.", "useWhen": ["split a page into peer sections", "settings categories"], "keywords": ["tab", "panel", "sections", "views", "navigation"], "related": ["Collapse", "Card"] },
+    { "name": "Toast", "status": "planned", "category": "feedback", "description": "Transient, non-blocking notification.", "useWhen": ["confirm save succeeded", "background error"], "keywords": ["notification", "snackbar", "alert", "message"], "related": ["Modal", "Badge"] },
+    { "name": "Tooltip", "status": "planned", "category": "overlay", "description": "Short hint shown on hover/focus.", "useWhen": ["explain an icon-only button", "supplementary info"], "keywords": ["hint", "hover", "help", "popover"], "related": ["Button"] }
+  ]
+}

@@ -19,3 +19,15 @@ Note: styling is neutral defaults. The reference repo mihai-ufy/factory2 was not
 ## Hosting
 
 Deployed on Vercel: https://design-system-flax-five.vercel.app/
+
+## CLI for agents
+
+`npm run ds -- <command>` (or `node cli/ds.mjs`, bin `ds`). Zero dependencies; data lives in `cli/registry.json`.
+
+- `ds docs suggest "settings page with email field and save"`: which components fit a task
+- `ds docs search <query>`, `ds docs list [--category forms]`, `ds docs categories`
+- `ds docs lookup Button [--json]`: props, use/avoid guidance, example, related
+- `ds tokens [query]`: CSS variables from `tokens.css`
+- `ds validate`: fails if `src/index.ts` exports and the registry drift apart
+
+Components with `status: "planned"` are documented but not implemented; the CLI flags them so agents don't import them. When you add a component, add its registry entry and run `ds validate`.
