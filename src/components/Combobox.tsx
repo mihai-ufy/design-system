@@ -1,7 +1,6 @@
 import "./Combobox.css";
 import { createSignal, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { useControllable } from "./useControllable";
 
 export interface ComboboxOption {
   value: string;
@@ -66,7 +65,7 @@ export function ComboboxBase(props: ComboboxBaseProps) {
     }
   };
   return (
-    <div class={`ds-field ds-combobox ${props.class ?? ""}`} style={props.style}>
+    <div class={["ds-field ds-combobox", props.class]} style={props.style}>
       <label class="ds-field__label" for={id}>{props.label}</label>
       <div class={`ds-combobox__control${props.error ? " ds-combobox__control--invalid" : ""}${props.disabled ? " ds-combobox__control--disabled" : ""}`}>
         <Show when={props.multiple}>
@@ -137,6 +136,9 @@ export interface ComboboxProps extends Omit<ComboboxBaseProps, "selected" | "mul
 
 /** Searchable single select: type to filter, arrows to move, Enter to choose. */
 export function Combobox(props: ComboboxProps) {
-  const [value, setValue] = useControllable<string | null>(() => props.value, props.defaultValue ?? null, props.onChange);
+  // null is a valid controlled value ("nothing selected"), so useControllable's `??` fallback doesn't fit here.
+  const [inner, setInner] = createSignal<string | null>(props.defaultValue ?? null);
+  const value = () => (props.value !== undefined ? props.value : inner());
+  const setValue = (v: string) => { setInner(v); props.onChange?.(v); };
   return <ComboboxBase {...props} selected={value() ? [value()!] : []} onSelect={(v) => setValue(v)} />;
 }

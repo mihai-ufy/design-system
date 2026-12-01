@@ -36,7 +36,7 @@ export function Choicebox(props: ChoiceboxProps) {
     <div
       role={props.multiple ? "group" : "radiogroup"}
       aria-labelledby={props.label ? `${name()}-label` : undefined}
-      class={`ds-choicebox ${props.class ?? ""}`}
+      class={["ds-choicebox", props.class]}
     >
       <Show when={props.label}><span id={`${name()}-label`} class="ds-field__label">{props.label}</span></Show>
       <div class="ds-choicebox__items">
@@ -55,7 +55,7 @@ export function Choicebox(props: ChoiceboxProps) {
               <span class="ds-choicebox__title">{o.label}</span>
               <Show when={o.description}><span class="ds-choicebox__description">{o.description}</span></Show>
             </span>
-            <span class={`ds-choicebox__mark${props.multiple ? " ds-choicebox__mark--square" : ""}`} aria-hidden="true" />
+            <span class={["ds-choicebox__mark", props.multiple && "ds-choicebox__mark--square"]} aria-hidden="true" />
           </label>
         )}</For>
       </div>
