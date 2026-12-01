@@ -192,4 +192,11 @@ describe("Combobox", () => {
     const [a, b] = Array.from(container.querySelectorAll("input"));
     expect(a.id).not.toBe(b.id);
   });
+
+  it("forwards class and style to the root", () => {
+    const { container } = mount(() => <Combobox label="F" options={opts} class="extra" style={{ width: "500px" }} />);
+    const root = container.querySelector<HTMLElement>(".ds-combobox")!;
+    expect(root.classList.contains("extra")).toBe(true);
+    expect(root.style.width).toBe("500px");
+  });
 });

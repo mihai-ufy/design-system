@@ -9,7 +9,7 @@
 }
 .ds-chart__plot { position: relative; border-radius: var(--ds-radius-md); outline: none; }
 .ds-chart__plot:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
-.ds-chart__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ds-chart__svg { display: block; max-width: 100%; overflow: visible; }
 .ds-chart__grid { stroke: var(--ds-border); stroke-width: 1; stroke-dasharray: 3 3; }
 .ds-chart__axis { stroke: var(--ds-border); stroke-width: 1; }
 .ds-chart__tick { fill: var(--ds-text-muted); font-size: 11px; }

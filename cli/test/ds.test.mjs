@@ -56,6 +56,8 @@ test("docs categories covers all components", () => {
   assert.equal(Object.values(cats).flat().length, registry.components.length);
 });
 
+const srcPath = (name) => [join(root, "src/components", `${name}.tsx`), join(root, "src/components/ai", `${name}.tsx`)].find(existsSync);
+
 for (const c of available) {
   test(`lookup ${c.name}: values match registry`, () => {
     const r = j("docs", "lookup", c.name);
@@ -72,13 +74,13 @@ for (const c of available) {
   });
 
   test(`${c.name}: source file, css, and export exist`, () => {
-    assert.ok(existsSync(join(root, "src/components", `${c.name}.tsx`)), "tsx");
+    assert.ok(srcPath(c.name), "tsx");
     for (const e of c.exports ?? [c.import])
       assert.match(readFileSync(join(root, "src/index.ts"), "utf8"), new RegExp(`\\b${e}\\b`), e);
   });
 
   test(`${c.name}: documented props exist in component source`, () => {
-    const src = readFileSync(join(root, "src/components", `${c.name}.tsx`), "utf8");
+    const src = readFileSync(srcPath(c.name), "utf8");
     // skip inherited-attribute pseudo-props (JSX.*) and dotted/compound entries
     for (const p of c.props.filter((p) => /^[A-Za-z]\w*$/.test(p.name) && p.name !== "parts")) {
       assert.match(src, new RegExp(`\\b${p.name.replace(/\W/g, "")}\\b`), `${c.name}.${p.name} not in source`);

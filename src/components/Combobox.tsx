@@ -18,6 +18,7 @@ export interface ComboboxBaseProps {
   disabled?: boolean;
   name?: string;
   class?: string;
+  style?: JSX.CSSProperties | string;
   /** Custom filter; defaults to case-insensitive substring match on the label. */
   filter?: (option: ComboboxOption, query: string) => boolean;
   /** Selected values (always an array here). */
@@ -65,7 +66,7 @@ export function ComboboxBase(props: ComboboxBaseProps) {
     }
   };
   return (
-    <div class={`ds-field ds-combobox ${props.class ?? ""}`}>
+    <div class={`ds-field ds-combobox ${props.class ?? ""}`} style={props.style}>
       <label class="ds-field__label" for={id}>{props.label}</label>
       <div class={`ds-combobox__control${props.error ? " ds-combobox__control--invalid" : ""}${props.disabled ? " ds-combobox__control--disabled" : ""}`}>
         <Show when={props.multiple}>
