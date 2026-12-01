@@ -2,6 +2,7 @@ import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { EmptyState } from "../../../components/EmptyState";
 import { Button } from "../../../components/Button";
+import { Icon } from "../../../icons";
 
 const props: PropRow[] = [
   ["title", "JSX.Element", "required", "Heading."],
@@ -14,12 +15,12 @@ export default function EmptyStatePage() {
   return (
     <PageShell title="EmptyState" section="Components" description="Explains why a region has no content and offers a next step.">
       <Example align="stretch" code={`<EmptyState
-  icon="📭"
+  icon={<Icon name="inbox" size="lg" />}
   title="No messages"
   description="When you receive messages they will show up here."
   action={<Button>Compose</Button>}
 />`}>
-        <EmptyState icon="📭" title="No messages" description="When you receive messages they will show up here." action={<Button>Compose</Button>} />
+        <EmptyState icon={<Icon name="inbox" size="lg" />} title="No messages" description="When you receive messages they will show up here." action={<Button>Compose</Button>} />
       </Example>
 
       <Section title="Usage">
