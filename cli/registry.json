@@ -2895,7 +2895,36 @@
       ],
       "related": [
         "Toggle",
-        "Tabs"
+        "Tabs",
+        "ThemeToggle"
+      ]
+    },
+    {
+      "name": "ThemeToggle",
+      "status": "available",
+      "category": "navigation",
+      "description": "One-tap light/dark icon button (shadcn-style), for tight headers and phones.",
+      "keywords": [
+        "theme",
+        "dark",
+        "light",
+        "mode",
+        "toggle",
+        "mobile"
+      ],
+      "import": "ThemeToggle",
+      "props": [
+        {
+          "name": "onChange",
+          "type": "(theme: Theme) => void",
+          "description": "Called with \"light\" or \"dark\" after each toggle."
+        }
+      ],
+      "useWhen": [
+        "a compact theme control in a mobile header"
+      ],
+      "related": [
+        "ThemeSwitcher"
       ]
     },
     {
