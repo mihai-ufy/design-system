@@ -1,4 +1,4 @@
-import { For, Show, createMemo } from "solid-js";
+import { Errored, For, Loading, Show, createMemo } from "solid-js";
 import { Dynamic } from "@solidjs/web";
 import { NAV, ROUTES } from "./nav";
 import { href, path } from "./router";
@@ -42,7 +42,13 @@ export function App() {
       <main class="docs-main">
         <Show when={path() !== "/"} fallback={<Home />}>
           <Show when={current()} fallback={<p>Page not found.</p>}>
-            {(route) => <Dynamic component={route().component} />}
+            {(route) => (
+              <Errored fallback={<p>Failed to load this page. Try reloading.</p>}>
+                <Loading fallback={<p>Loading…</p>}>
+                  <Dynamic component={route().component} />
+                </Loading>
+              </Errored>
+            )}
           </Show>
         </Show>
       </main>
