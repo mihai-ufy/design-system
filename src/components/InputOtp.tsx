@@ -27,7 +27,16 @@ export function InputOtp(props: InputOtpProps) {
   const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? "", props.onChange);
   let root!: HTMLDivElement;
   const slotEls = () => Array.from(root.querySelectorAll<HTMLInputElement>(".ds-input-otp__slot"));
-  const focusAt = (i: number) => { const el = slotEls()[Math.max(0, Math.min(len() - 1, i))]; el?.focus(); el?.select(); };
+  /** Index of the first empty slot (or the last slot when full): where the next character goes. */
+  const active = () => Math.min(value().length, len() - 1);
+  /** Set while the component moves focus itself, so onFocus does not redirect it. */
+  let moving = false;
+  const focusAt = (i: number) => {
+    const el = slotEls()[Math.max(0, Math.min(len() - 1, i))];
+    moving = true;
+    try { el?.focus(); } finally { moving = false; }
+    el?.select();
+  };
   const clean = (s: string) => (props.type === "text" ? s.replace(/[^a-zA-Z0-9]/g, "") : s.replace(/\D/g, ""));
   const chars = () => Array.from({ length: len() }, (_, i) => value()[i] ?? "");
 
@@ -46,6 +55,11 @@ export function InputOtp(props: InputOtpProps) {
     commit(arr);
     focusAt(i + t.length);
   };
+  const clearAt = (i: number) => {
+    const arr = chars();
+    if (arr[i]) { arr[i] = ""; commit(arr); }
+    else if (i > 0) { arr[i - 1] = ""; commit(arr); focusAt(i - 1); }
+  };
 
   return (
     <div {...rest} ref={root} role="group" aria-label={props.label ?? "One-time code"}
@@ -56,29 +70,39 @@ export function InputOtp(props: InputOtpProps) {
           type="text"
           inputmode={props.type === "text" ? "text" : "numeric"}
           autocomplete={i === 0 ? "one-time-code" : "off"}
-          maxlength={1}
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          tabindex={i === active() ? 0 : -1}
           disabled={props.disabled}
           aria-invalid={props.invalid ? "true" : undefined}
-          aria-label={`Digit ${i + 1} of ${len()}`}
+          aria-label={`${props.type === "text" ? "Character" : "Digit"} ${i + 1} of ${len()}`}
           value={chars()[i]}
-          onFocus={(e) => e.currentTarget.select()}
+          onFocus={(e) => {
+            // Taps and clicks on a slot past the first empty one would leave gaps: send focus to where input goes next.
+            if (!moving && i > active()) { focusAt(active()); return; }
+            e.currentTarget.select();
+          }}
           onInput={(e) => {
             const el = e.currentTarget;
-            const t = clean(el.value);
-            if (!t) { el.value = chars()[i]; return; }
-            fill(i, t);
+            const old = chars()[i];
+            let raw = el.value;
+            // No maxlength, so a phone's SMS autofill can drop the whole code into one slot. When a single
+            // character lands next to the existing one (the tap cleared the selection), keep only the new one.
+            if (old && raw.length === old.length + 1) raw = raw.charAt((el.selectionStart ?? raw.length) - 1);
+            el.value = old;
+            if (raw === "") { clearAt(i); return; } // Android keyboards report Backspace as "Unidentified"; it arrives here.
+            fill(i, raw);
           }}
           onPaste={(e) => { e.preventDefault(); fill(i, e.clipboardData?.getData("text") ?? ""); }}
           onKeyDown={(e) => {
             if (e.key === "Backspace") {
               e.preventDefault();
-              const arr = chars();
-              if (arr[i]) { arr[i] = ""; commit(arr); }
-              else if (i > 0) { arr[i - 1] = ""; commit(arr); focusAt(i - 1); }
+              clearAt(i);
             } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
               e.preventDefault();
               const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
-              focusAt(i + ((e.key === "ArrowRight") !== rtl ? 1 : -1));
+              focusAt(Math.min(active(), i + ((e.key === "ArrowRight") !== rtl ? 1 : -1)));
             }
           }}
         />

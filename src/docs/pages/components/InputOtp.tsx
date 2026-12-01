@@ -60,9 +60,13 @@ export default function InputOtpPage() {
 
         <h2>Accessibility</h2>
         <ul>
-          <li>Slots are wrapped in <code>role="group"</code> with an <code>aria-label</code>; each slot is labelled "Digit n of N".</li>
-          <li>The first slot has <code>autocomplete="one-time-code"</code> and <code>inputmode="numeric"</code> for OS code suggestions.</li>
-          <li>Arrow keys move between slots; Backspace clears and steps back.</li>
+          <li>Slots are wrapped in <code>role="group"</code> with an <code>aria-label</code>; each slot is labelled "Digit n of N" ("Character n of N" for <code>type="text"</code>).</li>
+          <li>The group is a single Tab stop: only the slot where the next character goes is in the tab order.</li>
+          <li>Tapping or clicking a slot past the first empty one moves focus to the first empty one, so the code never has gaps.</li>
+          <li>The first slot has <code>autocomplete="one-time-code"</code> and <code>inputmode="numeric"</code> for OS code suggestions; the whole code can be autofilled into it.</li>
+          <li>Autocorrect, autocapitalize and spellcheck are off so phone keyboards do not alter the code.</li>
+          <li>Arrow keys move between filled slots; Backspace clears and steps back, including on Android keyboards.</li>
+          <li>Slots shrink on narrow screens but stay at least 28px wide and 48px tall, above the 24px minimum target size.</li>
           <li><code>invalid</code> sets <code>aria-invalid</code> on every slot.</li>
         </ul>
       </div>
