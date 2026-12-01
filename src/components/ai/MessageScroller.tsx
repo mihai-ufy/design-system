@@ -50,7 +50,7 @@ export function MessageScroller(props: MessageScrollerProps) {
   });
 
   return (
-    <div class={`ds-message-scroller ${props.class ?? ""}`.trim()}>
+    <div class={["ds-message-scroller", props.class]}>
       <div
         {...rest} ref={el} tabindex="0" role="log"
         aria-label={props.label ?? props["aria-label"] ?? "Messages"}

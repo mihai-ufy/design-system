@@ -13,7 +13,7 @@ export function Badge(props: BadgeProps) {
   return (
     <span
       {...rest}
-      class={`ds-badge ds-badge--${props.tone ?? "neutral"} ds-badge--${props.size ?? "md"}${props.mono ? " ds-badge--mono" : ""} ${props.class ?? ""}`}
+      class={["ds-badge", `ds-badge--${props.tone ?? "neutral"}`, `ds-badge--${props.size ?? "md"}`, props.mono && "ds-badge--mono", props.class]}
     >
       {props.children}
     </span>

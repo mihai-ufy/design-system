@@ -18,7 +18,7 @@ export function Book(props: BookProps) {
       {...rest}
       role="img"
       aria-label={props.subtitle ? `${props.title}: ${props.subtitle}` : props.title}
-      class={`ds-book ${props.class ?? ""}`}
+      class={["ds-book", props.class]}
       style={{ "--ds-book-width": `${props.width ?? 180}px`, "--ds-book-color": props.color ?? "var(--ds-primary)", ...(props.style as object) }}
     >
       <div class="ds-book__cover" aria-hidden="true">

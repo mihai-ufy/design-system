@@ -14,7 +14,7 @@ export function AspectRatio(props: AspectRatioProps) {
     return { ...(s && typeof s === "object" ? s : {}), "--ds-aspect-ratio": String(props.ratio ?? 1) } as JSX.CSSProperties;
   };
   return (
-    <div {...rest} class={`ds-aspect-ratio ${props.class ?? ""}`.trim()} style={style()}>
+    <div {...rest} class={["ds-aspect-ratio", props.class]} style={style()}>
       {props.children}
     </div>
   );

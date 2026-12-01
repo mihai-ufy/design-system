@@ -76,3 +76,15 @@ describe("Accordion", () => {
     expect(document.activeElement).toBe(btn(container, 1));
   });
 });
+
+describe("Accordion classes", () => {
+  it("no stray whitespace and custom classes reach each part", () => {
+    const { container } = mount(() => (
+      <Accordion class="r"><AccordionItem value="a" class="i"><AccordionTrigger class="t">T</AccordionTrigger><AccordionContent class="c">B</AccordionContent></AccordionItem></Accordion>
+    ));
+    expect(container.querySelector(".ds-accordion")!.className).toBe("ds-accordion r");
+    expect(container.querySelector(".ds-accordion__item")!.classList.contains("i")).toBe(true);
+    expect(container.querySelector(".ds-accordion__trigger")!.classList.contains("t")).toBe(true);
+    expect(container.querySelector(".ds-accordion__item")!.className).not.toMatch(/\s$|undefined/);
+  });
+});

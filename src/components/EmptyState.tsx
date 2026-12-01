@@ -14,7 +14,7 @@ export interface EmptyStateProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>
 export function EmptyState(props: EmptyStateProps) {
   const rest = omit(props, "title", "description", "icon", "action", "class", "children");
   return (
-    <div {...rest} class={`ds-empty-state ${props.class ?? ""}`}>
+    <div {...rest} class={["ds-empty-state", props.class]}>
       <Show when={props.icon}><div class="ds-empty-state__icon" aria-hidden="true">{props.icon}</div></Show>
       <h3 class="ds-empty-state__title">{props.title}</h3>
       <Show when={props.description}><p class="ds-empty-state__desc">{props.description}</p></Show>

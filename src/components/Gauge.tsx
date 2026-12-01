@@ -24,8 +24,8 @@ export function Gauge(props: GaugeProps) {
       aria-label={props.label ?? "Gauge"}
       aria-valuemin={0}
       aria-valuemax={max()}
-      aria-valuenow={props.value}
-      class={`ds-gauge ds-gauge--${props.size ?? "md"} ds-gauge--${props.tone ?? "primary"} ${props.class ?? ""}`}
+      aria-valuenow={Math.min(max(), Math.max(0, props.value))}
+      class={["ds-gauge", `ds-gauge--${props.size ?? "md"}`, `ds-gauge--${props.tone ?? "primary"}`, props.class]}
     >
       <svg class="ds-gauge__svg" viewBox="0 0 36 36" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true">
         <circle class="ds-gauge__track" cx="18" cy="18" r="15" />

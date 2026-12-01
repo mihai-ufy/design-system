@@ -48,7 +48,7 @@ export function Chat(props: ChatProps) {
   const jump = () => { stick = true; setAtBottom(true); scrollToBottom(true); };
 
   return (
-    <section class={`ds-chat ${props.class ?? ""}`} style={{ "--ds-chat-height": props.height ?? "28rem" }}>
+    <section class={["ds-chat", props.class]} style={{ "--ds-chat-height": props.height ?? "28rem" }}>
       <div class="ds-chat__frame">
         <div
           ref={viewport}

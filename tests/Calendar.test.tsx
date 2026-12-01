@@ -165,4 +165,22 @@ describe("Calendar", () => {
     const { container } = mount(() => <Calendar defaultValue={jun} locale="de-DE" />);
     expect(title(container)).toBe("Juni 2024");
   });
+  it("keyboard navigation does not move focus onto disabled days", async () => {
+    const { container, user, settle } = mount(() => (
+      <Calendar defaultValue={new Date(2024, 5, 20)} locale="en-US" max={new Date(2024, 5, 20)} />
+    ));
+    await key(user, container, "{ArrowRight}", settle);
+    const stop = container.querySelector("[role=gridcell][tabindex='0']") as HTMLButtonElement;
+    expect(stop.disabled).toBe(false);
+    expect(stop.textContent).toBe("20");
+    expect(document.activeElement).toBe(stop);
+  });
+  it("tab stop is an enabled day when the initial month is outside min/max", () => {
+    const { container } = mount(() => (
+      <Calendar min={new Date(2030, 0, 10)} max={new Date(2030, 0, 20)} locale="en-US" />
+    ));
+    const stop = container.querySelector("[role=gridcell][tabindex='0']") as HTMLButtonElement;
+    expect(stop.disabled).toBe(false);
+    expect(title(container)).toBe("January 2030");
+  });
 });

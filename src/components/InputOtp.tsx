@@ -49,7 +49,7 @@ export function InputOtp(props: InputOtpProps) {
 
   return (
     <div {...rest} ref={root} role="group" aria-label={props.label ?? "One-time code"}
-      class={`ds-input-otp ${props.invalid ? "ds-input-otp--invalid" : ""} ${props.class ?? ""}`}>
+      class={["ds-input-otp", props.invalid && "ds-input-otp--invalid", props.class]}>
       <For each={Array.from({ length: len() }, (_, i) => i)}>{(i) => (
         <input
           class="ds-input-otp__slot"

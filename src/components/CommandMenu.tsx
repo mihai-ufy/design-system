@@ -1,5 +1,6 @@
 import { Dialog } from "@kobalte/core/dialog";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { useControllable } from "./useControllable";
 import type { JSX } from "@solidjs/web";
 import "./Modal.css";
 import "./Menu.css";
@@ -32,11 +33,10 @@ export interface CommandMenuProps {
 /** Searchable command palette. Type to filter, arrows to move, Enter to run, Esc to close. */
 export function CommandMenu(props: CommandMenuProps) {
   const dir = useOverlayDir();
-  const [inner, setInner] = createSignal(props.defaultOpen ?? false);
   const [query, setQuery] = createSignal("");
   const [active, setActive] = createSignal(0);
-  const open = () => props.open ?? inner();
-  const setOpen = (v: boolean) => { setInner(v); setQuery(""); setActive(0); props.onOpenChange?.(v); };
+  const [open, setOpenState] = useControllable(() => props.open, props.defaultOpen ?? false, props.onOpenChange);
+  const setOpen = (v: boolean) => { setQuery(""); setActive(0); setOpenState(v); };
 
   if (props.hotkey !== false) {
     const onKey = (e: KeyboardEvent) => {

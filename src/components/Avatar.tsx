@@ -22,7 +22,7 @@ function initials(name: string) {
 export function Avatar(props: AvatarProps) {
   return (
     <Image
-      class={`ds-avatar ds-avatar--${props.size ?? "md"}${props.shape === "square" ? " ds-avatar--square" : ""}`}
+      class={["ds-avatar", `ds-avatar--${props.size ?? "md"}`, props.shape === "square" && "ds-avatar--square"]}
       role="img"
       aria-label={props.name}
     >

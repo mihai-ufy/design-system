@@ -3,6 +3,7 @@
 .ds-aictx__trigger:hover { background: var(--ds-bg); }
 .ds-aictx__trigger:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
 .ds-aictx__trigger-inner { display: inline-flex; align-items: center; gap: var(--ds-space-2); }
+.ds-aictx__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ds-aictx__pct { color: var(--ds-text-muted); font-variant-numeric: tabular-nums; }
 .ds-aictx__ring-bg { stroke: var(--ds-border); }
 .ds-aictx__ring-fg { stroke: var(--ds-primary); transition: stroke-dasharray .3s; }

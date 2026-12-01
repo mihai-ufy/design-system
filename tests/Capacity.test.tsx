@@ -71,3 +71,10 @@ describe("Capacity", () => {
     for (const a of ["value", "max", "segments", "label"]) expect(e.hasAttribute(a)).toBe(false);
   });
 });
+
+describe("Capacity aria bounds", () => {
+  it("clamps aria-valuenow into [0, max]", () => {
+    expect(m(mount(() => <Capacity value={500} />).container).getAttribute("aria-valuenow")).toBe("100");
+    expect(m(mount(() => <Capacity value={-5} />).container).getAttribute("aria-valuenow")).toBe("0");
+  });
+});

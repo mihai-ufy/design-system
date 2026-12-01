@@ -1,7 +1,9 @@
 import "./Item.css";
-import { omit } from "solid-js";
+import { omit, createContext, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
 
+
+const InGroup = createContext(false);
 
 const cx = (base: string, extra?: unknown) => `${base} ${typeof extra === "string" ? extra : ""}`.trim();
 
@@ -22,6 +24,7 @@ export function Item(props: ItemProps) {
   const variant = () => props.variant ?? "default";
   const size = () => props.size ?? "default";
   const tag = () => (props.href !== undefined && !props.disabled ? "a" : props.as ?? "div");
+  const inGroup = useContext(InGroup);
   const interactive = () => tag() === "a" || tag() === "button";
   const cls = () => cx(`ds-item ds-item--${variant()} ds-item--${size()}`, props.class);
   const common = () => ({
@@ -40,9 +43,9 @@ export function Item(props: ItemProps) {
       ) : tag() === "li" ? (
         <li {...(rest as any)} {...common()} class={cls()} aria-disabled={props.disabled ? "true" : undefined}>{props.children}</li>
       ) : tag() === "section" ? (
-        <section {...(rest as any)} {...common()} class={cls()}>{props.children}</section>
+        <section role={inGroup ? "listitem" : undefined} {...(rest as any)} {...common()} class={cls()}>{props.children}</section>
       ) : (
-        <div {...(rest as any)} {...common()} class={cls()} aria-disabled={props.disabled ? "true" : undefined}>{props.children}</div>
+        <div role={inGroup ? "listitem" : undefined} {...(rest as any)} {...common()} class={cls()} aria-disabled={props.disabled ? "true" : undefined}>{props.children}</div>
       )}
     </>
   );
@@ -50,7 +53,7 @@ export function Item(props: ItemProps) {
 
 export function ItemGroup(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
-  return <div role="list" {...rest} class={cx("ds-item-group", props.class)}>{props.children}</div>;
+  return <InGroup value={true}><div role="list" {...rest} class={cx("ds-item-group", props.class)}>{props.children}</div></InGroup>;
 }
 
 export interface ItemMediaProps extends JSX.HTMLAttributes<HTMLDivElement> {

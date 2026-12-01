@@ -27,6 +27,6 @@ describe("Browser", () => {
   it("does not leak own props as attributes; class has no stray text", () => {
     const { container } = mount(() => <Browser url="u" class="k">kid</Browser>);
     expect([...container.firstElementChild!.attributes].map((a) => a.name)).toEqual(["class"]);
-    expect(mount(() => <Browser />).container.firstElementChild!.className.trim()).toBe("ds-browser");
+    expect(mount(() => <Browser />).container.firstElementChild!.className).toBe("ds-browser");
   });
 });

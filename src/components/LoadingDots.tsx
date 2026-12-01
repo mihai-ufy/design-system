@@ -11,7 +11,7 @@ export interface LoadingDotsProps extends JSX.HTMLAttributes<HTMLSpanElement> {
 export function LoadingDots(props: LoadingDotsProps) {
   const rest = omit(props, "size", "label", "class", "children");
   return (
-    <span {...rest} role="status" aria-label={props.label ?? "Loading"} class={`ds-loading-dots ds-loading-dots--${props.size ?? "md"} ${props.class ?? ""}`}>
+    <span {...rest} role="status" aria-label={props.label ?? "Loading"} class={["ds-loading-dots", `ds-loading-dots--${props.size ?? "md"}`, props.class]}>
       <span class="ds-loading-dots__dot" aria-hidden="true" />
       <span class="ds-loading-dots__dot" aria-hidden="true" />
       <span class="ds-loading-dots__dot" aria-hidden="true" />

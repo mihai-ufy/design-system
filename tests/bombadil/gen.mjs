@@ -1,9 +1,15 @@
-// Writes one spec per component route found in src/docs/nav.ts.
-import { readFileSync, writeFileSync } from "node:fs";
+// Writes one spec per component/AI route in src/docs/nav.ts, at tests/bombadil/<section>/<slug>.spec.ts.
+// The spec's path is its route: components/button.spec.ts tests #/components/button.
+// Existing specs are left alone, so hand-written component properties survive a rerun.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const nav = readFileSync(new URL("../../src/docs/nav.ts", import.meta.url), "utf8");
-for (const [, slug] of nav.matchAll(/path: "\/components\/([^"]+)"/g)) {
-  writeFileSync(new URL(`./${slug}.spec.ts`, import.meta.url), `import { componentProperties } from "./shared.ts";
+for (const [, route, section, slug] of nav.matchAll(/path: "(\/(components|ai)\/([^"]+))"/g)) {
+  const dir = new URL(`./${section}/`, import.meta.url);
+  mkdirSync(dir, { recursive: true });
+  const spec = new URL(`${slug}.spec.ts`, dir);
+  if (existsSync(spec)) continue;
+  writeFileSync(spec, `import { pageProperties } from "../shared.ts";
 export * from "@antithesishq/bombadil/browser/defaults";
-export const { page_never_blank } = componentProperties("${slug}");
+export const { page_never_blank } = pageProperties("${route}");
 `);
 }

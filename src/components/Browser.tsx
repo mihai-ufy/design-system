@@ -10,7 +10,7 @@ export interface BrowserProps extends JSX.HTMLAttributes<HTMLDivElement> {
 export function Browser(props: BrowserProps) {
   const rest = omit(props, "url", "class", "children");
   return (
-    <div {...rest} class={`ds-browser ${props.class ?? ""}`}>
+    <div {...rest} class={["ds-browser", props.class]}>
       <div class="ds-browser__bar" aria-hidden="true">
         <span class="ds-browser__dots"><i /><i /><i /></span>
         <Show when={props.url}><span class="ds-browser__url">{props.url}</span></Show>

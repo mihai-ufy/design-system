@@ -102,7 +102,7 @@ export function Questionnaire(props: QuestionnaireProps) {
             <span class="ds-questionnaire__bar" style={{ width: `${((step() + 1) / total()) * 100}%` }} />
           </span>
         </div>
-        <fieldset class="ds-questionnaire__item" aria-describedby={`${uid}-d ${uid}-e`} aria-required={item().required ? "true" : undefined}>
+        <fieldset class="ds-questionnaire__item" aria-describedby={[item().description && `${uid}-d`, `${uid}-e`].filter(Boolean).join(" ")} aria-required={item().required ? "true" : undefined}>
           <legend class="ds-questionnaire__title">{item().prompt}</legend>
           <Show when={item().description}><p id={`${uid}-d`} class="ds-questionnaire__description">{item().description}</p></Show>
           <div class="ds-questionnaire__choices">

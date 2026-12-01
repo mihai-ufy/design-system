@@ -20,7 +20,7 @@ export function Toggle(props: ToggleProps) {
       type="button"
       {...rest}
       aria-pressed={pressed() ? "true" : "false"}
-      class={`ds-toggle ds-toggle--${props.variant ?? "default"} ds-toggle--${props.size ?? "md"} ${props.class ?? ""}`}
+      class={["ds-toggle", `ds-toggle--${props.variant ?? "default"}`, `ds-toggle--${props.size ?? "md"}`, props.class]}
       onClick={(e) => {
         if (typeof props.onClick === "function") props.onClick(e);
         setPressed(!pressed());

@@ -20,7 +20,7 @@ export function Bubble(props: BubbleProps) {
       {...rest}
       data-variant={variant()}
       data-align={align()}
-      class={`ds-bubble ds-bubble--${variant()} ds-bubble--${align()} ${props.class ?? ""}`.trim()}
+      class={["ds-bubble", `ds-bubble--${variant()}`, `ds-bubble--${align()}`, props.class]}
     >
       {props.children}
     </div>
@@ -34,13 +34,13 @@ export interface BubbleContentProps extends JSX.HTMLAttributes<HTMLElement> {
 
 export function BubbleContent(props: BubbleContentProps) {
   const rest = omit(props, "href", "class", "children");
-  const cls = () => `ds-bubble__content ${props.class ?? ""}`.trim();
+  const cls = () => ["ds-bubble__content", props.class];
   return (
     <Show
       when={props.href}
       fallback={<div {...(rest as JSX.HTMLAttributes<HTMLDivElement>)} class={cls()}>{props.children}</div>}
     >
-      <a {...(rest as JSX.HTMLAttributes<HTMLAnchorElement>)} href={props.href} class={`${cls()} ds-bubble__content--interactive`}>
+      <a {...(rest as JSX.HTMLAttributes<HTMLAnchorElement>)} href={props.href} class={[cls(), "ds-bubble__content--interactive"]}>
         {props.children}
       </a>
     </Show>
@@ -62,7 +62,7 @@ export function BubbleReactions(props: BubbleReactionsProps) {
       role={props.role ?? "group"}
       data-side={side()}
       data-align={align()}
-      class={`ds-bubble__reactions ds-bubble__reactions--${side()} ds-bubble__reactions--${align()} ${props.class ?? ""}`.trim()}
+      class={["ds-bubble__reactions", `ds-bubble__reactions--${side()}`, `ds-bubble__reactions--${align()}`, props.class]}
     >
       {props.children}
     </div>
@@ -72,7 +72,7 @@ export function BubbleReactions(props: BubbleReactionsProps) {
 export function BubbleGroup(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
   return (
-    <div {...rest} role={props.role ?? "group"} class={`ds-bubble-group ${props.class ?? ""}`.trim()}>
+    <div {...rest} role={props.role ?? "group"} class={["ds-bubble-group", props.class]}>
       {props.children}
     </div>
   );

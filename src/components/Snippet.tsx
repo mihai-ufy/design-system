@@ -16,7 +16,7 @@ export function createCopy() {
   let timer: ReturnType<typeof setTimeout>;
   onCleanup(() => clearTimeout(timer));
   const copy = async (text: string) => {
-    await navigator.clipboard.writeText(text);
+    try { await navigator.clipboard.writeText(text); } catch { return; }
     setCopied(true);
     clearTimeout(timer);
     timer = setTimeout(() => setCopied(false), 1500);
@@ -28,7 +28,7 @@ export function Snippet(props: SnippetProps) {
   const rest = omit(props, "text", "prompt", "onCopy", "class");
   const [copied, copy] = createCopy();
   return (
-    <div {...rest} class={`ds-snippet ${props.class ?? ""}`}>
+    <div {...rest} class={["ds-snippet", props.class]}>
       <code class="ds-snippet__text" data-prompt={props.prompt ?? "$"}>{props.text}</code>
       <button
         type="button"

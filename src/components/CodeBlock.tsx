@@ -18,7 +18,7 @@ export function CodeBlock(props: CodeBlockProps) {
   const [copied, copy] = createCopy();
   const lines = () => props.code.replace(/\n$/, "").split("\n");
   return (
-    <div {...rest} class={`ds-codeblock ${props.class ?? ""}`}>
+    <div {...rest} class={["ds-codeblock", props.class]}>
       <div class="ds-codeblock__header">
         <span class="ds-codeblock__title">{props.filename ?? props.language ?? ""}</span>
         <button type="button" class="ds-snippet__copy" aria-label={copied() ? "Copied" : "Copy code"} onClick={() => copy(props.code)}>

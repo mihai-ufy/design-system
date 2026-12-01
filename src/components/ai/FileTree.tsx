@@ -153,9 +153,9 @@ export function FileTree(props: FileTreeProps): JSX.Element {
   };
 
   return (
-    <ul ref={el} role="tree" aria-label={props["aria-label"] ?? "Changed files"} class={`ds-filetree ${props.class ?? ""}`}>
-      <For each={rows()}>{(row, i) => {
-        const n = () => row.node;
+    <ul ref={el} role="tree" aria-label={props["aria-label"] ?? "Changed files"} class={["ds-filetree", props.class]}>
+      <For each={rows()} keyed={(r) => r.node.path}>{(row, i) => {
+        const n = () => row().node;
         const open = () => expanded().includes(n().path);
         return (
           <li role="none">
@@ -163,11 +163,11 @@ export function FileTree(props: FileTreeProps): JSX.Element {
               role="treeitem"
               data-path={n().path}
               class={`ds-filetree__item${!n().folder && selected() === n().path ? " ds-filetree__item--selected" : ""}`}
-              style={{ "padding-inline-start": `calc(var(--ds-space-2) + ${row.level - 1} * var(--ds-space-4))` }}
+              style={{ "padding-inline-start": `calc(var(--ds-space-2) + ${row().level - 1} * var(--ds-space-4))` }}
               tabindex={tabbable() === n().path ? 0 : -1}
-              aria-level={row.level}
-              aria-setsize={row.size}
-              aria-posinset={row.index}
+              aria-level={row().level}
+              aria-setsize={row().size}
+              aria-posinset={row().index}
               aria-expanded={n().folder ? (open() ? "true" : "false") : undefined}
               aria-selected={n().folder ? undefined : (selected() === n().path ? "true" : "false")}
               onClick={() => select(n())}

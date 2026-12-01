@@ -17,7 +17,7 @@ export interface EntityProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "t
 export function Entity(props: EntityProps) {
   const rest = omit(props, "title", "subtitle", "src", "media", "action", "class");
   return (
-    <div {...rest} class={`ds-entity ${props.class ?? ""}`}>
+    <div {...rest} class={["ds-entity", props.class]}>
       {props.media ?? <Avatar name={props.title} src={props.src} />}
       <div class="ds-entity__text">
         <div class="ds-entity__title">{props.title}</div>

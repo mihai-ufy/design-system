@@ -60,3 +60,12 @@ describe("Gauge", () => {
     expect(g(mount(() => <Gauge value={1} />).container).className.trim()).toBe("ds-gauge ds-gauge--md ds-gauge--primary");
   });
 });
+
+describe("Gauge aria-valuenow bounds", () => {
+  it("clamps aria-valuenow into [0, max]", () => {
+    const { container } = mount(() => <><Gauge value={150} /><Gauge value={-5} /></>);
+    const [a, b] = [...container.querySelectorAll("[role=meter]")];
+    expect(a.getAttribute("aria-valuenow")).toBe("100");
+    expect(b.getAttribute("aria-valuenow")).toBe("0");
+  });
+});

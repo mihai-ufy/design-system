@@ -19,13 +19,13 @@ function hostname(url: string) {
 /** Wrapper for a cited phrase and its source badge. */
 export function InlineCitation(props: JSX.HTMLAttributes<HTMLSpanElement>) {
   const rest = omit(props, "class", "children");
-  return <span {...rest} class={`ds-icite ${props.class ?? ""}`}>{props.children}</span>;
+  return <span {...rest} class={["ds-icite", props.class]}>{props.children}</span>;
 }
 
 /** The cited text, subtly highlighted. */
 export function InlineCitationText(props: JSX.HTMLAttributes<HTMLSpanElement>) {
   const rest = omit(props, "class", "children");
-  return <span {...rest} class={`ds-icite__text ${props.class ?? ""}`}>{props.children}</span>;
+  return <span {...rest} class={["ds-icite__text", props.class]}>{props.children}</span>;
 }
 
 export interface InlineCitationCardProps {

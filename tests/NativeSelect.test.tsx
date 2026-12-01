@@ -69,3 +69,24 @@ describe("NativeSelect", () => {
     for (const a of ["size", "invalid", "options", "placeholder"]) expect(sel(container).hasAttribute(a)).toBe(false);
   });
 });
+
+describe("NativeSelect initial selection", () => {
+  it("without value/defaultValue/placeholder the first option is selected", async () => {
+    const { container, settle } = mount(() => <NativeSelect aria-label="x" options={[{ value: "a", label: "A" }, { value: "b", label: "B" }]} />);
+    await settle();
+    expect(container.querySelector("select")!.selectedIndex).toBe(0);
+    expect(container.querySelector("select")!.value).toBe("a");
+  });
+  it("placeholder option is actually selected (selectedIndex 0)", async () => {
+    const { container, settle } = mount(() => <NativeSelect aria-label="x" placeholder="Pick" options={[{ value: "a", label: "A" }]} />);
+    await settle();
+    const s = container.querySelector("select")!;
+    expect(s.selectedIndex).toBe(0);
+    expect(s.value).toBe("");
+  });
+  it("defaultValue selects the matching option inside optgroups", async () => {
+    const { container, settle } = mount(() => <NativeSelect aria-label="x" defaultValue="b" options={[{ label: "G", options: [{ value: "a", label: "A" }, { value: "b", label: "B" }] }]} />);
+    await settle();
+    expect(container.querySelector("select")!.value).toBe("b");
+  });
+});
