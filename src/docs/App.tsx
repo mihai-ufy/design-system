@@ -1,16 +1,18 @@
-import { Errored, For, Loading, Show, createMemo, createSignal } from "solid-js";
+import { Errored, For, Loading, Show, createMemo, createSignal, lazy } from "solid-js";
 import { Dynamic } from "@solidjs/web";
 import { NAV, ROUTES, TOP_NAV, CREATE_PATH, BLOCKS_PATH } from "./nav";
 import { href, path } from "./router";
 import { ThemeSwitcher, ThemeToggle } from "../components/ThemeSwitcher";
 import { CommandMenu } from "../components/CommandMenu";
-import { Home } from "./Home";
 import { PageLoading } from "./PageLoading";
 import "./docs.css";
 
+// The homepage carries the live AI Elements demo; load it on its own so docs pages stay light.
+const Home = lazy(() => import("./home/Home").then((m) => ({ default: m.Home })));
+
 export function App() {
   const current = createMemo(() => ROUTES.find((r) => r.path === path()));
-  const wide = () => path() === CREATE_PATH || path() === BLOCKS_PATH;
+  const wide = () => path() === "/" || path() === CREATE_PATH || path() === BLOCKS_PATH;
   // ThemeSwitcher applies data-theme before onChange; persist the resolved value.
   const persistTheme = () => {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
@@ -126,7 +128,7 @@ export function App() {
       </Show>
       <CommandMenu items={searchItems} open={searchOpen()} onOpenChange={setSearchOpen} placeholder="Search components and pages..." emptyText="No matching pages." />
       <main class="docs-main" inert={menuOpen() || undefined}>
-        <Show when={path() !== "/"} fallback={<Home />}>
+        <Show when={path() !== "/"} fallback={<Loading fallback={<div class="docs-loading" aria-hidden="true" />}><Home onSearch={openSearch} /></Loading>}>
           <Show when={current()} fallback={<p>Page not found.</p>}>
             {(route) => (
               <Errored fallback={<p>Failed to load this page. Try reloading.</p>}>
