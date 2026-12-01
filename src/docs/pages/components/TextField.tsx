@@ -1,9 +1,10 @@
-import { createSignal, For } from "solid-js";
+import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { TextField } from "../../../components/TextField";
 import "./TextField.css";
 
-const props = [
+const props: PropRow[] = [
   ["label", "string", "required", "Visible label, linked to the input."],
   ["hint", "string", "-", "Helper text shown below the field."],
   ["error", "string", "-", "Error message; marks the field invalid and replaces the hint."],
@@ -17,60 +18,70 @@ const props = [
 export default function TextFieldPage() {
   const [value, setValue] = createSignal("");
   return (
-    <PageShell title="Text field" section="Components">
-      <div class="tf">
-        <p>Text fields let people enter and edit a single line of text. Every field has a visible label.</p>
+    <PageShell title="Text field" section="Components" description="Lets people enter and edit a single line of text. Every field has a visible label.">
+      <Example code={`const [value, setValue] = createSignal("");
 
-        <h2>Default</h2>
-        <div class="tf__row">
-          <TextField label="Name" placeholder="Ada Lovelace" value={value()} onInput={(e) => setValue(e.currentTarget.value)} hint={`${value().length} characters`} />
-        </div>
+<TextField label="Name" placeholder="Ada Lovelace" value={value()}
+  onInput={(e) => setValue(e.currentTarget.value)}
+  hint={\`\${value().length} characters\`} />`}>
+        <TextField label="Name" placeholder="Ada Lovelace" value={value()} onInput={(e) => setValue(e.currentTarget.value)} hint={`${value().length} characters`} />
+      </Example>
 
-        <h2>Sizes</h2>
-        <div class="tf__row">
+      <Section title="Usage">
+        <Code code={`import { TextField } from "design-system";
+
+<TextField label="Email" type="email" hint="We never share your email." />`} />
+      </Section>
+
+      <Section title="Sizes">
+        <Example class="tf__demo" align="stretch" code={`<TextField label="Small" size="sm" placeholder="sm" />
+<TextField label="Medium" size="md" placeholder="md" />
+<TextField label="Large" size="lg" placeholder="lg" />`}>
           <TextField label="Small" size="sm" placeholder="sm" />
           <TextField label="Medium" size="md" placeholder="md" />
           <TextField label="Large" size="lg" placeholder="lg" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Prefix and suffix</h2>
-        <div class="tf__row">
+      <Section title="Prefix and suffix" description="Add context such as a protocol, unit or icon around the input.">
+        <Example class="tf__demo" align="stretch" code={`<TextField label="Website" prefix="https://" suffix=".com" placeholder="example" />
+<TextField label="Search" prefix="🔍" placeholder="Search…" type="search" />
+<TextField label="Price" prefix="$" suffix="USD" placeholder="0.00" inputmode="decimal" />`}>
           <TextField label="Website" prefix="https://" suffix=".com" placeholder="example" />
           <TextField label="Search" prefix="🔍" placeholder="Search…" type="search" />
           <TextField label="Price" prefix="$" suffix="USD" placeholder="0.00" inputmode="decimal" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>States</h2>
-        <div class="tf__row">
+      <Section title="States" description="Hint, error and disabled.">
+        <Example class="tf__demo" align="stretch" code={`<TextField label="With hint" hint="We never share your email." type="email" />
+<TextField label="Error" error="Enter a valid email." value="nope" type="email" />
+<TextField label="Disabled" disabled value="Read only value" />`}>
           <TextField label="With hint" hint="We never share your email." type="email" />
           <TextField label="Error" error="Enter a valid email." value="nope" type="email" />
           <TextField label="Disabled" disabled value="Read only value" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use a clear label and put format examples in the hint. Say how to fix errors."]}
+          dont={["Use placeholder text as the only label, or show errors like \"Invalid input\"."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <div class="tf__cols">
-          <div class="tf__do"><strong>Do</strong><p>Use a clear label and put format examples in the hint. Say how to fix errors.</p></div>
-          <div class="tf__dont"><strong>Don't</strong><p>Use placeholder text as the only label, or show errors like "Invalid input".</p></div>
-        </div>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>The label is associated through <code>for</code>/<code>id</code>; the id is generated if omitted.</li>
           <li>Hint and error text are linked with <code>aria-describedby</code>; errors set <code>aria-invalid</code>.</li>
           <li>The whole control shows a focus ring on keyboard focus (<code>:focus-within</code>).</li>
           <li>Prefix and suffix are visual; if they carry meaning, include it in the label.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

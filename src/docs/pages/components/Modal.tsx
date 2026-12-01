@@ -1,51 +1,79 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Modal } from "../../../components/Modal";
 import { Button } from "../../../components/Button";
-import "./Modal.css";
 
-const props = [
-  ["open / defaultOpen", "boolean", "Controlled / initial open state."],
-  ["onOpenChange", "(open: boolean) => void", "Called when the modal opens or closes."],
-  ["trigger", "JSX.Element", "Element that opens the modal."],
-  ["title", "JSX.Element", "Required. Labels the dialog."],
-  ["description", "JSX.Element", "Optional supporting text under the title."],
-  ["children", "JSX.Element", "Body content."],
-  ["actions", "JSX.Element", "Footer buttons, right-aligned."],
-  ["size", '"sm" | "md" | "lg"', "Max width: 360, 480 or 720px. Default md."],
-  ["showClose", "boolean", "Corner close button. Default true."],
+const props: PropRow[] = [
+  ["open", "boolean", "-", "Controlled open state."],
+  ["defaultOpen", "boolean", "false", "Initial open state."],
+  ["onOpenChange", "(open: boolean) => void", "-", "Called when the modal opens or closes."],
+  ["trigger", "JSX.Element", "-", "Element that opens the modal."],
+  ["title", "JSX.Element", "-", "Required. Labels the dialog."],
+  ["description", "JSX.Element", "-", "Optional supporting text under the title."],
+  ["children", "JSX.Element", "-", "Body content."],
+  ["actions", "JSX.Element", "-", "Footer buttons, right-aligned."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Max width: 360, 480 or 720px."],
+  ["showClose", "boolean", "true", "Corner close button."],
 ];
 
 export default function ModalPage() {
   const [open, setOpen] = createSignal(false);
   return (
-    <PageShell title="Modal" section="Components">
-      <div class="mdl">
-        <p>A modal interrupts the page to request a focused decision or input. It traps focus, dims the content behind it, and closes with Escape or a click outside. Built on Kobalte Dialog.</p>
+    <PageShell title="Modal" section="Components" description="Interrupts the page to request a focused decision or input; it traps focus, dims the content behind it and closes with Escape or a click outside.">
+      <Example code={`<Modal
+  trigger={<Button>Open modal</Button>}
+  title="Edit profile"
+  description="Changes are visible to your team."
+  actions={<Button variant="ghost">Cancel</Button>}
+>
+  Modal body content goes here.
+</Modal>`}>
+        <Modal
+          trigger={<Button>Open modal</Button>}
+          title="Edit profile"
+          description="Changes are visible to your team."
+          actions={<Button variant="ghost" onClick={() => {}}>Cancel</Button>}
+        >
+          Modal body content goes here.
+        </Modal>
+      </Example>
 
-        <h2>Default</h2>
-        <div class="mdl__row">
-          <Modal
-            trigger={<Button>Open modal</Button>}
-            title="Edit profile"
-            description="Changes are visible to your team."
-            actions={<Button variant="ghost" onClick={() => {}}>Cancel</Button>}
-          >
-            Modal body content goes here.
-          </Modal>
-        </div>
+      <Section title="Usage">
+        <Code code={`import { Modal, Button } from "design-system";
 
-        <h2>Sizes</h2>
-        <div class="mdl__row">
+<Modal trigger={<Button>Open</Button>} title="Title">
+  Body
+</Modal>`} />
+      </Section>
+
+      <Section title="Sizes" description="sm, md and lg set the maximum width to 360, 480 or 720px.">
+        <Example code={`<Modal size="sm" trigger={<Button variant="secondary">sm</Button>} title="Size sm">…</Modal>
+<Modal size="md" trigger={<Button variant="secondary">md</Button>} title="Size md">…</Modal>
+<Modal size="lg" trigger={<Button variant="secondary">lg</Button>} title="Size lg">…</Modal>`}>
           <For each={["sm", "md", "lg"] as const}>{(s) => (
             <Modal size={s} trigger={<Button variant="secondary">{s}</Button>} title={`Size ${s}`}>
               This modal uses the {s} width.
             </Modal>
           )}</For>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Controlled with actions</h2>
-        <div class="mdl__row">
+      <Section title="Controlled with actions" description="Pass open and onOpenChange to drive the modal from your own state.">
+        <Example code={`const [open, setOpen] = createSignal(false);
+
+<Button variant="danger" onClick={() => setOpen(true)}>Delete project</Button>
+<Modal
+  open={open()}
+  onOpenChange={setOpen}
+  title="Delete project?"
+  description="This action cannot be undone."
+  size="sm"
+  actions={<>
+    <Button variant="secondary" onClick={() => setOpen(false)}>Cancel</Button>
+    <Button variant="danger" onClick={() => setOpen(false)}>Delete</Button>
+  </>}
+/>`}>
           <Button variant="danger" onClick={() => setOpen(true)}>Delete project</Button>
           <Modal
             open={open()}
@@ -58,30 +86,28 @@ export default function ModalPage() {
               <Button variant="danger" onClick={() => setOpen(false)}>Delete</Button>
             </>}
           />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td></tr>}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Keep modals short, with one primary action and a clear Cancel.", "Label destructive confirmations with the exact action, such as Delete."]}
+          dont={["Stack modals or use them for content that could live inline.", "Use generic labels like OK or Yes."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <div class="mdl__do"><p><strong>Do</strong> keep modals short, with one primary action and a clear Cancel.</p></div>
-        <div class="mdl__do"><p><strong>Do</strong> label destructive confirmations with the exact action, such as Delete.</p></div>
-        <div class="mdl__dont"><p><strong>Don't</strong> stack modals or use them for content that could live inline.</p></div>
-        <div class="mdl__dont"><p><strong>Don't</strong> use generic labels like OK or Yes.</p></div>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Rendered with <code>role="dialog"</code>, labelled by the title and described by the description.</li>
           <li>Focus moves into the modal on open, is trapped inside, and returns to the trigger on close.</li>
           <li>Escape and the close button dismiss it; page scroll is locked while open.</li>
           <li>Animations are disabled under <code>prefers-reduced-motion</code>.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference" description="Built on Kobalte Dialog.">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

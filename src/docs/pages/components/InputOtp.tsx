@@ -1,9 +1,9 @@
-import { For, createSignal } from "solid-js";
+import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { InputOtp } from "../../../components/InputOtp";
-import "./InputOtp.css";
 
-const props = [
+const props: PropRow[] = [
   ["length", "number", "6", "Number of slots."],
   ["value", "string", "-", "Controlled value."],
   ["defaultValue", "string", '""', "Initial value when uncontrolled."],
@@ -21,44 +21,50 @@ export default function InputOtpPage() {
   const [code, setCode] = createSignal("");
   const [done, setDone] = createSignal("");
   return (
-    <PageShell title="Input OTP" section="Components">
-      <div class="otp">
-        <p>Input OTP collects a one-time code across separate slots. It supports pasting a whole code, auto-advances as you type, and hints to browsers and phones to offer the code from an SMS.</p>
+    <PageShell title="Input OTP" section="Components" description="Collects a one-time code across separate slots, with paste support, auto-advance and SMS code suggestions.">
+      <Example code={`<InputOtp />`}>
+        <InputOtp />
+      </Example>
 
-        <h2>Default</h2>
-        <div class="otp__row"><InputOtp /></div>
+      <Section title="Usage">
+        <Code code={`import { InputOtp } from "design-system";
 
-        <h2>Controlled with onComplete</h2>
-        <div class="otp__row">
+<InputOtp length={6} onComplete={(code) => verify(code)} />`} />
+      </Section>
+
+      <Section title="Controlled with onComplete" description="onChange fires on every edit; onComplete fires once when all slots are filled.">
+        <Example layout="column" code={`const [code, setCode] = createSignal("");
+
+<InputOtp
+  length={4}
+  value={code()}
+  onChange={setCode}
+  onComplete={(code) => verify(code)}
+  label="Verification code"
+/>`}>
           <InputOtp length={4} value={code()} onChange={setCode} onComplete={setDone} label="Verification code" />
           <span>Value: <code>{code() || "-"}</code> Completed: <code>{done() || "-"}</code></span>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Alphanumeric, invalid and disabled</h2>
-        <div class="otp__row">
+      <Section title="Alphanumeric, invalid and disabled" description={<>Use <code>type="text"</code> to accept letters as well as digits.</>}>
+        <Example code={`<InputOtp length={5} type="text" defaultValue="A1B" />
+<InputOtp length={4} invalid defaultValue="12" />
+<InputOtp length={4} disabled defaultValue="1234" />`}>
           <InputOtp length={5} type="text" defaultValue="A1B" />
           <InputOtp length={4} invalid defaultValue="12" />
           <InputOtp length={4} disabled defaultValue="1234" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it for short codes (4 to 8 characters) such as SMS or email verification.", <>Submit or verify in <code>onComplete</code> for a smooth flow.</>]}
+          dont={["Use it for passwords or long free-form text."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it for short codes (4 to 8 characters) such as SMS or email verification.</li>
-          <li>Do submit or verify in <code>onComplete</code> for a smooth flow.</li>
-          <li>Don't use it for passwords or long free-form text.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Slots are wrapped in <code>role="group"</code> with an <code>aria-label</code>; each slot is labelled "Digit n of N" ("Character n of N" for <code>type="text"</code>).</li>
           <li>The group is a single Tab stop: only the slot where the next character goes is in the tab order.</li>
@@ -69,7 +75,11 @@ export default function InputOtpPage() {
           <li>Slots shrink on narrow screens but stay at least 28px wide and 48px tall, above the 24px minimum target size.</li>
           <li><code>invalid</code> sets <code>aria-invalid</code> on every slot.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

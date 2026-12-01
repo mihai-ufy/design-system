@@ -1,6 +1,5 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
-import "./Contributing.css";
+import { Code, DocTable, Section } from "../../kit";
 
 const structure = [
   ["src/tokens", "CSS variables (--ds-*) with a [data-theme=\"dark\"] override"],
@@ -22,19 +21,20 @@ const navLine = `{ title: "Badge", path: "/components/badge", component: lazy(()
 
 export default function ContributingPage() {
   return (
-    <PageShell title="Contributing" section="Resources">
-      <div class="contrib">
-        <p>This guide covers the repository layout and the steps for adding a component or a docs page. Run <code>npm install</code> and <code>npm run dev</code> to start the docs site locally.</p>
+    <PageShell
+      title="Contributing"
+      section="Resources"
+      description={<>The repository layout and the steps for adding a component or a docs page. Run <code>npm install</code> and <code>npm run dev</code> to start the docs site locally.</>}
+    >
+      <Section title="Repository structure">
+        <DocTable
+          wrap
+          columns={["Path", "Purpose"]}
+          rows={structure.map((r) => [<code>{r[0]}</code>, r[1]])}
+        />
+      </Section>
 
-        <h2>Repository structure</h2>
-        <table>
-          <thead><tr><th>Path</th><th>Purpose</th></tr></thead>
-          <tbody>
-            <For each={structure}>{(r) => <tr><td><code>{r[0]}</code></td><td>{r[1]}</td></tr>}</For>
-          </tbody>
-        </table>
-
-        <h2>Adding a component</h2>
+      <Section title="Adding a component" description="Five steps, from source file to docs page.">
         <ol>
           <li>Create <code>src/components/Name.tsx</code>. Import JSX types from <code>@solidjs/web</code>. This is Solid 2.0, so use <code>omit</code> instead of <code>splitProps</code>.</li>
           <li>Add styles to <code>src/components/components.css</code> under a <code>ds-name</code> class prefix, with BEM-style modifiers such as <code>ds-name--variant</code>.</li>
@@ -42,21 +42,31 @@ export default function ContributingPage() {
           <li>Add a registry entry (see below).</li>
           <li>Add a docs page (see below).</li>
         </ol>
-        <pre><code>{component}</code></pre>
+        <Code code={component} />
+      </Section>
 
-        <h2>Adding a docs page</h2>
-        <p>Create <code>src/docs/pages/&lt;section&gt;/Name.tsx</code> with a default export that renders <code>PageShell</code>. Put page styles in a sibling CSS file with a unique class prefix. Then add one line to the matching section in <code>src/docs/nav.ts</code>.</p>
-        <pre><code>{navLine}</code></pre>
+      <Section
+        title="Adding a docs page"
+        description={<>Create <code>src/docs/pages/&lt;section&gt;/Name.tsx</code> with a default export that renders <code>PageShell</code>.</>}
+      >
+        <p>Build the page from the docs kit and keep page styles in a sibling CSS file with a unique class prefix. Then add one line to the matching section in <code>src/docs/nav.ts</code>.</p>
+        <Code code={navLine} />
+      </Section>
 
-        <h2>Registry entry and validation</h2>
-        <p>The CLI reads <code>cli/registry.json</code>. Each component needs a name, status, category, description, <code>useWhen</code> and <code>avoidWhen</code> lists, keywords, props, an example and related components. Use <code>status: "available"</code> only when the component is exported from <code>src/index.ts</code>. Use <code>"planned"</code> for components that are documented but not built yet.</p>
-        <pre><code>npm run ds -- validate</code></pre>
-        <p>Validation fails when the exports in <code>src/index.ts</code> and the registry drift apart. Run it before every commit that touches components.</p>
+      <Section
+        title="Registry entry and validation"
+        description={<>The CLI reads <code>cli/registry.json</code>; validation fails when it and the exports in <code>src/index.ts</code> drift apart.</>}
+      >
+        <p>Each component needs a name, status, category, description, <code>useWhen</code> and <code>avoidWhen</code> lists, keywords, props, an example and related components. Use <code>status: "available"</code> only when the component is exported from <code>src/index.ts</code>. Use <code>"planned"</code> for components that are documented but not built yet.</p>
+        <Code lang="bash" code="npm run ds -- validate" />
+        <p>Run it before every commit that touches components.</p>
+      </Section>
 
-        <h2>Before you open a pull request</h2>
-        <pre><code>{"npm run typecheck\nnpm run build\nnpm run ds -- validate"}</code></pre>
+      <Section title="Before you open a pull request">
+        <Code lang="bash" code={"npm run typecheck\nnpm run build\nnpm run ds -- validate"} />
+      </Section>
 
-        <h2>Conventions</h2>
+      <Section title="Conventions">
         <ul>
           <li>Use <code>--ds-*</code> tokens for color, spacing, radius and type. Do not hard-code values.</li>
           <li>Components must work in light and dark themes. Check both.</li>
@@ -64,7 +74,7 @@ export default function ContributingPage() {
           <li>Extend native HTML attributes through props so consumers can pass <code>aria-*</code>, <code>disabled</code> and similar.</li>
           <li>Keep docs prose plain and short, and show live examples.</li>
         </ul>
-      </div>
+      </Section>
     </PageShell>
   );
 }

@@ -1,9 +1,9 @@
-import { For, createSignal } from "solid-js";
+import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Queue, type QueueItemData } from "../../../components/ai/Queue";
-import "../components/Browser.css";
 
-const props = [
+const props: PropRow[] = [
   ["items", "QueueItemData[]", "-", "Items with id, title, description?, completed?, attachments?. Split by completed."],
   ["onToggle", "(id, completed) => void", "-", "Called when an item's checkbox is toggled."],
   ["onRemove", "(id) => void", "-", "Shows a remove button on each item when provided."],
@@ -24,42 +24,58 @@ const initial: QueueItemData[] = [
 export default function QueuePage() {
   const [items, setItems] = createSignal(initial);
   return (
-    <PageShell title="Queue" section="AI Elements">
-      <div class="brw">
-        <p>Queue shows an agent's todo list, split into remaining and completed sections that can be collapsed.</p>
-        <h2>Interactive example</h2>
+    <PageShell
+      title="Queue"
+      section="AI Elements"
+      description="Shows an agent's todo list, split into remaining and completed sections that can be collapsed."
+    >
+      <Example
+        align="stretch"
+        code={`const [items, setItems] = createSignal<QueueItemData[]>([…]);
+
+<Queue
+  items={items()}
+  onToggle={(id, completed) => setItems((l) => l.map((i) => (i.id === id ? { ...i, completed } : i)))}
+  onRemove={(id) => setItems((l) => l.filter((i) => i.id !== id))}
+/>`}
+      >
         <Queue
           items={items()}
           onToggle={(id, completed) => setItems((l) => l.map((i) => (i.id === id ? { ...i, completed } : i)))}
           onRemove={(id) => setItems((l) => l.filter((i) => i.id !== id))}
         />
+      </Example>
 
-        <h2>Empty</h2>
-        <Queue items={[]} empty="No tasks yet." />
+      <Section title="Usage">
+        <Code code={`import { Queue } from "design-system";
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+<Queue items={[{ id: "1", title: "Write docs" }, { id: "2", title: "Ship", completed: true }]} />`} />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do keep items state in your app and update <code>completed</code> from <code>onToggle</code>.</li>
-          <li>Don't use it for long-running task progress; use Progress or Plan instead.</li>
-        </ul>
+      <Section title="Empty" description="Pass empty to say what is missing.">
+        <Example align="stretch" code={`<Queue items={[]} empty="No tasks yet." />`}>
+          <Queue items={[]} empty="No tasks yet." />
+        </Example>
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Guidelines">
+        <DoDont
+          do={[<>Keep items state in your app and update <code>completed</code> from <code>onToggle</code>.</>]}
+          dont={["Use it for long-running task progress; use Progress or Plan instead."]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>Section headers are disclosure buttons, operable with Enter and Space.</li>
           <li>Each item indicator is a <code>role="checkbox"</code> button with <code>aria-checked</code> and a descriptive label.</li>
           <li>Lists are labelled with their section name and counts are shown visually.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

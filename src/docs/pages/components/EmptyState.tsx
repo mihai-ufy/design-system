@@ -1,51 +1,56 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { EmptyState } from "../../../components/EmptyState";
 import { Button } from "../../../components/Button";
-import "./EmptyState.css";
 
-const props = [["title","JSX.Element","required","Heading."],["description","JSX.Element","-","Supporting text."],["icon","JSX.Element","-","Decorative icon."],["action","JSX.Element","-","Call to action."]];
+const props: PropRow[] = [
+  ["title", "JSX.Element", "required", "Heading."],
+  ["description", "JSX.Element", "-", "Supporting text."],
+  ["icon", "JSX.Element", "-", "Decorative icon."],
+  ["action", "JSX.Element", "-", "Call to action."],
+];
 
 export default function EmptyStatePage() {
   return (
-    <PageShell title="EmptyState" section="Components">
-      <div class="emp">
-        <p>EmptyState explains why a region has no content and offers a next step.</p>
+    <PageShell title="EmptyState" section="Components" description="Explains why a region has no content and offers a next step.">
+      <Example align="stretch" code={`<EmptyState
+  icon="📭"
+  title="No messages"
+  description="When you receive messages they will show up here."
+  action={<Button>Compose</Button>}
+/>`}>
+        <EmptyState icon="📭" title="No messages" description="When you receive messages they will show up here." action={<Button>Compose</Button>} />
+      </Example>
 
-        <h2>Default</h2>
-        <div class="emp__row">
-          <EmptyState icon="📭" title="No messages" description="When you receive messages they will show up here." action={<Button>Compose</Button>} />
-        </div>
+      <Section title="Usage">
+        <Code code={`import { EmptyState } from "design-system";
 
-        <h2>Minimal</h2>
-        <div class="emp__row">
+<EmptyState title="No results" />`} />
+      </Section>
+
+      <Section title="Minimal" description="A title alone is enough when no action applies.">
+        <Example align="stretch" code={`<EmptyState title="No results" />`}>
           <EmptyState title="No results" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Explain what the area is for.", "Offer a clear next action."]}
+          dont={["Use it for errors; use ErrorMessage or Note.", "Show it while loading."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do explain what the area is for.</li>
-          <li>Do offer a clear next action.</li>
-          <li>Don&apos;t use it for errors; use ErrorMessage or Note.</li>
-          <li>Don&apos;t show it while loading.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Title is an h3; adjust surrounding heading levels as needed.</li>
           <li>The icon is hidden from assistive tech.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

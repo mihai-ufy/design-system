@@ -1,12 +1,12 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import {
   SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel,
   SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, SidebarInset, SidebarSeparator,
 } from "../../../components/Sidebar";
 import "./Sidebar.css";
 
-const props = [
+const props: PropRow[] = [
   ["SidebarProvider open / defaultOpen", "boolean", "true", "Controlled / initial open state."],
   ["SidebarProvider onOpenChange", "(open: boolean) => void", "-", "Called when the sidebar is toggled."],
   ["SidebarProvider shortcut", "boolean", "true", "Ctrl/Cmd+B toggles the sidebar. Set false to disable."],
@@ -50,48 +50,90 @@ function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right" }
   );
 }
 
+const demoCode = (attrs: string) => `<SidebarProvider>
+  <Sidebar${attrs} aria-label="Main">
+    <SidebarHeader>Acme</SidebarHeader>
+    <SidebarContent>
+      <SidebarGroup>
+        <SidebarGroupLabel>Platform</SidebarGroupLabel>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton icon={<DotIcon />} isActive title="Dashboard">Dashboard</SidebarMenuButton>
+          </SidebarMenuItem>
+          …
+        </SidebarMenu>
+      </SidebarGroup>
+    </SidebarContent>
+    <SidebarFooter>Signed in</SidebarFooter>
+  </Sidebar>
+  <SidebarInset>
+    <SidebarTrigger />
+    …
+  </SidebarInset>
+</SidebarProvider>`;
+
 export default function SidebarPage() {
   return (
-    <PageShell title="Sidebar" section="Components">
-      <div class="sbd">
-        <p>Sidebar is a collapsible side navigation panel with grouped menus, a trigger and a Ctrl/Cmd+B shortcut.</p>
-
-        <h2>Off-canvas (default)</h2>
+    <PageShell title="Sidebar" section="Components" description="A collapsible side navigation panel with grouped menus, a trigger and a Ctrl/Cmd+B shortcut.">
+      <Example align="stretch" padding="none" minHeight={320} code={demoCode("")}>
         <Demo />
+      </Example>
 
-        <h2>Icon rail</h2>
-        <Demo collapsible="icon" />
+      <Section title="Usage">
+        <Code code={`import {
+  SidebarProvider, Sidebar, SidebarContent, SidebarInset, SidebarTrigger,
+  SidebarMenu, SidebarMenuItem, SidebarMenuButton,
+} from "design-system";
 
-        <h2>Right side</h2>
-        <Demo side="right" />
+<SidebarProvider>
+  <Sidebar aria-label="Main">
+    <SidebarContent>
+      <SidebarMenu>
+        <SidebarMenuItem><SidebarMenuButton href="/">Home</SidebarMenuButton></SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarContent>
+  </Sidebar>
+  <SidebarInset><SidebarTrigger /></SidebarInset>
+</SidebarProvider>`} />
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
-        <p>Parts: SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarTrigger, SidebarInset, SidebarSeparator.</p>
+      <Section title="Icon rail" description={<>Use <code>collapsible="icon"</code> to shrink to icons instead of hiding.</>}>
+        <Example align="stretch" padding="none" minHeight={320} code={demoCode(' collapsible="icon"')}>
+          <Demo collapsible="icon" />
+        </Example>
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do wrap the sidebar and page content in one SidebarProvider and put page content in SidebarInset.</li>
-          <li>Do give icon-mode buttons a <code>title</code> or aria-label since labels are hidden.</li>
-          <li>Don't use it for in-page tabs or a few links; use Tabs or a Menu.</li>
-          <li>Don't render more than one primary Sidebar without distinct <code>aria-label</code>s.</li>
-        </ul>
+      <Section title="Right side" description={<>Set <code>side="right"</code> to dock the sidebar to the right edge.</>}>
+        <Example align="stretch" padding="none" minHeight={320} code={demoCode(' side="right"')}>
+          <Demo side="right" />
+        </Example>
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Guidelines">
+        <DoDont
+          do={[
+            "Wrap the sidebar and page content in one SidebarProvider and put page content in SidebarInset.",
+            <>Give icon-mode buttons a <code>title</code> or aria-label since labels are hidden.</>,
+          ]}
+          dont={[
+            "Use it for in-page tabs or a few links; use Tabs or a Menu.",
+            <>Render more than one primary Sidebar without distinct <code>aria-label</code>s.</>,
+          ]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>Renders a <code>nav</code> landmark with an accessible name.</li>
           <li>The active item has <code>aria-current="page"</code>; the trigger has <code>aria-expanded</code>.</li>
           <li>A collapsed off-canvas sidebar is <code>inert</code>, so it leaves the tab order.</li>
           <li>Ctrl/Cmd+B toggles from anywhere; focus rings use the shared focus token.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference" description="Parts: SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuItem, SidebarTrigger, SidebarInset, SidebarSeparator.">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

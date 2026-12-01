@@ -1,6 +1,7 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
-import "./Changelog.css";
+import { Section, SubSection } from "../../kit";
+import { Badge } from "../../../components/Badge";
 
 const releases = [
   {
@@ -50,25 +51,20 @@ const releases = [
 
 export default function ChangelogPage() {
   return (
-    <PageShell title="Changelog" section="Resources">
-      <div class="cl">
-        <p>Notable changes to the design system, newest first.</p>
-        <For each={releases}>{(r) => (
-          <section>
-            <h2>
-              {r.version}
-              {r.current && <span class="cl__tag">Current</span>}
-              <span class="cl__date">{r.date}</span>
-            </h2>
-            <For each={r.groups}>{(g) => (
-              <>
-                <h3>{g[0]}</h3>
-                <ul><For each={g[1]}>{(item) => <li>{item}</li>}</For></ul>
-              </>
-            )}</For>
-          </section>
-        )}</For>
-      </div>
+    <PageShell title="Changelog" section="Resources" description="Notable changes to the design system, newest first.">
+      <For each={releases}>{(r) => (
+        <Section
+          title={r.version}
+          id={`v${r.version}`}
+          description={<>{r.date}{r.current && <> <Badge tone="info">Current</Badge></>}</>}
+        >
+          <For each={r.groups}>{(g) => (
+            <SubSection title={g[0]} id={`v${r.version}-${g[0].toLowerCase()}`}>
+              <ul><For each={g[1]}>{(item) => <li>{item}</li>}</For></ul>
+            </SubSection>
+          )}</For>
+        </Section>
+      )}</For>
     </PageShell>
   );
 }

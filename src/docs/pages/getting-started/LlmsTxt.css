@@ -1,0 +1,2 @@
+.llms__actions { display: flex; gap: var(--ds-space-2); margin-bottom: var(--ds-space-4); }
+.llms__code .doc-code__pre { max-height: 32rem; }

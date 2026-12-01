@@ -1,74 +1,94 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Avatar, AvatarGroup } from "../../../components/Avatar";
-import "./Avatar.css";
 
 const IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
   `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' fill='#6b8cf5'/><circle cx='20' cy='16' r='7' fill='#fff'/><rect x='8' y='26' width='24' height='14' rx='7' fill='#fff'/></svg>`);
 
-const props = [
-  ["src", "string", "—", "Image URL; initials show if absent or it fails to load"],
-  ["name", "string", "—", "Required. Accessible name and source of initials"],
-  ["size", '"xs" | "sm" | "md" | "lg" | "xl"', '"md"', "20, 24, 32, 40 or 64px"],
-  ["shape", '"circle" | "square"', '"circle"', "Square uses the md radius"],
-  ["fallback", "JSX.Element", "initials", "Custom fallback content"],
+const props: PropRow[] = [
+  ["src", "string", "-", "Image URL; initials show if absent or it fails to load."],
+  ["name", "string", "required", "Accessible name and source of initials."],
+  ["size", '"xs" | "sm" | "md" | "lg" | "xl"', '"md"', "20, 24, 32, 40 or 64px."],
+  ["shape", '"circle" | "square"', '"circle"', "Square uses the md radius."],
+  ["fallback", "JSX.Element", "initials", "Custom fallback content."],
 ];
 
 export default function AvatarPage() {
   return (
-    <PageShell title="Avatar" section="Components">
-      <div class="avt">
-        <p>An avatar represents a person or entity with an image, falling back to initials when no image is available.</p>
+    <PageShell title="Avatar" section="Components" description="Represents a person or entity with an image, falling back to initials when none is available.">
+      <Example code={`<Avatar name="Ada Lovelace" src="/ada.png" />`}>
+        <Avatar name="Ada Lovelace" src={IMG} />
+      </Example>
 
-        <h2>Image and fallback</h2>
-        <div class="avt__row">
+      <Section title="Usage">
+        <Code code={`import { Avatar, AvatarGroup } from "design-system";
+
+<Avatar name="Ada Lovelace" src="/ada.png" size="lg" />`} />
+      </Section>
+
+      <Section title="Image and fallback" description="Initials appear when there is no src or the image fails to load.">
+        <Example code={`<Avatar name="Ada Lovelace" src="/ada.png" />
+<Avatar name="Grace Hopper" />
+<Avatar name="Alan Turing" src="/broken.png" />`}>
           <Avatar name="Ada Lovelace" src={IMG} />
           <Avatar name="Grace Hopper" />
           <Avatar name="Alan Turing" src="/broken.png" />
           <Avatar name="Linus" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Sizes</h2>
-        <div class="avt__row">
+      <Section title="Sizes">
+        <Example code={`<Avatar name="Ada Lovelace" size="xs" />
+<Avatar name="Ada Lovelace" size="sm" />
+<Avatar name="Ada Lovelace" size="md" />
+<Avatar name="Ada Lovelace" size="lg" />
+<Avatar name="Ada Lovelace" size="xl" />`}>
           <For each={["xs", "sm", "md", "lg", "xl"] as const}>{(s) => <Avatar name="Ada Lovelace" size={s} src={IMG} />}</For>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Shapes</h2>
-        <div class="avt__row">
+      <Section title="Shapes">
+        <Example code={`<Avatar name="Ada Lovelace" size="lg" />
+<Avatar name="Ada Lovelace" size="lg" shape="square" />`}>
           <Avatar name="Ada Lovelace" src={IMG} size="lg" />
           <Avatar name="Ada Lovelace" src={IMG} size="lg" shape="square" />
           <Avatar name="Grace Hopper" size="lg" shape="square" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Group</h2>
-        <div class="avt__row">
+      <Section title="Group" description="Stacks avatars for participants.">
+        <Example code={`<AvatarGroup>
+  <Avatar name="Ada Lovelace" />
+  <Avatar name="Grace Hopper" />
+  <Avatar name="Alan Turing" />
+</AvatarGroup>`}>
           <AvatarGroup>
             <Avatar name="Ada Lovelace" src={IMG} />
             <Avatar name="Grace Hopper" />
             <Avatar name="Alan Turing" />
             <Avatar name="Margaret Hamilton" />
           </AvatarGroup>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td><td>{p[3]}</td></tr>}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use square images cropped around the subject; they are cover-fitted.", <>Use AvatarGroup for stacked participants and summarize overflow with a count avatar via <code>fallback</code>.</>]}
+          dont={["Use avatars as decoration or for content images.", "Rely on color alone to tell people apart; keep names nearby."]}
+        />
+      </Section>
 
-        <h2>Guidance</h2>
+      <Section title="Accessibility">
         <ul>
-          <li>Do use square images cropped around the subject; they are cover-fitted.</li>
-          <li>Do use AvatarGroup for stacked participants and summarize overflow with a count avatar via <code>fallback</code>.</li>
-          <li>Don't use avatars as decoration or for content images.</li>
-          <li>Don't rely on color alone to tell people apart; keep names available nearby.</li>
+          <li>The avatar exposes <code>role="img"</code> with the name as its label; the inner image is hidden from assistive tech.</li>
+          <li>When the name is already printed beside the avatar, the label is redundant but harmless.</li>
         </ul>
+      </Section>
 
-        <h2>Accessibility</h2>
-        <p>The avatar exposes <code>role="img"</code> with the name as its label, and the inner image is hidden from assistive tech to avoid duplicate announcements. When the name is already printed beside the avatar, the label is redundant but harmless.</p>
-      </div>
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

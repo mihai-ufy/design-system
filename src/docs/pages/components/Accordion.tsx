@@ -1,9 +1,9 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../../../components/Accordion";
 import "./Accordion.css";
 
-const props = [
+const props: PropRow[] = [
   ["Accordion type", '"single" | "multiple"', '"single"', "Whether one or several items can be open at once."],
   ["Accordion collapsible", "boolean", "true", "Single mode only: allow closing the open item."],
   ["Accordion value / defaultValue", "string[]", "-", "Controlled / initial open item values."],
@@ -21,51 +21,73 @@ const Items = () => (
   </>
 );
 
+const itemsCode = `<AccordionItem value="a">
+  <AccordionTrigger>Is it accessible?</AccordionTrigger>
+  <AccordionContent>Yes. It follows the WAI-ARIA accordion pattern.</AccordionContent>
+</AccordionItem>
+…`;
+
 export default function AccordionPage() {
   return (
-    <PageShell title="Accordion" section="Components">
-      <div class="acc">
-        <p>A vertically stacked set of interactive headings that each reveal a section of content.</p>
+    <PageShell title="Accordion" section="Components" description="A vertically stacked set of headings that each reveal a section of content.">
+      <Example align="stretch" class="acc__demo" code={`<Accordion defaultValue={["a"]}>
+  ${itemsCode.replace(/\n/g, "\n  ")}
+</Accordion>`}>
+        <Accordion defaultValue={["a"]}><Items /></Accordion>
+      </Example>
 
-        <h2>Single</h2>
-        <div class="acc__box"><Accordion defaultValue={["a"]}><Items /></Accordion></div>
+      <Section title="Usage">
+        <Code code={`import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "design-system";
 
-        <h2>Multiple</h2>
-        <div class="acc__box"><Accordion type="multiple" defaultValue={["a", "b"]}><Items /></Accordion></div>
+<Accordion>
+  <AccordionItem value="a">
+    <AccordionTrigger>Question</AccordionTrigger>
+    <AccordionContent>Answer</AccordionContent>
+  </AccordionItem>
+</Accordion>`} />
+      </Section>
 
-        <h2>Disabled item</h2>
-        <div class="acc__box">
+      <Section title="Multiple" description={<>Set <code>type="multiple"</code> to let several items stay open.</>}>
+        <Example align="stretch" class="acc__demo" code={`<Accordion type="multiple" defaultValue={["a", "b"]}>
+  …
+</Accordion>`}>
+          <Accordion type="multiple" defaultValue={["a", "b"]}><Items /></Accordion>
+        </Example>
+      </Section>
+
+      <Section title="Disabled item" description="A disabled item is skipped by the keyboard and cannot be toggled.">
+        <Example align="stretch" class="acc__demo" code={`<Accordion>
+  <AccordionItem value="a">…</AccordionItem>
+  <AccordionItem value="b" disabled>
+    <AccordionTrigger>Unavailable</AccordionTrigger>
+    <AccordionContent>Hidden.</AccordionContent>
+  </AccordionItem>
+</Accordion>`}>
           <Accordion>
             <AccordionItem value="a"><AccordionTrigger>Available</AccordionTrigger><AccordionContent>Content.</AccordionContent></AccordionItem>
             <AccordionItem value="b" disabled><AccordionTrigger>Unavailable</AccordionTrigger><AccordionContent>Hidden.</AccordionContent></AccordionItem>
           </Accordion>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it for FAQs and settings groups that users scan.", "Keep trigger labels short and descriptive."]}
+          dont={["Hide content users must see to complete a task.", "Use it for a single section; use Collapse instead."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it for FAQs and settings groups where users scan headings and open only what they need.</li>
-          <li>Do keep trigger labels short and descriptive.</li>
-          <li>Don't hide content users must see to complete a task.</li>
-          <li>Don't use it for a single section; use Collapse instead.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Each trigger is a button inside a heading with <code>aria-expanded</code> and <code>aria-controls</code>; content is a <code>role="region"</code>.</li>
           <li>Enter/Space toggle; ArrowUp/ArrowDown, Home and End move focus between triggers.</li>
           <li>Disabled items are skipped and not toggleable.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

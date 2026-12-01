@@ -1,5 +1,6 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { DocTable, Example, Section } from "../../kit";
 import "../../../tokens/spacing.css";
 import "./Spacing.css";
 
@@ -16,16 +17,13 @@ const scale = [
 
 export default function SpacingPage() {
   return (
-    <PageShell title="Spacing" section="Foundations">
-      <p class="sp-lead">
-        Spacing follows a 4px base unit. Using a small set of steps keeps layouts rhythmic and makes
-        components feel related.
-      </p>
-
-      <h2 class="sp-h">Scale</h2>
-      <table class="sp-table">
-        <thead><tr><th>Token</th><th>Value</th><th>Preview</th><th>Typical use</th></tr></thead>
-        <tbody>
+    <PageShell
+      title="Spacing"
+      section="Foundations"
+      description="Spacing follows a 4px base unit; a small set of steps keeps layouts rhythmic and components related."
+    >
+      <Section title="Scale">
+        <DocTable columns={["Token", "Value", "Preview", "Typical use"]}>
           <For each={scale}>
             {(row) => (
               <tr>
@@ -36,26 +34,41 @@ export default function SpacingPage() {
               </tr>
             )}
           </For>
-        </tbody>
-      </table>
+        </DocTable>
+      </Section>
 
-      <h2 class="sp-h">Gap</h2>
-      <p class="sp-lead">Use gap on flex and grid containers rather than margins on children.</p>
-      <div class="sp-demo sp-demo--gap">
-        <span class="sp-box">One</span><span class="sp-box">Two</span><span class="sp-box">Three</span>
-      </div>
+      <Section title="Gap" description="Use gap on flex and grid containers rather than margins on children.">
+        <Example
+          lang="css"
+          code={`.group {
+  display: flex;
+  gap: var(--ds-space-4);
+}`}
+        >
+          <div class="sp-gap">
+            <span class="sp-box">One</span><span class="sp-box">Two</span><span class="sp-box">Three</span>
+          </div>
+        </Example>
+      </Section>
 
-      <h2 class="sp-h">Padding</h2>
-      <p class="sp-lead">Outer padding (<code>--ds-space-6</code>) is larger than inner padding (<code>--ds-space-3</code>).</p>
-      <div class="sp-pad"><span>Nested content</span></div>
+      <Section title="Padding" description={<>Outer padding (<code>--ds-space-6</code>) is larger than inner padding (<code>--ds-space-3</code>).</>}>
+        <Example
+          lang="css"
+          code={`.outer { padding: var(--ds-space-6); }
+.inner { padding: var(--ds-space-3); }`}
+        >
+          <div class="sp-pad"><span>Nested content</span></div>
+        </Example>
+      </Section>
 
-      <h2 class="sp-h">Guidelines</h2>
-      <ul class="sp-list">
-        <li>Pick the nearest scale step; avoid one-off pixel values.</li>
-        <li>Related items sit closer together than unrelated ones.</li>
-        <li>Keep padding consistent across sibling components.</li>
-        <li>Reference tokens, never hard-coded numbers, so spacing can be tuned centrally.</li>
-      </ul>
+      <Section title="Guidelines">
+        <ul>
+          <li>Pick the nearest scale step; avoid one-off pixel values.</li>
+          <li>Related items sit closer together than unrelated ones.</li>
+          <li>Keep padding consistent across sibling components.</li>
+          <li>Reference tokens, never hard-coded numbers, so spacing can be tuned centrally.</li>
+        </ul>
+      </Section>
     </PageShell>
   );
 }

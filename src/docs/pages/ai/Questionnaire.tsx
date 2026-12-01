@@ -1,9 +1,10 @@
-import { createSignal, For, Show } from "solid-js";
+import { createSignal, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Questionnaire, type QuestionnaireItem, type QuestionnaireAnswers } from "../../../components/ai/Questionnaire";
 import "./Questionnaire.css";
 
-const props = [
+const props: PropRow[] = [
   ["items", "QuestionnaireItem[]", "-", "Questions, shown one at a time."],
   ["onSubmit", "(answers) => void", "-", "Called with { [name]: string | string[] } after the last step. Skipped questions are omitted."],
   ["onStepChange", "(index: number) => void", "-", "Called when the active question changes."],
@@ -28,36 +29,56 @@ const items: QuestionnaireItem[] = [
 export default function QuestionnairePage() {
   const [result, setResult] = createSignal<QuestionnaireAnswers>();
   return (
-    <PageShell title="Questionnaire" section="AI Elements">
-      <div class="qst">
-        <p>Questionnaire lets an AI ask the user a series of multiple-choice or free-text questions, one step at a time, with progress, validation and Previous / Skip / Next / Submit actions.</p>
-
-        <h2>Live example</h2>
+    <PageShell
+      title="Questionnaire"
+      section="AI Elements"
+      description="Lets an AI ask the user a series of multiple-choice or free-text questions, one step at a time, with progress, validation and Previous / Skip / Next / Submit actions."
+    >
+      <Example
+        layout="column"
+        align="stretch"
+        class="qst__demo"
+        code={`<Questionnaire
+  items={[
+    { name: "direction", required: true, prompt: "What should we prototype next?",
+      choices: [{ value: "delegation", label: "Delegation" }, …],
+      input: { label: "Another answer" } },
+    { name: "platforms", prompt: "Which platforms matter?", multiple: true, choices: […] },
+    …
+  ]}
+  onSubmit={(answers) => console.log(answers)}
+/>`}
+      >
         <Questionnaire items={items} onSubmit={setResult} />
-        <Show when={result()}><pre>{JSON.stringify(result(), null, 2)}</pre></Show>
+        <Show when={result()}><pre class="qst__out">{JSON.stringify(result(), null, 2)}</pre></Show>
+      </Example>
 
-        <h2>Single question</h2>
-        <Questionnaire items={[items[0]]} />
+      <Section title="Usage">
+        <Code code={`import { Questionnaire } from "design-system";
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+<Questionnaire items={items} onSubmit={(answers) => reply(answers)} />`} />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do ask short, concrete questions with two to five choices, and offer free text when the choices may not fit.</li>
-          <li>Do mark a question required only when the AI cannot continue without it.</li>
-          <li>Don't use it for long forms; use Field components in a regular form instead.</li>
-          <li>Don't put unrelated questions in one flow; keep each flow to one task.</li>
-        </ul>
+      <Section title="Single question" description="One item renders without step navigation.">
+        <Example align="stretch" class="qst__demo" code={`<Questionnaire items={[items[0]]} />`}>
+          <Questionnaire items={[items[0]]} />
+        </Example>
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Guidelines">
+        <DoDont
+          do={[
+            "Ask short, concrete questions with two to five choices, and offer free text when the choices may not fit.",
+            "Mark a question required only when the AI cannot continue without it.",
+          ]}
+          dont={[
+            "Use it for long forms; use Field components in a regular form instead.",
+            "Put unrelated questions in one flow; keep each flow to one task.",
+          ]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>Each question is a <code>fieldset</code> with the prompt as its <code>legend</code>; the description and error are linked with <code>aria-describedby</code>.</li>
           <li>Choices are native radios or checkboxes: arrow keys, Space and focus come from the browser.</li>
@@ -65,7 +86,11 @@ export default function QuestionnairePage() {
           <li>Validation errors are announced through <code>role="alert"</code>; the free-text field gets <code>aria-invalid</code>.</li>
           <li>Enter in the text field moves to the next question or submits on the last one.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

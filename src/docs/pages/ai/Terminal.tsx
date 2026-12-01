@@ -1,10 +1,11 @@
-import { createSignal, For, onCleanup } from "solid-js";
+import { createSignal, onCleanup } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Terminal } from "../../../components/ai/Terminal";
 import { Button } from "../../../components/Button";
 import "./Terminal.css";
 
-const props = [
+const props: PropRow[] = [
   ["output", "string", "-", "Raw output text. ANSI SGR colour, bold and dim codes are rendered."],
   ["streaming", "boolean", "false", "Shows the Running badge and a blinking cursor."],
   ["title", "JSX.Element", "\"Terminal\"", "Header label."],
@@ -47,44 +48,65 @@ export default function TerminalPage() {
   onCleanup(() => clearInterval(timer));
 
   return (
-    <PageShell title="Terminal" section="AI Elements">
-      <div class="trm">
-        <p>Terminal shows a command the agent ran with streaming output. It renders ANSI colours, follows new output, and lets the reader copy or clear it.</p>
-        <h2>Live example</h2>
+    <PageShell
+      title="Terminal"
+      section="AI Elements"
+      description="Shows a command the agent ran with streaming output. It renders ANSI colours, follows new output, and lets the reader copy or clear it."
+    >
+      <Example
+        layout="column"
+        align="stretch"
+        class="trm__demo"
+        code={`<Terminal
+  title="Shell"
+  command="npm run build"
+  output={output()}
+  streaming={running()}
+  onClear={() => setOutput("")}
+  maxHeight={240}
+/>`}
+      >
         <div class="trm__row">
           <Button size="sm" onClick={run} disabled={running()}>Run build</Button>
           <Button size="sm" variant="secondary" onClick={stop} disabled={!running()}>Stop</Button>
         </div>
         <Terminal title="Shell" command="npm run build" output={output()} streaming={running()} onClear={() => setOutput("")} maxHeight={240} />
+      </Example>
 
-        <h2>Static</h2>
-        <Terminal title="Output" output={lines.join("")} />
+      <Section title="Usage">
+        <Code code={`import { Terminal } from "design-system";
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+<Terminal command="npm test" output={log()} streaming={running()} />`} />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do append chunks to <code>output</code> as they arrive and set <code>streaming</code> until the command exits.</li>
-          <li>Do pass <code>onClear</code> only when clearing is meaningful for the user.</li>
-          <li>Don't use it as an interactive shell; it is display only.</li>
-        </ul>
+      <Section title="Static" description="Finished output with ANSI colours, bold and dim codes.">
+        <Example align="stretch" class="trm__demo" code={`<Terminal title="Output" output={"\u001b[32m✓ built in 3.41s\u001b[0m\n"} />`}>
+          <Terminal title="Output" output={lines.join("")} />
+        </Example>
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Guidelines">
+        <DoDont
+          do={[
+            <>Append chunks to <code>output</code> as they arrive and set <code>streaming</code> until the command exits.</>,
+            <>Pass <code>onClear</code> only when clearing is meaningful for the user.</>,
+          ]}
+          dont={["Use it as an interactive shell; it is display only."]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>The output area is a focusable <code>role="log"</code> region; scroll with arrow keys, Home and End.</li>
           <li>Auto-scroll pauses when the reader scrolls up; "Jump to latest" resumes it.</li>
           <li>The log is not announced live to avoid flooding screen readers; the Running badge shows status.</li>
           <li>Colour is never the only signal: keep words like "error" or "warn" in the text.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

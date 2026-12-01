@@ -1,9 +1,10 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Scroller } from "../../../components/Scroller";
 import "./Scroller.css";
 
-const props = [
+const props: PropRow[] = [
   ["orientation", '"vertical" | "horizontal"', '"vertical"', "Scroll direction."],
   ["label", "string", "-", "Accessible name of the scroll region."],
   ["class", "string", "-", "Extra class names."],
@@ -12,42 +13,50 @@ const items = Array.from({ length: 20 }, (_, i) => i + 1);
 
 export default function ScrollerPage() {
   return (
-    <PageShell title="Scroller" section="Components">
-      <div class="scr">
-        <p>Scroller is a scroll container that fades its edges to hint that more content is available.</p>
-
-        <h2>Vertical</h2>
+    <PageShell title="Scroller" section="Components" description="A scroll container that fades its edges to hint that more content is available.">
+      <Example align="stretch" class="scr__canvas" code={`<Scroller label="Items" style={{ height: "160px" }}>
+  <For each={items}>{(n) => <p>Item {n}</p>}</For>
+</Scroller>`}>
         <Scroller label="Items" style={{ height: "160px" }}>
           <For each={items}>{(n) => <p class="scr__item">Item {n}</p>}</For>
         </Scroller>
+      </Example>
 
-        <h2>Horizontal</h2>
-        <Scroller orientation="horizontal" label="Chips">
-          <div class="scr__chips"><For each={items}>{(n) => <span class="scr__chip">Chip {n}</span>}</For></div>
-        </Scroller>
+      <Section title="Usage">
+        <Code code={`import { Scroller } from "design-system";
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+<Scroller label="Items" style={{ height: "160px" }}>…</Scroller>`} />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do give it a bounded height or width.</li>
-          <li>Don't nest scrollers in the same direction.</li>
-        </ul>
+      <Section title="Horizontal" description={<>Set <code>orientation="horizontal"</code> for rows that overflow sideways.</>}>
+        <Example align="stretch" class="scr__canvas" code={`<Scroller orientation="horizontal" label="Chips">
+  <div style={{ display: "flex", width: "max-content" }}>
+    <For each={items}>{(n) => <span>Chip {n}</span>}</For>
+  </div>
+</Scroller>`}>
+          <Scroller orientation="horizontal" label="Chips">
+            <div class="scr__chips"><For each={items}>{(n) => <span class="scr__chip">Chip {n}</span>}</For></div>
+          </Scroller>
+        </Example>
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Give it a bounded height or width."]}
+          dont={["Nest scrollers in the same direction."]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>Renders a focusable <code>region</code> so keyboard users can scroll with arrow keys.</li>
           <li>Provide <code>label</code> so the region is named.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

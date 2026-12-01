@@ -1,5 +1,6 @@
-import { createSignal, For } from "solid-js";
+import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import {
   Confirmation, ConfirmationTitle, ConfirmationRequest, ConfirmationAccepted,
   ConfirmationRejected, ConfirmationActions, ConfirmationAction, type ConfirmationState,
@@ -7,7 +8,7 @@ import {
 import { Button } from "../../../components/Button";
 import "./Confirmation.css";
 
-const props = [
+const props: PropRow[] = [
   ["Confirmation.state", '"approval-requested" | "approved" | "denied"', '"approval-requested"', "Which part of the confirmation is visible."],
   ["ConfirmationTitle", "div props", "-", "Heading describing the tool being run."],
   ["ConfirmationRequest", "div props", "-", "Content shown only while approval is requested."],
@@ -40,40 +41,59 @@ function Demo(p: { tool: string; path: string; initial?: ConfirmationState }) {
 
 export default function ConfirmationPage() {
   return (
-    <PageShell title="Confirmation" section="AI Elements">
-      <div class="cnf">
-        <p>Confirmation asks the user to approve or deny a tool call before the assistant runs it, then shows the outcome.</p>
-        <h2>Examples</h2>
-        <div class="cnf__stack">
-          <Demo tool="delete_file" path="/var/log/app.log" />
+    <PageShell title="Confirmation" section="AI Elements" description="Asks the user to approve or deny a tool call before the assistant runs it, then shows the outcome.">
+      <Example align="stretch" layout="column" minHeight={0} class="cnf__stack" code={`<Confirmation state={state()} aria-label="Approval for delete_file">
+  <ConfirmationTitle>delete_file</ConfirmationTitle>
+  <ConfirmationRequest>The assistant wants to run delete_file on /var/log/app.log. Allow this action?</ConfirmationRequest>
+  <ConfirmationAccepted>You approved this tool execution.</ConfirmationAccepted>
+  <ConfirmationRejected>You denied this tool execution.</ConfirmationRejected>
+  <ConfirmationActions>
+    <ConfirmationAction variant="secondary" onClick={() => setState("denied")}>Deny</ConfirmationAction>
+    <ConfirmationAction onClick={() => setState("approved")}>Approve</ConfirmationAction>
+  </ConfirmationActions>
+</Confirmation>`}>
+        <Demo tool="delete_file" path="/var/log/app.log" />
+      </Example>
+
+      <Section title="Usage">
+        <Code code={`import { Confirmation, ConfirmationTitle, ConfirmationRequest, ConfirmationActions, ConfirmationAction } from "design-system";
+
+<Confirmation state="approval-requested">
+  <ConfirmationTitle>delete_file</ConfirmationTitle>
+  <ConfirmationRequest>Allow this action?</ConfirmationRequest>
+  <ConfirmationActions>
+    <ConfirmationAction variant="secondary">Deny</ConfirmationAction>
+    <ConfirmationAction>Approve</ConfirmationAction>
+  </ConfirmationActions>
+</Confirmation>`} />
+      </Section>
+
+      <Section title="Outcomes" description={<>Set <code>state</code> to show the approved or denied result instead of the request.</>}>
+        <Example align="stretch" layout="column" class="cnf__stack" code={`<Confirmation state="approved">…</Confirmation>
+<Confirmation state="denied">…</Confirmation>`}>
           <Demo tool="send_email" path="team@example.com" initial="approved" />
           <Demo tool="drop_table" path="users" initial="denied" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Part</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it for side-effecting tools (writes, sends, deletes) before they execute.", "State exactly what will run and on what target."]}
+          dont={["Use it for read-only, low-risk tools; it adds friction."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it for side-effecting tools (writes, sends, deletes) before they execute.</li>
-          <li>Do state exactly what will run and on what target.</li>
-          <li>Don't use it for read-only, low-risk tools; it adds friction.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>The root has <code>role="group"</code>; give it an <code>aria-label</code>.</li>
           <li>Outcome messages use <code>role="status"</code> so the result is announced.</li>
           <li>Actions are real buttons, reachable by Tab and activated with Enter or Space.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

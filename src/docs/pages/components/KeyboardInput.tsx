@@ -1,48 +1,53 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { KeyboardInput } from "../../../components/KeyboardInput";
-import "./KeyboardInput.css";
 
-const props = [
+const props: PropRow[] = [
   ["keys", "string[]", "-", "Renders one keycap per key; overrides children."],
-  ["size", "\"sm\" | \"md\"", "\"md\"", "Keycap size."],
+  ["size", '"sm" | "md"', '"md"', "Keycap size."],
   ["class", "string", "-", "Extra class names."],
 ];
 
 export default function KeyboardInputPage() {
   return (
-    <PageShell title="KeyboardInput" section="Components">
-      <div class="kbd">
-        <p>KeyboardInput renders a key or shortcut as a keycap.</p>
-        <h2>Examples</h2>
-        <div class="kbd__row">
+    <PageShell title="KeyboardInput" section="Components" description="Renders a key or shortcut as a keycap.">
+      <Example code={`<KeyboardInput keys={["⌘", "K"]} />`}>
+        <KeyboardInput keys={["⌘", "K"]} />
+      </Example>
+
+      <Section title="Usage">
+        <Code code={`import { KeyboardInput } from "design-system";
+
+<KeyboardInput>Esc</KeyboardInput>`} />
+      </Section>
+
+      <Section title="Keys and sizes" description={<>Pass <code>keys</code> for a shortcut, or children for a single key.</>}>
+        <Example code={`<KeyboardInput>Esc</KeyboardInput>
+<KeyboardInput keys={["⌘", "K"]} />
+<KeyboardInput size="sm" keys={["Ctrl", "Shift", "P"]} />`}>
           <KeyboardInput>Esc</KeyboardInput>
           <KeyboardInput keys={["⌘", "K"]} />
           <KeyboardInput size="sm" keys={["Ctrl", "Shift", "P"]} />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Show platform-appropriate keys."]}
+          dont={["Use it for clickable buttons; it is not interactive."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do show platform-appropriate keys.</li>
-          <li>Don't use it for clickable buttons; it is not interactive.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Uses the semantic <code>kbd</code> element.</li>
           <li>Prefer words like "Command" in surrounding text when symbols may be unclear.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

@@ -1,7 +1,8 @@
 import { For, Show, createEffect, createMemo, createSignal, onSettled } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { href } from "../../router";
-import { Button, Card, CodeBlock, CollapseGroup, Select, Slider, Snippet, Tabs, Textarea, Toggle, KeyboardInput } from "../../../index";
+import { Button, Card, CollapseGroup, Select, Slider, Tabs, Textarea, Toggle, KeyboardInput } from "../../../index";
+import { Code, Section } from "../../kit";
 import { FONTS, GLYPH_GROUPS, WEIGHT_NAMES, familyStack, fontById, fontsourcePackage, googleFontsUrl, type FontFamily, type FontId, type FontSpec } from "./fonts";
 import "./fonts.css";
 
@@ -84,15 +85,15 @@ export function FontPage(props: { id: FontId }) {
           </div>
         </section>
 
-        <h2>About {active().name}</h2>
-        <p class="fp__lead">{font().tagline} {font().use}</p>
+        <Section title={`About ${active().name}`} id="about" description={`${font().tagline} ${font().use}`}>
         <div class="fp__stats">
           <For each={stats(active())}>{([label, value]) => (
             <div class="fp__stat"><strong style={{ "font-family": family() }}>{value}</strong><span>{label}</span></div>
           )}</For>
         </div>
+        </Section>
 
-        <h2>Families</h2>
+        <Section title="Families">
         <div class="fp__family">
           <For each={font().families}>{(f) => (
             <Card variant={f.name === active().name ? "default" : "muted"} interactive padding="none" class="fp__familyCard">
@@ -110,8 +111,9 @@ export function FontPage(props: { id: FontId }) {
           <p>All of them are open source under the SIL Open Font License 1.1. This design system is built with SolidJS and is not affiliated with any of these makers; it only shows their work.</p>
           <blockquote style={{ "font-family": family() }}>{active().note}</blockquote>
         </div>
+        </Section>
 
-        <h2>Glyph inspector</h2>
+        <Section title="Glyph inspector" description="Pick a glyph to see its metrics.">
         <div class="fp__inspector">
           <div class="fp__inspectorSide">
             <Tabs variant="secondary" size="sm" value={glyphView()} onChange={setGlyphView} aria-label="Inspector view"
@@ -136,8 +138,9 @@ export function FontPage(props: { id: FontId }) {
             )}</For>
           </div>
         </div>
+        </Section>
 
-        <h2>Playground</h2>
+        <Section title="Playground" description="Try your own text, size, weight and spacing.">
         <Card padding="lg">
           <div class="fp__controls">
             <Select size="sm" label="Family" value={active().name} options={familyOptions()} onChange={(v) => setChoice(v)} />
@@ -157,9 +160,10 @@ export function FontPage(props: { id: FontId }) {
           >{text() || " "}</div>
           <Textarea label="Preview text" rows={2} value={text()} onInput={(e) => setText(e.currentTarget.value)} />
         </Card>
+        </Section>
 
         <Show when={hasWeights()}>
-          <h2>Weights</h2>
+          <Section title="Weights">
           <div class="fp__weights">
             <For each={weights()}>{(value) => (
               <div class="fp__weightRow">
@@ -168,9 +172,10 @@ export function FontPage(props: { id: FontId }) {
               </div>
             )}</For>
           </div>
+          </Section>
         </Show>
 
-        <h2>Other categories</h2>
+        <Section title="Other categories">
         <div class="fp__family">
           <For each={FONTS.filter((f) => f.id !== props.id)}>{(f) => (
             <a href={href(f.path)} class="fp__familyLink">
@@ -182,16 +187,17 @@ export function FontPage(props: { id: FontId }) {
             </a>
           )}</For>
         </div>
+        </Section>
 
-        <h2 id="install">How to install</h2>
-        <p class="fp__lead">{active().name} by {active().by} is open source under the SIL Open Font License 1.1. Install it from npm through Fontsource.</p>
-        <Snippet text={`npm i ${fontsourcePackage(active())}`} />
-        <CodeBlock language="tsx" filename="src/index.tsx" code={importCode(font(), active())} />
+        <Section id="install" title="How to install" description={`${active().name} by ${active().by} is open source under the SIL Open Font License 1.1. Install it from npm through Fontsource.`}>
+        <Code lang="bash" code={`npm i ${fontsourcePackage(active())}`} />
+        <Code title="src/index.tsx" code={importCode(font(), active())} />
         <CollapseGroup type="single" items={[
           { value: "theme", title: "Use with the theme", content: <p>Set <code>{font().token}</code> to <code>{family()}</code> in your stylesheet, after the design system tokens.</p> },
-          { value: "google", title: "Use from Google Fonts", content: <><p>Skip npm and load {active().name} with a stylesheet link:</p><CodeBlock language="html" code={`<link rel="stylesheet" href="${googleFontsUrl([active()])}" />`} /></> },
+          { value: "google", title: "Use from Google Fonts", content: <><p>Skip npm and load {active().name} with a stylesheet link:</p><Code lang="text" code={`<link rel="stylesheet" href="${googleFontsUrl([active()])}" />`} /></> },
           { value: "files", title: "Download the files", content: <p>Get the font files from the <a href={`https://fonts.google.com/specimen/${active().name.replace(/ /g, "+")}`} target="_blank" rel="noreferrer">{active().name} page on Google Fonts</a>.</p> },
         ]} />
+        </Section>
         <p class="fp__hint">Tip: press <KeyboardInput>Tab</KeyboardInput> through the glyph grid, then <KeyboardInput>Enter</KeyboardInput> to inspect one.</p>
       </div>
     </PageShell>

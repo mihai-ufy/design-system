@@ -1,9 +1,9 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Label } from "../../../components/Label";
 import "./Label.css";
 
-const props = [
+const props: PropRow[] = [
   ["for", "string", "-", "Id of the control this label describes."],
   ["required", "boolean", "false", "Shows an asterisk (aria-hidden). Also set required on the control."],
   ["disabled", "boolean", "false", "Dims the label and shows a not-allowed cursor (data-disabled)."],
@@ -12,52 +12,54 @@ const props = [
 
 export default function LabelPage() {
   return (
-    <PageShell title="Label" section="Components">
-      <div class="lbl">
-        <p>Label is a native <code>&lt;label&gt;</code> that names a form control.</p>
+    <PageShell title="Label" section="Components" description={<>A native <code>&lt;label&gt;</code> that names a form control.</>}>
+      <Example layout="column" class="lbl__demo" code={`<Label for="email">Email</Label>
+<input id="email" type="text" placeholder="you@example.com" />`}>
+        <Label for="lbl-email">Email</Label>
+        <input id="lbl-email" type="text" placeholder="you@example.com" />
+      </Example>
 
-        <h2>Default</h2>
-        <div class="lbl__box">
-          <Label for="lbl-email">Email</Label>
-          <input id="lbl-email" type="text" placeholder="you@example.com" />
-        </div>
+      <Section title="Usage">
+        <Code code={`import { Label } from "design-system";
 
-        <h2>Required</h2>
-        <div class="lbl__box">
+<Label for="name">Name</Label>
+<input id="name" />`} />
+      </Section>
+
+      <Section title="Required" description={<>Shows an asterisk; also set <code>required</code> on the control.</>}>
+        <Example layout="column" class="lbl__demo" code={`<Label for="name" required>Full name</Label>
+<input id="name" type="text" required />`}>
           <Label for="lbl-name" required>Full name</Label>
           <input id="lbl-name" type="text" required />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Disabled (peer)</h2>
-        <div class="lbl__box">
+      <Section title="Disabled" description="The label dims when the control right after it is disabled.">
+        <Example layout="column" class="lbl__demo" code={`<Label for="off">Disabled field</Label>
+<input id="off" type="text" disabled value="Cannot edit" />`}>
           <Label for="lbl-off">Disabled field</Label>
           <input id="lbl-off" type="text" disabled value="Cannot edit" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={[<>Pair every input with a label via <code>for</code> and the input id.</>, "Place the label immediately before the control so peer-disabled styling applies."]}
+          dont={["Use a label as a heading or for non-form text."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do pair every input with a label via <code>for</code> and the input id.</li>
-          <li>Do place the label immediately before the control so peer-disabled styling applies.</li>
-          <li>Don't use a label as a heading or for non-form text.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Native <code>for</code> association gives the control an accessible name and makes the label click-focus it.</li>
           <li>The required asterisk is <code>aria-hidden</code>; set <code>required</code> on the control so it is announced.</li>
           <li>Disabled styling is visual only; disable the control itself.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

@@ -1,11 +1,11 @@
-import { createSignal, For } from "solid-js";
+import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Combobox } from "../../../components/Combobox";
-import "./Combobox.css";
 
 const fruits = ["Apple", "Banana", "Cherry", "Grape", "Mango", "Orange", "Peach"].map((f) => ({ value: f.toLowerCase(), label: f }));
 
-const props = [
+const props: PropRow[] = [
   ["options", "ComboboxOption[]", "required", "Items with value, label and optional disabled."],
   ["label", "string", "required", "Visible label and accessible name."],
   ["value / defaultValue", "string | null", "null", "Controlled / initial selection."],
@@ -16,49 +16,63 @@ const props = [
   ["onChange", "(value: string | null) => void", "-", "Called when an option is chosen."],
 ];
 
+const optionsSnippet = `const fruits = [
+  { value: "apple", label: "Apple" },
+  { value: "banana", label: "Banana" },
+  …
+];`;
+
 export default function ComboboxPage() {
   const [v, setV] = createSignal<string | null>(null);
   return (
-    <PageShell title="Combobox" section="Components">
-      <div class="cmp">
-        <p>Combobox is a Select you can type into. Use it when the list is long enough that filtering beats scrolling.</p>
+    <PageShell title="Combobox" section="Components" description="A Select you can type into; use it when the list is long enough that filtering beats scrolling.">
+      <Example minHeight={340} align="stretch" code={`const [v, setV] = createSignal<string | null>(null);
 
-        <h2>Default</h2>
-        <div class="cmp__row">
-          <Combobox label="Fruit" placeholder="Search fruit..." options={fruits} value={v()} onChange={setV} hint={`Selected: ${v() ?? "none"}`} />
-        </div>
+<Combobox
+  label="Fruit"
+  placeholder="Search fruit..."
+  options={fruits}
+  value={v()}
+  onChange={setV}
+  hint={\`Selected: \${v() ?? "none"}\`}
+/>`}>
+        <Combobox label="Fruit" placeholder="Search fruit..." options={fruits} value={v()} onChange={setV} hint={`Selected: ${v() ?? "none"}`} />
+      </Example>
 
-        <h2>Error and disabled</h2>
-        <div class="cmp__row">
+      <Section title="Usage">
+        <Code code={`import { Combobox } from "design-system";
+
+${optionsSnippet}
+
+<Combobox label="Fruit" options={fruits} onChange={(value) => …} />`} />
+      </Section>
+
+      <Section title="Error and disabled" description={<>Use <code>error</code> to mark the field invalid and <code>disabled</code> to lock it.</>}>
+        <Example minHeight={160} code={`<Combobox label="Required" options={fruits} error="Pick a fruit." />
+<Combobox label="Locked" options={fruits} disabled defaultValue="mango" />`}>
           <Combobox label="Required" options={fruits} error="Pick a fruit." />
           <Combobox label="Locked" options={fruits} disabled defaultValue="mango" />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it for lists of roughly ten or more items.", "Show a clear empty state (\"No results\" is built in)."]}
+          dont={["Allow free text here; the value must be one of the options.", "Use it for short lists; use Select or Radio."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it for lists of roughly ten or more items.</li>
-          <li>Do show a clear empty state ("No results" is built in).</li>
-          <li>Don't allow free text here; the value must be one of the options.</li>
-          <li>Don't use it for short lists; use Select or Radio.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Follows the ARIA 1.2 combobox pattern: <code>role="combobox"</code>, <code>aria-expanded</code>, <code>aria-activedescendant</code> and a <code>listbox</code>.</li>
           <li>Arrow keys move, Enter selects, Escape closes; focus stays in the input.</li>
           <li>Selected options are marked with <code>aria-selected</code>.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

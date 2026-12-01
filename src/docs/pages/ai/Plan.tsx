@@ -1,10 +1,11 @@
-import { createSignal, For } from "solid-js";
+import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Button } from "../../../components/Button";
 import { Plan, type PlanStep } from "../../../components/ai/Plan";
 import "./Plan.css";
 
-const props = [
+const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Plan heading."],
   ["description", "JSX.Element", "-", "Short summary under the title."],
   ["steps", "PlanStep[]", "-", "Ordered steps: { id, title, detail?, status } where status is pending, active, done, error or skipped."],
@@ -35,10 +36,17 @@ export default function PlanPage() {
   const reset = () => { setApproved(false); setSteps(initial); };
 
   return (
-    <PageShell title="Plan" section="AI Elements">
-      <div class="plp">
-        <p>Plan shows an agent's intended steps and its progress through them. It collapses, expands step details, and can let the user check steps off.</p>
-        <h2>Interactive</h2>
+    <PageShell title="Plan" section="AI Elements" description="Shows an agent's intended steps and its progress through them; it collapses, expands step details and can let the user check steps off.">
+      <Example align="stretch" padding="sm" minHeight={0} code={`<Plan
+  title="Harden authentication"
+  description="Replace localStorage tokens with secure cookies and add CSRF protection."
+  steps={steps()}
+  onStepToggle={toggle}
+  actions={<>
+    <Button size="sm" variant="ghost" onClick={reset}>Reset</Button>
+    <Button size="sm" onClick={approve}>Approve plan</Button>
+  </>}
+/>`}>
         <div class="plp__stage">
           <Plan
             title="Harden authentication"
@@ -51,40 +59,57 @@ export default function PlanPage() {
             </>}
           />
         </div>
+      </Example>
 
-        <h2>Read-only, streaming</h2>
-        <div class="plp__stage">
-          <Plan streaming title="Drafting plan" steps={[
-            { id: "1", status: "done", title: "Read the repository" },
-            { id: "2", status: "error", title: "Run the type checker", detail: "tsc exited with 3 errors." },
-          ]} />
-        </div>
+      <Section title="Usage">
+        <Code code={`import { Plan } from "design-system";
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+<Plan
+  title="Harden authentication"
+  steps={[
+    { id: "a", status: "done", title: "Audit the existing auth flow" },
+    { id: "b", status: "active", title: "Move tokens to httpOnly cookies", detail: "…" },
+  ]}
+/>`} />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do show a plan before the agent starts long or destructive work, with Approve and Reject actions.</li>
-          <li>Do keep step titles short and put the explanation in <code>detail</code>.</li>
-          <li>Don't make steps checkable when the agent owns their status.</li>
-        </ul>
+      <Section title="Read-only, streaming" description={<>Omit <code>onStepToggle</code> for a read-only plan; <code>streaming</code> shows a spinner while drafting.</>}>
+        <Example align="stretch" padding="sm" minHeight={0} code={`<Plan
+  streaming
+  title="Drafting plan"
+  steps={[
+    { id: "1", status: "done", title: "Read the repository" },
+    { id: "2", status: "error", title: "Run the type checker", detail: "tsc exited with 3 errors." },
+  ]}
+/>`}>
+          <div class="plp__stage">
+            <Plan streaming title="Drafting plan" steps={[
+              { id: "1", status: "done", title: "Read the repository" },
+              { id: "2", status: "error", title: "Run the type checker", detail: "tsc exited with 3 errors." },
+            ]} />
+          </div>
+        </Example>
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Show a plan before the agent starts long or destructive work, with Approve and Reject actions.", <>Keep step titles short and put the explanation in <code>detail</code>.</>]}
+          dont={["Make steps checkable when the agent owns their status."]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>Steps are an ordered list; the active step carries <code>aria-current="step"</code> and each step's status is announced as text.</li>
           <li>Checkable steps are toggle buttons with <code>aria-pressed</code>.</li>
           <li>The plan and step details use disclosure buttons that work with Enter and Space.</li>
           <li>Progress is exposed as a labelled <code>progressbar</code>.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

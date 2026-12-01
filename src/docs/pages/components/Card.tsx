@@ -1,10 +1,11 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Card } from "../../../components/Card";
 import { Button } from "../../../components/Button";
 import "./Card.css";
 
-const props = [
+const props: PropRow[] = [
   ["title", "string", "-", "Optional heading rendered at the top."],
   ["variant", '"default" | "muted" | "flat"', '"default"', "Surface treatment. Muted uses the page background; flat removes the shadow."],
   ["padding", '"none" | "sm" | "md" | "lg"', '"md"', "Inner padding. Use none for edge-to-edge media."],
@@ -16,68 +17,81 @@ const props = [
 
 export default function CardPage() {
   return (
-    <PageShell title="Card" section="Components">
-      <div class="cardp">
-        <p>Cards group related content and actions into a single contained surface.</p>
-
-        <h2>Default</h2>
+    <PageShell title="Card" section="Components" description="Groups related content and actions into a single contained surface.">
+      <Example class="cardp__demo" code={`<Card title="Project settings">
+  Manage the name, domain and environment of this project.
+</Card>`}>
         <Card title="Project settings">Manage the name, domain and environment of this project.</Card>
+      </Example>
 
-        <h2>Variants</h2>
-        <div class="cardp__row">
+      <Section title="Usage">
+        <Code code={`import { Card } from "design-system";
+
+<Card title="Deployment" footer={<Button size="sm">Redeploy</Button>}>
+  Production is live and healthy.
+</Card>`} />
+      </Section>
+
+      <Section title="Variants" description="Default, muted (page background) and flat (no shadow).">
+        <Example class="cardp__row" code={`<Card variant="default" title="default">…</Card>
+<Card variant="muted" title="muted">…</Card>
+<Card variant="flat" title="flat">…</Card>`}>
           <For each={["default", "muted", "flat"] as const}>{(v) => (
             <Card variant={v} title={v}><p>A {v} card.</p></Card>
           )}</For>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Padding</h2>
-        <div class="cardp__row">
+      <Section title="Padding" description={<>Use <code>none</code> for edge-to-edge media.</>}>
+        <Example class="cardp__row" code={`<Card padding="none">…</Card>
+<Card padding="sm">…</Card>
+<Card padding="md">…</Card>
+<Card padding="lg">…</Card>`}>
           <For each={["none", "sm", "md", "lg"] as const}>{(p) => (
             <Card padding={p}><p>{p === "none" ? "No padding" : `Padding ${p}`}</p></Card>
           )}</For>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>With footer</h2>
-        <Card title="Deployment" footer={<><span>Updated 2 minutes ago</span><Button size="sm">Redeploy</Button></>}>
-          Production is live and healthy.
-        </Card>
+      <Section title="With footer" description="Put actions in the footer, separated by a divider.">
+        <Example class="cardp__demo" code={`<Card
+  title="Deployment"
+  footer={<><span>Updated 2 minutes ago</span><Button size="sm">Redeploy</Button></>}
+>
+  Production is live and healthy.
+</Card>`}>
+          <Card title="Deployment" footer={<><span>Updated 2 minutes ago</span><Button size="sm">Redeploy</Button></>}>
+            Production is live and healthy.
+          </Card>
+        </Example>
+      </Section>
 
-        <h2>Interactive</h2>
-        <div class="cardp__row">
+      <Section title="Interactive" description="Adds hover elevation and a focus ring.">
+        <Example class="cardp__demo" code={`<Card interactive tabindex={0} title="Open dashboard">
+  Hover or focus to see elevation.
+</Card>`}>
           <Card interactive tabindex={0} title="Open dashboard"><p>Hover or focus to see elevation.</p></Card>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(r) => (
-              <tr><td><code>{r[0]}</code></td><td><code>{r[1]}</code></td><td><code>{r[2]}</code></td><td>{r[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Keep one subject per card.", "Place actions in the footer.", "Make the entire card interactive only when it has a single destination."]}
+          dont={["Nest cards inside cards.", "Put several unrelated primary actions in one card.", "Use a card when plain layout spacing would do."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <div class="cardp__dd">
-          <div class="cardp__do"><strong>Do</strong><ul>
-            <li>Keep one subject per card.</li>
-            <li>Place actions in the footer.</li>
-            <li>Make the entire card interactive only when it has a single destination.</li>
-          </ul></div>
-          <div class="cardp__dont"><strong>Don't</strong><ul>
-            <li>Nest cards inside cards.</li>
-            <li>Put several unrelated primary actions in one card.</li>
-            <li>Use a card when plain layout spacing would do.</li>
-          </ul></div>
-        </div>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>The card renders a <code>section</code>; the title is an <code>h3</code>, so keep heading levels in order.</li>
           <li>An interactive card should contain a real link or button, or be given a role and <code>tabindex</code> with key handling.</li>
           <li>Focus is shown with a visible ring using the focus token in light and dark themes.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

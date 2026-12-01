@@ -1,10 +1,9 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Book } from "../../../components/Book";
-import "./Book.css";
 
-const props = [
-  ["title", "string", "-", "Cover title (required)."],
+const props: PropRow[] = [
+  ["title", "string", "required", "Cover title."],
   ["subtitle", "string", "-", "Secondary line under the title."],
   ["color", "string", "var(--ds-primary)", "Any CSS color for the cover."],
   ["width", "number", "180", "Cover width in px; height follows a 3:4 ratio."],
@@ -14,38 +13,40 @@ const props = [
 
 export default function BookPage() {
   return (
-    <PageShell title="Book" section="Components">
-      <div class="bk">
-        <p>Book displays a titled cover for guides, docs or publications.</p>
-        <h2>Examples</h2>
-        <div class="bk__row">
-          <Book title="Design Systems" subtitle="A practical guide" />
+    <PageShell title="Book" section="Components" description="A titled cover for guides, docs or publications.">
+      <Example code={`<Book title="Design Systems" subtitle="A practical guide" />`}>
+        <Book title="Design Systems" subtitle="A practical guide" />
+      </Example>
+
+      <Section title="Usage">
+        <Code code={`import { Book } from "design-system";
+
+<Book title="Tokens" subtitle="Color and space" color="#0a7a5a" width={140} />`} />
+      </Section>
+
+      <Section title="Color and size" description={<>Set <code>color</code> for the cover and <code>width</code> to scale it.</>}>
+        <Example code={`<Book title="Tokens" subtitle="Color and space" color="#0a7a5a" width={140} />`}>
           <Book title="Tokens" subtitle="Color and space" color="#0a7a5a" width={140} />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it to represent a guide or publication visually.", "Keep titles short so they fit the cover."]}
+          dont={["Use it as a button; wrap it in a link if it navigates."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it to represent a guide or publication visually.</li>
-          <li>Do keep titles short so they fit the cover.</li>
-          <li>Don't use it as a button; wrap it in a link if it navigates.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Renders with <code>role="img"</code> and an <code>aria-label</code> combining title and subtitle.</li>
           <li>Cover text is hidden from assistive tech to avoid double announcement; ensure white text contrasts with the chosen color.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

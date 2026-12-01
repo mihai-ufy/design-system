@@ -1,5 +1,6 @@
 import { For, createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "../../../components/Table";
 import { TablePagination } from "../../../components/TablePagination";
 import "./Table.css";
@@ -10,7 +11,7 @@ const users = Array.from({ length: 57 }, (_, i) => ({
   role: ["Owner", "Admin", "Member", "Member", "Viewer"][i % 5],
 }));
 
-const props = [
+const props: PropRow[] = [
   ["count", "number", "-", "Total number of rows across all pages."],
   ["page / defaultPage", "number", "1", "Current page, 1-based (controlled / initial)."],
   ["onPageChange", "(page: number) => void", "-", "Called when the page changes."],
@@ -26,14 +27,13 @@ export default function TablePaginationPage() {
   const [size, setSize] = createSignal(10);
   const rows = () => users.slice((page() - 1) * size(), page() * size());
   return (
-    <PageShell title="Table pagination" section="Components">
-      <div class="tbl">
-        <p>
-          TablePagination is the footer for a paged table: a rows-per-page select, "Page X of Y" and first/previous/next/last buttons.
-          It only tracks the page and page size, so it works the same for client-side slices and server-side pages.
-        </p>
+    <PageShell title="Table pagination" section="Components" description="The footer for a paged table: rows per page, current page and first/previous/next/last buttons.">
+      <Example align="stretch" padding="sm" code={`const [page, setPage] = createSignal(1);
+const [size, setSize] = createSignal(10);
 
-        <h2>With a table</h2>
+<Table aria-label="Users" size="sm">…</Table>
+<TablePagination count={users.length} page={page()} onPageChange={setPage}
+  pageSize={size()} onPageSizeChange={setSize} />`}>
         <div class="tbl__stack">
           <Table aria-label="Users" size="sm">
             <TableHead>
@@ -55,38 +55,47 @@ export default function TablePaginationPage() {
           </Table>
           <TablePagination count={users.length} page={page()} onPageChange={setPage} pageSize={size()} onPageSizeChange={setSize} />
         </div>
+      </Example>
 
-        <h2>Custom summary</h2>
-        <TablePagination count={120} defaultPageSize={20}>3 of 120 row(s) selected.</TablePagination>
+      <Section title="Usage" description="It only tracks the page and page size, so it works the same for client-side slices and server-side pages.">
+        <Code code={`import { TablePagination } from "design-system";
 
-        <h2>Without rows-per-page</h2>
-        <TablePagination count={48} defaultPageSize={8} defaultPage={3} pageSizeOptions={[]} />
+<TablePagination count={120} defaultPageSize={20} />`} />
+      </Section>
 
-        <h2>Props</h2>
-        <table class="tbl__props">
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Custom summary" description="Children replace the default start-side summary.">
+        <Example align="stretch" code={`<TablePagination count={120} defaultPageSize={20}>
+  3 of 120 row(s) selected.
+</TablePagination>`}>
+          <TablePagination count={120} defaultPageSize={20}>3 of 120 row(s) selected.</TablePagination>
+        </Example>
+      </Section>
 
-        <h2>Usage</h2>
-        <div class="tbl__dd">
-          <div><strong class="tbl__do">Do</strong><p>Place it directly below the table and keep the page in state you own, so filters can reset it to 1.</p></div>
-          <div><strong class="tbl__dont">Don't</strong><p>Use it for article or search-result paging where page numbers matter; use Pagination.</p></div>
-        </div>
-        <p>For sorting, filtering and selection built in, use <a href="#/components/data-table">DataTable</a> with <code>pageSizeOptions</code>.</p>
+      <Section title="Without rows-per-page" description="Pass an empty pageSizeOptions to hide the select.">
+        <Example align="stretch" code={`<TablePagination count={48} defaultPageSize={8} defaultPage={3} pageSizeOptions={[]} />`}>
+          <TablePagination count={48} defaultPageSize={8} defaultPage={3} pageSizeOptions={[]} />
+        </Example>
+      </Section>
 
-        <h2>Accessibility</h2>
+      <Section title="Guidelines" description={<>For sorting, filtering and selection built in, use <a href="#/components/data-table">DataTable</a> with <code>pageSizeOptions</code>.</>}>
+        <DoDont
+          do={["Place it directly below the table and keep the page in state you own, so filters can reset it to 1."]}
+          dont={["Use it for article or search-result paging where page numbers matter; use Pagination."]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>The buttons sit in a <code>nav</code> labelled "Pagination" and are named "First page", "Previous page", "Next page" and "Last page"; they are disabled at the ends.</li>
           <li>The select has a visible "Rows per page" label.</li>
           <li>The summary is an <code>aria-live</code> region, so changes in the visible range are announced.</li>
           <li>Below 640px wide the first/last buttons are hidden to save room; previous/next remain.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

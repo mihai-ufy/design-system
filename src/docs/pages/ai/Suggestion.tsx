@@ -1,5 +1,6 @@
 import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Suggestions, Suggestion } from "../../../components/ai/Suggestion";
 import "./Suggestion.css";
 
@@ -13,7 +14,7 @@ const sample = [
   "What is the difference between SQL and NoSQL?",
 ];
 
-const props = [
+const props: PropRow[] = [
   ["Suggestions › label", "string", '"Suggestions"', "Accessible name of the group."],
   ["Suggestion › suggestion", "string", "-", "Prompt text; shown as the label when no children are given."],
   ["Suggestion › onSuggestionClick", "(s: string) => void", "-", "Called with the prompt on click."],
@@ -25,25 +26,51 @@ const props = [
 export default function SuggestionPage() {
   const [sent, setSent] = createSignal<string[]>([]);
   return (
-    <PageShell title="Suggestion" section="AI Elements">
-      <div class="sgd">
-        <p>Suggestion is a short prompt the user can send with one click. Group several in Suggestions for a scrollable row.</p>
-        <h2>Example</h2>
-        <div class="sgd__box">
-          <div class="sgd__log" aria-live="polite">
-            <Show when={sent().length} fallback={<span class="sgd__empty">Click a suggestion to send it.</span>}>
-              <For each={sent()}>{(m) => <div class="sgd__msg">{m}</div>}</For>
-            </Show>
-          </div>
-          <Suggestions>
-            <For each={sample}>{(s) => (
-              <Suggestion suggestion={s} onSuggestionClick={(t) => setSent((l) => [...l, t])} />
-            )}</For>
-          </Suggestions>
+    <PageShell
+      title="Suggestion"
+      section="AI Elements"
+      description="A short prompt the user can send with one click. Group several in Suggestions for a scrollable row."
+    >
+      <Example
+        layout="column"
+        align="stretch"
+        class="sgd__demo"
+        code={`<Suggestions>
+  <For each={prompts}>{(s) => (
+    <Suggestion suggestion={s} onSuggestionClick={send} />
+  )}</For>
+</Suggestions>`}
+      >
+        <div class="sgd__log" aria-live="polite">
+          <Show when={sent().length} fallback={<span class="sgd__empty">Click a suggestion to send it.</span>}>
+            <For each={sent()}>{(m) => <div class="sgd__msg">{m}</div>}</For>
+          </Show>
         </div>
+        <Suggestions>
+          <For each={sample}>{(s) => (
+            <Suggestion suggestion={s} onSuggestionClick={(t) => setSent((l) => [...l, t])} />
+          )}</For>
+        </Suggestions>
+      </Example>
 
-        <h2>Variants</h2>
-        <div class="sgd__box">
+      <Section title="Usage">
+        <Code code={`import { SuggestionList } from "design-system";
+
+<SuggestionList items={["Explain quantum computing", "How does machine learning work?"]} onSelect={send} />`} />
+      </Section>
+
+      <Section title="Variants" description="Choose the style and size per suggestion; disabled ones are skipped by the click handler.">
+        <Example
+          align="stretch"
+          class="sgd__demo"
+          code={`<Suggestions label="Variants">
+  <Suggestion suggestion="Secondary" />
+  <Suggestion suggestion="Primary" variant="primary" />
+  <Suggestion suggestion="Ghost" variant="ghost" />
+  <Suggestion suggestion="Medium" size="md" />
+  <Suggestion suggestion="Disabled" disabled />
+</Suggestions>`}
+        >
           <Suggestions label="Variants">
             <Suggestion suggestion="Secondary" />
             <Suggestion suggestion="Primary" variant="primary" />
@@ -51,32 +78,30 @@ export default function SuggestionPage() {
             <Suggestion suggestion="Medium" size="md" />
             <Suggestion suggestion="Disabled" disabled />
           </Suggestions>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={[
+            "Keep suggestions short and actionable, ideally under ten words.",
+            "Place them above the prompt input or under an empty conversation.",
+          ]}
+          dont={["Show more than a handful at once; the row scrolls horizontally."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do keep suggestions short and actionable, ideally under ten words.</li>
-          <li>Do place them above the prompt input or under an empty conversation.</li>
-          <li>Don't show more than a handful at once; the row scrolls horizontally.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>The row is a labelled <code>group</code> of native buttons.</li>
           <li>Left/Right arrows, Home and End move focus between suggestions; Enter or Space sends.</li>
           <li>Focus rings use the design system focus token.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

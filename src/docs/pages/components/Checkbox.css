@@ -1,7 +1,0 @@
-.cbx p { color: var(--ds-text-muted); line-height: 1.6; }
-.cbx h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
-.cbx__row { display: flex; gap: var(--ds-space-6); align-items: flex-start; flex-wrap: wrap; padding: var(--ds-space-4); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
-.cbx__col { display: flex; flex-direction: column; gap: var(--ds-space-2); }
-.cbx table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.cbx th, .cbx td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; }
-.cbx ul { color: var(--ds-text-muted); line-height: 1.7; }

@@ -1,10 +1,4 @@
-.navm p { color: var(--ds-text-muted); line-height: 1.6; }
-.navm h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
-.navm__box { padding: var(--ds-space-4); min-height: 180px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .navm__links { display: grid; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; }
 .navm__links a { color: var(--ds-text); text-decoration: none; }
 .navm__links a:hover { text-decoration: underline; }
-.navm table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.navm th, .navm td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
-.navm ul { color: var(--ds-text-muted); line-height: 1.7; }
 @media (max-width: 480px) { .navm .ds-navigation-menu { max-width: 100%; } .navm .ds-navigation-menu__list { flex-wrap: wrap; } }

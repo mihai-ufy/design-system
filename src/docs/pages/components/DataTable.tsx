@@ -1,7 +1,7 @@
-import { For, createSignal } from "solid-js";
+import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { DataTable, type DataTableColumn } from "../../../components/DataTable";
-import "./DataTable.css";
 
 type Payment = { id: string; email: string; status: string; amount: number };
 const data: Payment[] = [
@@ -24,7 +24,7 @@ const many: Payment[] = Array.from({ length: 42 }, (_, i) => ({
   id: `m${i + 1}`, email: `user${String(i + 1).padStart(2, "0")}@example.com`, status: statuses[i % statuses.length], amount: ((i * 173) % 900) + 20,
 }));
 
-const props = [
+const props: PropRow[] = [
   ["columns", "DataTableColumn<T>[]", "-", "Column definitions: id, header, accessor, cell, sortable, align."],
   ["data", "T[]", "-", "Row objects."],
   ["getRowId", "(row, index) => string", "index", "Stable row id used for selection."],
@@ -47,52 +47,75 @@ const props = [
 export default function DataTablePage() {
   const [sel, setSel] = createSignal<string[]>([]);
   return (
-    <PageShell title="DataTable" section="Components">
-      <div class="dt">
-        <p>DataTable adds sorting, filtering, row selection and pagination on top of Table.</p>
+    <PageShell title="DataTable" section="Components" description="Adds sorting, filtering, row selection and pagination on top of Table.">
+      <Example align="stretch" padding="sm" code={`<DataTable aria-label="Payments" columns={columns} data={data} />`}>
+        <DataTable aria-label="Payments" columns={columns} data={data} />
+      </Example>
 
-        <h2>Basic with sorting</h2>
-        <div class="dt__box"><DataTable aria-label="Payments" columns={columns} data={data} /></div>
+      <Section title="Usage">
+        <Code code={`import { DataTable, type DataTableColumn } from "design-system";
 
-        <h2>Filter, selection and pagination</h2>
-        <div class="dt__box">
+const columns: DataTableColumn<Payment>[] = [
+  { id: "email", header: "Email", sortable: true },
+  { id: "amount", header: "Amount", sortable: true, align: "end", cell: (r) => \`$\${r.amount}\` },
+];
+
+<DataTable aria-label="Payments" columns={columns} data={payments} />`} />
+      </Section>
+
+      <Section title="Filter, selection and pagination" description={<>Combine <code>filterable</code>, <code>selectable</code> and <code>pageSize</code>.</>}>
+        <Example align="stretch" padding="sm" layout="column" code={`<DataTable
+  aria-label="Payments"
+  columns={columns}
+  data={data}
+  getRowId={(r) => r.id}
+  selectable
+  filterable
+  filterPlaceholder="Filter emails..."
+  filterColumn="email"
+  pageSize={4}
+  onSelectionChange={setSel}
+/>`}>
           <DataTable aria-label="Payments" columns={columns} data={data} getRowId={(r) => r.id} selectable filterable
             filterPlaceholder="Filter emails..." filterColumn="email" pageSize={4} onSelectionChange={setSel} />
           <p>Selected ids: {sel().join(", ") || "none"}</p>
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Rows per page</h2>
-        <p>Set <code>pageSizeOptions</code> for a footer with a rows-per-page select, the current page and first/previous/next/last buttons.</p>
-        <div class="dt__box">
+      <Section title="Rows per page" description={<>Set <code>pageSizeOptions</code> for a footer with a rows-per-page select, the current page and first/previous/next/last buttons.</>}>
+        <Example align="stretch" padding="sm" code={`<DataTable
+  aria-label="Payments"
+  columns={columns}
+  data={many}
+  getRowId={(r) => r.id}
+  selectable
+  filterable
+  filterColumn="email"
+  pageSizeOptions={[5, 10, 20]}
+/>`}>
           <DataTable aria-label="Payments" columns={columns} data={many} getRowId={(r) => r.id} selectable filterable
             filterPlaceholder="Filter emails..." filterColumn="email" pageSizeOptions={[5, 10, 20]} />
-        </div>
+        </Example>
+      </Section>
 
-        <h2>Props</h2>
-        <table class="dt__props">
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it for tabular data users need to scan, sort, search or act on in bulk.", <>Provide <code>getRowId</code> when data can reorder or change.</>]}
+          dont={["Use it for tiny static tables; use Table.", "Load huge datasets client-side; paginate on the server instead."]}
+        />
+      </Section>
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it for tabular data users need to scan, sort, search or act on in bulk.</li>
-          <li>Do provide <code>getRowId</code> when data can reorder or change.</li>
-          <li>Don't use it for tiny static tables; use Table.</li>
-          <li>Don't load huge datasets client-side; paginate on the server instead.</li>
-        </ul>
-
-        <h2>Accessibility</h2>
+      <Section title="Accessibility">
         <ul>
           <li>Sortable headers are buttons with <code>aria-sort</code> on the column header.</li>
           <li>Checkboxes are labelled "Select all rows" / "Select row"; select-all is indeterminate on partial selection; selected rows set <code>aria-selected</code>.</li>
           <li>The row count and selection summary is an <code>aria-live</code> region; pagination is a labelled nav.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }

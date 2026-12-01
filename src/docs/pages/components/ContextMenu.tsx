@@ -1,9 +1,8 @@
-import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { ContextMenu } from "../../../components/ContextMenu";
-import "./ContextMenu.css";
 
-const props = [
+const props: PropRow[] = [
   ["children", "JSX.Element", "-", "The trigger area that responds to right-click."],
   ["items", "MenuEntry[]", "-", "Items, separators and groups; same shape as Menu."],
   ["disabled", "boolean", "false", "Lets the native browser menu show instead."],
@@ -21,38 +20,43 @@ const items = [
 
 export default function ContextMenuPage() {
   return (
-    <PageShell title="Context menu" section="Components">
-      <div class="ctxm">
-        <p>Context menu shows a list of actions when the user right-clicks (or long-presses) an area. It shares its entries and styling with Menu.</p>
-
-        <h2>Example</h2>
+    <PageShell title="Context menu" section="Components" description="A list of actions shown when the user right-clicks (or long-presses) an area; it shares its entries and styling with Menu.">
+      <Example minHeight={320} code={`<ContextMenu items={items}>Right click here</ContextMenu>`}>
         <ContextMenu items={items}>Right click here</ContextMenu>
+      </Example>
 
-        <h2>Props</h2>
-        <table>
-          <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
-          <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td><code>{p[2]}</code></td><td>{p[3]}</td></tr>
-            )}</For>
-          </tbody>
-        </table>
+      <Section title="Usage">
+        <Code code={`import { ContextMenu } from "design-system";
 
-        <h2>Usage</h2>
-        <ul>
-          <li>Do use it for secondary shortcuts on rows, cards or canvases.</li>
-          <li>Do keep every action reachable another way, for example a Menu button.</li>
-          <li>Don't hide primary or destructive-only actions behind right-click.</li>
-        </ul>
+const items = [
+  { label: "Back", shortcut: "Alt+Left" },
+  { type: "separator" },
+  { type: "group", label: "Page", items: [{ label: "Print", disabled: true }] },
+  { label: "Delete", danger: true },
+];
 
-        <h2>Accessibility</h2>
+<ContextMenu items={items}>Right click here</ContextMenu>`} />
+      </Section>
+
+      <Section title="Guidelines">
+        <DoDont
+          do={["Use it for secondary shortcuts on rows, cards or canvases.", "Keep every action reachable another way, e.g. a Menu button."]}
+          dont={["Hide primary or destructive-only actions behind right-click."]}
+        />
+      </Section>
+
+      <Section title="Accessibility">
         <ul>
           <li>The menu uses <code>role="menu"</code> with <code>menuitem</code> children.</li>
           <li>Arrow keys move focus, Enter or Space selects, Escape closes and restores focus.</li>
           <li>Disabled items are skipped by keyboard navigation.</li>
           <li>Keyboard users cannot right-click; provide an equivalent such as a Menu trigger.</li>
         </ul>
-      </div>
+      </Section>
+
+      <Section title="API reference">
+        <PropsTable rows={props} />
+      </Section>
     </PageShell>
   );
 }
