@@ -27,8 +27,8 @@ export default function App06() {
               <For each={notes}>{(n) => (
                 <li style={{ display: "flex", gap: "var(--ds-space-2)", "align-items": "center" }}>
                   <Avatar name={n.who} size="sm" />
-                  <span style={{ flex: 1, "font-size": "var(--ds-text-sm)" }}><strong>{n.who}</strong> {n.what}</span>
-                  <span style={{ color: "var(--ds-text-muted)", "font-size": "var(--ds-text-xs)" }}>{n.when}</span>
+                  <Text as="span" size="sm" style={{ flex: 1 }}><strong>{n.who}</strong> {n.what}</Text>
+                  <Text as="span" size="xs" color="muted">{n.when}</Text>
                 </li>
               )}</For>
             </ul>

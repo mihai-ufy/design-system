@@ -1,5 +1,5 @@
 import { createSignal, Show } from "solid-js";
-import { Button, Card, Note, TextField } from "../../../../index";
+import { Button, Card, Note, Text, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Forgot password", category: "Authentication", description: "Request a reset link, then show a confirmation state.", height: 440 };
@@ -17,7 +17,7 @@ export default function Auth03() {
           </div>
         }>
           <form style={{ display: "grid", gap: "var(--ds-space-4)" }} onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-            <p style={{ margin: 0, color: "var(--ds-text-muted)" }}>Enter the email linked to your account and we will send you a reset link.</p>
+            <Text color="muted">Enter the email linked to your account and we will send you a reset link.</Text>
             <TextField label="Email" type="email" required placeholder="you@example.com" autocomplete="email" value={email()} onInput={(e) => setEmail(e.currentTarget.value)} />
             <Button type="submit">Send reset link</Button>
             <a href="#/blocks" style={{ color: "var(--ds-primary)", "text-align": "center" }}>Back to sign in</a>

@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Card, Icon, Separator, Tabs, TextField } from "../../../../index";
+import { Button, Card, Icon, Separator, Tabs, Text, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Magic link or passkey", category: "Authentication", description: "Passwordless sign-in with email link or device passkey.", height: 460 };
@@ -28,7 +28,7 @@ export default function Auth06() {
                 label: "Passkey",
                 content: (
                   <div style={{ display: "grid", gap: "var(--ds-space-3)", "padding-top": "var(--ds-space-4)" }}>
-                    <p style={{ margin: 0, color: "var(--ds-text-muted)" }}>Use your fingerprint, face or screen lock to sign in on this device.</p>
+                    <Text color="muted">Use your fingerprint, face or screen lock to sign in on this device.</Text>
                     <Button prefix={<Icon name="key-round" size="sm" />}>Sign in with passkey</Button>
                   </div>
                 ),
@@ -36,7 +36,7 @@ export default function Auth06() {
             ]}
           />
           <Separator />
-          <p style={{ margin: 0, "text-align": "center", color: "var(--ds-text-muted)" }}>Prefer a password? <a href="#/blocks" style={{ color: "var(--ds-primary)" }}>Sign in with password</a></p>
+          <Text color="muted" style={{ "text-align": "center" }}>Prefer a password? <a href="#/blocks" style={{ color: "var(--ds-primary)" }}>Sign in with password</a></Text>
         </div>
       </Card>
     </div>

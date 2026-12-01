@@ -1,4 +1,4 @@
-import { Button, Checkbox, Icon, TextField } from "../../../../index";
+import { Button, Checkbox, Icon, Text, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Split-screen login", category: "Authentication", description: "Login form beside a branded gradient panel with a testimonial.", height: 600 };
@@ -10,16 +10,16 @@ export default function Auth02() {
         <form style={{ display: "grid", gap: "var(--ds-space-4)", width: "100%", "max-width": "340px" }} onSubmit={(e) => e.preventDefault()}>
           <div>
             <h2 style={{ margin: 0, color: "var(--ds-text)" }}>Sign in</h2>
-            <p style={{ margin: "var(--ds-space-1) 0 0", color: "var(--ds-text-muted)" }}>Enter your credentials to access your workspace.</p>
+            <Text color="muted" style={{ margin: "var(--ds-space-1) 0 0" }}>Enter your credentials to access your workspace.</Text>
           </div>
           <TextField label="Email" type="email" placeholder="you@example.com" autocomplete="email" />
           <TextField label="Password" type="password" autocomplete="current-password" />
           <Checkbox label="Keep me signed in" />
           <Button type="submit">Sign in</Button>
           <Button type="button" variant="secondary">Continue with SSO</Button>
-          <p style={{ margin: 0, color: "var(--ds-text-muted)" }}>
+          <Text color="muted">
             New here? <a href="#/blocks" style={{ color: "var(--ds-primary)" }}>Create an account</a>
-          </p>
+          </Text>
         </form>
       </div>
       <div style={{ display: "flex", "flex-direction": "column", "justify-content": "space-between", padding: "var(--ds-space-8)", "min-height": "260px", color: "#fff", background: "linear-gradient(135deg, var(--ds-primary), color-mix(in srgb, var(--ds-primary) 35%, #000))" }}>

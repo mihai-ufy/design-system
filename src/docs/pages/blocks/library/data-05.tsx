@@ -1,5 +1,5 @@
-import { createSignal, For } from "solid-js";
-import { Badge, Pagination } from "../../../../index";
+import { createSignal, For, Show } from "solid-js";
+import { Badge, Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemSeparator, ItemTitle, Pagination, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Paginated list", category: "Data", description: "Article list with page navigation and result count.", height: 560 };
@@ -19,19 +19,24 @@ export default function Data05() {
   return (
     <div style={{ padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
       <div style={{ "max-width": "640px", margin: "0 auto", display: "grid", gap: "var(--ds-space-4)" }}>
-        <ul style={{ "list-style": "none", margin: 0, padding: 0, background: "var(--ds-surface)", border: "1px solid var(--ds-border)", "border-radius": "var(--ds-radius-lg)" }}>
-          <For each={slice()}>{(a, i) => (
-            <li style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-3)", padding: "var(--ds-space-3) var(--ds-space-4)", "border-top": i() ? "1px solid var(--ds-border)" : "none" }}>
-              <div style={{ "min-width": 0 }}>
-                <div style={{ color: "var(--ds-text)" }}>{a.title}</div>
-                <div style={{ color: "var(--ds-text-muted)", "font-size": "0.8125rem" }}>{a.author} · {a.mins} min read</div>
-              </div>
-              <Badge tone="neutral" size="sm">{a.tag}</Badge>
-            </li>
-          )}</For>
-        </ul>
+        <Card padding="none">
+          <ItemGroup>
+            <For each={slice()}>{(a, i) => (
+              <>
+                <Show when={i()}><ItemSeparator /></Show>
+                <Item size="sm">
+                  <ItemContent>
+                    <ItemTitle>{a.title}</ItemTitle>
+                    <ItemDescription>{a.author} · {a.mins} min read</ItemDescription>
+                  </ItemContent>
+                  <ItemActions><Badge tone="neutral" size="sm">{a.tag}</Badge></ItemActions>
+                </Item>
+              </>
+            )}</For>
+          </ItemGroup>
+        </Card>
         <div style={{ display: "flex", "flex-wrap": "wrap", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-3)" }}>
-          <span style={{ color: "var(--ds-text-muted)" }}>Showing {(page() - 1) * PER + 1}-{Math.min(page() * PER, all.length)} of {all.length}</span>
+          <Text as="span" color="muted">Showing {(page() - 1) * PER + 1}-{Math.min(page() * PER, all.length)} of {all.length}</Text>
           <Pagination total={pages} page={page()} onChange={setPage} />
         </div>
       </div>

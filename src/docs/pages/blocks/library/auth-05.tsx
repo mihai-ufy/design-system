@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Card, Choicebox } from "../../../../index";
+import { Button, Card, Choicebox, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Choose two-factor method", category: "Authentication", description: "Pick how to receive a second-factor challenge.", height: 520 };
@@ -10,7 +10,7 @@ export default function Auth05() {
     <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", "place-items": "center", "min-height": "100%", padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
       <Card title="Two-factor authentication" style={{ width: "100%", "max-width": "474px", "box-sizing": "border-box" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-4)" }} onSubmit={(e) => e.preventDefault()}>
-          <p style={{ margin: 0, color: "var(--ds-text-muted)" }}>Choose how you want to verify it is you.</p>
+          <Text color="muted">Choose how you want to verify it is you.</Text>
           <Choicebox
             label="Verification method"
             value={method()}
