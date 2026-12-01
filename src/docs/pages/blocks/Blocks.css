@@ -22,11 +22,14 @@
 .blocks__code { max-height: 640px; overflow: auto; }
 @media (max-width: 720px) {
   .blocks { padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-12, 48px); }
-  /* One swipeable row of chips (still sticky under the docs header) instead of four wrapped rows. */
-  .blocks__bar { align-items: center; gap: var(--ds-space-2); margin: var(--ds-space-4) calc(-1 * var(--ds-space-4)); padding-inline-end: var(--ds-space-4); }
-  .blocks__filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-inline: var(--ds-space-4) 0; scroll-padding-inline: var(--ds-space-4); }
-  .blocks__icons .ds-select__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .blocks__icons .ds-select__trigger { min-width: 0; }
+  /* The bar splits in two: the chips get the full width as one swipeable sticky row (instead of four
+     wrapped rows), and the Icons picker drops to its own non-sticky row below them, label visible.
+     Sharing one row left the chips ~2 visible and the picker unlabelled. DOM order = visual order. */
+  .blocks { display: flex; flex-direction: column; }
+  .blocks__bar { display: contents; }
+  .blocks__filters { position: sticky; top: 56px; z-index: 5; background: var(--ds-bg); flex: none; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    margin: var(--ds-space-4) calc(-1 * var(--ds-space-4)) 0; padding: var(--ds-space-3) var(--ds-space-4); scroll-padding-inline: var(--ds-space-4); }
+  .blocks__icons { margin: 0 0 var(--ds-space-6); align-self: flex-start; }
   .blocks__filters::-webkit-scrollbar { display: none; }
   .blocks__filters .ds-toggle { flex: none; white-space: nowrap; }
   /* Keep a tall stage from filling the whole phone screen (it scrolls inside). */
