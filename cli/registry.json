@@ -1544,9 +1544,14 @@
         },
         {
           "name": "side",
-          "type": "\"left\" | \"right\" | \"bottom\"",
-          "description": "Edge to attach to.",
-          "default": "right"
+          "type": "\"start\" | \"end\" | \"left\" | \"right\" | \"bottom\"",
+          "description": "Edge to attach to; start/end follow the text direction.",
+          "default": "end"
+        },
+        {
+          "name": "onOpenAutoFocus",
+          "type": "(event: Event) => void",
+          "description": "Runs before focus moves in on open; preventDefault() to place focus yourself."
         }
       ],
       "useWhen": [
