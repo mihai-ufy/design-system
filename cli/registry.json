@@ -765,7 +765,8 @@
       "related": [
         "Badge",
         "Card",
-        "Menu"
+        "Menu",
+        "TablePagination"
       ],
       "props": [
         {
@@ -790,7 +791,7 @@
         },
         {
           "name": "parts",
-          "type": "TableHead, TableBody, TableRow, TableCell, TableHeaderCell",
+          "type": "TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell",
           "description": "Compose the table."
         }
       ],
@@ -799,10 +800,93 @@
         "Table",
         "TableHead",
         "TableBody",
+        "TableFooter",
         "TableRow",
         "TableCell",
         "TableHeaderCell"
       ]
+    },
+    {
+      "name": "TablePagination",
+      "status": "available",
+      "category": "navigation",
+      "description": "Table footer pagination: rows-per-page select, \"Page X of Y\" and first/previous/next/last buttons (shadcn data-table style).",
+      "useWhen": [
+        "paging rows of a Table",
+        "server-side paged tables",
+        "letting users pick rows per page"
+      ],
+      "avoidWhen": [
+        "article or search-result paging with page numbers (use Pagination)"
+      ],
+      "keywords": [
+        "pagination",
+        "table",
+        "rows per page",
+        "page size",
+        "paging",
+        "next",
+        "previous",
+        "first",
+        "last"
+      ],
+      "related": [
+        "Table",
+        "DataTable",
+        "Pagination"
+      ],
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "description": "Total rows across all pages."
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "description": "Controlled page (1-based)."
+        },
+        {
+          "name": "defaultPage",
+          "type": "number",
+          "description": "Initial page.",
+          "default": "1"
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void",
+          "description": "Page change handler."
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "description": "Controlled rows per page."
+        },
+        {
+          "name": "defaultPageSize",
+          "type": "number",
+          "description": "Initial rows per page.",
+          "default": "first option"
+        },
+        {
+          "name": "onPageSizeChange",
+          "type": "(size: number) => void",
+          "description": "Rows per page changed; page moves to keep the first visible row."
+        },
+        {
+          "name": "pageSizeOptions",
+          "type": "number[]",
+          "description": "Rows-per-page choices; [] hides the select.",
+          "default": "[10, 20, 30, 40, 50]"
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Start-side summary (default \"Showing a–b of n\")."
+        }
+      ],
+      "example": "<TablePagination count={rows.length} page={page()} onPageChange={setPage} pageSize={size()} onPageSizeChange={setSize} />",
+      "import": "TablePagination"
     },
     {
       "name": "Tabs",
@@ -3737,7 +3821,8 @@
       "related": [
         "Table",
         "Pagination",
-        "Checkbox"
+        "Checkbox",
+        "TablePagination"
       ],
       "props": [
         {
@@ -3776,6 +3861,16 @@
           "name": "pageSize",
           "type": "number",
           "description": "Rows per page; omit for no pagination."
+        },
+        {
+          "name": "pageSizeOptions",
+          "type": "number[]",
+          "description": "Rows-per-page choices; footer becomes TablePagination (select, Page X of Y, first/prev/next/last)."
+        },
+        {
+          "name": "onPageSizeChange",
+          "type": "(size: number) => void",
+          "description": "Rows per page changed."
         },
         {
           "name": "defaultSort",

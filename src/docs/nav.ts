@@ -111,6 +111,7 @@ export const NAV: NavSection[] = [
       { title: "Status dot", path: "/components/status-dot", component: lazy(() => import("./pages/components/StatusDot")) },
       { title: "Switch", path: "/components/switch", component: lazy(() => import("./pages/components/Switch")) },
       { title: "Table", path: "/components/table", component: lazy(() => import("./pages/components/Table")) },
+      { title: "Table pagination", path: "/components/table-pagination", component: lazy(() => import("./pages/components/TablePagination")) },
       { title: "Tabs", path: "/components/tabs", component: lazy(() => import("./pages/components/Tabs")) },
       { title: "Text", path: "/components/text", component: lazy(() => import("./pages/components/Text")) },
       { title: "Text field", path: "/components/text-field", component: lazy(() => import("./pages/components/TextField")) },

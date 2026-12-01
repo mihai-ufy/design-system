@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
-import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "../src/components/Table";
+import { Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell } from "../src/components/Table";
 
 describe("Table", () => {
   it("renders structure with classes", () => {
@@ -109,5 +109,14 @@ describe("Table", () => {
     const t = (s: string) => e.container.querySelector(s)!.className.trim();
     expect([t("table"), t("thead"), t("tbody"), t("tr"), t("th"), t("td")]).toEqual([
       "ds-table ds-table--md", "ds-table__head", "ds-table__body", "ds-table__row", "ds-table__th", "ds-table__td"]);
+  });
+  it("footer renders tfoot with class", () => {
+    const { container } = mount(() => (
+      <Table><TableFooter class="f"><TableRow><TableCell>Total</TableCell></TableRow></TableFooter></Table>
+    ));
+    const f = container.querySelector("tfoot")!;
+    expect(f.className).toContain("ds-table__foot");
+    expect(f.className).toContain("f");
+    expect(f.textContent).toBe("Total");
   });
 });

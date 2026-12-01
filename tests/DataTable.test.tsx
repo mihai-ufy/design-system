@@ -92,4 +92,27 @@ describe("DataTable", () => {
     const root = container.querySelector(".ds-datatable")!;
     for (const a of ["columns", "data", "selectable", "filterable", "pagesize"]) expect(root.hasAttribute(a)).toBe(false);
   });
+  it("pageSizeOptions shows rows-per-page select and page status", async () => {
+    const onSize = vi.fn();
+    const many = Array.from({ length: 25 }, (_, i) => ({ name: `n${i + 1}`, age: i }));
+    const { container, user, settle } = mount(() => <DataTable columns={columns} data={many} pageSizeOptions={[10, 20]} onPageSizeChange={onSize} selectable />);
+    const status = () => container.querySelector(".ds-table-pagination__status")!.textContent;
+    expect(container.querySelectorAll("tbody tr").length).toBe(10);
+    expect(status()).toBe("Page 1 of 3");
+    expect(container.querySelector(".ds-datatable__count")!.textContent).toBe("0 of 25 row(s) selected.");
+    await user.click(container.querySelector("[aria-label='Last page']")!); await settle();
+    expect(names(container)).toEqual(["n21", "n22", "n23", "n24", "n25"]);
+    await user.selectOptions(container.querySelector("select")!, "20"); await settle();
+    expect(onSize).toHaveBeenLastCalledWith(20);
+    expect(status()).toBe("Page 2 of 2");
+    expect(names(container)).toEqual(["n21", "n22", "n23", "n24", "n25"]);
+    await user.click(container.querySelector("[aria-label='First page']")!); await settle();
+    expect(container.querySelectorAll("tbody tr").length).toBe(20);
+  });
+  it("pageSizeOptions footer stays visible on a single page", () => {
+    const { container } = mount(() => <DataTable columns={columns} data={data} pageSizeOptions={[10]} />);
+    expect(container.querySelector(".ds-table-pagination__status")!.textContent).toBe("Page 1 of 1");
+    expect(container.querySelector(".ds-datatable__count")!.textContent).toBe("5 row(s)");
+    expect(container.querySelector(".ds-datatable")!.hasAttribute("pagesizeoptions")).toBe(false);
+  });
 });
