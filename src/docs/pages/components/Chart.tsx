@@ -16,7 +16,7 @@ const props = [
   ["type", '"line" | "area" | "bar"', '"line"', "Chart kind."],
   ["xKey", "string", '"label"', "Row key used for category labels."],
   ["aria-label", "string", "-", "Required accessible name."],
-  ["height", "number", "260", "Plot height in viewBox units (width is 600; the SVG scales to its container)."],
+  ["height", "number", "260", "Plot height in pixels. Width follows the container and text stays a constant size."],
   ["grid", "boolean", "true", "Show horizontal grid lines."],
   ["legend", "boolean", "true", "Show the legend."],
   ["tooltip", "boolean", "true", "Show tooltip on hover and keyboard focus."],

@@ -1,4 +1,4 @@
-.ds-sidebar-provider { display: flex; width: 100%; min-height: 0; height: 100%; background: var(--ds-bg); color: var(--ds-text); }
+.ds-sidebar-provider { display: flex; width: 100%; min-height: 0; height: 100%; position: relative; container-type: inline-size; container-name: ds-sidebar-provider; background: var(--ds-bg); color: var(--ds-text); }
 .ds-sidebar { flex: none; width: 240px; overflow: hidden; background: var(--ds-surface); border-inline-end: 1px solid var(--ds-border);
   transition: width var(--ds-duration-base) var(--ds-ease-standard), margin var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-sidebar--right { order: 2; border-inline-end: 0; border-inline-start: 1px solid var(--ds-border); }
@@ -29,9 +29,9 @@
 .ds-sidebar__trigger:hover { background: var(--ds-bg-alt); color: var(--ds-text); }
 .ds-sidebar__inset { flex: 1; min-width: 0; overflow: auto; background: var(--ds-bg); }
 
-@media (max-width: 640px) {
+/* Container query: collapses to an overlay when the provider (not the viewport) is narrow. */
+@container ds-sidebar-provider (max-width: 640px) {
   .ds-sidebar { position: absolute; z-index: 10; inset-block: 0; inset-inline-start: 0; }
   .ds-sidebar--right { inset-inline-start: auto; inset-inline-end: 0; }
   .ds-sidebar[data-collapsible="icon"][data-state="collapsed"] { position: relative; }
-  .ds-sidebar-provider { position: relative; }
 }

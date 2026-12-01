@@ -1,5 +1,5 @@
 import "./Chart.css";
-import { createSignal, For, Show, omit } from "solid-js";
+import { createSignal, For, Show, omit, onCleanup } from "solid-js";
 import { useDirection } from "./Direction";
 import type { JSX } from "@solidjs/web";
 
@@ -22,7 +22,7 @@ export interface ChartProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ch
   xKey?: string;
   /** Accessible name (required for screen readers). */
   "aria-label": string;
-  /** Plot height in viewBox units (width is 600). Default 260. */
+  /** Plot height in pixels (width follows the container). Default 260. */
   height?: number;
   grid?: boolean;
   legend?: boolean;
@@ -31,7 +31,7 @@ export interface ChartProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ch
   formatValue?: (v: number) => string;
 }
 
-const W = 600;
+const DEFAULT_W = 600;
 const M = { t: 12, r: 12, b: 28, l: 40 };
 
 function niceMax(v: number) {
@@ -43,11 +43,19 @@ function niceMax(v: number) {
 
 export function Chart(props: ChartProps) {
   const rest = omit(props, "data", "series", "type", "xKey", "height", "grid", "legend", "tooltip", "formatValue", "class", "aria-label");
+  const [W, setW] = createSignal(DEFAULT_W);
+  let ro: ResizeObserver | undefined;
+  onCleanup(() => ro?.disconnect());
+  const measure = (el: HTMLElement) => {
+    const update = () => { const w = Math.round(el.clientWidth); if (w > 0) setW(w); };
+    update();
+    if (typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(update); ro.observe(el); }
+  };
   const [active, setActive] = createSignal<number | null>(null);
   const dirCtx = useDirection();
   const rtl = () => dirCtx() === "rtl" || document.documentElement.dir === "rtl";
   /** Mirror a viewBox x coordinate in RTL. */
-  const mx = (v: number) => (rtl() ? W - v : v);
+  const mx = (v: number) => (rtl() ? W() - v : v);
   const type = () => props.type ?? "line";
   const xKey = () => props.xKey ?? "label";
   const H = () => props.height ?? 260;
@@ -57,7 +65,7 @@ export function Chart(props: ChartProps) {
   const val = (row: ChartDatum, i: number) => Number(row[props.series[i].key]) || 0;
   const n = () => props.data.length;
   const max = () => niceMax(Math.max(0, ...props.data.flatMap((r, _) => props.series.map((_s, i) => val(r, i)))));
-  const iw = () => W - M.l - M.r;
+  const iw = () => W() - M.l - M.r;
   const ih = () => H() - M.t - M.b;
   const band = () => iw() / Math.max(1, n());
   const bar = () => type() === "bar";
@@ -82,6 +90,7 @@ export function Chart(props: ChartProps) {
   return (
     <div {...rest} class={`ds-chart ds-chart--${type()} ${props.class ?? ""}`.trim()}>
       <div
+        ref={measure}
         class="ds-chart__plot"
         role="img"
         aria-label={props["aria-label"]}
@@ -90,11 +99,11 @@ export function Chart(props: ChartProps) {
         onFocusOut={() => setActive(null)}
         onMouseLeave={() => setActive(null)}
       >
-        <svg class="ds-chart__svg" viewBox={`0 0 ${W} ${H()}`} aria-hidden="true">
+        <svg class="ds-chart__svg" width={W()} height={H()} viewBox={`0 0 ${W()} ${H()}`} aria-hidden="true">
           <Show when={props.grid !== false}>
-            <For each={ticks()}>{(t) => <line class="ds-chart__grid" x1={mx(M.l)} x2={mx(W - M.r)} y1={y(t)} y2={y(t)} />}</For>
+            <For each={ticks()}>{(t) => <line class="ds-chart__grid" x1={mx(M.l)} x2={mx(W() - M.r)} y1={y(t)} y2={y(t)} />}</For>
           </Show>
-          <line class="ds-chart__axis" x1={mx(M.l)} x2={mx(W - M.r)} y1={y(0)} y2={y(0)} />
+          <line class="ds-chart__axis" x1={mx(M.l)} x2={mx(W() - M.r)} y1={y(0)} y2={y(0)} />
           <For each={ticks()}>{(t) => <text class="ds-chart__tick" x={mx(M.l - 6)} y={y(t) + 4} text-anchor={rtl() ? "start" : "end"}>{fmt(t)}</text>}</For>
           <For each={props.data}>{(r, i) => <text class="ds-chart__tick" x={x(i())} y={H() - 8} text-anchor="middle">{String(r[xKey()])}</text>}</For>
           <Show when={bar()}>
@@ -132,7 +141,7 @@ export function Chart(props: ChartProps) {
         </svg>
       </div>
       <Show when={props.tooltip !== false && active() !== null}>
-        <div class="ds-chart__tooltip" role="status" style={{ left: `${(x(active()!) / W) * 100}%` }}>
+        <div class="ds-chart__tooltip" role="status" style={{ left: `${(x(active()!) / W()) * 100}%` }}>
           <div class="ds-chart__tooltip-title">{String(props.data[active()!][xKey()])}</div>
           <For each={props.series}>{(_s, si) => (
             <div class="ds-chart__tooltip-row">

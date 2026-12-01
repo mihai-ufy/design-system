@@ -1,4 +1,4 @@
-.ds-select { display: flex; flex-direction: column; gap: var(--ds-space-1); font-size: var(--ds-text-sm); color: var(--ds-text); width: 100%; max-width: 280px; }
+.ds-select { display: flex; flex-direction: column; gap: var(--ds-space-1); font-size: var(--ds-text-sm); color: var(--ds-text); width: 100%; }
 .ds-select__label { font-weight: var(--ds-weight-medium); }
 .ds-select__hint { color: var(--ds-text-secondary); }
 .ds-select__error { color: var(--ds-danger-text); }
