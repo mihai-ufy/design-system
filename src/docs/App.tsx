@@ -1,6 +1,6 @@
 import { Errored, For, Loading, Show, createMemo } from "solid-js";
 import { Dynamic } from "@solidjs/web";
-import { NAV, ROUTES } from "./nav";
+import { NAV, ROUTES, TOP_NAV, CREATE_PATH } from "./nav";
 import { href, path } from "./router";
 import { ThemeSwitcher } from "../components/ThemeSwitcher";
 import { Home } from "./Home";
@@ -13,9 +13,14 @@ export function App() {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
   };
   return (
-    <div class="docs">
+    <div class={path() === CREATE_PATH ? "docs docs--wide" : "docs"}>
       <header class="docs-header">
         <a class="docs-header__brand" href="#/">Design System</a>
+        <nav class="docs-header__nav" aria-label="Primary">
+          <For each={TOP_NAV}>
+            {(item) => <a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>{item.title}</a>}
+          </For>
+        </nav>
         <ThemeSwitcher onChange={persistTheme} />
       </header>
       <nav class="docs-nav" aria-label="Documentation">

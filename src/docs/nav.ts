@@ -120,5 +120,10 @@ export const NAV: NavSection[] = [
   },
 ];
 
-export const ROUTES: NavItem[] = NAV.flatMap((s) => s.items);
-export const HOME_PATH = ROUTES[0].path;
+export const CREATE_PATH = "/create";
+const CREATE_ROUTE: NavItem = { title: "Create", path: CREATE_PATH, component: lazy(() => import("./pages/create/Create")) };
+
+/** Top-bar pages that are not part of the sidebar. */
+export const TOP_NAV: NavItem[] = [CREATE_ROUTE];
+export const ROUTES: NavItem[] = [...NAV.flatMap((s) => s.items), ...TOP_NAV];
+export const HOME_PATH = NAV[0].items[0].path;
