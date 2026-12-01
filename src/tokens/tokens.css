@@ -27,6 +27,7 @@
   --ds-warning: var(--ds-amber-500);
   --ds-warning-soft: var(--ds-amber-100);
   --ds-focus: var(--ds-indigo-500);
+  --ds-on-primary: #ffffff; /* text/icons on --ds-primary fills */
   /* text on soft tinted fills (status chips); darker than the base hue for contrast */
   --ds-success-text: #047857;
   --ds-warning-text: #b45309;

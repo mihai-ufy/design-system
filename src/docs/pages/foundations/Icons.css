@@ -13,7 +13,7 @@
 .icon--lg { width: var(--ds-icon-size-lg); height: var(--ds-icon-size-lg); }
 .icon--xl { width: var(--ds-icon-size-xl); height: var(--ds-icon-size-xl); }
 .icons__btn { display: inline-flex; align-items: center; gap: var(--ds-space-2); font: inherit; padding: var(--ds-space-2) var(--ds-space-3);
-  background: var(--ds-primary); color: var(--ds-gray-0); border: 0; border-radius: var(--ds-radius-md); }
+  background: var(--ds-primary); color: var(--ds-on-primary); border: 0; border-radius: var(--ds-radius-md); }
 .icons__table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); background: var(--ds-surface); }
 .icons__table th, .icons__table td { text-align: left; padding: var(--ds-space-2) var(--ds-space-3); border: 1px solid var(--ds-border); }
 .icons__table code { font-family: ui-monospace, monospace; }

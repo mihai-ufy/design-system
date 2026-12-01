@@ -4,7 +4,7 @@
 .ds-toggle--sm { height: 28px; min-width: 28px; padding: 0 var(--ds-space-2); font-size: var(--ds-text-xs); }
 .ds-toggle--lg { height: 44px; min-width: 44px; padding: 0 var(--ds-space-4); font-size: var(--ds-text-md); }
 .ds-toggle--outline { border-color: var(--ds-border); }
-.ds-toggle:hover:not(:disabled) { background: var(--ds-gray-100); color: var(--ds-text); }
+.ds-toggle:hover:not(:disabled) { background: var(--ds-bg-alt); color: var(--ds-text); }
 .ds-toggle[aria-pressed="true"] { background: var(--ds-primary-soft); color: var(--ds-primary); }
 .ds-toggle--outline[aria-pressed="true"] { border-color: var(--ds-primary); }
 .ds-toggle:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
