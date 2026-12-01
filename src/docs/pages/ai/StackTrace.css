@@ -1,0 +1,6 @@
+.stk p { color: var(--ds-text-muted); line-height: 1.6; }
+.stk h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.stk__out { margin-top: var(--ds-space-2); color: var(--ds-text-secondary); font-size: var(--ds-text-sm); }
+.stk table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.stk th, .stk td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.stk ul { color: var(--ds-text-muted); line-height: 1.7; }

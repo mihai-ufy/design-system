@@ -1,0 +1,9 @@
+.ftp p { color: var(--ds-text-muted); line-height: 1.6; }
+.ftp h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.ftp__row { display: flex; gap: var(--ds-space-6); align-items: flex-start; flex-wrap: wrap; padding: var(--ds-space-4);
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
+.ftp__row > * { flex: 1 1 280px; }
+.ftp__sel { font-family: var(--ds-font-mono); font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
+.ftp table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.ftp th, .ftp td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.ftp ul { color: var(--ds-text-muted); line-height: 1.7; }
