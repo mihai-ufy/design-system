@@ -1,0 +1,46 @@
+import { For, Show, createMemo } from "solid-js";
+import { Dynamic } from "@solidjs/web";
+import { NAV, ROUTES } from "./nav";
+import { href, path } from "./router";
+import "./docs.css";
+
+export function App() {
+  const current = createMemo(() => ROUTES.find((r) => r.path === path()));
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  };
+  return (
+    <div class="docs">
+      <header class="docs-header">
+        <a class="docs-header__brand" href="#/">Design System</a>
+        <button type="button" class="docs-header__theme" onClick={toggleTheme}>Toggle theme</button>
+      </header>
+      <nav class="docs-nav" aria-label="Documentation">
+        <For each={NAV}>
+          {(section) => (
+            <div class="docs-nav__section">
+              <h2 class="docs-nav__title">{section.title}</h2>
+              <ul>
+                <For each={section.items}>
+                  {(item) => (
+                    <li>
+                      <a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>
+                        {item.title}
+                      </a>
+                    </li>
+                  )}
+                </For>
+              </ul>
+            </div>
+          )}
+        </For>
+      </nav>
+      <main class="docs-main">
+        <Show when={current()} fallback={<p>Page not found.</p>}>
+          {(route) => <Dynamic component={route().component} />}
+        </Show>
+      </main>
+    </div>
+  );
+}
