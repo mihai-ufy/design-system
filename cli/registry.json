@@ -943,6 +943,272 @@
         }
       ],
       "import": "Tooltip"
+    },
+    {
+      "name": "Book",
+      "status": "planned",
+      "category": "layout",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Browser",
+      "status": "planned",
+      "category": "layout",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Calendar",
+      "status": "planned",
+      "category": "forms",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Capacity",
+      "status": "planned",
+      "category": "data-display",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Choicebox",
+      "status": "planned",
+      "category": "forms",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "CodeBlock",
+      "status": "planned",
+      "category": "layout",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Combobox",
+      "status": "planned",
+      "category": "forms",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "CommandMenu",
+      "status": "planned",
+      "category": "navigation",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "ContextCard",
+      "status": "planned",
+      "category": "overlay",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Description",
+      "status": "planned",
+      "category": "data-display",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Drawer",
+      "status": "planned",
+      "category": "overlay",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "EmptyState",
+      "status": "planned",
+      "category": "feedback",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Entity",
+      "status": "planned",
+      "category": "data-display",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "ErrorMessage",
+      "status": "planned",
+      "category": "feedback",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Feedback",
+      "status": "planned",
+      "category": "feedback",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Gauge",
+      "status": "planned",
+      "category": "feedback",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "KeyboardInput",
+      "status": "planned",
+      "category": "forms",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "LoadingDots",
+      "status": "planned",
+      "category": "feedback",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "MultiSelect",
+      "status": "planned",
+      "category": "forms",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Note",
+      "status": "planned",
+      "category": "feedback",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Pagination",
+      "status": "planned",
+      "category": "navigation",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Phone",
+      "status": "planned",
+      "category": "layout",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Popover",
+      "status": "planned",
+      "category": "overlay",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Progress",
+      "status": "planned",
+      "category": "feedback",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Radio",
+      "status": "planned",
+      "category": "forms",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "RelativeTimeCard",
+      "status": "planned",
+      "category": "overlay",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Scroller",
+      "status": "planned",
+      "category": "navigation",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "ShowMore",
+      "status": "planned",
+      "category": "navigation",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Slider",
+      "status": "planned",
+      "category": "forms",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Snippet",
+      "status": "planned",
+      "category": "layout",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "SplitButton",
+      "status": "planned",
+      "category": "forms",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Stack",
+      "status": "planned",
+      "category": "layout",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "StatusDot",
+      "status": "planned",
+      "category": "feedback",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Text",
+      "status": "planned",
+      "category": "layout",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Textarea",
+      "status": "planned",
+      "category": "forms",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "ThemeSwitcher",
+      "status": "planned",
+      "category": "navigation",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "Toggle",
+      "status": "planned",
+      "category": "forms",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
+    },
+    {
+      "name": "TreeView",
+      "status": "planned",
+      "category": "navigation",
+      "description": "Geist-inspired component, not implemented yet; docs page is a placeholder.",
+      "keywords": []
     }
   ]
 }
