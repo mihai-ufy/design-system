@@ -8,7 +8,7 @@
 .ds-combobox__input { flex: 1; min-width: 80px; font: inherit; color: inherit; border: 0; background: transparent; outline: none; padding: var(--ds-space-2) 0; }
 .ds-combobox__input::placeholder { color: var(--ds-text-muted); }
 .ds-combobox__chip { display: inline-flex; align-items: center; gap: var(--ds-space-1); padding: 0 var(--ds-space-2); margin: var(--ds-space-1) 0;
-  background: var(--ds-gray-100); border-radius: var(--ds-radius-sm); font-size: var(--ds-text-xs); line-height: 22px; }
+  background: var(--ds-bg-alt); color: var(--ds-text); border-radius: var(--ds-radius-sm); font-size: var(--ds-text-xs); line-height: 22px; }
 .ds-combobox__chip-remove { font: inherit; padding: 0 2px; border: 0; background: transparent; color: var(--ds-text-muted); cursor: pointer; border-radius: var(--ds-radius-xs); }
 .ds-combobox__chip-remove:hover:not(:disabled) { color: var(--ds-text); }
 .ds-combobox__list { position: absolute; top: 100%; left: 0; right: 0; z-index: 50; margin: var(--ds-space-1) 0 0; padding: var(--ds-space-1); list-style: none;
