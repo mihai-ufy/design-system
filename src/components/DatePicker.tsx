@@ -4,6 +4,7 @@ import { createSignal, createUniqueId, omit, onCleanup, onSettled, Show } from "
 import type { JSX } from "@solidjs/web";
 import { Calendar } from "./Calendar";
 import { RtlLocale, useOverlayDir } from "./overlayDir";
+import { useControllable } from "./useControllable";
 import { Icon } from "../icons";
 
 export interface DatePickerProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "value" | "children" | "name"> {
@@ -60,11 +61,8 @@ const CalendarIcon = () => <Icon name="calendar" size="sm" class="ds-datepicker_
 
 export function DatePicker(props: DatePickerProps) {
   const rest = omit(props, "value", "defaultValue", "onChange", "placeholder", "disabled", "min", "max", "locale", "weekStart", "formatOptions", "clearable", "native", "name", "class", "id", "aria-labelledby");
-  const [inner, setInner] = createSignal<Date | null>(props.defaultValue ?? null);
+  const [value, setValue] = useControllable<Date | null>(() => props.value, props.defaultValue ?? null, props.onChange);
   const [open, setOpen] = createSignal(false);
-  // null is a valid controlled value ("no date"), so test for undefined rather than using ??.
-  const value = () => (props.value !== undefined ? props.value : inner());
-  const setValue = (d: Date | null) => { setInner(d); props.onChange?.(d); };
   const text = () => value() ? value()!.toLocaleDateString(props.locale, props.formatOptions ?? { dateStyle: "long" }) : (props.placeholder ?? "Pick a date");
   const select = (d: Date) => { setValue(d); setOpen(false); };
   const dir = useOverlayDir();

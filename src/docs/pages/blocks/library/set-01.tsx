@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Avatar, Button, Card, Field, Icon, Select, TextField } from "../../../../index";
+import { Avatar, Button, Card, Icon, Select, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Profile settings", category: "Settings", description: "Account profile form with avatar, name, email and locale.", height: 600 };

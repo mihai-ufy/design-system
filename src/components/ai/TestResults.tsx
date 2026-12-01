@@ -36,9 +36,6 @@ export interface TestResultsProps {
 
 const LABEL: Record<TestStatus, string> = { passed: "Passed", failed: "Failed", skipped: "Skipped", running: "Running" };
 const STATUS_ICON: Record<TestStatus, IconName> = { passed: "circle-check", failed: "circle-x", skipped: "circle-minus", running: "loader-circle" };
-const TONE: Record<TestStatus, "success" | "danger" | "neutral" | "info"> = {
-  passed: "success", failed: "danger", skipped: "neutral", running: "info",
-};
 
 export function formatDuration(ms = 0) {
   return ms >= 1000 ? `${(ms / 1000).toFixed(2)}s` : `${Math.round(ms)}ms`;
@@ -92,17 +89,13 @@ export function TestRow(props: { test: TestCase; onSelect?: () => void }) {
   );
   return (
     <li class="ds-tr__test" data-status={props.test.status}>
-      <Show when={expandable()} fallback={
-        <button type="button" class="ds-tr__row" onClick={() => props.onSelect?.()}>{head}</button>
-      }>
-        <button type="button" class="ds-tr__row" aria-expanded={open() ? "true" : "false"}
-          onClick={() => { setOpen(!open()); props.onSelect?.(); }}>{head}</button>
-        <Show when={open()}>
-          <div class="ds-tr__error" role="group" aria-label="Failure details">
-            <Show when={props.test.error}><p class="ds-tr__error-msg" dir="auto">{props.test.error}</p></Show>
-            <Show when={props.test.stack}><pre class="ds-tr__stack" dir="ltr">{props.test.stack}</pre></Show>
-          </div>
-        </Show>
+      <button type="button" class="ds-tr__row" aria-expanded={expandable() ? (open() ? "true" : "false") : undefined}
+        onClick={() => { if (expandable()) setOpen(!open()); props.onSelect?.(); }}>{head}</button>
+      <Show when={expandable() && open()}>
+        <div class="ds-tr__error" role="group" aria-label="Failure details">
+          <Show when={props.test.error}><p class="ds-tr__error-msg" dir="auto">{props.test.error}</p></Show>
+          <Show when={props.test.stack}><pre class="ds-tr__stack" dir="ltr">{props.test.stack}</pre></Show>
+        </div>
       </Show>
     </li>
   );

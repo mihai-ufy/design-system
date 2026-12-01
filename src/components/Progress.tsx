@@ -26,7 +26,7 @@ export function Progress(props: ProgressProps) {
         aria-label={props.label ?? "Progress"}
         aria-valuemin={0}
         aria-valuemax={max()}
-        aria-valuenow={props.value === undefined ? undefined : props.value}
+        aria-valuenow={props.value}
       >
         <div class="ds-progress__bar" style={props.value === undefined ? undefined : { width: `${pct()}%` }} />
       </div>

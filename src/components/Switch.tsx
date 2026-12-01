@@ -12,7 +12,7 @@ export interface SwitchProps {
   onChange?: (checked: boolean) => void;
 }
 
-/** Styled wrapper around Kobalte's Switch (prototype to validate Kobalte on Solid 2). */
+/** Styled wrapper around Kobalte's Switch. */
 export function Switch(props: SwitchProps) {
   return (
     <KSwitch

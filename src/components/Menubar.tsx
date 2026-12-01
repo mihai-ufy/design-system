@@ -6,13 +6,12 @@ import "./Menubar.css";
 import { Icon } from "../icons";
 import { RtlLocale, useOverlayDir } from "./overlayDir";
 
-const cx = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
 
 export interface MenubarProps {
   children?: JSX.Element;
   class?: string;
   "aria-label"?: string;
-  /** Close menus when focus leaves / hover opens sibling menus. Defaults follow Kobalte. */
+  /** Keyboard navigation loops from the last menu to the first. Default true (Kobalte). */
   loop?: boolean;
   value?: string | null;
   defaultValue?: string;
@@ -23,7 +22,7 @@ export interface MenubarProps {
 export function Menubar(props: MenubarProps) {
   const rest = omit(props, "class", "children");
   const dir = useOverlayDir();
-  return <RtlLocale><KMenubar {...rest} dir={dir()} class={cx("ds-menubar", props.class)}>{props.children}</KMenubar></RtlLocale>;
+  return <RtlLocale><KMenubar {...rest} dir={dir()} class={["ds-menubar", props.class]}>{props.children}</KMenubar></RtlLocale>;
 }
 
 export interface MenubarMenuProps {
@@ -39,7 +38,7 @@ interface ClassChildren { class?: string; children?: JSX.Element; disabled?: boo
 
 export function MenubarTrigger(props: ClassChildren) {
   const rest = omit(props, "class", "children");
-  return <KMenubar.Trigger {...rest} class={cx("ds-menubar__trigger", props.class)}>{props.children}</KMenubar.Trigger>;
+  return <KMenubar.Trigger {...rest} class={["ds-menubar__trigger", props.class]}>{props.children}</KMenubar.Trigger>;
 }
 
 export function MenubarContent(props: ClassChildren) {
@@ -47,7 +46,7 @@ export function MenubarContent(props: ClassChildren) {
   const rest = omit(props, "class", "children");
   return (
     <KMenubar.Portal>
-      <KMenubar.Content {...rest} dir={dir()} class={cx("ds-menu ds-menubar__content", props.class)}>{props.children}</KMenubar.Content>
+      <KMenubar.Content {...rest} dir={dir()} class={["ds-menu ds-menubar__content", props.class]}>{props.children}</KMenubar.Content>
     </KMenubar.Portal>
   );
 }
@@ -63,7 +62,7 @@ export function MenubarItem(props: MenubarItemProps) {
   return (
     <KMenubar.Item
       {...rest}
-      class={cx(`ds-menu__item${props.danger ? " ds-menu__item--danger" : ""}${props.inset ? " ds-menubar__item--inset" : ""}`, props.class)}
+      class={["ds-menu__item", props.danger && "ds-menu__item--danger", props.inset && "ds-menubar__item--inset", props.class]}
     >
       {props.children}
     </KMenubar.Item>
@@ -82,7 +81,7 @@ export interface MenubarCheckboxItemProps extends ClassChildren {
 export function MenubarCheckboxItem(props: MenubarCheckboxItemProps) {
   const rest = omit(props, "class", "children");
   return (
-    <KMenubar.CheckboxItem {...rest} class={cx("ds-menu__item ds-menubar__check-item", props.class)}>
+    <KMenubar.CheckboxItem {...rest} class={["ds-menu__item ds-menubar__check-item", props.class]}>
       <span class="ds-menubar__indicator">
         <KMenubar.ItemIndicator><Check /></KMenubar.ItemIndicator>
       </span>
@@ -100,14 +99,14 @@ export interface MenubarRadioGroupProps {
 }
 export function MenubarRadioGroup(props: MenubarRadioGroupProps) {
   const rest = omit(props, "class", "children");
-  return <KMenubar.RadioGroup {...rest} class={cx("ds-menubar__radio-group", props.class)}>{props.children}</KMenubar.RadioGroup>;
+  return <KMenubar.RadioGroup {...rest} class={["ds-menubar__radio-group", props.class]}>{props.children}</KMenubar.RadioGroup>;
 }
 
 export interface MenubarRadioItemProps extends ClassChildren { value: string }
 export function MenubarRadioItem(props: MenubarRadioItemProps) {
   const rest = omit(props, "class", "children");
   return (
-    <KMenubar.RadioItem {...rest} class={cx("ds-menu__item ds-menubar__check-item", props.class)}>
+    <KMenubar.RadioItem {...rest} class={["ds-menu__item ds-menubar__check-item", props.class]}>
       <span class="ds-menubar__indicator">
         <KMenubar.ItemIndicator><Dot /></KMenubar.ItemIndicator>
       </span>
@@ -117,19 +116,19 @@ export function MenubarRadioItem(props: MenubarRadioItemProps) {
 }
 
 export function MenubarSeparator(props: { class?: string }) {
-  return <KMenubar.Separator class={cx("ds-menu__separator", props.class)} />;
+  return <KMenubar.Separator class={["ds-menu__separator", props.class]} />;
 }
 
 /** Non-interactive heading inside a menu. */
 export function MenubarLabel(props: { class?: string; inset?: boolean; children?: JSX.Element }) {
   return (
-    <div class={cx(`ds-menu__group-label${props.inset ? " ds-menubar__item--inset" : ""}`, props.class)}>{props.children}</div>
+    <div class={["ds-menu__group-label", props.inset && "ds-menubar__item--inset", props.class]}>{props.children}</div>
   );
 }
 
 /** Keyboard shortcut hint, right-aligned inside an item. */
 export function MenubarShortcut(props: { class?: string; children?: JSX.Element }) {
-  return <kbd class={cx("ds-menu__shortcut ds-menubar__shortcut", props.class)}>{props.children}</kbd>;
+  return <kbd class={["ds-menu__shortcut ds-menubar__shortcut", props.class]}>{props.children}</kbd>;
 }
 
 export interface MenubarSubProps { children?: JSX.Element; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }
@@ -140,7 +139,7 @@ export function MenubarSub(props: MenubarSubProps) {
 export function MenubarSubTrigger(props: ClassChildren & { inset?: boolean }) {
   const rest = omit(props, "class", "children", "inset");
   return (
-    <KMenubar.SubTrigger {...rest} class={cx(`ds-menu__item ds-menubar__sub-trigger${props.inset ? " ds-menubar__item--inset" : ""}`, props.class)}>
+    <KMenubar.SubTrigger {...rest} class={["ds-menu__item ds-menubar__sub-trigger", props.inset && "ds-menubar__item--inset", props.class]}>
       <span class="ds-menu__label">{props.children}</span>
       <Icon name="chevron-right" size="xs" class="ds-menubar__chevron" />
     </KMenubar.SubTrigger>
@@ -152,7 +151,7 @@ export function MenubarSubContent(props: ClassChildren) {
   const rest = omit(props, "class", "children");
   return (
     <KMenubar.Portal>
-      <KMenubar.SubContent {...rest} dir={dir()} class={cx("ds-menu ds-menubar__content", props.class)}>{props.children}</KMenubar.SubContent>
+      <KMenubar.SubContent {...rest} dir={dir()} class={["ds-menu ds-menubar__content", props.class]}>{props.children}</KMenubar.SubContent>
     </KMenubar.Portal>
   );
 }

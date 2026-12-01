@@ -1,7 +1,8 @@
 import { Collapsible } from "@kobalte/core/collapsible";
-import { createContext, createSignal, omit, Show, useContext } from "solid-js";
+import { createContext, omit, Show, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons";
+import { useControllable } from "../useControllable";
 import "./Trace.css";
 
 export type TraceStatus = "running" | "error" | "pending";
@@ -55,16 +56,10 @@ export interface TraceCollapsibleProps {
 const OpenContext = createContext<() => boolean>(() => false);
 
 export function TraceCollapsible(props: TraceCollapsibleProps) {
-  const [inner, setInner] = createSignal(props.defaultOpen ?? false);
-  const isOpen = () => props.open ?? inner();
+  const [isOpen, setOpen] = useControllable(() => props.open, props.defaultOpen ?? false, (o) => props.onOpenChange?.(o));
   return (
     <OpenContext value={isOpen}>
-      <Collapsible
-        class={`ds-trace__collapsible ${props.class ?? ""}`}
-        open={props.open}
-        defaultOpen={props.defaultOpen ?? false}
-        onOpenChange={(o) => { setInner(o); props.onOpenChange?.(o); }}
-      >
+      <Collapsible class={["ds-trace__collapsible", props.class]} open={isOpen()} onOpenChange={setOpen}>
         {props.children}
       </Collapsible>
     </OpenContext>

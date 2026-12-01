@@ -6,7 +6,6 @@ import { Button, type ButtonProps } from "./Button";
 const GroupContext = createContext<{ disabled: () => boolean; invalid: () => boolean }>();
 const useGroup = () => useContext(GroupContext);
 
-const cx = (base: string, extra?: unknown) => `${base} ${typeof extra === "string" ? extra : ""}`.trim();
 
 export interface InputGroupProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Disables the contained input/textarea/buttons and dims the group. */
@@ -24,7 +23,7 @@ export function InputGroup(props: InputGroupProps) {
         {...rest}
         data-disabled={props.disabled ? "" : undefined}
         data-invalid={props.invalid ? "" : undefined}
-        class={cx("ds-input-group", props.class)}
+        class={["ds-input-group", props.class]}
       >
         {props.children}
       </div>
@@ -48,7 +47,7 @@ export function InputGroupAddon(props: InputGroupAddonProps) {
     <div
       {...rest}
       data-align={align()}
-      class={cx(`ds-input-group__addon ds-input-group__addon--${align()}`, props.class)}
+      class={[`ds-input-group__addon ds-input-group__addon--${align()}`, props.class]}
       onClick={(e: any) => { onClick(e); (props.onClick as any)?.(e); }}
     >
       {props.children}
@@ -66,7 +65,7 @@ export function InputGroupInput(props: InputGroupInputProps) {
       {...rest}
       disabled={props.disabled || g?.disabled()}
       aria-invalid={g?.invalid() ? "true" : (props["aria-invalid"] as any)}
-      class={cx("ds-input-group__control", props.class)}
+      class={["ds-input-group__control", props.class]}
     />
   );
 }
@@ -81,7 +80,7 @@ export function InputGroupTextarea(props: InputGroupTextareaProps) {
       {...rest}
       disabled={props.disabled || g?.disabled()}
       aria-invalid={g?.invalid() ? "true" : (props["aria-invalid"] as any)}
-      class={cx("ds-input-group__control ds-input-group__textarea", props.class)}
+      class={["ds-input-group__control ds-input-group__textarea", props.class]}
     />
   );
 }
@@ -90,7 +89,7 @@ export interface InputGroupTextProps extends JSX.HTMLAttributes<HTMLSpanElement>
 
 export function InputGroupText(props: InputGroupTextProps) {
   const rest = omit(props, "class");
-  return <span {...rest} class={cx("ds-input-group__text", props.class)} />;
+  return <span {...rest} class={["ds-input-group__text", props.class]} />;
 }
 
 export type InputGroupButtonProps = ButtonProps;
@@ -104,7 +103,7 @@ export function InputGroupButton(props: InputGroupButtonProps) {
       variant={props.variant ?? "ghost"}
       size={props.size ?? "sm"}
       disabled={props.disabled || g?.disabled()}
-      class={cx("ds-input-group__button", props.class)}
+      class={["ds-input-group__button", props.class]}
     />
   );
 }

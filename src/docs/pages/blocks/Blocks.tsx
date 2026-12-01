@@ -1,5 +1,6 @@
 import { For, Show, createMemo, createSignal, onSettled } from "solid-js";
 import { Badge, CodeBlock, ToggleGroup, Button, Select, ICON_LIBRARIES } from "../../../index";
+import { createCopy } from "../../../components/createCopy";
 import { iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import { BLOCKS, CATEGORIES, type BlockEntry } from "./registry";
 import "./Blocks.css";
@@ -10,7 +11,7 @@ type Viewport = keyof typeof VIEWPORTS;
 function BlockFrame(props: { block: BlockEntry }) {
   const [view, setView] = createSignal<"preview" | "code">("preview");
   const [vp, setVp] = createSignal<Viewport>("desktop");
-  const [copied, setCopied] = createSignal(false);
+  const [copied, copy] = createCopy();
   // Mount a block only once it nears the viewport: 60 live blocks at once make the page heavy.
   const [seen, setSeen] = createSignal(typeof IntersectionObserver === "undefined");
   let stage: HTMLDivElement | undefined;
@@ -20,9 +21,6 @@ function BlockFrame(props: { block: BlockEntry }) {
     io.observe(stage);
     return () => io.disconnect();
   });
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(props.block.code); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
-  };
   return (
     <section class="blocks__item" id={props.block.id} aria-labelledby={`${props.block.id}-title`}>
       <header class="blocks__item-head">
@@ -55,7 +53,7 @@ function BlockFrame(props: { block: BlockEntry }) {
             onChange={(v) => v && setView(v as "preview" | "code")}
             items={[{ value: "preview", label: "Preview" }, { value: "code", label: "Code" }]}
           />
-          <Button size="sm" variant="secondary" onClick={copy}>{copied() ? "Copied" : "Copy code"}</Button>
+          <Button size="sm" variant="secondary" onClick={() => copy(props.block.code)}>{copied() ? "Copied" : "Copy code"}</Button>
         </div>
       </header>
       <Show when={view() === "preview"} fallback={<CodeBlock class="blocks__code" code={props.block.code} language="tsx" filename={`${props.block.file}.tsx`} />}>

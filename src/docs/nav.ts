@@ -188,4 +188,3 @@ const ICONS_ROUTE: NavItem = { title: "Icons", path: ICONS_PATH, component: lazy
 /** Top-bar pages that are not part of the sidebar. */
 export const TOP_NAV: NavItem[] = [BLOCKS_ROUTE, ICONS_ROUTE, CREATE_ROUTE];
 export const ROUTES: NavItem[] = [...NAV.flatMap((s) => s.items), ...TOP_NAV];
-export const HOME_PATH = NAV[0].items[0].path;

@@ -34,11 +34,12 @@ export function TablePagination(props: TablePaginationProps) {
   const options = () => props.pageSizeOptions ?? DEFAULT_SIZES;
   const [size, setSize] = useControllable(() => props.pageSize, props.defaultPageSize ?? options()[0] ?? 10, props.onPageSizeChange);
   const [rawPage, setPage] = useControllable(() => props.page, props.defaultPage ?? 1, props.onPageChange);
-  const pages = () => Math.max(1, Math.ceil(Math.max(props.count, 0) / Math.max(size(), 1)));
+  const count = () => Math.max(props.count, 0);
+  const pages = () => Math.max(1, Math.ceil(count() / Math.max(size(), 1)));
   const page = () => Math.min(Math.max(rawPage(), 1), pages());
   const go = (p: number) => { if (p >= 1 && p <= pages() && p !== page()) setPage(p); };
   const from = () => (props.count > 0 ? (page() - 1) * size() + 1 : 0);
-  const to = () => Math.min(page() * size(), Math.max(props.count, 0));
+  const to = () => Math.min(page() * size(), count());
   const sizes = () => [...new Set([...options(), size()])].sort((a, b) => a - b);
   const changeSize = (next: number) => {
     // Keep the first visible row on screen, like TanStack Table's setPageSize.
@@ -52,7 +53,7 @@ export function TablePagination(props: TablePaginationProps) {
   return (
     <div {...rest} class={["ds-table-pagination", props.class]}>
       <div class="ds-table-pagination__summary" aria-live="polite">
-        {props.children ?? `Showing ${from()}–${to()} of ${Math.max(props.count, 0)}`}
+        {props.children ?? `Showing ${from()}–${to()} of ${count()}`}
       </div>
       <div class="ds-table-pagination__controls">
         <Show when={options().length > 0}>

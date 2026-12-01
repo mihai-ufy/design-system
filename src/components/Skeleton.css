@@ -12,7 +12,7 @@
   background-position: 200% 0;
   animation: ds-skeleton-shimmer 1.6s var(--ds-ease-linear, linear) infinite;
 }
-.ds-skeleton--text { height: 1em; margin-block: 0.25em; }
+.ds-skeleton--text { height: var(--ds-skeleton-height, 1em); margin-block: 0.25em; }
 .ds-skeleton--rect { height: var(--ds-skeleton-height, 80px); border-radius: var(--ds-radius-panel); }
 .ds-skeleton--circle { width: var(--ds-skeleton-width, 40px); height: var(--ds-skeleton-height, var(--ds-skeleton-width, 40px)); border-radius: var(--ds-radius-full); }
 .ds-skeleton--static { animation: none; background-image: none; }

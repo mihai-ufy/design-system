@@ -2,7 +2,7 @@
   animation: ds-modal-fade var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-modal__overlay[data-closed] { animation: ds-modal-fade var(--ds-duration-fast) var(--ds-ease-exit) reverse; }
 .ds-modal__positioner { position: fixed; inset: 0; z-index: 51; display: flex; align-items: center; justify-content: center; padding: var(--ds-space-4); }
-.ds-modal { display: flex; flex-direction: column; width: 100%; max-height: 100%; background: var(--ds-surface); color: var(--ds-text);
+.ds-modal { position: relative; display: flex; flex-direction: column; width: 100%; max-height: 100%; background: var(--ds-surface); color: var(--ds-text);
   border-radius: var(--ds-radius-lg); border: 1px solid var(--ds-border); box-shadow: var(--ds-shadow-lg); font-family: var(--ds-font); overflow: hidden;
   animation: ds-modal-in var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-modal[data-closed] { animation: ds-modal-in var(--ds-duration-fast) var(--ds-ease-exit) reverse; }
@@ -19,7 +19,6 @@
   border: 0; border-radius: var(--ds-radius-md); background: transparent; color: var(--ds-text-secondary); cursor: pointer; }
 .ds-modal__close:hover { background: var(--ds-bg-alt); color: var(--ds-text); }
 .ds-modal__close:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); }
-.ds-modal { position: relative; }
 @keyframes ds-modal-fade { from { opacity: 0; } }
 @keyframes ds-modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @media (prefers-reduced-motion: reduce) { .ds-modal, .ds-modal__overlay { animation: none !important; } }

@@ -1,6 +1,5 @@
 .ds-toast-region { position: fixed; z-index: 1000; bottom: var(--ds-space-4); inset-inline-end: var(--ds-space-4); width: 380px; max-width: calc(100vw - 2 * var(--ds-space-4)); }
 .ds-toast-list { display: flex; flex-direction: column; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; outline: none; }
-.ds-toast-region--inline { position: static; width: 100%; max-width: none; }
 
 .ds-toast { --ds-toast-accent: var(--ds-border); display: flex; align-items: flex-start; gap: var(--ds-space-3);
   padding: var(--ds-space-3) var(--ds-space-4); background: var(--ds-surface); color: var(--ds-text);
