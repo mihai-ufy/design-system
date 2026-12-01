@@ -3885,7 +3885,7 @@
       "name": "DatePicker",
       "status": "available",
       "category": "forms",
-      "description": "Button trigger showing the formatted date that opens a Calendar in a popover; controlled or uncontrolled.",
+      "description": "Button trigger showing the formatted date that opens a Calendar in a modal popover; on touch devices it opens the platform date picker (native=\"auto\"). Controlled or uncontrolled.",
       "useWhen": [
         "pick a single date in a form",
         "space is limited and an inline calendar is too large"
@@ -3900,7 +3900,9 @@
         "calendar",
         "popover",
         "datepicker",
-        "select date"
+        "select date",
+        "native date input",
+        "mobile date picker"
       ],
       "related": [
         "Calendar",
@@ -3960,6 +3962,17 @@
           "type": "boolean",
           "description": "Show a clear button.",
           "default": "false"
+        },
+        {
+          "name": "native",
+          "type": "boolean | \"auto\"",
+          "description": "Use the platform <input type=\"date\"> picker; \"auto\" = touch devices only.",
+          "default": "\"auto\""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name; submits YYYY-MM-DD."
         }
       ],
       "import": "DatePicker",
