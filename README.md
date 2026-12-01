@@ -18,7 +18,7 @@ Design language: editorial precision (indigo `#6366F1` interactive color, Genera
 
 ## Hosting
 
-Deployed on Vercel: https://design-system-flax-five.vercel.app/
+Deployed on Cloudflare: https://design-system.sentimentbox.workers.dev/
 
 ## CLI for agents
 
