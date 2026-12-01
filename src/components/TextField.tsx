@@ -1,27 +1,37 @@
 import { createUniqueId, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import "./TextField.css";
 
-export interface TextFieldProps extends JSX.InputHTMLAttributes<HTMLInputElement> {
+export interface TextFieldProps extends Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "prefix" | "size"> {
   label: string;
   hint?: string;
   error?: string;
+  size?: "sm" | "md" | "lg";
+  prefix?: JSX.Element;
+  suffix?: JSX.Element;
 }
 
 export function TextField(props: TextFieldProps) {
-  const rest = omit(props, "label", "hint", "error", "id", "class");
+  const rest = omit(props, "label", "hint", "error", "id", "class", "size", "prefix", "suffix");
   const generated = createUniqueId();
   const id = () => props.id ?? generated;
   const descId = () => `${id()}-desc`;
   return (
-    <div class="ds-field">
+    <div class={`ds-field ds-textfield ds-textfield--${props.size ?? "md"} ${props.class ?? ""}`}>
       <label class="ds-field__label" for={id()}>{props.label}</label>
-      <input
-        {...rest}
-        id={id()}
-        class={`ds-input ${props.class ?? ""}`}
-        aria-invalid={props.error ? "true" : undefined}
-        aria-describedby={props.error || props.hint ? descId() : undefined}
-      />
+      <div
+        class={`ds-textfield__control${props.error ? " ds-textfield__control--invalid" : ""}${props.disabled ? " ds-textfield__control--disabled" : ""}`}
+      >
+        <Show when={props.prefix}><span class="ds-textfield__affix">{props.prefix}</span></Show>
+        <input
+          {...rest}
+          id={id()}
+          class="ds-input ds-textfield__input"
+          aria-invalid={props.error ? "true" : undefined}
+          aria-describedby={props.error || props.hint ? descId() : undefined}
+        />
+        <Show when={props.suffix}><span class="ds-textfield__affix">{props.suffix}</span></Show>
+      </div>
       <Show when={props.error || props.hint}>
         <span id={descId()} class={props.error ? "ds-field__error" : "ds-field__hint"}>{props.error ?? props.hint}</span>
       </Show>

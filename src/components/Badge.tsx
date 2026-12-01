@@ -1,5 +1,21 @@
+import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import "./Badge.css";
 
-export function Badge(props: { tone?: "neutral" | "info" | "success" | "danger"; children: JSX.Element }) {
-  return <span class={`ds-badge ds-badge--${props.tone ?? "neutral"}`}>{props.children}</span>;
+export interface BadgeProps extends JSX.HTMLAttributes<HTMLSpanElement> {
+  tone?: "neutral" | "info" | "success" | "danger" | "solid" | "outline";
+  size?: "sm" | "md" | "lg";
+  mono?: boolean;
+}
+
+export function Badge(props: BadgeProps) {
+  const rest = omit(props, "tone", "size", "mono", "class", "children");
+  return (
+    <span
+      {...rest}
+      class={`ds-badge ds-badge--${props.tone ?? "neutral"} ds-badge--${props.size ?? "md"}${props.mono ? " ds-badge--mono" : ""} ${props.class ?? ""}`}
+    >
+      {props.children}
+    </span>
+  );
 }

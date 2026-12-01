@@ -4,49 +4,39 @@ import { Switch } from "../../../components/Switch";
 import "./Switch.css";
 
 const props = [
-  ["label", "JSX.Element", "required", "Text shown next to the switch. Also its accessible name."],
-  ["checked", "boolean", "-", "Controlled state. Pair with onChange."],
-  ["defaultChecked", "boolean", "-", "Initial state when uncontrolled."],
+  ["label", "JSX.Element", "required", "Visible label, also the accessible name."],
+  ["checked", "boolean", "-", "Controlled state."],
+  ["defaultChecked", "boolean", "false", "Initial state when uncontrolled."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Track and thumb size."],
   ["disabled", "boolean", "false", "Prevents interaction and dims the control."],
-  ["name", "string", "-", "Name of the hidden input, so the value is submitted with a form."],
-  ["onChange", "(checked: boolean) => void", "-", "Called with the new state when the user toggles."],
+  ["name", "string", "-", "Form field name for the hidden input."],
+  ["onChange", "(checked: boolean) => void", "-", "Called when the user toggles the switch."],
 ];
 
 export default function SwitchPage() {
   const [on, setOn] = createSignal(false);
   return (
     <PageShell title="Switch" section="Components">
-      <div class="sw">
-        <p>A switch turns a setting on or off and the change takes effect immediately. It is built on Kobalte's Switch, so it is keyboard accessible and exposes the <code>switch</code> role.</p>
+      <div class="swp">
+        <p>A switch toggles a single setting between on and off, and takes effect immediately. Built on Kobalte, so keyboard and screen reader support come built in.</p>
 
-        <h2>Usage</h2>
-        <pre><code>{`import { Switch } from "./components/Switch";
-
-<Switch label="Notifications" checked={on()} onChange={setOn} />`}</code></pre>
-
-        <h2>Examples</h2>
-        <h3>Controlled</h3>
-        <div class="sw__demo">
+        <h2>Default</h2>
+        <div class="swp__row">
           <Switch label="Notifications" checked={on()} onChange={setOn} />
           <span>State: <code>{on() ? "on" : "off"}</code></span>
         </div>
 
-        <h3>States</h3>
-        <div class="sw__demo">
-          <div class="sw__stack">
-            <Switch label="Off (default)" />
-            <Switch label="On by default" defaultChecked />
-          </div>
-          <div class="sw__stack">
-            <Switch label="Disabled, off" disabled />
-            <Switch label="Disabled, on" disabled defaultChecked />
-          </div>
+        <h2>Sizes</h2>
+        <div class="swp__row">
+          <For each={["sm", "md", "lg"] as const}>{(s) => <Switch size={s} label={`Size ${s}`} defaultChecked />}</For>
         </div>
 
-        <h3>In a form</h3>
-        <p>With <code>name</code>, the value is submitted with the surrounding form.</p>
-        <div class="sw__demo">
-          <Switch label="Email digest" name="digest" defaultChecked />
+        <h2>States</h2>
+        <div class="swp__row">
+          <Switch label="Off" />
+          <Switch label="On" defaultChecked />
+          <Switch label="Disabled off" disabled />
+          <Switch label="Disabled on" disabled defaultChecked />
         </div>
 
         <h2>Props</h2>
@@ -60,32 +50,18 @@ export default function SwitchPage() {
         </table>
 
         <h2>Guidance</h2>
-        <div class="sw__cols">
-          <div class="sw__do">
-            <strong>Do</strong>
-            <ul>
-              <li>Use for settings that apply instantly, with no save step.</li>
-              <li>Write labels that name the setting, not the action: "Notifications".</li>
-              <li>Keep the label visible and next to the control.</li>
-            </ul>
-          </div>
-          <div class="sw__dont">
-            <strong>Don't</strong>
-            <ul>
-              <li>Use inside a form that needs a submit button to take effect. Use a Checkbox.</li>
-              <li>Pick one of several options. Use Select or radios.</li>
-              <li>Change the label text when the state changes.</li>
-            </ul>
-          </div>
+        <div class="swp__dos">
+          <div><strong>Do</strong><p>Use for settings that apply instantly, such as enabling notifications. Write labels that name the setting, not the action.</p></div>
+          <div><strong>Don't</strong><p>Use a switch when changes need a Save button or submit step; use a checkbox instead. Don't flip the label text when the state changes.</p></div>
         </div>
 
         <h2>Accessibility</h2>
         <ul>
-          <li>Rendered with a hidden native checkbox input and <code>role="switch"</code> semantics from Kobalte.</li>
-          <li>Tab focuses the switch; Space toggles it. A focus ring appears for keyboard focus only.</li>
+          <li>Renders a native checkbox input with <code>role="switch"</code>; Space toggles it.</li>
           <li>The label is associated with the input, and clicking it toggles the switch.</li>
-          <li>Disabled switches are dimmed and skipped by keyboard navigation.</li>
-          <li>State is shown by position and color, so it does not rely on color alone.</li>
+          <li>A visible focus ring appears on keyboard focus only.</li>
+          <li>State is conveyed by position and color, and exposed to assistive tech via <code>aria-checked</code>.</li>
+          <li>Disabled switches are removed from the tab order.</li>
         </ul>
       </div>
     </PageShell>

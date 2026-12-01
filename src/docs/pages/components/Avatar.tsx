@@ -1,91 +1,73 @@
+import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Avatar, AvatarGroup } from "../../../components/Avatar";
 import "./Avatar.css";
 
+const IMG = "data:image/svg+xml;utf8," + encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' fill='#6b8cf5'/><circle cx='20' cy='16' r='7' fill='#fff'/><rect x='8' y='26' width='24' height='14' rx='7' fill='#fff'/></svg>`);
+
 const props = [
-  ["src", "string", "-", "Image URL. When missing or it fails to load, the fallback shows."],
-  ["alt", "string", "-", "Accessible name. Use the person's name; use empty string if a name is shown next to it."],
-  ["name", "string", "-", "Used to derive initials for the fallback."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "24px, 40px or 56px."],
-  ["shape", '"circle" | "square"', '"circle"', "Square uses the md radius, for organizations or workspaces."],
-  ["class", "string", "-", "Extra class on the root element."],
+  ["src", "string", "—", "Image URL; initials show if absent or it fails to load"],
+  ["name", "string", "—", "Required. Accessible name and source of initials"],
+  ["size", '"xs" | "sm" | "md" | "lg" | "xl"', '"md"', "20, 24, 32, 40 or 64px"],
+  ["shape", '"circle" | "square"', '"circle"', "Square uses the md radius"],
+  ["fallback", "JSX.Element", "initials", "Custom fallback content"],
 ];
 
 export default function AvatarPage() {
   return (
     <PageShell title="Avatar" section="Components">
-      <div class="av">
-        <div class="av__notice">
-          <p><strong>Planned, not yet implemented.</strong> Avatar is listed as planned in the registry. Nothing can be imported yet, and the examples below are static mockups. The API is a proposal and may change.</p>
-        </div>
-
+      <div class="avt">
         <p>An avatar represents a person or entity with an image, falling back to initials when no image is available.</p>
 
-        <h2>Anatomy</h2>
-        <div class="av__row">
-          <span class="av__a av__a--img" aria-hidden="true">AB</span>
-          <span class="av__a">AB</span>
+        <h2>Image and fallback</h2>
+        <div class="avt__row">
+          <Avatar name="Ada Lovelace" src={IMG} />
+          <Avatar name="Grace Hopper" />
+          <Avatar name="Alan Turing" src="/broken.png" />
+          <Avatar name="Linus" />
         </div>
-        <ul>
-          <li>Container: a fixed square with full or md radius, clipped to its shape.</li>
-          <li>Image: fills the container, cropped with cover.</li>
-          <li>Fallback: one or two uppercase initials on a soft primary background.</li>
-        </ul>
 
         <h2>Sizes</h2>
-        <div class="av__row">
-          <span class="av__a av__a--sm">AB</span>
-          <span class="av__a">AB</span>
-          <span class="av__a av__a--lg">AB</span>
+        <div class="avt__row">
+          <For each={["xs", "sm", "md", "lg", "xl"] as const}>{(s) => <Avatar name="Ada Lovelace" size={s} src={IMG} />}</For>
         </div>
 
         <h2>Shapes</h2>
-        <div class="av__row">
-          <span class="av__a">AB</span>
-          <span class="av__a av__a--sq">AB</span>
+        <div class="avt__row">
+          <Avatar name="Ada Lovelace" src={IMG} size="lg" />
+          <Avatar name="Ada Lovelace" src={IMG} size="lg" shape="square" />
+          <Avatar name="Grace Hopper" size="lg" shape="square" />
         </div>
 
         <h2>Group</h2>
-        <p>A group overlaps avatars with a surface-colored ring. Show a limited number and a count for the rest.</p>
-        <div class="av__row">
-          <span class="av__stack">
-            <span class="av__a">AB</span>
-            <span class="av__a">CD</span>
-            <span class="av__a">EF</span>
-            <span class="av__a">+4</span>
-          </span>
+        <div class="avt__row">
+          <AvatarGroup>
+            <Avatar name="Ada Lovelace" src={IMG} />
+            <Avatar name="Grace Hopper" />
+            <Avatar name="Alan Turing" />
+            <Avatar name="Margaret Hamilton" />
+          </AvatarGroup>
         </div>
 
-        <h2>Proposed props</h2>
+        <h2>Props</h2>
         <table>
           <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
           <tbody>
-            {props.map((p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td><td>{p[3]}</td></tr>
-            ))}
+            <For each={props}>{(p) => <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td><td>{p[3]}</td></tr>}</For>
           </tbody>
         </table>
 
-        <h2>Usage</h2>
-        <h3>Do</h3>
+        <h2>Guidance</h2>
         <ul>
-          <li>Always provide a name so the initials fallback is meaningful.</li>
-          <li>Use the same size for avatars in one list.</li>
-          <li>Pair with a visible name where space allows.</li>
-        </ul>
-        <h3>Don't</h3>
-        <ul>
-          <li>Don't use avatars as decorative icons; use an icon instead.</li>
-          <li>Don't rely on color alone to tell people apart.</li>
-          <li>Don't stretch non-square images; crop them.</li>
+          <li>Do use square images cropped around the subject; they are cover-fitted.</li>
+          <li>Do use AvatarGroup for stacked participants and summarize overflow with a count avatar via <code>fallback</code>.</li>
+          <li>Don't use avatars as decoration or for content images.</li>
+          <li>Don't rely on color alone to tell people apart; keep names available nearby.</li>
         </ul>
 
         <h2>Accessibility</h2>
-        <ul>
-          <li>Images need an <code>alt</code> with the person's name. If the name is adjacent as text, use empty alt to avoid repetition.</li>
-          <li>The initials fallback should be exposed with the full name as its accessible label, not read letter by letter.</li>
-          <li>Initials text must meet 4.5:1 contrast against its background.</li>
-          <li>If an avatar is clickable, wrap it in a button or link with a visible focus ring and a minimum 24px target.</li>
-        </ul>
+        <p>The avatar exposes <code>role="img"</code> with the name as its label, and the inner image is hidden from assistive tech to avoid duplicate announcements. When the name is already printed beside the avatar, the label is redundant but harmless.</p>
       </div>
     </PageShell>
   );

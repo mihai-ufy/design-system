@@ -1,4 +1,5 @@
 import { Switch as KSwitch } from "@kobalte/core/switch";
+import "./Switch.css";
 import type { JSX } from "@solidjs/web";
 
 export interface SwitchProps {
@@ -6,6 +7,7 @@ export interface SwitchProps {
   checked?: boolean;
   defaultChecked?: boolean;
   disabled?: boolean;
+  size?: "sm" | "md" | "lg";
   name?: string;
   onChange?: (checked: boolean) => void;
 }
@@ -14,7 +16,7 @@ export interface SwitchProps {
 export function Switch(props: SwitchProps) {
   return (
     <KSwitch
-      class="ds-switch"
+      class={`ds-switch ds-switch--${props.size ?? "md"}`}
       checked={props.checked}
       defaultChecked={props.defaultChecked}
       disabled={props.disabled}

@@ -1,0 +1,61 @@
+import { DropdownMenu } from "@kobalte/core/dropdown-menu";
+import { For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import "./Menu.css";
+
+export type MenuEntry =
+  | { type?: "item"; label: JSX.Element; onSelect?: () => void; disabled?: boolean; danger?: boolean; shortcut?: string; icon?: JSX.Element; href?: string }
+  | { type: "separator" }
+  | { type: "group"; label: string; items: MenuEntry[] };
+
+export interface MenuProps {
+  /** Content of the trigger button (or use `triggerClass` to restyle). */
+  trigger: JSX.Element;
+  items: MenuEntry[];
+  placement?: "bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "right-start" | "left-start";
+  disabled?: boolean;
+  triggerClass?: string;
+  "aria-label"?: string;
+}
+
+function Entry(props: { entry: MenuEntry }) {
+  const e = props.entry;
+  if (e.type === "separator") return <DropdownMenu.Separator class="ds-menu__separator" />;
+  if (e.type === "group") {
+    return (
+      <DropdownMenu.Group class="ds-menu__group">
+        <DropdownMenu.GroupLabel class="ds-menu__group-label">{e.label}</DropdownMenu.GroupLabel>
+        <For each={e.items}>{(i) => <Entry entry={i} />}</For>
+      </DropdownMenu.Group>
+    );
+  }
+  return (
+    <DropdownMenu.Item
+      class={`ds-menu__item${e.danger ? " ds-menu__item--danger" : ""}`}
+      disabled={e.disabled}
+      onSelect={e.onSelect}
+      as={e.href ? "a" : undefined}
+      {...(e.href ? { href: e.href } : {})}
+    >
+      <Show when={e.icon}><span class="ds-menu__icon" aria-hidden="true">{e.icon}</span></Show>
+      <span class="ds-menu__label">{e.label}</span>
+      <Show when={e.shortcut}><kbd class="ds-menu__shortcut">{e.shortcut}</kbd></Show>
+    </DropdownMenu.Item>
+  );
+}
+
+/** Dropdown menu built on Kobalte's DropdownMenu. */
+export function Menu(props: MenuProps) {
+  return (
+    <DropdownMenu placement={props.placement ?? "bottom-start"} gutter={4}>
+      <DropdownMenu.Trigger class={props.triggerClass ?? "ds-menu__trigger"} disabled={props.disabled} aria-label={props["aria-label"]}>
+        {props.trigger}
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content class="ds-menu">
+          <For each={props.items}>{(e) => <Entry entry={e} />}</For>
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu>
+  );
+}

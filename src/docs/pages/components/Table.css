@@ -1,20 +1,8 @@
 .tbl p, .tbl li { color: var(--ds-text-muted); line-height: 1.6; }
 .tbl h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
-.tbl__notice { padding: var(--ds-space-3) var(--ds-space-4); border: 1px solid var(--ds-border); border-left: 3px solid var(--ds-primary);
-  background: var(--ds-primary-soft); border-radius: var(--ds-radius-md); }
-.tbl__notice p { margin: 0; color: inherit; }
-.tbl__wrap { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); overflow-x: auto; background: var(--ds-surface); }
-.tbl__mock { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.tbl__mock caption { text-align: left; padding: var(--ds-space-3); font-weight: 600; }
-.tbl__mock th, .tbl__mock td { text-align: left; padding: var(--ds-space-3); border-bottom: 1px solid var(--ds-border); }
-.tbl__mock th { color: var(--ds-text-muted); font-weight: 600; }
-.tbl__mock tbody tr:last-child td { border-bottom: 0; }
-.tbl__mock--dense th, .tbl__mock--dense td { padding: var(--ds-space-1) var(--ds-space-3); }
-.tbl__mock--striped tbody tr:nth-child(even) { background: var(--ds-primary-soft); }
-.tbl__num { text-align: right !important; font-variant-numeric: tabular-nums; }
-.tbl__pill { padding: 2px var(--ds-space-2); border-radius: var(--ds-radius-full); background: var(--ds-primary-soft); color: var(--ds-primary); font-size: var(--ds-text-xs, 12px); }
+.tbl__stack { display: flex; flex-direction: column; gap: var(--ds-space-4); }
 .tbl__props { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.tbl__props th, .tbl__props td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; }
-.tbl__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--ds-space-4); }
-.tbl__col { padding: var(--ds-space-3) var(--ds-space-4); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
-.tbl__col h3 { margin: 0 0 var(--ds-space-2); font-size: var(--ds-text-md, 1rem); }
+.tbl__props th, .tbl__props td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.tbl__dd { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-4); }
+.tbl__dd > div { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); padding: var(--ds-space-3); }
+.tbl__do { color: var(--ds-success); } .tbl__dont { color: var(--ds-danger); }

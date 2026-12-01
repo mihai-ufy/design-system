@@ -1,81 +1,81 @@
+import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Card } from "../../../components/Card";
 import { Button } from "../../../components/Button";
-import { Badge } from "../../../components/Badge";
 import "./Card.css";
+
+const props = [
+  ["title", "string", "-", "Optional heading rendered at the top."],
+  ["variant", '"default" | "muted" | "flat"', '"default"', "Surface treatment. Muted uses the page background; flat removes the shadow."],
+  ["padding", '"none" | "sm" | "md" | "lg"', '"md"', "Inner padding. Use none for edge-to-edge media."],
+  ["interactive", "boolean", "false", "Adds hover elevation and focus ring."],
+  ["footer", "JSX.Element", "-", "Footer area separated by a divider."],
+  ["children", "JSX.Element", "-", "Card body."],
+  ["class", "string", "-", "Extra class names. Other HTML attributes pass through."],
+];
 
 export default function CardPage() {
   return (
     <PageShell title="Card" section="Components">
-      <div class="crd">
-        <p>A card is a bordered surface that groups related content. It has an optional title and accepts any children.</p>
-
-        <h2>Import</h2>
-        <pre><code>{`import { Card } from "./components/Card";`}</code></pre>
+      <div class="cardp">
+        <p>Cards group related content and actions into a single contained surface.</p>
 
         <h2>Default</h2>
-        <p>Without a title, the card is a plain container.</p>
-        <div class="crd__demo"><Card>Your changes are saved automatically.</Card></div>
-        <pre><code>{`<Card>Your changes are saved automatically.</Card>`}</code></pre>
+        <Card title="Project settings">Manage the name, domain and environment of this project.</Card>
 
-        <h2>With title</h2>
-        <p>The <code>title</code> prop renders an <code>h3</code> at the top of the card.</p>
-        <div class="crd__demo">
-          <Card title="Profile">Name, email and avatar for your account.</Card>
+        <h2>Variants</h2>
+        <div class="cardp__row">
+          <For each={["default", "muted", "flat"] as const}>{(v) => (
+            <Card variant={v} title={v}><p>A {v} card.</p></Card>
+          )}</For>
         </div>
-        <pre><code>{`<Card title="Profile">Name, email and avatar for your account.</Card>`}</code></pre>
 
-        <h2>Composed content</h2>
-        <p>Children are free-form, so cards can hold other components. Layout inside the card is up to you.</p>
-        <div class="crd__demo">
-          <Card title="Plan">
-            <p><Badge tone="success">Active</Badge></p>
-            <Button variant="primary">Manage plan</Button>
-          </Card>
-          <Card title="Notifications">
-            <p>Choose which emails you receive.</p>
-          </Card>
+        <h2>Padding</h2>
+        <div class="cardp__row">
+          <For each={["none", "sm", "md", "lg"] as const}>{(p) => (
+            <Card padding={p}><p>{p === "none" ? "No padding" : `Padding ${p}`}</p></Card>
+          )}</For>
         </div>
-        <pre><code>{`<Card title="Plan">
-  <Badge tone="success">Active</Badge>
-  <Button variant="primary">Manage plan</Button>
-</Card>`}</code></pre>
+
+        <h2>With footer</h2>
+        <Card title="Deployment" footer={<><span>Updated 2 minutes ago</span><Button size="sm">Redeploy</Button></>}>
+          Production is live and healthy.
+        </Card>
+
+        <h2>Interactive</h2>
+        <div class="cardp__row">
+          <Card interactive tabindex={0} title="Open dashboard"><p>Hover or focus to see elevation.</p></Card>
+        </div>
 
         <h2>Props</h2>
         <table>
           <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
           <tbody>
-            <tr><td><code>title</code></td><td><code>string</code></td><td>none</td><td>Optional heading rendered as an <code>h3</code>.</td></tr>
-            <tr><td><code>children</code></td><td><code>JSX.Element</code></td><td>required</td><td>Card content.</td></tr>
+            <For each={props}>{(r) => (
+              <tr><td><code>{r[0]}</code></td><td><code>{r[1]}</code></td><td><code>{r[2]}</code></td><td>{r[3]}</td></tr>
+            )}</For>
           </tbody>
         </table>
-        <p>The card has no variants or interactive states. It renders a <code>section</code> element with the class <code>ds-card</code>, using the surface, border and large radius tokens.</p>
 
         <h2>Usage</h2>
-        <div class="crd__dd">
-          <div>
-            <h3>Do</h3>
-            <ul>
-              <li>Group content that belongs to one topic, such as a settings section or a dashboard tile.</li>
-              <li>Keep titles short and descriptive.</li>
-              <li>Use one card per topic and space cards with the spacing tokens.</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Don't</h3>
-            <ul>
-              <li>Nest cards inside cards.</li>
-              <li>Wrap an entire page in a single card.</li>
-              <li>Use a card for tabular data or for overlay content such as dialogs.</li>
-            </ul>
-          </div>
+        <div class="cardp__dd">
+          <div class="cardp__do"><strong>Do</strong><ul>
+            <li>Keep one subject per card.</li>
+            <li>Place actions in the footer.</li>
+            <li>Make the entire card interactive only when it has a single destination.</li>
+          </ul></div>
+          <div class="cardp__dont"><strong>Don't</strong><ul>
+            <li>Nest cards inside cards.</li>
+            <li>Put several unrelated primary actions in one card.</li>
+            <li>Use a card when plain layout spacing would do.</li>
+          </ul></div>
         </div>
 
         <h2>Accessibility</h2>
         <ul>
-          <li>The card renders a <code>section</code> element. It has no accessible name, so it is not announced as a landmark.</li>
-          <li>The title is an <code>h3</code>. Place cards under an <code>h2</code> so the heading order stays correct.</li>
-          <li>The card itself is not focusable or clickable. Put links and buttons inside it.</li>
+          <li>The card renders a <code>section</code>; the title is an <code>h3</code>, so keep heading levels in order.</li>
+          <li>An interactive card should contain a real link or button, or be given a role and <code>tabindex</code> with key handling.</li>
+          <li>Focus is shown with a visible ring using the focus token in light and dark themes.</li>
         </ul>
       </div>
     </PageShell>

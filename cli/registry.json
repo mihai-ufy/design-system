@@ -2,73 +2,947 @@
   "package": "design-system",
   "components": [
     {
-      "name": "Button", "status": "available", "category": "actions", "import": "Button",
+      "name": "Button",
+      "status": "available",
+      "category": "actions",
+      "import": "Button",
       "description": "Triggers an action (submit, save, delete, open a dialog). Renders a native <button>.",
-      "useWhen": ["primary or secondary page action", "submit a form", "destructive confirmation", "low-emphasis toolbar action (ghost)"],
-      "avoidWhen": ["navigating to another page (use a link)"],
-      "keywords": ["cta", "submit", "click", "action", "save", "delete", "link-button"],
+      "useWhen": [
+        "primary or secondary page action",
+        "submit a form",
+        "destructive confirmation",
+        "low-emphasis toolbar action (ghost)"
+      ],
+      "avoidWhen": [
+        "navigating to another page (use a link)"
+      ],
+      "keywords": [
+        "cta",
+        "submit",
+        "click",
+        "action",
+        "save",
+        "delete",
+        "link-button"
+      ],
       "props": [
-        { "name": "variant", "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"", "default": "primary", "description": "Visual emphasis. Use one primary per view; danger for destructive actions." },
-        { "name": "size", "type": "\"sm\" | \"md\" | \"lg\"", "default": "md", "description": "Button size." },
-        { "name": "children", "type": "JSX.Element", "description": "Label content." },
-        { "name": "...JSX.ButtonHTMLAttributes", "type": "native", "description": "onClick, disabled, type (defaults to \"button\"; set \"submit\" in forms), aria-*, etc." }
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+          "default": "primary",
+          "description": "Visual emphasis. Use one primary per view; danger for destructive actions."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "md",
+          "description": "Button size."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Label content."
+        },
+        {
+          "name": "shape",
+          "type": "\"square\" | \"pill\" | \"circle\"",
+          "description": "Shape."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "description": "Show spinner and disable."
+        },
+        {
+          "name": "prefix",
+          "type": "JSX.Element",
+          "description": "Leading icon."
+        },
+        {
+          "name": "suffix",
+          "type": "JSX.Element",
+          "description": "Trailing icon."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "description": "Fill container."
+        },
+        {
+          "name": "...JSX.ButtonHTMLAttributes",
+          "type": "native",
+          "description": "onClick, disabled, type (defaults to \"button\"; set \"submit\" in forms), aria-*, etc."
+        }
       ],
       "example": "<Button variant=\"primary\" onClick={save}>Save</Button>",
-      "related": ["Modal", "Menu"]
+      "related": [
+        "Modal",
+        "Menu"
+      ]
     },
     {
-      "name": "TextField", "status": "available", "category": "forms", "import": "TextField",
+      "name": "TextField",
+      "status": "available",
+      "category": "forms",
+      "import": "TextField",
       "description": "Labelled single-line text input with optional hint and error message, wired up with aria-describedby / aria-invalid.",
-      "useWhen": ["collect short free text, email, password, number", "form field needing validation feedback"],
-      "avoidWhen": ["choose from fixed options (use Select)", "boolean values (use Checkbox or Switch)"],
-      "keywords": ["input", "form", "field", "email", "password", "validation", "label", "error"],
+      "useWhen": [
+        "collect short free text, email, password, number",
+        "form field needing validation feedback"
+      ],
+      "avoidWhen": [
+        "choose from fixed options (use Select)",
+        "boolean values (use Checkbox or Switch)"
+      ],
+      "keywords": [
+        "input",
+        "form",
+        "field",
+        "email",
+        "password",
+        "validation",
+        "label",
+        "error"
+      ],
       "props": [
-        { "name": "label", "type": "string", "required": true, "description": "Visible label; always required for accessibility." },
-        { "name": "hint", "type": "string", "description": "Helper text under the input." },
-        { "name": "error", "type": "string", "description": "Error message; replaces hint and sets aria-invalid." },
-        { "name": "...JSX.InputHTMLAttributes", "type": "native", "description": "type, value, onInput, placeholder, disabled, id, etc." }
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label; always required for accessibility."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Helper text under the input."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Error message; replaces hint and sets aria-invalid."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size."
+        },
+        {
+          "name": "prefix",
+          "type": "JSX.Element",
+          "description": "Leading content."
+        },
+        {
+          "name": "suffix",
+          "type": "JSX.Element",
+          "description": "Trailing content."
+        },
+        {
+          "name": "...JSX.InputHTMLAttributes",
+          "type": "native",
+          "description": "type, value, onInput, placeholder, disabled, id, etc."
+        }
       ],
       "example": "<TextField label=\"Email\" type=\"email\" hint=\"We never share it\" error={err()} />",
-      "related": ["Select", "Checkbox", "Switch"]
+      "related": [
+        "Select",
+        "Checkbox",
+        "Switch"
+      ]
     },
     {
-      "name": "Card", "status": "available", "category": "layout", "import": "Card",
+      "name": "Card",
+      "status": "available",
+      "category": "layout",
+      "import": "Card",
       "description": "Surface container with optional title that groups related content.",
-      "useWhen": ["group related content or settings", "dashboard tiles", "form sections"],
-      "avoidWhen": ["tabular data (use Table)", "overlay content (use Modal)"],
-      "keywords": ["container", "panel", "surface", "box", "section", "tile"],
+      "useWhen": [
+        "group related content or settings",
+        "dashboard tiles",
+        "form sections"
+      ],
+      "avoidWhen": [
+        "tabular data (use Table)",
+        "overlay content (use Modal)"
+      ],
+      "keywords": [
+        "container",
+        "panel",
+        "surface",
+        "box",
+        "section",
+        "tile"
+      ],
       "props": [
-        { "name": "title", "type": "string", "description": "Optional heading rendered as <h3>." },
-        { "name": "children", "type": "JSX.Element", "required": true, "description": "Card content." }
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Optional heading rendered as <h3>."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": true,
+          "description": "Card content."
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"muted\" | \"flat\"",
+          "description": "Style."
+        },
+        {
+          "name": "padding",
+          "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+          "description": "Padding."
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "description": "Hover affordance."
+        },
+        {
+          "name": "footer",
+          "type": "JSX.Element",
+          "description": "Footer."
+        }
       ],
       "example": "<Card title=\"Profile\">...</Card>",
-      "related": ["Table", "Collapse"]
+      "related": [
+        "Table",
+        "Collapse"
+      ]
     },
     {
-      "name": "Badge", "status": "available", "category": "data-display", "import": "Badge",
+      "name": "Badge",
+      "status": "available",
+      "category": "data-display",
+      "import": "Badge",
       "description": "Small inline label conveying status or category.",
-      "useWhen": ["status of an item (paid, failed, draft)", "counts or categories next to a label"],
-      "avoidWhen": ["interactive actions (use Button)", "transient feedback (use Toast)"],
-      "keywords": ["status", "tag", "chip", "label", "pill"],
+      "useWhen": [
+        "status of an item (paid, failed, draft)",
+        "counts or categories next to a label"
+      ],
+      "avoidWhen": [
+        "interactive actions (use Button)",
+        "transient feedback (use Toast)"
+      ],
+      "keywords": [
+        "status",
+        "tag",
+        "chip",
+        "label",
+        "pill"
+      ],
       "props": [
-        { "name": "tone", "type": "\"neutral\" | \"info\" | \"success\" | \"danger\"", "default": "neutral", "description": "Semantic colour." },
-        { "name": "children", "type": "JSX.Element", "required": true, "description": "Badge text." }
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"info\" | \"success\" | \"danger\"",
+          "default": "neutral",
+          "description": "Semantic colour."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": true,
+          "description": "Badge text."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size."
+        },
+        {
+          "name": "mono",
+          "type": "boolean",
+          "description": "Monospace."
+        }
       ],
       "example": "<Badge tone=\"success\">Paid</Badge>",
-      "related": ["Table", "Avatar"]
+      "related": [
+        "Table",
+        "Avatar"
+      ]
     },
-    { "name": "Avatar", "status": "planned", "category": "data-display", "description": "User or entity image with initials fallback.", "useWhen": ["show a user identity", "lists of people"], "keywords": ["user", "profile", "picture", "image"], "related": ["Badge", "Menu"] },
-    { "name": "Checkbox", "status": "planned", "category": "forms", "description": "Boolean or multi-select choice, submitted with a form.", "useWhen": ["agree to terms", "select multiple options", "table row selection"], "keywords": ["check", "boolean", "multi-select", "form"], "related": ["Switch", "TextField"] },
-    { "name": "Collapse", "status": "planned", "category": "layout", "description": "Expandable/collapsible section (accordion).", "useWhen": ["progressive disclosure", "FAQ", "advanced settings"], "keywords": ["accordion", "expand", "disclosure", "faq"], "related": ["Card", "Tabs"] },
-    { "name": "Menu", "status": "planned", "category": "navigation", "description": "Dropdown list of actions anchored to a trigger.", "useWhen": ["row actions (more menu)", "user account menu"], "keywords": ["dropdown", "context", "actions", "popover", "kebab"], "related": ["Button", "Select"] },
-    { "name": "Modal", "status": "planned", "category": "overlay", "description": "Dialog that blocks the page to request a decision or input.", "useWhen": ["confirm destructive action", "short focused form"], "avoidWhen": ["non-blocking messages (use Toast)"], "keywords": ["dialog", "popup", "confirm", "overlay"], "related": ["Button", "Toast"] },
-    { "name": "Select", "status": "planned", "category": "forms", "description": "Choose one option from a list.", "useWhen": ["pick from 5+ fixed options", "country, currency, role"], "keywords": ["dropdown", "picker", "option", "combobox", "form"], "related": ["TextField", "Menu"] },
-    { "name": "Skeleton", "status": "planned", "category": "feedback", "description": "Placeholder shaped like content while it loads.", "useWhen": ["initial page or card load", "layout-stable loading"], "keywords": ["loading", "placeholder", "shimmer"], "related": ["Spinner"] },
-    { "name": "Spinner", "status": "planned", "category": "feedback", "description": "Indeterminate loading indicator.", "useWhen": ["button or small area pending", "unknown duration"], "keywords": ["loading", "progress", "busy", "pending"], "related": ["Skeleton", "Button"] },
-    { "name": "Switch", "status": "planned", "category": "forms", "description": "Toggle that applies immediately.", "useWhen": ["enable/disable a setting instantly"], "keywords": ["toggle", "on", "off", "setting", "boolean"], "related": ["Checkbox"] },
-    { "name": "Table", "status": "planned", "category": "data-display", "description": "Rows and columns of structured data.", "useWhen": ["lists of records", "comparing attributes", "admin/data pages"], "keywords": ["grid", "rows", "columns", "data", "list"], "related": ["Badge", "Card", "Menu"] },
-    { "name": "Tabs", "status": "planned", "category": "navigation", "description": "Switch between related views in the same context.", "useWhen": ["split a page into peer sections", "settings categories"], "keywords": ["tab", "panel", "sections", "views", "navigation"], "related": ["Collapse", "Card"] },
-    { "name": "Toast", "status": "planned", "category": "feedback", "description": "Transient, non-blocking notification.", "useWhen": ["confirm save succeeded", "background error"], "keywords": ["notification", "snackbar", "alert", "message"], "related": ["Modal", "Badge"] },
-    { "name": "Tooltip", "status": "planned", "category": "overlay", "description": "Short hint shown on hover/focus.", "useWhen": ["explain an icon-only button", "supplementary info"], "keywords": ["hint", "hover", "help", "popover"], "related": ["Button"] }
+    {
+      "name": "Avatar",
+      "status": "available",
+      "category": "data-display",
+      "description": "User or entity image with initials fallback.",
+      "useWhen": [
+        "show a user identity",
+        "lists of people"
+      ],
+      "keywords": [
+        "user",
+        "profile",
+        "picture",
+        "image"
+      ],
+      "related": [
+        "Badge",
+        "Menu"
+      ],
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Full name; used for initials fallback and alt text.",
+          "required": true
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "description": "Image URL."
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "description": "Avatar size.",
+          "default": "md"
+        },
+        {
+          "name": "shape",
+          "type": "\"circle\" | \"square\"",
+          "description": "Shape.",
+          "default": "circle"
+        },
+        {
+          "name": "fallback",
+          "type": "JSX.Element",
+          "description": "Custom fallback content."
+        }
+      ],
+      "import": "Avatar",
+      "exports": [
+        "Avatar",
+        "AvatarGroup"
+      ]
+    },
+    {
+      "name": "Checkbox",
+      "status": "available",
+      "category": "forms",
+      "description": "Boolean or multi-select choice, submitted with a form.",
+      "useWhen": [
+        "agree to terms",
+        "select multiple options",
+        "table row selection"
+      ],
+      "keywords": [
+        "check",
+        "boolean",
+        "multi-select",
+        "form"
+      ],
+      "related": [
+        "Switch",
+        "TextField"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "JSX.Element",
+          "description": "Visible label.",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "JSX.Element",
+          "description": "Helper text."
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "description": "Controlled state."
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "description": "Initial state."
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "description": "Mixed state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disable."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "description": "Invalid state."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "description": "Size."
+        },
+        {
+          "name": "onChange",
+          "type": "(checked: boolean) => void",
+          "description": "Change handler."
+        }
+      ],
+      "import": "Checkbox"
+    },
+    {
+      "name": "Collapse",
+      "status": "available",
+      "category": "layout",
+      "description": "Expandable/collapsible section (accordion).",
+      "useWhen": [
+        "progressive disclosure",
+        "FAQ",
+        "advanced settings"
+      ],
+      "keywords": [
+        "accordion",
+        "expand",
+        "disclosure",
+        "faq"
+      ],
+      "related": [
+        "Card",
+        "Tabs"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "Header content.",
+          "required": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "Initial open state."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Open handler."
+        },
+        {
+          "name": "CollapseGroup",
+          "type": "items, type: single|multiple",
+          "description": "Accordion built from {value,title,content} items."
+        }
+      ],
+      "import": "Collapse",
+      "exports": [
+        "Collapse",
+        "CollapseGroup"
+      ]
+    },
+    {
+      "name": "Menu",
+      "status": "available",
+      "category": "navigation",
+      "description": "Dropdown list of actions anchored to a trigger.",
+      "useWhen": [
+        "row actions (more menu)",
+        "user account menu"
+      ],
+      "keywords": [
+        "dropdown",
+        "context",
+        "actions",
+        "popover",
+        "kebab"
+      ],
+      "related": [
+        "Button",
+        "Select"
+      ],
+      "props": [
+        {
+          "name": "trigger",
+          "type": "JSX.Element",
+          "description": "Element that opens the menu.",
+          "required": true
+        },
+        {
+          "name": "items",
+          "type": "MenuEntry[]",
+          "description": "Items, separators and groups.",
+          "required": true
+        },
+        {
+          "name": "placement",
+          "type": "string",
+          "description": "e.g. bottom-start, top, right-start."
+        }
+      ],
+      "import": "Menu"
+    },
+    {
+      "name": "Modal",
+      "status": "available",
+      "category": "overlay",
+      "description": "Dialog that blocks the page to request a decision or input.",
+      "useWhen": [
+        "confirm destructive action",
+        "short focused form"
+      ],
+      "avoidWhen": [
+        "non-blocking messages (use Toast)"
+      ],
+      "keywords": [
+        "dialog",
+        "popup",
+        "confirm",
+        "overlay"
+      ],
+      "related": [
+        "Button",
+        "Toast"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "Dialog title.",
+          "required": true
+        },
+        {
+          "name": "trigger",
+          "type": "JSX.Element",
+          "description": "Opener."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Controlled open state."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Open handler."
+        },
+        {
+          "name": "description",
+          "type": "JSX.Element",
+          "description": "Subtitle."
+        },
+        {
+          "name": "actions",
+          "type": "JSX.Element",
+          "description": "Footer actions."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Width."
+        }
+      ],
+      "import": "Modal"
+    },
+    {
+      "name": "Select",
+      "status": "available",
+      "category": "forms",
+      "description": "Choose one option from a list.",
+      "useWhen": [
+        "pick from 5+ fixed options",
+        "country, currency, role"
+      ],
+      "keywords": [
+        "dropdown",
+        "picker",
+        "option",
+        "combobox",
+        "form"
+      ],
+      "related": [
+        "TextField",
+        "Menu"
+      ],
+      "props": [
+        {
+          "name": "options",
+          "type": "{value,label,disabled?}[]",
+          "description": "Options.",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "JSX.Element",
+          "description": "Label."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Placeholder."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Controlled value."
+        },
+        {
+          "name": "error",
+          "type": "JSX.Element",
+          "description": "Error message."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string | null) => void",
+          "description": "Change handler."
+        }
+      ],
+      "import": "Select"
+    },
+    {
+      "name": "Skeleton",
+      "status": "available",
+      "category": "feedback",
+      "description": "Placeholder shaped like content while it loads.",
+      "useWhen": [
+        "initial page or card load",
+        "layout-stable loading"
+      ],
+      "keywords": [
+        "loading",
+        "placeholder",
+        "shimmer"
+      ],
+      "related": [
+        "Spinner"
+      ],
+      "props": [
+        {
+          "name": "shape",
+          "type": "\"text\" | \"rect\" | \"circle\"",
+          "description": "Shape.",
+          "default": "text"
+        },
+        {
+          "name": "width",
+          "type": "string | number",
+          "description": "Width."
+        },
+        {
+          "name": "height",
+          "type": "string | number",
+          "description": "Height."
+        },
+        {
+          "name": "static",
+          "type": "boolean",
+          "description": "Disable shimmer."
+        }
+      ],
+      "import": "Skeleton"
+    },
+    {
+      "name": "Spinner",
+      "status": "available",
+      "category": "feedback",
+      "description": "Indeterminate loading indicator.",
+      "useWhen": [
+        "button or small area pending",
+        "unknown duration"
+      ],
+      "keywords": [
+        "loading",
+        "progress",
+        "busy",
+        "pending"
+      ],
+      "related": [
+        "Skeleton",
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size."
+        },
+        {
+          "name": "color",
+          "type": "\"muted\" | \"primary\" | \"current\"",
+          "description": "Color."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible label.",
+          "default": "Loading"
+        }
+      ],
+      "import": "Spinner"
+    },
+    {
+      "name": "Switch",
+      "status": "available",
+      "category": "forms",
+      "description": "Toggle that applies immediately.",
+      "useWhen": [
+        "enable/disable a setting instantly"
+      ],
+      "keywords": [
+        "toggle",
+        "on",
+        "off",
+        "setting",
+        "boolean"
+      ],
+      "related": [
+        "Checkbox"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "JSX.Element",
+          "description": "Label.",
+          "required": true
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "description": "Controlled state."
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "description": "Initial state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disable."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size.",
+          "default": "md"
+        },
+        {
+          "name": "onChange",
+          "type": "(checked: boolean) => void",
+          "description": "Change handler."
+        }
+      ],
+      "import": "Switch"
+    },
+    {
+      "name": "Table",
+      "status": "available",
+      "category": "data-display",
+      "description": "Rows and columns of structured data.",
+      "useWhen": [
+        "lists of records",
+        "comparing attributes",
+        "admin/data pages"
+      ],
+      "keywords": [
+        "grid",
+        "rows",
+        "columns",
+        "data",
+        "list"
+      ],
+      "related": [
+        "Badge",
+        "Card",
+        "Menu"
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Density."
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "description": "Zebra rows."
+        },
+        {
+          "name": "hoverable",
+          "type": "boolean",
+          "description": "Row hover."
+        },
+        {
+          "name": "caption",
+          "type": "JSX.Element",
+          "description": "Caption."
+        },
+        {
+          "name": "parts",
+          "type": "TableHead, TableBody, TableRow, TableCell, TableHeaderCell",
+          "description": "Compose the table."
+        }
+      ],
+      "import": "Table",
+      "exports": [
+        "Table",
+        "TableHead",
+        "TableBody",
+        "TableRow",
+        "TableCell",
+        "TableHeaderCell"
+      ]
+    },
+    {
+      "name": "Tabs",
+      "status": "available",
+      "category": "navigation",
+      "description": "Switch between related views in the same context.",
+      "useWhen": [
+        "split a page into peer sections",
+        "settings categories"
+      ],
+      "keywords": [
+        "tab",
+        "panel",
+        "sections",
+        "views",
+        "navigation"
+      ],
+      "related": [
+        "Collapse",
+        "Card"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "{value,label,content?,disabled?}[]",
+          "description": "Tabs.",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"underline\" | \"secondary\"",
+          "description": "Style."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "description": "Layout."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Controlled value."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "description": "Change handler."
+        }
+      ],
+      "import": "Tabs"
+    },
+    {
+      "name": "Toast",
+      "status": "available",
+      "category": "feedback",
+      "description": "Transient, non-blocking notification.",
+      "useWhen": [
+        "confirm save succeeded",
+        "background error"
+      ],
+      "keywords": [
+        "notification",
+        "snackbar",
+        "alert",
+        "message"
+      ],
+      "related": [
+        "Modal",
+        "Badge"
+      ],
+      "props": [
+        {
+          "name": "toast.show/success/error/info",
+          "type": "(string | ToastProps) => id",
+          "description": "Show a toast; toast.dismiss(id), toast.clear()."
+        },
+        {
+          "name": "Toaster",
+          "type": "component",
+          "description": "Mount once at app root."
+        }
+      ],
+      "import": "Toaster, toast",
+      "exports": [
+        "Toaster",
+        "toast"
+      ]
+    },
+    {
+      "name": "Tooltip",
+      "status": "available",
+      "category": "overlay",
+      "description": "Short hint shown on hover/focus.",
+      "useWhen": [
+        "explain an icon-only button",
+        "supplementary info"
+      ],
+      "keywords": [
+        "hint",
+        "hover",
+        "help",
+        "popover"
+      ],
+      "related": [
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "content",
+          "type": "JSX.Element",
+          "description": "Tooltip content.",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Trigger.",
+          "required": true
+        },
+        {
+          "name": "placement",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+          "description": "Placement."
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "description": "ms."
+        },
+        {
+          "name": "inverted",
+          "type": "boolean",
+          "description": "Dark style."
+        }
+      ],
+      "import": "Tooltip"
+    }
   ]
 }

@@ -1,20 +1,11 @@
 .mnu p, .mnu li { color: var(--ds-text-muted); line-height: 1.6; }
 .mnu h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.mnu__row { display: flex; gap: var(--ds-space-4); align-items: center; flex-wrap: wrap; padding: var(--ds-space-4);
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .mnu table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
 .mnu th, .mnu td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
-.mnu pre { padding: var(--ds-space-3); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); overflow-x: auto; }
-.mnu__notice { padding: var(--ds-space-3) var(--ds-space-4); background: var(--ds-primary-soft); color: var(--ds-primary);
-  border-radius: var(--ds-radius-md); font-weight: 600; }
-.mnu__demo { display: flex; gap: var(--ds-space-6); flex-wrap: wrap; align-items: flex-start; padding: var(--ds-space-4);
-  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); }
-.mnu__trigger { padding: var(--ds-space-2) var(--ds-space-4); border: 1px solid var(--ds-border); background: var(--ds-surface);
-  color: inherit; border-radius: var(--ds-radius-md); font: inherit; }
-.mnu__list { min-width: 180px; margin-top: var(--ds-space-1); padding: var(--ds-space-1); background: var(--ds-surface);
-  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); }
-.mnu__item { display: block; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-sm);
-  font-size: var(--ds-text-sm); color: var(--ds-text); }
-.mnu__item--active { background: var(--ds-primary-soft); }
-.mnu__item--disabled { opacity: 0.45; }
-.mnu__item--danger { color: var(--ds-danger, #d33); }
-.mnu__sep { height: 1px; margin: var(--ds-space-1) 0; background: var(--ds-border); }
-.mnu__label { padding: var(--ds-space-1) var(--ds-space-3); font-size: var(--ds-text-xs, 12px); color: var(--ds-text-muted); }
+.mnu__dos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-4); }
+.mnu__do, .mnu__dont { padding: var(--ds-space-3) var(--ds-space-4); border-radius: var(--ds-radius-md); }
+.mnu__do { background: var(--ds-success-soft); }
+.mnu__dont { background: var(--ds-danger-soft); }
+.mnu__do strong, .mnu__dont strong { display: block; color: var(--ds-text); }

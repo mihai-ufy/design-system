@@ -31,7 +31,7 @@ export default function AccessibilityPage() {
         <p>Native controls keep native behavior: Tab and Shift+Tab move focus, Enter or Space activate a Button, and disabled buttons leave the tab order. Switch, built on Kobalte, toggles with Space. Keep tab order matching visual order and do not use positive <code>tabindex</code> values.</p>
 
         <h2>Kobalte primitives</h2>
-        <p>Where a widget needs roles, state and keyboard handling that HTML lacks, the system wraps Kobalte rather than reimplementing it. Switch is the current example. Kobalte exposes state as data attributes (<code>data-checked</code>, <code>data-disabled</code>) which the styles use, so visual and accessible state cannot drift apart. Planned overlays and composite widgets (Menu, Modal, Select, Tabs) will follow the same approach, including focus trapping and return of focus.</p>
+        <p>Where a widget needs roles, state and keyboard handling that HTML lacks, the system wraps Kobalte rather than reimplementing it. Switch, Checkbox, Select, Menu, Modal, Tabs, and Tooltip are built this way. Kobalte exposes state as data attributes (<code>data-checked</code>, <code>data-disabled</code>) which the styles use, so visual and accessible state cannot drift apart. Overlays and composite widgets rely on Kobalte for focus trapping and return of focus.</p>
 
         <h2>ARIA labelling</h2>
         <ul>

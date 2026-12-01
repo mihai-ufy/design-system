@@ -1,82 +1,80 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
+import { Tooltip } from "../../../components/Tooltip";
 import "./Tooltip.css";
 
 const props = [
-  ["content", "JSX.Element | string", "required", "Text shown in the tooltip. Keep it to a short phrase."],
-  ["placement", '"top" | "bottom" | "left" | "right"', '"top"', "Preferred side. Flips when there is no room."],
-  ["delay", "number", "300", "Milliseconds of hover before showing. Focus shows immediately."],
-  ["disabled", "boolean", "false", "Never show the tooltip."],
-  ["children", "JSX.Element", "required", "A single focusable trigger element."],
+  ["content", "JSX.Element", "required", "Content shown in the tooltip"],
+  ["children", "JSX.Element", "required", "Trigger element; must be focusable"],
+  ["placement", '"top" | "bottom" | "left" | "right"', '"top"', "Preferred side; flips if there is no room"],
+  ["openDelay", "number", "300", "Milliseconds before opening on hover"],
+  ["closeDelay", "number", "0", "Milliseconds before closing"],
+  ["inverted", "boolean", "false", "Dark style on a light surface, light on dark"],
+  ["disabled", "boolean", "false", "Prevents the tooltip from opening"],
+  ["open / defaultOpen / onOpenChange", "boolean / boolean / (open) => void", "-", "Controlled and uncontrolled state"],
 ];
 
 export default function TooltipPage() {
   return (
     <PageShell title="Tooltip" section="Components">
       <div class="tt">
-        <div class="tt__notice">
-          <p><strong>Planned, not yet implemented.</strong> Tooltip is listed as planned in the component registry and does not exist in <code>src/components</code>. Everything below is a proposal, and the mockups are static.</p>
+        <p>A tooltip shows a short, non-interactive hint when an element is hovered or focused. Built on Kobalte, so it opens on keyboard focus and closes with Escape.</p>
+
+        <h2>Default</h2>
+        <div class="tt__row">
+          <Tooltip content="Copy to clipboard"><button class="ds-btn ds-btn--secondary ds-btn--md">Copy</button></Tooltip>
         </div>
 
-        <p>A tooltip is a short hint shown when a trigger is hovered or focused. Use it to name an icon-only button or add a small piece of supplementary information.</p>
-
-        <h2>Mockups</h2>
-        <div class="tt__stage">
-          <div class="tt__anchor">
-            <span class="tt__tip tt__tip--top">Save changes</span>
-            <button class="tt__btn" type="button">Save</button>
-          </div>
-          <div class="tt__anchor">
-            <button class="tt__btn" type="button">Settings</button>
-            <span class="tt__tip tt__tip--bottom">Open preferences</span>
-          </div>
+        <h2>Placement</h2>
+        <div class="tt__row">
+          <For each={["top", "right", "bottom", "left"] as const}>{(p) => (
+            <Tooltip content={`Placed ${p}`} placement={p}><button class="ds-btn ds-btn--secondary ds-btn--md">{p}</button></Tooltip>
+          )}</For>
         </div>
 
-        <h2>Anatomy</h2>
-        <ol>
-          <li>Trigger: the focusable element the tooltip describes.</li>
-          <li>Surface: a high-contrast box using <code>--ds-text</code> on <code>--ds-bg</code> inverted, radius <code>--ds-radius-sm</code>, shadow <code>--ds-shadow-md</code>.</li>
-          <li>Arrow: a small rotated square pointing at the trigger.</li>
-        </ol>
+        <h2>Inverted</h2>
+        <div class="tt__row">
+          <Tooltip inverted content="Inverted tooltip"><button class="ds-btn ds-btn--secondary ds-btn--md">Hover me</button></Tooltip>
+        </div>
 
-        <h2>Proposed props</h2>
+        <h2>Delay</h2>
+        <div class="tt__row">
+          <Tooltip openDelay={0} content="Instant"><button class="ds-btn ds-btn--secondary ds-btn--md">No delay</button></Tooltip>
+          <Tooltip openDelay={800} content="Slow to appear"><button class="ds-btn ds-btn--secondary ds-btn--md">800ms</button></Tooltip>
+        </div>
+
+        <h2>Disabled</h2>
+        <div class="tt__row">
+          <Tooltip disabled content="Never shown"><button class="ds-btn ds-btn--secondary ds-btn--md">Tooltip disabled</button></Tooltip>
+        </div>
+
+        <h2>Props</h2>
         <table>
           <thead><tr><th>Prop</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
           <tbody>
-            <For each={props}>{(p) => (
-              <tr><td><code>{p[0]}</code></td><td><code>{p[1]}</code></td><td>{p[2]}</td><td>{p[3]}</td></tr>
+            <For each={props}>{(r) => (
+              <tr><td><code>{r[0]}</code></td><td><code>{r[1]}</code></td><td>{r[2]}</td><td>{r[3]}</td></tr>
             )}</For>
           </tbody>
         </table>
 
         <h2>Usage</h2>
-        <div class="tt__row">
-          <div class="tt__do">
-            <strong>Do</strong>
-            <ul>
-              <li>Label icon-only buttons.</li>
-              <li>Keep text to a few words, without links or buttons.</li>
-              <li>Repeat nothing that is already visible.</li>
-            </ul>
-          </div>
-          <div class="tt__dont">
-            <strong>Don't</strong>
-            <ul>
-              <li>Hide essential information or required instructions in a tooltip.</li>
-              <li>Put interactive content inside; use a popover or Modal instead.</li>
-              <li>Attach one to a disabled control without a focusable wrapper.</li>
-            </ul>
-          </div>
-        </div>
-
-        <h2>Accessibility expectations</h2>
+        <h3>Do</h3>
         <ul>
-          <li>The surface has <code>role="tooltip"</code> and the trigger references it with <code>aria-describedby</code>.</li>
-          <li>It appears on keyboard focus as well as hover, and hides on blur.</li>
-          <li>Escape dismisses it without moving focus.</li>
-          <li>The pointer can move onto the tooltip without it disappearing.</li>
-          <li>It must not be the only way to reach information, since touch devices have no hover.</li>
-          <li>Text contrast must meet 4.5:1.</li>
+          <li>Keep text to a few words that clarify an icon or truncated label.</li>
+          <li>Attach it to elements that can receive keyboard focus.</li>
+        </ul>
+        <h3>Don't</h3>
+        <ul>
+          <li>Put links, buttons or essential information inside; use a popover or dialog instead.</li>
+          <li>Rely on a tooltip on touch devices, where hover is unavailable.</li>
+        </ul>
+
+        <h2>Accessibility</h2>
+        <ul>
+          <li>The trigger references the content through <code>aria-describedby</code> while open.</li>
+          <li>Opens on focus and hover; Escape dismisses it.</li>
+          <li>Animation is disabled with <code>prefers-reduced-motion</code>.</li>
         </ul>
       </div>
     </PageShell>
