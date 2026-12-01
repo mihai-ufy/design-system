@@ -101,6 +101,16 @@ export default function ThemingPage() {
         and <code>--ds-focus</code> too: they are separate tokens and are not derived automatically.
       </p>
 
+      <h2>Theme generator</h2>
+      <p>
+        Hand-editing tokens works, but like shadcn's theme builder you can also generate them. The{" "}
+        <a href="#/create">Create</a> page lets you pick a preset, base color (Neutral, Slate, Stone, Zinc), accent,
+        radius, shadow strength and font, previews them on many components, and exports the resulting CSS. The same
+        engine is in <code>src/theme/theme.ts</code>: <code>themeToCss(config)</code> returns the stylesheet and{" "}
+        <code>applyTheme(config)</code> injects it at runtime. Hover, soft and on-primary colors are derived from the
+        accent for you, and dark mode is generated alongside light.
+      </p>
+
       <h2>Token groups</h2>
       <table style={table}>
         <thead>

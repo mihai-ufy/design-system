@@ -21,3 +21,12 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
 .docs-main:has(.home) { max-width: 1040px; }
 .docs-page__crumb { margin: 0; font-size: var(--ds-text-overline); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ds-neutral); }
 .docs-page__title { margin: var(--ds-space-2) 0 var(--ds-space-6); font-size: var(--ds-text-2xl); letter-spacing: var(--ds-tracking-display); }
+.docs-header__brand { margin-right: auto; }
+.docs-header__nav { display: flex; gap: var(--ds-space-1); margin-right: var(--ds-space-4); }
+.docs-header__nav a { padding: var(--ds-space-1) var(--ds-space-3); border-radius: var(--ds-radius-sm); color: var(--ds-text-secondary);
+  text-decoration: none; font-size: var(--ds-text-input); font-weight: var(--ds-weight-medium); }
+.docs-header__nav a:hover { background: var(--ds-bg-alt); color: var(--ds-text); }
+.docs-header__nav a[aria-current="page"] { background: var(--ds-primary-soft); color: var(--ds-primary); }
+.docs--wide { grid-template-columns: 1fr; }
+.docs--wide .docs-nav { display: none; }
+.docs--wide .docs-main { max-width: none; padding: 0; }
