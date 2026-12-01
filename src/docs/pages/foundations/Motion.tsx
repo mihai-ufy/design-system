@@ -49,18 +49,19 @@ export default function MotionPage() {
         </table>
 
         <h2>Live comparison</h2>
+        <p>The demo uses the literal token values so it still plays when your system requests reduced motion; the tokens themselves collapse to 0ms in that case.</p>
         <div class="motion__demo" ref={demo} style={{ "--ds-travel": `${travel()}px` }}>
           <button class="motion__btn" onClick={play}>Play</button>
           <For each={durations}>{(d) => (
             <div class="motion__row">
               <span>{d[0].replace("--ds-", "")}</span>
-              <div class="motion__track" data-on={on()} style={{ "--ds-dur": `var(${d[0]})` }}><div class="motion__dot" /></div>
+              <div class="motion__track" data-on={on()} style={{ "--ds-dur": d[1] }}><div class="motion__dot" /></div>
             </div>
           )}</For>
           <For each={eases}>{(e) => (
             <div class="motion__row">
               <span>{e[0].replace("--ds-", "")}</span>
-              <div class="motion__track" data-on={on()} style={{ "--ds-dur": "var(--ds-duration-slow)", "--ds-ease": `var(${e[0]})` }}><div class="motion__dot" /></div>
+              <div class="motion__track" data-on={on()} style={{ "--ds-dur": "400ms", "--ds-ease": `var(${e[0]})` }}><div class="motion__dot" /></div>
             </div>
           )}</For>
         </div>
