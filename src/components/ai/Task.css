@@ -20,9 +20,7 @@
 .ds-task__item--running { color: var(--ds-text); }
 .ds-task__item--pending { opacity: 0.6; }
 .ds-task__item--error { color: var(--ds-danger, var(--ds-text)); }
-.ds-task__file { display: inline-flex; align-items: center; gap: var(--ds-space-1); margin: 0 var(--ds-space-1); padding: 0 var(--ds-space-2);
-  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); background: var(--ds-bg-alt); color: var(--ds-text);
-  font-family: var(--ds-font-mono, monospace); font-size: var(--ds-text-xs, 12px); }
+.ds-task__file { margin: 0 var(--ds-space-1); }
 @keyframes ds-task-down { from { height: 0; } to { height: var(--kb-collapsible-content-height); } }
 @keyframes ds-task-up { from { height: var(--kb-collapsible-content-height); } to { height: 0; } }
 @media (prefers-reduced-motion: reduce) { .ds-task__content, .ds-task__chevron { animation: none !important; transition: none; } }

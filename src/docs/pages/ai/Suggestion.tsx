@@ -1,6 +1,7 @@
 import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
+import { Bubble, BubbleContent } from "../../../components/ai/Bubble";
 import { Suggestions, Suggestion } from "../../../components/ai/Suggestion";
 import "./Suggestion.css";
 
@@ -54,7 +55,7 @@ export default function SuggestionPage() {
       >
         <div class="sgd__log" aria-live="polite">
           <Show when={sent().length} fallback={<span class="sgd__empty">Click a suggestion to send it.</span>}>
-            <For each={sent()}>{(m) => <div class="sgd__msg">{m}</div>}</For>
+            <For each={sent()}>{(m) => <Bubble align="end" variant="secondary"><BubbleContent>{m}</BubbleContent></Bubble>}</For>
           </Show>
         </div>
         <Suggestions>

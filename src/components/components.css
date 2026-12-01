@@ -27,6 +27,8 @@
 .ds-input::placeholder { color: var(--ds-neutral); }
 .ds-input:focus { outline: none; border-color: var(--ds-primary); box-shadow: var(--ds-ring); }
 .ds-input[aria-invalid="true"] { border-color: var(--ds-danger); }
+/* TextField dims its wrapper instead, so skip its inner input to avoid dimming twice. */
+.ds-input:disabled:not(.ds-textfield__input) { opacity: .5; cursor: not-allowed; }
 
 /* Cards rest flat: border only. Elevation appears on hover (see Card.css). */
 .ds-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg);

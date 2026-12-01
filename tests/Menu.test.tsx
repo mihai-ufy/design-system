@@ -9,7 +9,7 @@ describe("Menu", () => {
   it("trigger has aria-haspopup, class and aria-label", () => {
     const { container } = mount(() => <Menu trigger="Actions" aria-label="More" items={[]} />);
     const t = container.querySelector("button")!;
-    expect(t.className).toBe("ds-menu__trigger");
+    expect(t.className).toBe("ds-btn ds-btn--secondary ds-btn--md ds-btn--square ds-menu__trigger");
     expect(t.getAttribute("aria-haspopup")).toBe("true");
     expect(t.getAttribute("aria-expanded")).toBe("false");
     expect(t.getAttribute("aria-label")).toBe("More");

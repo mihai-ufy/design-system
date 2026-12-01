@@ -2,7 +2,9 @@ import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { PromptInput, type PromptInputMessage, type PromptInputStatus } from "../../../components/ai/PromptInput";
+import { Bubble, BubbleContent } from "../../../components/ai/Bubble";
 import { Button } from "../../../components/Button";
+import { Text } from "../../../components/Text";
 import "./PromptInput.css";
 
 const props: PropRow[] = [
@@ -48,11 +50,14 @@ export default function PromptInputPage() {
 />`}
       >
         <For each={log()}>{(m) => (
-          <div class="pip__msg">{m.text || "(attachments only)"}
-            <Show when={m.attachments.length}><small>{m.attachments.map((a) => a.name).join(", ")}</small></Show>
-          </div>
+          <Bubble align="end" variant="outline">
+            <BubbleContent>
+              {m.text || "(attachments only)"}
+              <Show when={m.attachments.length}><Text as="div" size="xs" color="muted">{m.attachments.map((a) => a.name).join(", ")}</Text></Show>
+            </BubbleContent>
+          </Bubble>
         )}</For>
-        <Show when={status() === "streaming"}><div class="pip__reply">Assistant is typing...</div></Show>
+        <Show when={status() === "streaming"}><Text size="sm" color="muted">Assistant is typing...</Text></Show>
         <PromptInput
           status={status()}
           onSubmit={send}
