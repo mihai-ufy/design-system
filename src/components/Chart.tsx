@@ -88,7 +88,7 @@ export function Chart(props: ChartProps) {
   };
 
   return (
-    <div {...rest} class={`ds-chart ds-chart--${type()} ${props.class ?? ""}`.trim()}>
+    <div {...rest} class={["ds-chart", `ds-chart--${type()}`, props.class]}>
       <div
         ref={measure}
         class="ds-chart__plot"

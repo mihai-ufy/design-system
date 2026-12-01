@@ -16,16 +16,14 @@ export interface CardProps extends JSX.HTMLAttributes<HTMLElement> {
 
 export function Card(props: CardProps) {
   const rest = omit(props, "title", "variant", "padding", "interactive", "footer", "class", "children");
-  const cls = () =>
-    [
-      "ds-card",
-      `ds-card--${props.variant ?? "default"}`,
-      `ds-card--pad-${props.padding ?? "md"}`,
-      props.interactive && "ds-card--interactive",
-      props.class,
-    ].filter(Boolean).join(" ");
   return (
-    <section {...rest} class={cls()}>
+    <section {...rest} class={[
+        "ds-card",
+        `ds-card--${props.variant ?? "default"}`,
+        `ds-card--pad-${props.padding ?? "md"}`,
+        props.interactive && "ds-card--interactive",
+        props.class,
+      ]}>
       <Show when={props.title}><h3 class="ds-card__title">{props.title}</h3></Show>
       {props.children}
       <Show when={props.footer}><footer class="ds-card__footer">{props.footer}</footer></Show>

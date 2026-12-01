@@ -19,7 +19,6 @@ const useCarousel = () => {
   if (!c) throw new Error("Carousel parts must be used inside <Carousel>");
   return c;
 };
-const cx = (...p: any[]) => p.filter(Boolean).join(" ");
 
 export interface CarouselProps extends JSX.HTMLAttributes<HTMLDivElement> {
   orientation?: Orientation;
@@ -71,7 +70,7 @@ export function Carousel(props: CarouselProps) {
         aria-roledescription="carousel"
         {...rest}
         data-orientation={orientation()}
-        class={cx("ds-carousel", `ds-carousel--${orientation()}`, props.class)}
+        class={["ds-carousel", `ds-carousel--${orientation()}`, props.class]}
         onKeyDown={onKeyDown as any}
       >
         {props.children}
@@ -91,7 +90,7 @@ export function CarouselContent(props: CarouselContentProps) {
       ref={c.setViewport}
       tabindex={props.tabindex ?? 0}
       aria-live="polite"
-      class={cx("ds-carousel__viewport", props.class)}
+      class={["ds-carousel__viewport", props.class]}
       onScroll={c.update}
     >
       {props.children}
@@ -104,7 +103,7 @@ export interface CarouselItemProps extends JSX.HTMLAttributes<HTMLDivElement> {}
 export function CarouselItem(props: CarouselItemProps) {
   const rest = omit(props, "class", "children");
   return (
-    <div role="group" aria-roledescription="slide" {...rest} class={cx("ds-carousel__item", props.class)}>
+    <div role="group" aria-roledescription="slide" {...rest} class={["ds-carousel__item", props.class]}>
       {props.children}
     </div>
   );
@@ -122,7 +121,7 @@ export function CarouselPrevious(props: CarouselButtonProps) {
       aria-label="Previous slide"
       {...rest}
       disabled={props.disabled || !c.canPrev()}
-      class={cx("ds-carousel__btn", "ds-carousel__btn--prev", props.class)}
+      class={["ds-carousel__btn", "ds-carousel__btn--prev", props.class]}
       onClick={(e: any) => { (props.onClick as any)?.(e); if (!e.defaultPrevented) c.scrollPrev(); }}
     >
       {props.children ?? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={v() ? "M4 10l4-4 4 4" : "M10 4L6 8l4 4"} /></svg>}
@@ -140,7 +139,7 @@ export function CarouselNext(props: CarouselButtonProps) {
       aria-label="Next slide"
       {...rest}
       disabled={props.disabled || !c.canNext()}
-      class={cx("ds-carousel__btn", "ds-carousel__btn--next", props.class)}
+      class={["ds-carousel__btn", "ds-carousel__btn--next", props.class]}
       onClick={(e: any) => { (props.onClick as any)?.(e); if (!e.defaultPrevented) c.scrollNext(); }}
     >
       {props.children ?? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={v() ? "M4 6l4 4 4-4" : "M6 4l4 4-4 4"} /></svg>}
