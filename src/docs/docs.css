@@ -93,3 +93,16 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
 .docs-page :is(p, li, dd) { overflow-wrap: break-word; }
 .docs-page :is(p, li, dd) code { overflow-wrap: anywhere; }
 @media (max-width: 360px) { .docs-main { padding-inline: var(--ds-space-3); } }
+/* Loading page: skeleton of the docs page shown while a page's code loads (PageLoading.tsx).
+   Fades in after a short delay so fast navigations don't flash it. */
+.docs-loading { animation: docs-loading-in 200ms var(--ds-ease-enter, ease-out) 150ms both; }
+@keyframes docs-loading-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .docs-loading { animation-duration: 1ms; } }
+.docs-loading__status { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.docs-loading__tools { display: flex; gap: var(--ds-space-1); flex-shrink: 0; }
+.docs-loading__lines { margin-bottom: var(--ds-space-6); }
+.docs-loading__heading { margin-block: var(--ds-space-8) var(--ds-space-4); }
+.docs-loading--wide { display: grid; gap: var(--ds-space-3); max-width: 1280px; margin-inline: auto; padding: var(--ds-space-10, 40px) var(--ds-space-6) var(--ds-space-16); box-sizing: border-box; }
+.docs-loading__chips { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-block: var(--ds-space-4); }
+.docs-loading__frame { display: grid; gap: var(--ds-space-3); margin-bottom: var(--ds-space-8); }
+@media (max-width: 768px) { .docs-loading--wide { padding: var(--ds-space-6) var(--ds-space-4); } }
