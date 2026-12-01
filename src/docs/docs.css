@@ -66,7 +66,6 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
 .docs-page__pager { display: inline-flex; gap: var(--ds-space-1); margin-inline-start: var(--ds-space-1); }
 /* Chevrons point along the reading direction: in RTL "previous" points right and "next" left. */
 [dir="rtl"] .docs-page__nav-btn svg { transform: scaleX(-1); }
-@media (max-width: 480px) { .docs-page__header { flex-direction: column; } }
 .docs-page__md-btn, .docs-page__nav-btn { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 var(--ds-space-3);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-text-secondary);
   font: inherit; font-size: var(--ds-text-input); font-weight: var(--ds-weight-medium); text-decoration: none; cursor: pointer; }
@@ -75,7 +74,7 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
 .docs-page__md-btn[aria-pressed="true"] { background: var(--ds-primary-soft); color: var(--ds-primary); }
 .docs-page__nav-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
 /* "View as markdown" (and its Copy) is a desktop tool: hide it on mobile */
-@media (max-width: 768px) { .docs-page__md-btn { display: none; } .docs-page__pager { margin-left: 0; } }
+@media (max-width: 768px) { .docs-page__md-btn { display: none; } .docs-page__pager { margin-inline-start: 0; } }
 .docs-page__md { margin: 0; padding: var(--ds-space-4); overflow: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);
   background: var(--ds-bg-alt); font-family: var(--ds-font-mono, monospace); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
 .docs-header__dir { margin-inline-end: var(--ds-space-2); padding: var(--ds-space-1) var(--ds-space-2); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-text-secondary); font: inherit; font-size: var(--ds-text-sm, 13px); cursor: pointer; }
