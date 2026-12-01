@@ -1,0 +1,22 @@
+.toast p, .toast li { color: var(--ds-text-muted); line-height: 1.6; }
+.toast h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.toast table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.toast th, .toast td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; }
+.toast__notice { padding: var(--ds-space-3) var(--ds-space-4); border: 1px solid var(--ds-border); border-left: 4px solid var(--ds-primary);
+  background: var(--ds-primary-soft); border-radius: var(--ds-radius-md); color: var(--ds-text); }
+.toast__stack { display: flex; flex-direction: column; gap: var(--ds-space-3); max-width: 380px; }
+.toast__item { display: flex; align-items: flex-start; gap: var(--ds-space-3); padding: var(--ds-space-3) var(--ds-space-4);
+  background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-md); font-size: var(--ds-text-sm); }
+.toast__item--success { border-left: 4px solid var(--ds-success); }
+.toast__item--danger { border-left: 4px solid var(--ds-danger); }
+.toast__body { flex: 1; display: flex; flex-direction: column; gap: var(--ds-space-1); }
+.toast__title { font-weight: 600; color: var(--ds-text); }
+.toast__desc { color: var(--ds-text-muted); }
+.toast__action, .toast__close { background: none; border: 0; font: inherit; color: var(--ds-primary); padding: 0; cursor: default; }
+.toast__close { color: var(--ds-text-muted); }
+.toast__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--ds-space-4); }
+.toast__do, .toast__dont { padding: var(--ds-space-3) var(--ds-space-4); border-radius: var(--ds-radius-md); }
+.toast__do { background: var(--ds-success-soft); }
+.toast__dont { background: var(--ds-danger-soft); }
+.toast__do strong, .toast__dont strong { color: var(--ds-text); }
+.toast__do ul, .toast__dont ul { margin: var(--ds-space-2) 0 0; padding-left: var(--ds-space-4); }

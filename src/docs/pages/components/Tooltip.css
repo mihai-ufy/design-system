@@ -1,0 +1,23 @@
+.tt p, .tt li { color: var(--ds-text-muted); line-height: 1.6; }
+.tt h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.tt__notice { padding: var(--ds-space-3) var(--ds-space-4); border: 1px solid var(--ds-primary); background: var(--ds-primary-soft);
+  border-radius: var(--ds-radius-md); color: var(--ds-text); }
+.tt__notice p { margin: 0; color: inherit; }
+.tt table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.tt th, .tt td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; }
+.tt__stage { display: flex; gap: var(--ds-space-8, 32px); align-items: center; justify-content: center; flex-wrap: wrap;
+  padding: var(--ds-space-8, 32px); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
+.tt__anchor { position: relative; display: inline-flex; flex-direction: column; align-items: center; gap: var(--ds-space-2); }
+.tt__btn { padding: var(--ds-space-2) var(--ds-space-4); border: 1px solid var(--ds-border); background: var(--ds-bg);
+  color: inherit; border-radius: var(--ds-radius-md); font: inherit; }
+.tt__tip { position: relative; padding: var(--ds-space-1) var(--ds-space-2); background: var(--ds-text); color: var(--ds-bg);
+  border-radius: var(--ds-radius-sm); font-size: var(--ds-text-sm); box-shadow: var(--ds-shadow-md); white-space: nowrap; }
+.tt__tip::after { content: ""; position: absolute; left: 50%; width: 8px; height: 8px; background: inherit; transform: translateX(-50%) rotate(45deg); }
+.tt__tip--top::after { bottom: -4px; }
+.tt__tip--bottom::after { top: -4px; }
+.tt__tip--bottom { order: 2; }
+.tt__row { display: flex; gap: var(--ds-space-4); flex-wrap: wrap; }
+.tt__do, .tt__dont { flex: 1 1 260px; padding: var(--ds-space-3) var(--ds-space-4); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
+.tt__do { border-top: 3px solid var(--ds-success, green); }
+.tt__dont { border-top: 3px solid var(--ds-danger, red); }
+.tt__do ul, .tt__dont ul { margin: var(--ds-space-2) 0 0; padding-left: var(--ds-space-4); }

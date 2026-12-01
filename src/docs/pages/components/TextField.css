@@ -1,0 +1,10 @@
+.tfp p, .tfp li { color: var(--ds-text-muted); line-height: 1.6; }
+.tfp h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.tfp pre { padding: var(--ds-space-3); background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); overflow-x: auto; font-size: var(--ds-text-sm); }
+.tfp__demo { display: flex; flex-direction: column; gap: var(--ds-space-4); max-width: 360px; padding: var(--ds-space-4); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); margin-bottom: var(--ds-space-2); }
+.tfp table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.tfp th, .tfp td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; }
+.tfp__dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--ds-space-4); }
+.tfp__dd > div { padding: var(--ds-space-3); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
+.tfp__dd strong { display: block; margin-bottom: var(--ds-space-2); }
+.tfp__dd ul { margin: 0; padding-left: var(--ds-space-4); }
