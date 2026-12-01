@@ -5,7 +5,7 @@ import {
   TableBody, TableRow, TableCell, TableHeaderCell, Collapse, toast, Toaster, EmptyState, Text,
 } from "../../../index";
 import {
-  ACCENTS, BASES, FONTS, PRESETS, DEFAULT_THEME, applyTheme, loadTheme, saveTheme, themeToCss, resetTheme,
+  ACCENTS, BASES, FONTS, PRESETS, DEFAULT_THEME, applyTheme, randomTheme, loadTheme, saveTheme, themeToCss, resetTheme,
   type ThemeConfig,
 } from "../../../theme/theme";
 import "./Create.css";
@@ -36,6 +36,9 @@ export default function CreatePage() {
 
         <section class="create-group">
           <h2>Presets</h2>
+          <div class="create-actions">
+            <Button size="sm" onClick={() => update(randomTheme())}>🎲 Random</Button>
+          </div>
           <div class="create-chips">
             <For each={PRESETS}>{(p) => <button type="button" class="create-chip" onClick={() => update(p.theme)}>{p.name}</button>}</For>
           </div>
