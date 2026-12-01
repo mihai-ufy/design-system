@@ -1980,6 +1980,12 @@
           "type": "number",
           "description": "Pages shown beside current.",
           "default": "1"
+        },
+        {
+          "name": "showLabels",
+          "type": "boolean",
+          "description": "Show Previous/Next text beside the arrows.",
+          "default": "false"
         }
       ],
       "useWhen": [
@@ -2114,8 +2120,7 @@
         {
           "name": "value",
           "type": "number",
-          "description": "Current value; omit for indeterminate.",
-          "default": "0"
+          "description": "Current value; omit for indeterminate."
         },
         {
           "name": "max",
@@ -2902,6 +2907,607 @@
       "related": [
         "Collapse",
         "Menu"
+      ]
+    },
+    {
+      "name": "AlertDialog",
+      "status": "available",
+      "category": "overlay",
+      "import": "AlertDialog",
+      "description": "Modal that interrupts for an explicit confirmation. Has Cancel and Action buttons, no close button, and ignores outside clicks.",
+      "useWhen": [
+        "confirm a destructive or irreversible action",
+        "ask a yes/no question that must be answered before continuing"
+      ],
+      "avoidWhen": [
+        "forms or rich content (use Modal)",
+        "non-blocking messages (use Toast)"
+      ],
+      "keywords": [
+        "confirm",
+        "confirmation",
+        "alertdialog",
+        "destructive",
+        "delete",
+        "interrupt",
+        "dialog"
+      ],
+      "related": [
+        "Modal",
+        "Button",
+        "Toast"
+      ],
+      "props": [
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "Dialog title.",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "JSX.Element",
+          "description": "Explains the consequence."
+        },
+        {
+          "name": "trigger",
+          "type": "JSX.Element",
+          "description": "Element that opens the dialog."
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"danger\"",
+          "description": "danger styles the action as destructive."
+        },
+        {
+          "name": "actionLabel",
+          "type": "JSX.Element",
+          "description": "Confirm button label (default Continue)."
+        },
+        {
+          "name": "cancelLabel",
+          "type": "JSX.Element",
+          "description": "Cancel button label (default Cancel)."
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "description": "Called when the action is chosen."
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "description": "Called when Cancel is chosen."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Controlled open state."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Open state change handler."
+        }
+      ]
+    },
+    {
+      "name": "AspectRatio",
+      "status": "available",
+      "category": "layout",
+      "description": "Wrapper that displays content within a desired width-to-height ratio.",
+      "useWhen": [
+        "display image, video or embed at a fixed ratio",
+        "reserve space to avoid layout shift"
+      ],
+      "avoidWhen": [
+        "content is text that may overflow (it is clipped)"
+      ],
+      "keywords": [
+        "ratio",
+        "aspect",
+        "16:9",
+        "media",
+        "responsive"
+      ],
+      "related": [
+        "Avatar",
+        "Skeleton"
+      ],
+      "props": [
+        {
+          "name": "ratio",
+          "type": "number",
+          "description": "Width divided by height.",
+          "default": "1"
+        }
+      ],
+      "import": "AspectRatio"
+    },
+    {
+      "name": "Breadcrumb",
+      "status": "available",
+      "category": "navigation",
+      "description": "Path to the current page as a nav landmark with an ordered list of links, current page, separators and optional ellipsis.",
+      "useWhen": [
+        "show location in a deep hierarchy",
+        "let users jump back to ancestor pages"
+      ],
+      "avoidWhen": [
+        "flat site structure",
+        "primary navigation"
+      ],
+      "keywords": [
+        "breadcrumb",
+        "path",
+        "trail",
+        "hierarchy",
+        "location"
+      ],
+      "related": [
+        "Tabs",
+        "Pagination"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name of the nav landmark.",
+          "default": "Breadcrumb"
+        }
+      ],
+      "import": "Breadcrumb",
+      "exports": [
+        "Breadcrumb",
+        "BreadcrumbList",
+        "BreadcrumbItem",
+        "BreadcrumbLink",
+        "BreadcrumbPage",
+        "BreadcrumbSeparator",
+        "BreadcrumbEllipsis"
+      ]
+    },
+    {
+      "name": "ButtonGroup",
+      "status": "available",
+      "category": "actions",
+      "description": "Joins related Buttons into one control with merged borders and radii.",
+      "useWhen": [
+        "group closely related actions",
+        "segmented set of buttons",
+        "split button or toolbar cluster"
+      ],
+      "avoidWhen": [
+        "actions are unrelated",
+        "single selection state is needed (use ToggleGroup or Tabs)"
+      ],
+      "keywords": [
+        "button group",
+        "segmented",
+        "toolbar",
+        "joined buttons"
+      ],
+      "related": [
+        "Button",
+        "ToggleGroup",
+        "Toggle"
+      ],
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "description": "Layout direction.",
+          "default": "horizontal"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name for the group."
+        }
+      ],
+      "import": "ButtonGroup",
+      "exports": [
+        "ButtonGroup",
+        "ButtonGroupSeparator"
+      ]
+    },
+    {
+      "name": "ContextMenu",
+      "status": "available",
+      "category": "navigation",
+      "description": "Right-click menu of actions opened on a trigger area; shares MenuEntry and styling with Menu.",
+      "useWhen": [
+        "secondary actions on rows, cards or canvases via right-click",
+        "native-feeling context actions"
+      ],
+      "avoidWhen": [
+        "the only way to reach an action (use Menu or Button)",
+        "touch-first UIs without a visible alternative"
+      ],
+      "keywords": [
+        "context",
+        "right-click",
+        "contextmenu",
+        "menu",
+        "actions",
+        "popover"
+      ],
+      "related": [
+        "Menu",
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Trigger area that responds to right-click.",
+          "required": true
+        },
+        {
+          "name": "items",
+          "type": "MenuEntry[]",
+          "description": "Items, separators and groups (same as Menu).",
+          "required": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Show the native browser menu instead."
+        },
+        {
+          "name": "triggerClass",
+          "type": "string",
+          "description": "Replaces the default trigger area class."
+        }
+      ],
+      "import": "ContextMenu"
+    },
+    {
+      "name": "Field",
+      "status": "available",
+      "category": "forms",
+      "import": "Field",
+      "description": "Form field layout wrapper with label, description and error; wires id, aria-describedby and aria-invalid to the child control via a render function.",
+      "useWhen": [
+        "wrap a native input, select or textarea with label and help text",
+        "label beside the control (horizontal layout)",
+        "show validation error for a custom control"
+      ],
+      "avoidWhen": [
+        "plain labelled text input (use TextField, which already includes label, hint and error)"
+      ],
+      "keywords": [
+        "form",
+        "field",
+        "label",
+        "description",
+        "error",
+        "validation",
+        "layout",
+        "aria"
+      ],
+      "related": [
+        "TextField",
+        "Select",
+        "Textarea"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "JSX.Element",
+          "required": true,
+          "description": "Visible label."
+        },
+        {
+          "name": "description",
+          "type": "JSX.Element",
+          "description": "Helper text, referenced by aria-describedby."
+        },
+        {
+          "name": "error",
+          "type": "JSX.Element",
+          "description": "Error message; sets aria-invalid on the control."
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\"",
+          "description": "Label placement.",
+          "default": "vertical"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Show marker and pass required to the control."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Pass disabled to the control and dim the label."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Control id; generated when omitted."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element | (control: FieldControlProps) => JSX.Element",
+          "description": "Render function whose argument is spread onto the control."
+        }
+      ]
+    },
+    {
+      "name": "InputOtp",
+      "status": "available",
+      "category": "forms",
+      "import": "InputOtp",
+      "description": "One-time-code input with N slots: auto-advance, backspace, arrow navigation, paste support and onComplete.",
+      "useWhen": [
+        "SMS or email verification codes",
+        "two-factor authentication",
+        "short PIN entry"
+      ],
+      "avoidWhen": [
+        "passwords or long free-form text (use TextField)"
+      ],
+      "keywords": [
+        "otp",
+        "code",
+        "verification",
+        "pin",
+        "2fa",
+        "one-time-code",
+        "sms"
+      ],
+      "props": [
+        {
+          "name": "length",
+          "type": "number",
+          "default": "6",
+          "description": "Number of slots."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "",
+          "description": "Controlled value."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "default": "",
+          "description": "Initial value when uncontrolled."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "default": "",
+          "description": "Called on every change."
+        },
+        {
+          "name": "onComplete",
+          "type": "(value: string) => void",
+          "default": "",
+          "description": "Called once when all slots are filled."
+        },
+        {
+          "name": "type",
+          "type": "\"number\" | \"text\"",
+          "default": "number",
+          "description": "Digits only or alphanumeric."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disables all slots."
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "default": "false",
+          "description": "Marks slots invalid."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "default": "",
+          "description": "Hidden input name for form submission."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "One-time code",
+          "description": "Accessible group name."
+        }
+      ],
+      "example": "<InputOtp length={6} onComplete={(code) => verify(code)} />",
+      "related": [
+        "TextField"
+      ]
+    },
+    {
+      "name": "NativeSelect",
+      "status": "available",
+      "category": "forms",
+      "import": "NativeSelect",
+      "description": "Styled native <select> with options, optgroups, sizes, disabled and invalid states.",
+      "useWhen": [
+        "simple choice from a fixed list",
+        "mobile-friendly or long lists such as countries",
+        "native form submission and autofill"
+      ],
+      "avoidWhen": [
+        "options need icons, rich content or search (use Select or Combobox)",
+        "multiple selection (use MultiSelect)"
+      ],
+      "keywords": [
+        "select",
+        "dropdown",
+        "native",
+        "option",
+        "optgroup",
+        "form",
+        "picker"
+      ],
+      "related": [
+        "Select",
+        "Combobox",
+        "MultiSelect",
+        "TextField"
+      ],
+      "props": [
+        {
+          "name": "options",
+          "type": "(NativeSelectOption | NativeSelectGroup)[]",
+          "description": "Options { value, label, disabled? } or groups { label, options }; omit to pass <option> children."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size.",
+          "default": "md"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "description": "Danger styling and aria-invalid."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Disabled empty first option."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initially selected value."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disable the control."
+        }
+      ]
+    },
+    {
+      "name": "Separator",
+      "status": "available",
+      "category": "layout",
+      "description": "Horizontal or vertical divider line; decorative (role=none) or semantic (role=separator).",
+      "useWhen": [
+        "divide sections of content",
+        "split inline items such as nav links or toolbar groups",
+        "vertical divider in a flex row"
+      ],
+      "avoidWhen": [
+        "wrapping a container in a border (style the container)",
+        "spacing alone already groups content"
+      ],
+      "keywords": [
+        "divider",
+        "hr",
+        "rule",
+        "line",
+        "split"
+      ],
+      "related": [
+        "Card"
+      ],
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "description": "Direction.",
+          "default": "horizontal"
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "description": "True: role=none. False: role=separator with aria-orientation.",
+          "default": "true"
+        }
+      ],
+      "import": "Separator"
+    },
+    {
+      "name": "ToggleGroup",
+      "status": "available",
+      "category": "forms",
+      "description": "Set of toggle buttons with single or multiple selection and roving keyboard focus.",
+      "keywords": [
+        "toggle group",
+        "segmented",
+        "toolbar",
+        "single",
+        "multiple",
+        "pressed"
+      ],
+      "import": "ToggleGroup",
+      "props": [
+        {
+          "name": "items",
+          "type": "{ value: string; label: JSX.Element; disabled?: boolean; \"aria-label\"?: string }[]",
+          "description": "Toggle buttons."
+        },
+        {
+          "name": "type",
+          "type": "\"single\" | \"multiple\"",
+          "description": "Selection mode.",
+          "default": "single"
+        },
+        {
+          "name": "value",
+          "type": "string | string[]",
+          "description": "Controlled pressed value (array when multiple)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | string[]",
+          "description": "Initially pressed value."
+        },
+        {
+          "name": "onChange",
+          "type": "(value) => void",
+          "description": "string (undefined when cleared) for single, string[] for multiple."
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\"",
+          "description": "Style variant.",
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Size.",
+          "default": "md"
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "description": "Layout and arrow-key axis.",
+          "default": "horizontal"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disable all items.",
+          "default": "false"
+        }
+      ],
+      "useWhen": [
+        "related on/off options in a toolbar",
+        "choose one of a few view modes without changing page"
+      ],
+      "avoidWhen": [
+        "navigating between content panels (use Tabs)",
+        "a single independent on/off option (use Toggle)"
+      ],
+      "related": [
+        "Toggle",
+        "Tabs",
+        "Button"
       ]
     }
   ]

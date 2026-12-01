@@ -1,6 +1,6 @@
 .tgp { display: flex; flex-direction: column; gap: var(--ds-space-3); }
 .tgp > p, .tgp li { color: var(--ds-text-muted); line-height: 1.6; }
 .tgp h2 { margin: var(--ds-space-4) 0 0; font-size: var(--ds-text-lg); }
-. { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ds-space-6); padding: var(--ds-space-4); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
+.tgp__row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ds-space-6); padding: var(--ds-space-4); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .tgp table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
 .tgp th, .tgp td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }

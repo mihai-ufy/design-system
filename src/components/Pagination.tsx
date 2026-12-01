@@ -11,6 +11,8 @@ export interface PaginationProps extends Omit<JSX.HTMLAttributes<HTMLElement>, "
   onChange?: (page: number) => void;
   /** Pages shown on each side of the current page. */
   siblings?: number;
+  /** Show "Previous"/"Next" text beside the arrow icons. */
+  showLabels?: boolean;
 }
 
 const ELLIPSIS = 0;
@@ -28,18 +30,18 @@ function range(page: number, total: number, sib: number): number[] {
 }
 
 export function Pagination(props: PaginationProps) {
-  const rest = omit(props, "total", "page", "defaultPage", "onChange", "siblings", "class");
+  const rest = omit(props, "total", "page", "defaultPage", "onChange", "siblings", "showLabels", "class");
   const [inner, setInner] = createSignal(props.defaultPage ?? 1);
   const page = () => Math.min(Math.max(props.page ?? inner(), 1), Math.max(props.total, 1));
   const go = (p: number) => { if (p < 1 || p > props.total || p === page()) return; setInner(p); props.onChange?.(p); };
   return (
     <nav aria-label="Pagination" {...rest} class={`ds-pagination ${props.class ?? ""}`}>
-      <button type="button" class="ds-pagination__item" aria-label="Previous page" disabled={page() <= 1} onClick={() => go(page() - 1)}>‹</button>
+      <button type="button" class="ds-pagination__item" aria-label="Previous page" disabled={page() <= 1} onClick={() => go(page() - 1)}><span aria-hidden="true">‹</span>{props.showLabels && <span class="ds-pagination__label">Previous</span>}</button>
       <For each={range(page(), props.total, props.siblings ?? 1)}>{(n, i) => n === ELLIPSIS
         ? <span class="ds-pagination__ellipsis" aria-hidden="true">…</span>
         : <button type="button" class="ds-pagination__item" aria-label={`Page ${n}`} aria-current={n === page() ? "page" : undefined} onClick={() => go(n)}>{n}</button>}
       </For>
-      <button type="button" class="ds-pagination__item" aria-label="Next page" disabled={page() >= props.total} onClick={() => go(page() + 1)}>›</button>
+      <button type="button" class="ds-pagination__item" aria-label="Next page" disabled={page() >= props.total} onClick={() => go(page() + 1)}>{props.showLabels && <span class="ds-pagination__label">Next</span>}<span aria-hidden="true">›</span></button>
     </nav>
   );
 }

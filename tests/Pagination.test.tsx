@@ -91,4 +91,16 @@ describe("Pagination", () => {
     for (const a of ["total", "page", "defaultpage", "siblings", "onchange"]) expect(nav.hasAttribute(a)).toBe(false);
     expect(nav.className.trim()).toBe("ds-pagination");
   });
+  it("showLabels adds Previous/Next text beside the arrows", () => {
+    const { container } = mount(() => <Pagination total={3} showLabels />);
+    const prev = container.querySelector("[aria-label='Previous page']")!;
+    const next = container.querySelector("[aria-label='Next page']")!;
+    expect(prev.textContent).toBe("‹Previous");
+    expect(next.textContent).toBe("Next›");
+    expect(container.querySelector("nav")!.hasAttribute("showlabels")).toBe(false);
+  });
+  it("omits label text by default", () => {
+    const { container } = mount(() => <Pagination total={3} />);
+    expect(container.querySelector("[aria-label='Previous page']")!.textContent).toBe("‹");
+  });
 });
