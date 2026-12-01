@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
 import { DatePicker } from "../src/components/DatePicker";
+import { DirectionProvider } from "../src/components/Direction";
 
 const trigger = (c: HTMLElement) => c.querySelector<HTMLButtonElement>(".ds-datepicker__trigger")!;
 const day = (n: number) => document.body.querySelectorAll<HTMLElement>(".ds-calendar__day:not([data-outside])")[n - 1];
@@ -100,5 +101,11 @@ describe("DatePicker", () => {
     expect(trigger(container).getAttribute("data-a")).toBe("1");
     expect(trigger(container).hasAttribute("placeholder")).toBe(false);
     expect(trigger(container).hasAttribute("clearable")).toBe(false);
+  });
+  it("RTL: the portalled calendar popover is rtl", async () => {
+    const { container, user } = mount(() => <DirectionProvider direction="rtl"><DatePicker /></DirectionProvider>);
+    await user.click(trigger(container));
+    await settle();
+    expect(document.body.querySelector(".ds-datepicker__content")!.getAttribute("dir")).toBe("rtl");
   });
 });

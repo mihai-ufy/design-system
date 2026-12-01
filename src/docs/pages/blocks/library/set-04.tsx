@@ -22,7 +22,7 @@ export default function Set04() {
     setEmail("");
   };
   return (
-    <div style={{ padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
+    <div style={{ padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
       <Card title="Team members" style={{ "max-width": "720px", margin: "0 auto" }}>
         <div style={{ display: "grid", gap: "var(--ds-space-5)" }}>
           <form onSubmit={invite} style={{ display: "flex", gap: "var(--ds-space-2)", "align-items": "flex-end", "flex-wrap": "wrap" }}>

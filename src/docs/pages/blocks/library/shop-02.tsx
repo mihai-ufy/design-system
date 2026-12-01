@@ -10,7 +10,7 @@ export default function Shop02() {
   const [size, setSize] = createSignal(["m"]);
   const [color, setColor] = createSignal("sand");
   return (
-    <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(280px, 1fr))", gap: "var(--ds-space-8)", padding: "var(--ds-space-6)", background: "var(--ds-bg)", "min-height": "100%", "box-sizing": "border-box", "align-content": "start" }}>
+    <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "var(--ds-space-8)", padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg)", "min-height": "100%", "box-sizing": "border-box", "align-content": "start" }}>
       <Carousel style={{ position: "relative", "align-self": "start" }}>
         <CarouselContent style={{ "border-radius": "var(--ds-radius-lg)" }}>
           <For each={slides}>{(g, i) => (

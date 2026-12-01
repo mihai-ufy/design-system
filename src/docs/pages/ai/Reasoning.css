@@ -5,5 +5,5 @@
 .rsn__row { display: flex; gap: var(--ds-space-2); flex-wrap: wrap; }
 .rsn__answer { color: var(--ds-text); line-height: 1.6; margin: 0; }
 .rsn table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.rsn th, .rsn td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.rsn th, .rsn td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .rsn ul { color: var(--ds-text-muted); line-height: 1.7; }

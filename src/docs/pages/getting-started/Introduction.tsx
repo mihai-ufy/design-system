@@ -8,7 +8,7 @@ const pre = {
   overflow: "auto",
   "font-size": "var(--ds-text-sm)",
 };
-const cell = { padding: "var(--ds-space-2)", "border-bottom": "1px solid var(--ds-border)", "text-align": "left" } as const;
+const cell = { padding: "var(--ds-space-2)", "border-bottom": "1px solid var(--ds-border)", "text-align": "start" } as const;
 const muted = { color: "var(--ds-text-muted)" };
 
 export default function IntroductionPage() {

@@ -97,7 +97,7 @@ export function Questionnaire(props: QuestionnaireProps) {
           aria-valuenow={step() + 1}
           aria-valuetext={`Question ${step() + 1} of ${total()}`}
         >
-          <span class="ds-questionnaire__progress-text">{step() + 1} of {total()}</span>
+          <span class="ds-questionnaire__progress-text" dir="auto">{step() + 1} of {total()}</span>
           <span class="ds-questionnaire__track" aria-hidden="true">
             <span class="ds-questionnaire__bar" style={{ width: `${((step() + 1) / total()) * 100}%` }} />
           </span>

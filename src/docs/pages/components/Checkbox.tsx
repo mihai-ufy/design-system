@@ -63,7 +63,7 @@ export default function CheckboxPage() {
           <div class="cbx__col">
             <Checkbox label="Select all" checked={all()} indeterminate={some() && !all()} onChange={toggleAll} />
             <For each={["Design", "Engineering", "Marketing"]}>{(n, i) => (
-              <div style={{ "padding-left": "var(--ds-space-6)" }}>
+              <div style={{ "padding-inline-start": "var(--ds-space-6)" }}>
                 <Checkbox label={n} checked={items()[i()]} onChange={(v) => toggle(i(), v)} />
               </div>
             )}</For>

@@ -12,7 +12,7 @@ export default function Set03() {
   ]);
   const [tfa, setTfa] = createSignal(true);
   return (
-    <div style={{ padding: "var(--ds-space-8)", "min-height": "100%", "box-sizing": "border-box", display: "grid", gap: "var(--ds-space-5)", "max-width": "680px", margin: "0 auto" }}>
+    <div style={{ padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", "min-height": "100%", "box-sizing": "border-box", display: "grid", gap: "var(--ds-space-5)", "max-width": "680px", margin: "0 auto" }}>
       <Card title="Password">
         <form style={{ display: "grid", gap: "var(--ds-space-4)" }} onSubmit={(e) => e.preventDefault()}>
           <TextField label="Current password" type="password" autocomplete="current-password" />

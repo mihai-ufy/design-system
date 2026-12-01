@@ -92,4 +92,18 @@ describe("Carousel", () => {
     const { container } = mount(ui());
     expect(container.querySelector(".ds-carousel__viewport")!.getAttribute("tabindex")).toBe("0");
   });
+  it("re-checks overflow when the viewport is resized (ref runs before layout)", async () => {
+    const cbs: (() => void)[] = [];
+    vi.stubGlobal("ResizeObserver", class { constructor(cb: () => void) { cbs.push(cb); } observe() {} disconnect() {} });
+    try {
+      const { container, settle } = mount(ui());
+      const vp = container.querySelector<HTMLElement>(".ds-carousel__viewport")!;
+      const next = container.querySelector<HTMLButtonElement>(".ds-carousel__btn--next")!;
+      expect(next.disabled).toBe(true);
+      geom(vp, { clientWidth: 100, scrollWidth: 300, scrollLeft: 0 });
+      cbs.forEach((cb) => cb());
+      await settle();
+      expect(next.disabled).toBe(false);
+    } finally { vi.unstubAllGlobals(); }
+  });
 });

@@ -7,5 +7,5 @@
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-bg-alt); color: var(--ds-text); font-size: var(--ds-text-lg); }
 .car__wrap--v .car__slide { margin: 0 0 var(--ds-space-2); height: 150px; }
 .car table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.car th, .car td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.car th, .car td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .car ul { color: var(--ds-text-muted); line-height: 1.7; }

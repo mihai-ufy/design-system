@@ -21,13 +21,13 @@ export function formatRelative(date: Date, now: Date | number, locale?: string) 
   return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(Math.round(diff / secs), unit);
 }
 
-/** Relative time ("3 hours ago") with the absolute date in a hover/focus card. */
+/** Relative time ("3 hours ago") with the absolute date in a hover/focus card. Both use dir="auto" so locale text keeps its own direction inside an RTL page. */
 export function RelativeTimeCard(props: RelativeTimeCardProps) {
   const rest = omit(props, "date", "locale", "now", "class");
   const d = () => new Date(props.date);
   return (
-    <Tooltip content={d().toLocaleString(props.locale, { dateStyle: "full", timeStyle: "short" })}>
-      <time {...rest} tabindex="0" datetime={d().toISOString()} class={["ds-reltime", props.class]}>
+    <Tooltip content={<span dir="auto">{d().toLocaleString(props.locale, { dateStyle: "full", timeStyle: "short" })}</span>}>
+      <time dir="auto" {...rest} tabindex="0" datetime={d().toISOString()} class={["ds-reltime", props.class]}>
         {formatRelative(d(), props.now ?? Date.now(), props.locale)}
       </time>
     </Tooltip>

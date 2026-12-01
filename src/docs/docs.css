@@ -8,7 +8,7 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
   background: color-mix(in srgb, var(--ds-surface) 80%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--ds-border); }
 .docs-header__brand { font-family: var(--ds-font-display); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-tight); color: inherit; text-decoration: none; }
-.docs-nav { padding: var(--ds-space-4); border-right: 1px solid var(--ds-border); background: var(--ds-surface); overflow-y: auto;
+.docs-nav { padding: var(--ds-space-4); border-inline-end: 1px solid var(--ds-border); background: var(--ds-surface); overflow-y: auto;
   position: sticky; top: 56px; height: calc(100vh - 56px); box-sizing: border-box; }
 .docs-nav ul { list-style: none; margin: 0 0 var(--ds-space-4); padding: 0; }
 .docs-nav__title { font-size: var(--ds-text-overline); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ds-neutral); margin: 0 0 var(--ds-space-2); padding-inline: var(--ds-space-2); font-weight: var(--ds-weight-medium); }
@@ -63,7 +63,9 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
   .docs--wide .docs-main { padding: 0; }
 }
 .docs-page__tools { display: flex; align-items: center; gap: var(--ds-space-2); flex-shrink: 0; }
-.docs-page__pager { display: inline-flex; gap: var(--ds-space-1); margin-left: var(--ds-space-1); }
+.docs-page__pager { display: inline-flex; gap: var(--ds-space-1); margin-inline-start: var(--ds-space-1); }
+/* Chevrons point along the reading direction: in RTL "previous" points right and "next" left. */
+[dir="rtl"] .docs-page__nav-btn svg { transform: scaleX(-1); }
 @media (max-width: 480px) { .docs-page__header { flex-direction: column; } }
 .docs-page__md-btn, .docs-page__nav-btn { display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 0 var(--ds-space-3);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-text-secondary);
@@ -78,3 +80,14 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
   background: var(--ds-bg-alt); font-family: var(--ds-font-mono, monospace); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
 .docs-header__dir { margin-inline-end: var(--ds-space-2); padding: var(--ds-space-1) var(--ds-space-2); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-text-secondary); font: inherit; font-size: var(--ds-text-sm, 13px); cursor: pointer; }
 .docs-header__dir[aria-pressed="true"] { background: var(--ds-primary-soft); color: var(--ds-primary); }
+@media (max-width: 768px) {
+  /* Doc tables (props, tokens…) scroll inside their own box instead of widening the page.
+     Component tables (.ds-*) already ship their own scroll wrapper. */
+  .docs-page table:not([class*="ds-"]) { display: block; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+  /* Keep token / prop names on one line; the table scrolls instead of breaking them at hyphens. */
+  .docs-page table:not([class*="ds-"]) td:first-child code { white-space: nowrap; }
+}
+/* Long identifiers in prose (e.g. `menuitemcheckbox`) wrap instead of widening the page. */
+.docs-page :is(p, li, dd) { overflow-wrap: break-word; }
+.docs-page :is(p, li, dd) code { overflow-wrap: anywhere; }
+@media (max-width: 360px) { .docs-main { padding-inline: var(--ds-space-3); } }

@@ -15,9 +15,9 @@ const products = [
 
 export default function Shop01() {
   return (
-    <div style={{ padding: "var(--ds-space-6)", background: "var(--ds-bg)", "min-height": "100%", "box-sizing": "border-box" }}>
+    <div style={{ padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg)", "min-height": "100%", "box-sizing": "border-box" }}>
       <h2 style={{ margin: "0 0 var(--ds-space-4)", color: "var(--ds-text)" }}>New arrivals</h2>
-      <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fill, minmax(190px, 1fr))", gap: "var(--ds-space-4)" }}>
+      <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fill, minmax(min(100%, 190px), 1fr))", gap: "var(--ds-space-4)" }}>
         <For each={products}>{(p) => (
           <Card padding="none" style={{ overflow: "hidden" }}>
             <div style={{ position: "relative", "aspect-ratio": "4 / 3", background: `linear-gradient(${p.g})` }}>

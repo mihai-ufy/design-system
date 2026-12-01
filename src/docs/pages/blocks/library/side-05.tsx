@@ -13,7 +13,7 @@ export default function Side05() {
   const [active, setActive] = createSignal("Overview");
   return (
     <SidebarProvider style={{ height: "100%", background: "var(--ds-bg-alt)", padding: "var(--ds-space-2)", "box-sizing": "border-box", gap: "var(--ds-space-2)" }}>
-      <Sidebar style={{ background: "transparent", "border-inline-end": 0 }}>
+      <Sidebar style={{ background: "var(--ds-bg-alt)", "border-inline-end": 0 }}>
         <SidebarHeader><Text weight="semibold">Lumen</Text></SidebarHeader>
         <SidebarContent>
           <SidebarGroup>

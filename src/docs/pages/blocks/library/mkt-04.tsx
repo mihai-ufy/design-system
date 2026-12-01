@@ -18,9 +18,9 @@ const stars = () => (
 
 export default function Mkt04() {
   return (
-    <div style={{ padding: "var(--ds-space-8) var(--ds-space-6)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
-      <h2 style={{ margin: "0 0 var(--ds-space-6)", "text-align": "center", color: "var(--ds-text)", "font-size": "2rem" }}>Loved by teams everywhere</h2>
-      <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(260px, 1fr))", gap: "var(--ds-space-4)", "max-width": "960px", margin: "0 auto" }}>
+    <div style={{ padding: "var(--ds-space-8) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
+      <h2 style={{ margin: "0 0 var(--ds-space-6)", "text-align": "center", color: "var(--ds-text)", "font-size": "clamp(1.5rem, 6cqi, 2rem)" }}>Loved by teams everywhere</h2>
+      <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "var(--ds-space-4)", "max-width": "960px", margin: "0 auto" }}>
         <For each={quotes}>{(q) => (
           <Card>
             <figure style={{ margin: 0, display: "grid", gap: "var(--ds-space-3)" }}>

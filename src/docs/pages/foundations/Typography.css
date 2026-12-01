@@ -1,11 +1,11 @@
 .ty h2 { font-size: var(--ds-text-lg); margin: var(--ds-space-6) 0 var(--ds-space-2); }
 .ty p { line-height: var(--ds-leading-normal); }
 .ty__table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.ty__table th, .ty__table td { text-align: left; padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); vertical-align: baseline; }
+.ty__table th, .ty__table td { text-align: start; padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); vertical-align: baseline; }
 .ty__table th { color: var(--ds-text-muted); font-weight: var(--ds-weight-medium); }
 .ty__table code, .ty__code { font-family: var(--ds-font-mono); font-size: var(--ds-text-xs); }
 .ty__sample { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
 .ty__panel { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); padding: var(--ds-space-4); }
 .ty__weights { display: flex; gap: var(--ds-space-6); flex-wrap: wrap; font-size: var(--ds-text-xl); }
 .ty__lead { margin: 0; max-width: 56ch; }
-.ty__ul { line-height: var(--ds-leading-relaxed); padding-left: var(--ds-space-6); }
+.ty__ul { line-height: var(--ds-leading-relaxed); padding-inline-start: var(--ds-space-6); }

@@ -7,7 +7,7 @@ export const meta: BlockMeta = { title: "Profile settings", category: "Settings"
 export default function Set01() {
   const [saved, setSaved] = createSignal(false);
   return (
-    <div style={{ padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
+    <div style={{ padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
       <Card title="Profile" style={{ "max-width": "640px", margin: "0 auto" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-5)" }} onSubmit={(e) => { e.preventDefault(); setSaved(true); }}>
           <p style={{ margin: 0, color: "var(--ds-text-muted)" }}>This information is shown to other members of your workspace.</p>

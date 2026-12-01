@@ -18,8 +18,8 @@ const dots = () => (
 
 export default function Data03() {
   return (
-    <div style={{ padding: "var(--ds-space-6)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
-      <Table hoverable aria-label="Team members">
+    <div style={{ padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
+      <Table hoverable aria-label="Team members" style={{ "white-space": "nowrap" }}>
         <TableHead>
           <TableRow>
             <TableHeaderCell>User</TableHeaderCell>

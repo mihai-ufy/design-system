@@ -3,5 +3,5 @@
 .phn__row { display: flex; gap: var(--ds-space-6); align-items: center; flex-wrap: wrap; padding: var(--ds-space-4);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .phn table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.phn th, .phn td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.phn th, .phn td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .phn ul { color: var(--ds-text-muted); line-height: 1.7; }

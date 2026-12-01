@@ -5,7 +5,7 @@
 .rad__cell { display: flex; flex-direction: column; gap: var(--ds-space-1); font-size: var(--ds-text-sm); }
 .rad__cell code { color: var(--ds-text-muted); }
 .rad table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.rad th, .rad td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.rad th, .rad td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .rad__demo { display: flex; gap: var(--ds-space-4); align-items: center; flex-wrap: wrap; }
 .rad__btn { padding: var(--ds-space-2) var(--ds-space-4); border: 1px solid var(--ds-border); background: var(--ds-surface);
   color: inherit; border-radius: var(--ds-radius-md); font: inherit; }

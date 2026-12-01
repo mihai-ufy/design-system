@@ -5,8 +5,8 @@ export const meta: BlockMeta = { title: "Login with social providers", category:
 
 export default function Login01() {
   return (
-    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
-      <Card title="Welcome back" style={{ width: "100%", "max-width": "380px" }}>
+    <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", "place-items": "center", "min-height": "100%", padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
+      <Card title="Welcome back" style={{ width: "100%", "max-width": "414px", "box-sizing": "border-box" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-4)" }} onSubmit={(e) => e.preventDefault()}>
           <p style={{ margin: 0, color: "var(--ds-text-muted)" }}>Sign in to your account to continue.</p>
           <div style={{ display: "grid", "grid-template-columns": "1fr 1fr", gap: "var(--ds-space-2)" }}>

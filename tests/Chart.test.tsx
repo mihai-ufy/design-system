@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
 import { Chart } from "../src/components/Chart";
+import { DirectionProvider } from "../src/components/Direction";
 
 const data = [{ label: "Jan", a: 10, b: 5 }, { label: "Feb", a: 20, b: 15 }, { label: "Mar", a: 15, b: 30 }];
 const series = [{ key: "a", label: "Alpha" }, { key: "b", label: "Beta", color: "red" }];
@@ -86,5 +87,11 @@ describe("Chart", () => {
     expect(el.getAttribute("data-a")).toBe("1");
     expect(el.hasAttribute("type")).toBe(false);
     expect(el.hasAttribute("aria-label")).toBe(false);
+  });
+  it("RTL: y-axis tick labels keep text-anchor end (logical, flips with direction)", () => {
+    const { container } = mount(() => <DirectionProvider direction="rtl"><Chart data={data} series={series} aria-label="x" /></DirectionProvider>);
+    const ticks = [...container.querySelectorAll(".ds-chart__tick")].filter((t) => t.getAttribute("text-anchor") !== "middle");
+    expect(ticks.length).toBe(5);
+    ticks.forEach((t) => expect(t.getAttribute("text-anchor")).toBe("end"));
   });
 });

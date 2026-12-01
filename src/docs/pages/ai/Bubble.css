@@ -3,5 +3,5 @@
 .bub__box { display: flex; flex-direction: column; gap: var(--ds-space-3); padding: var(--ds-space-4) var(--ds-space-4) var(--ds-space-6);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .bub table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.bub th, .bub td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.bub th, .bub td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .bub ul { color: var(--ds-text-muted); line-height: 1.7; }

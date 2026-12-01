@@ -17,7 +17,7 @@ export default function Data05() {
   const pages = Math.ceil(all.length / PER);
   const slice = () => all.slice((page() - 1) * PER, page() * PER);
   return (
-    <div style={{ padding: "var(--ds-space-6)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
+    <div style={{ padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
       <div style={{ "max-width": "640px", margin: "0 auto", display: "grid", gap: "var(--ds-space-4)" }}>
         <ul style={{ "list-style": "none", margin: 0, padding: 0, background: "var(--ds-surface)", border: "1px solid var(--ds-border)", "border-radius": "var(--ds-radius-lg)" }}>
           <For each={slice()}>{(a, i) => (

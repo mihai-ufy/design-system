@@ -8,7 +8,7 @@ const pre = {
   overflow: "auto",
   "font-size": "var(--ds-text-sm)",
 } as const;
-const cell = { "text-align": "left", padding: "var(--ds-space-2)", "border-bottom": "1px solid var(--ds-border)" } as const;
+const cell = { "text-align": "start", padding: "var(--ds-space-2)", "border-bottom": "1px solid var(--ds-border)" } as const;
 
 function Code(props: { children: string }) {
   return (

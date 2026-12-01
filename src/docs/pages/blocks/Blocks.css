@@ -14,8 +14,19 @@
 .blocks__item-title h2 { margin: 0; font-size: var(--ds-text-md, 16px); }
 .blocks__item-desc { color: var(--ds-text-muted); font-size: var(--ds-text-input); }
 .blocks__item-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); }
-.blocks__stage { height: var(--blocks-h); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg, 12px); background: var(--ds-bg-alt); overflow: auto; display: flex; justify-content: center; }
+.blocks__stage { height: var(--blocks-h); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg, 12px); background: var(--ds-bg-alt); overflow: auto; display: flex; justify-content: center;
+  isolation: isolate; /* a block's own z-indexes (e.g. an overlay sidebar) stay below the sticky chips */ }
 .blocks__viewport { flex: none; max-width: 100%; min-height: 100%; background: var(--ds-bg); box-sizing: border-box; container-type: inline-size; transition: width var(--ds-duration-fast) var(--ds-ease-standard); }
 .blocks__viewport[data-viewport="tablet"], .blocks__viewport[data-viewport="mobile"] { border-inline: 1px solid var(--ds-border); }
 .blocks__code { max-height: 640px; overflow: auto; }
-@media (max-width: 720px) { .blocks { padding-inline: var(--ds-space-4); } .blocks__filters { top: 0; position: static; } }
+@media (max-width: 720px) {
+  .blocks { padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-12, 48px); }
+  /* One swipeable row of chips (still sticky under the docs header) instead of four wrapped rows. */
+  .blocks__filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: var(--ds-space-4) calc(-1 * var(--ds-space-4)); padding-inline: var(--ds-space-4); scroll-padding-inline: var(--ds-space-4); }
+  .blocks__filters::-webkit-scrollbar { display: none; }
+  .blocks__chip { flex: none; white-space: nowrap; }
+  /* Keep a tall stage from filling the whole phone screen (it scrolls inside). */
+  .blocks__stage { height: min(var(--blocks-h), 75svh); }
+}
+/* On a phone-sized window the preview is already phone-sized: Desktop/Tablet/Mobile would all look the same. */
+@media (max-width: 600px) { .blocks__viewport-toggle { display: none; } }

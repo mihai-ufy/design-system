@@ -3,5 +3,5 @@
 .sub__stack { display: flex; flex-direction: column; gap: var(--ds-space-3); }
 .sub__row { display: flex; gap: var(--ds-space-2); margin-bottom: var(--ds-space-3); }
 .sub table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.sub th, .sub td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.sub th, .sub td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .sub ul { color: var(--ds-text-muted); line-height: 1.7; }

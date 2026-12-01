@@ -6,7 +6,7 @@ export const meta: BlockMeta = { title: "Split-screen login", category: "Authent
 export default function Auth02() {
   return (
     <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(320px, 1fr))", "min-height": "100%", background: "var(--ds-bg)" }}>
-      <div style={{ display: "grid", "place-items": "center", padding: "var(--ds-space-8)" }}>
+      <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", "place-items": "center", padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-4)", width: "100%", "max-width": "340px" }} onSubmit={(e) => e.preventDefault()}>
           <div>
             <h2 style={{ margin: 0, color: "var(--ds-text)" }}>Sign in</h2>

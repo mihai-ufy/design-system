@@ -9,4 +9,4 @@
 .ds-datatable__check { accent-color: var(--ds-primary); width: 16px; height: 16px; cursor: pointer; margin: 0; }
 .ds-datatable__check:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }
 .ds-datatable .ds-datatable__empty { text-align: center; color: var(--ds-text-secondary); height: 96px; }
-.ds-datatable__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-3); color: var(--ds-text-secondary); font-size: var(--ds-text-sm); }
+.ds-datatable__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-3); color: var(--ds-text-secondary); font-size: var(--ds-text-sm); }
