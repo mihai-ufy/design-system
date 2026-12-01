@@ -3,18 +3,21 @@ import { PageShell } from "../../PageShell";
 import "./Typography.css";
 
 const sizes = [
-  ["--ds-text-xs", "0.75rem", "Captions, legal, dense metadata"],
-  ["--ds-text-sm", "0.875rem", "Secondary text, labels, table cells"],
-  ["--ds-text-md", "1rem", "Body copy, default UI text"],
-  ["--ds-text-lg", "1.25rem", "Section headings, lead text"],
-  ["--ds-text-xl", "1.5rem", "Page subheadings"],
-  ["--ds-text-2xl", "2rem", "Page titles"],
-  ["--ds-text-3xl", "2.5rem", "Hero and marketing headlines"],
+  ["--ds-text-overline", "0.6875rem", "Overline, uppercase section labels (11px)"],
+  ["--ds-text-xs", "0.75rem", "Caption (12px)"],
+  ["--ds-text-sm", "0.8125rem", "Small: secondary text, metadata (13px)"],
+  ["--ds-text-input", "0.875rem", "Inputs, nav links, buttons (14px)"],
+  ["--ds-text-md", "0.9375rem", "Body (15px)"],
+  ["--ds-text-lg", "1.25rem", "Lead text (20px)"],
+  ["--ds-text-xl", "1.5rem", "Subhead (24px)"],
+  ["--ds-text-2xl", "2rem", "Section heading (32px)"],
+  ["--ds-text-3xl", "3.75rem", "Headline (60px)"],
+  ["--ds-text-4xl", "4.5rem", "Display (72px)"],
 ];
 const weights = [
   ["--ds-weight-regular", "400", "Body text"],
   ["--ds-weight-medium", "500", "Labels, buttons"],
-  ["--ds-weight-semibold", "600", "Headings, emphasis"],
+  ["--ds-weight-bold", "700", "General Sans display and headings only"],
 ];
 const leadings = [
   ["--ds-leading-tight", "1.2", "Large headings"],
@@ -27,17 +30,20 @@ export default function TypographyPage() {
     <PageShell title="Typography" section="Foundations">
       <div class="ty">
         <p class="ty__lead">
-          Type is set with a small scale of sizes, three weights and three line heights, all exposed as tokens so
+          Type is set with a small scale of sizes, weights and three line heights, all exposed as tokens so
           text stays consistent across components.
         </p>
 
         <h2>Font families</h2>
         <div class="ty__panel">
-          <p style={{ "font-family": "var(--ds-font)", "font-size": "var(--ds-text-xl)", margin: 0 }}>
-            Sans: The quick brown fox jumps over the lazy dog
+          <p style={{ "font-family": "var(--ds-font-display)", "font-weight": 700, "letter-spacing": "-0.03em", "font-size": "var(--ds-text-xl)", margin: 0 }}>
+            Display (General Sans): Design systems, shared
+          </p>
+          <p style={{ "font-family": "var(--ds-font)", "font-size": "var(--ds-text-md)", margin: "var(--ds-space-2) 0 0" }}>
+            Body (DM Sans): The quick brown fox jumps over the lazy dog
           </p>
           <p style={{ "font-family": "var(--ds-font-mono)", margin: "var(--ds-space-2) 0 0" }}>
-            Mono: const answer = 42;
+            Code (JetBrains Mono): const answer = 42;
           </p>
         </div>
 

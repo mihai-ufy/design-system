@@ -12,7 +12,7 @@ const cell = { padding: "var(--ds-space-2) var(--ds-space-3)", "border-bottom": 
 const table = { width: "100%", "border-collapse": "collapse", "font-size": "var(--ds-text-sm)" } as const;
 
 const groups: [string, string, string][] = [
-  ["Color primitives", "--ds-blue-500, --ds-blue-600, --ds-blue-100, --ds-red-500, --ds-red-100, --ds-green-500, --ds-green-100, --ds-gray-0, --ds-gray-50, --ds-gray-200, --ds-gray-500, --ds-gray-900", "Raw palette values. Semantic tokens reference these."],
+  ["Color primitives", "--ds-indigo-500, --ds-indigo-600, --ds-indigo-100, --ds-red-500, --ds-red-100, --ds-green-500, --ds-green-100, --ds-gray-0, --ds-gray-50, --ds-gray-200, --ds-gray-500, --ds-gray-900", "Raw palette values. Semantic tokens reference these."],
   ["Surfaces and text", "--ds-bg, --ds-surface, --ds-border, --ds-text, --ds-text-muted", "Page background, containers, dividers and text. Overridden in dark mode."],
   ["Primary", "--ds-primary, --ds-primary-hover, --ds-primary-soft", "Brand actions and their hover and tinted states."],
   ["Danger and success", "--ds-danger, --ds-danger-soft, --ds-success, --ds-success-soft", "Status colors and their tinted backgrounds."],
@@ -36,11 +36,11 @@ export default function ThemingPage() {
       <p>
         <code>src/index.ts</code> imports <code>./tokens/tokens.css</code>, so importing the library brings the tokens
         in. The file defines defaults on <code>:root</code> in two layers: color primitives such as{" "}
-        <code>--ds-blue-500</code>, and semantic tokens such as <code>--ds-primary</code> that point at them.
+        <code>--ds-indigo-500</code>, and semantic tokens such as <code>--ds-primary</code> that point at them.
       </p>
       <pre style={pre}><code>{`:root {
-  --ds-blue-500: #3b6ef5;
-  --ds-primary: var(--ds-blue-500);
+  --ds-indigo-500: #6366f1;
+  --ds-primary: var(--ds-indigo-500);
   --ds-bg: var(--ds-gray-50);
   --ds-surface: var(--ds-gray-0);
   --ds-text: var(--ds-gray-900);
