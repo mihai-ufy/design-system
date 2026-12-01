@@ -7,10 +7,11 @@ import {
   Choicebox, CodeBlock, Combobox, Description, Entity, Feedback, KeyboardInput, LoadingDots, MultiSelect, Snippet, SplitButton,
   TreeView, InputOtp, ToggleGroup, Separator, Stack, Browser, ShowMore, Drawer, Popover, AlertDialog, NativeSelect, Field, ErrorMessage, Phone, Book,
 } from "../../../index";
+import { AI_EXAMPLES } from "./AiExamples";
 
 export interface Example { title: string; padding: "none" | "md"; render: () => JSX.Element }
 
-export const EXAMPLES: Example[] = [
+const BASE_EXAMPLES: Example[] = [
   { title: "Create account", padding: "md", render: () => (
     <>
     <div class="create-stack">
@@ -339,3 +340,5 @@ export const EXAMPLES: Example[] = [
     </div>
   ) },
 ];
+
+export const EXAMPLES: Example[] = [...BASE_EXAMPLES, ...AI_EXAMPLES];
