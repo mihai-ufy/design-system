@@ -17,7 +17,7 @@ export function Label(props: LabelProps) {
     <label
       {...rest}
       data-disabled={props.disabled ? "" : undefined}
-      class={`ds-label ${props.class ?? ""}`.trim()}
+      class={["ds-label", props.class]}
     >
       {props.children}
       {props.required && <span class="ds-label__required" aria-hidden="true">*</span>}

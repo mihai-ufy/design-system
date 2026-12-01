@@ -89,3 +89,19 @@ describe("Item parts", () => {
     expect(m[1].getAttribute("data-variant")).toBe("image");
   });
 });
+
+describe("Item inside ItemGroup", () => {
+  it("div items get role=listitem; standalone items do not", () => {
+    const { container } = mount(() => (
+      <>
+        <ItemGroup><Item>a</Item><Item as="li">b</Item><Item href="/x">c</Item></ItemGroup>
+        <Item class="solo">d</Item>
+      </>
+    ));
+    const items = container.querySelectorAll(".ds-item-group > .ds-item");
+    expect(items[0].getAttribute("role")).toBe("listitem");
+    expect(items[1].getAttribute("role")).toBeNull();
+    expect(items[2].getAttribute("role")).toBeNull(); // links keep their native role
+    expect(container.querySelector(".solo")!.getAttribute("role")).toBeNull();
+  });
+});

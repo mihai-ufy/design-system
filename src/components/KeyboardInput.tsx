@@ -10,7 +10,7 @@ export interface KeyboardInputProps extends JSX.HTMLAttributes<HTMLElement> {
 
 export function KeyboardInput(props: KeyboardInputProps) {
   const rest = omit(props, "keys", "size", "class", "children");
-  const cls = () => `ds-kbd ds-kbd--${props.size ?? "md"} ${props.class ?? ""}`;
+  const cls = () => ["ds-kbd", `ds-kbd--${props.size ?? "md"}`, props.class];
   return props.keys ? (
     <span {...rest} class="ds-kbd-group">
       <For each={props.keys}>{(k) => <kbd class={cls()}>{k}</kbd>}</For>
