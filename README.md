@@ -2,7 +2,7 @@
 
 SolidJS design system: tokens (`src/tokens/tokens.css`, CSS variables with a `[data-theme="dark"]` override) and components (see `src/index.ts` or `ds docs list`; every Components docs page now has a working component) exported from `src/index.ts`.
 
-- `npm run dev` serves the docs site (Geist-style sidebar + component pages)
+- `npm run dev` serves the docs site (sidebar navigation + component pages)
 
 ## Structure
 

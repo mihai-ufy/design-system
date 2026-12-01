@@ -33,10 +33,10 @@ export const NAV: NavSection[] = [
     id: "fonts",
     title: "Fonts",
     items: [
-      { title: "Geist Sans", path: "/fonts/geist-sans", component: lazy(() => import("./pages/fonts/GeistSans")) },
-      { title: "Geist Serif", path: "/fonts/geist-serif", component: lazy(() => import("./pages/fonts/GeistSerif")) },
-      { title: "Geist Mono", path: "/fonts/geist-mono", component: lazy(() => import("./pages/fonts/GeistMono")) },
-      { title: "Geist Pixel", path: "/fonts/geist-pixel", component: lazy(() => import("./pages/fonts/GeistPixel")) },
+      { title: "Sans", path: "/fonts/sans", component: lazy(() => import("./pages/fonts/Sans")) },
+      { title: "Serif", path: "/fonts/serif", component: lazy(() => import("./pages/fonts/Serif")) },
+      { title: "Mono", path: "/fonts/mono", component: lazy(() => import("./pages/fonts/Mono")) },
+      { title: "Pixel", path: "/fonts/pixel", component: lazy(() => import("./pages/fonts/Pixel")) },
     ],
   },
   {
