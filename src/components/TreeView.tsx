@@ -47,7 +47,7 @@ export function TreeView(props: TreeViewProps) {
   const Branch = (p: { nodes: TreeNode[]; root?: boolean }) => (
     <ul
       {...(p.root ? rest : {})}
-      ref={p.root ? root : undefined}
+      ref={(el: HTMLUListElement) => { if (p.root) root = el; }}
       role={p.root ? "tree" : "group"}
       aria-label={p.root ? props.label : undefined}
       class={p.root ? `ds-tree ${props.class ?? ""}` : "ds-tree__group"}

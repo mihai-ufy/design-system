@@ -1,0 +1,118 @@
+import { describe, it, expect, vi } from "vitest";
+import { createSignal } from "solid-js";
+import { mount, settle } from "./helpers";
+import { Collapse, CollapseGroup } from "../src/components/Collapse";
+
+const trig = (c: HTMLElement) => [...c.querySelectorAll<HTMLElement>(".ds-collapse__trigger")];
+
+describe("Collapse", () => {
+  it("is closed by default with aria-expanded=false and toggles", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <Collapse title="T" onOpenChange={fn}>Body</Collapse>);
+    const t = trig(container)[0];
+    expect(t.textContent).toBe("T");
+    expect(t.getAttribute("aria-expanded")).toBe("false");
+    expect(container.textContent).not.toContain("Body");
+    await user.click(t); await settle();
+    expect(fn).toHaveBeenCalledWith(true);
+    expect(t.getAttribute("aria-expanded")).toBe("true");
+    expect(container.textContent).toContain("Body");
+    expect(t.getAttribute("aria-controls")).toBe(container.querySelector(".ds-collapse__content")!.id);
+    await user.click(t); await settle();
+    expect(fn).toHaveBeenLastCalledWith(false);
+  });
+  it("defaultOpen", () => {
+    const { container } = mount(() => <Collapse title="T" defaultOpen>Body</Collapse>);
+    expect(trig(container)[0].getAttribute("aria-expanded")).toBe("true");
+    expect(container.querySelector(".ds-collapse__body")!.textContent).toBe("Body");
+  });
+  it("controlled open", async () => {
+    const [o, setO] = createSignal(false);
+    const { container, user } = mount(() => <Collapse title="T" open={o()}>Body</Collapse>);
+    await user.click(trig(container)[0]); await settle();
+    expect(trig(container)[0].getAttribute("aria-expanded")).toBe("false");
+    setO(true); await settle();
+    expect(trig(container)[0].getAttribute("aria-expanded")).toBe("true");
+  });
+  it("disabled blocks toggling", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <Collapse title="T" disabled onOpenChange={fn}>Body</Collapse>);
+    expect((trig(container)[0] as HTMLButtonElement).disabled).toBe(true);
+    await user.click(trig(container)[0]); await settle();
+    expect(fn).not.toHaveBeenCalled();
+  });
+  it("keyboard Enter and Space toggle", async () => {
+    const { container, user } = mount(() => <Collapse title="T">Body</Collapse>);
+    await user.tab();
+    await user.keyboard("{Enter}"); await settle();
+    expect(trig(container)[0].getAttribute("aria-expanded")).toBe("true");
+    await user.keyboard(" "); await settle();
+    expect(trig(container)[0].getAttribute("aria-expanded")).toBe("false");
+  });
+  it("size classes and chevron hidden from AT", () => {
+    const a = mount(() => <Collapse title="T" />);
+    expect(a.container.querySelector(".ds-collapse")!.className).toContain("ds-collapse--md");
+    const b = mount(() => <Collapse title="T" size="lg" />);
+    expect(b.container.querySelector(".ds-collapse")!.className).toContain("ds-collapse--lg");
+    expect(b.container.querySelector(".ds-collapse__icon")!.getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
+const items = [
+  { value: "a", title: "A", content: "ca" },
+  { value: "b", title: "B", content: "cb" },
+  { value: "c", title: "C", content: "cc", disabled: true },
+];
+
+describe("CollapseGroup", () => {
+  it("single type: opening one closes the other; collapsible", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <CollapseGroup items={items} onChange={fn} />);
+    const t = trig(container);
+    expect(t.map((x) => x.getAttribute("aria-expanded"))).toEqual(["false", "false", "false"]);
+    await user.click(t[0]); await settle();
+    expect(fn).toHaveBeenLastCalledWith(["a"]);
+    await user.click(t[1]); await settle();
+    expect(fn).toHaveBeenLastCalledWith(["b"]);
+    expect(t.map((x) => x.getAttribute("aria-expanded"))).toEqual(["false", "true", "false"]);
+    await user.click(t[1]); await settle();
+    expect(fn).toHaveBeenLastCalledWith([]);
+  });
+  it("multiple type allows several open", async () => {
+    const { container, user } = mount(() => <CollapseGroup items={items} type="multiple" />);
+    const t = trig(container);
+    await user.click(t[0]); await user.click(t[1]); await settle();
+    expect(t.map((x) => x.getAttribute("aria-expanded"))).toEqual(["true", "true", "false"]);
+  });
+  it("defaultValue and controlled value", async () => {
+    const { container } = mount(() => <CollapseGroup items={items} defaultValue={["b"]} />);
+    expect(trig(container)[1].getAttribute("aria-expanded")).toBe("true");
+    const [v, setV] = createSignal(["a"]);
+    const c = mount(() => <CollapseGroup items={items} value={v()} />);
+    expect(trig(c.container)[0].getAttribute("aria-expanded")).toBe("true");
+    setV(["b"]); await settle();
+    expect(trig(c.container)[1].getAttribute("aria-expanded")).toBe("true");
+    expect(trig(c.container)[0].getAttribute("aria-expanded")).toBe("false");
+  });
+  it("disabled item cannot open", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <CollapseGroup items={items} onChange={fn} />);
+    await user.click(trig(container)[2]); await settle();
+    expect(fn).not.toHaveBeenCalled();
+  });
+  it("arrow keys move focus between triggers", async () => {
+    const { container, user } = mount(() => <CollapseGroup items={items} />);
+    await user.tab();
+    expect(document.activeElement).toBe(trig(container)[0]);
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(document.activeElement).toBe(trig(container)[1]);
+  });
+  it("classes and headers", () => {
+    const { container } = mount(() => <CollapseGroup items={items} size="sm" />);
+    expect(container.querySelector(".ds-collapse-group")!.className).toContain("ds-collapse--sm");
+    expect(container.querySelectorAll(".ds-collapse--grouped").length).toBe(3);
+    expect(container.querySelectorAll("h3.ds-collapse__header").length).toBe(3);
+    const d = mount(() => <CollapseGroup items={items} />);
+    expect(d.container.querySelector(".ds-collapse-group")!.className).toContain("ds-collapse--md");
+  });
+});

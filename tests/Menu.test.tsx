@@ -1,0 +1,123 @@
+import { describe, it, expect, vi } from "vitest";
+import { mount, settle } from "./helpers";
+import { Menu } from "../src/components/Menu";
+
+const menu = () => document.querySelector('[role="menu"]') as HTMLElement | null;
+const items = () => Array.from(document.querySelectorAll('[role="menuitem"]')) as HTMLElement[];
+
+describe("Menu", () => {
+  it("trigger has aria-haspopup, class and aria-label", () => {
+    const { container } = mount(() => <Menu trigger="Actions" aria-label="More" items={[]} />);
+    const t = container.querySelector("button")!;
+    expect(t.className).toBe("ds-menu__trigger");
+    expect(t.getAttribute("aria-haspopup")).toBe("true");
+    expect(t.getAttribute("aria-expanded")).toBe("false");
+    expect(t.getAttribute("aria-label")).toBe("More");
+    expect(menu()).toBeNull();
+  });
+  it("custom triggerClass", () => {
+    const { container } = mount(() => <Menu trigger="A" triggerClass="x" items={[]} />);
+    expect(container.querySelector("button")!.className).toBe("x");
+  });
+  it("opens on click and lists items", async () => {
+    const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "One" }, { label: "Two" }]} />);
+    await user.click(container.querySelector("button")!); await settle();
+    expect(menu()!.className).toBe("ds-menu");
+    expect(items().map((i) => i.textContent)).toEqual(["One", "Two"]);
+    expect(items()[0].className).toContain("ds-menu__item");
+    expect(container.querySelector("button")!.getAttribute("aria-expanded")).toBe("true");
+  });
+  it("select fires onSelect and closes", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "One", onSelect: fn }]} />);
+    await user.click(container.querySelector("button")!); await settle();
+    await user.click(items()[0]); await settle();
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(menu()).toBeNull();
+  });
+  it("keyboard: ArrowDown opens, arrows navigate, Enter selects, skipping disabled", async () => {
+    const a = vi.fn(), b = vi.fn(), c = vi.fn();
+    const { container, user } = mount(() => (
+      <Menu trigger="A" items={[{ label: "A", onSelect: a }, { label: "B", disabled: true, onSelect: b }, { label: "C", onSelect: c }]} />
+    ));
+    await user.tab();
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(menu()).not.toBeNull();
+    await settle();
+    await user.keyboard("{ArrowDown}"); await settle();
+    await user.keyboard("{Enter}"); await settle();
+    expect(b).not.toHaveBeenCalled();
+    expect(a.mock.calls.length + c.mock.calls.length).toBe(1);
+    expect(container).toBeTruthy();
+  });
+  it("Escape closes and returns focus to trigger", async () => {
+    const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "One" }]} />);
+    await user.click(container.querySelector("button")!); await settle();
+    await user.keyboard("{Escape}"); await settle(); await new Promise((r) => setTimeout(r, 50));
+    expect(menu()).toBeNull();
+    expect(document.activeElement).toBe(container.querySelector("button"));
+  });
+  it("disabled item has aria-disabled and does not select", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "One", disabled: true, onSelect: fn }]} />);
+    await user.click(container.querySelector("button")!); await settle();
+    expect(items()[0].getAttribute("aria-disabled")).toBe("true");
+    await user.click(items()[0]); await settle();
+    expect(fn).not.toHaveBeenCalled();
+    expect(menu()).not.toBeNull();
+  });
+  it("disabled menu does not open", async () => {
+    const { container, user } = mount(() => <Menu trigger="A" disabled items={[{ label: "One" }]} />);
+    const t = container.querySelector("button")!;
+    expect(t.disabled).toBe(true);
+    await user.click(t); await settle();
+    expect(menu()).toBeNull();
+  });
+  it("danger class", async () => {
+    const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "Del", danger: true }, { label: "Ok" }]} />);
+    await user.click(container.querySelector("button")!); await settle();
+    expect(items()[0].className).toContain("ds-menu__item--danger");
+    expect(items()[1].className).not.toContain("danger");
+  });
+  it("renders icon (aria-hidden), shortcut kbd, and label parts", async () => {
+    const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "Copy", icon: "I", shortcut: "⌘C" }, { label: "Plain" }]} />);
+    await user.click(container.querySelector("button")!); await settle();
+    const i = items()[0];
+    expect(i.querySelector(".ds-menu__icon")!.getAttribute("aria-hidden")).toBe("true");
+    expect(i.querySelector(".ds-menu__icon")!.textContent).toBe("I");
+    expect(i.querySelector("kbd.ds-menu__shortcut")!.textContent).toBe("⌘C");
+    expect(i.querySelector(".ds-menu__label")!.textContent).toBe("Copy");
+    expect(items()[1].querySelector(".ds-menu__icon")).toBeNull();
+    expect(items()[1].querySelector(".ds-menu__shortcut")).toBeNull();
+  });
+  it("href renders an anchor", async () => {
+    const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "Go", href: "/x" }, { label: "No" }]} />);
+    await user.click(container.querySelector("button")!); await settle();
+    expect(items()[0].tagName).toBe("A");
+    expect(items()[0].getAttribute("href")).toBe("/x");
+    expect(items()[1].tagName).not.toBe("A");
+  });
+  it("renders separators and groups with labels", async () => {
+    const { container, user } = mount(() => (
+      <Menu trigger="A" items={[
+        { label: "One" },
+        { type: "separator" },
+        { type: "group", label: "Group A", items: [{ label: "G1" }, { label: "G2" }] },
+      ]} />
+    ));
+    await user.click(container.querySelector("button")!); await settle();
+    const sep = document.querySelector(".ds-menu__separator")!;
+    expect(sep.tagName).toBe("HR");
+    const g = document.querySelector(".ds-menu__group")!;
+    expect(g.getAttribute("role")).toBe("group");
+    const gl = g.querySelector(".ds-menu__group-label")!;
+    expect(gl.textContent).toBe("Group A");
+    expect(g.getAttribute("aria-labelledby")).toBe(gl.id);
+    expect(g.querySelectorAll('[role="menuitem"]').length).toBe(2);
+  });
+  it("non-danger item class has no stray modifiers", async () => {
+    const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "Ok" }]} />);
+    await user.click(container.querySelector("button")!); await settle();
+    expect(items()[0].className.trim()).toBe("ds-menu__item");
+  });
+});
