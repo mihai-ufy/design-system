@@ -22,6 +22,19 @@ export function App() {
     try { localStorage.setItem("ds-dir", next ? "rtl" : "ltr"); } catch {}
   };
   const [menuOpen, setMenuOpen] = createSignal(false);
+  const [searchOpen, setSearchOpen] = createSignal(false);
+  const openSearch = () => { setMenuOpen(false); setSearchOpen(true); };
+  // Keep focus on Search without scrolling, then centre the current page's link in the list.
+  let drawerNav: HTMLElement | undefined;
+  const focusMenu = (e: Event) => {
+    e.preventDefault();
+    drawerNav?.querySelector<HTMLElement>(".docs-nav__search")?.focus({ preventScroll: true });
+    const link = drawerNav?.querySelector<HTMLElement>('[aria-current="page"]');
+    const list = drawerNav?.closest<HTMLElement>(".ds-drawer__body");
+    if (!link || !list) return;
+    const offset = link.getBoundingClientRect().top - list.getBoundingClientRect().top;
+    list.scrollTop += offset - (list.clientHeight - link.offsetHeight) / 2;
+  };
   const searchItems = [
     ...NAV.flatMap((s) => s.items.map((i) => ({ id: i.path, label: i.title, group: s.title, keywords: s.title, onSelect: () => { window.location.hash = href(i.path); } }))),
     ...TOP_NAV.map((i) => ({ id: i.path, label: i.title, group: "Pages", onSelect: () => { window.location.hash = href(i.path); } })),
@@ -64,15 +77,24 @@ export function App() {
       <nav class="docs-nav" aria-label="Documentation">
         <NavLinks />
       </nav>
-      <Drawer side={rtl() ? "right" : "left"} title="Menu" open={menuOpen()} onOpenChange={setMenuOpen}>
-        <nav class="docs-nav docs-nav--drawer" aria-label="Documentation menu" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
-          <For each={TOP_NAV}>
-            {(item) => <ul class="docs-nav__top"><li><a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>{item.title}</a></li></ul>}
-          </For>
+      <Drawer side="start" title="Menu" open={menuOpen()} onOpenChange={setMenuOpen} onOpenAutoFocus={focusMenu}>
+        <nav class="docs-nav docs-nav--drawer" aria-label="Documentation menu" ref={drawerNav}
+          onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
+          <ul class="docs-nav__top">
+            <li>
+              <button type="button" class="docs-nav__search" onClick={openSearch}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+                Search
+              </button>
+            </li>
+            <For each={TOP_NAV}>
+              {(item) => <li><a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>{item.title}</a></li>}
+            </For>
+          </ul>
           <NavLinks />
         </nav>
       </Drawer>
-      <CommandMenu items={searchItems} placeholder="Search components and pages..." emptyText="No matching pages." />
+      <CommandMenu items={searchItems} open={searchOpen()} onOpenChange={setSearchOpen} placeholder="Search components and pages..." emptyText="No matching pages." />
       <main class="docs-main">
         <Show when={path() !== "/"} fallback={<Home />}>
           <Show when={current()} fallback={<p>Page not found.</p>}>
