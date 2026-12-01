@@ -64,7 +64,7 @@ export function App() {
       <nav class="docs-nav" aria-label="Documentation">
         <NavLinks />
       </nav>
-      <Drawer side="left" title="Menu" open={menuOpen()} onOpenChange={setMenuOpen}>
+      <Drawer side={rtl() ? "right" : "left"} title="Menu" open={menuOpen()} onOpenChange={setMenuOpen}>
         <nav class="docs-nav docs-nav--drawer" aria-label="Documentation menu" onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
           <For each={TOP_NAV}>
             {(item) => <ul class="docs-nav__top"><li><a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>{item.title}</a></li></ul>}

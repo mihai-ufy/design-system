@@ -2,5 +2,6 @@
 .tbs h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
 .tbs__demo { padding: var(--ds-space-4); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .tbs table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.tbs th, .tbs td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.tbs th, .tbs td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .tbs ul { color: var(--ds-text-muted); line-height: 1.7; }
+@media (max-width: 480px) { .tbs__demo .ds-tabs:not([data-orientation="vertical"]) .ds-tabs__list { overflow-x: auto; scrollbar-width: thin; } }

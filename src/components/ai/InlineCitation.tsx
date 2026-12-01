@@ -61,9 +61,9 @@ export function InlineCitationCard(props: InlineCitationCardProps) {
             <>
               <Show when={count() > 1}>
                 <div class="ds-icite__nav">
-                  <button type="button" class="ds-icite__arrow" aria-label="Previous source" onClick={() => step(-1)}>‹</button>
+                  <button type="button" class="ds-icite__arrow" aria-label="Previous source" onClick={() => step(-1)}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4 6 8l4 4" /></svg></button>
                   <span class="ds-icite__count" aria-live="polite">{index() + 1}/{count()}</span>
-                  <button type="button" class="ds-icite__arrow" aria-label="Next source" onClick={() => step(1)}>›</button>
+                  <button type="button" class="ds-icite__arrow" aria-label="Next source" onClick={() => step(1)}><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4" /></svg></button>
                 </div>
               </Show>
               <Show when={current()}>

@@ -16,15 +16,15 @@ const data: Order[] = [
 const tone = { Paid: "success", Pending: "warning", Failed: "danger" } as const;
 const columns: DataTableColumn<Order>[] = [
   { id: "id", header: "Invoice", sortable: true },
-  { id: "customer", header: "Customer", sortable: true },
+  { id: "customer", header: "Customer", sortable: true, cell: (r) => <span style={{ "white-space": "nowrap" }}>{r.customer}</span> },
   { id: "status", header: "Status", sortable: true, cell: (r) => <Badge tone={tone[r.status]} size="sm">{r.status}</Badge> },
-  { id: "date", header: "Date", sortable: true },
+  { id: "date", header: "Date", sortable: true, cell: (r) => <span style={{ "white-space": "nowrap" }}>{r.date}</span> },
   { id: "amount", header: "Amount", sortable: true, align: "end", cell: (r) => `$${r.amount.toFixed(2)}` },
 ];
 
 export default function Data01() {
   return (
-    <div style={{ padding: "var(--ds-space-6)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
+    <div style={{ padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
       <div style={{ background: "var(--ds-surface)", border: "1px solid var(--ds-border)", "border-radius": "var(--ds-radius-lg)", padding: "var(--ds-space-4)" }}>
         <DataTable columns={columns} data={data} getRowId={(r) => r.id} selectable filterable filterPlaceholder="Search invoices..."
           pageSize={5} defaultSort={{ id: "date", direction: "desc" }} aria-label="Invoices" />

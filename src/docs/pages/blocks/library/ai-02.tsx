@@ -17,7 +17,7 @@ export default function Ai02() {
   const [sent, setSent] = createSignal("");
   const current = () => models.find((m) => m.id === model())!;
   return (
-    <div style={{ display: "grid", "align-content": "center", gap: "var(--ds-space-4)", height: "100%", padding: "var(--ds-space-6)", "box-sizing": "border-box", "max-width": "720px", margin: "0 auto" }}>
+    <div style={{ display: "grid", "align-content": "center", gap: "var(--ds-space-4)", height: "100%", padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", "box-sizing": "border-box", "max-width": "720px", margin: "0 auto" }}>
       <div style={{ "text-align": "center" }}>
         <h2 style={{ margin: 0, color: "var(--ds-text)" }}>What are you working on?</h2>
         <p style={{ margin: "var(--ds-space-1) 0 0", color: "var(--ds-text-muted)" }}>{sent() ? `Sent to ${current().name}: "${sent()}"` : "Pick a model, then describe your task."}</p>

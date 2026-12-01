@@ -11,7 +11,7 @@ const chrome = { title: "Optimize INP", url: "https://developer.chrome.com/docs/
 
 export default function Ai06() {
   return (
-    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-6)", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
+    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
       <Card title="What are Core Web Vitals?" style={{ width: "100%", "max-width": "640px" }}>
         <div style={{ display: "grid", gap: "var(--ds-space-4)", color: "var(--ds-text)", "line-height": 1.6 }}>
           <p style={{ margin: 0 }}>

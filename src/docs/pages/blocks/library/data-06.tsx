@@ -25,7 +25,7 @@ export default function Data06() {
   const ext = () => sel().split(".").pop() ?? "";
   const isFile = () => sel().includes(".");
   return (
-    <div style={{ padding: "var(--ds-space-6)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box", display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(240px, 1fr))", gap: "var(--ds-space-4)", "align-content": "start" }}>
+    <div style={{ padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box", display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "var(--ds-space-4)", "align-content": "start" }}>
       <Card title="Files">
         <TreeView label="Project files" nodes={nodes} selected={sel()} onSelect={setSel} defaultExpanded={["src", "src/components"]} />
       </Card>

@@ -9,8 +9,8 @@ export default function Auth01() {
   const [confirm, setConfirm] = createSignal("");
   const mismatch = () => confirm().length > 0 && confirm() !== pw();
   return (
-    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
-      <Card title="Create your account" style={{ width: "100%", "max-width": "420px" }}>
+    <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", "place-items": "center", "min-height": "100%", padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
+      <Card title="Create your account" style={{ width: "100%", "max-width": "454px", "box-sizing": "border-box" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-4)" }} onSubmit={(e) => e.preventDefault()}>
           <p style={{ margin: 0, color: "var(--ds-text-muted)" }}>Start your 14-day free trial. No credit card required.</p>
           <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(150px, 1fr))", gap: "var(--ds-space-3)" }}>

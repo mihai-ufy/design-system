@@ -20,7 +20,7 @@ export default function Set02() {
   const [state, setState] = createSignal<Record<string, boolean>>(Object.fromEntries(groups.flatMap((g) => g.items.map((i) => [i.id, i.on]))));
   const toggle = (id: string, v: boolean) => setState((s) => ({ ...s, [id]: v }));
   return (
-    <div style={{ padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
+    <div style={{ padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
       <Card title="Notifications" style={{ "max-width": "640px", margin: "0 auto" }}>
         <div style={{ display: "grid", gap: "var(--ds-space-5)" }}>
           <For each={groups}>{(g, gi) => (

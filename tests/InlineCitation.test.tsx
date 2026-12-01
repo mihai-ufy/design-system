@@ -39,6 +39,9 @@ describe("InlineCitation", () => {
     expect(card).not.toBeNull();
     expect(card.textContent).toContain("1/2");
     expect(card.textContent).toContain("One");
+    // SVG chevrons (bidi-mirrored ‹ › glyphs would double-flip under the RTL scaleX rule)
+    expect(card.querySelectorAll(".ds-icite__arrow svg").length).toBe(2);
+    expect(card.querySelector(".ds-icite__nav")!.textContent).not.toMatch(/[‹›]/);
     await user.click(card.querySelector<HTMLElement>("[aria-label='Next source']")!); await settle();
     expect(card.textContent).toContain("2/2");
     expect(card.textContent).toContain("Author");

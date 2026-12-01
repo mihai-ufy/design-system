@@ -4,6 +4,6 @@
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .datepicker__inline { display: flex; align-items: center; gap: var(--ds-space-4); height: 24px; }
 .datepicker table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.datepicker th, .datepicker td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.datepicker th, .datepicker td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .datepicker ul { color: var(--ds-text-muted); line-height: 1.7; }
 .datepicker__row { display: flex; flex-wrap: wrap; gap: var(--ds-space-4); align-items: center; }

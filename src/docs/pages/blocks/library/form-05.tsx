@@ -7,7 +7,7 @@ export const meta: BlockMeta = { title: "Feedback survey", category: "Forms", de
 export default function Form05() {
   const [sent, setSent] = createSignal(false);
   return (
-    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
+    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8) clamp(var(--ds-space-4), 6cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
       <Card title="How are we doing?" style={{ width: "100%", "max-width": "560px" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-5)" }} onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
           <Radio label="How often do you use the product?" defaultValue="weekly" options={[{ value: "daily", label: "Daily" }, { value: "weekly", label: "Weekly" }, { value: "monthly", label: "Monthly" }, { value: "rarely", label: "Rarely" }]} />

@@ -3,6 +3,6 @@
 .trc__row { display: flex; gap: var(--ds-space-3); align-items: center; flex-wrap: wrap; margin-bottom: var(--ds-space-3); }
 .trc__stack { display: flex; flex-direction: column; gap: var(--ds-space-3); max-width: 560px; }
 .trc table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.trc th, .trc td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.trc th, .trc td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .trc ul.trc__ul { color: var(--ds-text-muted); line-height: 1.7; }
 .trc__out { font-family: var(--ds-font-mono, monospace); font-size: var(--ds-text-xs, 12px); }

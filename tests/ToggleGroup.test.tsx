@@ -95,4 +95,16 @@ describe("ToggleGroup", () => {
     await user.keyboard("{ArrowDown}");
     expect(document.activeElement).toBe(btns(container)[1]);
   });
+  it("keyboard: in RTL ArrowLeft moves to the next item (visual order)", async () => {
+    document.documentElement.dir = "rtl";
+    try {
+      const { container, user } = mount(() => <ToggleGroup items={items} />);
+      await user.tab();
+      expect(document.activeElement).toBe(btns(container)[0]);
+      await user.keyboard("{ArrowLeft}");
+      expect(document.activeElement).toBe(btns(container)[1]);
+      await user.keyboard("{ArrowRight}");
+      expect(document.activeElement).toBe(btns(container)[0]);
+    } finally { document.documentElement.dir = ""; }
+  });
 });

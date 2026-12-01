@@ -5,7 +5,7 @@ export const meta: BlockMeta = { title: "Profile edit", category: "Forms", descr
 
 export default function Form04() {
   return (
-    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
+    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8) clamp(var(--ds-space-4), 6cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
       <Card title="Edit profile" style={{ width: "100%", "max-width": "560px" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-4)" }} onSubmit={(e) => e.preventDefault()}>
           <div style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-4)", "flex-wrap": "wrap" }}>

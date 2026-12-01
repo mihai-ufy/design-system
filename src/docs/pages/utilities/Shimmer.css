@@ -3,7 +3,7 @@
 .shm__row { display: flex; gap: var(--ds-space-6); align-items: center; flex-wrap: wrap; padding: var(--ds-space-4);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .shm table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.shm th, .shm td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.shm th, .shm td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .shm ul { color: var(--ds-text-muted); line-height: 1.7; }
 .shm__demo { font-size: var(--ds-text-lg); font-weight: 600; }
 .shm__demo--fast { --ds-shimmer-duration: 0.9s; }

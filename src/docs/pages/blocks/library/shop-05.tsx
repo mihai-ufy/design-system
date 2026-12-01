@@ -14,9 +14,9 @@ const orders: { id: string; date: string; items: number; total: string; status: 
 
 export default function Shop05() {
   return (
-    <div style={{ padding: "var(--ds-space-6)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
+    <div style={{ padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
       <Card title="Order history" style={{ "max-width": "820px", margin: "0 auto", overflow: "auto" }}>
-        <Table hoverable>
+        <Table hoverable aria-label="Orders" style={{ "white-space": "nowrap" }}>
           <TableHead>
             <TableRow>
               <TableHeaderCell>Order</TableHeaderCell>

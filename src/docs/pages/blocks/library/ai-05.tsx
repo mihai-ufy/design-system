@@ -32,7 +32,7 @@ const suites: TestSuite[] = [
 
 export default function Ai05() {
   return (
-    <div style={{ display: "grid", gap: "var(--ds-space-4)", padding: "var(--ds-space-6)", "max-width": "820px", margin: "0 auto", "box-sizing": "border-box" }}>
+    <div style={{ display: "grid", gap: "var(--ds-space-4)", padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", "max-width": "820px", margin: "0 auto", "box-sizing": "border-box" }}>
       <Terminal title="Terminal" command="npm test" output={output} maxHeight={220} />
       <TestResults suites={suites} label="Test results" />
     </div>

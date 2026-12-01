@@ -63,7 +63,11 @@ export function Carousel(props: CarouselProps) {
   return (
     <Ctx value={{
       orientation, scrollPrev, scrollNext, canPrev, canNext, update,
-      setViewport: (el) => { viewport = el; update(); },
+      setViewport: (el) => {
+        viewport = el; update();
+        // The ref runs before layout; re-check once the viewport (and its slides) have a size.
+        if (typeof ResizeObserver !== "undefined") new ResizeObserver(update).observe(el);
+      },
     }}>
       <div
         role="region"

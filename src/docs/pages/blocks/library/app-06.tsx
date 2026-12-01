@@ -18,8 +18,8 @@ export default function App06() {
     <div style={{ height: "100%", background: "var(--ds-bg-alt)" }}>
       <header style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-3)", padding: "var(--ds-space-3) var(--ds-space-4)", background: "var(--ds-surface)", "border-bottom": "1px solid var(--ds-border)" }}>
         <Text weight="semibold">Console</Text>
-        <Button variant="secondary" size="sm" onClick={() => setOpen(true)} style={{ flex: "1 1 160px", "max-width": "320px", "justify-content": "space-between" }}>
-          <span style={{ color: "var(--ds-text-muted)" }}>Search or run a command...</span>
+        <Button variant="secondary" size="sm" onClick={() => setOpen(true)} style={{ flex: "1 1 160px", "min-width": 0, "max-width": "320px", display: "grid", "grid-template-columns": "minmax(0, 1fr)" }}>
+          <span style={{ display: "block", color: "var(--ds-text-muted)", "text-align": "start", overflow: "hidden", "text-overflow": "ellipsis" }}>Search or run a command...</span>
         </Button>
         <div style={{ "margin-inline-start": "auto", display: "flex", "align-items": "center", gap: "var(--ds-space-3)" }}>
           <Popover placement="bottom-end" title="Notifications" trigger={<span style={{ display: "inline-flex", gap: "var(--ds-space-2)", "align-items": "center" }}>Alerts <Badge tone="danger" size="sm">3</Badge></span>}>

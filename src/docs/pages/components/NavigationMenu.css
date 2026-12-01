@@ -5,5 +5,6 @@
 .navm__links a { color: var(--ds-text); text-decoration: none; }
 .navm__links a:hover { text-decoration: underline; }
 .navm table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.navm th, .navm td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.navm th, .navm td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .navm ul { color: var(--ds-text-muted); line-height: 1.7; }
+@media (max-width: 480px) { .navm .ds-navigation-menu { max-width: 100%; } .navm .ds-navigation-menu__list { flex-wrap: wrap; } }
