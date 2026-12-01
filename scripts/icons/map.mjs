@@ -16,6 +16,8 @@ export const NAMES = [
   // status
   "info", "circle-alert", "triangle-alert", "circle-check", "circle-x", "circle-minus", "circle-help",
   "loader-circle", "circle", "bell",
+  // faces (feedback ratings)
+  "angry", "frown", "meh", "smile", "laugh",
   // objects
   "calendar", "clock", "file", "file-text", "folder", "folder-open", "image",
   "sun", "moon", "monitor", "contrast",
@@ -46,6 +48,7 @@ export const MAP = {
     "log-out": "logout", "message-square": "message", "monitor": "device-desktop", "panel-left": "layout-sidebar",
     "refresh-cw": "refresh", "shuffle": "arrows-shuffle", "thumbs-down": "thumb-down", "thumbs-up": "thumb-up",
     "trash-2": "trash", "triangle-alert": "alert-triangle", "wrench": "tool",
+    angry: "mood-angry", frown: "mood-sad", meh: "mood-empty", smile: "mood-smile", laugh: "mood-happy",
   },
   phosphor: {
     zap: "lightning", reply: "arrow-bend-up-left", "star-filled": "star-fill", "square-filled": "square-fill",
@@ -60,6 +63,7 @@ export const MAP = {
     "log-out": "sign-out", "mail": "envelope", "menu": "list", "message-square": "chat", "panel-left": "sidebar-simple",
     "refresh-cw": "arrows-clockwise", "search": "magnifying-glass", "settings": "gear", "trash-2": "trash",
     "triangle-alert": "warning",
+    angry: "smiley-angry", frown: "smiley-sad", meh: "smiley-meh", smile: "smiley", laugh: "smiley-wink",
   },
   remix: {
     zap: "flashlight-line", link: "link", reply: "reply-line", "star-filled": "star-fill", "square-filled": "stop-fill",
@@ -76,6 +80,7 @@ export const MAP = {
     "minus": "subtract-line", "monitor": "computer-line", "panel-left": "layout-left-line", "paperclip": "attachment-line",
     "plus": "add-line", "refresh-cw": "refresh-line", "thumbs-down": "thumb-down-line", "thumbs-up": "thumb-up-line",
     "trash-2": "delete-bin-line", "triangle-alert": "alert-line", "users": "group-line", "x": "close-line",
+    angry: "emotion-unhappy-line", frown: "emotion-sad-line", meh: "emotion-normal-line", smile: "emotion-line", laugh: "emotion-laugh-line",
   },
   hugeicons: {
     shield: "shield-01", link: "link-01", reply: "arrow-turn-backward",

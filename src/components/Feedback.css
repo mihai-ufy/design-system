@@ -2,7 +2,7 @@
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .ds-feedback__title { font-size: var(--ds-text-sm); font-weight: 600; color: var(--ds-text); }
 .ds-feedback__ratings { display: flex; gap: var(--ds-space-1); }
-.ds-feedback__rating { width: 40px; height: 40px; font-size: 1.25rem; cursor: pointer; border: 1px solid var(--ds-border);
+.ds-feedback__rating { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: var(--ds-text); cursor: pointer; border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius-md); background: var(--ds-surface); touch-action: manipulation; }
 .ds-feedback__rating:hover { background: var(--ds-bg); }
 .ds-feedback__rating--on { border-color: var(--ds-primary); background: var(--ds-primary-soft); }
