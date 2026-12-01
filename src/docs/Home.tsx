@@ -12,7 +12,7 @@ export function Home() {
   return (
     <div class="home">
       <section class="home-hero">
-        <Badge tone="info">v0.1 · SolidJS 2.0</Badge>
+        <Badge tone="neutral">v0.1 · SolidJS 2.0</Badge>
         <h1 class="home-hero__title">Build interfaces with a small, sharp design system.</h1>
         <p class="home-hero__lead">
           Design tokens and accessible components for SolidJS, a docs site, and a CLI that helps coding agents pick the right component.

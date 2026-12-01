@@ -1,18 +1,18 @@
 .home { display: flex; flex-direction: column; gap: var(--ds-space-6); }
 .home-hero { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-4); padding: var(--ds-space-6) 0; }
-.home-hero__title { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; max-width: 18ch; }
-.home-hero__lead { margin: 0; max-width: 56ch; color: var(--ds-text-muted); font-size: var(--ds-text-lg); }
+.home-hero__title { margin: 0; font-size: clamp(2.5rem, 7vw, var(--ds-text-4xl)); line-height: 1.05; letter-spacing: var(--ds-tracking-display); max-width: 14ch; }
+.home-hero__lead { margin: 0; max-width: 56ch; color: var(--ds-text-secondary); font-size: var(--ds-text-lg); }
 .home-hero__actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-3); }
 .home-link { text-decoration: none; }
 .home-code { margin: 0; max-width: 100%; overflow: auto; padding: var(--ds-space-3) var(--ds-space-4);
-  background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); font-size: var(--ds-text-sm); }
+  background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-panel); font-size: var(--ds-text-sm); font-family: var(--ds-font-mono); }
 .home-preview { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--ds-space-4); }
 .home-preview__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); margin-bottom: var(--ds-space-4); }
 .home-swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--ds-space-3); }
 .home-swatch { display: flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-text-sm); }
 .home-swatch__chip { width: 24px; height: 24px; border-radius: var(--ds-radius-sm); border: 1px solid var(--ds-border); flex: none; }
 .home-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--ds-space-4); }
-.home-muted { margin: 0 0 var(--ds-space-2); color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
+.home-muted { margin: 0 0 var(--ds-space-2); color: var(--ds-text-secondary); font-size: var(--ds-text-sm); }
 .home-list { list-style: none; margin: 0 0 var(--ds-space-3); padding: 0; display: flex; flex-direction: column; gap: var(--ds-space-1); }
 .home-list a, .home-more { color: var(--ds-primary); text-decoration: none; font-size: var(--ds-text-sm); }
 .home-list a:hover, .home-more:hover { text-decoration: underline; }

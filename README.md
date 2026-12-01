@@ -14,7 +14,7 @@ SolidJS design system: tokens (`src/tokens/tokens.css`, CSS variables with a `[d
 To add a page: create the file in `src/docs/pages/...` and add one line to `nav.ts`.
 - `npm run typecheck`, `npm run build`
 
-Note: styling is neutral defaults. The reference repo mihai-ufy/factory2 was not accessible, so edit `tokens.css` to match it.
+Design language: editorial precision (indigo `#6366F1` interactive color, General Sans display, DM Sans body, JetBrains Mono code, flat bordered cards that lift on hover). Tokens live in `src/tokens`; `[data-theme="dark"]` overrides them.
 
 ## Hosting
 

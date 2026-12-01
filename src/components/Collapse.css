@@ -12,15 +12,15 @@
   font: inherit; font-size: var(--ds-collapse-font); font-weight: var(--ds-weight-medium); text-align: left;
 }
 .ds-collapse-group .ds-collapse__trigger { padding-inline: var(--ds-collapse-pad); }
-.ds-collapse-group .ds-collapse__trigger:hover:not([disabled]) { background: var(--ds-primary-soft); }
-.ds-collapse__trigger:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; border-radius: var(--ds-radius-sm); }
-.ds-collapse__trigger[disabled], .ds-collapse__trigger[data-disabled] { color: var(--ds-text-muted); cursor: not-allowed; opacity: 0.6; }
-.ds-collapse__icon { flex: none; color: var(--ds-text-muted); transition: transform var(--ds-duration-base) var(--ds-ease-standard); }
+.ds-collapse-group .ds-collapse__trigger:hover:not([disabled]) { background: var(--ds-bg-alt); }
+.ds-collapse__trigger:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); border-radius: var(--ds-radius-sm); }
+.ds-collapse__trigger[disabled], .ds-collapse__trigger[data-disabled] { color: var(--ds-neutral); cursor: not-allowed; opacity: 0.6; }
+.ds-collapse__icon { flex: none; color: var(--ds-text-secondary); transition: transform var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-collapse__trigger[data-expanded] .ds-collapse__icon { transform: rotate(180deg); }
 .ds-collapse__content { overflow: hidden; }
 .ds-collapse__content[data-expanded] { animation: ds-collapse-down var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-collapse__content[data-closed] { animation: ds-collapse-up var(--ds-duration-base) var(--ds-ease-exit); }
-.ds-collapse__body { padding: 0 0 var(--ds-collapse-pad); color: var(--ds-text-muted); font-size: var(--ds-text-sm); line-height: var(--ds-leading-relaxed); }
+.ds-collapse__body { padding: 0 0 var(--ds-collapse-pad); color: var(--ds-text-secondary); font-size: var(--ds-text-md); line-height: var(--ds-leading-relaxed); }
 .ds-collapse-group .ds-collapse__body { padding-inline: var(--ds-collapse-pad); }
 @keyframes ds-collapse-down { from { height: 0; } to { height: var(--kb-collapsible-content-height); } }
 @keyframes ds-collapse-up { from { height: var(--kb-collapsible-content-height); } to { height: 0; } }
