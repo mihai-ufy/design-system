@@ -14,13 +14,15 @@ const props: PropRow[] = [
   ["weekStart", "0 | 1", "0", "First day of the week (0 Sunday, 1 Monday)."],
   ["formatOptions", "Intl.DateTimeFormatOptions", '{ dateStyle: "long" }', "How the date is shown in the trigger."],
   ["clearable", "boolean", "false", "Show a button that clears the date."],
+  ["native", 'boolean | "auto"', '"auto"', "Use the platform date picker (<input type=\"date\">). \"auto\" does so on touch devices only."],
+  ["name", "string", "-", "Form field name; submits the date as YYYY-MM-DD."],
   ["class", "string", "-", "Extra class names for the root element."],
 ];
 
 export default function DatePickerPage() {
   const [date, setDate] = createSignal<Date | null>(null);
   return (
-    <PageShell title="Date Picker" section="Components" description="A button trigger, a popover and a Calendar in one; picking a day updates the trigger and closes the popover.">
+    <PageShell title="Date Picker" section="Components" description="A button trigger, a popover and a Calendar in one; picking a day updates the trigger and closes the popover. On touch devices it opens the platform's own date picker instead.">
       <Example minHeight={380} code={`<DatePicker aria-label="Date" />`}>
         <DatePicker aria-label="Date" />
       </Example>
@@ -62,6 +64,17 @@ export default function DatePickerPage() {
         </Example>
       </Section>
 
+      <Section title="Native picker on touch devices" description={<>By default (<code>native="auto"</code>) phones and tablets get the operating system's date picker: an invisible <code>{'<input type="date">'}</code> sits over the same styled field, so the look and <code>formatOptions</code> stay the same while iOS and Android show their own wheel or calendar sheet. Set <code>native</code> to always use it, or <code>{"native={false}"}</code> to always use the popover.</>}>
+        <Example minHeight={120} code={`<DatePicker native aria-label="Check-in" min={new Date()} name="checkin" />`}>
+          <DatePicker native aria-label="Check-in" min={new Date()} name="checkin" />
+        </Example>
+        <ul>
+          <li>The OS pickers are large, thumb-friendly, and well supported by VoiceOver and TalkBack. A popover calendar of 36px cells is harder to use on a phone.</li>
+          <li>The native picker ignores <code>weekStart</code> and uses the device's language rather than <code>locale</code>. <code>min</code> and <code>max</code> still apply, and out-of-range dates are rejected.</li>
+          <li>Desktop browsers have native pickers too, but they look different in each browser and can't be themed, so <code>"auto"</code> keeps the popover there.</li>
+        </ul>
+      </Section>
+
       <Section title="Disabled">
         <Example minHeight={120} code={`<DatePicker disabled defaultValue={new Date()} aria-label="Locked date" />`}>
           <DatePicker disabled defaultValue={new Date()} aria-label="Locked date" />
@@ -70,21 +83,22 @@ export default function DatePickerPage() {
 
       <Section title="Guidelines">
         <DoDont
-          do={["Use it for a single date in forms where space is limited.", <>Label it with a visible label or <code>aria-label</code>.</>]}
+          do={["Use it for a single date in forms where space is limited.", <>Label it with a visible label (Field) or <code>aria-label</code>.</>, <>Keep the default <code>native="auto"</code> so phones get the platform picker.</>]}
           dont={["Use it for dates far in the past, such as birthdays, where typing is faster.", "Use it for ranges; show a Calendar inline instead."]}
         />
       </Section>
 
       <Section title="Accessibility">
         <ul>
-          <li>The trigger is a button with <code>aria-haspopup="dialog"</code> and <code>aria-expanded</code>.</li>
-          <li>Enter or Space opens the popover; Escape closes it and returns focus to the trigger.</li>
+          <li>The trigger is a button with <code>aria-haspopup="dialog"</code> and <code>aria-expanded</code>. When it is labelled (<code>aria-label</code>, <code>aria-labelledby</code> or a <code>{"<label for>"}</code>), the selected date is added to its name, so screen readers say "Appointment date, May 15, 2024" rather than just the label.</li>
+          <li>Enter or Space opens a modal dialog and focuses the selected day (or today). Tab moves between the month buttons and the grid, and Escape closes the dialog and returns focus to the trigger.</li>
           <li>The calendar grid supports arrow keys, Home/End and PageUp/PageDown; days have full-date labels.</li>
-          <li>The clear button has <code>aria-label="Clear date"</code>.</li>
+          <li>The clear button has <code>aria-label="Clear date"</code>, and clearing moves focus back to the field.</li>
+          <li>In native mode the control is a real <code>{'<input type="date">'}</code>, so assistive technology announces it with the platform's date semantics. The styled text over it is <code>aria-hidden</code>.</li>
         </ul>
       </Section>
 
-      <Section title="API reference" description={<>Other button attributes (such as <code>id</code> and <code>aria-label</code>) are passed to the trigger.</>}>
+      <Section title="API reference" description={<>Other attributes (such as <code>id</code> and <code>aria-label</code>) are passed to the trigger, or to the input in native mode.</>}>
         <PropsTable rows={props} />
       </Section>
     </PageShell>
