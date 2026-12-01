@@ -4,7 +4,7 @@ import { Icon } from "../../icons";
 import { Button } from "../Button";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
-import { createCopy } from "../Snippet";
+import { createCopy } from "../createCopy";
 import "./Terminal.css";
 
 export interface TerminalProps {

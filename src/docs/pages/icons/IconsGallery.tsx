@@ -1,6 +1,7 @@
 import { For, Show, createMemo, createSignal, onCleanup, onSettled, untrack } from "solid-js";
 import { Badge, Button, CodeBlock, Drawer, ToggleGroup } from "../../../index";
 import { ICON_LIBRARIES, ICON_NAMES, Icon, type IconLibrary } from "../../../icons";
+import { createCopy } from "../../../components/createCopy";
 import { iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import { href } from "../../router";
 import { CREATE_PATH } from "../../nav";
@@ -45,25 +46,10 @@ function Glyph(props: { catalog: Catalog; icon: CatalogIcon; size: number }) {
   );
 }
 
-function useCopy() {
-  const [copied, setCopied] = createSignal<string | null>(null);
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const copy = async (key: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(key);
-      clearTimeout(timer);
-      timer = setTimeout(() => setCopied(null), 1500);
-    } catch {}
-  };
-  onCleanup(() => clearTimeout(timer));
-  return [copied, copy] as const;
-}
-
 type Snippet = "svg" | "solid" | "icon";
 
 function IconDetail(props: { lib: IconLibrary; catalog: Catalog; icon: CatalogIcon; semantic?: string[]; extra?: boolean }) {
-  const [copied, copy] = useCopy();
+  const [copied, copy] = createCopy<string>();
   const [tab, setTab] = createSignal<Snippet>("svg");
   const svg = () => toSvg(props.catalog, props.icon);
   const solid = () => toSolidComponent(props.catalog, props.icon);
@@ -115,10 +101,10 @@ function IconDetail(props: { lib: IconLibrary; catalog: Catalog; icon: CatalogIc
         )}</For>
       </div>
       <div class="icons-detail__actions">
-        <Button size="sm" variant="primary" prefix={<Icon name={copied() === "svg" ? "check" : "copy"} size="sm" />} onClick={() => copy("svg", svg())}>
+        <Button size="sm" variant="primary" prefix={<Icon name={copied() === "svg" ? "check" : "copy"} size="sm" />} onClick={() => copy(svg(), "svg")}>
           {copied() === "svg" ? "Copied" : "Copy SVG"}
         </Button>
-        <Button size="sm" variant="secondary" prefix={<Icon name={copied() === "solid" ? "check" : "copy"} size="sm" />} onClick={() => copy("solid", solid())}>
+        <Button size="sm" variant="secondary" prefix={<Icon name={copied() === "solid" ? "check" : "copy"} size="sm" />} onClick={() => copy(solid(), "solid")}>
           {copied() === "solid" ? "Copied" : "Copy Solid"}
         </Button>
         <Button size="sm" variant="ghost" prefix={<Icon name="download" size="sm" />} onClick={download}>Download</Button>

@@ -3,7 +3,6 @@ import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons";
 
-const cx = (base: string, extra?: unknown) => (typeof extra === "string" && extra ? `${base} ${extra}` : base);
 
 export interface BreadcrumbProps extends JSX.HTMLAttributes<HTMLElement> {
   /** Accessible name of the navigation landmark. */
@@ -12,33 +11,33 @@ export interface BreadcrumbProps extends JSX.HTMLAttributes<HTMLElement> {
 
 export function Breadcrumb(props: BreadcrumbProps) {
   const rest = omit(props, "label", "class");
-  return <nav {...rest} aria-label={props.label ?? "Breadcrumb"} class={cx("ds-breadcrumb", props.class)} />;
+  return <nav {...rest} aria-label={props.label ?? "Breadcrumb"} class={["ds-breadcrumb", props.class]} />;
 }
 
 export function BreadcrumbList(props: JSX.OlHTMLAttributes<HTMLOListElement>) {
   const rest = omit(props, "class");
-  return <ol {...rest} class={cx("ds-breadcrumb__list", props.class)} />;
+  return <ol {...rest} class={["ds-breadcrumb__list", props.class]} />;
 }
 
 export function BreadcrumbItem(props: JSX.LiHTMLAttributes<HTMLLIElement>) {
   const rest = omit(props, "class");
-  return <li {...rest} class={cx("ds-breadcrumb__item", props.class)} />;
+  return <li {...rest} class={["ds-breadcrumb__item", props.class]} />;
 }
 
 export function BreadcrumbLink(props: JSX.AnchorHTMLAttributes<HTMLAnchorElement>) {
   const rest = omit(props, "class");
-  return <a {...rest} class={cx("ds-breadcrumb__link", props.class)} />;
+  return <a {...rest} class={["ds-breadcrumb__link", props.class]} />;
 }
 
 export function BreadcrumbPage(props: JSX.HTMLAttributes<HTMLSpanElement>) {
   const rest = omit(props, "class");
-  return <span {...rest} role="link" aria-disabled="true" aria-current="page" class={cx("ds-breadcrumb__page", props.class)} />;
+  return <span {...rest} role="link" aria-disabled="true" aria-current="page" class={["ds-breadcrumb__page", props.class]} />;
 }
 
 export function BreadcrumbSeparator(props: JSX.LiHTMLAttributes<HTMLLIElement>) {
   const rest = omit(props, "class", "children");
   return (
-    <li {...rest} role="presentation" aria-hidden="true" class={cx("ds-breadcrumb__separator", props.class)}>
+    <li {...rest} role="presentation" aria-hidden="true" class={["ds-breadcrumb__separator", props.class]}>
       {props.children ?? <Icon name="chevron-right" size="xs" />}
     </li>
   );
@@ -48,7 +47,7 @@ export function BreadcrumbEllipsis(props: JSX.HTMLAttributes<HTMLSpanElement>) {
   const rest = omit(props, "class", "children");
   return (
     <>
-      <span {...rest} role="presentation" aria-hidden="true" class={cx("ds-breadcrumb__ellipsis", props.class)}>
+      <span {...rest} role="presentation" aria-hidden="true" class={["ds-breadcrumb__ellipsis", props.class]}>
         <Icon name="ellipsis" size="sm" />
       </span>
       <span class="ds-breadcrumb__sr">More</span>

@@ -6,5 +6,3 @@
 .ds-badge--solid { background: var(--ds-primary); color: var(--ds-on-primary); }
 .ds-badge--outline { background: transparent; color: var(--ds-text-secondary); box-shadow: inset 0 0 0 1px var(--ds-border); }
 .ds-badge--mono { font-family: var(--ds-font-mono); font-weight: var(--ds-weight-regular); }
-/* 4px-radius variant for tags, inline badges and code-like labels */
-.ds-badge--square { border-radius: var(--ds-radius-sm); }

@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { Switch } from "../../components/Switch";
 import { StatusDot } from "../../components/StatusDot";
 import { href } from "../router";
+import { createCopy } from "../../components/createCopy";
 import { Icon, type IconName } from "../../icons";
 import { Message, MessageContent, MessageActions, MessageAction } from "../../components/ai/Message";
 import { MessageScroller } from "../../components/ai/MessageScroller";
@@ -260,7 +261,7 @@ export function Playground() {
 function AgentReply(props: { turn: AgentTurn; xray: boolean }) {
   const t = props.turn;
   const [liked, setLiked] = createSignal(false);
-  const [copied, setCopied] = createSignal(false);
+  const [copied, copy] = createCopy();
   return (
     <Message from="assistant">
       <div class="home-play__agent">
@@ -322,9 +323,7 @@ function AgentReply(props: { turn: AgentTurn; xray: boolean }) {
             )}
           </Show>
           <MessageActions>
-            <MessageAction label={copied() ? "Copied" : "Copy"} onClick={() => {
-              navigator.clipboard?.writeText(t.text()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }, () => {});
-            }}>{icon("copy")}</MessageAction>
+            <MessageAction label={copied() ? "Copied" : "Copy"} onClick={() => copy(t.text())}>{icon("copy")}</MessageAction>
             <MessageAction label="Good response" pressed={liked()} onClick={() => setLiked(!liked())}>
               {icon("thumbs-up")}
             </MessageAction>

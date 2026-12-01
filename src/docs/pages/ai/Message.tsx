@@ -3,6 +3,7 @@ import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Message, MessageContent, MessageActions, MessageAction, MessageBranch } from "../../../components/ai/Message";
 import { Icon } from "../../../icons";
+import { createCopy } from "../../../components/createCopy";
 
 const versions = [
   "A signal is a reactive value: reading it inside an effect subscribes that effect, and writing it re-runs only the subscribers.",
@@ -39,12 +40,8 @@ const branchProps: PropRow[] = [
 export default function MessagePage() {
   const [idx, setIdx] = createSignal(0);
   const [liked, setLiked] = createSignal(false);
-  const [copied, setCopied] = createSignal(false);
-  const copy = () => {
-    navigator.clipboard?.writeText(versions[idx()]);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
+  const [copied, copyText] = createCopy();
+  const copy = () => copyText(versions[idx()]);
   return (
     <PageShell title="Message" section="AI Elements" description="A single conversation turn: a user bubble or an assistant reply, with hover actions and a pager for alternative responses.">
       <Example align="stretch" layout="column" padding="sm" minHeight={0} code={`<Message from="user" name="Mihai" showAvatar>

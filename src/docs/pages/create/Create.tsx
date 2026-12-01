@@ -3,6 +3,7 @@ import {
   Button, Card, CodeBlock, Icon, IconProvider, ICON_LIBRARIES, DEFAULT_ICON_LIBRARY, Slider, Select, Text, Toaster, Toggle, ToggleGroup,
   type IconName, type IconSet,
 } from "../../../index";
+import { createCopy } from "../../../components/createCopy";
 import { iconLibrary, iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import {
   ACCENTS, BASES, FONTS, PRESETS, DEFAULT_THEME, applyTheme, randomTheme, loadTheme, saveTheme, themeToCss, resetTheme,
@@ -36,7 +37,7 @@ import { ${id} } from "design-system/icons/${id}";
 
 export default function CreatePage() {
   const [theme, setTheme] = createSignal<ThemeConfig>(loadTheme());
-  const [copied, setCopied] = createSignal<"" | "css" | "icons">("");
+  const [copied, copy] = createCopy<"css" | "icons">();
   // Each library card previews its glyphs in that library, so load every set (non-Lucide sets are lazy chunks).
   const [sets, setSets] = createSignal<Record<string, IconSet>>({});
   for (const lib of ICON_LIBRARIES) lib.load().then((s) => setSets((prev) => ({ ...prev, [lib.id]: s })), () => {});
@@ -55,9 +56,6 @@ export default function CreatePage() {
 
   const css = () => themeToCss(theme());
   const icons = () => iconSetup(iconLibraryId());
-  const copy = async (what: "css" | "icons") => {
-    try { await navigator.clipboard.writeText(what === "css" ? css() : icons()); setCopied(what); setTimeout(() => setCopied(""), 1500); } catch {}
-  };
 
   return (
     <div class="create">
@@ -172,9 +170,9 @@ export default function CreatePage() {
         </div>
 
         <footer class="create-panel__foot">
-          <Button size="sm" onClick={() => copy("css")}>{copied() === "css" ? "Copied" : "Copy CSS"}</Button>
+          <Button size="sm" onClick={() => copy(css(), "css")}>{copied() === "css" ? "Copied" : "Copy CSS"}</Button>
           <Show when={iconLibraryId() !== DEFAULT_ICON_LIBRARY}>
-            <Button size="sm" variant="secondary" onClick={() => copy("icons")}>{copied() === "icons" ? "Copied" : "Copy icons"}</Button>
+            <Button size="sm" variant="secondary" onClick={() => copy(icons(), "icons")}>{copied() === "icons" ? "Copied" : "Copy icons"}</Button>
           </Show>
           <Button size="sm" variant="ghost" class="create-panel__reset" onClick={() => { update(DEFAULT_THEME); setIconLibrary(DEFAULT_ICON_LIBRARY); }}>Reset</Button>
           <span class="create-sr" role="status" aria-live="polite">{copied() === "css" ? "CSS copied to clipboard" : copied() === "icons" ? "Icon setup copied to clipboard" : ""}</span>

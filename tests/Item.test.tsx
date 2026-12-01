@@ -7,7 +7,7 @@ describe("Item", () => {
   it("renders a div with default classes", () => {
     const { container } = mount(() => <Item>Hi</Item>);
     expect(el(container).tagName).toBe("DIV");
-    expect(el(container).className.trim()).toBe("ds-item ds-item--default ds-item--default");
+    expect(el(container).className.trim()).toBe("ds-item ds-item--default");
     expect(el(container).hasAttribute("data-interactive")).toBe(false);
   });
   it("variant and size", () => {

@@ -72,7 +72,7 @@ export function FontPage(props: { id: FontId }) {
           <div class="fp__heroBox">
             <div class="fp__heroText" ref={heroText} style={heroStyle()}>{font().name}.<span class="fp__baseline" ref={marker} /></div>
             <Show when={guides()}>
-              <For each={m()}>{(v, i) => (
+              <For each={m()}>{(v) => (
                 <div class="fp__guide" style={{ top: guideTop(v) }}>
                   <span class="fp__guideTag">{v}</span>
                 </div>

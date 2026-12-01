@@ -1,5 +1,5 @@
 import "./InputOtp.css";
-import { For, omit } from "solid-js";
+import { For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 
@@ -101,13 +101,13 @@ export function InputOtp(props: InputOtpProps) {
               clearAt(i);
             } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
               e.preventDefault();
-              const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
-              focusAt(Math.min(active(), i + ((e.key === "ArrowRight") !== rtl ? 1 : -1)));
+              // Slots are always laid out left to right (InputOtp.css), so arrows map directly.
+              focusAt(Math.min(active(), i + (e.key === "ArrowRight" ? 1 : -1)));
             }
           }}
         />
       )}</For>
-      {props.name ? <input type="hidden" name={props.name} value={value()} /> : null}
+      <Show when={props.name}><input type="hidden" name={props.name} value={value()} /></Show>
     </div>
   );
 }
