@@ -22,7 +22,7 @@ export function Scroller(props: ScrollerProps) {
   return (
     <div
       {...rest} ref={el} tabindex="0" role="region" aria-label={props.label}
-      class={`ds-scroller ds-scroller--${props.orientation ?? "vertical"} ${props.class ?? ""}`}
+      class={["ds-scroller", `ds-scroller--${props.orientation ?? "vertical"}`, props.class]}
       data-start={edge().start ? "" : undefined}
       data-end={edge().end ? "" : undefined}
       onScroll={(e) => { update(); const h = props.onScroll; if (typeof h === "function") h(e); }}

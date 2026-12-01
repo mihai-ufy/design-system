@@ -18,7 +18,7 @@ export function Separator(props: SeparatorProps) {
       role={semantic() ? "separator" : "none"}
       aria-orientation={semantic() && orientation() === "vertical" ? "vertical" : undefined}
       data-orientation={orientation()}
-      class={`ds-separator ds-separator--${orientation()} ${props.class ?? ""}`.trim()}
+      class={["ds-separator", `ds-separator--${orientation()}`, props.class]}
     />
   );
 }

@@ -27,7 +27,7 @@ export function RelativeTimeCard(props: RelativeTimeCardProps) {
   const d = () => new Date(props.date);
   return (
     <Tooltip content={d().toLocaleString(props.locale, { dateStyle: "full", timeStyle: "short" })}>
-      <time {...rest} tabindex="0" datetime={d().toISOString()} class={`ds-reltime ${props.class ?? ""}`}>
+      <time {...rest} tabindex="0" datetime={d().toISOString()} class={["ds-reltime", props.class]}>
         {formatRelative(d(), props.now ?? Date.now(), props.locale)}
       </time>
     </Tooltip>

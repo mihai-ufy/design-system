@@ -39,12 +39,12 @@ export function Radio(props: RadioProps) {
       aria-describedby={props.error || props.hint ? `${name()}-desc` : undefined}
       aria-invalid={props.error ? "true" : undefined}
       aria-required={props.required ? "true" : undefined}
-      class={`ds-radio ds-radio--${props.size ?? "md"} ds-radio--${props.orientation ?? "vertical"} ${props.class ?? ""}`}
+      class={["ds-radio", `ds-radio--${props.size ?? "md"}`, `ds-radio--${props.orientation ?? "vertical"}`, props.class]}
     >
       <Show when={props.label}><span id={`${name()}-label`} class="ds-field__label">{props.label}</span></Show>
       <div class="ds-radio__items">
         <For each={props.options}>{(o) => (
-          <label class={`ds-radio__item${props.error ? " ds-radio__item--invalid" : ""}`}>
+          <label class={["ds-radio__item", props.error && "ds-radio__item--invalid"]}>
             <input
               type="radio"
               class="ds-radio__input"
