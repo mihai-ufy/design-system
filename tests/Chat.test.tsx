@@ -1,10 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount } from "./helpers";
-import { beforeAll } from "vitest";
 import { Chat, ChatMessage, ChatInput } from "../src/components/ai/Chat";
-
-beforeAll(() => { Element.prototype.scrollTo = function () {} as never; });
 
 describe("Chat", () => {
   it("renders a labelled log with footer", () => {

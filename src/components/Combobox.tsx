@@ -1,6 +1,7 @@
 import "./Combobox.css";
 import { createSignal, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { useControllable } from "./useControllable";
 
 export interface ComboboxOption {
   value: string;
@@ -136,9 +137,6 @@ export interface ComboboxProps extends Omit<ComboboxBaseProps, "selected" | "mul
 
 /** Searchable single select: type to filter, arrows to move, Enter to choose. */
 export function Combobox(props: ComboboxProps) {
-  // null is a valid controlled value ("nothing selected"), so useControllable's `??` fallback doesn't fit here.
-  const [inner, setInner] = createSignal<string | null>(props.defaultValue ?? null);
-  const value = () => (props.value !== undefined ? props.value : inner());
-  const setValue = (v: string) => { setInner(v); props.onChange?.(v); };
+  const [value, setValue] = useControllable<string | null>(() => props.value, props.defaultValue ?? null, props.onChange);
   return <ComboboxBase {...props} selected={value() ? [value()!] : []} onSelect={(v) => setValue(v)} />;
 }
