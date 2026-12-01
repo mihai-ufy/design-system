@@ -17,6 +17,16 @@ const eases = [
 
 export default function MotionPage() {
   const [on, setOn] = createSignal(false);
+  const [travel, setTravel] = createSignal(0);
+  let demo: HTMLDivElement | undefined;
+  const play = () => {
+    const track = demo?.querySelector<HTMLElement>(".motion__track");
+    if (track) {
+      const cs = getComputedStyle(track);
+      setTravel(track.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 20);
+    }
+    setOn(!on());
+  };
   return (
     <PageShell title="Motion" section="Foundations">
       <div class="motion">
@@ -39,8 +49,8 @@ export default function MotionPage() {
         </table>
 
         <h2>Live comparison</h2>
-        <div class="motion__demo">
-          <button class="motion__btn" onClick={() => setOn(!on())}>Play</button>
+        <div class="motion__demo" ref={demo} style={{ "--ds-travel": `${travel()}px` }}>
+          <button class="motion__btn" onClick={play}>Play</button>
           <For each={durations}>{(d) => (
             <div class="motion__row">
               <span>{d[0].replace("--ds-", "")}</span>
