@@ -1,7 +1,7 @@
 .ds-checkbox { display: inline-flex; align-items: flex-start; gap: var(--ds-space-2); font-size: var(--ds-text-md); color: var(--ds-text); }
 .ds-checkbox--sm { font-size: var(--ds-text-sm); }
 .ds-checkbox__control { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; margin-top: 0;
-  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-border); color: #fff;
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-border); color: var(--ds-on-primary);
   cursor: pointer; transition: background 0.15s, border-color 0.15s; }
 .ds-checkbox--sm .ds-checkbox__control { width: 16px; height: 16px; margin-top: 1px; }
 .ds-checkbox__control[data-checked], .ds-checkbox__control[data-indeterminate] { background: var(--ds-primary); border-color: var(--ds-primary); }
