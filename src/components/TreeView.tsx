@@ -2,6 +2,7 @@ import "./TreeView.css";
 import { createSignal, For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons";
+import { useControllable } from "./useControllable";
 
 export interface TreeNode {
   id: string;
@@ -22,10 +23,11 @@ export interface TreeViewProps extends Omit<JSX.HTMLAttributes<HTMLUListElement>
 export function TreeView(props: TreeViewProps) {
   const rest = omit(props, "nodes", "selected", "onSelect", "defaultExpanded", "label", "class");
   const [open, setOpen] = createSignal(new Set(props.defaultExpanded ?? []));
-  const [sel, setSel] = createSignal<string | undefined>(undefined);
-  const current = () => props.selected ?? sel();
+  const [current, select] = useControllable<string | undefined>(() => props.selected, undefined, (id) => props.onSelect?.(id!));
   const toggle = (id: string, to?: boolean) =>
     setOpen((s) => { const n = new Set(s); (to ?? !n.has(id)) ? n.add(id) : n.delete(id); return n; });
+  /** Click, Enter or Space: select the node and open or close it if it has children. */
+  const activate = (n: TreeNode) => { select(n.id); if (n.children?.length) toggle(n.id); };
   let root!: HTMLUListElement;
   const items = () => [...root.querySelectorAll<HTMLElement>('[role="treeitem"]')].filter((el) => el.offsetParent !== null);
   const focusAt = (el?: HTMLElement) => el?.focus();
@@ -42,7 +44,7 @@ export function TreeView(props: TreeViewProps) {
     else if (e.key === "End") focusAt(list[list.length - 1]);
     else if (e.key === fwd && has) open().has(n.id) ? focusAt(el.querySelector<HTMLElement>('[role="treeitem"]') ?? undefined) : toggle(n.id, true);
     else if (e.key === back) open().has(n.id) && has ? toggle(n.id, false) : focusAt(el.parentElement?.closest<HTMLElement>('[role="treeitem"]') ?? undefined);
-    else if (e.key === "Enter" || e.key === " ") { setSel(n.id); props.onSelect?.(n.id); if (has) toggle(n.id); }
+    else if (e.key === "Enter" || e.key === " ") activate(n);
     else return;
     e.preventDefault(); e.stopPropagation();
   };
@@ -63,7 +65,7 @@ export function TreeView(props: TreeViewProps) {
           aria-selected={current() === n.id ? "true" : "false"}
           onKeyDown={(e) => onKey(e, n)}
         >
-          <div class="ds-tree__row" onClick={() => { setSel(n.id); props.onSelect?.(n.id); if (n.children?.length) toggle(n.id); }}>
+          <div class="ds-tree__row" onClick={() => activate(n)}>
             <span class="ds-tree__chevron" aria-hidden="true" data-open={open().has(n.id) ? "" : undefined} data-leaf={n.children?.length ? undefined : ""}><Icon name="chevron-right" size="xs" /></span>
             {n.label}
           </div>

@@ -35,7 +35,7 @@ export function Select(props: SelectProps) {
       optionTextValue="label"
       optionDisabled="disabled"
       placeholder={props.placeholder ?? "Select..."}
-      value={props.value !== undefined ? find(props.value) : undefined}
+      value={find(props.value)}
       defaultValue={find(props.defaultValue)}
       disabled={props.disabled}
       name={props.name}

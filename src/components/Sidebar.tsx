@@ -19,9 +19,8 @@ export function useSidebar(): SidebarContextValue {
   return ctx;
 }
 
-const cx = (base: string, extra?: unknown) => `${base} ${typeof extra === "string" ? extra : ""}`.trim();
 
-export interface SidebarProviderProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
+export interface SidebarProviderProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Controlled open state. */
   open?: boolean;
   defaultOpen?: boolean;
@@ -44,6 +43,8 @@ export function SidebarProvider(props: SidebarProviderProps) {
     const next = w <= NARROW_PX;
     if (next !== narrow()) { setNarrow(next); setOpen(!next); }
   };
+  let ro: ResizeObserver | undefined;
+  onCleanup(() => ro?.disconnect());
   const onEscape = (e: KeyboardEvent) => { if (e.key === "Escape" && narrow() && open()) setOpen(false); };
   document.addEventListener("keydown", onEscape);
   onCleanup(() => document.removeEventListener("keydown", onEscape));
@@ -61,8 +62,8 @@ export function SidebarProvider(props: SidebarProviderProps) {
 
   return (
     <SidebarContext value={{ open, setOpen, toggle }}>
-      <div {...rest} class={cx("ds-sidebar-provider", props.class)} data-state={open() ? "expanded" : "collapsed"} data-narrow={narrow() ? "" : undefined}
-        ref={(el: HTMLDivElement) => { if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => measure(el)).observe(el); }}>
+      <div {...rest} class={["ds-sidebar-provider", props.class]} data-state={open() ? "expanded" : "collapsed"} data-narrow={narrow() ? "" : undefined}
+        ref={(el: HTMLDivElement) => { if (typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(() => measure(el)); ro.observe(el); } }}>
         {props.children}
         {narrow() && open() && <div class="ds-sidebar-provider__scrim" aria-hidden="true" onClick={() => setOpen(false)} />}
       </div>
@@ -86,7 +87,7 @@ export function Sidebar(props: SidebarProps) {
     <nav
       aria-label={props["aria-label"] ?? "Sidebar"}
       {...rest}
-      class={cx(`ds-sidebar ds-sidebar--${side()}`, props.class)}
+      class={[`ds-sidebar ds-sidebar--${side()}`, props.class]}
       data-side={side()}
       data-collapsible={collapsible()}
       data-state={collapsed() ? "collapsed" : "expanded"}
@@ -99,31 +100,31 @@ export function Sidebar(props: SidebarProps) {
 
 export function SidebarHeader(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class");
-  return <div {...rest} class={cx("ds-sidebar__header", props.class)} />;
+  return <div {...rest} class={["ds-sidebar__header", props.class]} />;
 }
 export function SidebarContent(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class");
-  return <div {...rest} class={cx("ds-sidebar__content", props.class)} />;
+  return <div {...rest} class={["ds-sidebar__content", props.class]} />;
 }
 export function SidebarFooter(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class");
-  return <div {...rest} class={cx("ds-sidebar__footer", props.class)} />;
+  return <div {...rest} class={["ds-sidebar__footer", props.class]} />;
 }
 export function SidebarGroup(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class");
-  return <div role="group" {...rest} class={cx("ds-sidebar__group", props.class)} />;
+  return <div role="group" {...rest} class={["ds-sidebar__group", props.class]} />;
 }
 export function SidebarGroupLabel(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class");
-  return <div {...rest} class={cx("ds-sidebar__group-label", props.class)} />;
+  return <div {...rest} class={["ds-sidebar__group-label", props.class]} />;
 }
 export function SidebarMenu(props: JSX.HTMLAttributes<HTMLUListElement>) {
   const rest = omit(props, "class");
-  return <ul {...rest} class={cx("ds-sidebar__menu", props.class)} />;
+  return <ul {...rest} class={["ds-sidebar__menu", props.class]} />;
 }
 export function SidebarMenuItem(props: JSX.HTMLAttributes<HTMLLIElement>) {
   const rest = omit(props, "class");
-  return <li {...rest} class={cx("ds-sidebar__menu-item", props.class)} />;
+  return <li {...rest} class={["ds-sidebar__menu-item", props.class]} />;
 }
 
 export interface SidebarMenuButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -142,7 +143,7 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps) {
       <span class="ds-sidebar__label">{props.children}</span>
     </>
   );
-  const cls = () => cx("ds-sidebar__button", props.class);
+  const cls = () => ["ds-sidebar__button", props.class];
   return props.href !== undefined ? (
     <a
       {...(rest as JSX.HTMLAttributes<HTMLAnchorElement>)}
@@ -170,9 +171,9 @@ export function SidebarTrigger(props: JSX.ButtonHTMLAttributes<HTMLButtonElement
       aria-label="Toggle sidebar"
       {...rest}
       type="button"
-      class={cx("ds-sidebar__trigger", props.class)}
+      class={["ds-sidebar__trigger", props.class]}
       aria-expanded={open() ? "true" : "false"}
-      onClick={((e: MouseEvent) => { (props.onClick as ((e: MouseEvent) => void) | undefined)?.(e); if (!e.defaultPrevented) toggle(); }) as any}
+      onClick={(e) => { if (typeof props.onClick === "function") props.onClick(e); if (!e.defaultPrevented) toggle(); }}
     >
       {props.children ?? <Icon name="panel-left" size="sm" class="ds-icon--mirror-rtl" />}
     </button>
@@ -181,10 +182,10 @@ export function SidebarTrigger(props: JSX.ButtonHTMLAttributes<HTMLButtonElement
 
 export function SidebarInset(props: JSX.HTMLAttributes<HTMLElement>) {
   const rest = omit(props, "class");
-  return <main {...rest} class={cx("ds-sidebar__inset", props.class)} />;
+  return <main {...rest} class={["ds-sidebar__inset", props.class]} />;
 }
 
 export function SidebarSeparator(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class");
-  return <Separator {...rest} class={cx("ds-sidebar__separator", props.class)} />;
+  return <Separator {...rest} class={["ds-sidebar__separator", props.class]} />;
 }

@@ -20,6 +20,14 @@ export interface MenuProps {
   "aria-label"?: string;
 }
 
+/**
+ * Renders `MenuEntry` items. Kobalte's DropdownMenu and ContextMenu share the same item, group and
+ * separator primitives, so ContextMenu renders its entries with this too.
+ */
+export function MenuEntries(props: { items: MenuEntry[] }) {
+  return <For each={props.items}>{(e) => <Entry entry={e} />}</For>;
+}
+
 function Entry(props: { entry: MenuEntry }) {
   const e = props.entry;
   if (e.type === "separator") return <DropdownMenu.Separator class="ds-menu__separator" />;
@@ -27,7 +35,7 @@ function Entry(props: { entry: MenuEntry }) {
     return (
       <DropdownMenu.Group class="ds-menu__group">
         <DropdownMenu.GroupLabel class="ds-menu__group-label">{e.label}</DropdownMenu.GroupLabel>
-        <For each={e.items}>{(i) => <Entry entry={i} />}</For>
+        <MenuEntries items={e.items} />
       </DropdownMenu.Group>
     );
   }
@@ -55,7 +63,7 @@ export function Menu(props: MenuProps) {
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content class="ds-menu" dir={dir()}>
-          <For each={props.items}>{(e) => <Entry entry={e} />}</For>
+          <MenuEntries items={props.items} />
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu></RtlLocale>

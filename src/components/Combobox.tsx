@@ -70,7 +70,7 @@ export function ComboboxBase(props: ComboboxBaseProps) {
     <div class={["ds-field ds-combobox", props.class]} style={props.style}>
       <label class="ds-field__label" for={id}>{props.label}</label>
       <div class="ds-combobox__anchor">
-        <div class={`ds-combobox__control${props.error ? " ds-combobox__control--invalid" : ""}${props.disabled ? " ds-combobox__control--disabled" : ""}`}>
+        <div class={["ds-combobox__control", props.error && "ds-combobox__control--invalid", props.disabled && "ds-combobox__control--disabled"]}>
           <Show when={props.multiple}>
             <For each={props.selected}>{(v) => (
               <span class="ds-combobox__chip">

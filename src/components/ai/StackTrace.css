@@ -23,5 +23,4 @@
 .ds-stacktrace__loc { color: var(--ds-text-secondary); word-break: break-all; }
 .ds-stacktrace__frame--internal .ds-stacktrace__fn { color: var(--ds-text-secondary); }
 .ds-stacktrace__frame--internal .ds-stacktrace__loc { opacity: 0.7; }
-[dir="rtl"] .ds-stacktrace__toggle[aria-expanded="true"] .ds-stacktrace__chev { transform: rotate(90deg); }
 [dir="rtl"] .ds-stacktrace__chev { transform: scaleX(-1); }

@@ -1,6 +1,6 @@
 import "./Chart.css";
 import { createSignal, For, Show, omit, onCleanup } from "solid-js";
-import { useDirection } from "./Direction";
+import { useOverlayDir } from "./overlayDir";
 import type { JSX } from "@solidjs/web";
 
 export interface ChartSeries {
@@ -52,8 +52,8 @@ export function Chart(props: ChartProps) {
     if (typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(update); ro.observe(el); }
   };
   const [active, setActive] = createSignal<number | null>(null);
-  const dirCtx = useDirection();
-  const rtl = () => dirCtx() === "rtl" || document.documentElement.dir === "rtl";
+  const dir = useOverlayDir();
+  const rtl = () => dir() === "rtl";
   /** Mirror a viewBox x coordinate in RTL. */
   const mx = (v: number) => (rtl() ? W() - v : v);
   const type = () => props.type ?? "line";
@@ -64,10 +64,12 @@ export function Chart(props: ChartProps) {
   const name = (i: number) => props.series[i].label ?? props.series[i].key;
   const val = (row: ChartDatum, i: number) => Number(row[props.series[i].key]) || 0;
   const n = () => props.data.length;
-  const max = () => niceMax(Math.max(0, ...props.data.flatMap((r, _) => props.series.map((_s, i) => val(r, i)))));
+  const max = () => niceMax(Math.max(0, ...props.data.flatMap((r) => props.series.map((_s, i) => val(r, i)))));
   const iw = () => W() - M.l - M.r;
   const ih = () => H() - M.t - M.b;
   const band = () => iw() / Math.max(1, n());
+  /** Width of each point's hover target: a bar band, or the gap between line points. */
+  const hitW = () => (bar() || n() < 2 ? band() : iw() / (n() - 1));
   const bar = () => type() === "bar";
   const x0 = (i: number) => M.l + (bar() ? band() * (i + 0.5) : n() > 1 ? (iw() * i) / (n() - 1) : iw() / 2);
   const x = (i: number) => mx(x0(i));
@@ -134,8 +136,8 @@ export function Chart(props: ChartProps) {
           </Show>
           <Show when={props.tooltip !== false}>
             <For each={props.data}>{(_r, i) => (
-              <rect class="ds-chart__hit" x={mx(bar() || n() < 2 ? M.l + band() * i() : x0(i()) - iw() / (n() - 1) / 2) - (rtl() ? (bar() || n() < 2 ? band() : iw() / (n() - 1)) : 0)} y={M.t}
-                width={bar() || n() < 2 ? band() : iw() / (n() - 1)} height={ih()} onMouseEnter={() => setActive(i())} />
+              <rect class="ds-chart__hit" x={mx(bar() || n() < 2 ? M.l + band() * i() : x0(i()) - hitW() / 2) - (rtl() ? hitW() : 0)} y={M.t}
+                width={hitW()} height={ih()} onMouseEnter={() => setActive(i())} />
             )}</For>
           </Show>
         </svg>

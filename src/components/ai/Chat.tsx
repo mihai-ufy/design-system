@@ -32,15 +32,16 @@ export function Chat(props: ChatProps) {
   const scrollToBottom = (smooth = false) => {
     viewport.scrollTo({ top: viewport.scrollHeight, behavior: smooth ? "smooth" : "auto" });
   };
+  const isNear = () => distance() <= (props.threshold ?? 32);
   const onScroll = () => {
-    const near = distance() <= (props.threshold ?? 32);
+    const near = isNear();
     stick = near;
     setAtBottom(near);
   };
 
   onSettled(() => {
     scrollToBottom();
-    const ro = new ResizeObserver(() => { if (stick) scrollToBottom(); else setAtBottom(distance() <= (props.threshold ?? 32)); });
+    const ro = new ResizeObserver(() => { if (stick) scrollToBottom(); else setAtBottom(isNear()); });
     ro.observe(content);
     return () => ro.disconnect();
   });

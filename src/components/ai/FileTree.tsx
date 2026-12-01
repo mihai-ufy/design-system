@@ -2,6 +2,7 @@ import { createMemo, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons";
 import { Badge } from "../Badge";
+import { useControllable } from "../useControllable";
 import "./FileTree.css";
 
 export type FileChangeStatus = "added" | "modified" | "deleted";
@@ -79,10 +80,9 @@ function NodeIcon(props: { folder: boolean; open: boolean }) {
 /** Folder tree of files an agent changed. Roving-tabindex tree with full keyboard support. */
 export function FileTree(props: FileTreeProps): JSX.Element {
   const tree = createMemo(() => buildFileTree(props.files));
-  const [expanded, setExpanded] = createSignal<string[]>(props.defaultExpanded ?? collectFolders(buildFileTree(props.files)));
-  const [inner, setInner] = createSignal<string | undefined>(undefined);
+  const [expanded, setExpanded] = createSignal<string[]>(props.defaultExpanded ?? collectFolders(tree()));
+  const [selected, setSelected] = useControllable<string | undefined>(() => props.selected, undefined, (p) => props.onSelect?.(p!));
   const [focusPath, setFocusPath] = createSignal<string | undefined>(undefined);
-  const selected = () => props.selected ?? inner();
 
   const rows = createMemo<Row[]>(() => {
     const out: Row[] = [];
@@ -112,7 +112,7 @@ export function FileTree(props: FileTreeProps): JSX.Element {
   const select = (n: Node) => {
     setFocusPath(n.path);
     if (n.folder) toggle(n.path);
-    else { setInner(n.path); props.onSelect?.(n.path); }
+    else setSelected(n.path);
   };
 
   let el!: HTMLUListElement;

@@ -58,12 +58,14 @@ export function Carousel(props: CarouselProps) {
   };
 
   const release = () => { clearTimeout(idle); target = undefined; };
+  // Scrolling has finished (or the user took over): drop the pending target and sync the controls.
+  const settle = () => { release(); update(); };
   const scrollTo = (vp: HTMLElement, to: number, instant = false) => {
     const m = max(vp);
     target = to;
     targetSlide = to >= m - 1 && m > 0 ? "end" : Math.max(0, starts(vp).indexOf(to));
     clearTimeout(idle);
-    idle = setTimeout(() => { release(); update(); }, 400);
+    idle = setTimeout(settle, 400);
     vp.scrollTo({ [vertical() ? "top" : "left"]: !vertical() && rtl(vp) ? -to : to, ...(instant && { behavior: "instant" }) });
     update();
   };
@@ -132,15 +134,15 @@ export function Carousel(props: CarouselProps) {
       if (target !== undefined) {
         // Arrived: hand control back. Otherwise keep the in-flight target alive while it moves.
         if (Math.abs(pos(el) - target) <= 1) release();
-        else { clearTimeout(idle); idle = setTimeout(() => { release(); update(); }, 150); }
+        else { clearTimeout(idle); idle = setTimeout(settle, 150); }
       }
       update();
     };
     el.addEventListener("scroll", onScroll, { passive: true });
-    el.addEventListener("scrollend", () => { release(); update(); });
+    el.addEventListener("scrollend", settle);
     // The user grabbed the scroller (wheel, touch, scrollbar): their position wins over ours.
     // Update too: if the pointer cancels the scroll before it starts, no scroll event will.
-    for (const type of ["wheel", "touchstart", "pointerdown"]) el.addEventListener(type, () => { release(); update(); }, { passive: true });
+    for (const type of ["wheel", "touchstart", "pointerdown"]) el.addEventListener(type, settle, { passive: true });
     // Keyboard focus moving into a slide that is cut off: bring that whole slide into view.
     el.addEventListener("focusin", (e) => {
       const slide = (e.target as Element).closest(".ds-carousel__item");

@@ -6,7 +6,6 @@ import { Separator } from "./Separator";
 
 const InGroup = createContext(false);
 
-const cx = (base: string, extra?: unknown) => `${base} ${typeof extra === "string" ? extra : ""}`.trim();
 
 export interface ItemProps extends JSX.HTMLAttributes<HTMLElement> {
   variant?: "default" | "outline" | "muted";
@@ -27,7 +26,7 @@ export function Item(props: ItemProps) {
   const tag = () => (props.href !== undefined && !props.disabled ? "a" : props.as ?? "div");
   const inGroup = useContext(InGroup);
   const interactive = () => tag() === "a" || tag() === "button";
-  const cls = () => cx(`ds-item ds-item--${variant()} ds-item--${size()}`, props.class);
+  const cls = () => [`ds-item ds-item--${variant()} ds-item--${size()}`, props.class];
   const common = () => ({
     "data-variant": variant(),
     "data-size": size(),
@@ -54,7 +53,7 @@ export function Item(props: ItemProps) {
 
 export function ItemGroup(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
-  return <InGroup value={true}><div role="list" {...rest} class={cx("ds-item-group", props.class)}>{props.children}</div></InGroup>;
+  return <InGroup value={true}><div role="list" {...rest} class={["ds-item-group", props.class]}>{props.children}</div></InGroup>;
 }
 
 export interface ItemMediaProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -63,30 +62,30 @@ export interface ItemMediaProps extends JSX.HTMLAttributes<HTMLDivElement> {
 export function ItemMedia(props: ItemMediaProps) {
   const rest = omit(props, "variant", "class", "children");
   const v = () => props.variant ?? "default";
-  return <div {...rest} data-variant={v()} class={cx(`ds-item__media ds-item__media--${v()}`, props.class)}>{props.children}</div>;
+  return <div {...rest} data-variant={v()} class={[`ds-item__media ds-item__media--${v()}`, props.class]}>{props.children}</div>;
 }
 
 export function ItemContent(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
-  return <div {...rest} class={cx("ds-item__content", props.class)}>{props.children}</div>;
+  return <div {...rest} class={["ds-item__content", props.class]}>{props.children}</div>;
 }
 
 export function ItemTitle(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
-  return <div {...rest} class={cx("ds-item__title", props.class)}>{props.children}</div>;
+  return <div {...rest} class={["ds-item__title", props.class]}>{props.children}</div>;
 }
 
 export function ItemDescription(props: JSX.HTMLAttributes<HTMLParagraphElement>) {
   const rest = omit(props, "class", "children");
-  return <p {...rest} class={cx("ds-item__description", props.class)}>{props.children}</p>;
+  return <p {...rest} class={["ds-item__description", props.class]}>{props.children}</p>;
 }
 
 export function ItemActions(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
-  return <div {...rest} class={cx("ds-item__actions", props.class)}>{props.children}</div>;
+  return <div {...rest} class={["ds-item__actions", props.class]}>{props.children}</div>;
 }
 
 export function ItemSeparator(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
-  return <Separator {...rest} class={cx("ds-item__separator", props.class)} />;
+  return <Separator {...rest} class={["ds-item__separator", props.class]} />;
 }

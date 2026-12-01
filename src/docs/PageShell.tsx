@@ -4,6 +4,7 @@ import { ROUTES } from "./nav";
 import { href, path } from "./router";
 import { toMarkdown } from "./toMarkdown";
 import { Icon } from "../icons";
+import { createCopy } from "../components/createCopy";
 import "./kit/kit.css";
 
 /**
@@ -13,16 +14,13 @@ import "./kit/kit.css";
 export function PageShell(props: { title: string; section: string; description?: JSX.Element; children?: JSX.Element }) {
   let body: HTMLDivElement | undefined;
   const [md, setMd] = createSignal<string | null>(null);
-  const [copied, setCopied] = createSignal(false);
+  const [copied, copy] = createCopy();
   const index = createMemo(() => ROUTES.findIndex((r) => r.path === path()));
   const prev = () => (index() > 0 ? ROUTES[index() - 1] : undefined);
   const next = () => (index() >= 0 ? ROUTES[index() + 1] : undefined);
   const toggle = () => {
     if (md() !== null) return setMd(null);
     setMd(body ? toMarkdown(body, props.title) : "");
-  };
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(md() ?? ""); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
   };
   // docs.css mirrors these svgs in RTL, so "previous" keeps pointing toward the start edge.
   const arrow = (dir: "prev" | "next") => <Icon name={dir === "prev" ? "chevron-left" : "chevron-right"} size="xs" />;
@@ -49,7 +47,7 @@ export function PageShell(props: { title: string; section: string; description?:
         </div>
         <div class="docs-page__tools">
           <Show when={md() !== null}>
-            <button type="button" class="docs-page__md-btn" onClick={copy}>{copied() ? "Copied" : "Copy"}</button>
+            <button type="button" class="docs-page__md-btn" onClick={() => copy(md() ?? "")}>{copied() ? "Copied" : "Copy"}</button>
           </Show>
           <button type="button" class="docs-page__md-btn" aria-pressed={md() !== null ? "true" : "false"} onClick={toggle}>
             {md() !== null ? "View page" : "View as markdown"}

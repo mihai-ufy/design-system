@@ -1,4 +1,4 @@
-import { omit } from "solid-js";
+import { Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Table.css";
 
@@ -18,7 +18,7 @@ export function Table(props: TableProps) {
         {...rest}
         class={["ds-table", `ds-table--${props.size ?? "md"}`, props.striped && "ds-table--striped", props.hoverable && "ds-table--hoverable", props.class]}
       >
-        {props.caption ? <caption class="ds-table__caption">{props.caption}</caption> : null}
+        <Show when={props.caption}><caption class="ds-table__caption">{props.caption}</caption></Show>
         {props.children}
       </table>
     </div>

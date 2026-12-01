@@ -1,8 +1,8 @@
 import "./CodeBlock.css";
 import "./Snippet.css";
-import { omit, Show, For } from "solid-js";
+import { omit, For } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { createCopy } from "./Snippet";
+import { createCopy } from "./createCopy";
 
 export interface CodeBlockProps extends JSX.HTMLAttributes<HTMLDivElement> {
   code: string;

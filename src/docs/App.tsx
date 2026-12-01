@@ -1,6 +1,6 @@
 import { Errored, For, Loading, Show, createMemo, createSignal, lazy } from "solid-js";
 import { Dynamic } from "@solidjs/web";
-import { NAV, ROUTES, TOP_NAV, CREATE_PATH, BLOCKS_PATH, ICONS_PATH } from "./nav";
+import { NAV, ROUTES, TOP_NAV } from "./nav";
 import { href, path } from "./router";
 import { ThemeSwitcher, ThemeToggle } from "../components/ThemeSwitcher";
 import { CommandMenu } from "../components/CommandMenu";
@@ -14,7 +14,11 @@ const Home = lazy(() => import("./home/Home").then((m) => ({ default: m.Home }))
 
 export function App() {
   const current = createMemo(() => ROUTES.find((r) => r.path === path()));
-  const wide = () => path() === "/" || path() === CREATE_PATH || path() === BLOCKS_PATH || path() === ICONS_PATH;
+  // The homepage and the top-bar pages (Blocks, Icons, Create) use the full width, without the sidebar.
+  const wide = () => path() === "/" || TOP_NAV.some((i) => i.path === path());
+  const NavLink = (props: { path: string; title: string }) => (
+    <a href={href(props.path)} aria-current={path() === props.path ? "page" : undefined}>{props.title}</a>
+  );
   // ThemeSwitcher applies data-theme before onChange; persist the resolved value.
   const persistTheme = () => {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
@@ -54,9 +58,10 @@ export function App() {
   // Growing past the phone breakpoint hides the burger: don't leave the page locked behind it.
   window.matchMedia("(max-width: 768px)").addEventListener("change", (e) => { if (!e.matches) setMenu(false); });
   const openSearch = () => { setMenu(false); setSearchOpen(true); };
+  const go = (p: string) => () => { window.location.hash = href(p); };
   const searchItems = [
-    ...NAV.flatMap((s) => s.items.map((i) => ({ id: i.path, label: i.title, group: s.title, keywords: s.title, onSelect: () => { window.location.hash = href(i.path); } }))),
-    ...TOP_NAV.map((i) => ({ id: i.path, label: i.title, group: "Pages", onSelect: () => { window.location.hash = href(i.path); } })),
+    ...NAV.flatMap((s) => s.items.map((i) => ({ id: i.path, label: i.title, group: s.title, keywords: s.title, onSelect: go(i.path) }))),
+    ...TOP_NAV.map((i) => ({ id: i.path, label: i.title, group: "Pages", onSelect: go(i.path) })),
   ];
   const NavLinks = () => (
     <For each={NAV}>
@@ -65,13 +70,7 @@ export function App() {
           <h2 class="docs-nav__title">{section.title}</h2>
           <ul>
             <For each={section.items}>
-              {(item) => (
-                <li>
-                  <a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>
-                    {item.title}
-                  </a>
-                </li>
-              )}
+              {(item) => <li><NavLink path={item.path} title={item.title} /></li>}
             </For>
           </ul>
         </div>
@@ -89,7 +88,7 @@ export function App() {
         <a class="docs-header__brand" href="#/">Design System</a>
         <nav class="docs-header__nav" aria-label="Primary">
           <For each={TOP_NAV}>
-            {(item) => <a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>{item.title}</a>}
+            {(item) => <NavLink path={item.path} title={item.title} />}
           </For>
         </nav>
         <button type="button" class="docs-header__dir" aria-pressed={rtl() ? "true" : "false"} aria-label="Toggle right-to-left layout" onClick={toggleRtl}>{rtl() ? "RTL" : "LTR"}</button>
@@ -109,10 +108,7 @@ export function App() {
           <div class="docs-menu__group">
             <h2 class="docs-menu__title">Menu</h2>
             <ul>
-              <li><a href="#/" aria-current={path() === "/" ? "page" : undefined}>Home</a></li>
-              <For each={TOP_NAV}>
-                {(item) => <li><a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>{item.title}</a></li>}
-              </For>
+              <For each={[{ path: "/", title: "Home" }, ...TOP_NAV]}>{(item) => <li><NavLink path={item.path} title={item.title} /></li>}</For>
             </ul>
           </div>
           <For each={NAV}>
@@ -120,9 +116,7 @@ export function App() {
               <div class="docs-menu__group">
                 <h2 class="docs-menu__title">{section.title}</h2>
                 <ul>
-                  <For each={section.items}>
-                    {(item) => <li><a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>{item.title}</a></li>}
-                  </For>
+                  <For each={section.items}>{(item) => <li><NavLink path={item.path} title={item.title} /></li>}</For>
                 </ul>
               </div>
             )}
