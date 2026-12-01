@@ -17,7 +17,6 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
 .docs-nav a:hover { background: var(--ds-bg-alt); color: var(--ds-text); }
 .docs-nav a[aria-current="page"] { background: var(--ds-primary-soft); color: var(--ds-primary); }
 .docs-main { padding: var(--ds-space-8) var(--ds-space-6) var(--ds-space-16); width: 100%; max-width: 820px; margin-inline: auto; box-sizing: border-box; }
-.docs-main:has(.home) { max-width: 1040px; }
 .docs-page__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-4); margin: 0 0 var(--ds-space-12); }
 .docs-page__heading { min-width: 0; }
 .docs-page__title { margin: 0; font-size: var(--ds-text-2xl); line-height: var(--ds-leading-tight); letter-spacing: var(--ds-tracking-display); }
