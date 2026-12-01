@@ -328,7 +328,7 @@ const BASE_EXAMPLES: Example[] = [
   { title: "Long content", padding: "md", render: () => (
     <div class="create-stack">
       <ShowMore collapsedHeight={48}>
-        <Text size="sm">Design tokens define color, type, spacing and radius. Components consume them through CSS variables, so every theme change on this page propagates instantly to each frame on the canvas. Pick a preset or tune values in the panel.</Text>
+        <Text size="sm">Design tokens define color, type, spacing and radius. Components consume them through CSS variables, so every theme change on this page propagates instantly to each example in the preview. Pick a preset or tune values in the panel.</Text>
       </ShowMore>
       <Browser url="example.com"><Text size="sm">Browser frame content</Text></Browser>
     </div>
