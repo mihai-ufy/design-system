@@ -10,7 +10,8 @@
     "ds": "node cli/ds.mjs",
     "test:cli": "node --test cli/test/*.test.mjs",
     "test": "vitest run",
-    "test:mutation": "stryker run"
+    "test:mutation": "stryker run",
+    "test:bombadil": "node tests/bombadil/run.mjs"
   },
   "dependencies": {
     "@kobalte/core": "^2.0.0",
@@ -18,6 +19,7 @@
     "solid-js": "^2.0.4"
   },
   "devDependencies": {
+    "@antithesishq/bombadil": "^0.8.0",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@testing-library/dom": "^10.4.2",
