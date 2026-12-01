@@ -1,3 +1,22 @@
+import { always, extract } from "@antithesishq/bombadil";
+import type { State } from "@antithesishq/bombadil/browser";
 import { pageProperties } from "../shared.ts";
 export * from "@antithesishq/bombadil/browser/defaults";
 export const { page_never_blank } = pageProperties("/components/multi-select");
+const ms = extract((s: State) => [...s.document.querySelectorAll(".ds-combobox")].map((c) => {
+  const input = c.querySelector("[role='combobox']");
+  const list = c.querySelector("[role='listbox']");
+  const chips = c.querySelectorAll(".ds-combobox__chip").length;
+  const sel = list ? list.querySelectorAll("[role='option'][aria-selected='true']").length : -1;
+  return {
+    chips, sel,
+    expanded: input?.getAttribute("aria-expanded") ?? null,
+    removeNamed: [...c.querySelectorAll(".ds-combobox__chip-remove")].every((b) => !!b.getAttribute("aria-label")),
+    multi: list?.getAttribute("aria-multiselectable") ?? null,
+  };
+}));
+export const combobox_expanded_state_valid = always(() => ms.current.every((c) => c.expanded === "true" || c.expanded === "false"));
+export const chip_remove_buttons_named = always(() => ms.current.every((c) => c.removeNamed));
+export const multiselectable = always(() => ms.current.every((c) => c.sel === -1 || c.multi === "true"));
+// When the listbox lists every option, selected options must equal the chip count (filtering may hide some).
+export const selected_options_never_exceed_chips = always(() => ms.current.every((c) => c.sel <= c.chips));
