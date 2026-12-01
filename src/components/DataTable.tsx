@@ -1,0 +1,182 @@
+import "./DataTable.css";
+import { createMemo, createRenderEffect, createSignal, For, omit, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "./Table";
+import { Pagination } from "./Pagination";
+
+export interface DataTableColumn<T> {
+  /** Unique column id; also the default key into the row. */
+  id: string;
+  header: JSX.Element;
+  /** Value used for sorting and filtering. Defaults to `row[id]`. */
+  accessor?: (row: T) => string | number | boolean | null | undefined;
+  /** Custom cell renderer. */
+  cell?: (row: T) => JSX.Element;
+  sortable?: boolean;
+  align?: "start" | "center" | "end";
+}
+
+export type DataTableSort = { id: string; direction: "asc" | "desc" } | null;
+
+export interface DataTableProps<T> extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange" | "onSelectionChange"> {
+  columns: DataTableColumn<T>[];
+  data: T[];
+  /** Stable row id. Defaults to the row index in `data`. */
+  getRowId?: (row: T, index: number) => string;
+  /** Show a checkbox column for row selection. */
+  selectable?: boolean;
+  /** Selected row ids (controlled). */
+  selected?: string[];
+  defaultSelected?: string[];
+  onSelectionChange?: (ids: string[]) => void;
+  /** Show a text filter input above the table. */
+  filterable?: boolean;
+  filterPlaceholder?: string;
+  /** Limit filtering to one column id; default searches all columns. */
+  filterColumn?: string;
+  /** Rows per page. Omit to show all rows. */
+  pageSize?: number;
+  /** Sort state (controlled). */
+  sort?: DataTableSort;
+  defaultSort?: DataTableSort;
+  onSortChange?: (sort: DataTableSort) => void;
+  /** Accessible name of the table. */
+  "aria-label"?: string;
+  emptyMessage?: JSX.Element;
+}
+
+export function DataTable<T extends Record<string, any>>(props: DataTableProps<T>) {
+  const rest = omit(props, "columns", "data", "getRowId", "selectable", "selected", "defaultSelected", "onSelectionChange",
+    "filterable", "filterPlaceholder", "filterColumn", "pageSize", "sort", "defaultSort", "onSortChange", "aria-label", "emptyMessage", "class");
+  const [innerSel, setInnerSel] = createSignal<string[]>(props.defaultSelected ?? []);
+  const [innerSort, setInnerSort] = createSignal<DataTableSort>(props.defaultSort ?? null);
+  const [filter, setFilter] = createSignal("");
+  const [pageRaw, setPage] = createSignal(1);
+
+  const selected = () => props.selected ?? innerSel();
+  const sort = () => (props.sort !== undefined ? props.sort : innerSort());
+  const rowId = (r: T, i: number) => (props.getRowId ? props.getRowId(r, i) : String(i));
+  const value = (c: DataTableColumn<T>, r: T) => (c.accessor ? c.accessor(r) : r[c.id]);
+
+  const rows = createMemo(() => {
+    let list = props.data.map((row, i) => ({ row, id: rowId(row, i) }));
+    const q = filter().trim().toLowerCase();
+    if (q) {
+      const cols = props.columns.filter((c) => !props.filterColumn || c.id === props.filterColumn);
+      list = list.filter(({ row }) => cols.some((c) => String(value(c, row) ?? "").toLowerCase().includes(q)));
+    }
+    const s = sort();
+    const col = s && props.columns.find((c) => c.id === s.id);
+    if (s && col) {
+      const dir = s.direction === "asc" ? 1 : -1;
+      list = [...list].sort((a, b) => {
+        const x = value(col, a.row), y = value(col, b.row);
+        if (x == null) return y == null ? 0 : 1;
+        if (y == null) return -1;
+        const r = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true });
+        return r * dir;
+      });
+    }
+    return list;
+  });
+  const pages = () => (props.pageSize ? Math.max(1, Math.ceil(rows().length / props.pageSize)) : 1);
+  const page = () => Math.min(pageRaw(), pages());
+  const visible = () => (props.pageSize ? rows().slice((page() - 1) * props.pageSize, page() * props.pageSize) : rows());
+
+  const setSelected = (ids: string[]) => { setInnerSel(ids); props.onSelectionChange?.(ids); };
+  const toggleRow = (id: string) => setSelected(selected().includes(id) ? selected().filter((x) => x !== id) : [...selected(), id]);
+  const pageIds = () => visible().map((r) => r.id);
+  const allSelected = () => pageIds().length > 0 && pageIds().every((id) => selected().includes(id));
+  const someSelected = () => pageIds().some((id) => selected().includes(id));
+  const toggleAll = () => setSelected(allSelected()
+    ? selected().filter((id) => !pageIds().includes(id))
+    : [...new Set([...selected(), ...pageIds()])]);
+
+  let allEl: HTMLInputElement | undefined;
+  createRenderEffect(() => someSelected() && !allSelected(), (v) => { if (allEl) allEl.indeterminate = v; });
+
+  const toggleSort = (id: string) => {
+    const s = sort();
+    const next: DataTableSort = !s || s.id !== id ? { id, direction: "asc" } : s.direction === "asc" ? { id, direction: "desc" } : null;
+    setInnerSort(next);
+    props.onSortChange?.(next);
+  };
+  const ariaSort = (c: DataTableColumn<T>) => {
+    const s = sort();
+    return c.sortable ? (s?.id === c.id ? (s.direction === "asc" ? "ascending" : "descending") : "none") : undefined;
+  };
+  const colCount = () => props.columns.length + (props.selectable ? 1 : 0);
+
+  return (
+    <div {...rest} class={`ds-datatable ${props.class ?? ""}`.trim()}>
+      <Show when={props.filterable}>
+        <input
+          type="search"
+          class="ds-datatable__filter"
+          placeholder={props.filterPlaceholder ?? "Filter..."}
+          aria-label={props.filterPlaceholder ?? "Filter rows"}
+          value={filter()}
+          onInput={(e) => { setFilter(e.currentTarget.value); setPage(1); }}
+        />
+      </Show>
+      <Table aria-label={props["aria-label"]} hoverable>
+        <TableHead>
+          <TableRow>
+            <Show when={props.selectable}>
+              <TableHeaderCell class="ds-datatable__select">
+                <input
+                  type="checkbox"
+                  class="ds-datatable__check"
+                  aria-label="Select all rows"
+                  checked={allSelected()}
+                  ref={(el: HTMLInputElement) => { allEl = el; }}
+                  onChange={toggleAll}
+                />
+              </TableHeaderCell>
+            </Show>
+            <For each={props.columns}>{(c) => (
+              <TableHeaderCell align={c.align} aria-sort={ariaSort(c)}>
+                {c.sortable ? (
+                  <button type="button" class="ds-datatable__sort" onClick={() => toggleSort(c.id)}>
+                    {c.header}
+                    <span class="ds-datatable__sort-icon" aria-hidden="true">{sort()?.id === c.id ? (sort()!.direction === "asc" ? "↑" : "↓") : "↕"}</span>
+                  </button>
+                ) : c.header}
+              </TableHeaderCell>
+            )}</For>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          <For each={visible()} fallback={
+            <TableRow><TableCell colspan={colCount()} class="ds-datatable__empty">{props.emptyMessage ?? "No results."}</TableCell></TableRow>
+          }>{(item) => (
+            <TableRow aria-selected={props.selectable ? (selected().includes(item.id) ? "true" : "false") : undefined}>
+              <Show when={props.selectable}>
+                <TableCell class="ds-datatable__select">
+                  <input
+                    type="checkbox"
+                    class="ds-datatable__check"
+                    aria-label="Select row"
+                    checked={selected().includes(item.id)}
+                    onChange={() => toggleRow(item.id)}
+                  />
+                </TableCell>
+              </Show>
+              <For each={props.columns}>{(c) => (
+                <TableCell align={c.align}>{c.cell ? c.cell(item.row) : String(value(c, item.row) ?? "")}</TableCell>
+              )}</For>
+            </TableRow>
+          )}</For>
+        </TableBody>
+      </Table>
+      <div class="ds-datatable__footer">
+        <span class="ds-datatable__count" aria-live="polite">
+          <Show when={props.selectable} fallback={`${rows().length} row(s)`}>{selected().length} of {rows().length} row(s) selected.</Show>
+        </span>
+        <Show when={props.pageSize && pages() > 1}>
+          <Pagination total={pages()} page={page()} onChange={setPage} />
+        </Show>
+      </div>
+    </div>
+  );
+}

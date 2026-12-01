@@ -3509,6 +3509,834 @@
         "Tabs",
         "Button"
       ]
+    },
+    {
+      "name": "Accordion",
+      "status": "available",
+      "category": "layout",
+      "description": "Vertically stacked expandable sections; single or multiple open, keyboard navigable.",
+      "useWhen": [
+        "FAQs and grouped settings",
+        "progressive disclosure of several related sections"
+      ],
+      "avoidWhen": [
+        "only one section (use Collapse)",
+        "content must always be visible"
+      ],
+      "keywords": [
+        "accordion",
+        "faq",
+        "expand",
+        "collapse",
+        "disclosure"
+      ],
+      "related": [
+        "Collapse",
+        "Tabs"
+      ],
+      "props": [
+        {
+          "name": "type",
+          "type": "\"single\" | \"multiple\"",
+          "description": "One or several items open at once.",
+          "default": "single"
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "description": "Single mode: allow closing the open item.",
+          "default": "true"
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "description": "Controlled open item values."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "description": "Initially open item values."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "description": "Called when open items change."
+        }
+      ],
+      "import": "Accordion",
+      "exports": [
+        "Accordion",
+        "AccordionItem",
+        "AccordionTrigger",
+        "AccordionContent"
+      ],
+      "example": "<Accordion defaultValue={[\"a\"]}>\n  <AccordionItem value=\"a\">\n    <AccordionTrigger>Question</AccordionTrigger>\n    <AccordionContent>Answer</AccordionContent>\n  </AccordionItem>\n</Accordion>"
+    },
+    {
+      "name": "Carousel",
+      "status": "available",
+      "category": "data-display",
+      "description": "Scroll-snap carousel with previous/next buttons, arrow-key navigation and horizontal or vertical orientation.",
+      "useWhen": [
+        "browse a series of cards or images one at a time",
+        "image gallery or featured content slider"
+      ],
+      "avoidWhen": [
+        "few items that fit on screen",
+        "critical content that must not be hidden in later slides"
+      ],
+      "keywords": [
+        "carousel",
+        "slider",
+        "slideshow",
+        "gallery",
+        "scroll snap",
+        "swipe"
+      ],
+      "related": [
+        "Tabs",
+        "Card"
+      ],
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "description": "Scroll axis.",
+          "default": "horizontal"
+        }
+      ],
+      "example": "<Carousel aria-label=\"Photos\"><CarouselContent><CarouselItem>One</CarouselItem><CarouselItem>Two</CarouselItem></CarouselContent><CarouselPrevious /><CarouselNext /></Carousel>",
+      "import": "Carousel",
+      "exports": [
+        "Carousel",
+        "CarouselContent",
+        "CarouselItem",
+        "CarouselPrevious",
+        "CarouselNext"
+      ]
+    },
+    {
+      "name": "Chart",
+      "status": "available",
+      "category": "data-display",
+      "description": "Dependency-free SVG line, area and bar charts with axes, grid, hover/keyboard tooltip, legend and a hidden data table.",
+      "useWhen": [
+        "show a trend over time",
+        "compare values across categories",
+        "small dashboard visualisations"
+      ],
+      "avoidWhen": [
+        "dense or highly interactive analytics (use a charting library)",
+        "a single number (use a stat or Progress)"
+      ],
+      "keywords": [
+        "chart",
+        "graph",
+        "line",
+        "area",
+        "bar",
+        "plot",
+        "visualization",
+        "legend",
+        "tooltip"
+      ],
+      "related": [
+        "Progress",
+        "Table",
+        "Card"
+      ],
+      "props": [
+        {
+          "name": "data",
+          "type": "Record<string, string | number>[]",
+          "description": "Rows, one per category."
+        },
+        {
+          "name": "series",
+          "type": "{ key: string; label?: string; color?: string }[]",
+          "description": "Series to plot; colors default to --ds-chart-1..5."
+        },
+        {
+          "name": "type",
+          "type": "\"line\" | \"area\" | \"bar\"",
+          "description": "Chart kind.",
+          "default": "line"
+        },
+        {
+          "name": "xKey",
+          "type": "string",
+          "description": "Row key for category labels.",
+          "default": "label"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Required accessible name."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": "Plot height in viewBox units.",
+          "default": "260"
+        },
+        {
+          "name": "grid",
+          "type": "boolean",
+          "description": "Show grid lines.",
+          "default": "true"
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "description": "Show legend.",
+          "default": "true"
+        },
+        {
+          "name": "tooltip",
+          "type": "boolean",
+          "description": "Show tooltip on hover/focus.",
+          "default": "true"
+        },
+        {
+          "name": "formatValue",
+          "type": "(v: number) => string",
+          "description": "Format values."
+        }
+      ],
+      "import": "Chart",
+      "example": "<Chart type=\"bar\" aria-label=\"Visits\" data={[{ label: \"Jan\", visits: 10 }]} series={[{ key: \"visits\", label: \"Visits\" }]} />"
+    },
+    {
+      "name": "DataTable",
+      "status": "available",
+      "category": "data-display",
+      "description": "Table with sortable columns, text filter, row selection checkboxes and pagination, built on Table and Pagination.",
+      "useWhen": [
+        "tabular data that users sort, filter or paginate",
+        "bulk row selection",
+        "admin lists and reports"
+      ],
+      "avoidWhen": [
+        "small static tables (use Table)",
+        "very large datasets needing server-side paging"
+      ],
+      "keywords": [
+        "data table",
+        "grid",
+        "sort",
+        "filter",
+        "pagination",
+        "row selection",
+        "list"
+      ],
+      "related": [
+        "Table",
+        "Pagination",
+        "Checkbox"
+      ],
+      "props": [
+        {
+          "name": "columns",
+          "type": "DataTableColumn<T>[]",
+          "description": "Column definitions: id, header, accessor, cell, sortable, align."
+        },
+        {
+          "name": "data",
+          "type": "T[]",
+          "description": "Row objects."
+        },
+        {
+          "name": "getRowId",
+          "type": "(row: T, index: number) => string",
+          "description": "Stable row id used for selection."
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "description": "Adds checkbox column with select-all.",
+          "default": "false"
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(ids: string[]) => void",
+          "description": "Selection changed."
+        },
+        {
+          "name": "filterable",
+          "type": "boolean",
+          "description": "Show text filter input.",
+          "default": "false"
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "description": "Rows per page; omit for no pagination."
+        },
+        {
+          "name": "defaultSort",
+          "type": "{ id: string; direction: \"asc\" | \"desc\" } | null",
+          "description": "Initial sort."
+        }
+      ],
+      "example": "<DataTable aria-label=\"Payments\" columns={[{ id: \"email\", header: \"Email\", sortable: true }, { id: \"amount\", header: \"Amount\", align: \"end\" }]} data={rows} selectable filterable pageSize={10} />",
+      "import": "DataTable"
+    },
+    {
+      "name": "DatePicker",
+      "status": "available",
+      "category": "forms",
+      "description": "Button trigger showing the formatted date that opens a Calendar in a popover; controlled or uncontrolled.",
+      "useWhen": [
+        "pick a single date in a form",
+        "space is limited and an inline calendar is too large"
+      ],
+      "avoidWhen": [
+        "date ranges (use Calendar inline)",
+        "dates far in the past where typing is faster"
+      ],
+      "keywords": [
+        "date",
+        "picker",
+        "calendar",
+        "popover",
+        "datepicker",
+        "select date"
+      ],
+      "related": [
+        "Calendar",
+        "Popover"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "Date | null",
+          "description": "Controlled selected date."
+        },
+        {
+          "name": "defaultValue",
+          "type": "Date | null",
+          "description": "Initial date (uncontrolled)."
+        },
+        {
+          "name": "onChange",
+          "type": "(date: Date | null) => void",
+          "description": "Called on select or clear."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Text when empty.",
+          "default": "Pick a date"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disable the trigger.",
+          "default": "false"
+        },
+        {
+          "name": "min",
+          "type": "Date",
+          "description": "Earliest selectable date."
+        },
+        {
+          "name": "max",
+          "type": "Date",
+          "description": "Latest selectable date."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "description": "Locale for formatting and calendar."
+        },
+        {
+          "name": "formatOptions",
+          "type": "Intl.DateTimeFormatOptions",
+          "description": "Trigger date format.",
+          "default": "{ dateStyle: \"long\" }"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "description": "Show a clear button.",
+          "default": "false"
+        }
+      ],
+      "import": "DatePicker",
+      "example": "<DatePicker value={date()} onChange={setDate} clearable placeholder=\"Select a date\" />"
+    },
+    {
+      "name": "Direction",
+      "status": "available",
+      "category": "layout",
+      "description": "Context provider that sets text direction (ltr/rtl) for a subtree via a dir wrapper and a useDirection() hook.",
+      "useWhen": [
+        "supporting right-to-left languages",
+        "components need to read the current direction",
+        "localized region with different direction"
+      ],
+      "avoidWhen": [
+        "app is single-direction LTR with no need to read direction",
+        "only one element needs dir (set the attribute directly)"
+      ],
+      "keywords": [
+        "direction",
+        "rtl",
+        "ltr",
+        "dir",
+        "bidi",
+        "i18n",
+        "locale"
+      ],
+      "related": [
+        "Separator"
+      ],
+      "props": [
+        {
+          "name": "direction",
+          "type": "\"ltr\" | \"rtl\"",
+          "description": "Text direction for the subtree; inherits parent, else ltr."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class names on the wrapper."
+        }
+      ],
+      "import": "DirectionProvider",
+      "exports": [
+        "DirectionProvider",
+        "useDirection"
+      ]
+    },
+    {
+      "name": "InputGroup",
+      "status": "available",
+      "category": "forms",
+      "description": "Input or textarea combined with start/end addons (text, icons, buttons) in one bordered field with shared focus ring, disabled and invalid states.",
+      "useWhen": [
+        "input with a prefix or suffix such as https:// or a unit",
+        "input with an inline action button",
+        "textarea with a footer toolbar or counter"
+      ],
+      "avoidWhen": [
+        "a plain input is enough (use TextField)",
+        "multiple independent inputs in one row"
+      ],
+      "keywords": [
+        "input group",
+        "addon",
+        "prefix",
+        "suffix",
+        "adornment",
+        "input with button",
+        "textarea"
+      ],
+      "related": [
+        "TextField",
+        "ButtonGroup",
+        "InputOtp"
+      ],
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "InputGroup: disables contained controls.",
+          "default": "false"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "description": "InputGroup: danger styling and aria-invalid on controls.",
+          "default": "false"
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "description": "InputGroupAddon: side of the control.",
+          "default": "start"
+        }
+      ],
+      "example": "<InputGroup><InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon><InputGroupInput aria-label=\"Domain\" /><InputGroupAddon align=\"end\"><InputGroupButton>Go</InputGroupButton></InputGroupAddon></InputGroup>",
+      "import": "InputGroup",
+      "exports": [
+        "InputGroup",
+        "InputGroupAddon",
+        "InputGroupInput",
+        "InputGroupTextarea",
+        "InputGroupText",
+        "InputGroupButton"
+      ]
+    },
+    {
+      "name": "Item",
+      "status": "available",
+      "category": "layout",
+      "description": "Flexible row with media, title, description and actions; variants default/outline/muted, sizes, can render as link or button. Parts: ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemSeparator.",
+      "useWhen": [
+        "list rows with icon/avatar, title, description and trailing actions",
+        "settings or navigation rows that are links or buttons",
+        "grouped rows divided by separators"
+      ],
+      "avoidWhen": [
+        "tabular data (use a table)",
+        "a standalone container with header and footer (use Card)"
+      ],
+      "keywords": [
+        "item",
+        "list item",
+        "row",
+        "media",
+        "list",
+        "link row",
+        "settings row"
+      ],
+      "related": [
+        "Card",
+        "Separator",
+        "ButtonGroup"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"outline\" | \"muted\"",
+          "description": "Visual style.",
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\"",
+          "description": "Density.",
+          "default": "default"
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Render as a link."
+        },
+        {
+          "name": "as",
+          "type": "\"div\" | \"li\" | \"button\" | \"section\"",
+          "description": "Element when no href.",
+          "default": "div"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disable interaction."
+        }
+      ],
+      "import": "Item",
+      "exports": [
+        "Item",
+        "ItemGroup",
+        "ItemMedia",
+        "ItemContent",
+        "ItemTitle",
+        "ItemDescription",
+        "ItemActions",
+        "ItemSeparator"
+      ]
+    },
+    {
+      "name": "Label",
+      "status": "available",
+      "category": "forms",
+      "description": "Native label for a form control with required indicator and disabled styling.",
+      "useWhen": [
+        "name a custom or native form control",
+        "show a required marker",
+        "dim label next to a disabled control"
+      ],
+      "avoidWhen": [
+        "TextField already renders its own label",
+        "headings or non-form text"
+      ],
+      "keywords": [
+        "label",
+        "for",
+        "required",
+        "form",
+        "field",
+        "disabled"
+      ],
+      "related": [
+        "TextField",
+        "Checkbox"
+      ],
+      "props": [
+        {
+          "name": "for",
+          "type": "string",
+          "description": "Id of the control the label describes."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Shows an aria-hidden asterisk.",
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Dims label, not-allowed cursor.",
+          "default": "false"
+        }
+      ],
+      "example": "<Label for=\"email\" required>Email</Label>",
+      "import": "Label"
+    },
+    {
+      "name": "Menubar",
+      "status": "available",
+      "category": "navigation",
+      "description": "Persistent horizontal desktop-style menu bar with dropdown menus, checkbox/radio items, sub-menus and shortcuts. Compose with MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, etc.",
+      "useWhen": [
+        "app-level command sets such as File / Edit / View",
+        "menus with shortcuts, checkable options or sub-menus that stay visible"
+      ],
+      "avoidWhen": [
+        "site navigation (use NavigationMenu)",
+        "a single contextual action list (use Menu or ContextMenu)"
+      ],
+      "keywords": [
+        "menubar",
+        "menu bar",
+        "app menu",
+        "file edit view",
+        "dropdown",
+        "shortcut"
+      ],
+      "related": [
+        "Menu",
+        "ContextMenu",
+        "NavigationMenu"
+      ],
+      "props": [
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name of the menubar."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Controlled open menu value."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string | undefined) => void",
+          "description": "Called when the open menu changes."
+        }
+      ],
+      "import": "Menubar",
+      "example": "<Menubar aria-label=\"App\"><MenubarMenu><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem>New <MenubarShortcut>Ctrl+N</MenubarShortcut></MenubarItem><MenubarSeparator /><MenubarCheckboxItem>Bookmarks</MenubarCheckboxItem></MenubarContent></MenubarMenu></Menubar>",
+      "exports": [
+        "Menubar",
+        "MenubarMenu",
+        "MenubarTrigger",
+        "MenubarContent",
+        "MenubarItem",
+        "MenubarCheckboxItem",
+        "MenubarRadioGroup",
+        "MenubarRadioItem",
+        "MenubarSeparator",
+        "MenubarLabel",
+        "MenubarShortcut",
+        "MenubarSub",
+        "MenubarSubTrigger",
+        "MenubarSubContent"
+      ]
+    },
+    {
+      "name": "NavigationMenu",
+      "status": "available",
+      "category": "navigation",
+      "description": "Site navigation bar of links and disclosure triggers that reveal content panels; keyboard navigable.",
+      "useWhen": [
+        "top-level site navigation with grouped links",
+        "header menu with expandable sections"
+      ],
+      "avoidWhen": [
+        "application action menus (use DropdownMenu)",
+        "in-page content switching (use Tabs)"
+      ],
+      "keywords": [
+        "navbar",
+        "nav",
+        "header",
+        "menu",
+        "links",
+        "mega menu",
+        "disclosure"
+      ],
+      "related": [
+        "Breadcrumb",
+        "Tabs",
+        "Menu"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "{ value: string; label: JSX.Element; href?: string; content?: JSX.Element; disabled?: boolean; active?: boolean }[]",
+          "description": "Entries; items with content are disclosure triggers, others are links."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name of the nav landmark (default \"Main\")."
+        }
+      ],
+      "import": "NavigationMenu"
+    },
+    {
+      "name": "Resizable",
+      "status": "available",
+      "category": "layout",
+      "description": "Panel groups with draggable, keyboard-operable dividers (role=separator); horizontal or vertical, percent sizing.",
+      "useWhen": [
+        "user-adjustable split panes such as sidebar and content",
+        "IDE-style editor/terminal layouts",
+        "nested resizable regions"
+      ],
+      "avoidWhen": [
+        "fixed layouts that never resize (use flex or grid)",
+        "simple collapsible sidebar (use a toggle)"
+      ],
+      "keywords": [
+        "resize",
+        "split",
+        "pane",
+        "panel",
+        "divider",
+        "drag",
+        "splitter"
+      ],
+      "related": [
+        "Separator",
+        "Sidebar",
+        "ScrollArea"
+      ],
+      "props": [
+        {
+          "name": "direction",
+          "type": "\"horizontal\" | \"vertical\"",
+          "description": "ResizablePanelGroup axis.",
+          "default": "horizontal"
+        },
+        {
+          "name": "defaultSize",
+          "type": "number",
+          "description": "ResizablePanel initial size in percent."
+        },
+        {
+          "name": "minSize",
+          "type": "number",
+          "description": "ResizablePanel minimum size in percent.",
+          "default": "0"
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "description": "ResizablePanel maximum size in percent.",
+          "default": "100"
+        },
+        {
+          "name": "withHandle",
+          "type": "boolean",
+          "description": "ResizableHandle: show a grip.",
+          "default": "false"
+        },
+        {
+          "name": "onLayout",
+          "type": "(sizes: number[]) => void",
+          "description": "ResizablePanelGroup: called with sizes after changes."
+        }
+      ],
+      "example": "<ResizablePanelGroup direction=\"horizontal\"><ResizablePanel defaultSize={30} minSize={20}>A</ResizablePanel><ResizableHandle withHandle aria-label=\"Resize\" /><ResizablePanel>B</ResizablePanel></ResizablePanelGroup>",
+      "import": "ResizablePanelGroup, ResizablePanel, ResizableHandle",
+      "exports": [
+        "ResizablePanelGroup",
+        "ResizablePanel",
+        "ResizableHandle"
+      ]
+    },
+    {
+      "name": "Sidebar",
+      "status": "available",
+      "category": "navigation",
+      "description": "Collapsible side navigation with grouped menus, trigger, Ctrl/Cmd+B shortcut; offcanvas, icon or fixed modes.",
+      "useWhen": [
+        "app-level navigation with many destinations",
+        "collapsible left or right panel",
+        "dashboard shell layout"
+      ],
+      "avoidWhen": [
+        "only a few links (use a top nav or Menu)",
+        "in-page section switching (use Tabs)"
+      ],
+      "keywords": [
+        "sidebar",
+        "side nav",
+        "navigation",
+        "drawer",
+        "menu",
+        "collapsible",
+        "layout"
+      ],
+      "related": [
+        "Separator",
+        "Breadcrumb",
+        "Tabs"
+      ],
+      "props": [
+        {
+          "name": "side",
+          "type": "\"left\" | \"right\"",
+          "description": "Edge the sidebar sits on.",
+          "default": "left"
+        },
+        {
+          "name": "collapsible",
+          "type": "\"offcanvas\" | \"icon\" | \"none\"",
+          "description": "Collapse behavior.",
+          "default": "offcanvas"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "SidebarProvider controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "SidebarProvider initial state.",
+          "default": "true"
+        },
+        {
+          "name": "isActive",
+          "type": "boolean",
+          "description": "SidebarMenuButton: marks current page (aria-current)."
+        }
+      ],
+      "example": "<SidebarProvider><Sidebar><SidebarContent><SidebarGroup><SidebarGroupLabel>App</SidebarGroupLabel><SidebarMenu><SidebarMenuItem><SidebarMenuButton isActive>Home</SidebarMenuButton></SidebarMenuItem></SidebarMenu></SidebarGroup></SidebarContent></Sidebar><SidebarInset><SidebarTrigger /></SidebarInset></SidebarProvider>",
+      "import": "Sidebar",
+      "exports": [
+        "SidebarProvider",
+        "Sidebar",
+        "SidebarHeader",
+        "SidebarContent",
+        "SidebarFooter",
+        "SidebarGroup",
+        "SidebarGroupLabel",
+        "SidebarMenu",
+        "SidebarMenuItem",
+        "SidebarMenuButton",
+        "SidebarTrigger",
+        "SidebarInset",
+        "SidebarSeparator",
+        "useSidebar"
+      ]
     }
   ]
 }

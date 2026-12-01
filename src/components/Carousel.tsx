@@ -1,0 +1,147 @@
+import "./Carousel.css";
+import { createContext, useContext, createSignal, omit } from "solid-js";
+import type { JSX } from "@solidjs/web";
+
+type Orientation = "horizontal" | "vertical";
+
+interface CarouselCtx {
+  orientation: () => Orientation;
+  setViewport: (el: HTMLElement) => void;
+  scrollPrev: () => void;
+  scrollNext: () => void;
+  canPrev: () => boolean;
+  canNext: () => boolean;
+  update: () => void;
+}
+const Ctx = createContext<CarouselCtx>();
+const useCarousel = () => {
+  const c = useContext(Ctx);
+  if (!c) throw new Error("Carousel parts must be used inside <Carousel>");
+  return c;
+};
+const cx = (...p: any[]) => p.filter(Boolean).join(" ");
+
+export interface CarouselProps extends JSX.HTMLAttributes<HTMLDivElement> {
+  orientation?: Orientation;
+}
+
+export function Carousel(props: CarouselProps) {
+  const rest = omit(props, "orientation", "class", "children", "onKeyDown");
+  const orientation = () => props.orientation ?? "horizontal";
+  let viewport: HTMLElement | undefined;
+  const [canPrev, setCanPrev] = createSignal(false);
+  const [canNext, setCanNext] = createSignal(false);
+
+  const update = () => {
+    if (!viewport) return;
+    const v = orientation() === "vertical";
+    const pos = v ? viewport.scrollTop : viewport.scrollLeft;
+    const max = (v ? viewport.scrollHeight - viewport.clientHeight : viewport.scrollWidth - viewport.clientWidth);
+    setCanPrev(pos > 1);
+    setCanNext(pos < max - 1);
+  };
+  const by = (dir: 1 | -1) => {
+    if (!viewport) return;
+    const v = orientation() === "vertical";
+    const size = v ? viewport.clientHeight : viewport.clientWidth;
+    viewport.scrollBy(v ? { top: dir * size } : { left: dir * size });
+  };
+  const scrollPrev = () => by(-1);
+  const scrollNext = () => by(1);
+
+  const onKeyDown = (e: KeyboardEvent & { currentTarget: HTMLDivElement; target: Element }) => {
+    (props.onKeyDown as any)?.(e);
+    if (e.defaultPrevented) return;
+    const v = orientation() === "vertical";
+    const prev = v ? "ArrowUp" : "ArrowLeft";
+    const next = v ? "ArrowDown" : "ArrowRight";
+    if (e.key === prev) { e.preventDefault(); scrollPrev(); }
+    else if (e.key === next) { e.preventDefault(); scrollNext(); }
+  };
+
+  return (
+    <Ctx value={{
+      orientation, scrollPrev, scrollNext, canPrev, canNext, update,
+      setViewport: (el) => { viewport = el; update(); },
+    }}>
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        {...rest}
+        data-orientation={orientation()}
+        class={cx("ds-carousel", `ds-carousel--${orientation()}`, props.class)}
+        onKeyDown={onKeyDown as any}
+      >
+        {props.children}
+      </div>
+    </Ctx>
+  );
+}
+
+export interface CarouselContentProps extends JSX.HTMLAttributes<HTMLDivElement> {}
+
+export function CarouselContent(props: CarouselContentProps) {
+  const c = useCarousel();
+  const rest = omit(props, "class", "children");
+  return (
+    <div
+      {...rest}
+      ref={c.setViewport}
+      tabindex={props.tabindex ?? 0}
+      aria-live="polite"
+      class={cx("ds-carousel__viewport", props.class)}
+      onScroll={c.update}
+    >
+      {props.children}
+    </div>
+  );
+}
+
+export interface CarouselItemProps extends JSX.HTMLAttributes<HTMLDivElement> {}
+
+export function CarouselItem(props: CarouselItemProps) {
+  const rest = omit(props, "class", "children");
+  return (
+    <div role="group" aria-roledescription="slide" {...rest} class={cx("ds-carousel__item", props.class)}>
+      {props.children}
+    </div>
+  );
+}
+
+export interface CarouselButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {}
+
+export function CarouselPrevious(props: CarouselButtonProps) {
+  const c = useCarousel();
+  const rest = omit(props, "class", "children");
+  const v = () => c.orientation() === "vertical";
+  return (
+    <button
+      type="button"
+      aria-label="Previous slide"
+      {...rest}
+      disabled={props.disabled || !c.canPrev()}
+      class={cx("ds-carousel__btn", "ds-carousel__btn--prev", props.class)}
+      onClick={(e: any) => { (props.onClick as any)?.(e); if (!e.defaultPrevented) c.scrollPrev(); }}
+    >
+      {props.children ?? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={v() ? "M4 10l4-4 4 4" : "M10 4L6 8l4 4"} /></svg>}
+    </button>
+  );
+}
+
+export function CarouselNext(props: CarouselButtonProps) {
+  const c = useCarousel();
+  const rest = omit(props, "class", "children");
+  const v = () => c.orientation() === "vertical";
+  return (
+    <button
+      type="button"
+      aria-label="Next slide"
+      {...rest}
+      disabled={props.disabled || !c.canNext()}
+      class={cx("ds-carousel__btn", "ds-carousel__btn--next", props.class)}
+      onClick={(e: any) => { (props.onClick as any)?.(e); if (!e.defaultPrevented) c.scrollNext(); }}
+    >
+      {props.children ?? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={v() ? "M4 6l4 4 4-4" : "M6 4l4 4-4 4"} /></svg>}
+    </button>
+  );
+}

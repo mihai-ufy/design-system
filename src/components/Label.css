@@ -1,0 +1,11 @@
+.ds-label {
+  display: inline-flex; align-items: center; gap: var(--ds-space-1);
+  font-size: var(--ds-text-sm); font-weight: var(--ds-weight-medium);
+  line-height: 1; color: var(--ds-text); user-select: none;
+}
+.ds-label__required { color: var(--ds-danger-text); }
+.ds-label[data-disabled],
+.ds-label:has(+ :disabled),
+.ds-label:has(+ [data-disabled]),
+:disabled + .ds-label,
+[data-disabled] > .ds-label { cursor: not-allowed; opacity: 0.5; }

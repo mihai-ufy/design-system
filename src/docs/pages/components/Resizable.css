@@ -1,0 +1,8 @@
+.rsz p { color: var(--ds-text-muted); line-height: 1.6; }
+.rsz h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.rsz__box { height: 200px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); overflow: hidden; }
+.rsz__box--tall { height: 300px; }
+.rsz__cell { display: flex; align-items: center; justify-content: center; height: 100%; padding: var(--ds-space-3); font-weight: 600; }
+.rsz table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.rsz th, .rsz td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.rsz ul { color: var(--ds-text-muted); line-height: 1.7; }
