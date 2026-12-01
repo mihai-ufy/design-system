@@ -58,6 +58,19 @@ export const PRESETS: { name: string; theme: ThemeConfig }[] = [
 const HEX = /^#[0-9a-f]{6}$/i;
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
+/** Build a random theme. `rand` is injectable for tests. */
+export function randomTheme(rand: () => number = Math.random): ThemeConfig {
+  const pick = <T,>(a: T[]): T => a[Math.floor(rand() * a.length) % a.length];
+  const hex = () => "#" + [0, 0, 0].map(() => Math.floor(rand() * 256).toString(16).padStart(2, "0")).join("");
+  return {
+    base: pick(BASES).name,
+    accent: rand() < 0.5 ? pick(ACCENTS).value : hex(),
+    radius: Math.floor(rand() * 21),
+    font: pick(FONTS).value,
+    shadow: Math.round(rand() * 10) / 5,
+  };
+}
+
 export function hexToRgb(hex: string): [number, number, number] {
   const h = HEX.test(hex) ? hex : DEFAULT_THEME.accent;
   return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];

@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { themeToCss, applyTheme, resetTheme, onColor, DEFAULT_THEME } from "../src/theme/theme";
+import { themeToCss, applyTheme, resetTheme, onColor, randomTheme, BASES, FONTS, DEFAULT_THEME } from "../src/theme/theme";
 
 afterEach(() => resetTheme());
 
@@ -28,5 +28,20 @@ describe("theme engine", () => {
     expect(document.querySelectorAll("#ds-theme-overrides")).toHaveLength(1);
     resetTheme();
     expect(document.getElementById("ds-theme-overrides")).toBeNull();
+  });
+});
+
+describe("randomTheme", () => {
+  it("yields valid values", () => {
+    for (let i = 0; i < 50; i++) {
+      const t = randomTheme();
+      expect(BASES.map((b) => b.name)).toContain(t.base);
+      expect(FONTS.map((f) => f.value)).toContain(t.font);
+      expect(t.accent).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(t.radius).toBeGreaterThanOrEqual(0);
+      expect(t.radius).toBeLessThanOrEqual(20);
+      expect(t.shadow).toBeGreaterThanOrEqual(0);
+      expect(t.shadow).toBeLessThanOrEqual(2);
+    }
   });
 });
