@@ -4,5 +4,5 @@
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .std__row > .ds-progress, .std__row > .ds-note, .std__row > .ds-empty-state { flex: 1 1 100%; }
 .std table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.std th, .std td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.std th, .std td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .std ul { color: var(--ds-text-muted); line-height: 1.7; }

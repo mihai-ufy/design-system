@@ -6,7 +6,7 @@ const pre = {
   "border-radius": "var(--ds-radius-md, 6px)",
   overflow: "auto",
 } as const;
-const cell = { "text-align": "left", padding: "var(--ds-space-2, 8px)" } as const;
+const cell = { "text-align": "start", padding: "var(--ds-space-2, 8px)" } as const;
 
 export default function Solid2SupportPage() {
   return (

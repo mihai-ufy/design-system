@@ -23,8 +23,8 @@
 .fp__heroBox { position: relative; padding: 0.1em 0 0.12em; overflow: hidden; font-size: clamp(5rem, 17vw, 14rem); }
 .fp__baseline { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
 .fp__heroText { font-size: 1em; line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; position: relative; }
-.fp__guide { position: absolute; left: 0; right: 0; border-top: 1px solid var(--ds-border); pointer-events: none; }
-.fp__guideTag { position: absolute; right: 0; top: -9px; padding: 1px 6px; font: 11px var(--ds-font-mono); background: var(--ds-text); color: var(--ds-bg, #fff); }
+.fp__guide { position: absolute; inset-inline: 0; border-top: 1px solid var(--ds-border); pointer-events: none; }
+.fp__guideTag { position: absolute; inset-inline-end: 0; top: -9px; padding: 1px 6px; font: 11px var(--ds-font-mono); background: var(--ds-text); color: var(--ds-bg, #fff); }
 .fp__guide--sm { height: 0; }
 .fp__heroTools { display: flex; gap: var(--ds-space-4); align-items: flex-end; margin-top: var(--ds-space-4); }
 
@@ -50,9 +50,9 @@
 .fp__big { position: relative; height: 240px; display: grid; place-items: center; font-size: 10rem; line-height: 1; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); overflow: hidden; }
 .fp__big .fp__guide { border-top-style: dashed; border-color: var(--ds-primary); }
 .fp__meta { display: grid; grid-template-columns: auto 1fr; gap: var(--ds-space-1) var(--ds-space-4); margin: 0; font-size: var(--ds-text-sm); }
-.fp__meta dt { color: var(--ds-text-muted); } .fp__meta dd { margin: 0; font-family: var(--ds-font-mono); text-align: right; }
-.fp__glyphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); border-top: 1px solid var(--ds-border); border-left: 1px solid var(--ds-border); }
-.fp__glyph { aspect-ratio: 1; font: inherit; font-size: 1.5rem; color: inherit; background: transparent; border: 0; border-right: 1px solid var(--ds-border); border-bottom: 1px solid var(--ds-border); cursor: pointer; }
+.fp__meta dt { color: var(--ds-text-muted); } .fp__meta dd { margin: 0; font-family: var(--ds-font-mono); text-align: end; }
+.fp__glyphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); border-top: 1px solid var(--ds-border); border-inline-start: 1px solid var(--ds-border); }
+.fp__glyph { aspect-ratio: 1; font: inherit; font-size: 1.5rem; color: inherit; background: transparent; border: 0; border-inline-end: 1px solid var(--ds-border); border-bottom: 1px solid var(--ds-border); cursor: pointer; }
 .fp__glyph:hover { background: var(--ds-primary-soft); }
 .fp__glyph[aria-selected="true"] { background: var(--ds-text); color: var(--ds-bg, #fff); }
 .fp__glyph:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: -2px; }
@@ -62,9 +62,9 @@
 
 .fp__weights { border-top: 1px solid var(--ds-border); }
 .fp__weightRow { display: grid; grid-template-columns: 180px 1fr; align-items: baseline; gap: var(--ds-space-4); padding: var(--ds-space-3) 0; border-bottom: 1px solid var(--ds-border); }
-.fp__weightName { color: var(--ds-text-muted); font-size: var(--ds-text-sm); } .fp__weightName code { margin-left: var(--ds-space-2); }
-.fp__weightSample { font-size: 2.25rem; line-height: 1.2; }
-@media (max-width: 768px) { .fp__weightRow { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-1); } .fp__weightSample { font-size: 1.75rem; overflow-wrap: anywhere; } }
+.fp__weightName { color: var(--ds-text-muted); font-size: var(--ds-text-sm); } .fp__weightName code { margin-inline-start: var(--ds-space-2); }
+.fp__weightSample { font-size: 2.25rem; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .fp__weightRow { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-1); } .fp__weightSample { font-size: 1.75rem; } }
 .fp__variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--ds-space-4); }
 .fp__variantText { font-size: 1.25rem; margin-bottom: var(--ds-space-2); }
 .fp .ds-snippet, .fp .ds-codeblock, .fp .ds-collapse-group { margin-top: var(--ds-space-4); }

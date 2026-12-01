@@ -9,7 +9,7 @@ const svg = (d: string) => (
 
 export default function Data04() {
   return (
-    <div style={{ padding: "var(--ds-space-6)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box", display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(260px, 1fr))", gap: "var(--ds-space-4)", "align-content": "start" }}>
+    <div style={{ padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box", display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "var(--ds-space-4)", "align-content": "start" }}>
       <Card>
         <EmptyState icon={svg("M3 7h5l2 2h11v10H3z")} title="No projects yet" description="Create your first project to start collaborating with your team."
           action={<Button>New project</Button>} />

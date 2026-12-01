@@ -173,4 +173,10 @@ describe("TreeView", () => {
     await user.keyboard("{ArrowDown}"); await settle();
     expect(document.activeElement).toBe(item(container, "Alpha 2"));
   });
+  it("chevron is an SVG, not a bidi-mirrored glyph (CSS flips it in RTL)", () => {
+    const { container } = mount(() => <TreeView label="Files" nodes={[{ id: "a", label: "A", children: [{ id: "b", label: "B" }] }]} />);
+    const chev = container.querySelector(".ds-tree__chevron")!;
+    expect(chev.querySelector("svg")).not.toBeNull();
+    expect(chev.textContent).toBe("");
+  });
 });

@@ -3,4 +3,4 @@
 .cmp h2 { margin: var(--ds-space-4) 0 0; font-size: var(--ds-text-lg); }
 . { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--ds-space-6); padding: var(--ds-space-4); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .cmp table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.cmp th, .cmp td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.cmp th, .cmp td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }

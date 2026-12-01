@@ -8,7 +8,7 @@ const lines: [string, string][] = [["Canvas Weekender", "$128.00"], ["Ceramic Po
 
 export default function Shop04() {
   return (
-    <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "var(--ds-space-5)", padding: "var(--ds-space-6)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box", "align-content": "start" }}>
+    <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "var(--ds-space-5)", padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box", "align-content": "start" }}>
       <Card title="Payment details" style={{ "min-width": 0 }}>
         <form style={{ "min-width": 0, display: "grid", "grid-template-columns": "minmax(0, 1fr)", gap: "var(--ds-space-4)" }} onSubmit={(e) => e.preventDefault()}>
           <TextField label="Name on card" autocomplete="cc-name" placeholder="Jane Doe" />

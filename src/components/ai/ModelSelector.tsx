@@ -3,6 +3,7 @@ import { For, Show } from "solid-js";
 import { useControllable } from "../useControllable";
 import type { JSX } from "@solidjs/web";
 import { Badge } from "../Badge";
+import { RtlLocale, useOverlayDir } from "../overlayDir";
 import "./ModelSelector.css";
 
 export interface ModelOption {
@@ -68,19 +69,20 @@ function groupByProvider(models: ModelOption[]) {
   return [...map.entries()];
 }
 
-/** Menu for choosing a model, grouped by provider. Built on Kobalte DropdownMenu radio items. */
+/** Menu for choosing a model, grouped by provider. Built on Kobalte DropdownMenu radio items; RtlLocale mirrors the bottom-start alignment in RTL. */
 export function ModelSelector(props: ModelSelectorProps) {
   const [value, set] = useControllable<string | undefined>(() => props.value, props.defaultValue ?? props.models[0]?.id, (id) => props.onChange?.(id!));
   const current = () => props.models.find((m) => m.id === value());
+  const dir = useOverlayDir();
   return (
-    <DropdownMenu placement="bottom-start" gutter={4}>
+    <RtlLocale><DropdownMenu placement="bottom-start" gutter={4}>
       <DropdownMenu.Trigger class="ds-model-selector__trigger" disabled={props.disabled} aria-label={props["aria-label"] ?? "Select model"}>
         <span class="ds-model-selector__provider-dot" aria-hidden="true">{current()?.provider[0]}</span>
         <span class="ds-model-selector__name">{current()?.name ?? "Select model"}</span>
         <Chevron />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content class="ds-model-selector__content">
+        <DropdownMenu.Content class="ds-model-selector__content" dir={dir()}>
           <DropdownMenu.RadioGroup value={value()} onChange={set}>
             <For each={groupByProvider(props.models)}>{(g) => (
               <DropdownMenu.Group>
@@ -103,7 +105,7 @@ export function ModelSelector(props: ModelSelectorProps) {
           </DropdownMenu.RadioGroup>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
-    </DropdownMenu>
+    </DropdownMenu></RtlLocale>
   );
 }
 
@@ -112,8 +114,9 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
   const options = () => props.efforts ?? ALL_EFFORTS;
   const [value, setValue] = useControllable<ReasoningEffort | undefined>(() => props.value, props.defaultValue ?? "medium", (v) => props.onChange?.(v!));
   const set = (v: string) => setValue(v as ReasoningEffort);
+  const dir = useOverlayDir();
   return (
-    <DropdownMenu placement="bottom-start" gutter={4}>
+    <RtlLocale><DropdownMenu placement="bottom-start" gutter={4}>
       <DropdownMenu.Trigger class="ds-model-selector__trigger" disabled={props.disabled || options().length === 0}
         aria-label={props["aria-label"] ?? "Reasoning effort"}>
         <span class="ds-model-selector__label">Effort</span>
@@ -121,7 +124,7 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
         <Chevron />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content class="ds-model-selector__content ds-model-selector__content--narrow">
+        <DropdownMenu.Content class="ds-model-selector__content ds-model-selector__content--narrow" dir={dir()}>
           <DropdownMenu.RadioGroup value={value()} onChange={set}>
             <For each={options()}>{(e) => (
               <DropdownMenu.RadioItem class="ds-model-selector__item" value={e}>
@@ -135,7 +138,7 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
           </DropdownMenu.RadioGroup>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
-    </DropdownMenu>
+    </DropdownMenu></RtlLocale>
   );
 }
 

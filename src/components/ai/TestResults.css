@@ -27,7 +27,7 @@
 .ds-tr__icon--running { color: var(--ds-info, var(--ds-primary)); }
 .ds-tr__spin { transform-origin: center; animation: ds-tr-spin 1s linear infinite; }
 @keyframes ds-tr-spin { to { transform: rotate(360deg); } }
-.ds-tr__error { margin: 0 var(--ds-space-2) var(--ds-space-2) calc(var(--ds-space-2) + 24px); padding: var(--ds-space-3);
+.ds-tr__error { margin-block: 0 var(--ds-space-2); margin-inline: calc(var(--ds-space-2) + 24px) var(--ds-space-2); padding: var(--ds-space-3);
   border-inline-start: 2px solid var(--ds-danger); background: var(--ds-danger-soft); border-radius: var(--ds-radius-sm); }
 .ds-tr__error-msg { margin: 0; color: var(--ds-text); font-size: var(--ds-text-sm); font-family: var(--ds-font-mono, monospace); white-space: pre-wrap; }
 .ds-tr__stack { margin: var(--ds-space-2) 0 0; color: var(--ds-text-secondary); font-size: var(--ds-text-xs, 12px);

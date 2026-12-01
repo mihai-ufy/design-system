@@ -11,15 +11,15 @@ export default function Set05() {
     { id: "k3", name: "CI pipeline", key: "sk_live_c03d7a5be918", created: "Nov 02, 2025", used: "Never" },
   ]);
   return (
-    <div style={{ padding: "var(--ds-space-8)", "min-height": "100%", "box-sizing": "border-box", display: "grid", gap: "var(--ds-space-5)", "max-width": "720px", margin: "0 auto", "align-content": "start" }}>
+    <div style={{ padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", "min-height": "100%", "box-sizing": "border-box", display: "grid", "grid-template-columns": "minmax(0, 1fr)", gap: "var(--ds-space-5)", "max-width": "720px", margin: "0 auto", "align-content": "start" }}>
       <Card title="API keys">
-        <div style={{ display: "grid", gap: "var(--ds-space-4)" }}>
+        <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", gap: "var(--ds-space-4)" }}>
           <div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-3)", "flex-wrap": "wrap" }}>
             <span style={{ color: "var(--ds-text-muted)" }}>Keep your keys secret. Revoked keys stop working immediately.</span>
             <Button size="sm">Create key</Button>
           </div>
           <For each={keys()}>{(k) => (
-            <div style={{ display: "grid", gap: "var(--ds-space-2)", padding: "var(--ds-space-3)", border: "1px solid var(--ds-border)", "border-radius": "var(--ds-radius-md)" }}>
+            <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", gap: "var(--ds-space-2)", padding: "var(--ds-space-3)", border: "1px solid var(--ds-border)", "border-radius": "var(--ds-radius-md)" }}>
               <div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-2)", "flex-wrap": "wrap" }}>
                 <span style={{ color: "var(--ds-text)" }}>{k.name} <Badge size="sm" tone={k.key.includes("live") ? "success" : "neutral"}>{k.key.includes("live") ? "Live" : "Test"}</Badge></span>
                 <AlertDialog variant="danger" title={`Revoke "${k.name}"?`} description="Any application using this key will immediately lose access. This cannot be undone."

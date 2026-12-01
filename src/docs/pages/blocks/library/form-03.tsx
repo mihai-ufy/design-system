@@ -9,10 +9,10 @@ const STEPS = ["shipping", "delivery", "payment"];
 export default function Form03() {
   const [step, setStep] = createSignal("shipping");
   const idx = () => STEPS.indexOf(step());
-  const grid = { display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(170px, 1fr))", gap: "var(--ds-space-3)" } as const;
+  const grid = { display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 170px), 1fr))", gap: "var(--ds-space-3)" } as const;
   const pane = { display: "grid", gap: "var(--ds-space-4)", "padding-top": "var(--ds-space-4)" } as const;
   return (
-    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
+    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8) clamp(var(--ds-space-4), 6cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
       <Card title="Checkout" style={{ width: "100%", "max-width": "560px" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-4)" }} onSubmit={(e) => e.preventDefault()}>
           <Progress label={`Step ${idx() + 1} of 3`} value={((idx() + 1) / 3) * 100} />

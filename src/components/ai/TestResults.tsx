@@ -73,7 +73,7 @@ export function TestSummary(props: { suites: TestSuite[] }) {
           <Show when={c().skipped}><Badge tone="neutral">{c().skipped} skipped</Badge></Show>
           <Show when={c().running}><Badge tone="info">{c().running} running</Badge></Show>
         </div>
-        <span class="ds-tr__meta">{c().total} tests in {formatDuration(c().duration)}</span>
+        <span class="ds-tr__meta" dir="auto">{c().total} tests in {formatDuration(c().duration)}</span>
       </div>
       <Progress value={rate()} tone={c().failed ? "danger" : "success"} size="sm" label="Pass rate" />
     </div>
@@ -102,7 +102,7 @@ export function TestRow(props: { test: TestCase; onSelect?: () => void }) {
           onClick={() => { setOpen(!open()); props.onSelect?.(); }}>{head}</button>
         <Show when={open()}>
           <div class="ds-tr__error" role="group" aria-label="Failure details">
-            <Show when={props.test.error}><p class="ds-tr__error-msg">{props.test.error}</p></Show>
+            <Show when={props.test.error}><p class="ds-tr__error-msg" dir="auto">{props.test.error}</p></Show>
             <Show when={props.test.stack}><pre class="ds-tr__stack" dir="ltr">{props.test.stack}</pre></Show>
           </div>
         </Show>

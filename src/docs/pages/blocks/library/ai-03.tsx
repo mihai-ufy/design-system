@@ -21,7 +21,7 @@ export default function Ai03() {
   ]);
   const toggle = (id: string, done: boolean) => setSteps((s) => s.map((x) => (x.id === id ? { ...x, status: done ? "done" : "pending" } : x)));
   return (
-    <div style={{ display: "grid", gap: "var(--ds-space-4)", padding: "var(--ds-space-6)", "max-width": "720px", margin: "0 auto", "box-sizing": "border-box" }}>
+    <div style={{ display: "grid", gap: "var(--ds-space-4)", padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", "max-width": "720px", margin: "0 auto", "box-sizing": "border-box" }}>
       <Plan title="Refresh-token rotation" description="The agent proposes these steps before touching code." steps={steps()} onStepToggle={toggle}
         actions={<><Button size="sm" variant="ghost">Reject</Button><Button size="sm">Approve plan</Button></>} />
       <Task>

@@ -33,6 +33,7 @@ function BlockFrame(props: { block: BlockEntry }) {
         <div class="blocks__item-tools">
           <Show when={view() === "preview"}>
             <ToggleGroup
+              class="blocks__viewport-toggle"
               aria-label="Viewport"
               size="sm"
               variant="outline"

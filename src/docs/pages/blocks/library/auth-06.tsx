@@ -11,8 +11,8 @@ export const meta: BlockMeta = { title: "Magic link or passkey", category: "Auth
 export default function Auth06() {
   const [sent, setSent] = createSignal(false);
   return (
-    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
-      <Card title="Sign in without a password" style={{ width: "100%", "max-width": "400px" }}>
+    <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", "place-items": "center", "min-height": "100%", padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
+      <Card title="Sign in without a password" style={{ width: "100%", "max-width": "434px", "box-sizing": "border-box" }}>
         <div style={{ display: "grid", gap: "var(--ds-space-4)" }}>
           <Tabs
             defaultValue="link"

@@ -8,9 +8,9 @@ const COUNTRIES = ["United States", "Canada", "United Kingdom", "Germany", "Fran
 
 export default function Form06() {
   const [country, setCountry] = createSignal<string | null>("united-states");
-  const grid = { display: "grid", "align-items": "end", "grid-template-columns": "repeat(auto-fit, minmax(170px, 1fr))", gap: "var(--ds-space-3)" } as const;
+  const grid = { display: "grid", "align-items": "end", "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 170px), 1fr))", gap: "var(--ds-space-3)" } as const;
   return (
-    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
+    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8) clamp(var(--ds-space-4), 6cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
       <Card title="Shipping address" style={{ width: "100%", "max-width": "540px" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-4)" }} onSubmit={(e) => e.preventDefault()}>
           <Combobox label="Country" options={COUNTRIES} value={country()} onChange={setCountry} placeholder="Search countries" />

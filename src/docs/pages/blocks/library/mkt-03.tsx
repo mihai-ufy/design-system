@@ -14,12 +14,12 @@ export default function Mkt03() {
   const [yearly, setYearly] = createSignal(false);
   const price = (m: number) => (yearly() ? Math.round(m * 0.8) : m);
   return (
-    <div style={{ padding: "var(--ds-space-8) var(--ds-space-6)", background: "var(--ds-bg)", "min-height": "100%", "box-sizing": "border-box" }}>
+    <div style={{ padding: "var(--ds-space-8) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg)", "min-height": "100%", "box-sizing": "border-box" }}>
       <div style={{ "text-align": "center", display: "grid", gap: "var(--ds-space-3)", "justify-items": "center", "margin-bottom": "var(--ds-space-6)" }}>
-        <h2 style={{ margin: 0, color: "var(--ds-text)", "font-size": "2rem" }}>Simple, transparent pricing</h2>
+        <h2 style={{ margin: 0, color: "var(--ds-text)", "font-size": "clamp(1.5rem, 6cqi, 2rem)" }}>Simple, transparent pricing</h2>
         <Switch label={<span>Bill yearly <Badge tone="success" size="sm">Save 20%</Badge></span>} checked={yearly()} onChange={setYearly} />
       </div>
-      <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(230px, 1fr))", gap: "var(--ds-space-4)", "max-width": "960px", margin: "0 auto" }}>
+      <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 230px), 1fr))", gap: "var(--ds-space-4)", "max-width": "960px", margin: "0 auto" }}>
         <For each={plans}>{(p) => (
           <Card style={p.popular ? { "border-color": "var(--ds-primary)" } : {}}>
             <div style={{ display: "grid", gap: "var(--ds-space-4)" }}>

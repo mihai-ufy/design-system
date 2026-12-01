@@ -4,5 +4,5 @@
 .rsz__box--tall { height: 300px; }
 .rsz__cell { display: flex; align-items: center; justify-content: center; height: 100%; padding: var(--ds-space-3); font-weight: 600; }
 .rsz table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.rsz th, .rsz td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.rsz th, .rsz td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .rsz ul { color: var(--ds-text-muted); line-height: 1.7; }
