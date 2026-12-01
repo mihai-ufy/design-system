@@ -1,0 +1,141 @@
+import "./Combobox.css";
+import { createSignal, createUniqueId, For, Show } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { useControllable } from "./useControllable";
+
+export interface ComboboxOption {
+  value: string;
+  label: string;
+  disabled?: boolean;
+}
+
+export interface ComboboxBaseProps {
+  options: ComboboxOption[];
+  label: string;
+  hint?: string;
+  error?: string;
+  placeholder?: string;
+  disabled?: boolean;
+  name?: string;
+  class?: string;
+  /** Custom filter; defaults to case-insensitive substring match on the label. */
+  filter?: (option: ComboboxOption, query: string) => boolean;
+  /** Selected values (always an array here). */
+  selected: string[];
+  multiple?: boolean;
+  onSelect: (value: string) => void;
+  onRemoveLast?: () => void;
+}
+
+/** Shared engine behind Combobox and MultiSelect: ARIA 1.2 combobox with a listbox popup. */
+export function ComboboxBase(props: ComboboxBaseProps) {
+  const uid = createUniqueId();
+  const id = `ds-combobox-${uid}`;
+  const [query, setQuery] = createSignal("");
+  const [typing, setTyping] = createSignal(false);
+  const [open, setOpen] = createSignal(false);
+  const [active, setActive] = createSignal(0);
+  const labelOf = (v: string) => props.options.find((o) => o.value === v)?.label ?? "";
+  const shown = () => props.options.filter((o) =>
+    !typing() || (props.filter ? props.filter(o, query()) : o.label.toLowerCase().includes(query().toLowerCase())));
+  const text = () => (typing() || props.multiple ? query() : labelOf(props.selected[0] ?? ""));
+  const close = () => { setOpen(false); setTyping(false); setQuery(""); };
+  const pick = (o: ComboboxOption | undefined) => {
+    if (!o || o.disabled) return;
+    props.onSelect(o.value);
+    if (props.multiple) setQuery(""); else close();
+    setTyping(false);
+  };
+  const move = (d: number) => {
+    const n = shown().length;
+    if (n) setActive((active() + d + n) % n);
+  };
+  const onKeyDown: JSX.EventHandler<HTMLInputElement, KeyboardEvent> = (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!open()) setOpen(true); else move(e.key === "ArrowDown" ? 1 : -1);
+    } else if (e.key === "Enter" && open()) {
+      e.preventDefault();
+      pick(shown()[active()]);
+    } else if (e.key === "Escape" && open()) {
+      e.preventDefault();
+      close();
+    } else if (e.key === "Backspace" && props.multiple && !query()) {
+      props.onRemoveLast?.();
+    }
+  };
+  return (
+    <div class={`ds-field ds-combobox ${props.class ?? ""}`}>
+      <label class="ds-field__label" for={id}>{props.label}</label>
+      <div class={`ds-combobox__control${props.error ? " ds-combobox__control--invalid" : ""}${props.disabled ? " ds-combobox__control--disabled" : ""}`}>
+        <Show when={props.multiple}>
+          <For each={props.selected}>{(v) => (
+            <span class="ds-combobox__chip">
+              {labelOf(v)}
+              <button type="button" class="ds-combobox__chip-remove" tabindex="-1" disabled={props.disabled}
+                aria-label={`Remove ${labelOf(v)}`} onClick={() => props.onSelect(v)}>×</button>
+            </span>
+          )}</For>
+        </Show>
+        <input
+          id={id}
+          class="ds-combobox__input"
+          role="combobox"
+          autocomplete="off"
+          aria-autocomplete="list"
+          aria-expanded={open() ? "true" : "false"}
+          aria-controls={`${id}-list`}
+          aria-activedescendant={open() && shown()[active()] ? `${id}-opt-${shown()[active()].value}` : undefined}
+          aria-invalid={props.error ? "true" : undefined}
+          aria-describedby={props.error || props.hint ? `${id}-desc` : undefined}
+          placeholder={props.selected.length && props.multiple ? undefined : props.placeholder}
+          disabled={props.disabled}
+          value={text()}
+          onInput={(e) => { setQuery(e.currentTarget.value); setTyping(true); setOpen(true); setActive(0); }}
+          onFocus={() => setOpen(true)}
+          onClick={() => setOpen(true)}
+          onBlur={close}
+          onKeyDown={onKeyDown}
+        />
+        <Show when={props.name}>
+          <For each={props.selected}>{(v) => <input type="hidden" name={props.name} value={v} />}</For>
+        </Show>
+      </div>
+      <Show when={open()}>
+        <ul id={`${id}-list`} role="listbox" aria-multiselectable={props.multiple ? "true" : undefined} aria-label={props.label} class="ds-combobox__list">
+          <For each={shown()} fallback={<li class="ds-combobox__empty">No results</li>}>{(o) => (
+            <li
+              id={`${id}-opt-${o.value}`}
+              role="option"
+              class="ds-combobox__option"
+              aria-selected={props.selected.includes(o.value) ? "true" : "false"}
+              aria-disabled={o.disabled ? "true" : undefined}
+              data-active={shown()[active()] === o ? "" : undefined}
+              onMouseDown={(e) => e.preventDefault()}
+              onMouseMove={() => setActive(shown().indexOf(o))}
+              onClick={() => pick(o)}
+            >
+              {o.label}
+              <Show when={props.selected.includes(o.value)}><span class="ds-combobox__check" aria-hidden="true">✓</span></Show>
+            </li>
+          )}</For>
+        </ul>
+      </Show>
+      <Show when={props.error || props.hint}>
+        <span id={`${id}-desc`} class={props.error ? "ds-field__error" : "ds-field__hint"}>{props.error ?? props.hint}</span>
+      </Show>
+    </div>
+  );
+}
+
+export interface ComboboxProps extends Omit<ComboboxBaseProps, "selected" | "multiple" | "onSelect" | "onRemoveLast"> {
+  value?: string | null;
+  defaultValue?: string | null;
+  onChange?: (value: string | null) => void;
+}
+
+/** Searchable single select: type to filter, arrows to move, Enter to choose. */
+export function Combobox(props: ComboboxProps) {
+  const [value, setValue] = useControllable<string | null>(() => props.value, props.defaultValue ?? null, props.onChange);
+  return <ComboboxBase {...props} selected={value() ? [value()!] : []} onSelect={(v) => setValue(v)} />;
+}

@@ -1,0 +1,4 @@
+.ds-split { display: inline-flex; }
+.ds-split__main.ds-btn { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.ds-split__toggle.ds-btn { padding: 0 var(--ds-space-2); border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: 1px; }
+.ds-split__toggle.ds-btn--secondary { margin-left: -1px; }

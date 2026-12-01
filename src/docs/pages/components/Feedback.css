@@ -1,0 +1,8 @@
+.fdb p { color: var(--ds-text-muted); line-height: 1.6; }
+.fdb h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
+.fdb__row { display: flex; gap: var(--ds-space-6); align-items: center; flex-wrap: wrap; padding: var(--ds-space-4);
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
+.fdb__row > .ds-progress, .fdb__row > .ds-note, .fdb__row > .ds-empty-state { flex: 1 1 100%; }
+.fdb table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
+.fdb th, .fdb td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.fdb ul { color: var(--ds-text-muted); line-height: 1.7; }

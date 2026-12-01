@@ -56,6 +56,7 @@ function score(c, terms, phrase) {
   let s = 0;
   const name = c.name.toLowerCase();
   if (phrase && name.includes(phrase)) s += 10;
+  if (name === phrase) s += 20;
   const hay = {
     kw: (c.keywords ?? []).join(" ").toLowerCase(),
     use: (c.useWhen ?? []).join(" ").toLowerCase(),

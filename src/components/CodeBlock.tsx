@@ -1,0 +1,35 @@
+import "./CodeBlock.css";
+import "./Snippet.css";
+import { omit, Show, For } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createCopy } from "./Snippet";
+
+export interface CodeBlockProps extends JSX.HTMLAttributes<HTMLDivElement> {
+  code: string;
+  /** Shown in the header as a label (e.g. "tsx"). */
+  language?: string;
+  /** Optional file name shown in the header. */
+  filename?: string;
+  lineNumbers?: boolean;
+}
+
+export function CodeBlock(props: CodeBlockProps) {
+  const rest = omit(props, "code", "language", "filename", "lineNumbers", "class");
+  const [copied, copy] = createCopy();
+  const lines = () => props.code.replace(/\n$/, "").split("\n");
+  return (
+    <div {...rest} class={`ds-codeblock ${props.class ?? ""}`}>
+      <div class="ds-codeblock__header">
+        <span class="ds-codeblock__title">{props.filename ?? props.language ?? ""}</span>
+        <button type="button" class="ds-snippet__copy" aria-label={copied() ? "Copied" : "Copy code"} onClick={() => copy(props.code)}>
+          {copied() ? "Copied" : "Copy"}
+        </button>
+      </div>
+      <pre class="ds-codeblock__pre" tabindex="0"><code>
+        <For each={lines()}>{(l, i) => (
+          <span class="ds-codeblock__line" data-line={props.lineNumbers ? i() + 1 : undefined}>{l}{"\n"}</span>
+        )}</For>
+      </code></pre>
+    </div>
+  );
+}
