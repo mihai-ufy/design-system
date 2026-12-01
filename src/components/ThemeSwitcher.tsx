@@ -25,7 +25,7 @@ function apply(theme: Theme) {
 /** Three-way theme picker (light / system / dark) that sets `data-theme` on the document. */
 export function ThemeSwitcher(props: ThemeSwitcherProps) {
   const rest = omit(props, "defaultValue", "onChange", "class");
-  const [value, setValue] = createSignal<Theme>(props.defaultValue ?? "system");
+  const [value, setValue] = createSignal<Theme>(props.defaultValue ?? ((document.documentElement.dataset.theme as Theme | undefined) === "dark" || document.documentElement.dataset.theme === "light" ? (document.documentElement.dataset.theme as Theme) : "system"));
   const select = (v: Theme) => { setValue(v); apply(v); props.onChange?.(v); };
   const onKeyDown = (e: KeyboardEvent) => {
     const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;

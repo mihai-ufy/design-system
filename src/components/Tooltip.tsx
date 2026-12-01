@@ -19,6 +19,18 @@ export interface TooltipProps {
   onOpenChange?: (open: boolean) => void;
 }
 
+/**
+ * `focus`/`blur` don't bubble, so Kobalte's trigger handlers on this wrapper span never fire when the
+ * focusable child inside it is focused. Re-dispatch them from the bubbling focusin/focusout events.
+ */
+function forwardFocus(type: "focus" | "blur") {
+  return (e: FocusEvent) => {
+    const el = e.currentTarget as HTMLElement;
+    if (e.target === el) return;
+    el.dispatchEvent(new FocusEvent(type, { relatedTarget: e.relatedTarget as Element | null }));
+  };
+}
+
 /** Styled wrapper around Kobalte's Tooltip. */
 export function Tooltip(props: TooltipProps) {
   return (
@@ -32,7 +44,7 @@ export function Tooltip(props: TooltipProps) {
       onOpenChange={props.onOpenChange}
       gutter={6}
     >
-      <KTooltip.Trigger as="span" class="ds-tooltip-trigger" style={{ display: "inline-flex" }}>
+      <KTooltip.Trigger as="span" class="ds-tooltip-trigger" style={{ display: "inline-flex" }} onFocusIn={forwardFocus("focus")} onFocusOut={forwardFocus("blur")}>
         {props.children}
       </KTooltip.Trigger>
       <KTooltip.Portal>

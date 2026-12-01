@@ -31,3 +31,9 @@ Deployed on Vercel: https://design-system-flax-five.vercel.app/
 - `ds validate`: fails if `src/index.ts` exports and the registry drift apart
 
 Components with `status: "planned"` are documented but not implemented; the CLI flags them so agents don't import them. When you add a component, add its registry entry and run `ds validate`.
+
+## Tests
+
+- `npm test`: vitest + jsdom functional tests, one `tests/<Name>.test.tsx` per component (`tests/helpers.tsx` has `mount()`/`settle()`).
+- `npm run test:mutation` (or `npx stryker run --mutate src/components/<Name>.tsx`): Stryker mutation testing; most components score 80-100%.
+- Known jsdom gaps: no layout/positioning (popper placement, auto-resize), Tabs arrow-key navigation, ContextCard needs a mocked `createEventListener` (Kobalte + Solid 2 dev check).

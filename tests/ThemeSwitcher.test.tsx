@@ -1,0 +1,96 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { mount, settle } from "./helpers";
+import { ThemeSwitcher } from "../src/components/ThemeSwitcher";
+
+const radios = (c: HTMLElement) => [...c.querySelectorAll('[role="radio"]')] as HTMLElement[];
+const checked = (c: HTMLElement) => radios(c).filter((r) => r.getAttribute("aria-checked") === "true").map((r) => r.dataset.value);
+const mm = (dark: boolean) => vi.stubGlobal("matchMedia", (q: string) => ({ matches: dark, media: q, addEventListener() {}, removeEventListener() {} }));
+
+beforeEach(() => { delete document.documentElement.dataset.theme; mm(false); });
+
+describe("ThemeSwitcher", () => {
+  it("radiogroup with three labelled radios, default system", () => {
+    const { container } = mount(() => <ThemeSwitcher />);
+    const g = container.firstElementChild!;
+    expect(g.getAttribute("role")).toBe("radiogroup");
+    expect(g.getAttribute("aria-label")).toBe("Theme");
+    expect(radios(container).map((r) => r.getAttribute("aria-label"))).toEqual(["Light", "System", "Dark"]);
+    expect(radios(container).map((r) => r.title)).toEqual(["Light", "System", "Dark"]);
+    expect(checked(container)).toEqual(["system"]);
+    expect(radios(container).map((r) => r.getAttribute("tabindex"))).toEqual(["-1", "0", "-1"]);
+    expect(radios(container).every((r) => (r as HTMLButtonElement).type === "button")).toBe(true);
+  });
+  it("custom aria-label and class", () => {
+    const { container } = mount(() => <ThemeSwitcher aria-label="Mode" class="c" />);
+    expect(container.firstElementChild!.getAttribute("aria-label")).toBe("Mode");
+    expect(container.firstElementChild!.className).toContain("ds-theme");
+    expect(container.firstElementChild!.className).toContain("c");
+  });
+  it("defaultValue selects initial", () => {
+    const { container } = mount(() => <ThemeSwitcher defaultValue="dark" />);
+    expect(checked(container)).toEqual(["dark"]);
+  });
+  it("defaults to html data-theme when set", () => {
+    document.documentElement.dataset.theme = "dark";
+    const a = mount(() => <ThemeSwitcher />);
+    expect(checked(a.container)).toEqual(["dark"]);
+    document.documentElement.dataset.theme = "light";
+    const b = mount(() => <ThemeSwitcher />);
+    expect(checked(b.container)).toEqual(["light"]);
+  });
+  it("click selects, applies theme, fires onChange", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <ThemeSwitcher onChange={fn} />);
+    await user.click(radios(container)[2]); await settle();
+    expect(fn).toHaveBeenCalledWith("dark");
+    expect(checked(container)).toEqual(["dark"]);
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    await user.click(radios(container)[0]); await settle();
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(checked(container)).toEqual(["light"]);
+  });
+  it("system follows prefers-color-scheme", async () => {
+    mm(true);
+    const { container, user } = mount(() => <ThemeSwitcher defaultValue="light" />);
+    await user.click(radios(container)[1]); await settle();
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    mm(false);
+    await user.click(radios(container)[0]);
+    await user.click(radios(container)[1]); await settle();
+    expect(document.documentElement.dataset.theme).toBe("light");
+  });
+  it("arrow keys move selection with wrap and focus", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <ThemeSwitcher defaultValue="system" onChange={fn} />);
+    await user.tab();
+    expect(document.activeElement).toBe(radios(container)[1]);
+    await user.keyboard("{ArrowRight}"); await settle();
+    expect(checked(container)).toEqual(["dark"]);
+    expect(document.activeElement).toBe(radios(container)[2]);
+    await user.keyboard("{ArrowRight}"); await settle();
+    expect(checked(container)).toEqual(["light"]);
+    expect(document.activeElement).toBe(radios(container)[0]);
+    await user.keyboard("{ArrowLeft}"); await settle();
+    expect(checked(container)).toEqual(["dark"]);
+    await user.keyboard("{ArrowUp}"); await settle();
+    expect(checked(container)).toEqual(["system"]);
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(checked(container)).toEqual(["dark"]);
+    expect(fn).toHaveBeenCalledTimes(5);
+  });
+  it("other keys do nothing", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <ThemeSwitcher onChange={fn} />);
+    await user.tab();
+    await user.keyboard("a{Tab}");
+    expect(fn).not.toHaveBeenCalled();
+    expect(checked(container)).toEqual(["system"]);
+  });
+  it("Space/Enter activates focused radio", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <ThemeSwitcher onChange={fn} />);
+    radios(container)[0].focus();
+    await user.keyboard("{Enter}"); await settle();
+    expect(fn).toHaveBeenCalledWith("light");
+  });
+});
