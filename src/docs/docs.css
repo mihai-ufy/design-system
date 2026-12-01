@@ -56,7 +56,9 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
 @media (max-width: 768px) {
   .docs, .docs--wide { grid-template-columns: minmax(0, 1fr); }
   .docs > .docs-nav { display: none; }
-  .docs-header { padding: 0 var(--ds-space-3); }
+  /* Solid on phones: the frosted 80% header let scrolled content (headings, demo buttons) ghost
+     through as smudges and, near its edges where the blur mirrors, as nearly sharp text. */
+  .docs-header { padding: 0 var(--ds-space-3); background: var(--ds-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .docs-header__menu { display: inline-flex; }
   .docs-header__nav { display: none; }
   .docs-main { padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-12, 48px); max-width: none; }
