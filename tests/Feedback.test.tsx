@@ -87,4 +87,16 @@ describe("Feedback", () => {
     await user.click(container.querySelector("button[type=submit]")!); await settle();
     expect(container.querySelector("[role=status]")).toBeTruthy();
   });
+  it("radiogroup uses roving tabindex and arrow keys select", async () => {
+    const { container, user, settle } = mount(() => <Feedback />);
+    const radios = () => Array.from(container.querySelectorAll<HTMLElement>("[role=radio]"));
+    expect(radios().map((r) => r.tabIndex)).toEqual([0, -1, -1, -1, -1]);
+    radios()[0].focus();
+    await user.keyboard("{ArrowRight}"); await settle();
+    expect(document.activeElement).toBe(radios()[1]);
+    expect(radios()[1].getAttribute("aria-checked")).toBe("true");
+    expect(radios().map((r) => r.tabIndex)).toEqual([-1, 0, -1, -1, -1]);
+    await user.keyboard("{ArrowLeft}{ArrowLeft}"); await settle();
+    expect(document.activeElement).toBe(radios()[4]);
+  });
 });

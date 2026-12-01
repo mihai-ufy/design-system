@@ -15,7 +15,7 @@ export interface DescriptionProps extends Omit<JSX.HTMLAttributes<HTMLDivElement
 export function Description(props: DescriptionProps) {
   const rest = omit(props, "title", "hint", "children", "class");
   return (
-    <div {...rest} class={`ds-description ${props.class ?? ""}`}>
+    <div {...rest} class={["ds-description", props.class]}>
       <div class="ds-description__title">
         {props.title}
         <Show when={props.hint}>

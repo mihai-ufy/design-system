@@ -30,8 +30,17 @@ export function Feedback(props: FeedbackProps) {
     props.onSubmit?.(rating(), comment());
     setSent(true);
   };
+  const onRadioKey = (e: KeyboardEvent) => {
+    const rtl = (e.currentTarget as HTMLElement).closest("[dir]")?.getAttribute("dir") === "rtl";
+    const step = e.key === "ArrowRight" ? (rtl ? -1 : 1) : e.key === "ArrowLeft" ? (rtl ? 1 : -1) : e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = (((rating() || 1) - 1 + step + RATINGS.length) % RATINGS.length) + 1;
+    setRating(next);
+    (e.currentTarget as HTMLElement).parentElement!.querySelectorAll<HTMLElement>("[role=radio]")[next - 1]?.focus();
+  };
   return (
-    <form {...rest} class={`ds-feedback ${props.class ?? ""}`} onSubmit={submit}>
+    <form {...rest} class={["ds-feedback", props.class]} onSubmit={submit}>
       <Show when={!sent()} fallback={<p class="ds-feedback__thanks" role="status">Thanks for your feedback!</p>}>
         <div class="ds-feedback__title" id={labelId}>{props.label ?? "How was your experience?"}</div>
         <div class="ds-feedback__ratings" role="radiogroup" aria-labelledby={labelId}>
@@ -42,7 +51,9 @@ export function Feedback(props: FeedbackProps) {
                 role="radio"
                 aria-checked={rating() === i() + 1 ? "true" : "false"}
                 aria-label={r[0]}
-                class={`ds-feedback__rating${rating() === i() + 1 ? " ds-feedback__rating--on" : ""}`}
+                tabindex={rating() === i() + 1 || (!rating() && i() === 0) ? 0 : -1}
+                onKeyDown={onRadioKey}
+                class={["ds-feedback__rating", rating() === i() + 1 && "ds-feedback__rating--on"]}
                 onClick={() => setRating(i() + 1)}
               >
                 {r[1]}

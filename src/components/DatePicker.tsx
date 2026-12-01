@@ -32,7 +32,7 @@ export function DatePicker(props: DatePickerProps) {
   const text = () => value()!.toLocaleDateString(props.locale, props.formatOptions ?? { dateStyle: "long" });
   const select = (d: Date) => { setValue(d); setOpen(false); };
   return (
-    <span class={`ds-datepicker ${props.class ?? ""}`.trim()}>
+    <span class={["ds-datepicker", props.class]}>
       <KPopover open={open()} onOpenChange={setOpen} placement="bottom-start" gutter={6}>
         <KPopover.Trigger
           {...rest}
