@@ -1,0 +1,17 @@
+.sp-lead { color: var(--ds-text-muted); margin: 0 0 var(--ds-space-6); }
+.sp-h { font-size: var(--ds-text-lg); margin: var(--ds-space-6) 0 var(--ds-space-3); }
+.sp-table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); background: var(--ds-surface);
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
+.sp-table th, .sp-table td { text-align: left; padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); }
+.sp-table th { color: var(--ds-text-muted); font-weight: 500; }
+.sp-table code { font-size: var(--ds-text-sm); }
+.sp-bar { display: block; height: var(--ds-space-3); background: var(--ds-primary); border-radius: var(--ds-radius-sm); }
+.sp-demo { display: flex; align-items: center; background: var(--ds-surface); border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md); padding: var(--ds-space-4); }
+.sp-demo--gap { gap: var(--ds-space-4); }
+.sp-box { background: var(--ds-primary-soft); color: var(--ds-primary); border-radius: var(--ds-radius-sm);
+  padding: var(--ds-space-2) var(--ds-space-4); font-size: var(--ds-text-sm); }
+.sp-pad { background: var(--ds-primary-soft); border-radius: var(--ds-radius-md); padding: var(--ds-space-6); }
+.sp-pad > span { display: block; background: var(--ds-surface); border: 1px dashed var(--ds-primary);
+  padding: var(--ds-space-3); font-size: var(--ds-text-sm); }
+.sp-list { margin: 0; padding-left: var(--ds-space-6); line-height: 1.6; }
