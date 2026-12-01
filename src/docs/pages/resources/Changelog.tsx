@@ -4,9 +4,27 @@ import "./Changelog.css";
 
 const releases = [
   {
-    version: "0.1.0",
+    version: "0.2.0",
     date: "2026-12-01",
     current: true,
+    groups: [
+      ["Components", [
+        "Added, after comparing against the shadcn/ui component list: Alert dialog, Aspect ratio, Breadcrumb, Button group, Context menu, Field, Input OTP, Native select, Separator and Toggle group.",
+        "Pagination: showLabels adds Previous/Next text to the arrow buttons.",
+      ]],
+      ["Documentation", [
+        "Each new component has a docs page with examples, props, usage and accessibility notes.",
+        "Fixed a broken selector in the Toggle docs page styles.",
+      ]],
+      ["Tooling", [
+        "Registered the new components in the ds CLI registry; removed the incorrect value default from the Progress entry.",
+      ]],
+    ],
+  },
+  {
+    version: "0.1.0",
+    date: "2026-12-01",
+    current: false,
     groups: [
       ["Components", [
         "Added Button, TextField, Card and Badge.",

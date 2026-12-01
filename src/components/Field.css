@@ -1,0 +1,12 @@
+.ds-formfield { display: flex; gap: var(--ds-space-2); font-size: var(--ds-text-sm); color: var(--ds-text); }
+.ds-formfield--vertical { flex-direction: column; }
+.ds-formfield--horizontal { flex-direction: row; align-items: flex-start; }
+.ds-formfield--horizontal .ds-formfield__label { flex: 0 0 var(--ds-formfield-label-width, 10rem); padding-top: var(--ds-space-2); }
+.ds-formfield--horizontal .ds-formfield__body { flex: 1; min-width: 0; }
+.ds-formfield__label { font-weight: var(--ds-weight-medium); }
+.ds-formfield__required { color: var(--ds-danger-text); }
+.ds-formfield__body { display: flex; flex-direction: column; gap: var(--ds-space-1); }
+.ds-formfield__control { display: flex; flex-direction: column; }
+.ds-formfield__description { margin: 0; color: var(--ds-text-secondary); }
+.ds-formfield__error { margin: 0; color: var(--ds-danger-text); }
+.ds-formfield--disabled .ds-formfield__label { opacity: .5; }

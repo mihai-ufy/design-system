@@ -9,6 +9,7 @@ const props = [
   ["defaultPage", "number", "1", "Initial page (uncontrolled)."],
   ["onChange", "(page: number) => void", "-", "Called when the page changes."],
   ["siblings", "number", "1", "Pages shown on each side of the current page."],
+  ["showLabels", "boolean", "false", "Show \"Previous\"/\"Next\" text beside the arrow icons."],
   ["class", "string", "-", "Extra class names."],
 ];
 
@@ -30,6 +31,9 @@ export default function PaginationPage() {
 
         <h2>More siblings</h2>
         <div class="pgn__row"><Pagination total={30} defaultPage={15} siblings={2} /></div>
+
+        <h2>With labels</h2>
+        <div class="pgn__row"><Pagination total={10} defaultPage={3} showLabels /></div>
 
         <h2>Props</h2>
         <table>
