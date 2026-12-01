@@ -9,7 +9,9 @@ export function App() {
   const current = createMemo(() => ROUTES.find((r) => r.path === path()));
   const toggleTheme = () => {
     const root = document.documentElement;
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("ds-theme", next); } catch {}
   };
   return (
     <div class="docs">
