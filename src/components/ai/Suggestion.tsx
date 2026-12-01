@@ -11,9 +11,11 @@ export interface SuggestionsProps extends JSX.HTMLAttributes<HTMLDivElement> {
 /** Horizontally scrollable row of suggestion chips with arrow-key navigation. */
 export function Suggestions(props: SuggestionsProps) {
   const rest = omit(props, "label", "class", "children", "onKeyDown");
-  const onKeyDown = (e: KeyboardEvent) => {
+  const onKeyDown = (e: KeyboardEvent & { currentTarget: HTMLDivElement; target: Element }) => {
+    const user = props.onKeyDown;
+    if (typeof user === "function") user(e);
     const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
-    if (!keys.includes(e.key)) return;
+    if (e.defaultPrevented || !keys.includes(e.key)) return;
     const items = Array.from((e.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>("button:not(:disabled)"));
     if (!items.length) return;
     const i = items.indexOf(document.activeElement as HTMLButtonElement);

@@ -1,4 +1,4 @@
-import { createSignal, createMemo, For, Show } from "solid-js";
+import { createSignal, createMemo, createUniqueId, onCleanup, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Badge } from "../Badge";
 import { Button } from "../Button";
@@ -68,12 +68,15 @@ export function StackTrace(props: StackTraceProps) {
   const [copied, setCopied] = createSignal(false);
   const visible = createMemo(() => parsed().frames.filter((f) => showInternal() || !f.internal));
   const hidden = () => parsed().frames.length - parsed().frames.filter((f) => !f.internal).length;
-  const id = `ds-st-${Math.random().toString(36).slice(2, 8)}`;
+  const id = `ds-st-${createUniqueId()}`;
 
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(timer));
   const copy = async () => {
     try { await navigator.clipboard.writeText(props.trace); } catch { /* ignore */ }
     setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    clearTimeout(timer);
+    timer = setTimeout(() => setCopied(false), 1500);
   };
 
   return (

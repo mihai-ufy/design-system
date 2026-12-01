@@ -1,5 +1,4 @@
-import { createMemo, createSignal, For, Show } from "solid-js";
-import { createEffect } from "solid-js";
+import { createEffect, createMemo, createSignal, onCleanup, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "../Button";
 import { Badge } from "../Badge";
@@ -76,10 +75,13 @@ export function Terminal(props: TerminalProps) {
     if (e.key === "End") { scroller.scrollTop = scroller.scrollHeight; }
     else if (e.key === "Home") { scroller.scrollTop = 0; }
   };
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  onCleanup(() => clearTimeout(timer));
   const copy = async () => {
     try { await navigator.clipboard.writeText(stripAnsi(props.output)); } catch { /* ignore */ }
     setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    clearTimeout(timer);
+    timer = setTimeout(() => setCopied(false), 1500);
   };
 
   return (
