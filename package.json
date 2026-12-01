@@ -10,6 +10,7 @@
     "ds": "node cli/ds.mjs"
   },
   "dependencies": {
+    "@kobalte/core": "^2.0.0",
     "@solidjs/web": "^2.0.4",
     "solid-js": "^2.0.4"
   },
