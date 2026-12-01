@@ -2,7 +2,7 @@ import { Errored, For, Loading, Show, createMemo, createSignal } from "solid-js"
 import { Dynamic } from "@solidjs/web";
 import { NAV, ROUTES, TOP_NAV, CREATE_PATH, BLOCKS_PATH } from "./nav";
 import { href, path } from "./router";
-import { ThemeSwitcher } from "../components/ThemeSwitcher";
+import { ThemeSwitcher, ThemeToggle } from "../components/ThemeSwitcher";
 import { CommandMenu } from "../components/CommandMenu";
 import { Drawer } from "../components/Drawer";
 import { Home } from "./Home";
@@ -74,7 +74,8 @@ export function App() {
           </For>
         </nav>
         <button type="button" class="docs-header__dir" aria-pressed={rtl() ? "true" : "false"} aria-label="Toggle right-to-left layout" onClick={toggleRtl}>{rtl() ? "RTL" : "LTR"}</button>
-        <ThemeSwitcher onChange={persistTheme} />
+        <ThemeSwitcher class="docs-header__theme" onChange={persistTheme} />
+        <ThemeToggle class="docs-header__toggle" onChange={persistTheme} />
       </header>
       <nav class="docs-nav" aria-label="Documentation">
         <NavLinks />
