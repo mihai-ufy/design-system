@@ -100,7 +100,7 @@ export function StackTrace(props: StackTraceProps) {
               Show {hidden()} internal frame{hidden() === 1 ? "" : "s"}
             </label>
           </Show>
-          <ol class="ds-stacktrace__frames">
+          <ol class="ds-stacktrace__frames" dir="ltr">
             <For each={visible()}>{(f) => (
               <li class={f.internal ? "ds-stacktrace__frame ds-stacktrace__frame--internal" : "ds-stacktrace__frame"}>
                 <Show when={f.file} fallback={<span class="ds-stacktrace__fn">{f.raw}</span>}>

@@ -18,8 +18,10 @@ export function Suggestions(props: SuggestionsProps) {
     if (!items.length) return;
     const i = items.indexOf(document.activeElement as HTMLButtonElement);
     let n = i;
-    if (e.key === "ArrowRight") n = (i + 1) % items.length;
-    else if (e.key === "ArrowLeft") n = (i - 1 + items.length) % items.length;
+    const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
+    const fwd = rtl ? "ArrowLeft" : "ArrowRight";
+    if (e.key === fwd) n = (i + 1) % items.length;
+    else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) n = (i - 1 + items.length) % items.length;
     else if (e.key === "Home") n = 0;
     else n = items.length - 1;
     e.preventDefault();

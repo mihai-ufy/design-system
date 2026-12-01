@@ -15,7 +15,7 @@
 .ds-modal__body { padding: var(--ds-space-4) var(--ds-space-5); overflow-y: auto; font-size: var(--ds-text-md); line-height: var(--ds-leading-relaxed); }
 .ds-modal__actions { display: flex; justify-content: flex-end; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-space-5);
   border-top: 1px solid var(--ds-border); }
-.ds-modal__close { position: absolute; top: var(--ds-space-3); right: var(--ds-space-3); width: 28px; height: 28px; display: grid; place-items: center;
+.ds-modal__close { position: absolute; top: var(--ds-space-3); inset-inline-end: var(--ds-space-3); width: 28px; height: 28px; display: grid; place-items: center;
   border: 0; border-radius: var(--ds-radius-md); background: transparent; color: var(--ds-text-secondary); cursor: pointer; font-size: var(--ds-text-lg); line-height: 1; }
 .ds-modal__close:hover { background: var(--ds-bg-alt); color: var(--ds-text); }
 .ds-modal__close:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); }

@@ -10,3 +10,4 @@
 @media (hover: none) { .ds-msg__actions { opacity: 1; } }
 .ds-msg__branch { display: inline-flex; align-items: center; gap: var(--ds-space-1); color: var(--ds-text-secondary); font-size: var(--ds-text-sm); }
 .ds-msg__branch-count { min-width: 3ch; text-align: center; font-variant-numeric: tabular-nums; }
+[dir="rtl"] .ds-msg__branch svg { transform: scaleX(-1); }

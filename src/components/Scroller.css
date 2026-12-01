@@ -8,3 +8,5 @@
 .ds-scroller--horizontal[data-end]:not([data-start]) { mask-image: linear-gradient(to left, transparent, #000 var(--ds-scroller-fade)); }
 .ds-scroller--horizontal[data-start][data-end] { mask-image: linear-gradient(to right, transparent, #000 var(--ds-scroller-fade), #000 calc(100% - var(--ds-scroller-fade)), transparent); }
 .ds-scroller:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+[dir="rtl"] .ds-scroller--horizontal[data-start]:not([data-end]) { mask-image: linear-gradient(to left, transparent, #000 var(--ds-scroller-fade)); }
+[dir="rtl"] .ds-scroller--horizontal[data-end]:not([data-start]) { mask-image: linear-gradient(to right, transparent, #000 var(--ds-scroller-fade)); }

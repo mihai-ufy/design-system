@@ -75,8 +75,11 @@ export function InputOtp(props: InputOtpProps) {
               const arr = chars();
               if (arr[i]) { arr[i] = ""; commit(arr); }
               else if (i > 0) { arr[i - 1] = ""; commit(arr); focusAt(i - 1); }
-            } else if (e.key === "ArrowLeft") { e.preventDefault(); focusAt(i - 1); }
-            else if (e.key === "ArrowRight") { e.preventDefault(); focusAt(i + 1); }
+            } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+              e.preventDefault();
+              const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+              focusAt(i + ((e.key === "ArrowRight") !== rtl ? 1 : -1));
+            }
           }}
         />
       )}</For>

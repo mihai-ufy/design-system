@@ -1,7 +1,7 @@
 .ds-datepicker { display: inline-flex; align-items: center; gap: var(--ds-space-1); font-family: var(--ds-font); }
 .ds-datepicker__trigger { display: inline-flex; align-items: center; gap: var(--ds-space-2); min-width: 220px; height: 36px; padding: 0 var(--ds-space-3);
   font: inherit; font-size: var(--ds-text-sm); color: var(--ds-text); background: var(--ds-surface); border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius-md); cursor: pointer; text-align: left; }
+  border-radius: var(--ds-radius-md); cursor: pointer; text-align: start; }
 .ds-datepicker__trigger:hover:not(:disabled) { background: var(--ds-bg); }
 .ds-datepicker__trigger[data-placeholder] .ds-datepicker__text { color: var(--ds-text-muted); }
 .ds-datepicker__trigger:focus-visible, .ds-datepicker__clear:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }

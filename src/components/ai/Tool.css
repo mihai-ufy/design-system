@@ -1,6 +1,6 @@
 .ds-tool { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font); overflow: hidden; }
 .ds-tool__trigger { display: flex; align-items: center; gap: var(--ds-space-3); width: 100%; padding: var(--ds-space-3) var(--ds-space-4);
-  background: none; border: 0; color: inherit; cursor: pointer; font: inherit; font-size: var(--ds-text-md); text-align: left; }
+  background: none; border: 0; color: inherit; cursor: pointer; font: inherit; font-size: var(--ds-text-md); text-align: start; }
 .ds-tool__trigger:hover { background: var(--ds-bg-alt); }
 .ds-tool__trigger:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: -1px; box-shadow: var(--ds-ring); }
 .ds-tool__icon, .ds-tool__chevron { flex: none; color: var(--ds-text-secondary); }

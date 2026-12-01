@@ -35,13 +35,14 @@ export function Carousel(props: CarouselProps) {
   const update = () => {
     if (!viewport) return;
     const v = orientation() === "vertical";
-    const pos = v ? viewport.scrollTop : viewport.scrollLeft;
+    const pos = v ? viewport.scrollTop : Math.abs(viewport.scrollLeft);
     const max = (v ? viewport.scrollHeight - viewport.clientHeight : viewport.scrollWidth - viewport.clientWidth);
     setCanPrev(pos > 1);
     setCanNext(pos < max - 1);
   };
   const by = (dir: 1 | -1) => {
     if (!viewport) return;
+    if (orientation() !== "vertical" && getComputedStyle(viewport).direction === "rtl") dir = -dir as 1 | -1;
     const v = orientation() === "vertical";
     const size = v ? viewport.clientHeight : viewport.clientWidth;
     viewport.scrollBy(v ? { top: dir * size } : { left: dir * size });
@@ -53,8 +54,9 @@ export function Carousel(props: CarouselProps) {
     (props.onKeyDown as any)?.(e);
     if (e.defaultPrevented) return;
     const v = orientation() === "vertical";
-    const prev = v ? "ArrowUp" : "ArrowLeft";
-    const next = v ? "ArrowDown" : "ArrowRight";
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const prev = v ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+    const next = v ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
     if (e.key === prev) { e.preventDefault(); scrollPrev(); }
     else if (e.key === next) { e.preventDefault(); scrollNext(); }
   };

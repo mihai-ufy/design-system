@@ -129,7 +129,9 @@ export function FileTree(props: FileTreeProps): JSX.Element {
   const onKey = (e: KeyboardEvent, i: number) => {
     const r = rows();
     const { node, level } = r[i];
-    switch (e.key) {
+    const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
+    const key = rtl && (e.key === "ArrowLeft" || e.key === "ArrowRight") ? (e.key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft") : e.key;
+    switch (key) {
       case "ArrowDown": focusRow(r[Math.min(i + 1, r.length - 1)].node.path); break;
       case "ArrowUp": focusRow(r[Math.max(i - 1, 0)].node.path); break;
       case "Home": focusRow(r[0].node.path); break;

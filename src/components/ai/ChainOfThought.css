@@ -1,6 +1,6 @@
 .ds-cot { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font); }
 .ds-cot__trigger { display: flex; align-items: center; gap: var(--ds-space-2); width: 100%; padding: var(--ds-space-3) var(--ds-space-4);
-  background: none; border: 0; color: var(--ds-text-secondary); cursor: pointer; font: inherit; font-size: var(--ds-text-sm); text-align: left; border-radius: var(--ds-radius-lg); }
+  background: none; border: 0; color: var(--ds-text-secondary); cursor: pointer; font: inherit; font-size: var(--ds-text-sm); text-align: start; border-radius: var(--ds-radius-lg); }
 .ds-cot__trigger:hover { color: var(--ds-text); background: var(--ds-bg-alt); }
 .ds-cot__trigger:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }
 .ds-cot__title { flex: 1; font-weight: var(--ds-weight-medium); }
@@ -14,7 +14,7 @@
 .ds-cot__steps { list-style: none; margin: 0; padding: var(--ds-space-1) var(--ds-space-4) var(--ds-space-4); }
 .ds-cot__step { position: relative; display: flex; gap: var(--ds-space-3); padding-bottom: var(--ds-space-4); }
 .ds-cot__step:last-child { padding-bottom: 0; }
-.ds-cot__step:not(:last-child)::before { content: ""; position: absolute; left: 9px; top: 22px; bottom: 2px; width: 1px; background: var(--ds-border); }
+.ds-cot__step:not(:last-child)::before { content: ""; position: absolute; inset-inline-start: 9px; top: 22px; bottom: 2px; width: 1px; background: var(--ds-border); }
 .ds-cot__marker { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
   border-radius: 50%; border: 1px solid var(--ds-border); background: var(--ds-bg); color: var(--ds-text-secondary); }
 .ds-cot__step--complete .ds-cot__marker { background: var(--ds-success-soft); border-color: transparent; color: var(--ds-success-text); }

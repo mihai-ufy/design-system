@@ -10,6 +10,6 @@
 .ds-btn__affix { display: inline-flex; align-items: center; }
 .ds-btn--loading { cursor: progress; opacity: .8; }
 .ds-btn__spinner { width: 1em; height: 1em; border-radius: var(--ds-radius-full); border: 2px solid currentColor;
-  border-right-color: transparent; animation: ds-btn-spin .7s linear infinite; }
+  border-inline-end-color: transparent; animation: ds-btn-spin .7s linear infinite; }
 @keyframes ds-btn-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .ds-btn__spinner { animation-duration: 2s; } }

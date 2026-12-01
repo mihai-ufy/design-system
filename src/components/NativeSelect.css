@@ -1,11 +1,11 @@
 .ds-native-select { position: relative; display: inline-flex; width: 100%; max-width: 280px; color: var(--ds-text); }
-.ds-native-select__select { font: inherit; appearance: none; width: 100%; padding: 10px 36px 10px 14px; font-size: var(--ds-text-input);
+.ds-native-select__select { font: inherit; appearance: none; width: 100%; padding: 10px; padding-inline: 14px 36px; font-size: var(--ds-text-input);
   background: var(--ds-surface); color: var(--ds-text); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); cursor: pointer;
   transition: border-color var(--ds-duration-fast) var(--ds-ease-standard), box-shadow var(--ds-duration-fast) var(--ds-ease-standard); }
-.ds-native-select--sm .ds-native-select__select { padding: 6px 32px 6px 12px; font-size: var(--ds-text-sm); }
-.ds-native-select--lg .ds-native-select__select { padding: 12px 40px 12px 16px; font-size: var(--ds-text-md); }
+.ds-native-select--sm .ds-native-select__select { padding: 6px; padding-inline: 12px 32px; font-size: var(--ds-text-sm); }
+.ds-native-select--lg .ds-native-select__select { padding: 12px; padding-inline: 16px 40px; font-size: var(--ds-text-md); }
 .ds-native-select__select:hover:not(:disabled) { border-color: var(--ds-neutral); }
 .ds-native-select__select:focus-visible { border-color: var(--ds-primary); outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); }
 .ds-native-select--invalid .ds-native-select__select { border-color: var(--ds-danger); }
 .ds-native-select__select:disabled { opacity: .5; cursor: not-allowed; }
-.ds-native-select__icon { position: absolute; right: 12px; top: 50%; width: 16px; height: 16px; margin-top: -8px; pointer-events: none; color: var(--ds-text-secondary); }
+.ds-native-select__icon { position: absolute; inset-inline-end: 12px; top: 50%; width: 16px; height: 16px; margin-top: -8px; pointer-events: none; color: var(--ds-text-secondary); }

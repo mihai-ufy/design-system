@@ -14,9 +14,10 @@
 .ds-carousel__btn:focus-visible { outline: 2px solid var(--ds-focus, var(--ds-primary)); outline-offset: 2px; }
 .ds-carousel__btn:disabled { opacity: .5; cursor: not-allowed; }
 .ds-carousel--horizontal .ds-carousel__btn { top: 50%; transform: translateY(-50%); }
-.ds-carousel--horizontal .ds-carousel__btn--prev { left: var(--ds-space-2); }
-.ds-carousel--horizontal .ds-carousel__btn--next { right: var(--ds-space-2); }
+.ds-carousel--horizontal .ds-carousel__btn--prev { inset-inline-start: var(--ds-space-2); }
+.ds-carousel--horizontal .ds-carousel__btn--next { inset-inline-end: var(--ds-space-2); }
 .ds-carousel--vertical .ds-carousel__btn { left: 50%; transform: translateX(-50%); }
 .ds-carousel--vertical .ds-carousel__btn--prev { top: var(--ds-space-2); }
 .ds-carousel--vertical .ds-carousel__btn--next { bottom: var(--ds-space-2); }
 @media (prefers-reduced-motion: reduce) { .ds-carousel__viewport { scroll-behavior: auto; } }
+[dir="rtl"] .ds-carousel--horizontal .ds-carousel__btn svg { transform: scaleX(-1); }

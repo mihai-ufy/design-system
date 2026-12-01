@@ -1,6 +1,7 @@
 import { Toast as KToast, toaster } from "@kobalte/core/toast";
 import type { JSX } from "@solidjs/web";
 import "./Toast.css";
+import { useOverlayDir } from "./overlayDir";
 
 export type ToastType = "default" | "success" | "error" | "info";
 
@@ -49,8 +50,9 @@ function ToastView(props: ToastViewProps) {
 
 /** Mount once near the app root. Renders toasts created via `toast.show`. */
 export function Toaster(props: { class?: string }) {
+  const dir = useOverlayDir();
   return (
-    <KToast.Region class={`ds-toast-region ${props.class ?? ""}`} limit={5}>
+    <KToast.Region class={`ds-toast-region ${props.class ?? ""}`} limit={5} dir={dir()} swipeDirection={dir() === "rtl" ? "left" : "right"}>
       <KToast.List class="ds-toast-list" />
     </KToast.Region>
   );
