@@ -5,7 +5,7 @@ import {
   TableBody, TableRow, TableCell, TableHeaderCell, Collapse, toast, Toaster, EmptyState, Text,
 } from "../../../index";
 import {
-  ACCENTS, BASES, FONTS, PRESETS, DEFAULT_THEME, applyTheme, loadTheme, saveTheme, themeToCss, resetTheme,
+  ACCENTS, BASES, FONTS, PRESETS, DEFAULT_THEME, applyTheme, randomTheme, loadTheme, saveTheme, themeToCss, resetTheme,
   type ThemeConfig,
 } from "../../../theme/theme";
 import "./Create.css";
@@ -36,6 +36,9 @@ export default function CreatePage() {
 
         <section class="create-group">
           <h2>Presets</h2>
+          <div class="create-actions">
+            <Button size="sm" onClick={() => update(randomTheme())}>🎲 Random</Button>
+          </div>
           <div class="create-chips">
             <For each={PRESETS}>{(p) => <button type="button" class="create-chip" onClick={() => update(p.theme)}>{p.name}</button>}</For>
           </div>
@@ -75,8 +78,9 @@ export default function CreatePage() {
 
         <section class="create-group">
           <h2>Font</h2>
-          <Select label="Font family" value={theme().font} options={FONTS.map((f) => ({ value: f.value, label: f.name }))}
-            onChange={(v) => v && update({ font: v })} />
+          {/* Option values are names, not CSS stacks: Kobalte puts values into a CSS attribute selector, and the quotes in a font stack break it. */}
+          <Select label="Font family" value={FONTS.find((f) => f.value === theme().font)?.name} options={FONTS.map((f) => ({ value: f.name, label: f.name }))}
+            onChange={(v) => { const f = FONTS.find((x) => x.name === v); if (f) update({ font: f.value }); }} />
         </section>
 
         <section class="create-group">
