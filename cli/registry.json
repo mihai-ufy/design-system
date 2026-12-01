@@ -4215,7 +4215,7 @@
       "related": [
         "Separator",
         "Sidebar",
-        "ScrollArea"
+        "Scroller"
       ],
       "props": [
         {
