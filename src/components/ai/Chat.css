@@ -4,7 +4,7 @@
 .ds-chat__viewport { height: var(--ds-chat-height); overflow-y: auto; overflow-anchor: none; padding: var(--ds-space-4); }
 .ds-chat__viewport:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: -1px; box-shadow: var(--ds-ring); }
 .ds-chat__content { display: flex; flex-direction: column; gap: var(--ds-space-4); }
-.ds-chat__jump { position: absolute; left: 50%; bottom: var(--ds-space-3); transform: translateX(-50%); box-shadow: var(--ds-shadow-md, 0 2px 8px rgb(0 0 0 / 0.15)); }
+.ds-chat__jump { position: absolute; left: 0; right: 0; width: fit-content; margin-inline: auto; bottom: var(--ds-space-3); box-shadow: var(--ds-shadow-md, 0 2px 8px rgb(0 0 0 / 0.15)); }
 .ds-chat__footer { border-top: 1px solid var(--ds-border); padding: var(--ds-space-3); background: var(--ds-bg-alt); }
 .ds-chat-msg { display: flex; gap: var(--ds-space-3); align-items: flex-start; max-width: 85%; }
 .ds-chat-msg--user { flex-direction: row-reverse; align-self: flex-end; }
