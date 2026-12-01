@@ -9,11 +9,6 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
   background: color-mix(in srgb, var(--ds-surface) 80%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--ds-border); }
 .docs-header__brand { font-family: var(--ds-font-display); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-tight); color: inherit; text-decoration: none; }
-.docs-header__theme { font: inherit; background: none; border: 1px solid var(--ds-border); color: inherit;
-  border-radius: var(--ds-radius-md); height: 32px; padding: 0 var(--ds-space-3); font-size: var(--ds-text-input); font-weight: var(--ds-weight-medium); cursor: pointer;
-  transition: background var(--ds-duration-fast), transform var(--ds-duration-fast); }
-.docs-header__theme:hover { background: var(--ds-bg-alt); transform: translateY(-1px); }
-.docs-header__theme:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }
 .docs-nav { padding: var(--ds-space-4); border-right: 1px solid var(--ds-border); background: var(--ds-surface); overflow-y: auto;
   position: sticky; top: 56px; height: calc(100vh - 56px); box-sizing: border-box; }
 .docs-nav ul { list-style: none; margin: 0 0 var(--ds-space-4); padding: 0; }
