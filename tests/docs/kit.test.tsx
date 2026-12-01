@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "../helpers";
-import { DoDont, DocTable, Example, PropsTable, Section } from "../../src/docs/kit";
+import { Code, DoDont, DocTable, Example, PropsTable, Section } from "../../src/docs/kit";
 import { tokenize } from "../../src/docs/kit/highlight";
 import { toMarkdown } from "../../src/docs/toMarkdown";
 
@@ -66,6 +66,14 @@ describe("docs kit", () => {
     expect([...container.querySelectorAll(".doc-dodont__label")].map((p) => p.textContent)).toEqual(["Do", "Don't"]);
   });
 
+  it("code reads left to right in Code and Example; the chrome follows the page", () => {
+    const { container } = mount(() => <div dir="rtl"><Code title="App.tsx" code={`import { A } from "a";`} /><Example code="<A />"><span /></Example></div>);
+    const pres = [...container.querySelectorAll("pre")];
+    expect(pres.length).toBe(2);
+    for (const pre of pres) expect(pre.getAttribute("dir")).toBe("ltr");
+    expect(container.querySelector(".doc-code")!.hasAttribute("dir")).toBe(false);
+    expect(container.querySelector(".doc-code__title")!.hasAttribute("dir")).toBe(false);
+  });
   it("markdown export skips the fold button", () => {
     const { container } = mount(() => <Example code={long}><span>demo</span></Example>);
     const md = toMarkdown(container, "T");

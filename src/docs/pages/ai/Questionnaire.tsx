@@ -50,7 +50,7 @@ export default function QuestionnairePage() {
 />`}
       >
         <Questionnaire items={items} onSubmit={setResult} />
-        <Show when={result()}><pre class="qst__out">{JSON.stringify(result(), null, 2)}</pre></Show>
+        <Show when={result()}><pre class="qst__out" dir="ltr">{JSON.stringify(result(), null, 2)}</pre></Show>
       </Example>
 
       <Section title="Usage">
