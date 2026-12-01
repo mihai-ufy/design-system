@@ -3,6 +3,7 @@ import { createMemo, createRenderEffect, createSignal, For, omit, Show } from "s
 import type { JSX } from "@solidjs/web";
 import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "./Table";
 import { Pagination } from "./Pagination";
+import { TablePagination } from "./TablePagination";
 
 export interface DataTableColumn<T> {
   /** Unique column id; also the default key into the row. */
@@ -34,8 +35,11 @@ export interface DataTableProps<T> extends Omit<JSX.HTMLAttributes<HTMLDivElemen
   filterPlaceholder?: string;
   /** Limit filtering to one column id; default searches all columns. */
   filterColumn?: string;
-  /** Rows per page. Omit to show all rows. */
+  /** Rows per page. Omit to show all rows (unless `pageSizeOptions` is set). */
   pageSize?: number;
+  /** Show a "Rows per page" select with these choices, plus "Page X of Y" and first/previous/next/last buttons (shadcn style). */
+  pageSizeOptions?: number[];
+  onPageSizeChange?: (size: number) => void;
   /** Sort state (controlled). */
   sort?: DataTableSort;
   defaultSort?: DataTableSort;
@@ -47,11 +51,12 @@ export interface DataTableProps<T> extends Omit<JSX.HTMLAttributes<HTMLDivElemen
 
 export function DataTable<T extends Record<string, any>>(props: DataTableProps<T>) {
   const rest = omit(props, "columns", "data", "getRowId", "selectable", "selected", "defaultSelected", "onSelectionChange",
-    "filterable", "filterPlaceholder", "filterColumn", "pageSize", "sort", "defaultSort", "onSortChange", "aria-label", "emptyMessage", "class");
+    "filterable", "filterPlaceholder", "filterColumn", "pageSize", "pageSizeOptions", "onPageSizeChange", "sort", "defaultSort", "onSortChange", "aria-label", "emptyMessage", "class");
   const [innerSel, setInnerSel] = createSignal<string[]>(props.defaultSelected ?? []);
   const [innerSort, setInnerSort] = createSignal<DataTableSort>(props.defaultSort ?? null);
   const [filter, setFilter] = createSignal("");
   const [pageRaw, setPage] = createSignal(1);
+  const [innerSize, setInnerSize] = createSignal<number | undefined>(undefined);
 
   const selected = () => props.selected ?? innerSel();
   const sort = () => (props.sort !== undefined ? props.sort : innerSort());
@@ -79,9 +84,11 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
     }
     return list;
   });
-  const pages = () => (props.pageSize ? Math.max(1, Math.ceil(rows().length / props.pageSize)) : 1);
+  const pageSize = () => innerSize() ?? props.pageSize ?? props.pageSizeOptions?.[0];
+  const pages = () => (pageSize() ? Math.max(1, Math.ceil(rows().length / pageSize()!)) : 1);
   const page = () => Math.min(pageRaw(), pages());
-  const visible = () => (props.pageSize ? rows().slice((page() - 1) * props.pageSize, page() * props.pageSize) : rows());
+  const visible = () => (pageSize() ? rows().slice((page() - 1) * pageSize()!, page() * pageSize()!) : rows());
+  const changePageSize = (n: number) => { setInnerSize(n); props.onPageSizeChange?.(n); };
 
   const setSelected = (ids: string[]) => { setInnerSel(ids); props.onSelectionChange?.(ids); };
   const toggleRow = (id: string) => setSelected(selected().includes(id) ? selected().filter((x) => x !== id) : [...selected(), id]);
@@ -105,6 +112,7 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
     const s = sort();
     return c.sortable ? (s?.id === c.id ? (s.direction === "asc" ? "ascending" : "descending") : "none") : undefined;
   };
+  const count = () => (props.selectable ? `${selected().length} of ${rows().length} row(s) selected.` : `${rows().length} row(s)`);
   const colCount = () => props.columns.length + (props.selectable ? 1 : 0);
 
   return (
@@ -169,14 +177,19 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
           )}</For>
         </TableBody>
       </Table>
-      <div class="ds-datatable__footer">
-        <span class="ds-datatable__count" aria-live="polite">
-          <Show when={props.selectable} fallback={`${rows().length} row(s)`}>{selected().length} of {rows().length} row(s) selected.</Show>
-        </span>
-        <Show when={props.pageSize && pages() > 1}>
-          <Pagination total={pages()} page={page()} onChange={setPage} />
-        </Show>
-      </div>
+      <Show when={props.pageSizeOptions} fallback={
+        <div class="ds-datatable__footer">
+          <span class="ds-datatable__count" aria-live="polite">{count()}</span>
+          <Show when={pageSize() && pages() > 1}>
+            <Pagination total={pages()} page={page()} onChange={setPage} />
+          </Show>
+        </div>
+      }>
+        <TablePagination class="ds-datatable__footer" count={rows().length} page={page()} onPageChange={setPage}
+          pageSize={pageSize()} onPageSizeChange={changePageSize} pageSizeOptions={props.pageSizeOptions}>
+          <span class="ds-datatable__count">{count()}</span>
+        </TablePagination>
+      </Show>
     </div>
   );
 }

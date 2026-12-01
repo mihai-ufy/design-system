@@ -19,6 +19,11 @@ const columns: DataTableColumn<Payment>[] = [
   { id: "amount", header: "Amount", sortable: true, align: "end", cell: (r) => `$${r.amount.toFixed(2)}` },
 ];
 
+const statuses = ["success", "processing", "failed", "success", "pending"];
+const many: Payment[] = Array.from({ length: 42 }, (_, i) => ({
+  id: `m${i + 1}`, email: `user${String(i + 1).padStart(2, "0")}@example.com`, status: statuses[i % statuses.length], amount: ((i * 173) % 900) + 20,
+}));
+
 const props = [
   ["columns", "DataTableColumn<T>[]", "-", "Column definitions: id, header, accessor, cell, sortable, align."],
   ["data", "T[]", "-", "Row objects."],
@@ -30,6 +35,8 @@ const props = [
   ["filterPlaceholder", "string", '"Filter..."', "Placeholder and accessible name of the filter."],
   ["filterColumn", "string", "-", "Restrict filtering to one column id."],
   ["pageSize", "number", "-", "Rows per page; omit to show all."],
+  ["pageSizeOptions", "number[]", "-", "Rows-per-page choices; switches the footer to TablePagination (select, page status, first/previous/next/last)."],
+  ["onPageSizeChange", "(size: number) => void", "-", "Called when rows per page changes."],
   ["sort / defaultSort", '{ id; direction: "asc" | "desc" } | null', "null", "Sort state (controlled / initial)."],
   ["onSortChange", "(sort) => void", "-", "Called when sorting changes."],
   ["emptyMessage", "JSX.Element", '"No results."', "Shown when no rows match."],
@@ -52,6 +59,13 @@ export default function DataTablePage() {
           <DataTable aria-label="Payments" columns={columns} data={data} getRowId={(r) => r.id} selectable filterable
             filterPlaceholder="Filter emails..." filterColumn="email" pageSize={4} onSelectionChange={setSel} />
           <p>Selected ids: {sel().join(", ") || "none"}</p>
+        </div>
+
+        <h2>Rows per page</h2>
+        <p>Set <code>pageSizeOptions</code> for a footer with a rows-per-page select, the current page and first/previous/next/last buttons.</p>
+        <div class="dt__box">
+          <DataTable aria-label="Payments" columns={columns} data={many} getRowId={(r) => r.id} selectable filterable
+            filterPlaceholder="Filter emails..." filterColumn="email" pageSizeOptions={[5, 10, 20]} />
         </div>
 
         <h2>Props</h2>

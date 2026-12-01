@@ -7,3 +7,4 @@
 .tbl__dd > div { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); padding: var(--ds-space-3); }
 .tbl__do { color: var(--ds-success); } .tbl__dont { color: var(--ds-danger); }
 @media (max-width: 600px) { .tbl__dd { grid-template-columns: minmax(0, 1fr); } }
+.tbl p a { color: var(--ds-primary); text-underline-offset: 2px; }
