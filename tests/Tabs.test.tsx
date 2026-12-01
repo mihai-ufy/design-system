@@ -18,8 +18,9 @@ describe("Tabs", () => {
     expect(tabs(container).map((t) => t.textContent)).toEqual(["Alpha", "Beta", "Gamma"]);
     expect(tabs(container)[0].getAttribute("aria-selected")).toBe("true");
     expect(tabs(container)[1].getAttribute("aria-selected")).toBe("false");
-    expect(container.textContent).toContain("A content");
-    expect(container.textContent).not.toContain("B content");
+    const sel = () => Array.from(container.querySelectorAll(".ds-tabs__content[data-selected]")).map((e) => e.textContent);
+    expect(sel()).toEqual(["A content"]);
+    expect(container.textContent).toContain("B content"); // stays mounted, hidden via CSS
     expect(container.querySelector('[role="tabpanel"]')!.getAttribute("aria-labelledby")).toBe(tabs(container)[0].id);
   });
   it("variant and size classes with defaults", () => {
@@ -37,8 +38,7 @@ describe("Tabs", () => {
     await user.click(tabs(container)[1]); await settle();
     expect(fn).toHaveBeenCalledWith("b");
     expect(tabs(container)[1].getAttribute("aria-selected")).toBe("true");
-    expect(container.textContent).toContain("B content");
-    expect(container.textContent).not.toContain("A content");
+    expect(Array.from(container.querySelectorAll(".ds-tabs__content[data-selected]")).map((e) => e.textContent)).toEqual(["B content"]);
   });
   it("defaultValue selects initial tab", () => {
     const { container } = mount(() => <Tabs items={items} defaultValue="b" />);
