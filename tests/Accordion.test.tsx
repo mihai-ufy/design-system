@@ -1,0 +1,78 @@
+import { describe, it, expect, vi } from "vitest";
+import { mount } from "./helpers";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../src/components/Accordion";
+
+const ui = (p: any = {}) => () => (
+  <Accordion {...p}>
+    <AccordionItem value="a"><AccordionTrigger>One</AccordionTrigger><AccordionContent>Body A</AccordionContent></AccordionItem>
+    <AccordionItem value="b"><AccordionTrigger>Two</AccordionTrigger><AccordionContent>Body B</AccordionContent></AccordionItem>
+    <AccordionItem value="c" disabled><AccordionTrigger>Three</AccordionTrigger><AccordionContent>Body C</AccordionContent></AccordionItem>
+  </Accordion>
+);
+const btn = (c: HTMLElement, n: number) => c.querySelectorAll<HTMLButtonElement>("button")[n];
+
+describe("Accordion", () => {
+  it("renders classes and merges custom class", () => {
+    const { container } = mount(ui({ class: "x" }));
+    const root = container.querySelector(".ds-accordion")!;
+    expect(root.classList.contains("x")).toBe(true);
+    expect(container.querySelectorAll(".ds-accordion__item").length).toBe(3);
+    expect(container.querySelector("h3.ds-accordion__header")).toBeTruthy();
+  });
+  it("starts collapsed with aria-expanded=false", () => {
+    const { container } = mount(ui());
+    expect(btn(container, 0).getAttribute("aria-expanded")).toBe("false");
+  });
+  it("opens on click and sets aria-controls", async () => {
+    const { container, user, settle } = mount(ui());
+    await user.click(btn(container, 0));
+    await settle();
+    expect(btn(container, 0).getAttribute("aria-expanded")).toBe("true");
+    const id = btn(container, 0).getAttribute("aria-controls")!;
+    const region = document.getElementById(id)!;
+    expect(region.textContent).toContain("Body A");
+    expect(region.getAttribute("role")).toBe("region");
+  });
+  it("single mode closes the other item and is collapsible", async () => {
+    const { container, user, settle } = mount(ui());
+    await user.click(btn(container, 0)); await settle();
+    await user.click(btn(container, 1)); await settle();
+    expect(btn(container, 0).getAttribute("aria-expanded")).toBe("false");
+    expect(btn(container, 1).getAttribute("aria-expanded")).toBe("true");
+    await user.click(btn(container, 1)); await settle();
+    expect(btn(container, 1).getAttribute("aria-expanded")).toBe("false");
+  });
+  it("collapsible=false keeps the open item open", async () => {
+    const { container, user, settle } = mount(ui({ collapsible: false, defaultValue: ["a"] }));
+    await user.click(btn(container, 0)); await settle();
+    expect(btn(container, 0).getAttribute("aria-expanded")).toBe("true");
+  });
+  it("multiple mode allows several open", async () => {
+    const { container, user, settle } = mount(ui({ type: "multiple" }));
+    await user.click(btn(container, 0)); await settle();
+    await user.click(btn(container, 1)); await settle();
+    expect(btn(container, 0).getAttribute("aria-expanded")).toBe("true");
+    expect(btn(container, 1).getAttribute("aria-expanded")).toBe("true");
+  });
+  it("defaultValue opens item; onValueChange fires", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(ui({ defaultValue: ["b"], onValueChange: fn }));
+    expect(btn(container, 1).getAttribute("aria-expanded")).toBe("true");
+    await user.click(btn(container, 0)); await settle();
+    expect(fn).toHaveBeenCalledWith(["a"]);
+  });
+  it("disabled item cannot be opened", async () => {
+    const { container, user, settle } = mount(ui());
+    await user.click(btn(container, 2)); await settle();
+    expect(btn(container, 2).disabled || btn(container, 2).hasAttribute("data-disabled")).toBe(true);
+    expect(btn(container, 2).getAttribute("aria-expanded")).toBe("false");
+  });
+  it("keyboard: Enter toggles, ArrowDown moves focus", async () => {
+    const { container, user, settle } = mount(ui());
+    btn(container, 0).focus();
+    await user.keyboard("{Enter}"); await settle();
+    expect(btn(container, 0).getAttribute("aria-expanded")).toBe("true");
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(document.activeElement).toBe(btn(container, 1));
+  });
+});
