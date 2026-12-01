@@ -95,12 +95,22 @@ describe("Pagination", () => {
     const { container } = mount(() => <Pagination total={3} showLabels />);
     const prev = container.querySelector("[aria-label='Previous page']")!;
     const next = container.querySelector("[aria-label='Next page']")!;
-    expect(prev.textContent).toBe("‹Previous");
-    expect(next.textContent).toBe("Next›");
+    expect(prev.textContent).toBe("Previous");
+    expect(next.textContent).toBe("Next");
+    expect(prev.firstElementChild!.tagName.toLowerCase()).toBe("svg");
+    expect(next.lastElementChild!.tagName.toLowerCase()).toBe("svg");
     expect(container.querySelector("nav")!.hasAttribute("showlabels")).toBe(false);
   });
   it("omits label text by default", () => {
     const { container } = mount(() => <Pagination total={3} />);
-    expect(container.querySelector("[aria-label='Previous page']")!.textContent).toBe("‹");
+    expect(container.querySelector("[aria-label='Previous page']")!.textContent).toBe("");
+  });
+  it("arrows are hidden SVG chevrons, not bidi-mirrored glyphs (CSS flips them in RTL)", () => {
+    const { container } = mount(() => <Pagination total={3} />);
+    const icon = (label: string) => container.querySelector(`[aria-label='${label}'] svg.ds-pagination__icon`)!;
+    expect(icon("Previous page").getAttribute("aria-hidden")).toBe("true");
+    expect(icon("Previous page").querySelector("path")!.getAttribute("d")).toBe("M10 4 6 8l4 4");
+    expect(icon("Next page").querySelector("path")!.getAttribute("d")).toBe("M6 4l4 4-4 4");
+    expect(container.textContent).not.toMatch(/[‹›]/);
   });
 });

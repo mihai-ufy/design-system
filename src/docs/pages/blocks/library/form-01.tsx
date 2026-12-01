@@ -6,11 +6,11 @@ export const meta: BlockMeta = { title: "Contact form", category: "Forms", descr
 
 export default function Form01() {
   return (
-    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
+    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8) clamp(var(--ds-space-4), 6cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
       <Card title="Get in touch" style={{ width: "100%", "max-width": "520px" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-4)" }} onSubmit={(e) => e.preventDefault()}>
           <p style={{ margin: 0, color: "var(--ds-text-muted)" }}>Our team replies within one business day.</p>
-          <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(190px, 1fr))", gap: "var(--ds-space-3)" }}>
+          <div style={{ display: "grid", "grid-template-columns": "repeat(auto-fit, minmax(min(100%, 190px), 1fr))", gap: "var(--ds-space-3)" }}>
             <TextField label="Name" placeholder="Ada Lovelace" autocomplete="name" />
             <TextField label="Email" type="email" placeholder="ada@company.com" autocomplete="email" />
           </div>

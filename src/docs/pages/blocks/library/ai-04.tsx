@@ -8,7 +8,7 @@ export const meta: BlockMeta = { title: "Tool calls and reasoning transcript", c
 
 export default function Ai04() {
   return (
-    <div style={{ display: "grid", gap: "var(--ds-space-4)", padding: "var(--ds-space-6)", "max-width": "720px", margin: "0 auto", "box-sizing": "border-box" }}>
+    <div style={{ display: "grid", gap: "var(--ds-space-4)", padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", "max-width": "720px", margin: "0 auto", "box-sizing": "border-box" }}>
       <Message from="user"><MessageContent>What is the weather in Lisbon, and should I bring an umbrella this weekend?</MessageContent></Message>
       <Message from="assistant" showAvatar>
         <div style={{ display: "grid", gap: "var(--ds-space-3)" }}>

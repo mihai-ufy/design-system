@@ -3,7 +3,7 @@
 .mdl__row { display: flex; gap: var(--ds-space-3); flex-wrap: wrap; align-items: center; padding: var(--ds-space-4);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .mdl table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.mdl th, .mdl td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; }
+.mdl th, .mdl td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); vertical-align: top; }
 .mdl__do, .mdl__dont { padding: var(--ds-space-3) var(--ds-space-4); border-radius: var(--ds-radius-md); margin: var(--ds-space-2) 0; }
 .mdl__do { background: var(--ds-success-soft); }
 .mdl__dont { background: var(--ds-danger-soft); }

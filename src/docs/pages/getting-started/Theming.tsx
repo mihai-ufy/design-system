@@ -8,7 +8,7 @@ const pre = {
   overflow: "auto",
   "font-size": "var(--ds-text-sm)",
 };
-const cell = { padding: "var(--ds-space-2) var(--ds-space-3)", "border-bottom": "1px solid var(--ds-border)", "text-align": "left", "vertical-align": "top" } as const;
+const cell = { padding: "var(--ds-space-2) var(--ds-space-3)", "border-bottom": "1px solid var(--ds-border)", "text-align": "start", "vertical-align": "top" } as const;
 const table = { width: "100%", "border-collapse": "collapse", "font-size": "var(--ds-text-sm)" } as const;
 
 const groups: [string, string, string][] = [

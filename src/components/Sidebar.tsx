@@ -1,5 +1,5 @@
 import "./Sidebar.css";
-import { createContext, onCleanup, omit, useContext } from "solid-js";
+import { createContext, createSignal, onCleanup, omit, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 
@@ -28,10 +28,23 @@ export interface SidebarProviderProps extends Omit<JSX.HTMLAttributes<HTMLDivEle
   shortcut?: boolean;
 }
 
+const NARROW_PX = 640;
+
 export function SidebarProvider(props: SidebarProviderProps) {
   const rest = omit(props, "open", "defaultOpen", "onOpenChange", "shortcut", "class", "children");
   const [open, setOpen] = useControllable(() => props.open, props.defaultOpen ?? true, (v) => props.onOpenChange?.(v));
   const toggle = () => setOpen(!open());
+  // Below this provider width the sidebar becomes an overlay (see Sidebar.css): start it closed, add a scrim.
+  const [narrow, setNarrow] = createSignal(false);
+  const measure = (el: HTMLElement) => {
+    const w = el.getBoundingClientRect().width;
+    if (!w) return;
+    const next = w <= NARROW_PX;
+    if (next !== narrow()) { setNarrow(next); setOpen(!next); }
+  };
+  const onEscape = (e: KeyboardEvent) => { if (e.key === "Escape" && narrow() && open()) setOpen(false); };
+  document.addEventListener("keydown", onEscape);
+  onCleanup(() => document.removeEventListener("keydown", onEscape));
 
   if (props.shortcut !== false) {
     const onKey = (e: KeyboardEvent) => {
@@ -46,8 +59,10 @@ export function SidebarProvider(props: SidebarProviderProps) {
 
   return (
     <SidebarContext value={{ open, setOpen, toggle }}>
-      <div {...rest} class={cx("ds-sidebar-provider", props.class)} data-state={open() ? "expanded" : "collapsed"}>
+      <div {...rest} class={cx("ds-sidebar-provider", props.class)} data-state={open() ? "expanded" : "collapsed"} data-narrow={narrow() ? "" : undefined}
+        ref={(el: HTMLDivElement) => { if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => measure(el)).observe(el); }}>
         {props.children}
+        {narrow() && open() && <div class="ds-sidebar-provider__scrim" aria-hidden="true" onClick={() => setOpen(false)} />}
       </div>
     </SidebarContext>
   );

@@ -5,5 +5,5 @@
 .pip__msg small { display: block; color: var(--ds-text-muted); }
 .pip__reply { align-self: flex-start; font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
 .pip table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.pip th, .pip td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.pip th, .pip td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .pip ul.pip__list { color: var(--ds-text-muted); line-height: 1.7; }

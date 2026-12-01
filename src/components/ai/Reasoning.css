@@ -17,11 +17,12 @@
 .ds-reasoning__content[data-expanded] { animation: ds-reasoning-down var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-reasoning__content[data-closed] { animation: ds-reasoning-up var(--ds-duration-base) var(--ds-ease-exit); }
 .ds-reasoning__body {
-  margin-top: var(--ds-space-2); padding: var(--ds-space-1) 0 var(--ds-space-1) var(--ds-space-4);
+  margin-top: var(--ds-space-2); padding-block: var(--ds-space-1); padding-inline: var(--ds-space-4) 0;
   border-inline-start: 2px solid var(--ds-border); color: var(--ds-text-secondary); font-size: var(--ds-text-sm);
   line-height: var(--ds-leading-relaxed); white-space: pre-wrap;
 }
 @keyframes ds-reasoning-shimmer { to { background-position: -150% 0; } }
+[dir="rtl"] .ds-reasoning__label--shimmer { animation-direction: reverse; }
 @keyframes ds-reasoning-down { from { height: 0; } to { height: var(--kb-collapsible-content-height); } }
 @keyframes ds-reasoning-up { from { height: var(--kb-collapsible-content-height); } to { height: 0; } }
 @media (prefers-reduced-motion: reduce) {

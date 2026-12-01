@@ -14,9 +14,9 @@ const faqs = [
 
 export default function Mkt05() {
   return (
-    <div style={{ padding: "var(--ds-space-8) var(--ds-space-6)", background: "var(--ds-bg)", "min-height": "100%", "box-sizing": "border-box" }}>
+    <div style={{ padding: "var(--ds-space-8) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg)", "min-height": "100%", "box-sizing": "border-box" }}>
       <div style={{ "max-width": "680px", margin: "0 auto" }}>
-        <h2 style={{ margin: "0 0 var(--ds-space-2)", "text-align": "center", color: "var(--ds-text)", "font-size": "2rem" }}>Frequently asked questions</h2>
+        <h2 style={{ margin: "0 0 var(--ds-space-2)", "text-align": "center", color: "var(--ds-text)", "font-size": "clamp(1.5rem, 6cqi, 2rem)" }}>Frequently asked questions</h2>
         <p style={{ margin: "0 0 var(--ds-space-6)", "text-align": "center", color: "var(--ds-text-muted)" }}>Can't find the answer? Reach out to our support team.</p>
         <Accordion type="single" defaultValue={["q0"]}>
           <For each={faqs}>{(f, i) => (

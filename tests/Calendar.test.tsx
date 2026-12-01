@@ -128,6 +128,15 @@ describe("Calendar", () => {
     expect(stop.textContent).toBe(exp);
     expect(document.activeElement).toBe(stop);
   });
+  it("RTL: ArrowLeft moves to the next day, ArrowRight to the previous", async () => {
+    const { container, user, settle } = mount(() => (
+      <div dir="rtl" style={{ direction: "rtl" }}><Calendar defaultValue={new Date(2024, 5, 12)} locale="en-US" /></div>
+    ));
+    await key(user, container, "{ArrowLeft}", settle);
+    expect(container.querySelector("[role=gridcell][tabindex='0']")!.textContent).toBe("13");
+    await key(user, container, "{ArrowRight}{ArrowRight}", settle);
+    expect(container.querySelector("[role=gridcell][tabindex='0']")!.textContent).toBe("11");
+  });
   it("PageUp/PageDown change month, arrow keys cross month boundary", async () => {
     const { container, user, settle } = mount(() => <Calendar defaultValue={new Date(2024, 5, 30)} locale="en-US" />);
     await key(user, container, "{ArrowRight}", settle);

@@ -14,8 +14,8 @@ const rows = [
 
 export default function Data02() {
   return (
-    <div style={{ padding: "var(--ds-space-6)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
-      <Table hoverable caption="Recent deployments" aria-label="Deployments">
+    <div style={{ padding: "var(--ds-space-6) clamp(var(--ds-space-4), 4cqi, var(--ds-space-6))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
+      <Table hoverable caption="Recent deployments" aria-label="Deployments" style={{ "white-space": "nowrap" }}>
         <TableHead>
           <TableRow>
             <TableHeaderCell>Project</TableHeaderCell>

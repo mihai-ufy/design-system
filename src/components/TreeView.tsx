@@ -63,7 +63,7 @@ export function TreeView(props: TreeViewProps) {
           onKeyDown={(e) => onKey(e, n)}
         >
           <div class="ds-tree__row" onClick={() => { setSel(n.id); props.onSelect?.(n.id); if (n.children?.length) toggle(n.id); }}>
-            <span class="ds-tree__chevron" aria-hidden="true" data-open={open().has(n.id) ? "" : undefined} data-leaf={n.children?.length ? undefined : ""}>›</span>
+            <span class="ds-tree__chevron" aria-hidden="true" data-open={open().has(n.id) ? "" : undefined} data-leaf={n.children?.length ? undefined : ""}><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4" /></svg></span>
             {n.label}
           </div>
           <Show when={n.children?.length && open().has(n.id)}><Branch nodes={n.children!} /></Show>

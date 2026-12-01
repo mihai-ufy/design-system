@@ -104,7 +104,7 @@ export function Chart(props: ChartProps) {
             <For each={ticks()}>{(t) => <line class="ds-chart__grid" x1={mx(M.l)} x2={mx(W() - M.r)} y1={y(t)} y2={y(t)} />}</For>
           </Show>
           <line class="ds-chart__axis" x1={mx(M.l)} x2={mx(W() - M.r)} y1={y(0)} y2={y(0)} />
-          <For each={ticks()}>{(t) => <text class="ds-chart__tick" x={mx(M.l - 6)} y={y(t) + 4} text-anchor={rtl() ? "start" : "end"}>{fmt(t)}</text>}</For>
+          <For each={ticks()}>{(t) => <text class="ds-chart__tick" x={mx(M.l - 6)} y={y(t) + 4} text-anchor="end">{fmt(t)}</text>}</For>
           <For each={props.data}>{(r, i) => <text class="ds-chart__tick" x={x(i())} y={H() - 8} text-anchor="middle">{String(r[xKey()])}</text>}</For>
           <Show when={bar()}>
             <For each={props.series}>{(_s, si) => (

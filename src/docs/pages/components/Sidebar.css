@@ -4,5 +4,5 @@
 .sbd__bar { display: flex; align-items: center; gap: var(--ds-space-2); padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); }
 .sbd__body { padding: var(--ds-space-4); color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
 .sbd table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.sbd th, .sbd td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.sbd th, .sbd td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .sbd ul { color: var(--ds-text-muted); line-height: 1.7; }

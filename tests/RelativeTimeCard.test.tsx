@@ -62,6 +62,9 @@ describe("RelativeTimeCard", () => {
     await user.tab(); await new Promise((r) => setTimeout(r, 20)); await settle();
     const tip = document.querySelector('[role="tooltip"]')!;
     expect(tip.textContent).toBe(date.toLocaleString("en", { dateStyle: "full", timeStyle: "short" }));
+    // locale text keeps its own direction inside an RTL page ("3 hours ago", not "hours ago 3")
+    expect(tip.querySelector('[dir="auto"]')).not.toBeNull();
+    expect(document.querySelector("time")!.getAttribute("dir")).toBe("auto");
   });
   it("is keyboard focusable", async () => {
     const { container, user } = mount(() => <RelativeTimeCard date={ago(60)} now={NOW} />);

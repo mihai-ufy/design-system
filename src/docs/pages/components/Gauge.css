@@ -4,5 +4,5 @@
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .gau__row > .ds-progress, .gau__row > .ds-note, .gau__row > .ds-empty-state { flex: 1 1 100%; }
 .gau table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.gau th, .gau td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.gau th, .gau td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .gau ul { color: var(--ds-text-muted); line-height: 1.7; }

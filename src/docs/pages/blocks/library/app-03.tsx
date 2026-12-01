@@ -16,11 +16,15 @@ export default function App03() {
   const [folder, setFolder] = createSignal("Inbox");
   const [sel, setSel] = createSignal(1);
   const mail = () => mails.find((m) => m.id === sel());
+  let reader: HTMLDivElement | undefined;
+  // On a narrow screen the reading pane sits off to the side: bring it into view when a message is opened.
+  const open = (id: number) => { setSel(id); reader?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" }); };
   const pane = { height: "100%", overflow: "auto", "box-sizing": "border-box" } as const;
   return (
-    <div style={{ height: "100%", background: "var(--ds-surface)" }}>
+    // Each pane keeps a usable minimum width; on a narrow screen the panes scroll sideways instead of squishing.
+    <div style={{ height: "100%", background: "var(--ds-surface)", "overflow-x": "auto", "scroll-snap-type": "x proximity" }}>
       <ResizablePanelGroup direction="horizontal" style={{ height: "100%" }}>
-        <ResizablePanel defaultSize={20} minSize={14}>
+        <ResizablePanel defaultSize={20} minSize={14} style={{ "min-width": "120px", "scroll-snap-align": "start" }}>
           <div style={{ ...pane, padding: "var(--ds-space-2)", display: "grid", gap: "var(--ds-space-1)", "align-content": "start" }}>
             <For each={folders}>{(f) => (
               <Button variant={folder() === f[0] ? "secondary" : "ghost"} size="sm" onClick={() => setFolder(f[0])} style={{ "justify-content": "space-between" }}>
@@ -30,12 +34,12 @@ export default function App03() {
           </div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={34} minSize={20}>
+        <ResizablePanel defaultSize={34} minSize={20} style={{ "min-width": "220px", "scroll-snap-align": "start" }}>
           <div style={pane}>
             <div style={{ padding: "var(--ds-space-3)" }}><Text weight="semibold">{folder()}</Text></div>
             <Separator />
             <For each={mails}>{(m) => (
-              <button type="button" aria-pressed={sel() === m.id ? "true" : "false"} onClick={() => setSel(m.id)}
+              <button type="button" aria-pressed={sel() === m.id ? "true" : "false"} onClick={() => open(m.id)}
                 style={{ display: "grid", gap: "var(--ds-space-1)", width: "100%", "text-align": "left", padding: "var(--ds-space-3)", border: 0, "border-bottom": "1px solid var(--ds-border)", background: sel() === m.id ? "var(--ds-primary-soft)" : "transparent", color: "var(--ds-text)", font: "inherit", cursor: "pointer" }}>
                 <span style={{ display: "flex", "justify-content": "space-between", gap: "var(--ds-space-2)" }}>
                   <span style={{ "font-weight": m.unread ? 700 : 500 }}>{m.from}</span>
@@ -48,11 +52,11 @@ export default function App03() {
           </div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={46} minSize={25}>
-          <div style={{ ...pane, padding: "var(--ds-space-4)", display: "grid", gap: "var(--ds-space-3)", "align-content": "start" }}>
+        <ResizablePanel defaultSize={46} minSize={25} style={{ "min-width": "280px", "scroll-snap-align": "start" }}>
+          <div ref={reader} style={{ ...pane, padding: "var(--ds-space-4)", display: "grid", gap: "var(--ds-space-3)", "align-content": "start" }}>
             <Show when={mail()}>{(m) => (
               <>
-                <div style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-3)" }}>
+                <div style={{ display: "flex", "flex-wrap": "wrap", "align-items": "center", gap: "var(--ds-space-3)" }}>
                   <Avatar name={m().from} />
                   <div style={{ display: "grid" }}><Text weight="semibold">{m().from}</Text><Text size="sm" color="muted">{m().subject}</Text></div>
                   <div style={{ "margin-inline-start": "auto", display: "flex", gap: "var(--ds-space-2)" }}><Button size="sm" variant="secondary">Reply</Button><Button size="sm" variant="ghost">Archive</Button></div>

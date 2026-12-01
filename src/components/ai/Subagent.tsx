@@ -122,7 +122,7 @@ export function Subagent(props: SubagentProps) {
           <Show when={status() === "running"}><Spinner size="sm" color="current" label="Running" /></Show>
           {s().label}
         </Badge>
-        <span class="ds-subagent__meta">
+        <span class="ds-subagent__meta" dir="auto">
           <Show when={count() > 0}>{count()} tool call{count() === 1 ? "" : "s"}</Show>
           <Show when={props.duration !== undefined}>{count() > 0 ? " · " : ""}{props.duration}s</Show>
         </span>

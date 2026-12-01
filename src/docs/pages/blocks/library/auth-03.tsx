@@ -8,8 +8,8 @@ export default function Auth03() {
   const [sent, setSent] = createSignal(false);
   const [email, setEmail] = createSignal("");
   return (
-    <div style={{ display: "grid", "place-items": "center", "min-height": "100%", padding: "var(--ds-space-8)", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
-      <Card title={sent() ? "Check your email" : "Forgot your password?"} style={{ width: "100%", "max-width": "380px" }}>
+    <div style={{ display: "grid", "grid-template-columns": "minmax(0, 1fr)", "place-items": "center", "min-height": "100%", padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "box-sizing": "border-box" }}>
+      <Card title={sent() ? "Check your email" : "Forgot your password?"} style={{ width: "100%", "max-width": "414px", "box-sizing": "border-box" }}>
         <Show when={!sent()} fallback={
           <div style={{ display: "grid", gap: "var(--ds-space-4)" }}>
             <Note tone="success">We sent a reset link to {email() || "your inbox"}. It expires in 30 minutes.</Note>

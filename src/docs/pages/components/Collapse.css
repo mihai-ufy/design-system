@@ -2,5 +2,5 @@
 .col h2 { margin: var(--ds-space-6) 0 var(--ds-space-2); font-size: var(--ds-text-lg); }
 .col__demo { padding: var(--ds-space-4); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); max-width: 560px; }
 .col table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.col th, .col td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.col th, .col td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .col ul { color: var(--ds-text-muted); line-height: 1.7; }

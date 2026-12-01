@@ -3,6 +3,7 @@ import "./ToggleGroup.css";
 import { ToggleGroup as KToggleGroup } from "@kobalte/core/toggle-group";
 import { For, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { RtlLocale } from "./overlayDir";
 
 export interface ToggleGroupItem {
   value: string;
@@ -30,8 +31,9 @@ export interface ToggleGroupProps extends Omit<JSX.HTMLAttributes<HTMLDivElement
 export function ToggleGroup(props: ToggleGroupProps) {
   const rest = omit(props, "items", "type", "value", "defaultValue", "onChange", "variant", "size", "orientation", "disabled", "class");
   const multiple = () => props.type === "multiple";
+  // RtlLocale gives Kobalte an RTL locale so Left/Right arrow keys follow the visual order.
   return (
-    <KToggleGroup
+    <RtlLocale><KToggleGroup
       {...rest}
       multiple={multiple()}
       value={props.value as never}
@@ -51,6 +53,6 @@ export function ToggleGroup(props: ToggleGroupProps) {
           {item.label}
         </KToggleGroup.Item>
       )}</For>
-    </KToggleGroup>
+    </KToggleGroup></RtlLocale>
   );
 }

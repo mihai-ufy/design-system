@@ -15,7 +15,7 @@ const tone = { Paid: "success", Refunded: "neutral", Failed: "danger" } as const
 
 export default function Set06() {
   return (
-    <div style={{ padding: "var(--ds-space-8)", "min-height": "100%", "box-sizing": "border-box", display: "grid", gap: "var(--ds-space-5)", "max-width": "760px", margin: "0 auto", "align-content": "start" }}>
+    <div style={{ padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", "min-height": "100%", "box-sizing": "border-box", display: "grid", gap: "var(--ds-space-5)", "max-width": "760px", margin: "0 auto", "align-content": "start" }}>
       <Card title="Current plan">
         <div style={{ display: "grid", gap: "var(--ds-space-4)" }}>
           <div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", gap: "var(--ds-space-3)", "flex-wrap": "wrap" }}>
@@ -43,7 +43,7 @@ export default function Set06() {
           <TableBody>
             <For each={invoices}>{(r) => (
               <TableRow>
-                <TableCell>{r.id}</TableCell><TableCell>{r.date}</TableCell>
+                <TableCell style={{ "white-space": "nowrap" }}>{r.id}</TableCell><TableCell style={{ "white-space": "nowrap" }}>{r.date}</TableCell>
                 <TableCell><Badge size="sm" tone={tone[r.status as keyof typeof tone]}>{r.status}</Badge></TableCell>
                 <TableCell align="end">{r.amount}</TableCell>
               </TableRow>

@@ -4,5 +4,5 @@
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 .msel__out { color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
 .msel table { width: 100%; border-collapse: collapse; font-size: var(--ds-text-sm); }
-.msel th, .msel td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
+.msel th, .msel td { text-align: start; padding: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .msel ul { color: var(--ds-text-muted); line-height: 1.7; }
