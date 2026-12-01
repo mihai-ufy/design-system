@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Avatar, Button, Card, Field, Select, TextField } from "../../../../index";
+import { Avatar, Button, Card, Field, Icon, Select, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Profile settings", category: "Settings", description: "Account profile form with avatar, name, email and locale.", height: 600 };
@@ -14,7 +14,7 @@ export default function Set01() {
           <div style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-4)", "flex-wrap": "wrap" }}>
             <Avatar name="Maya Okafor" size="xl" />
             <div style={{ display: "flex", gap: "var(--ds-space-2)" }}>
-              <Button type="button" variant="secondary" size="sm">Upload photo</Button>
+              <Button type="button" variant="secondary" size="sm" prefix={<Icon name="upload" size="sm" />}>Upload photo</Button>
               <Button type="button" variant="ghost" size="sm">Remove</Button>
             </div>
           </div>

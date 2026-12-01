@@ -1,5 +1,6 @@
 import { For, Show, createMemo, createSignal, onSettled } from "solid-js";
-import { Badge, CodeBlock, ToggleGroup, Button } from "../../../index";
+import { Badge, CodeBlock, ToggleGroup, Button, Select, ICON_LIBRARIES } from "../../../index";
+import { iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import { BLOCKS, CATEGORIES, type BlockEntry } from "./registry";
 import "./Blocks.css";
 
@@ -82,13 +83,25 @@ export default function BlocksPage() {
         <h1>Blocks</h1>
         <p>Ready-made sections and full pages built only from this design system's components. Preview them at any width, then copy the code.</p>
       </header>
-      <nav class="blocks__filters" aria-label="Block categories">
-        <For each={["All", ...CATEGORIES]}>{(c) => (
-          <button type="button" class="blocks__chip" aria-pressed={category() === c ? "true" : "false"} onClick={() => setCategory(c)}>
-            {c} <span class="blocks__chip-count">{counts().get(c) ?? 0}</span>
-          </button>
-        )}</For>
-      </nav>
+      <div class="blocks__bar">
+        <nav class="blocks__filters" aria-label="Block categories">
+          <For each={["All", ...CATEGORIES]}>{(c) => (
+            <button type="button" class="blocks__chip" aria-pressed={category() === c ? "true" : "false"} onClick={() => setCategory(c)}>
+              {c} <span class="blocks__chip-count">{counts().get(c) ?? 0}</span>
+            </button>
+          )}</For>
+        </nav>
+        {/* Docs-wide preference (shared with Create and the Icons page): every preview redraws with the chosen library. */}
+        <div class="blocks__icons">
+          <Select
+            label="Icons"
+            size="sm"
+            value={iconLibraryId()}
+            onChange={(v) => v && setIconLibrary(v)}
+            options={ICON_LIBRARIES.map((l) => ({ value: l.id, label: l.name }))}
+          />
+        </div>
+      </div>
       <div class="blocks__list">
         <For each={list()}>{(b) => <BlockFrame block={b} />}</For>
       </div>

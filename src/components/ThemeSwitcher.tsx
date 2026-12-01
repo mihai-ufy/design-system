@@ -2,6 +2,7 @@ import { createSignal, omit, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { syncThemeColor } from "../theme/theme";
 import "./ThemeSwitcher.css";
+import { Icon, type IconName } from "../icons";
 
 export type Theme = "light" | "system" | "dark";
 
@@ -11,10 +12,10 @@ export interface ThemeSwitcherProps extends Omit<JSX.HTMLAttributes<HTMLDivEleme
   onChange?: (theme: Theme) => void;
 }
 
-const OPTIONS: { value: Theme; label: string; icon: string }[] = [
-  { value: "light", label: "Light", icon: "☀" },
-  { value: "system", label: "System", icon: "◐" },
-  { value: "dark", label: "Dark", icon: "☾" },
+const OPTIONS: { value: Theme; label: string; icon: IconName }[] = [
+  { value: "light", label: "Light", icon: "sun" },
+  { value: "system", label: "System", icon: "monitor" },
+  { value: "dark", label: "Dark", icon: "moon" },
 ];
 
 /**
@@ -75,7 +76,7 @@ export function ThemeSwitcher(props: ThemeSwitcherProps) {
       {OPTIONS.map((o) => (
         <button type="button" role="radio" data-value={o.value} aria-checked={value() === o.value ? "true" : "false"} aria-label={o.label} title={o.label}
           tabindex={value() === o.value ? 0 : -1} class="ds-theme__option" onClick={() => select(o.value)}>
-          <span aria-hidden="true">{o.icon}</span>
+          <Icon name={o.icon} size="sm" />
         </button>
       ))}
     </div>
@@ -100,11 +101,8 @@ export function ThemeToggle(props: ThemeToggleProps) {
   return (
     <button {...rest} type="button" class={["ds-theme-toggle", props.class]} aria-label={props["aria-label"] ?? label()} title={props.title ?? label()}
       onClick={() => select(isDark() ? "light" : "dark")}>
-      <svg class="ds-theme-toggle__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 3v18M12 9l4.65-4.65M12 14.3l7.37-7.37M12 19.6l8.85-8.85" />
-      </svg>
+      {/* Shows the theme a tap switches to. */}
+      <Icon name={isDark() ? "sun" : "moon"} size={18} class="ds-theme-toggle__icon" />
     </button>
   );
 }

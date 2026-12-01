@@ -2,6 +2,7 @@ import { DropdownMenu } from "@kobalte/core/dropdown-menu";
 import { For, Show } from "solid-js";
 import { useControllable } from "../useControllable";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Badge } from "../Badge";
 import { RtlLocale, useOverlayDir } from "../overlayDir";
 import "./ModelSelector.css";
@@ -51,14 +52,12 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 function Chevron() {
   return (
-    <svg class="ds-model-selector__chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"
-      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+    <Icon name="chevron-down" size="xs" class="ds-model-selector__chevron" />
   );
 }
 function Check() {
   return (
-    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
+    <Icon name="check" size="xs" />
   );
 }
 

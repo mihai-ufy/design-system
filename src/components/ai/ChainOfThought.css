@@ -29,3 +29,4 @@
 /* Reset list-item margins so host prose styles (e.g. `li + li`) don't shift steps or badges. */
 .ds-cot .ds-cot__steps > .ds-cot__step, .ds-cot .ds-cot__results > li { margin: 0; }
 .ds-cot .ds-cot__results { padding: 0; }
+.ds-icon.ds-cot__check { width: 12px; height: 12px; }

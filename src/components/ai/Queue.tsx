@@ -1,5 +1,6 @@
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Collapse } from "../Collapse";
 import { Badge } from "../Badge";
 import { Button } from "../Button";
@@ -27,8 +28,7 @@ export interface QueueProps {
 
 function Check() {
   return (
-    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
+    <Icon name="check" size="xs" class="ds-queue__check-icon" />
   );
 }
 
@@ -59,8 +59,7 @@ export function QueueItem(props: { item: QueueItemData; onToggle?: QueueProps["o
       <Show when={props.onRemove}>
         <Button size="sm" variant="ghost" shape="circle" aria-label={`Remove ${props.item.title}`}
           onClick={() => props.onRemove?.(props.item.id)}>
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+          <Icon name="x" size="xs" />
         </Button>
       </Show>
     </li>

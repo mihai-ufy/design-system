@@ -1,6 +1,7 @@
 import { createSignal, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { href } from "../router";
+import { Icon } from "../../icons";
 import { Button } from "../../components/Button";
 import { Plan, type PlanStep } from "../../components/ai/Plan";
 import { Task, TaskTrigger, TaskContent, TaskItem, TaskItemFile } from "../../components/ai/Task";
@@ -25,7 +26,7 @@ function Tile(props: { name: string; path: string; blurb: string; class?: string
           <p class="home-tile__blurb">{props.blurb}</p>
         </div>
         <a class="home-tile__link" href={href(props.path)} aria-label={`${props.name} docs`}>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
+          <Icon name="arrow-up-right" size="sm" />
         </a>
       </header>
       <div class="home-tile__body">{props.children}</div>

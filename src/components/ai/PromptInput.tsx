@@ -1,5 +1,6 @@
 import { createSignal, For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Button } from "../Button";
 import { Badge } from "../Badge";
 import "./PromptInput.css";
@@ -43,24 +44,18 @@ function formatSize(n: number) {
   return `${(n / 1024 / 1024).toFixed(1)} MB`;
 }
 
-function Svg(props: { fill?: boolean; children: JSX.Element }) {
-  return (
-    <svg viewBox="0 0 16 16" width="16" height="16" fill={props.fill ? "currentColor" : "none"} stroke={props.fill ? "none" : "currentColor"}
-      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{props.children}</svg>
-  );
-}
-
 function PaperclipIcon() {
-  return <Svg><path d="M13 7.5l-5 5a3 3 0 01-4.2-4.2l5.2-5.2a2 2 0 012.8 2.8L6.6 11.1a1 1 0 01-1.4-1.4L10 5" /></Svg>;
+  return <Icon name="paperclip" size="sm" />;
 }
 function SendIcon() {
-  return <Svg><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" /></Svg>;
+  return <Icon name="arrow-up" size="sm" />;
 }
+/** Filled square: a solid stop glyph reads better than an outline on the primary button. */
 function StopIcon() {
-  return <Svg fill><rect x="4" y="4" width="8" height="8" rx="1.5" /></Svg>;
+  return <Icon name="square-filled" size="xs" />;
 }
 function CloseIcon() {
-  return <Svg><path d="M4 4l8 8M12 4l-8 8" /></Svg>;
+  return <Icon name="x" size="xs" />;
 }
 
 /** Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. */

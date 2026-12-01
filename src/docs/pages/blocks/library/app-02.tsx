@@ -1,9 +1,6 @@
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, Button, Card, Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, Text } from "../../../../index";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, Button, Card, Icon, Sidebar, SidebarContent, SidebarGroup, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, Text } from "../../../../index";
 import { For } from "solid-js";
 import type { BlockMeta } from "../registry";
-const Ic = (p: { d: string; s?: number }) => (
-  <svg viewBox="0 0 24 24" width={p.s ?? 16} height={p.s ?? 16} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={p.d} /></svg>
-);
 
 export const meta: BlockMeta = { title: "App shell with breadcrumb header", category: "Application", description: "Sidebar plus a sticky header carrying a trigger, breadcrumb and page actions.", height: 560 };
 
@@ -16,9 +13,9 @@ export default function App02() {
         <SidebarContent>
           <SidebarGroup>
             <SidebarMenu>
-              <SidebarMenuItem><SidebarMenuButton icon={<Ic d="M3 12 12 3l9 9M5 10v10h14V10" />}>Home</SidebarMenuButton></SidebarMenuItem>
-              <SidebarMenuItem><SidebarMenuButton isActive icon={<Ic d="M3 7h18v13H3zM3 7l2-3h6l2 3" />}>Projects</SidebarMenuButton></SidebarMenuItem>
-              <SidebarMenuItem><SidebarMenuButton icon={<Ic d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8" />}>Members</SidebarMenuButton></SidebarMenuItem>
+              <SidebarMenuItem><SidebarMenuButton icon={<Icon name="house" size="sm" />}>Home</SidebarMenuButton></SidebarMenuItem>
+              <SidebarMenuItem><SidebarMenuButton isActive icon={<Icon name="folder" size="sm" />}>Projects</SidebarMenuButton></SidebarMenuItem>
+              <SidebarMenuItem><SidebarMenuButton icon={<Icon name="users" size="sm" />}>Members</SidebarMenuButton></SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroup>
         </SidebarContent>
@@ -35,7 +32,7 @@ export default function App02() {
               <BreadcrumbItem><BreadcrumbPage>Website redesign</BreadcrumbPage></BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
-          <Button size="sm" style={{ "margin-inline-start": "auto" }}>New task</Button>
+          <Button size="sm" prefix={<Icon name="plus" size="sm" />} style={{ "margin-inline-start": "auto" }}>New task</Button>
         </header>
         <div style={{ padding: "var(--ds-space-4)", display: "grid", gap: "var(--ds-space-3)" }}>
           <Text size="lg" weight="semibold">Website redesign</Text>

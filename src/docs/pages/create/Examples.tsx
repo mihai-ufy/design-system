@@ -6,10 +6,24 @@ import {
   Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, ButtonGroup, Calendar, Capacity,
   Choicebox, CodeBlock, Combobox, Description, Entity, Feedback, KeyboardInput, LoadingDots, MultiSelect, Snippet, SplitButton,
   TreeView, InputOtp, ToggleGroup, Separator, Stack, Browser, ShowMore, Drawer, Popover, AlertDialog, NativeSelect, Field, ErrorMessage, Phone, Book,
+  Icon, useIconSet, type IconName,
 } from "../../../index";
 import { AI_EXAMPLES } from "./AiExamples";
 
 export interface Example { title: string; padding: "none" | "md"; render: () => JSX.Element }
+
+const SAMPLE_ICONS: IconName[] = ["house", "search", "bell", "mail", "calendar", "settings", "users", "folder", "file-text", "image", "heart", "star", "bookmark", "chart-line", "credit-card", "shopping-cart", "lock", "globe"];
+
+/** A sheet of glyphs from the active icon library (picked in the Icons group). */
+function IconSheet() {
+  const set = useIconSet();
+  return (
+    <div class="create-stack">
+      <div class="create-icons">{SAMPLE_ICONS.map((n) => <Icon name={n} />)}</div>
+      <Text color="muted" size="sm">Drawn with {set().name}</Text>
+    </div>
+  );
+}
 
 const BASE_EXAMPLES: Example[] = [
   { title: "Create account", padding: "md", render: () => (
@@ -50,6 +64,7 @@ const BASE_EXAMPLES: Example[] = [
     </div>
     </>
   ) },
+  { title: "Icons", padding: "md", render: () => <IconSheet /> },
   { title: "Selection controls", padding: "md", render: () => (
     <>
     <div class="create-stack">
@@ -142,7 +157,7 @@ const BASE_EXAMPLES: Example[] = [
     <div class="create-stack">
       <Skeleton shape="text" width="80%" /><Skeleton shape="text" width="60%" />
       <div class="create-row"><Skeleton shape="circle" width={40} height={40} /><Skeleton shape="rect" width={120} height={40} /></div>
-      <EmptyState title="No projects" description="Create one to get started." action={<Button size="sm">New project</Button>} />
+      <EmptyState icon={<Icon name="folder" size="xl" />} title="No projects" description="Create one to get started." action={<Button size="sm">New project</Button>} />
     </div>
     </>
   ) },
@@ -222,7 +237,7 @@ const BASE_EXAMPLES: Example[] = [
       <div class="create-row"><Avatar name="Grace Hopper" size="lg" /><div><Text as="h2" size="xl">Grace Hopper</Text><Text color="muted" size="sm">Rear Admiral</Text></div></div>
       <div class="create-row"><Badge tone="solid">Pro</Badge><Badge tone="outline">Verified</Badge></div>
       <Textarea label="About" placeholder="A few words…" />
-      <div class="create-row"><Button size="sm">Follow</Button><Button size="sm" variant="secondary">Message</Button></div>
+      <div class="create-row"><Button size="sm" prefix={<Icon name="plus" size="sm" />}>Follow</Button><Button size="sm" variant="secondary" prefix={<Icon name="message-square" size="sm" />}>Message</Button></div>
     </div>
   ) },
   { title: "Meters", padding: "md", render: () => (

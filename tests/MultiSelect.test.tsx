@@ -11,7 +11,7 @@ const opts = [
 ];
 const input = (c: HTMLElement) => c.querySelector<HTMLInputElement>("input[role=combobox]")!;
 const options = () => Array.from(document.querySelectorAll<HTMLElement>("[role=option]"));
-const chips = (c: HTMLElement) => Array.from(c.querySelectorAll(".ds-combobox__chip")).map((x) => x.textContent!.replace("×", ""));
+const chips = (c: HTMLElement) => Array.from(c.querySelectorAll(".ds-combobox__chip")).map((x) => x.textContent!);
 
 describe("MultiSelect", () => {
   it("renders chips for default values and multiselectable listbox", async () => {

@@ -1,6 +1,7 @@
 import "./Accordion.css";
 import { Accordion as KAccordion } from "@kobalte/core/accordion";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../icons";
 
 export interface AccordionProps {
   /** "single" opens one item at a time; "multiple" allows several. */
@@ -61,10 +62,7 @@ export function AccordionTrigger(props: AccordionTriggerProps) {
     <KAccordion.Header class="ds-accordion__header">
       <KAccordion.Trigger class={["ds-accordion__trigger", props.class]}>
         <span class="ds-accordion__title">{props.children}</span>
-        <svg class="ds-accordion__icon" viewBox="0 0 16 16" width="16" height="16" fill="none"
-          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 6l4 4 4-4" />
-        </svg>
+        <Icon name="chevron-down" size="sm" class="ds-accordion__icon" />
       </KAccordion.Trigger>
     </KAccordion.Header>
   );

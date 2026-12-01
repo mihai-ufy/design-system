@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { ROUTES } from "./nav";
 import { href, path } from "./router";
 import { toMarkdown } from "./toMarkdown";
+import { Icon } from "../icons";
 import "./kit/kit.css";
 
 /**
@@ -23,17 +24,16 @@ export function PageShell(props: { title: string; section: string; description?:
   const copy = async () => {
     try { await navigator.clipboard.writeText(md() ?? ""); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
   };
-  const arrow = (d: string) => (
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>
-  );
+  // docs.css mirrors these svgs in RTL, so "previous" keeps pointing toward the start edge.
+  const arrow = (dir: "prev" | "next") => <Icon name={dir === "prev" ? "chevron-left" : "chevron-right"} size="xs" />;
   const pager = (dir: "prev" | "next") => {
     const item = () => (dir === "prev" ? prev() : next());
     const label = dir === "prev" ? "Previous page" : "Next page";
     return (
-      <Show when={item()} fallback={<span class="docs-page__nav-btn" aria-disabled="true" aria-label={label}>{arrow(dir === "prev" ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5")}</span>}>
+      <Show when={item()} fallback={<span class="docs-page__nav-btn" aria-disabled="true" aria-label={label}>{arrow(dir)}</span>}>
         {(it) => (
           <a class="docs-page__nav-btn" href={href(it().path)} aria-label={`${label}: ${it().title}`} title={it().title}>
-            {arrow(dir === "prev" ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5")}
+            {arrow(dir)}
           </a>
         )}
       </Show>

@@ -24,3 +24,5 @@
 @keyframes ds-task-down { from { height: 0; } to { height: var(--kb-collapsible-content-height); } }
 @keyframes ds-task-up { from { height: var(--kb-collapsible-content-height); } to { height: 0; } }
 @media (prefers-reduced-motion: reduce) { .ds-task__content, .ds-task__chevron { animation: none !important; transition: none; } }
+.ds-icon.ds-task__file-icon { width: 12px; height: 12px; }
+.ds-icon.ds-task__pending { width: 12px; height: 12px; margin: 2px; }

@@ -1,10 +1,12 @@
 import { Errored, For, Loading, Show, createMemo, createSignal, lazy } from "solid-js";
 import { Dynamic } from "@solidjs/web";
-import { NAV, ROUTES, TOP_NAV, CREATE_PATH, BLOCKS_PATH } from "./nav";
+import { NAV, ROUTES, TOP_NAV, CREATE_PATH, BLOCKS_PATH, ICONS_PATH } from "./nav";
 import { href, path } from "./router";
 import { ThemeSwitcher, ThemeToggle } from "../components/ThemeSwitcher";
 import { CommandMenu } from "../components/CommandMenu";
 import { PageLoading } from "./PageLoading";
+import { Icon, IconProvider } from "../icons";
+import { iconSet } from "./iconLibrary";
 import "./docs.css";
 
 // The homepage carries the live AI Elements demo; load it on its own so docs pages stay light.
@@ -12,7 +14,7 @@ const Home = lazy(() => import("./home/Home").then((m) => ({ default: m.Home }))
 
 export function App() {
   const current = createMemo(() => ROUTES.find((r) => r.path === path()));
-  const wide = () => path() === "/" || path() === CREATE_PATH || path() === BLOCKS_PATH;
+  const wide = () => path() === "/" || path() === CREATE_PATH || path() === BLOCKS_PATH || path() === ICONS_PATH;
   // ThemeSwitcher applies data-theme before onChange; persist the resolved value.
   const persistTheme = () => {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
@@ -77,6 +79,7 @@ export function App() {
     </For>
   );
   return (
+    <IconProvider set={iconSet()}>
     <div class={wide() ? "docs docs--wide" : "docs"}>
       <header class="docs-header">
         <button type="button" class="docs-header__menu" ref={menuButton} aria-label={menuOpen() ? "Close menu" : "Open menu"}
@@ -100,7 +103,7 @@ export function App() {
         <nav id="docs-menu" class="docs-menu" aria-label="Documentation menu" ref={menuPanel}
           onClick={(e) => { if ((e.target as HTMLElement).closest("a")) setMenu(false); }}>
           <button type="button" class="docs-menu__search" onClick={openSearch}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
+            <Icon name="search" size="sm" />
             Search documentation
           </button>
           <div class="docs-menu__group">
@@ -141,5 +144,6 @@ export function App() {
         </Show>
       </main>
     </div>
+    </IconProvider>
   );
 }

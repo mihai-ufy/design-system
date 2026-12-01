@@ -36,7 +36,7 @@ describe("Select", () => {
     await user.click(trigger(container)); await settle();
     expect(trigger(container).getAttribute("aria-expanded")).toBe("true");
     expect(document.querySelector("[role=listbox]")).toBeTruthy();
-    expect(options().map((o) => o.textContent!.replace("✓", ""))).toEqual(["Alpha", "Beta", "Gamma"]);
+    expect(options().map((o) => o.textContent!)).toEqual(["Alpha", "Beta", "Gamma"]);
     expect(options()[2].getAttribute("aria-disabled")).toBe("true");
   });
   it("selecting fires onChange with value, closes and updates display", async () => {

@@ -12,6 +12,7 @@ import { KeyboardInput } from "../../components/KeyboardInput";
 import { Terminal } from "../../components/ai/Terminal";
 import { Playground } from "./Playground";
 import { Gallery } from "./Gallery";
+import { Icon } from "../../icons";
 import "./Home.css";
 
 const section = (id: string) => NAV.find((s) => s.id === id)!;
@@ -31,7 +32,7 @@ const CLI = [
 ].join("\n");
 
 const Arrow = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="home-arrow"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+  <Icon name="arrow-right" size="sm" class="home-arrow" />
 );
 
 export function Home(props: { onSearch?: () => void }) {

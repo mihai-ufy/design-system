@@ -1,6 +1,7 @@
 import { Popover as KPopover } from "@kobalte/core/popover";
 import type { JSX } from "@solidjs/web";
 import "./Popover.css";
+import { Icon } from "../icons";
 import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export interface PopoverProps {
@@ -30,7 +31,7 @@ export function Popover(props: PopoverProps) {
           {props.arrow && <KPopover.Arrow class="ds-popover__arrow" />}
           {props.title && <KPopover.Title class="ds-popover__title">{props.title}</KPopover.Title>}
           <div class="ds-popover__body">{props.children}</div>
-          <KPopover.CloseButton class="ds-popover__close" aria-label="Close">×</KPopover.CloseButton>
+          <KPopover.CloseButton class="ds-popover__close" aria-label="Close"><Icon name="x" size="sm" /></KPopover.CloseButton>
         </KPopover.Content>
       </KPopover.Portal>
     </KPopover></RtlLocale>

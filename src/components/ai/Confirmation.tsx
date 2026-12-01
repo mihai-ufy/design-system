@@ -1,5 +1,6 @@
 import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Button, type ButtonProps } from "../Button";
 import "./Confirmation.css";
 
@@ -37,8 +38,7 @@ export function ConfirmationAccepted(props: JSX.HTMLAttributes<HTMLDivElement>) 
   const rest = omit(props, "class", "children");
   return (
     <div {...rest} role="status" class={["ds-confirmation__body", "ds-confirmation__accepted", props.class]}>
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg>
+      <Icon name="check" size="xs" />
       <span>{props.children}</span>
     </div>
   );
@@ -49,8 +49,7 @@ export function ConfirmationRejected(props: JSX.HTMLAttributes<HTMLDivElement>) 
   const rest = omit(props, "class", "children");
   return (
     <div {...rest} role="status" class={["ds-confirmation__body", "ds-confirmation__rejected", props.class]}>
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75"
-        stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+      <Icon name="x" size="xs" />
       <span>{props.children}</span>
     </div>
   );

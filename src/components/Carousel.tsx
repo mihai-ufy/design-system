@@ -1,6 +1,7 @@
 import "./Carousel.css";
 import { createContext, useContext, createSignal, omit, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../icons";
 
 type Orientation = "horizontal" | "vertical";
 
@@ -223,7 +224,7 @@ function CarouselButton(props: CarouselButtonProps & { side: "prev" | "next" }) 
   // aria-disabled rather than disabled at the ends: a focused button keeps focus when it runs out of
   // slides (a disabled one would drop focus to <body> mid key-mash).
   const atEnd = () => !(prev ? c.canPrev() : c.canNext());
-  const icon = () => c.orientation() === "vertical" ? (prev ? "M4 10l4-4 4 4" : "M4 6l4 4 4-4") : prev ? "M10 4L6 8l4 4" : "M6 4l4 4-4 4";
+  const icon = () => c.orientation() === "vertical" ? (prev ? "chevron-up" : "chevron-down") : prev ? "chevron-left" : "chevron-right";
   return (
     <button
       type="button"
@@ -236,7 +237,7 @@ function CarouselButton(props: CarouselButtonProps & { side: "prev" | "next" }) 
         if (!e.defaultPrevented && !atEnd()) prev ? c.scrollPrev() : c.scrollNext();
       }}
     >
-      {props.children ?? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={icon()} /></svg>}
+      {props.children ?? <Icon name={icon()} size="sm" />}
     </button>
   );
 }

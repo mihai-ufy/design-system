@@ -3,6 +3,7 @@ import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Menu.css";
 import "./Menubar.css";
+import { Icon } from "../icons";
 import { RtlLocale, useOverlayDir } from "./overlayDir";
 
 const cx = (base: string, extra?: string) => (extra ? `${base} ${extra}` : base);
@@ -69,9 +70,8 @@ export function MenubarItem(props: MenubarItemProps) {
   );
 }
 
-const Check = () => (
-  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>
-);
+const Check = () => <Icon name="check" size="xs" />;
+/** Radio indicator: a filled dot, not a semantic icon, so it stays drawn here. */
 const Dot = () => <svg viewBox="0 0 16 16" width="8" height="8" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6" /></svg>;
 
 export interface MenubarCheckboxItemProps extends ClassChildren {
@@ -142,7 +142,7 @@ export function MenubarSubTrigger(props: ClassChildren & { inset?: boolean }) {
   return (
     <KMenubar.SubTrigger {...rest} class={cx(`ds-menu__item ds-menubar__sub-trigger${props.inset ? " ds-menubar__item--inset" : ""}`, props.class)}>
       <span class="ds-menu__label">{props.children}</span>
-      <svg class="ds-menubar__chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+      <Icon name="chevron-right" size="xs" class="ds-menubar__chevron" />
     </KMenubar.SubTrigger>
   );
 }

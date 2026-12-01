@@ -21,7 +21,7 @@
 .ds-toast__description { margin: 0; color: var(--ds-text-secondary); line-height: 1.5; }
 .ds-toast__action { align-self: center; flex: none; }
 .ds-toast__close { flex: none; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
-  padding: 0; color: var(--ds-text-secondary); background: transparent; border: 0; border-radius: var(--ds-radius-sm); cursor: pointer; font-size: var(--ds-text-md); line-height: 1; }
+  padding: 0; color: var(--ds-text-secondary); background: transparent; border: 0; border-radius: var(--ds-radius-sm); cursor: pointer; }
 .ds-toast__close:hover { color: var(--ds-text); background: var(--ds-bg-alt); }
 .ds-toast__close:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); }
 
