@@ -37,7 +37,7 @@ export function ThemeSwitcher(props: ThemeSwitcherProps) {
     ((e.currentTarget as HTMLElement).querySelector(`[data-value="${next}"]`) as HTMLElement).focus();
   };
   return (
-    <div {...rest} role="radiogroup" aria-label={props["aria-label"] ?? "Theme"} class={`ds-theme ${props.class ?? ""}`} onKeyDown={onKeyDown}>
+    <div {...rest} role="radiogroup" aria-label={props["aria-label"] ?? "Theme"} class={["ds-theme", props.class]} onKeyDown={onKeyDown}>
       {OPTIONS.map((o) => (
         <button type="button" role="radio" data-value={o.value} aria-checked={value() === o.value ? "true" : "false"} aria-label={o.label} title={o.label}
           tabindex={value() === o.value ? 0 : -1} class="ds-theme__option" onClick={() => select(o.value)}>

@@ -52,7 +52,7 @@ function ToastView(props: ToastViewProps) {
 export function Toaster(props: { class?: string }) {
   const dir = useOverlayDir();
   return (
-    <KToast.Region class={`ds-toast-region ${props.class ?? ""}`} limit={5} dir={dir()} swipeDirection={dir() === "rtl" ? "left" : "right"}>
+    <KToast.Region class={["ds-toast-region", props.class]} limit={5} dir={dir()} swipeDirection={dir() === "rtl" ? "left" : "right"}>
       <KToast.List class="ds-toast-list" />
     </KToast.Region>
   );

@@ -107,3 +107,14 @@ describe("Textarea", () => {
     expect(ta(container).style.height).toBe("");
   });
 });
+
+describe("Textarea onInput passthrough", () => {
+  it("calls a user-supplied onInput", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <Textarea label="x" onInput={fn} />);
+    await user.type(ta(container), "ab");
+    await settle();
+    expect(fn).toHaveBeenCalledTimes(2);
+    expect(ta(container).value).toBe("ab");
+  });
+});

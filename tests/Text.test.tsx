@@ -57,3 +57,12 @@ describe("Text", () => {
     expect(d.className).not.toContain("undefined");
   });
 });
+
+describe("Text class", () => {
+  it("has no stray whitespace or 'undefined'", () => {
+    const { container } = mount(() => <Text>hi</Text>);
+    const c = container.firstElementChild!.getAttribute("class")!;
+    expect(c).toBe(c.trim());
+    expect(c).not.toContain("undefined");
+  });
+});
