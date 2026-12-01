@@ -27,12 +27,12 @@ export default function CommandMenuPage() {
   return (
     <PageShell title="Command menu" section="Components">
       <div class="cmd">
-        <p>CommandMenu is a searchable palette for jumping to pages and running actions from the keyboard. Press Cmd/Ctrl+K anywhere on this page, or use the button.</p>
+        <p>CommandMenu is a searchable palette for jumping to pages and running actions from the keyboard. Press Cmd/Ctrl+K anywhere in these docs to search pages, or use the button to try this example.</p>
         <h2>Example</h2>
         <div class="cmd__row">
           <Button variant="secondary" onClick={() => setOpen(true)}>Open command menu</Button>
           <span>Last run: {last()}</span>
-          <CommandMenu open={open()} onOpenChange={setOpen} items={items} />
+          <CommandMenu open={open()} onOpenChange={setOpen} items={items} hotkey={false} />
         </div>
         <h2>Props</h2>
         <table>
