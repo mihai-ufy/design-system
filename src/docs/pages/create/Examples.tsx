@@ -3,6 +3,9 @@ import {
   Button, Badge, Switch, Checkbox, Radio, TextField, Textarea, Select, Slider, Tabs, Progress, Gauge, Note,
   Avatar, AvatarGroup, Tooltip, Modal, Pagination, StatusDot, Spinner, Skeleton, Toggle, Menu, Table, TableHead,
   TableBody, TableRow, TableCell, TableHeaderCell, Collapse, toast, EmptyState, Text,
+  Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, ButtonGroup, Calendar, Capacity,
+  Choicebox, CodeBlock, Combobox, Description, Entity, Feedback, KeyboardInput, LoadingDots, MultiSelect, Snippet, SplitButton,
+  TreeView, InputOtp, ToggleGroup, Separator, Stack, Browser, ShowMore, Drawer, Popover, AlertDialog, NativeSelect, Field, ErrorMessage, Phone, Book,
 } from "../../../index";
 
 export interface Example { title: string; padding: "none" | "md"; render: () => JSX.Element }
@@ -239,6 +242,100 @@ export const EXAMPLES: Example[] = [
       <div class="create-row"><Skeleton shape="circle" width={40} height={40} /><div style={{ flex: 1 }}><Skeleton shape="text" width="70%" /><Skeleton shape="text" width="40%" /></div></div>
       <Skeleton shape="rect" width="100%" height={80} />
       <Skeleton shape="text" width="90%" />
+    </div>
+  ) },
+  { title: "Breadcrumbs & shortcuts", padding: "md", render: () => (
+    <div class="create-stack">
+      <Breadcrumb><BreadcrumbList>
+        <BreadcrumbItem><BreadcrumbLink href="#">Home</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbLink href="#">Projects</BreadcrumbLink></BreadcrumbItem><BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbPage>Design system</BreadcrumbPage></BreadcrumbItem>
+      </BreadcrumbList></Breadcrumb>
+      <Separator />
+      <div class="create-row"><Text size="sm">Command menu</Text><KeyboardInput keys={["⌘", "K"]} /></div>
+      <div class="create-row"><Text size="sm">Save</Text><KeyboardInput keys={["Ctrl", "S"]} /></div>
+      <ButtonGroup label="Alignment"><Button variant="secondary">Left</Button><Button variant="secondary">Center</Button><Button variant="secondary">Right</Button></ButtonGroup>
+      <SplitButton items={[{ label: "Save as draft" }, { label: "Schedule" }]}>Publish</SplitButton>
+    </div>
+  ) },
+  { title: "Calendar", padding: "md", render: () => (
+    <div class="create-stack"><Calendar defaultValue={new Date()} /></div>
+  ) },
+  { title: "Choose a plan", padding: "md", render: () => (
+    <div class="create-stack">
+      <Choicebox label="Plan" defaultValue={["pro"]} options={[
+        { value: "free", label: "Free", description: "For side projects" },
+        { value: "pro", label: "Pro", description: "$24 / month" },
+        { value: "team", label: "Team", description: "$99 / month" },
+      ]} />
+      <Capacity value={7} max={10} label="Seats used" />
+    </div>
+  ) },
+  { title: "Developer", padding: "md", render: () => (
+    <div class="create-stack">
+      <Snippet text="npm install design-system" />
+      <CodeBlock filename="theme.ts" language="ts" code={"export const theme = {\n  base: \"zinc\",\n  radius: 8,\n};"} />
+      <Collapse title="More"><Text size="sm">Tokens are applied as CSS variables.</Text></Collapse>
+    </div>
+  ) },
+  { title: "Assign work", padding: "md", render: () => (
+    <div class="create-stack">
+      <Combobox label="Assignee" placeholder="Search people" options={[{ value: "ada", label: "Ada Lovelace" }, { value: "grace", label: "Grace Hopper" }, { value: "alan", label: "Alan Turing" }]} />
+      <MultiSelect label="Labels" placeholder="Add labels" defaultValue={["bug"]} options={[{ value: "bug", label: "Bug" }, { value: "feat", label: "Feature" }, { value: "docs", label: "Docs" }]} />
+      <NativeSelect aria-label="Priority"><option>Low</option><option>Medium</option><option>High</option></NativeSelect>
+      <ToggleGroup aria-label="View" type="single" defaultValue="list" items={[{ value: "list", label: "List" }, { value: "board", label: "Board" }, { value: "cal", label: "Calendar" }]} />
+    </div>
+  ) },
+  { title: "Entities", padding: "md", render: () => (
+    <div class="create-stack">
+      <Entity title="Acme Inc." subtitle="acme.com" action={<Badge tone="success">Active</Badge>} />
+      <Entity title="Globex" subtitle="globex.io" action={<Badge tone="warning">Trial</Badge>} />
+      <Description title="Billing email" hint="Receipts are sent here.">billing@acme.com</Description>
+      <Stack direction="row" gap={2}><StatusDot tone="success" label="Up" /><Text size="sm">All systems operational</Text><LoadingDots /></Stack>
+    </div>
+  ) },
+  { title: "File explorer", padding: "md", render: () => (
+    <TreeView label="Files" defaultExpanded={["src"]} nodes={[
+      { id: "src", label: "src", children: [
+        { id: "components", label: "components", children: [{ id: "btn", label: "Button.tsx" }, { id: "card", label: "Card.tsx" }] },
+        { id: "index", label: "index.ts" },
+      ] },
+      { id: "pkg", label: "package.json" },
+    ]} />
+  ) },
+  { title: "Verify code", padding: "md", render: () => (
+    <div class="create-stack">
+      <InputOtp label="Verification code" length={6} />
+      <Field label="Username" description="Public handle." error="Already taken.">{(c) => <input {...c} class="create-native" />}</Field>
+      <ErrorMessage>Something went wrong.</ErrorMessage>
+    </div>
+  ) },
+  { title: "Feedback form", padding: "md", render: () => (
+    <div class="create-stack">
+      <Feedback label="How was your experience?" onSubmit={() => toast.success("Thanks!")} />
+    </div>
+  ) },
+  { title: "Overlays II", padding: "md", render: () => (
+    <div class="create-row">
+      <Drawer trigger={<Button variant="secondary">Open drawer</Button>} title="Filters" description="Refine results.">
+        <Text>Drawer content.</Text>
+      </Drawer>
+      <Popover trigger={<Button variant="secondary">Popover</Button>} title="Details"><Text size="sm">Popover content.</Text></Popover>
+      <AlertDialog trigger={<Button variant="danger">Delete</Button>} title="Delete project?" description="This cannot be undone." />
+    </div>
+  ) },
+  { title: "Long content", padding: "md", render: () => (
+    <div class="create-stack">
+      <ShowMore collapsedHeight={48}>
+        <Text size="sm">Design tokens define color, type, spacing and radius. Components consume them through CSS variables, so every theme change on this page propagates instantly to each frame on the canvas. Pick a preset or tune values in the panel.</Text>
+      </ShowMore>
+      <Browser url="example.com"><Text size="sm">Browser frame content</Text></Browser>
+    </div>
+  ) },
+  { title: "Device & book", padding: "md", render: () => (
+    <div class="create-row">
+      <Phone width={140}><Text size="sm">Hello</Text></Phone>
+      <Book title="Design Systems" subtitle="Handbook" width={120} />
     </div>
   ) },
 ];

@@ -115,21 +115,22 @@ export default function CreatePage() {
   return (
     <div class="create">
       <aside class="create-panel" aria-label="Theme customizer">
-        <h1 class="create-panel__title">Create</h1>
-        <p class="create-panel__lead">Pick a look. Every example on the canvas updates live.</p>
+        <header class="create-panel__head">
+          <h1 class="create-panel__title">Create</h1>
+          <p class="create-panel__lead">Pick a look. Every example on the canvas updates live.</p>
+        </header>
+        <div class="create-panel__body">
 
         <section class="create-group">
-          <h2>Presets</h2>
-          <div class="create-actions">
-            <Button size="sm" onClick={() => update(randomTheme())}>🎲 Random</Button>
-          </div>
+          <h2 class="create-group__title">Presets</h2>
           <div class="create-chips">
             <For each={PRESETS}>{(p) => <button type="button" class="create-chip" onClick={() => update(p.theme)}>{p.name}</button>}</For>
+            <button type="button" class="create-chip create-chip--random" onClick={() => update(randomTheme())}><span aria-hidden="true">🎲 </span>Random</button>
           </div>
         </section>
 
         <section class="create-group">
-          <h2>Base color</h2>
+          <h2 class="create-group__title">Base color</h2>
           <div class="create-chips">
             <For each={BASES}>{(b) => (
               <button type="button" class="create-chip" aria-pressed={theme().base === b.name ? "true" : "false"} onClick={() => update({ base: b.name })}>{b.name}</button>
@@ -138,7 +139,7 @@ export default function CreatePage() {
         </section>
 
         <section class="create-group">
-          <h2>Accent</h2>
+          <h2 class="create-group__title">Accent</h2>
           <div class="create-swatches">
             <For each={ACCENTS}>{(a) => (
               <button type="button" class="create-swatch" title={a.name} aria-label={a.name} aria-pressed={theme().accent === a.value ? "true" : "false"}
@@ -151,31 +152,34 @@ export default function CreatePage() {
         </section>
 
         <section class="create-group">
-          <h2>Radius</h2>
+          <h2 class="create-group__title">Radius</h2>
           <Slider label="Corner radius" showValue min={0} max={20} step={1} value={theme().radius} format={(v) => `${v}px`} onChange={(v) => update({ radius: v })} />
         </section>
 
         <section class="create-group">
-          <h2>Shadow</h2>
+          <h2 class="create-group__title">Shadow</h2>
           <Slider label="Elevation" showValue min={0} max={2} step={0.2} value={theme().shadow} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => update({ shadow: v })} />
         </section>
 
         <section class="create-group">
-          <h2>Font</h2>
+          <h2 class="create-group__title">Font</h2>
           {/* Option values are names, not CSS stacks: Kobalte puts values into a CSS attribute selector, and the quotes in a font stack break it. */}
           <Select label="Font family" value={FONTS.find((f) => f.value === theme().font)?.name} options={FONTS.map((f) => ({ value: f.name, label: f.name }))}
             onChange={(v) => { const f = FONTS.find((x) => x.name === v); if (f) update({ font: f.value }); }} />
         </section>
 
         <section class="create-group">
-          <h2>Export</h2>
-          <div class="create-actions">
-            <Button size="sm" onClick={copy}>{copied() ? "Copied" : "Copy CSS"}</Button>
-            <Button size="sm" variant="ghost" onClick={() => update(DEFAULT_THEME)}>Reset</Button>
-          </div>
-          <pre class="create-css"><code>{css()}</code></pre>
+          <h2 class="create-group__title">Export</h2>
+          <pre class="create-css" tabindex="0" aria-label="Generated CSS"><code>{css()}</code></pre>
           <p class="create-hint">Paste into a stylesheet loaded after the library CSS.</p>
         </section>
+        </div>
+
+        <footer class="create-panel__foot">
+          <Button size="sm" onClick={copy}>{copied() ? "Copied" : "Copy CSS"}</Button>
+          <Button size="sm" variant="ghost" onClick={() => update(DEFAULT_THEME)}>Reset</Button>
+          <span class="create-sr" role="status" aria-live="polite">{copied() ? "CSS copied to clipboard" : ""}</span>
+        </footer>
       </aside>
 
 
