@@ -1,7 +1,21 @@
 .car__demo { padding-block: var(--ds-space-6); }
 .car__wrap { box-sizing: border-box; width: 100%; max-width: 480px; padding-inline: 56px; }
-.car__wrap--v { max-width: 240px; }
+.car__wrap--v { max-width: 200px; padding: 40px 0; }
+.car__wrap--v .ds-carousel { --ds-carousel-control-offset: -40px; }
+/* The wrap's side padding is a gutter for the arrows, so they never sit on top of slide content. */
+.car__wrap .ds-carousel--horizontal { --ds-carousel-control-offset: -44px; }
 .car__wrap--v .ds-carousel__viewport { height: 160px; }
 .car__slide { display: flex; align-items: center; justify-content: center; height: 140px; margin-inline: var(--ds-space-2);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-bg-alt); color: var(--ds-text); font-size: var(--ds-text-lg); }
 .car__wrap--v .car__slide { margin: 0 0 var(--ds-space-2); height: 150px; }
+.car__wrap--cards { max-width: 720px; }
+.car__cell { flex-basis: 50%; box-sizing: border-box; padding-inline: var(--ds-space-2); }
+.car__card { display: flex; flex-direction: column; gap: var(--ds-space-4); height: 100%; box-sizing: border-box; }
+.car__card .ds-card__title { margin: 0; }
+.car__card .ds-card__footer { margin-top: auto; }
+.car__people { display: flex; gap: var(--ds-space-1); }
+@media (max-width: 640px) {
+  .car__cell { flex-basis: 100%; }
+  .car__wrap:not(.car__wrap--v) { padding-inline: 36px; }
+  .car__wrap .ds-carousel--horizontal { --ds-carousel-control-offset: -36px; }
+}

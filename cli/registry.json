@@ -3694,7 +3694,7 @@
       "name": "Carousel",
       "status": "available",
       "category": "data-display",
-      "description": "Scroll-snap carousel with previous/next buttons, arrow-key navigation and horizontal or vertical orientation.",
+      "description": "Scroll-snap carousel with previous/next buttons (rapid clicks add up), arrow/Home/End keys that leave slide controls alone, a \"Slide n of m\" live region and horizontal or vertical orientation.",
       "useWhen": [
         "browse a series of cards or images one at a time",
         "image gallery or featured content slider"
