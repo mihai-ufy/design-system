@@ -1,6 +1,7 @@
 import { Dialog } from "@kobalte/core/dialog";
 import type { JSX } from "@solidjs/web";
 import "./Modal.css";
+import { Icon } from "../icons";
 import { RtlLocale, useOverlayDir } from "./overlayDir";
 
 export interface ModalProps {
@@ -37,7 +38,7 @@ export function Modal(props: ModalProps) {
             {props.children && <div class="ds-modal__body">{props.children}</div>}
             {props.actions && <div class="ds-modal__actions">{props.actions}</div>}
             {props.showClose !== false && (
-              <Dialog.CloseButton class="ds-modal__close" aria-label="Close">×</Dialog.CloseButton>
+              <Dialog.CloseButton class="ds-modal__close" aria-label="Close"><Icon name="x" size="sm" /></Dialog.CloseButton>
             )}
           </Dialog.Content>
         </div>

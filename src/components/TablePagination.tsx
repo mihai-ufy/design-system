@@ -3,6 +3,7 @@ import { createUniqueId, For, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { NativeSelect } from "./NativeSelect";
 import { useControllable } from "./useControllable";
+import { Icon, type IconName } from "../icons";
 
 export interface TablePaginationProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Total number of rows across all pages. */
@@ -24,14 +25,8 @@ export interface TablePaginationProps extends Omit<JSX.HTMLAttributes<HTMLDivEle
 
 const DEFAULT_SIZES = [10, 20, 30, 40, 50];
 
-/** SVG chevrons (not glyphs: those are bidi-mirrored, so a CSS flip would double-mirror them). */
-const Icon = (p: { d: string }) => (
-  <svg class="ds-table-pagination__icon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d={p.d} /></svg>
-);
-const FIRST = "M11.5 4 7.5 8l4 4M5 4v8";
-const PREV = "M10 4 6 8l4 4";
-const NEXT = "M6 4l4 4-4 4";
-const LAST = "M4.5 4l4 4-4 4M11 4v8";
+/** Icon chevrons (not glyphs: those are bidi-mirrored, so the CSS RTL flip would double-mirror them). */
+const NavIcon = (p: { name: IconName }) => <Icon name={p.name} size="sm" class="ds-table-pagination__icon" />;
 
 /** Table footer pagination: rows-per-page select, "Page X of Y" and first/previous/next/last buttons. */
 export function TablePagination(props: TablePaginationProps) {
@@ -71,10 +66,10 @@ export function TablePagination(props: TablePaginationProps) {
         </Show>
         <span class="ds-table-pagination__status">Page {page()} of {pages()}</span>
         <nav class="ds-table-pagination__nav" aria-label="Pagination">
-          <button type="button" class="ds-table-pagination__btn ds-table-pagination__btn--edge" aria-label="First page" disabled={page() <= 1} onClick={() => go(1)}><Icon d={FIRST} /></button>
-          <button type="button" class="ds-table-pagination__btn" aria-label="Previous page" disabled={page() <= 1} onClick={() => go(page() - 1)}><Icon d={PREV} /></button>
-          <button type="button" class="ds-table-pagination__btn" aria-label="Next page" disabled={page() >= pages()} onClick={() => go(page() + 1)}><Icon d={NEXT} /></button>
-          <button type="button" class="ds-table-pagination__btn ds-table-pagination__btn--edge" aria-label="Last page" disabled={page() >= pages()} onClick={() => go(pages())}><Icon d={LAST} /></button>
+          <button type="button" class="ds-table-pagination__btn ds-table-pagination__btn--edge" aria-label="First page" disabled={page() <= 1} onClick={() => go(1)}><NavIcon name="chevrons-left" /></button>
+          <button type="button" class="ds-table-pagination__btn" aria-label="Previous page" disabled={page() <= 1} onClick={() => go(page() - 1)}><NavIcon name="chevron-left" /></button>
+          <button type="button" class="ds-table-pagination__btn" aria-label="Next page" disabled={page() >= pages()} onClick={() => go(page() + 1)}><NavIcon name="chevron-right" /></button>
+          <button type="button" class="ds-table-pagination__btn ds-table-pagination__btn--edge" aria-label="Last page" disabled={page() >= pages()} onClick={() => go(pages())}><NavIcon name="chevrons-right" /></button>
         </nav>
       </div>
     </div>

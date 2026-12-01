@@ -1,6 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Marker, MarkerIcon, MarkerContent } from "../../../components/ai/Marker";
+import { Icon } from "../../../icons";
 
 const markerProps: PropRow[] = [
   ["variant", '"default" | "border" | "separator"', '"default"', "Inline note, note with bottom rule, or centred label between rules."],
@@ -17,9 +18,7 @@ const contentProps: PropRow[] = [
   ["children", "JSX.Element", "-", "The marker text."],
 ];
 
-const Dot = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5" /><path d="M8 5.5V8l1.5 1.5" /></svg>
-);
+const Dot = () => <Icon name="clock" size="xs" />;
 
 export default function MarkerPage() {
   return (

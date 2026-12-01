@@ -1,6 +1,6 @@
 import { For, createSignal } from "solid-js";
 import type { Example } from "./Examples";
-import { Button } from "../../../index";
+import { Button, Icon } from "../../../index";
 import { Chat, ChatMessage, ChatInput } from "../../../components/ai/Chat";
 import { Message, MessageContent, MessageActions, MessageAction, MessageBranch } from "../../../components/ai/Message";
 import { PromptInput } from "../../../components/ai/PromptInput";
@@ -23,13 +23,6 @@ import { AiContext, AiContextContent } from "../../../components/ai/AiContext";
 import { Subagent } from "../../../components/ai/Subagent";
 import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "../../../components/ai/Checkpoint";
 import { Trace, TraceLine, TraceIcon, TraceTitle, TraceDescription, TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent } from "../../../components/ai/Trace";
-
-const Svg = (p: { d: string }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d={p.d} /></svg>
-);
-const icon = (d: string) => (
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>
-);
 
 const models: ModelOption[] = [
   { id: "opus", name: "Opus", provider: "Anthropic", description: "Most capable", context: "1M", efforts: ["low", "medium", "high"] },
@@ -100,8 +93,8 @@ function MessageDemo() {
         <MessageContent>{versions[idx()]}</MessageContent>
         <MessageActions>
           <MessageBranch count={versions.length} index={idx()} onIndexChange={setIdx} />
-          <MessageAction label="Copy">{icon("M5 5V2.5h8.5V11H11M2.5 5h8.5v8.5H2.5z")}</MessageAction>
-          <MessageAction label="Regenerate" onClick={() => setIdx((idx() + 1) % versions.length)}>{icon("M13.5 8A5.5 5.5 0 1 1 11.9 4.1M13.5 2v3h-3")}</MessageAction>
+          <MessageAction label="Copy"><Icon name="copy" size="xs" /></MessageAction>
+          <MessageAction label="Regenerate" onClick={() => setIdx((idx() + 1) % versions.length)}><Icon name="refresh-cw" size="xs" /></MessageAction>
         </MessageActions>
       </Message>
     </>
@@ -215,14 +208,14 @@ export const AI_EXAMPLES: Example[] = [
   ) },
   { title: "AI · Trace", padding: "md", render: () => (
     <Trace>
-      <TraceLine><TraceIcon><Svg d="M7 12A5 5 0 107 2a5 5 0 000 10zM14 14l-3.5-3.5" /></TraceIcon><TraceTitle>Searched for session refresh</TraceTitle><TraceDescription>12 results</TraceDescription></TraceLine>
+      <TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Searched for session refresh</TraceTitle><TraceDescription>12 results</TraceDescription></TraceLine>
       <TraceCollapsible defaultOpen>
         <TraceCollapsibleTrigger>
-          <TraceLine><TraceIcon><Svg d="M2.5 4.5l4 3.5-4 3.5M8 12h5.5" /></TraceIcon><TraceTitle>Ran pnpm test</TraceTitle><TraceDescription>3.5s</TraceDescription></TraceLine>
+          <TraceLine><TraceIcon><Icon name="terminal" size="xs" /></TraceIcon><TraceTitle>Ran pnpm test</TraceTitle><TraceDescription>3.5s</TraceDescription></TraceLine>
         </TraceCollapsibleTrigger>
         <TraceCollapsibleContent>12 passed, 0 failed</TraceCollapsibleContent>
       </TraceCollapsible>
-      <TraceLine><TraceIcon><Svg d="M4 1.75h5l3 3v9.5H4z M9 1.75v3h3" /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceIcon><Svg d="M3.5 8.5l3 3 6-7" /></TraceIcon></TraceLine>
+      <TraceLine><TraceIcon><Icon name="file" size="xs" /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceIcon><Icon name="check" size="xs" /></TraceIcon></TraceLine>
     </Trace>
   ) },
 ];

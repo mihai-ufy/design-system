@@ -1,4 +1,5 @@
 import { createSignal, onCleanup } from "solid-js";
+import { Icon } from "../../../icons";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import {
@@ -22,13 +23,10 @@ const props: PropRow[] = [
   ["TraceCollapsibleContent: keepMounted", "boolean", "false", "Keep detail mounted while closed to preserve nested state."],
 ];
 
-const Svg = (p: { d: string }) => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d={p.d} /></svg>
-);
-const SearchIcon = () => <Svg d="M7 12A5 5 0 107 2a5 5 0 000 10zM14 14l-3.5-3.5" />;
-const TerminalIcon = () => <Svg d="M2.5 4.5l4 3.5-4 3.5M8 12h5.5" />;
-const FileIcon = () => <Svg d="M4 1.75h5l3 3v9.5H4z M9 1.75v3h3" />;
-const CheckIcon = () => <Svg d="M3.5 8.5l3 3 6-7" />;
+const SearchIcon = () => <Icon name="search" size="xs" />;
+const TerminalIcon = () => <Icon name="terminal" size="xs" />;
+const FileIcon = () => <Icon name="file" size="xs" />;
+const CheckIcon = () => <Icon name="check" size="xs" />;
 
 function Live() {
   const [running, setRunning] = createSignal(false);

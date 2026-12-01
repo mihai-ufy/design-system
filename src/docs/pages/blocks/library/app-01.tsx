@@ -1,4 +1,4 @@
-import { Avatar, Button, Menu, NavigationMenu, Text } from "../../../../index";
+import { Avatar, Button, Icon, Menu, NavigationMenu, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Top navbar with NavigationMenu", category: "Application", description: "Application header with logo, mega-menu navigation and account actions.", height: 420 };
@@ -29,7 +29,7 @@ export default function App01() {
       <style>{responsive}</style>
       <header style={{ display: "flex", "align-items": "center", "flex-wrap": "wrap", gap: "var(--ds-space-3) var(--ds-space-4)", padding: "var(--ds-space-3) var(--ds-space-5)", background: "var(--ds-surface)", "border-bottom": "1px solid var(--ds-border)" }}>
         <span class="app01-menu">
-          <Menu aria-label="Open navigation" trigger={<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>} items={[
+          <Menu aria-label="Open navigation" trigger={<Icon name="menu" size="sm" />} items={[
             { type: "group", label: "Product", items: product.map((x) => ({ label: x[0], href: "#/blocks" })) },
             { type: "group", label: "Solutions", items: solutions.map((x) => ({ label: x[0], href: "#/blocks" })) },
             { type: "separator" },

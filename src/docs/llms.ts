@@ -49,11 +49,16 @@ export function generateLlmsTxt(sections: LlmsSection[], components: LlmsCompone
 /** Extracts sections/items from the source of nav.ts (used by the Vite plugin, which cannot import Solid code). */
 export function parseNavSource(src: string): LlmsSection[] {
   const sections: LlmsSection[] = [];
+  // Top-bar pages (Blocks, Icons, Create) are declared as `{ title: "Icons", path: ICONS_PATH, … }`.
+  const consts = new Map([...src.matchAll(/const ([A-Z_]+_PATH) = "([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  const pages: LlmsSection = { title: "Pages", items: [] };
   for (const line of src.split("\n")) {
     const sec = line.match(/^\s*title: "([^"]+)",\s*$/);
     if (sec) { sections.push({ title: sec[1], items: [] }); continue; }
     const item = line.match(/\{ title: "([^"]+)", path: "([^"]+)"/);
-    if (item && sections.length) sections[sections.length - 1].items.push({ title: item[1], path: item[2] });
+    if (item && sections.length) { sections[sections.length - 1].items.push({ title: item[1], path: item[2] }); continue; }
+    const top = line.match(/\{ title: "([^"]+)", path: ([A-Z_]+_PATH)\b/);
+    if (top && consts.has(top[2])) pages.items.push({ title: top[1], path: consts.get(top[2])! });
   }
-  return sections.filter((s) => s.items.length);
+  return [...sections, pages].filter((s) => s.items.length);
 }

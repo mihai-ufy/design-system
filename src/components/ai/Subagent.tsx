@@ -1,6 +1,7 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import { StatusDot } from "../StatusDot";
@@ -48,21 +49,13 @@ const STATUS: Record<SubagentStatus, { label: string; tone: "neutral" | "info" |
 
 function Chevron() {
   return (
-    <svg class="ds-subagent__chevron" viewBox="0 0 16 16" width="16" height="16" fill="none"
-      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 6l4 4 4-4" />
-    </svg>
+    <Icon name="chevron-down" size="sm" class="ds-subagent__chevron" />
   );
 }
 
 function BotIcon() {
   return (
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="3" y="5.5" width="10" height="7" rx="2" />
-      <path d="M8 5.5V3M6 8.5v1M10 8.5v1" />
-      <circle cx="8" cy="2.5" r=".5" />
-    </svg>
+    <Icon name="bot" size="sm" />
   );
 }
 

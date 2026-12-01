@@ -3,6 +3,7 @@ import { Accordion } from "@kobalte/core/accordion";
 import { For } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Collapse.css";
+import { Icon } from "../icons";
 
 export type CollapseSize = "sm" | "md" | "lg";
 
@@ -34,12 +35,7 @@ export interface CollapseGroupProps {
 }
 
 function Chevron() {
-  return (
-    <svg class="ds-collapse__icon" viewBox="0 0 16 16" width="16" height="16" fill="none"
-      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 6l4 4 4-4" />
-    </svg>
-  );
+  return <Icon name="chevron-down" size="sm" class="ds-collapse__icon" />;
 }
 
 /** Single expandable section, built on Kobalte Collapsible. */

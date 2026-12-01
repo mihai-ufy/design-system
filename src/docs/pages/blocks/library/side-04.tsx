@@ -1,9 +1,6 @@
 import { For, createSignal } from "solid-js";
-import { Select, Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, Text, TextField } from "../../../../index";
+import { Icon, Select, Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, Text, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
-const Ic = (p: { d: string; s?: number }) => (
-  <svg viewBox="0 0 24 24" width={p.s ?? 16} height={p.s ?? 16} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={p.d} /></svg>
-);
 
 export const meta: BlockMeta = { title: "Sidebar with search and switcher", category: "Sidebar", description: "Workspace switcher in the header and a live-filtered navigation list.", height: 480 };
 
@@ -30,7 +27,7 @@ export default function Side04() {
               <SidebarGroupLabel>{grp.g}</SidebarGroupLabel>
               <SidebarMenu>
                 <For each={grp.n}>{(i) => (
-                  <SidebarMenuItem><SidebarMenuButton icon={<Ic d="M6 2h9l5 5v15H6z" />} isActive={active() === i} onClick={() => setActive(i)}>{i}</SidebarMenuButton></SidebarMenuItem>
+                  <SidebarMenuItem><SidebarMenuButton icon={<Icon name="file" size="sm" />} isActive={active() === i} onClick={() => setActive(i)}>{i}</SidebarMenuButton></SidebarMenuItem>
                 )}</For>
               </SidebarMenu>
             </SidebarGroup>

@@ -1,5 +1,6 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon, type IconName } from "../../icons";
 import { Badge } from "../Badge";
 import { Progress } from "../Progress";
 import { Collapse } from "../Collapse";
@@ -34,6 +35,7 @@ export interface TestResultsProps {
 }
 
 const LABEL: Record<TestStatus, string> = { passed: "Passed", failed: "Failed", skipped: "Skipped", running: "Running" };
+const STATUS_ICON: Record<TestStatus, IconName> = { passed: "circle-check", failed: "circle-x", skipped: "circle-minus", running: "loader-circle" };
 const TONE: Record<TestStatus, "success" | "danger" | "neutral" | "info"> = {
   passed: "success", failed: "danger", skipped: "neutral", running: "info",
 };
@@ -44,13 +46,8 @@ export function formatDuration(ms = 0) {
 
 export function TestStatusIcon(props: { status: TestStatus }) {
   return (
-    <svg class={`ds-tr__icon ds-tr__icon--${props.status}`} viewBox="0 0 16 16" width="16" height="16" fill="none"
-      stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label={LABEL[props.status]}>
-      <Show when={props.status === "passed"}><circle cx="8" cy="8" r="6.2" /><path d="M5.3 8.2l1.9 1.9 3.5-3.9" /></Show>
-      <Show when={props.status === "failed"}><circle cx="8" cy="8" r="6.2" /><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" /></Show>
-      <Show when={props.status === "skipped"}><circle cx="8" cy="8" r="6.2" /><path d="M5.5 8h5" /></Show>
-      <Show when={props.status === "running"}><circle cx="8" cy="8" r="6.2" stroke-dasharray="20 20" class="ds-tr__spin" /></Show>
-    </svg>
+    <Icon name={STATUS_ICON[props.status]} size="sm" label={LABEL[props.status]}
+      class={`ds-tr__icon ds-tr__icon--${props.status}${props.status === "running" ? " ds-tr__spin" : ""}`} />
   );
 }
 

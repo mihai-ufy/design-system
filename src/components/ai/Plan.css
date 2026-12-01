@@ -29,6 +29,7 @@
 .ds-plan__check { flex: none; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; line-height: 0; }
 .ds-plan__check:hover .ds-plan__icon--pending { border-color: var(--ds-text-secondary); }
 .ds-plan__icon { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--ds-border); color: var(--ds-text-secondary); box-sizing: border-box; }
+.ds-icon.ds-plan__glyph { width: 12px; height: 12px; }
 .ds-plan__icon--active { border-color: var(--ds-primary); color: var(--ds-primary); }
 .ds-plan__icon--done { background: var(--ds-success); border-color: var(--ds-success); color: var(--ds-bg); }
 .ds-plan__icon--error { background: var(--ds-danger); border-color: var(--ds-danger); color: var(--ds-bg); }

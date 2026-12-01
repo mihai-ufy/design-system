@@ -1,6 +1,7 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import "./Sources.css";
 
 export interface SourceItem {
@@ -33,17 +34,13 @@ export interface SourceProps {
 
 function Chevron() {
   return (
-    <svg class="ds-sources__chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"
-      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+    <Icon name="chevron-down" size="xs" class="ds-sources__chevron" />
   );
 }
 
 function BookIcon() {
   return (
-    <svg class="ds-sources__icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"
-      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M3 3.5A1.5 1.5 0 014.5 2H13v10H4.5A1.5 1.5 0 003 13.5v-10zM3 13.5A1.5 1.5 0 004.5 15H13v-3" />
-    </svg>
+    <Icon name="book-open" size="xs" class="ds-sources__icon" />
   );
 }
 

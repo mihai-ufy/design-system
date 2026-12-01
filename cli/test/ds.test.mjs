@@ -56,7 +56,14 @@ test("docs categories covers all components", () => {
   assert.equal(Object.values(cats).flat().length, registry.components.length);
 });
 
-const srcPath = (name) => [join(root, "src/components", `${name}.tsx`), join(root, "src/components/ai", `${name}.tsx`)].find(existsSync);
+// Where each public export lives (validate follows `export * from` re-exports), so components defined
+// outside src/components (Icon) or in a shared file (ThemeToggle in ThemeSwitcher.tsx) are found too.
+const { exported, sources } = j("validate");
+const srcPath = (name) => {
+  const c = registry.components.find((x) => x.name === name);
+  const own = sources[c?.import ?? name];
+  return [own && join(root, own), join(root, "src/components", `${name}.tsx`), join(root, "src/components/ai", `${name}.tsx`)].find((f) => f && existsSync(f));
+};
 
 for (const c of available) {
   test(`lookup ${c.name}: values match registry`, () => {
@@ -75,8 +82,7 @@ for (const c of available) {
 
   test(`${c.name}: source file, css, and export exist`, () => {
     assert.ok(srcPath(c.name), "tsx");
-    for (const e of c.exports ?? [c.import])
-      assert.match(readFileSync(join(root, "src/index.ts"), "utf8"), new RegExp(`\\b${e}\\b`), e);
+    for (const e of c.exports ?? [c.import]) assert.ok(exported.includes(e), e);
   });
 
   test(`${c.name}: documented props exist in component source`, () => {

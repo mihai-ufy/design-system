@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { Switch } from "../../components/Switch";
 import { StatusDot } from "../../components/StatusDot";
 import { href } from "../router";
+import { Icon, type IconName } from "../../icons";
 import { Message, MessageContent, MessageActions, MessageAction } from "../../components/ai/Message";
 import { MessageScroller } from "../../components/ai/MessageScroller";
 import { PromptInput, type PromptInputStatus } from "../../components/ai/PromptInput";
@@ -81,9 +82,7 @@ interface AgentTurn {
 }
 type Turn = UserTurn | AgentTurn;
 
-const icon = (d: string) => (
-  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>
-);
+const icon = (name: IconName) => <Icon name={name} size="xs" />;
 
 /** Wraps an element so "Show elements" can outline it and link to its docs page. */
 function Part(props: { name: string; path: string; xray: boolean; children: JSX.Element; class?: string }) {
@@ -211,7 +210,7 @@ export function Playground() {
               modelId={MODELS.find((m) => m.id === model())?.name} />
           </Part>
           <button type="button" class="home-play__reset" onClick={reset} disabled={turns().length === 0} aria-label="Clear conversation">
-            {icon("M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2.5v3h3")}
+            {icon("refresh-cw")}
           </button>
         </div>
       </div>
@@ -325,9 +324,9 @@ function AgentReply(props: { turn: AgentTurn; xray: boolean }) {
           <MessageActions>
             <MessageAction label={copied() ? "Copied" : "Copy"} onClick={() => {
               navigator.clipboard?.writeText(t.text()).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); }, () => {});
-            }}>{icon("M5 5V2.5h8.5V11H11M2.5 5h8.5v8.5H2.5z")}</MessageAction>
+            }}>{icon("copy")}</MessageAction>
             <MessageAction label="Good response" pressed={liked()} onClick={() => setLiked(!liked())}>
-              {icon("M5 7v6.5H2.5V7zM5 7l2.5-5a1.5 1.5 0 0 1 1.5 1.5V6h3.6a1.4 1.4 0 0 1 1.4 1.6l-.8 4.6a1.6 1.6 0 0 1-1.6 1.3H5")}
+              {icon("thumbs-up")}
             </MessageAction>
           </MessageActions>
         </Show>

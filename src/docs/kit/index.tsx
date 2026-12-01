@@ -2,6 +2,7 @@ import { For, Show, createSignal, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Popover } from "../../components/Popover";
 import { createCopy } from "../../components/Snippet";
+import { Icon } from "../../icons";
 import { highlight, type Lang } from "./highlight";
 import "./kit.css";
 
@@ -66,10 +67,8 @@ function CopyButton(props: { code: string }) {
   const [copied, copy] = createCopy();
   return (
     <button type="button" class="doc-code__copy" aria-label={copied() ? "Copied" : "Copy code"} title="Copy" onClick={() => copy(props.code)}>
-      <Show when={copied()} fallback={
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" /><path d="M10.5 5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5H5" /></svg>
-      }>
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7" /></svg>
+      <Show when={copied()} fallback={<Icon name="copy" size="xs" />}>
+        <Icon name="check" size="xs" />
       </Show>
     </button>
   );
@@ -170,7 +169,7 @@ export function PropsTable(props: { rows: PropRow[]; label?: string }) {
                       triggerClass="doc-props__info"
                       placement="bottom-start"
                       title={<code>{r[0]}</code>}
-                      trigger={<><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="M8 7.25V11" /><circle cx="8" cy="5" r="0.6" fill="currentColor" stroke="none" /></svg><span class="doc-sr">About {r[0]}</span></>}
+                      trigger={<><Icon name="info" size="xs" /><span class="doc-sr">About {r[0]}</span></>}
                     >
                       {r[3]}
                     </Popover>
@@ -192,10 +191,8 @@ export function DoDont(props: { do: JSX.Element[]; dont: JSX.Element[] }) {
   const card = (kind: "do" | "dont", items: JSX.Element[]) => (
     <div class="doc-dodont__card" data-kind={kind}>
       <p class="doc-dodont__label">
-        <Show when={kind === "do"} fallback={
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7" /></svg>
-        }>
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7" /></svg>
+        <Show when={kind === "do"} fallback={<Icon name="x" size="xs" />}>
+          <Icon name="check" size="xs" />
         </Show>
         {kind === "do" ? "Do" : "Don't"}
       </p>

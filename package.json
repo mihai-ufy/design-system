@@ -3,6 +3,12 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./icons": "./src/icons/index.ts",
+    "./icons/*": "./src/icons/sets/*.ts",
+    "./package.json": "./package.json"
+  },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
@@ -11,7 +17,8 @@
     "test:cli": "node --test cli/test/*.test.mjs",
     "test": "vitest run",
     "test:mutation": "stryker run",
-    "test:bombadil": "node tests/bombadil/run.mjs"
+    "test:bombadil": "node tests/bombadil/run.mjs",
+    "icons:gen": "node scripts/icons/gen.mjs"
   },
   "dependencies": {
     "@kobalte/core": "^2.0.0",
@@ -20,6 +27,11 @@
   },
   "devDependencies": {
     "@antithesishq/bombadil": "^0.8.0",
+    "@iconify-json/hugeicons": "^1.2.36",
+    "@iconify-json/lucide": "^1.2.163",
+    "@iconify-json/ph": "^1.2.2",
+    "@iconify-json/ri": "^1.2.10",
+    "@iconify-json/tabler": "^1.2.49",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@testing-library/dom": "^10.4.2",
