@@ -4,6 +4,17 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- Tooltip (and Description's hint and RelativeTimeCard, which use it) and InlineCitationCard no longer use Kobalte. They share an in-house hover overlay positioned with `@floating-ui/dom`, now a direct dependency (Kobalte already depended on it, so installs gain nothing new). Browser support is unchanged. Gzipped JS for an app using just one of them, Solid included: Tooltip 40.1 → 24.5 KB, Description 40.4 → 24.7 KB, RelativeTimeCard 40.5 → 24.8 KB, InlineCitationCard 40.9 → 26.0 KB. Props, roles, `data-expanded`/`data-closed`, class names and the open/close delays are unchanged.
+- The transform origin of tooltips and hover cards is exposed as `--ds-floating-transform-origin` instead of Kobalte's `--kb-tooltip-content-transform-origin` / `--kb-hovercard-content-transform-origin`. Only relevant if your own CSS used the old variables.
+
+### Fixed
+
+- Tooltip: the tooltip is also referenced from the focusable child's `aria-describedby`, not only from the wrapper span, so screen readers announce it when the child is focused (e.g. Description's `?` hint).
+- InlineCitationCard no longer halts the reactive system when it opens in a Solid 2 development build (Kobalte's HoverCard created a listener inside an effect, which Solid 2 rejects).
+- Tooltip and InlineCitationCard inside a Modal, Drawer or Popover render into that dialog, so pressing inside the card no longer counts as a press outside the dialog. Escape closes the tooltip or card first and leaves the dialog open. Escape from inside a card returns focus to its trigger.
+
 ## [0.4.0] - 2026-12-03
 
 ### Added

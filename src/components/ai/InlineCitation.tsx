@@ -1,9 +1,9 @@
-import { HoverCard } from "@kobalte/core/hover-card";
 import { createSignal, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
 import { chevronLeft, chevronRight } from "../../icons/glyphs";
 import { Badge } from "../Badge";
+import { createHoverOverlay } from "../hoverOverlay";
 import { useOverlayDir } from "../overlayDir";
 import "./InlineCitation.css";
 
@@ -46,10 +46,12 @@ export function InlineCitationCard(props: InlineCitationCardProps) {
   const step = (d: number) => setIndex((i) => (i + d + count()) % count());
   const host = () => hostname(props.sources[0]?.url ?? "");
   const dir = useOverlayDir();
+  const overlay = createHoverOverlay({ kind: "card", openDelay: () => props.openDelay ?? 150, closeDelay: () => 150 });
   return (
-    <HoverCard openDelay={props.openDelay ?? 150} closeDelay={150} placement="top" gutter={6}>
-      <HoverCard.Trigger
-        as="a"
+    <>
+      <a
+        {...overlay.triggerProps}
+        {...overlay.dataset()}
         class="ds-icite__trigger"
         href={props.sources[0]?.url}
         target="_blank"
@@ -59,26 +61,24 @@ export function InlineCitationCard(props: InlineCitationCardProps) {
         <Badge tone="neutral" size="sm" mono>
           {host()}{count() > 1 ? ` +${count() - 1}` : ""}
         </Badge>
-      </HoverCard.Trigger>
-      <HoverCard.Portal>
-        <HoverCard.Content class="ds-icite__card" dir={dir()}>
-          <Show when={props.children} fallback={
-            <>
-              <Show when={count() > 1}>
-                <div class="ds-icite__nav">
-                  <button type="button" class="ds-icite__arrow" aria-label="Previous source" onClick={() => step(-1)}><Icon name="chevron-left" fallback={chevronLeft} size="sm" class="ds-icon--mirror-rtl" /></button>
-                  <span class="ds-icite__count" aria-live="polite">{index() + 1}/{count()}</span>
-                  <button type="button" class="ds-icite__arrow" aria-label="Next source" onClick={() => step(1)}><Icon name="chevron-right" fallback={chevronRight} size="sm" class="ds-icon--mirror-rtl" /></button>
-                </div>
-              </Show>
-              <Show when={current()}>
-                {(s) => <InlineCitationSource {...s()} />}
-              </Show>
-            </>
-          }>{props.children}</Show>
-        </HoverCard.Content>
-      </HoverCard.Portal>
-    </HoverCard>
+      </a>
+      <overlay.Content class="ds-icite__card" placement="top" gutter={6} dir={dir()}>
+        <Show when={props.children} fallback={
+          <>
+            <Show when={count() > 1}>
+              <div class="ds-icite__nav">
+                <button type="button" class="ds-icite__arrow" aria-label="Previous source" onClick={() => step(-1)}><Icon name="chevron-left" fallback={chevronLeft} size="sm" class="ds-icon--mirror-rtl" /></button>
+                <span class="ds-icite__count" aria-live="polite">{index() + 1}/{count()}</span>
+                <button type="button" class="ds-icite__arrow" aria-label="Next source" onClick={() => step(1)}><Icon name="chevron-right" fallback={chevronRight} size="sm" class="ds-icon--mirror-rtl" /></button>
+              </div>
+            </Show>
+            <Show when={current()}>
+              {(s) => <InlineCitationSource {...s()} />}
+            </Show>
+          </>
+        }>{props.children}</Show>
+      </overlay.Content>
+    </>
   );
 }
 

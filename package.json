@@ -95,6 +95,7 @@
     "solid-js": "^2.0.0"
   },
   "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
     "@kobalte/core": "^2.0.0"
   },
   "devDependencies": {
