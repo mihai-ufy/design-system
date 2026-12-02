@@ -25,6 +25,7 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Fixed
 
+- `SplitButton`: both halves always have the same height. The wrapper (`.ds-split`, now also `.ds-split--sm|md|lg`) holds the size's height and the main button and the arrow stretch to the taller of the two. Before, a minimum height your app gave to only one of them did not reach the other. For example, a 44px touch-target rule that skips buttons with `aria-haspopup` left the arrow at 38px next to a 44px main button.
 - `MessageScroller` forwards `ref` to its scrollable viewport. The component's own ref used to override it, so the viewport could not be reached.
 - Tooltip: the tooltip is also referenced from the focusable child's `aria-describedby`, not only from the wrapper span, so screen readers announce it when the child is focused (e.g. Description's `?` hint).
 - InlineCitationCard no longer halts the reactive system when it opens in a Solid 2 development build (Kobalte's HoverCard created a listener inside an effect, which Solid 2 rejects).

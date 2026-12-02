@@ -20,7 +20,7 @@ export function SplitButton(props: SplitButtonProps) {
   const variant = () => props.variant ?? "primary";
   const size = () => props.size ?? "md";
   return (
-    <span class={["ds-split", props.class]}>
+    <span class={["ds-split", `ds-split--${size()}`, props.class]}>
       <Button {...rest} class="ds-split__main" />
       <Menu
         items={props.items}
