@@ -6,7 +6,8 @@
     "outDir": "lib/solid",
     "declaration": true,
     "declarationDir": "lib",
-    "types": []
+    "types": [],
+    "noUncheckedSideEffectImports": false
   },
   "include": ["src/index.ts", "src/icons/index.ts", "src/icons/sets/*.ts"]
 }
