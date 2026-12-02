@@ -67,3 +67,36 @@ describe("Switch", () => {
     expect(input(container).name).toBe("dark");
   });
 });
+
+describe("Switch (native input)", () => {
+  it("controlled without a parent update stays off", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <Switch label="x" checked={false} onChange={fn} />);
+    await user.click(container.querySelector(".ds-switch__control")!); await settle();
+    expect(fn).toHaveBeenCalledWith(true);
+    expect(input(container).checked).toBe(false);
+    expect(container.querySelector(".ds-switch__control")!.hasAttribute("data-checked")).toBe(false);
+  });
+  it("data-checked follows the state on control and thumb", async () => {
+    const { container, user } = mount(() => <Switch label="x" />);
+    await user.click(container.querySelector(".ds-switch__label")!); await settle();
+    expect(container.querySelector(".ds-switch__control")!.hasAttribute("data-checked")).toBe(true);
+    expect(container.querySelector(".ds-switch__thumb")!.hasAttribute("data-checked")).toBe(true);
+  });
+  it("posts with its form", () => {
+    const { container } = mount(() => <form><Switch label="x" name="dark" defaultChecked /></form>);
+    expect(new FormData(container.querySelector("form")!).get("dark")).toBe("on");
+  });
+});
+
+describe("Switch form reset", () => {
+  it("returns to defaultChecked", async () => {
+    const { container, user } = mount(() => <form><Switch label="x" name="s" /></form>);
+    await user.click(input(container)); await settle();
+    expect(container.querySelector(".ds-switch")!.hasAttribute("data-checked")).toBe(true);
+    container.querySelector("form")!.reset();
+    await new Promise((r) => setTimeout(r, 0)); await settle();
+    expect(input(container).checked).toBe(false);
+    expect(container.querySelector(".ds-switch")!.hasAttribute("data-checked")).toBe(false);
+  });
+});

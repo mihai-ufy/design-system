@@ -26,7 +26,7 @@ export default function CheckboxPage() {
   const toggle = (i: number, v: boolean) => setItems(items().map((x, j) => (j === i ? v : x)));
 
   return (
-    <PageShell title="Checkbox" section="Components" description="Toggles an option on or off, or picks any number of options from a list. Built on Kobalte.">
+    <PageShell title="Checkbox" section="Components" description="Toggles an option on or off, or picks any number of options from a list. A native checkbox input underneath.">
       <Example minHeight={120} code={`const [on, setOn] = createSignal(true);
 
 <Checkbox label="Subscribe to updates" checked={on()} onChange={setOn} />`}>

@@ -1,5 +1,3 @@
-import { I18nProvider } from "@kobalte/core/i18n";
-import type { JSX } from "@solidjs/web";
 import { useDirection, type Direction } from "./Direction";
 
 /**
@@ -9,12 +7,6 @@ import { useDirection, type Direction } from "./Direction";
 export function useOverlayDir(): () => Direction {
   const ctx = useDirection();
   return () => (ctx() === "rtl" || (typeof document !== "undefined" && document.documentElement.dir === "rtl") ? "rtl" : "ltr");
-}
-
-/** Tells Kobalte primitives (submenu placement, arrow keys, popper alignment) to use RTL when needed. */
-export function RtlLocale(props: { children?: JSX.Element }) {
-  const dir = useOverlayDir();
-  return <I18nProvider locale={dir() === "rtl" ? "ar" : undefined}>{props.children}</I18nProvider>;
 }
 
 export type LogicalPlacement =

@@ -1,8 +1,10 @@
-import { Checkbox as KCheckbox } from "@kobalte/core/checkbox";
+import { createEffect, createUniqueId, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Checkbox.css";
 import { Icon } from "../icons/Icon";
 import { check, minus } from "../icons/glyphs";
+import { useControllable } from "./useControllable";
+import { onFormReset } from "./formReset";
 
 export interface CheckboxProps {
   label: JSX.Element;
@@ -19,31 +21,63 @@ export interface CheckboxProps {
   onChange?: (checked: boolean) => void;
 }
 
-/** Styled wrapper around Kobalte's Checkbox, with indeterminate support. */
+/**
+ * A native `<input type="checkbox">` (visually hidden) with a styled control drawn next to it. Keyboard, form
+ * posting, label clicks and the indeterminate state come from the browser.
+ */
 export function Checkbox(props: CheckboxProps) {
+  const id = `ds-checkbox-${createUniqueId()}`;
+  const [checked, setChecked] = useControllable(() => props.checked, props.defaultChecked ?? false, (v) => props.onChange?.(v));
+  let input!: HTMLInputElement;
+  // A click clears the native indeterminate flag; the prop stays the source of truth.
+  const syncIndeterminate = () => { input.indeterminate = !!props.indeterminate; };
+  createEffect(() => !!props.indeterminate, (v) => { input.indeterminate = v; });
+  // Form reset: back to defaultChecked (reported through onChange, as a click would be); a controlled input keeps the prop.
+  onFormReset(() => input, () => {
+    const v = props.checked ?? props.defaultChecked ?? false;
+    if (v !== checked()) setChecked(v);
+    input.checked = v;
+    syncIndeterminate();
+  });
+  const state = () => ({
+    "data-checked": checked() ? "" : undefined,
+    "data-indeterminate": props.indeterminate ? "" : undefined,
+    "data-invalid": props.invalid ? "" : undefined,
+    "data-disabled": props.disabled ? "" : undefined,
+  });
   return (
-    <KCheckbox
-      class={["ds-checkbox", `ds-checkbox--${props.size ?? "md"}`]}
-      checked={props.checked}
-      defaultChecked={props.defaultChecked}
-      indeterminate={props.indeterminate}
-      disabled={props.disabled}
-      required={props.required}
-      validationState={props.invalid ? "invalid" : "valid"}
-      name={props.name}
-      value={props.value}
-      onChange={props.onChange}
-    >
-      <KCheckbox.Input class="ds-checkbox__input" />
-      <KCheckbox.Control class="ds-checkbox__control">
-        <KCheckbox.Indicator>
+    <div class={["ds-checkbox", `ds-checkbox--${props.size ?? "md"}`]} {...state()}>
+      <input
+        ref={input}
+        id={id}
+        type="checkbox"
+        class="ds-checkbox__input"
+        checked={checked()}
+        disabled={props.disabled}
+        required={props.required}
+        aria-invalid={props.invalid ? "true" : undefined}
+        aria-describedby={props.description ? `${id}-description` : undefined}
+        name={props.name}
+        value={props.value ?? "on"}
+        onChange={(e) => {
+          const next = e.currentTarget.checked;
+          // Controlled: the DOM keeps the prop's value until the parent updates it.
+          if (props.checked !== undefined) e.currentTarget.checked = props.checked;
+          syncIndeterminate();
+          setChecked(next);
+        }}
+      />
+      <span class="ds-checkbox__control" aria-hidden="true" {...state()} onClick={() => { input.focus({ preventScroll: true }); input.click(); }}>
+        <Show when={checked() || props.indeterminate}>
           <Icon name={props.indeterminate ? "minus" : "check"} fallback={props.indeterminate ? minus : check} size="xs" class="ds-checkbox__icon" />
-        </KCheckbox.Indicator>
-      </KCheckbox.Control>
+        </Show>
+      </span>
       <div>
-        <KCheckbox.Label class="ds-checkbox__label">{props.label}</KCheckbox.Label>
-        {props.description && <KCheckbox.Description class="ds-checkbox__description">{props.description}</KCheckbox.Description>}
+        <label for={id} class="ds-checkbox__label">{props.label}</label>
+        <Show when={props.description}>
+          <span id={`${id}-description`} class="ds-checkbox__description">{props.description}</span>
+        </Show>
       </div>
-    </KCheckbox>
+    </div>
   );
 }

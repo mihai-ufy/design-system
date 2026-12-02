@@ -1,4 +1,4 @@
-import { Collapsible } from "@kobalte/core/collapsible";
+import { Disclosure } from "../disclosure";
 import { omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
@@ -20,14 +20,14 @@ export interface TaskProps {
 /** Collapsible group of steps an agent takes. Compose with TaskTrigger and TaskContent. */
 export function Task(props: TaskProps) {
   return (
-    <Collapsible
+    <Disclosure
       class={["ds-task", props.class]}
       open={props.open}
       defaultOpen={props.defaultOpen ?? true}
       onOpenChange={props.onOpenChange}
     >
       {props.children}
-    </Collapsible>
+    </Disclosure>
   );
 }
 
@@ -57,20 +57,20 @@ function StatusIcon(props: { status: TaskStatus }) {
 
 export function TaskTrigger(props: TaskTriggerProps) {
   return (
-    <Collapsible.Trigger class="ds-task__trigger">
+    <Disclosure.Trigger class="ds-task__trigger">
       <StatusIcon status={props.status ?? "pending"} />
       <span class="ds-task__title">{props.title}</span>
       <Show when={props.meta}><span class="ds-task__meta">{props.meta}</span></Show>
       <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-task__chevron" />
-    </Collapsible.Trigger>
+    </Disclosure.Trigger>
   );
 }
 
 export function TaskContent(props: { children?: JSX.Element }) {
   return (
-    <Collapsible.Content class="ds-task__content">
+    <Disclosure.Content class="ds-task__content">
       <ul class="ds-task__list">{props.children}</ul>
-    </Collapsible.Content>
+    </Disclosure.Content>
   );
 }
 

@@ -4,7 +4,7 @@ Requires Node.js 22 (see `.nvmrc`). `npm ci` installs everything; `npm run dev` 
 
 ## Structure
 
-- `src/tokens`, `src/components`, `src/icons`, `src/theme`: the library (Solid 2.0: `@solidjs/web` JSX, `omit` instead of `splitProps`). Public API = `src/index.ts`. Shared helpers: `useControllable` (controlled-or-uncontrolled state), `createCopy` (clipboard + "Copied" flag), `overlayDir` (RTL for portaled overlays); classes are written as arrays, `class={["ds-x", cond && "ds-x--on", props.class]}`. Each component imports its own stylesheet (`import "./Button.css"`); keep it that way, the package build relies on it.
+- `src/tokens`, `src/components`, `src/icons`, `src/theme`: the library (Solid 2.0: `@solidjs/web` JSX, `omit` instead of `splitProps`). Public API = `src/index.ts`. Shared helpers: `useControllable` (controlled-or-uncontrolled state), `createCopy` (clipboard + "Copied" flag), `overlayDir` (RTL for portaled overlays; `rtlLocale` holds the Kobalte-only `RtlLocale`), `disclosure` (show/hide parts and accordion groups, in place of Kobalte Collapsible/Accordion), `roving` (arrow-key focus for Tabs, ToggleGroup and accordion headers); reach for Kobalte only where its behaviour is hard to rebuild (menus, selects, dialogs, popovers, toasts); classes are written as arrays, `class={["ds-x", cond && "ds-x--on", props.class]}`. Each component imports its own stylesheet (`import "./Button.css"`); keep it that way, the package build relies on it.
 - `src/docs`: the docs site (not published). `src/docs/nav.ts` is the single source of truth for sections/pages; `src/docs/pages/<section>/<Page>.tsx` is one page per entry, rendered via `PageShell`; `src/docs/kit` is the kit every page is built from (conventions in `src/docs/kit/README.md`); `src/docs/router.ts` is a tiny hash router (`#/components/button`).
 - `cli/`: the `ds` CLI and `cli/registry.json`, which also feeds `llms.txt`.
 
@@ -51,7 +51,7 @@ Components with `status: "planned"` are documented but not implemented; the CLI 
 - `npm test`: vitest + jsdom functional tests, one `tests/<Name>.test.tsx` per component (`tests/helpers.tsx` has `mount()`/`settle()`).
 - `npm run test:mutation` (or `npx stryker run --mutate src/components/<Name>.tsx`): Stryker mutation testing; most components score 80-100%.
 - `npm run test:bombadil [route|slug...]`: Bombadil property-based exploration of each docs page against a running app (`npm run build && npx vite preview`, or set `BOMBADIL_ORIGIN`). Needs chromium on PATH. Specs live at `tests/bombadil/<section>/<slug>.spec.ts` (path = route); `node tests/bombadil/gen.mjs` adds specs for new nav entries without touching existing ones. Bombadil turns smooth scrolling off; `BOMBADIL_SMOOTH=1` keeps it on to catch mid-animation bugs (the carousel spec models rapid clicks).
-- Known jsdom gaps: no layout/positioning (popper placement, auto-resize), Tabs arrow-key navigation, ContextCard needs a mocked `createEventListener` (Kobalte + Solid 2 dev check).
+- Known jsdom gaps: no layout/positioning (popper placement, auto-resize), ContextCard needs a mocked `createEventListener` (Kobalte + Solid 2 dev check).
 
 ## The package build
 

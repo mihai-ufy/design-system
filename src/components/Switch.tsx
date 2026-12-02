@@ -1,6 +1,8 @@
-import { Switch as KSwitch } from "@kobalte/core/switch";
+import { createUniqueId } from "solid-js";
 import "./Switch.css";
 import type { JSX } from "@solidjs/web";
+import { useControllable } from "./useControllable";
+import { onFormReset } from "./formReset";
 
 export interface SwitchProps {
   label: JSX.Element;
@@ -12,22 +14,44 @@ export interface SwitchProps {
   onChange?: (checked: boolean) => void;
 }
 
-/** Styled wrapper around Kobalte's Switch. */
+/** A native `<input type="checkbox" role="switch">` (visually hidden) with a styled track and thumb. */
 export function Switch(props: SwitchProps) {
+  const id = `ds-switch-${createUniqueId()}`;
+  const [checked, setChecked] = useControllable(() => props.checked, props.defaultChecked ?? false, (v) => props.onChange?.(v));
+  let input!: HTMLInputElement;
+  // Form reset: back to defaultChecked (reported through onChange, as a click would be); a controlled input keeps the prop.
+  onFormReset(() => input, () => {
+    const v = props.checked ?? props.defaultChecked ?? false;
+    if (v !== checked()) setChecked(v);
+    input.checked = v;
+  });
+  const state = () => ({
+    "data-checked": checked() ? "" : undefined,
+    "data-disabled": props.disabled ? "" : undefined,
+  });
   return (
-    <KSwitch
-      class={["ds-switch", `ds-switch--${props.size ?? "md"}`]}
-      checked={props.checked}
-      defaultChecked={props.defaultChecked}
-      disabled={props.disabled}
-      name={props.name}
-      onChange={props.onChange}
-    >
-      <KSwitch.Input class="ds-switch__input" />
-      <KSwitch.Control class="ds-switch__control">
-        <KSwitch.Thumb class="ds-switch__thumb" />
-      </KSwitch.Control>
-      <KSwitch.Label class="ds-switch__label">{props.label}</KSwitch.Label>
-    </KSwitch>
+    <div class={["ds-switch", `ds-switch--${props.size ?? "md"}`]} {...state()}>
+      <input
+        ref={input}
+        id={id}
+        type="checkbox"
+        role="switch"
+        class="ds-switch__input"
+        checked={checked()}
+        disabled={props.disabled}
+        name={props.name}
+        aria-labelledby={`${id}-label`}
+        onChange={(e) => {
+          const next = e.currentTarget.checked;
+          // Controlled: the DOM keeps the prop's value until the parent updates it.
+          if (props.checked !== undefined) e.currentTarget.checked = props.checked;
+          setChecked(next);
+        }}
+      />
+      <span class="ds-switch__control" aria-hidden="true" {...state()} onClick={() => { input.focus({ preventScroll: true }); input.click(); }}>
+        <span class="ds-switch__thumb" {...state()} />
+      </span>
+      <label id={`${id}-label`} for={id} class="ds-switch__label">{props.label}</label>
+    </div>
   );
 }

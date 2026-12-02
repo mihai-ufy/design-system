@@ -88,3 +88,51 @@ describe("Accordion classes", () => {
     expect(container.querySelector(".ds-accordion__item")!.className).not.toMatch(/\s$|undefined/);
   });
 });
+
+describe("Accordion behaviour", () => {
+  it("collapsible=false marks the open trigger aria-disabled but keeps it focusable", async () => {
+    const { container, user, settle } = mount(ui({ collapsible: false, defaultValue: ["a"] }));
+    expect(btn(container, 0).getAttribute("aria-disabled")).toBe("true");
+    expect(btn(container, 1).hasAttribute("aria-disabled")).toBe(false);
+    btn(container, 1).focus();
+    await user.keyboard("{ArrowUp}"); await settle();
+    expect(document.activeElement).toBe(btn(container, 0));
+  });
+  it("Home/End and wrapping skip disabled triggers", async () => {
+    const { container, user, settle } = mount(ui());
+    btn(container, 0).focus();
+    await user.keyboard("{End}"); await settle();
+    expect(document.activeElement).toBe(btn(container, 1));
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(document.activeElement).toBe(btn(container, 0));
+    await user.keyboard("{ArrowUp}"); await settle();
+    expect(document.activeElement).toBe(btn(container, 1));
+    await user.keyboard("{Home}"); await settle();
+    expect(document.activeElement).toBe(btn(container, 0));
+  });
+  it("a nested accordion's triggers are not part of the outer one", async () => {
+    const { container, user, settle } = mount(() => (
+      <Accordion defaultValue={["a"]}>
+        <AccordionItem value="a"><AccordionTrigger>Outer A</AccordionTrigger><AccordionContent>
+          <Accordion><AccordionItem value="x"><AccordionTrigger>Inner X</AccordionTrigger><AccordionContent>X</AccordionContent></AccordionItem></Accordion>
+        </AccordionContent></AccordionItem>
+        <AccordionItem value="b"><AccordionTrigger>Outer B</AccordionTrigger><AccordionContent>B</AccordionContent></AccordionItem>
+      </Accordion>
+    ));
+    const byText = (t: string) => [...container.querySelectorAll("button")].find((b) => b.textContent === t)!;
+    byText("Outer A").focus();
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(document.activeElement).toBe(byText("Outer B"));
+    byText("Inner X").focus();
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(document.activeElement).toBe(byText("Inner X"));
+  });
+  it("controlled value follows the prop only", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(ui({ value: ["a"], onValueChange: fn }));
+    await user.click(btn(container, 1)); await settle();
+    expect(fn).toHaveBeenCalledWith(["b"]);
+    expect(btn(container, 0).getAttribute("aria-expanded")).toBe("true");
+    expect(btn(container, 1).getAttribute("aria-expanded")).toBe("false");
+  });
+});

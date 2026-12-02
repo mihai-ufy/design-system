@@ -1,4 +1,4 @@
-import { Image } from "@kobalte/core/image";
+import { createEffect, createSignal, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Avatar.css";
 
@@ -18,17 +18,36 @@ function initials(name: string) {
   return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 }
 
-/** Avatar with image and initials fallback, built on Kobalte Image. */
+/** Avatar showing the image once it has loaded, and initials (or `fallback`) before that or when it fails. */
 export function Avatar(props: AvatarProps) {
+  const [status, setStatus] = createSignal<"loading" | "loaded" | "error">("loading");
+  let img: HTMLImageElement | undefined;
+  // A new src starts over (no src: straight to the fallback); an image already in the cache may have finished before
+  // its load listener ran.
+  createEffect(() => props.src, (src) => {
+    setStatus(!src ? "error" : img?.isConnected && img.complete && img.naturalWidth > 0 ? "loaded" : "loading");
+  });
   return (
-    <Image
+    <span
       class={["ds-avatar", `ds-avatar--${props.size ?? "md"}`, props.shape === "square" && "ds-avatar--square"]}
       role="img"
       aria-label={props.name}
     >
-      <Image.Img class="ds-avatar__image" src={props.src} alt="" />
-      <Image.Fallback class="ds-avatar__fallback">{props.fallback ?? initials(props.name)}</Image.Fallback>
-    </Image>
+      <Show when={props.src && status() !== "error"}>
+        <img
+          ref={(el) => { img = el; }}
+          class="ds-avatar__image"
+          src={props.src}
+          alt=""
+          style={status() === "loaded" ? undefined : { display: "none" }}
+          onLoad={() => setStatus("loaded")}
+          onError={() => setStatus("error")}
+        />
+      </Show>
+      <Show when={status() !== "loaded"}>
+        <span class="ds-avatar__fallback">{props.fallback ?? initials(props.name)}</span>
+      </Show>
+    </span>
   );
 }
 

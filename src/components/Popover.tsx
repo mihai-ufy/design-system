@@ -3,7 +3,8 @@ import type { JSX } from "@solidjs/web";
 import "./Popover.css";
 import { Icon } from "../icons/Icon";
 import { x } from "../icons/glyphs";
-import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
+import { RtlLocale } from "./rtlLocale";
+import { resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export interface PopoverProps {
   open?: boolean;

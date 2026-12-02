@@ -1,4 +1,4 @@
-import { Collapsible } from "@kobalte/core/collapsible";
+import { Disclosure } from "../disclosure";
 import { Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
@@ -41,14 +41,14 @@ export interface ToolProps {
 /** Collapsible container for one tool call. */
 export function Tool(props: ToolProps) {
   return (
-    <Collapsible
+    <Disclosure
       class={["ds-tool", props.class]}
       open={props.open}
       defaultOpen={props.defaultOpen}
       onOpenChange={props.onOpenChange}
     >
       {props.children}
-    </Collapsible>
+    </Disclosure>
   );
 }
 
@@ -74,22 +74,22 @@ export function ToolStatus(props: { state: ToolState }) {
 
 export function ToolHeader(props: ToolHeaderProps) {
   return (
-    <Collapsible.Trigger class="ds-tool__trigger">
+    <Disclosure.Trigger class="ds-tool__trigger">
       <Icon name="wrench" fallback={wrench} size="sm" class="ds-tool__icon" />
       <span class="ds-tool__name">{props.name}</span>
       <Show when={props.detail}><span class="ds-tool__detail" title={props.detail}>{props.detail}</span></Show>
       <ToolStatus state={props.state} />
       <Show when={props.duration}><span class="ds-tool__duration">{props.duration}</span></Show>
       <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-tool__chevron" />
-    </Collapsible.Trigger>
+    </Disclosure.Trigger>
   );
 }
 
 export function ToolContent(props: { children?: JSX.Element }) {
   return (
-    <Collapsible.Content class="ds-tool__content">
+    <Disclosure.Content class="ds-tool__content">
       <div class="ds-tool__body">{props.children}</div>
-    </Collapsible.Content>
+    </Disclosure.Content>
   );
 }
 

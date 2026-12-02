@@ -1,4 +1,4 @@
-import { Collapsible } from "@kobalte/core/collapsible";
+import { Disclosure } from "../disclosure";
 import { For, Match, Show, Switch } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
@@ -23,21 +23,21 @@ export interface ChainOfThoughtProps {
 /** Collapsible summary that expands to reveal the agent's reasoning steps. */
 export function ChainOfThought(props: ChainOfThoughtProps) {
   return (
-    <Collapsible
+    <Disclosure
       class={["ds-cot", props.class]}
       open={props.open}
       defaultOpen={props.defaultOpen}
       onOpenChange={props.onOpenChange}
     >
-      <Collapsible.Trigger class="ds-cot__trigger">
+      <Disclosure.Trigger class="ds-cot__trigger">
         <Icon name="brain" fallback={brain} size="sm" class="ds-cot__brain" />
         <span class="ds-cot__title">{props.title ?? "Chain of Thought"}</span>
         <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-cot__chevron" />
-      </Collapsible.Trigger>
-      <Collapsible.Content class="ds-cot__content">
+      </Disclosure.Trigger>
+      <Disclosure.Content class="ds-cot__content">
         <ol class="ds-cot__steps">{props.children}</ol>
-      </Collapsible.Content>
-    </Collapsible>
+      </Disclosure.Content>
+    </Disclosure>
   );
 }
 
