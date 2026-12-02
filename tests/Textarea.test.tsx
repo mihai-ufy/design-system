@@ -18,6 +18,10 @@ describe("Textarea", () => {
     expect(container.querySelector(".ds-textarea__footer")).toBeNull();
     expect(t.value).toBe("");
   });
+  it("its own props don't become textarea attributes", () => {
+    const { container } = mount(() => <Textarea label="Bio" hint="h" error="e" resize="both" autoResize defaultValue="d" />);
+    for (const a of ["label", "hint", "error", "resize", "autoresize", "defaultvalue"]) expect(ta(container).hasAttribute(a)).toBe(false);
+  });
   it("can be named with aria-label instead of a visible label", () => {
     const { container } = mount(() => <Textarea aria-label="Notes" />);
     expect(getByRole(container, "textbox", { name: "Notes" })).toBe(ta(container));
@@ -48,6 +52,8 @@ describe("Textarea", () => {
     await settle();
     expect(ta(container).value).toBe("hey");
     expect(fn).toHaveBeenLastCalledWith("hey");
+    expect(fn).toHaveBeenCalledTimes(3);
+    await user.tab(); // the native change event on blur must not reach onChange
     expect(fn).toHaveBeenCalledTimes(3);
   });
   it("calls through multi-line input", async () => {

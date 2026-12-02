@@ -68,6 +68,11 @@ describe("NativeSelect", () => {
     expect(container.querySelector(".ds-native-select__icon")!.getAttribute("aria-hidden")).toBe("true");
     for (const a of ["size", "invalid", "options", "placeholder"]) expect(sel(container).hasAttribute(a)).toBe(false);
   });
+  it("its own props don't become select attributes (size would turn it into a listbox)", () => {
+    const { container } = mount(() => <NativeSelect options={opts} aria-label="x" size="lg" invalid placeholder="Pick" defaultValue="a" />);
+    expect(sel(container).size).toBe(0);
+    for (const a of ["size", "invalid", "placeholder", "defaultvalue"]) expect(sel(container).hasAttribute(a)).toBe(false);
+  });
 });
 
 describe("NativeSelect initial selection", () => {
