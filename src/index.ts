@@ -103,7 +103,7 @@ export { Message, MessageContent, MessageActions, MessageAction, MessageBranch, 
 export { MessageScroller, type MessageScrollerProps } from "./components/ai/MessageScroller";
 export { ModelSelector, ReasoningEffortSelector, ModelSelectorBar, type ModelOption, type ReasoningEffort, type ModelSelectorProps, type ReasoningEffortSelectorProps } from "./components/ai/ModelSelector";
 export { Plan, type PlanStepStatus, type PlanStep, type PlanProps } from "./components/ai/Plan";
-export { PromptInput, type PromptInputStatus, type PromptInputAttachment, type PromptInputMessage, type PromptInputProps } from "./components/ai/PromptInput";
+export { PromptInput, type PromptInputStatus, type PromptInputAttachment, type PromptInputMessage, type PromptInputActionsApi, type PromptInputProps } from "./components/ai/PromptInput";
 export { Questionnaire, type QuestionnaireChoice, type QuestionnaireItem, type QuestionnaireAnswers, type QuestionnaireProps } from "./components/ai/Questionnaire";
 export { QueueItem, QueueSection, Queue, type QueueItemData, type QueueProps } from "./components/ai/Queue";
 export { Reasoning, type ReasoningProps } from "./components/ai/Reasoning";

@@ -8,15 +8,44 @@ import { Text } from "../../../components/Text";
 import "./PromptInput.css";
 
 const props: PropRow[] = [
-  ["onSubmit", "(msg: { text, attachments }) => void", "-", "Called on send (Enter or button). The field and attachments are cleared afterwards."],
+  ["onSubmit", "(msg: { text, attachments }) => unknown", "-", "Called on send (Enter or button). May return a Promise: while pending the form is busy and read-only; the draft is cleared when it resolves and kept when it rejects."],
+  ["onSubmitError", "(error, msg) => void", "-", "Called when a send throws or rejects (the draft is kept). Without it the error is re-thrown, so it is never swallowed."],
+  ["value", "string", "-", "Controlled text. Pair with onValueChange."],
+  ["defaultValue", "string", '""', "Initial text when uncontrolled."],
+  ["onValueChange", "(value: string) => void", "-", 'Called on every edit, and with "" after a successful send.'],
+  ["files", "PromptInputAttachment[]", "-", "Controlled attachments ({ id, name, size, type, file? }). Also how to add files from outside the field."],
+  ["defaultFiles", "PromptInputAttachment[]", "[]", "Initial attachments when uncontrolled."],
+  ["onFilesChange", "(files) => void", "-", "Called when the user attaches or removes files, and with [] after a successful send."],
+  ["onFilesRejected", '(files: File[], reason: "max-files") => void', "-", "Files that were picked, dropped or pasted but not attached because maxFiles was reached."],
   ["onStop", "() => void", "-", "Called when the button is pressed while status is streaming or submitted."],
   ["status", '"ready" | "submitted" | "streaming" | "error"', '"ready"', "Controls the submit button: spinner while submitted, stop icon while streaming."],
   ["placeholder", "string", '"Send a message..."', "Textarea placeholder."],
-  ["maxFiles", "number", "5", "Maximum number of attachments."],
+  ["maxFiles", "number", "5", "Most attachments the user can add; the rest go to onFilesRejected."],
   ["accept", "string", "-", "Accepted file types for the picker."],
   ["tools", "JSX.Element", "-", "Extra footer controls (model picker, toggles) next to the attach button."],
+  ["actions", "JSX.Element | ((api) => JSX.Element)", "-", "Extra actions right before the submit button. A function receives { submit(handler?), canSend() } to send the draft another way."],
   ["disabled", "boolean", "false", "Disables the whole field."],
 ];
+
+/** Send that can fail: shows that the draft survives a rejected onSubmit. */
+function FailingSend() {
+  const [offline, setOffline] = createSignal(true);
+  const [note, setNote] = createSignal("");
+  const send = () => new Promise<void>((resolve, reject) => setTimeout(() => (offline() ? reject(new Error("You are offline")) : resolve()), 700));
+  return (
+    <>
+      <PromptInput
+        placeholder="Type, then send"
+        onSubmit={() => { setNote(""); return send().then(() => setNote("Sent")); }}
+        onSubmitError={(e) => setNote(`${(e as Error).message}. Your message is still here.`)}
+        onFilesRejected={(fs) => setNote(`${fs.length} file(s) not attached: the limit is 2.`)}
+        maxFiles={2}
+        tools={<Button variant="ghost" size="sm" onClick={() => setOffline(!offline())}>{offline() ? "Go online" : "Go offline"}</Button>}
+      />
+      <Text size="sm" color="muted" role="status">{note()}</Text>
+    </>
+  );
+}
 
 export default function PromptInputPage() {
   const [log, setLog] = createSignal<PromptInputMessage[]>([]);
@@ -24,10 +53,10 @@ export default function PromptInputPage() {
   let timers: number[] = [];
 
   const send = (m: PromptInputMessage) => {
+    timers.forEach(clearTimeout);
     setLog((l) => [...l, m]);
     setStatus("submitted");
-    timers.push(window.setTimeout(() => setStatus("streaming"), 800));
-    timers.push(window.setTimeout(() => setStatus("ready"), 3200));
+    timers = [window.setTimeout(() => setStatus("streaming"), 800), window.setTimeout(() => setStatus("ready"), 3200)];
   };
   const stop = () => { timers.forEach(clearTimeout); timers = []; setStatus("ready"); };
 
@@ -47,6 +76,11 @@ export default function PromptInputPage() {
   onStop={stop}
   placeholder="Ask anything about your project..."
   tools={<Button variant="ghost" size="sm">Clear chat</Button>}
+  actions={(a) => (
+    <Show when={status() === "streaming"}>
+      <Button variant="ghost" size="sm" disabled={!a.canSend()} onClick={() => a.submit(send)}>Interrupt and send</Button>
+    </Show>
+  )}
 />`}
       >
         <For each={log()}>{(m) => (
@@ -64,13 +98,66 @@ export default function PromptInputPage() {
           onStop={stop}
           placeholder="Ask anything about your project..."
           tools={<Button variant="ghost" size="sm" onClick={() => setLog([])}>Clear chat</Button>}
+          actions={(a) => (
+            <Show when={status() === "streaming"}>
+              <Button variant="ghost" size="sm" disabled={!a.canSend()} onClick={() => a.submit(send)}>Interrupt and send</Button>
+            </Show>
+          )}
         />
       </Example>
 
       <Section title="Usage">
         <Code code={`import { PromptInput } from "@neaguio/design-system";
 
-<PromptInput status={status()} onSubmit={(m) => send(m.text, m.attachments)} onStop={abort} />`} />
+// Return the Promise: the draft is cleared only when the send succeeds.
+<PromptInput status={status()} onSubmit={(m) => api.send(m)} onSubmitError={showError} onStop={abort} />`} />
+      </Section>
+
+      <Section
+        title="When the send fails"
+        description="Return a Promise from onSubmit. While it is pending the field is busy (read-only, no second send); when it resolves the draft is cleared, when it rejects the draft stays so the user can retry. Report the error in onSubmitError: without it PromptInput re-throws, so a failing send is never silently swallowed. Files over maxFiles go to onFilesRejected."
+      >
+        <Example layout="column" align="stretch" class="pip__demo" code={`<PromptInput
+  maxFiles={2}
+  onSubmit={() => api.send()}               // a Promise
+  onSubmitError={(e) => setNote(\`\${e.message}. Your message is still here.\`)}
+  onFilesRejected={(files) => setNote(\`\${files.length} file(s) not attached: the limit is 2.\`)}
+/>`}>
+          <FailingSend />
+        </Example>
+      </Section>
+
+      <Section
+        title="Controlled"
+        description="Pass value/onValueChange and files/onFilesChange to own the draft: restore it, prefill it, or add files dropped anywhere on the page. A successful send reports an empty value and list through the change handlers."
+      >
+        <Code code={`const [text, setText] = createSignal("");
+const [files, setFiles] = createSignal<PromptInputAttachment[]>([]);
+
+// A drop anywhere on the page lands in the composer.
+const onPageDrop = (e: DragEvent) => {
+  e.preventDefault();
+  const added = [...(e.dataTransfer?.files ?? [])].map((file) => ({ id: crypto.randomUUID(), name: file.name, size: file.size, type: file.type, file }));
+  setFiles([...files(), ...added]);
+};
+
+<PromptInput value={text()} onValueChange={setText} files={files()} onFilesChange={setFiles} onSubmit={(m) => api.send(m)} />`} />
+      </Section>
+
+      <Section
+        title="A second send action"
+        description="actions renders right before the submit button. As a function it receives submit(handler?), which sends the current draft through another handler with the same busy/clear/keep rules (also while streaming, when the main button means Stop), and canSend()."
+      >
+        <Code code={`<PromptInput
+  status={status()}
+  onSubmit={(m) => api.send(m)}
+  onStop={abort}
+  actions={(a) => (
+    <Button variant="ghost" size="sm" disabled={!a.canSend()} onClick={() => a.submit((m) => api.interruptAndSend(m))}>
+      Interrupt and send
+    </Button>
+  )}
+/>`} />
       </Section>
 
       <Section title="Sending" description="Enter sends and Shift+Enter inserts a newline. Attach a file with the picker, drag and drop, or paste.">
@@ -78,7 +165,7 @@ export default function PromptInputPage() {
 
 <PromptInput
   status={status()}
-  onSubmit={(msg) => { setStatus("submitted"); upload(msg.attachments.map((a) => a.file)); }}
+  onSubmit={async (msg) => { setStatus("submitted"); await upload(msg.attachments.map((a) => a.file)); }}
   onStop={() => setStatus("ready")}
 />`} />
       </Section>
@@ -93,10 +180,13 @@ export default function PromptInputPage() {
         <DoDont
           do={[
             <>Drive <code>status</code> from your chat state so the button reflects the request.</>,
-            <>Pass model pickers or toggles through <code>tools</code>.</>,
+            <>Pass model pickers or toggles through <code>tools</code>, and extra send actions through <code>actions</code>.</>,
+            <>Return the send Promise from <code>onSubmit</code> so a failed send keeps the message.</>,
+            <>Tell the user when files are over the limit, from <code>onFilesRejected</code>.</>,
           ]}
           dont={[
             <>Rely on the component to upload files; handle <code>attachments[].file</code> in <code>onSubmit</code>.</>,
+            <>Catch the error inside <code>onSubmit</code> and resolve anyway: the draft is then cleared as if the send worked.</>,
           ]}
         />
       </Section>
@@ -106,6 +196,7 @@ export default function PromptInputPage() {
           <li>The form is labelled and the textarea has an accessible name.</li>
           <li>Icon buttons have labels; the send button becomes "Stop generating" while busy.</li>
           <li>Status changes are announced through a polite live region.</li>
+          <li>While an onSubmit Promise is pending the form has <code>aria-busy</code>, the textarea is read-only (it keeps focus) and the send button shows a spinner.</li>
           <li>Backspace on an empty field removes the last attachment; each attachment has a remove button.</li>
         </ul>
       </Section>

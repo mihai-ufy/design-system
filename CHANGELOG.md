@@ -18,12 +18,17 @@ All notable changes to this package are documented here. The format follows [Kee
 - `Card` takes `href` to render the whole card as a link (`<a class="ds-card">`, with the interactive hover and focus styles); `target` and `rel` pass through.
 - `BreadcrumbLink` with `onClick` and no `href` renders a `<button type="button">` styled like the links, for navigation driven by app state instead of URLs.
 - Missing prop and option types are exported from the package root: `AspectRatioProps`, `BadgeProps`, `BreadcrumbProps`, `BreadcrumbLinkProps`, `ButtonGroupProps`, `ButtonGroupSeparatorProps`, `CardProps`, `CarouselContentProps`, `CarouselItemProps`, `CarouselButtonProps`, `CollapseSize`, `CollapseGroupItem`, `ContextMenuProps`, `FieldProps`, `FieldControlProps`, `InputOtpProps`, the `Menubar*Props` types, `NativeSelectProps`, `NativeSelectOption`, `NativeSelectGroup`, `TableProps`, `TableSectionProps`, `TableCellProps`, `TableHeaderCellProps`, `ToastType`, `ToggleGroupProps` and `ToggleGroupItem`.
+- `PromptInput` can drive a real send. `onSubmit` may return a Promise: while it is pending the form is `aria-busy`, read-only and cannot send twice; the text and attachments are cleared when it resolves and kept when it rejects. The error goes to the new `onSubmitError(error, message)`; without it the error is re-thrown, so a failing send is never swallowed.
+- `PromptInput` text and attachments are controllable: `value`/`defaultValue`/`onValueChange` and `files`/`defaultFiles`/`onFilesChange` (also the way to add files from outside the field, e.g. a page-wide drop). A successful send reports `""` and `[]` through the change handlers.
+- `PromptInput` `onFilesRejected(files, "max-files")`: files over `maxFiles` (still 5 by default) are reported instead of dropped silently.
+- `PromptInput` `actions`: extra actions right before the submit button. As a function it receives `{ submit(handler?), canSend() }` (type `PromptInputActionsApi`), so a second send action such as "Interrupt and send" sends the draft with the same busy/clear/keep rules, also while streaming.
 
 ### Changed
 
 - `Reasoning` without a `duration` and without having streamed (e.g. a replayed log) is labelled "Reasoning" instead of the invented "Thought for a few seconds".
 - Smaller package: about 1.4 MB unpacked instead of 2.7 MB, and 316 KB packed instead of 553 KB. Source maps are no longer shipped (the JS is unminified and `lib/solid/` is plain JSX, so it stays readable when debugging). Each stylesheet now ships once in `lib/`, and the `solid` build imports it from there. The `ds` CLI's registry is minified and moves from `cli/registry.json` to `lib/registry.json`.
 - Terminal: `maxHeight` also takes a CSS length string ("50vh", "none"); numbers are still pixels. The panel is now a flex column, so with `maxHeight="none"` a Terminal stretched by its parent (e.g. `flex: 1`) gives the space to the scroll area.
+- `PromptInput` clears the field after `onSubmit` returns (a microtask later for synchronous handlers), not before it is known whether the send worked. `onSubmit` is typed `(message) => unknown`.
 
 ### Fixed
 

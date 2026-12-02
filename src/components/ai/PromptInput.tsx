@@ -1,8 +1,9 @@
-import { createSignal, For, Show, omit } from "solid-js";
+import { createEffect, createSignal, For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons";
 import { Button } from "../Button";
 import { Badge } from "../Badge";
+import { useControllable } from "../useControllable";
 import "./PromptInput.css";
 
 export type PromptInputStatus = "ready" | "submitted" | "streaming" | "error";
@@ -20,19 +21,53 @@ export interface PromptInputMessage {
   attachments: PromptInputAttachment[];
 }
 
+/** What a render-function `actions` slot receives. */
+export interface PromptInputActionsApi {
+  /**
+   * Sends the current draft through `handler` (default: onSubmit) with the same rules as the send button: busy while
+   * pending, cleared on success, kept on failure. Works while streaming, e.g. for "Interrupt and send". Resolves when
+   * the send settles; rejects with the handler's error when there is no onSubmitError.
+   */
+  submit: (handler?: (message: PromptInputMessage) => unknown) => Promise<void>;
+  /** True when there is text or an attachment, the field is enabled and no send is pending. */
+  canSend: () => boolean;
+}
+
 export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElement>, "onSubmit"> {
-  /** Called with the trimmed text and attachments when the user sends. The field is cleared afterwards. */
-  onSubmit?: (message: PromptInputMessage) => void;
+  /** The text (controlled). Pair with onValueChange. */
+  value?: string;
+  /** Initial text when uncontrolled. */
+  defaultValue?: string;
+  /** Called with the new text on every edit, and with "" when a send succeeds. */
+  onValueChange?: (value: string) => void;
+  /** The attachments (controlled). Pair with onFilesChange; also the way to add files from outside, e.g. a page-wide drop. */
+  files?: PromptInputAttachment[];
+  /** Initial attachments when uncontrolled. */
+  defaultFiles?: PromptInputAttachment[];
+  /** Called with the new list when the user attaches or removes files, and with [] when a send succeeds. */
+  onFilesChange?: (files: PromptInputAttachment[]) => void;
+  /**
+   * Called with the trimmed text and attachments when the user sends. May return a Promise: while it is pending the
+   * field is busy (read-only, no second send); the draft is cleared once it resolves and kept if it rejects.
+   */
+  onSubmit?: (message: PromptInputMessage) => unknown;
+  /** Called when onSubmit throws or rejects (the draft is kept). Without it the error is re-thrown, so it is never swallowed. */
+  onSubmitError?: (error: unknown, message: PromptInputMessage) => void;
   /** Called when the submit button is pressed while streaming. */
   onStop?: () => void;
   status?: PromptInputStatus;
   placeholder?: string;
   disabled?: boolean;
+  /** Most attachments the user can add (default 5). Files beyond it are not attached and go to onFilesRejected. */
   maxFiles?: number;
+  /** Called with the files that were picked, dropped or pasted but not attached because maxFiles was reached. */
+  onFilesRejected?: (files: File[], reason: "max-files") => void;
   /** Value for the file input's accept attribute. */
   accept?: string;
   /** Extra controls rendered in the footer, left of the submit button. */
   tools?: JSX.Element;
+  /** Extra actions rendered right before the submit button, e.g. a second send action. A function receives submit() and canSend(). */
+  actions?: JSX.Element | ((api: PromptInputActionsApi) => JSX.Element);
   "aria-label"?: string;
 }
 
@@ -49,37 +84,48 @@ const STATUS_TEXT: Record<PromptInputStatus, string> = { ready: "", submitted: "
 
 /** Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. */
 export function PromptInput(props: PromptInputProps) {
-  const rest = omit(props, "onSubmit", "onStop", "status", "placeholder", "disabled", "maxFiles", "accept", "tools", "class", "aria-label");
-  const [text, setText] = createSignal("");
-  const [files, setFiles] = createSignal<PromptInputAttachment[]>([]);
+  const rest = omit(props, "value", "defaultValue", "onValueChange", "files", "defaultFiles", "onFilesChange", "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "onFilesRejected", "accept", "tools", "actions", "class", "aria-label");
+  const [text, setText] = useControllable(() => props.value, props.defaultValue ?? "", (v) => props.onValueChange?.(v));
+  const [files, setFiles] = useControllable(() => props.files, props.defaultFiles ?? [], (v) => props.onFilesChange?.(v));
   const [dragging, setDragging] = createSignal(false);
+  const [pending, setPending] = createSignal(false);
   let ta!: HTMLTextAreaElement;
   let fileInput!: HTMLInputElement;
 
   const status = () => props.status ?? "ready";
   const busy = () => status() === "submitted" || status() === "streaming";
   const maxFiles = () => props.maxFiles ?? 5;
-  const canSend = () => !props.disabled && (text().trim().length > 0 || files().length > 0);
+  const canSend = () => !props.disabled && !pending() && (text().trim().length > 0 || files().length > 0);
 
-  const resize = () => {
+  // Fit the textarea to its text however it changed: typing, a controlled value, or the clear after a send.
+  createEffect(text, () => {
     ta.style.height = "auto";
     ta.style.height = `${Math.min(ta.scrollHeight, 200)}px`;
-  };
+  });
 
   const addFiles = (list: FileList | File[] | null | undefined) => {
-    if (!list || props.disabled) return;
-    const incoming = Array.from(list).map((f) => ({ id: `pi-${++uid}`, name: f.name, size: f.size, type: f.type, file: f }));
-    setFiles((cur) => [...cur, ...incoming].slice(0, maxFiles()));
+    if (!list || props.disabled || pending()) return;
+    const room = Math.max(0, maxFiles() - files().length);
+    const incoming = Array.from(list), accepted = incoming.slice(0, room), rejected = incoming.slice(room);
+    if (accepted.length) setFiles([...files(), ...accepted.map((f) => ({ id: `pi-${++uid}`, name: f.name, size: f.size, type: f.type, file: f }))]);
+    if (rejected.length) props.onFilesRejected?.(rejected, "max-files");
   };
 
-  const submit = () => {
-    if (busy()) { props.onStop?.(); return; }
+  const submit: PromptInputActionsApi["submit"] = async (handler) => {
     if (!canSend()) return;
-    props.onSubmit?.({ text: text().trim(), attachments: files() });
+    const message = { text: text().trim(), attachments: files() };
+    setPending(true);
+    try {
+      await (handler ?? props.onSubmit)?.(message);
+    } catch (error) {
+      if (!props.onSubmitError) throw error;
+      props.onSubmitError(error, message);
+      return;
+    } finally {
+      setPending(false);
+    }
     setText("");
     setFiles([]);
-    ta.value = "";
-    resize();
   };
 
   return (
@@ -87,7 +133,8 @@ export function PromptInput(props: PromptInputProps) {
       {...rest}
       class={["ds-pi", dragging() && "ds-pi--drag", props.disabled && "ds-pi--disabled", props.class]}
       aria-label={props["aria-label"] ?? "Message"}
-      onSubmit={(e) => { e.preventDefault(); submit(); }}
+      aria-busy={pending() ? "true" : undefined}
+      onSubmit={(e) => { e.preventDefault(); if (busy()) props.onStop?.(); else void submit(); }}
       onDragOver={(e) => { if (e.dataTransfer?.types.includes("Files")) { e.preventDefault(); setDragging(true); } }}
       onDragLeave={() => setDragging(false)}
       onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer?.files); }}
@@ -96,11 +143,11 @@ export function PromptInput(props: PromptInputProps) {
         <ul class="ds-pi__files" aria-label="Attachments">
           <For each={files()}>{(f) => (
             <li class="ds-pi__file">
-              <Badge tone="neutral" mono>{(f.name.split(".").pop() ?? "file").slice(0, 4).toUpperCase()}</Badge>
+              <Badge tone="neutral" mono>{f.name.split(".").pop()!.slice(0, 4).toUpperCase()}</Badge>
               <span class="ds-pi__file-name" title={f.name}>{f.name}</span>
               <span class="ds-pi__file-size">{formatSize(f.size)}</span>
-              <button type="button" class="ds-pi__file-remove" aria-label={`Remove ${f.name}`}
-                onClick={() => setFiles((cur) => cur.filter((x) => x.id !== f.id))}><Icon name="x" size="xs" /></button>
+              <button type="button" class="ds-pi__file-remove" aria-label={`Remove ${f.name}`} disabled={pending()}
+                onClick={() => setFiles(files().filter((x) => x.id !== f.id))}><Icon name="x" size="xs" /></button>
             </li>
           )}</For>
         </ul>
@@ -111,12 +158,13 @@ export function PromptInput(props: PromptInputProps) {
         rows={1}
         placeholder={props.placeholder ?? "Send a message..."}
         disabled={props.disabled}
+        readonly={pending()}
         aria-label="Message"
         value={text()}
-        onInput={(e) => { setText(e.currentTarget.value); resize(); }}
+        onInput={(e) => setText(e.currentTarget.value)}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy()) submit(); }
-          else if (e.key === "Backspace" && text() === "" && files().length) setFiles((cur) => cur.slice(0, -1));
+          if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy()) void submit(); }
+          else if (e.key === "Backspace" && !pending() && text() === "" && files().length) setFiles(files().slice(0, -1));
         }}
         onPaste={(e) => {
           const pasted = Array.from(e.clipboardData?.files ?? []);
@@ -127,22 +175,25 @@ export function PromptInput(props: PromptInputProps) {
         <div class="ds-pi__tools">
           <input ref={fileInput} type="file" multiple hidden accept={props.accept} tabindex={-1}
             onChange={(e) => { addFiles(e.currentTarget.files); e.currentTarget.value = ""; }} />
-          <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={props.disabled || files().length >= maxFiles()}
+          <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={props.disabled || pending() || files().length >= maxFiles()}
             onClick={() => fileInput.click()}><Icon name="paperclip" size="sm" /></Button>
           {props.tools}
         </div>
-        <Button
-          type="submit"
-          variant="primary"
-          size="sm"
-          shape="circle"
-          loading={status() === "submitted"}
-          disabled={props.disabled || (!busy() && !canSend())}
-          aria-label={busy() ? "Stop generating" : "Send message"}
-        >
-          {/* Filled square: a solid stop glyph reads better than an outline on the primary button. */}
-          {status() === "streaming" ? <Icon name="square-filled" size="xs" /> : status() === "submitted" ? null : <Icon name="arrow-up" size="sm" />}
-        </Button>
+        <div class="ds-pi__actions">
+          {typeof props.actions === "function" ? props.actions({ submit, canSend }) : props.actions}
+          <Button
+            type="submit"
+            variant="primary"
+            size="sm"
+            shape="circle"
+            loading={status() === "submitted" || pending()}
+            disabled={props.disabled || (!busy() && !canSend())}
+            aria-label={busy() ? "Stop generating" : "Send message"}
+          >
+            {/* Filled square: a solid stop glyph reads better than an outline on the primary button. */}
+            {status() === "streaming" ? <Icon name="square-filled" size="xs" /> : status() === "submitted" ? null : <Icon name="arrow-up" size="sm" />}
+          </Button>
+        </div>
       </div>
       <span class="ds-pi__status" role="status" aria-live="polite">
         {STATUS_TEXT[status()]}
