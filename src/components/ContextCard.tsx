@@ -3,7 +3,8 @@ import { createSignal, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Popover.css";
 import "./ContextCard.css";
-import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
+import { RtlLocale } from "./rtlLocale";
+import { resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export interface ContextCardProps {
   /** Element that reveals the card on hover or focus (rendered as a link-like anchor). */

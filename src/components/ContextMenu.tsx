@@ -4,7 +4,8 @@ import { MenuEntries, type MenuEntry } from "./Menu";
 import { keepMenuAutoFocus } from "./menuFocus";
 import "./Menu.css";
 import "./ContextMenu.css";
-import { RtlLocale, useOverlayDir } from "./overlayDir";
+import { RtlLocale } from "./rtlLocale";
+import { useOverlayDir } from "./overlayDir";
 
 export interface ContextMenuProps {
   /** The area that responds to right-click (or long-press on touch). */

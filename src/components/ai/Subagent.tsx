@@ -1,4 +1,4 @@
-import { Collapsible } from "@kobalte/core/collapsible";
+import { Disclosure } from "../disclosure";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
@@ -55,8 +55,8 @@ export function SubagentTool(props: { tool: SubagentToolCall }) {
   const t = () => props.tool;
   const hasDetail = () => t().input !== undefined || t().output !== undefined || !!t().error;
   return (
-    <Collapsible class="ds-subagent__tool" disabled={!hasDetail()}>
-      <Collapsible.Trigger class="ds-subagent__tool-trigger">
+    <Disclosure class="ds-subagent__tool" disabled={!hasDetail()}>
+      <Disclosure.Trigger class="ds-subagent__tool-trigger">
         <Show when={t().status === "running"} fallback={
           <StatusDot tone={t().status === "error" ? "danger" : "success"} label={t().status === "error" ? "Failed" : "Done"} />
         }>
@@ -64,8 +64,8 @@ export function SubagentTool(props: { tool: SubagentToolCall }) {
         </Show>
         <code class="ds-subagent__tool-name">{t().name}</code>
         <Show when={hasDetail()}><Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-subagent__chevron" /></Show>
-      </Collapsible.Trigger>
-      <Collapsible.Content class="ds-subagent__tool-content">
+      </Disclosure.Trigger>
+      <Disclosure.Content class="ds-subagent__tool-content">
         <div class="ds-subagent__tool-body">
           <Show when={t().input !== undefined}>
             <div class="ds-subagent__label">Input</div>
@@ -80,8 +80,8 @@ export function SubagentTool(props: { tool: SubagentToolCall }) {
             <pre class="ds-subagent__pre" dir="ltr">{fmt(t().output)}</pre>
           </Show>
         </div>
-      </Collapsible.Content>
-    </Collapsible>
+      </Disclosure.Content>
+    </Disclosure>
   );
 }
 
@@ -91,13 +91,13 @@ export function Subagent(props: SubagentProps) {
   const s = () => STATUS[status()];
   const count = () => props.tools?.length ?? 0;
   return (
-    <Collapsible
+    <Disclosure
       class={["ds-subagent", `ds-subagent--${status()}`, props.class]}
       open={props.open}
       defaultOpen={props.defaultOpen}
       onOpenChange={props.onOpenChange}
     >
-      <Collapsible.Trigger class="ds-subagent__trigger">
+      <Disclosure.Trigger class="ds-subagent__trigger">
         <span class="ds-subagent__icon"><Icon name="bot" fallback={bot} size="sm" /></span>
         <span class="ds-subagent__name">{props.name}</span>
         <Badge tone={s().tone} size="sm">
@@ -109,8 +109,8 @@ export function Subagent(props: SubagentProps) {
           <Show when={props.duration !== undefined}>{count() > 0 ? " · " : ""}{props.duration}s</Show>
         </span>
         <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-subagent__chevron" />
-      </Collapsible.Trigger>
-      <Collapsible.Content class="ds-subagent__content">
+      </Disclosure.Trigger>
+      <Disclosure.Content class="ds-subagent__content">
         <div class="ds-subagent__body">
           <Show when={props.task}>
             <div>
@@ -137,7 +137,7 @@ export function Subagent(props: SubagentProps) {
             </div>
           </Show>
         </div>
-      </Collapsible.Content>
-    </Collapsible>
+      </Disclosure.Content>
+    </Disclosure>
   );
 }

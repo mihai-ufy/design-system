@@ -3,7 +3,8 @@ import type { JSX } from "@solidjs/web";
 import { Button } from "./Button";
 import "./Modal.css";
 import "./AlertDialog.css";
-import { RtlLocale, useOverlayDir } from "./overlayDir";
+import { RtlLocale } from "./rtlLocale";
+import { useOverlayDir } from "./overlayDir";
 
 export interface AlertDialogProps {
   open?: boolean;

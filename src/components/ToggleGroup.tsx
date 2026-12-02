@@ -1,9 +1,10 @@
 import "./Toggle.css";
 import "./ToggleGroup.css";
-import { ToggleGroup as KToggleGroup } from "@kobalte/core/toggle-group";
-import { For, omit } from "solid-js";
+import { createMemo, createSignal, For, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { RtlLocale } from "./overlayDir";
+import { useControllable } from "./useControllable";
+import { callHandler } from "./callHandler";
+import { focusable, isRtlElement, rovingKeydown } from "./roving";
 
 export interface ToggleGroupItem {
   value: string;
@@ -27,34 +28,66 @@ export interface ToggleGroupProps extends Omit<JSX.HTMLAttributes<HTMLDivElement
   disabled?: boolean;
 }
 
-/** A set of toggle buttons sharing one selection model, with roving keyboard focus (Kobalte ToggleGroup). */
+/**
+ * A set of toggle buttons sharing one selection model. The group is one tab stop (the last focused item, else the
+ * first pressed, else the first enabled); arrow keys move between items (mirrored in RTL), Home/End jump to the ends,
+ * Space/Enter toggle.
+ */
 export function ToggleGroup(props: ToggleGroupProps) {
-  const rest = omit(props, "items", "type", "value", "defaultValue", "onChange", "variant", "size", "orientation", "disabled", "class");
+  const rest = omit(props, "items", "type", "value", "defaultValue", "onChange", "variant", "size", "orientation", "disabled", "class", "onKeyDown");
   const multiple = () => props.type === "multiple";
   const variant = () => props.variant ?? "default";
   const orientation = () => props.orientation ?? "horizontal";
-  // RtlLocale gives Kobalte an RTL locale so Left/Right arrow keys follow the visual order.
+  const asList = (v: string | string[] | undefined) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
+  const [value, setValue] = useControllable<string | string[] | undefined>(
+    () => props.value,
+    props.defaultValue,
+    (v) => props.onChange?.(v),
+  );
+  const pressed = createMemo(() => asList(value()));
+  const isDisabled = (item: ToggleGroupItem) => !!(props.disabled || item.disabled);
+  const toggle = (item: ToggleGroupItem) => {
+    if (isDisabled(item)) return;
+    const on = pressed().includes(item.value);
+    if (multiple()) setValue(on ? pressed().filter((v) => v !== item.value) : [...pressed(), item.value]);
+    else setValue(on ? undefined : item.value);
+  };
+  const [focused, setFocused] = createSignal<string>();
+  const tabStop = createMemo(() => {
+    const enabled = props.items.filter((item) => !isDisabled(item));
+    return (enabled.find((item) => item.value === focused()) ?? enabled.find((item) => pressed().includes(item.value)) ?? enabled[0])?.value;
+  });
+  let group!: HTMLDivElement;
+  const onKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {
+    callHandler(props.onKeyDown, e);
+    if (!e.defaultPrevented) rovingKeydown(e, focusable(group.querySelectorAll(":scope > button")), { orientation: orientation(), rtl: isRtlElement(group) });
+  };
   return (
-    <RtlLocale><KToggleGroup
+    <div
+      role="group"
       {...rest}
-      multiple={multiple()}
-      value={props.value as never}
-      defaultValue={props.defaultValue as never}
-      onChange={(v: unknown) => props.onChange?.((multiple() ? v : v ?? undefined) as string | string[] | undefined)}
-      orientation={orientation()}
-      disabled={props.disabled}
+      ref={group}
+      data-orientation={orientation()}
       class={["ds-togglegroup", `ds-togglegroup--${variant()}`, `ds-togglegroup--${orientation()}`, props.class]}
+      onKeyDown={onKeyDown}
     >
       <For each={props.items}>{(item) => (
-        <KToggleGroup.Item
-          value={item.value}
-          disabled={item.disabled}
+        <button
+          type="button"
+          aria-pressed={pressed().includes(item.value) ? "true" : "false"}
           aria-label={item["aria-label"]}
+          disabled={isDisabled(item)}
+          tabindex={item.value === tabStop() ? 0 : -1}
+          data-pressed={pressed().includes(item.value) ? "" : undefined}
+          data-disabled={isDisabled(item) ? "" : undefined}
+          data-orientation={orientation()}
           class={["ds-toggle", `ds-toggle--${variant()}`, `ds-toggle--${props.size ?? "md"}`]}
+          onFocus={() => setFocused(item.value)}
+          onClick={(e) => { e.currentTarget.focus(); toggle(item); }}
         >
           {item.label}
-        </KToggleGroup.Item>
+        </button>
       )}</For>
-    </KToggleGroup></RtlLocale>
+    </div>
   );
 }

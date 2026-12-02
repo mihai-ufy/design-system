@@ -5,7 +5,8 @@ import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
 import { check, chevronDown } from "../../icons/glyphs";
 import { Badge } from "../Badge";
-import { RtlLocale, useOverlayDir } from "../overlayDir";
+import { RtlLocale } from "../rtlLocale";
+import { useOverlayDir } from "../overlayDir";
 import { keepMenuAutoFocus } from "../menuFocus";
 import "./ModelSelector.css";
 

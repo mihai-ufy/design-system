@@ -4,7 +4,8 @@ import type { JSX } from "@solidjs/web";
 import "./Modal.css";
 import { Icon } from "../icons/Icon";
 import { x } from "../icons/glyphs";
-import { RtlLocale, useOverlayDir } from "./overlayDir";
+import { RtlLocale } from "./rtlLocale";
+import { useOverlayDir } from "./overlayDir";
 
 export interface ModalProps {
   open?: boolean;

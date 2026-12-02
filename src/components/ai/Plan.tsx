@@ -1,4 +1,4 @@
-import { Collapsible } from "@kobalte/core/collapsible";
+import { Disclosure } from "../disclosure";
 import { For, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
@@ -72,13 +72,13 @@ function PlanStepItem(props: { step: PlanStep; index: number; onToggle?: PlanPro
           </button>
         </Show>
         <Show when={s().detail} fallback={<div class="ds-plan__label">{title()}</div>}>
-          <Collapsible class="ds-plan__step-collapse">
-            <Collapsible.Trigger class="ds-plan__step-trigger">
+          <Disclosure class="ds-plan__step-collapse">
+            <Disclosure.Trigger class="ds-plan__step-trigger">
               {title()}
               <Icon name="chevron-down" fallback={chevronDown} size="xs" class="ds-plan__chev" />
-            </Collapsible.Trigger>
-            <Collapsible.Content class="ds-plan__detail"><div class="ds-plan__detail-body">{s().detail}</div></Collapsible.Content>
-          </Collapsible>
+            </Disclosure.Trigger>
+            <Disclosure.Content class="ds-plan__detail"><div class="ds-plan__detail-body">{s().detail}</div></Disclosure.Content>
+          </Disclosure>
         </Show>
         <span class="ds-plan__sr">{STATUS_LABEL[s().status]}</span>
       </div>
@@ -92,7 +92,7 @@ export function Plan(props: PlanProps) {
   const done = createMemo(() => props.steps.filter((s) => s.status === "done" || s.status === "skipped").length);
   const hasError = () => props.steps.some((s) => s.status === "error");
   return (
-    <Collapsible
+    <Disclosure
       class={["ds-plan", props.class]}
       open={props.open} defaultOpen={props.defaultOpen ?? true} onOpenChange={props.onOpenChange}
     >
@@ -107,18 +107,18 @@ export function Plan(props: PlanProps) {
           </div>
           <Show when={props.description}><p class="ds-plan__desc">{props.description}</p></Show>
         </div>
-        <Collapsible.Trigger class="ds-plan__toggle" aria-label="Toggle plan">
+        <Disclosure.Trigger class="ds-plan__toggle" aria-label="Toggle plan">
           <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-plan__chev" />
-        </Collapsible.Trigger>
+        </Disclosure.Trigger>
       </div>
       <Progress size="sm" tone={hasError() ? "danger" : done() === total() ? "success" : "primary"}
         value={done()} max={Math.max(total(), 1)} label="Plan progress" class="ds-plan__progress" />
-      <Collapsible.Content class="ds-plan__content">
+      <Disclosure.Content class="ds-plan__content">
         <ol class="ds-plan__steps" aria-label="Plan steps">
           <For each={props.steps}>{(step, i) => <PlanStepItem step={step} index={i()} onToggle={props.onStepToggle} />}</For>
         </ol>
         <Show when={props.actions}><div class="ds-plan__footer">{props.actions}</div></Show>
-      </Collapsible.Content>
-    </Collapsible>
+      </Disclosure.Content>
+    </Disclosure>
   );
 }

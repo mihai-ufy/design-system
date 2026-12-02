@@ -11,9 +11,9 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --ds-duration-instant: 0ms; --ds-duration-fast: 0ms; --ds-duration-base: 0ms; --ds-duration-slow: 0ms; }
 }
-/* Height animation for Kobalte Collapsible content (Collapse and the AI disclosure components). */
-@keyframes ds-collapse-down { from { height: 0; } to { height: var(--kb-collapsible-content-height); } }
-@keyframes ds-collapse-up { from { height: var(--kb-collapsible-content-height); } to { height: 0; } }
-/* Same for Kobalte Accordion content (Accordion and Collapse's accordion mode). */
-@keyframes ds-accordion-down { from { height: 0; } to { height: var(--kb-accordion-content-height); } }
-@keyframes ds-accordion-up { from { height: var(--kb-accordion-content-height); } to { height: 0; } }
+/* Height animation for disclosure content (Collapse, Accordion and the AI disclosure components); the height comes from components/disclosure.tsx. */
+@keyframes ds-collapse-down { from { height: 0; } to { height: var(--ds-disclosure-height); } }
+@keyframes ds-collapse-up { from { height: var(--ds-disclosure-height); } to { height: 0; } }
+/* Same, under the names Accordion and Collapse's accordion mode use. */
+@keyframes ds-accordion-down { from { height: 0; } to { height: var(--ds-disclosure-height); } }
+@keyframes ds-accordion-up { from { height: var(--ds-disclosure-height); } to { height: 0; } }

@@ -1,5 +1,5 @@
 import "./Accordion.css";
-import { Accordion as KAccordion } from "@kobalte/core/accordion";
+import { Disclosure, DisclosureGroup, DisclosureGroupItem } from "./disclosure";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons/Icon";
 import { chevronDown } from "../icons/glyphs";
@@ -33,46 +33,45 @@ export interface AccordionContentProps {
   children?: JSX.Element;
 }
 
-/** Vertically stacked set of expandable sections, built on Kobalte Accordion. */
+/** Vertically stacked set of expandable sections; Up/Down/Home/End move between the headers. */
 export function Accordion(props: AccordionProps) {
-  const multiple = () => props.type === "multiple";
   return (
-    <KAccordion
+    <DisclosureGroup
       class={["ds-accordion", props.class]}
-      multiple={multiple()}
-      collapsible={multiple() ? undefined : props.collapsible ?? true}
+      multiple={props.type === "multiple"}
+      collapsible={props.collapsible}
       value={props.value}
       defaultValue={props.defaultValue}
       onChange={props.onValueChange}
     >
       {props.children}
-    </KAccordion>
+    </DisclosureGroup>
   );
 }
 
 export function AccordionItem(props: AccordionItemProps) {
   return (
-    <KAccordion.Item class={["ds-accordion__item", props.class]} value={props.value} disabled={props.disabled}>
+    <DisclosureGroupItem class={["ds-accordion__item", props.class]} value={props.value} disabled={props.disabled}>
       {props.children}
-    </KAccordion.Item>
+    </DisclosureGroupItem>
   );
 }
 
 export function AccordionTrigger(props: AccordionTriggerProps) {
   return (
-    <KAccordion.Header class="ds-accordion__header">
-      <KAccordion.Trigger class={["ds-accordion__trigger", props.class]}>
+    <Disclosure.Header class="ds-accordion__header">
+      <Disclosure.Trigger class={["ds-accordion__trigger", props.class]}>
         <span class="ds-accordion__title">{props.children}</span>
         <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-accordion__icon" />
-      </KAccordion.Trigger>
-    </KAccordion.Header>
+      </Disclosure.Trigger>
+    </Disclosure.Header>
   );
 }
 
 export function AccordionContent(props: AccordionContentProps) {
   return (
-    <KAccordion.Content class={["ds-accordion__content", props.class]}>
+    <Disclosure.Content class={["ds-accordion__content", props.class]}>
       <div class="ds-accordion__body">{props.children}</div>
-    </KAccordion.Content>
+    </Disclosure.Content>
   );
 }
