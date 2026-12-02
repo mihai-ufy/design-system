@@ -10,7 +10,7 @@
 .ds-input-group[data-disabled] .ds-input-group__addon { pointer-events: none; }
 
 .ds-input-group__control { flex: 1 1 0; min-width: 0; border: 0; outline: 0; background: transparent; color: inherit;
-  font: inherit; font-size: var(--ds-text-md); padding: var(--ds-space-2) var(--ds-space-3); box-shadow: none; }
+  font: inherit; font-size: max(var(--ds-text-md), var(--ds-text-control-min)); padding: var(--ds-space-2) var(--ds-space-3); box-shadow: none; }
 .ds-input-group__control::placeholder { color: var(--ds-text-muted); }
 .ds-input-group__control:disabled { cursor: not-allowed; }
 .ds-input-group__textarea { resize: vertical; min-height: 64px; flex-basis: 100%; }

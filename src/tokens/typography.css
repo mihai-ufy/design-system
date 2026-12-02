@@ -3,6 +3,8 @@
   --ds-text-overline: 0.6875rem; /* 11px, uppercase */
   --ds-text-xs: 0.75rem;         /* 12px caption */
   --ds-text-input: 0.875rem;     /* 14px inputs and nav links */
+  /* Floor for form-control text; raised on touch screens because iOS Safari zooms into focused fields under 16px. */
+  --ds-text-control-min: 0px;
   --ds-text-xl: 1.5rem;          /* 24px subhead */
   --ds-text-2xl: 2rem;           /* 32px section heading */
   --ds-text-3xl: 3.75rem;        /* 60px headline */
@@ -17,4 +19,7 @@
   --ds-tracking-tight: -0.03em;
   --ds-tracking-display: -0.04em;
   --ds-tracking-normal: 0;
+}
+@media (pointer: coarse) {
+  :root { --ds-text-control-min: 16px; }
 }

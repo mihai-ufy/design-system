@@ -1,6 +1,6 @@
 import "./Breadcrumb.css";
 import { omit } from "solid-js";
-import type { JSX } from "@solidjs/web";
+import { Dynamic, type JSX } from "@solidjs/web";
 import { Icon } from "../icons";
 
 export interface BreadcrumbProps extends JSX.HTMLAttributes<HTMLElement> {
@@ -23,9 +23,16 @@ export function BreadcrumbItem(props: JSX.LiHTMLAttributes<HTMLLIElement>) {
   return <li {...rest} class={["ds-breadcrumb__item", props.class]} />;
 }
 
-export function BreadcrumbLink(props: JSX.AnchorHTMLAttributes<HTMLAnchorElement>) {
+/** A link with `href`; with `onClick` and no `href` (state-driven navigation) a `<button type="button">` styled the same. */
+export type BreadcrumbLinkProps =
+  | (JSX.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })
+  | (JSX.ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined; onClick: JSX.EventHandlerUnion<HTMLButtonElement, MouseEvent> })
+  | (JSX.AnchorHTMLAttributes<HTMLAnchorElement> & { href?: undefined; onClick?: undefined });
+
+export function BreadcrumbLink(props: BreadcrumbLinkProps) {
   const rest = omit(props, "class");
-  return <a {...rest} class={["ds-breadcrumb__link", props.class]} />;
+  const button = () => props.href === undefined && !!props.onClick;
+  return <Dynamic component={button() ? "button" : "a"} type={button() ? "button" : undefined} {...rest} class={["ds-breadcrumb__link", props.class]} />;
 }
 
 export function BreadcrumbPage(props: JSX.HTMLAttributes<HTMLSpanElement>) {

@@ -22,3 +22,8 @@
 @keyframes ds-modal-fade { from { opacity: 0; } }
 @keyframes ds-modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @media (prefers-reduced-motion: reduce) { .ds-modal, .ds-modal__overlay { animation: none !important; } }
+/* Body and actions stay flex children of .ds-modal, so the body keeps scrolling inside the form. */
+.ds-modal__form { display: contents; }
+/* A non-interactive trigger (text, an icon) is wrapped in a bare button that looks like its content. */
+button.ds-modal__trigger { appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+button.ds-modal__trigger:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 2px; box-shadow: var(--ds-ring); border-radius: var(--ds-radius-sm); }

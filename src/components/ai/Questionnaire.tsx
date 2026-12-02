@@ -1,5 +1,5 @@
 import "./Questionnaire.css";
-import { createSignal, createUniqueId, For, Show } from "solid-js";
+import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "../Button";
 
@@ -20,10 +20,19 @@ export type QuestionnaireAnswers = Record<string, string | string[]>;
 
 export interface QuestionnaireProps {
   items: QuestionnaireItem[];
-  /** Called with the answers once the last question is submitted. Skipped questions are omitted. */
-  onSubmit?: (answers: QuestionnaireAnswers) => void;
+  /**
+   * Called with the answers once the last question is submitted. Skipped questions are omitted.
+   * Return a Promise to keep the form busy (locked, Submit loading) until it settles.
+   */
+  onSubmit?: ((answers: QuestionnaireAnswers) => void) | ((answers: QuestionnaireAnswers) => Promise<unknown>);
   /** Called whenever the active step changes. */
   onStepChange?: (index: number) => void;
+  /** Locks every control. */
+  disabled?: boolean;
+  /** Locks every control, sets aria-busy and shows Submit loading, e.g. while the answers are being sent. */
+  busy?: boolean;
+  /** Extra controls for the action row, e.g. a "Decline" button. */
+  actions?: JSX.Element;
   /** Accessible name of the form. */
   label?: string;
   class?: string;
@@ -36,8 +45,13 @@ export function Questionnaire(props: QuestionnaireProps) {
   const [picked, setPicked] = createSignal<Record<string, string[]>>({});
   const [typed, setTyped] = createSignal<Record<string, string>>({});
   const [error, setError] = createSignal<string>();
-  const total = () => props.items.length;
-  const item = () => props.items[step()];
+  const [sending, setSending] = createSignal(false);
+  // Read props.items once per change: an inline array literal is a getter that rebuilds its elements on every read.
+  const items = createMemo(() => props.items);
+  const total = () => items().length;
+  const item = createMemo(() => items()[step()]);
+  const busy = () => !!props.busy || sending();
+  const locked = () => !!props.disabled || busy();
   const isLast = () => step() >= total() - 1;
 
   const answerOf = (it: QuestionnaireItem): string | string[] | undefined => {
@@ -58,11 +72,16 @@ export function Questionnaire(props: QuestionnaireProps) {
   const submit = (skipping = false) => {
     if (!skipping && !validate()) return;
     const out: QuestionnaireAnswers = {};
-    props.items.forEach((it) => {
+    items().forEach((it) => {
       const a = answerOf(it);
       if (a !== undefined) out[it.name] = a;
     });
-    props.onSubmit?.(out);
+    const pending = props.onSubmit?.(out);
+    if (pending instanceof Promise) {
+      setSending(true);
+      const done = () => setSending(false);
+      pending.then(done, done);
+    }
   };
   const choose = (it: QuestionnaireItem, value: string, on: boolean) => {
     setError(undefined);
@@ -85,7 +104,8 @@ export function Questionnaire(props: QuestionnaireProps) {
       class={["ds-questionnaire", props.class]}
       aria-label={props.label ?? "Questionnaire"}
       novalidate
-      onSubmit={(e) => { e.preventDefault(); isLast() ? submit() : next(); }}
+      aria-busy={busy() ? "true" : undefined}
+      onSubmit={(e) => { e.preventDefault(); if (!locked()) isLast() ? submit() : next(); }}
     >
       <Show when={total() > 0}>
         <Show when={total() > 1}>
@@ -104,7 +124,7 @@ export function Questionnaire(props: QuestionnaireProps) {
             </span>
           </div>
         </Show>
-        <fieldset class="ds-questionnaire__item" aria-describedby={[item().description && `${uid}-d`, `${uid}-e`].filter(Boolean).join(" ")} aria-required={item().required ? "true" : undefined}>
+        <fieldset class="ds-questionnaire__item" disabled={locked()} aria-describedby={[item().description && `${uid}-d`, `${uid}-e`].filter(Boolean).join(" ")} aria-required={item().required ? "true" : undefined}>
           <legend class="ds-questionnaire__title">{item().prompt}</legend>
           <Show when={item().description}><p id={`${uid}-d`} class="ds-questionnaire__description">{item().description}</p></Show>
           <div class="ds-questionnaire__choices">
@@ -138,10 +158,11 @@ export function Questionnaire(props: QuestionnaireProps) {
           <p id={`${uid}-e`} class="ds-questionnaire__error" role="alert">{error()}</p>
         </fieldset>
         <div class="ds-questionnaire__actions">
-          <Show when={total() > 1}><Button size="sm" variant="ghost" disabled={step() === 0} onClick={() => go(step() - 1)}>Previous</Button></Show>
+          <Show when={total() > 1}><Button size="sm" variant="ghost" disabled={locked() || step() === 0} onClick={() => go(step() - 1)}>Previous</Button></Show>
           <span class="ds-questionnaire__spacer" />
-          <Show when={!item().required}><Button size="sm" variant="ghost" onClick={skip}>Skip</Button></Show>
-          <Button size="sm" type="submit">{isLast() ? "Submit" : "Next"}</Button>
+          {props.actions}
+          <Show when={!item().required}><Button size="sm" variant="ghost" disabled={locked()} onClick={skip}>Skip</Button></Show>
+          <Button size="sm" type="submit" disabled={!!props.disabled} loading={busy()}>{isLast() ? "Submit" : "Next"}</Button>
         </div>
       </Show>
     </form>

@@ -19,6 +19,10 @@ describe("Menu", () => {
     const { container } = mount(() => <Menu trigger="A" triggerClass="x" items={[]} />);
     expect(container.querySelector("button")!.className).toBe("x");
   });
+  it("triggerVariant and triggerSize style the trigger like a Button of that variant and size", () => {
+    const { container } = mount(() => <Menu trigger="A" triggerVariant="ghost" triggerSize="sm" items={[]} />);
+    expect(container.querySelector("button")!.className).toBe("ds-btn ds-btn--ghost ds-btn--sm ds-btn--square ds-menu__trigger");
+  });
   it("opens on click and lists items", async () => {
     const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "One" }, { label: "Two" }]} />);
     await user.click(container.querySelector("button")!); await settle();

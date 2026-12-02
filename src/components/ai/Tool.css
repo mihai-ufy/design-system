@@ -4,8 +4,9 @@
 .ds-tool__trigger:hover { background: var(--ds-bg-alt); }
 .ds-tool__trigger:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: -1px; box-shadow: var(--ds-ring); }
 .ds-tool__icon, .ds-tool__chevron { flex: none; color: var(--ds-text-secondary); }
-.ds-tool__name { flex: 1; min-width: 0; font-family: var(--ds-font-mono, monospace); font-size: var(--ds-text-sm); font-weight: var(--ds-weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ds-tool__status { display: inline-flex; align-items: center; gap: var(--ds-space-1); flex: none; }
+.ds-tool__name { flex: 0 1 auto; min-width: 0; font-family: var(--ds-font-mono, monospace); font-size: var(--ds-text-sm); font-weight: var(--ds-weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-tool__detail { flex: 1 1 0; min-width: 0; color: var(--ds-text-secondary); font-family: var(--ds-font-mono, monospace); font-size: var(--ds-text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-tool__status { display: inline-flex; align-items: center; gap: var(--ds-space-1); flex: none; margin-inline-start: auto; }
 .ds-tool__duration { flex: none; color: var(--ds-text-secondary); font-size: var(--ds-text-sm); font-variant-numeric: tabular-nums; }
 .ds-tool__chevron { transition: transform var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-tool__trigger[data-expanded] .ds-tool__chevron { transform: rotate(180deg); }

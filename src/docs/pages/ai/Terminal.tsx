@@ -11,7 +11,7 @@ const props: PropRow[] = [
   ["title", "JSX.Element", "\"Terminal\"", "Header label."],
   ["command", "string", "-", "Command shown next to the title."],
   ["onClear", "() => void", "-", "Shows a Clear button that calls this handler."],
-  ["maxHeight", "number", "320", "Max height of the scroll area in px."],
+  ["maxHeight", "number | string", "320", "Max height of the scroll area: pixels, or any CSS length (\"50vh\", \"none\"). To fill a flex parent, pass \"none\" and stretch the Terminal (e.g. flex: 1 via class)."],
   ["class", "string", "-", "Extra class names."],
 ];
 

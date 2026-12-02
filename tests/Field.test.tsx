@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
+import { TextField } from "../src/components/TextField";
 import { Field } from "../src/components/Field";
 
 const root = (c: HTMLElement) => c.querySelector(".ds-formfield")!;
@@ -71,5 +72,22 @@ describe("Field", () => {
     setErr("Nope"); await settle();
     expect(input.getAttribute("aria-invalid")).toBe("true");
     expect(container.querySelector(".ds-formfield__error")!.textContent).toBe("Nope");
+  });
+  it("vertical: the label sits as close to its control as TextField's does", () => {
+    useStyles("src/components/components.css", "src/components/Field.css", "src/components/TextField.css", "src/components/Label.css");
+    const { container } = mount(() => <>
+      <Field label="Email">{(a) => <input {...a} class="ds-input" />}</Field>
+      <TextField label="Email" />
+    </>);
+    const field = getComputedStyle(root(container)), textField = getComputedStyle(container.querySelector(".ds-textfield")!);
+    expect(field.flexDirection).toBe("column");
+    expect(field.rowGap).toBe(textField.rowGap);
+    const lineHeight = (sel: string) => getComputedStyle(container.querySelector(sel)!).lineHeight;
+    expect(lineHeight(".ds-formfield__label")).toBe(lineHeight(".ds-textfield .ds-field__label"));
+  });
+  it("horizontal: keeps a wider gap between the label column and the control", () => {
+    useStyles("src/components/components.css", "src/components/Field.css");
+    const { container } = mount(() => <Field label="Email" orientation="horizontal">{(a) => <input {...a} />}</Field>);
+    expect(getComputedStyle(root(container)).columnGap).toBe("8px");
   });
 });

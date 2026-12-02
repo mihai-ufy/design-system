@@ -1,12 +1,14 @@
+import { createSignal, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "../../../components/Breadcrumb";
+import { Button } from "../../../components/Button";
 
 const props: PropRow[] = [
   ["Breadcrumb label", "string", '"Breadcrumb"', "Accessible name of the nav landmark."],
   ["BreadcrumbList", "ol attributes", "-", "Ordered list of items."],
   ["BreadcrumbItem", "li attributes", "-", "Wraps a link, page or ellipsis."],
-  ["BreadcrumbLink", "a attributes", "-", "Navigates to an ancestor page (href, onClick, ...)."],
+  ["BreadcrumbLink", "a or button attributes", "-", "Navigates to an ancestor page. With href it is a link; with onClick and no href it is a button styled the same (state-driven navigation)."],
   ["BreadcrumbPage", "span attributes", "-", "The current page; sets aria-current=\"page\"."],
   ["BreadcrumbSeparator", "li attributes", "chevron", "Children replace the default chevron icon."],
   ["BreadcrumbEllipsis", "span attributes", "-", "Marks collapsed items; adds a screen-reader label \"More\"."],
@@ -14,6 +16,7 @@ const props: PropRow[] = [
 ];
 
 export default function BreadcrumbPage_() {
+  const [folder, setFolder] = createSignal<string | null>("Reports");
   return (
     <PageShell title="Breadcrumb" section="Components" description="Shows the path to the current page and lets people jump back to any ancestor.">
       <Example code={`<Breadcrumb>
@@ -85,6 +88,23 @@ export default function BreadcrumbPage_() {
               <BreadcrumbItem><BreadcrumbPage>Breadcrumb</BreadcrumbPage></BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
+        </Example>
+      </Section>
+
+      <Section title="Without URLs" description={<>When navigation is app state rather than a URL, give <code>BreadcrumbLink</code> an <code>onClick</code> and no <code>href</code>: it renders a <code>button</code> that looks the same.</>}>
+        <Example code={`<BreadcrumbItem><BreadcrumbLink onClick={() => setFolder(null)}>All files</BreadcrumbLink></BreadcrumbItem>
+<BreadcrumbSeparator />
+<BreadcrumbItem><BreadcrumbPage>{folder()}</BreadcrumbPage></BreadcrumbItem>`}>
+          <Breadcrumb label="Folder">
+            <BreadcrumbList>
+              <BreadcrumbItem><BreadcrumbLink onClick={() => setFolder(null)}>All files</BreadcrumbLink></BreadcrumbItem>
+              <Show when={folder()}>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem><BreadcrumbPage>{folder()}</BreadcrumbPage></BreadcrumbItem>
+              </Show>
+            </BreadcrumbList>
+          </Breadcrumb>
+          <Show when={!folder()}><Button size="sm" variant="secondary" onClick={() => setFolder("Reports")}>Open Reports</Button></Show>
         </Example>
       </Section>
 

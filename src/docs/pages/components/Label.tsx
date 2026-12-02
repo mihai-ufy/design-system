@@ -34,6 +34,20 @@ export default function LabelPage() {
         </Example>
       </Section>
 
+      <Section title="Wrapping the control" description="A label can wrap its control instead of using for. Text inputs, textareas and selects go on their own full-width row under the text; checkboxes and radios stay inline.">
+        <Example layout="column" class="lbl__demo" code={`<Label required>
+  Full name
+  <input class="ds-input" type="text" required />
+</Label>
+<Label><input type="checkbox" /> Remember me</Label>`}>
+          <Label required>
+            Full name
+            <input class="ds-input" type="text" required />
+          </Label>
+          <Label><input type="checkbox" /> Remember me</Label>
+        </Example>
+      </Section>
+
       <Section title="Disabled" description="The label dims when the control right after it is disabled.">
         <Example layout="column" class="lbl__demo" code={`<Label for="off">Disabled field</Label>
 <input class="ds-input" id="off" type="text" disabled value="Cannot edit" />`}>

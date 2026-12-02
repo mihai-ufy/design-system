@@ -9,7 +9,7 @@ import "./Reasoning.css";
 export interface ReasoningProps {
   /** True while the model is still thinking. Opens the panel automatically. */
   streaming?: boolean;
-  /** Seconds spent thinking. When omitted it is measured from the streaming flag. */
+  /** Seconds spent thinking. When omitted it is measured from the streaming flag; if neither is known the label reads "Reasoning". */
   duration?: number;
   /** Controlled open state. */
   open?: boolean;
@@ -51,7 +51,7 @@ export function Reasoning(props: ReasoningProps) {
   const seconds = () => props.duration ?? measured();
   const label = () => props.label ?? (props.streaming
     ? "Thinking..."
-    : seconds() === undefined ? "Thought for a few seconds" : `Thought for ${seconds()} second${seconds() === 1 ? "" : "s"}`);
+    : seconds() === undefined ? "Reasoning" : `Thought for ${seconds()} second${seconds() === 1 ? "" : "s"}`);
 
   return (
     <Collapsible class={["ds-reasoning", props.class]} open={open()} onOpenChange={set}>
