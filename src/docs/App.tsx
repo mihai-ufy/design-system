@@ -67,10 +67,12 @@ export function App() {
   // Growing past the phone breakpoint hides the burger: don't leave the page locked behind it.
   window.matchMedia("(max-width: 768px)").addEventListener("change", (e) => { if (!e.matches) setMenu(false); });
   const openSearch = () => { setMenu(false); setSearchOpen(true); };
+  // The header and mobile menus both start with Home, then the top-bar pages.
+  const menuItems = [{ path: "/", title: "Home" }, ...TOP_NAV];
   const go = (p: string) => () => { window.location.hash = href(p); };
   const searchItems = [
     ...NAV.flatMap((s) => s.items.map((i) => ({ id: i.path, label: i.title, group: s.title, keywords: s.title, onSelect: go(i.path) }))),
-    ...TOP_NAV.map((i) => ({ id: i.path, label: i.title, group: "Pages", onSelect: go(i.path) })),
+    ...menuItems.map((i) => ({ id: i.path, label: i.title, group: "Pages", onSelect: go(i.path) })),
   ];
   return (
     <IconProvider set={iconSet()}>
@@ -80,9 +82,9 @@ export function App() {
           aria-expanded={menuOpen() ? "true" : "false"} aria-controls="docs-menu" onClick={() => setMenu(!menuOpen())}>
           <span class="docs-header__burger" aria-hidden="true"><span /><span /></span>
         </button>
-        <a class="docs-header__brand" href="#/">Design System</a>
+        <span class="docs-header__brand">Menu</span>
         <nav class="docs-header__nav" aria-label="Primary">
-          <For each={TOP_NAV}>
+          <For each={menuItems}>
             {(item) => <NavLink path={item.path} title={item.title} />}
           </For>
         </nav>
@@ -100,7 +102,7 @@ export function App() {
             <Icon name="search" size="sm" />
             Search documentation
           </button>
-          <NavGroup block="docs-menu" title="Menu" items={[{ path: "/", title: "Home" }, ...TOP_NAV]} />
+          <NavGroup block="docs-menu" title="Menu" items={menuItems} />
           <For each={NAV}>{(section) => <NavGroup block="docs-menu" title={section.title} items={section.items} />}</For>
         </nav>
       </Show>
