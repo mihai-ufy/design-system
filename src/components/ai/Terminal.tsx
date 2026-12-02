@@ -1,6 +1,7 @@
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { terminal } from "../../icons/glyphs";
 import { Button } from "../Button";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
@@ -86,7 +87,7 @@ export function Terminal(props: TerminalProps) {
     <div class={["ds-terminal", props.class]}>
       <div class="ds-terminal__header">
         <span class="ds-terminal__title">
-          <Icon name="terminal" size="xs" />
+          <Icon name="terminal" fallback={terminal} size="xs" />
           {props.title ?? "Terminal"}
         </span>
         <Show when={props.command}><code class="ds-terminal__cmd" dir="ltr">{props.command}</code></Show>

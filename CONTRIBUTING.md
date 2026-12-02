@@ -32,6 +32,7 @@ Components draw icons through one semantic layer (`src/icons`): `<Icon name="sea
 - Sets: Lucide (default, bundled), Tabler, Phosphor, Remix, Hugeicons, each published as `@neaguio/design-system/icons/<set>`.
 - `#/icons` is a gallery of the full catalogs (lazy chunks built from the `@iconify-json/*` dev dependencies by the `icon-catalog` plugin in `vite.config.ts`).
 - Regenerate the sets after editing `scripts/icons/map.mjs`: `npm run icons:gen` (`--check` only reports missing mappings).
+- Inside components, import the lean renderer and the Lucide glyphs you draw, never the `../icons` barrel: `import { Icon } from "../icons/Icon"; import { check } from "../icons/glyphs";` then `<Icon name="check" fallback={check} />`. The active set still wins by name, and the fallback is drawn as Lucide when the set lacks it. The barrel's public `Icon` falls back to the whole Lucide map, which would put all 96 glyphs in every app using the component. `tests/Icon.test.tsx` fails on such an import, and every test fails if an icon's fallback doesn't match its `name`.
 
 ## The `ds` CLI
 

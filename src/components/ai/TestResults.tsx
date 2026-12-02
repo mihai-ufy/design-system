@@ -1,6 +1,8 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon, type IconName } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import type { IconName } from "../../icons/types";
+import { circleCheck, circleMinus, circleX, loaderCircle } from "../../icons/glyphs";
 import { Badge } from "../Badge";
 import { Progress } from "../Progress";
 import { Collapse } from "../Collapse";
@@ -35,7 +37,9 @@ export interface TestResultsProps {
 }
 
 const LABEL: Record<TestStatus, string> = { passed: "Passed", failed: "Failed", skipped: "Skipped", running: "Running" };
-const STATUS_ICON: Record<TestStatus, IconName> = { passed: "circle-check", failed: "circle-x", skipped: "circle-minus", running: "loader-circle" };
+const STATUS_ICON: Record<TestStatus, [IconName, string]> = {
+  passed: ["circle-check", circleCheck], failed: ["circle-x", circleX], skipped: ["circle-minus", circleMinus], running: ["loader-circle", loaderCircle],
+};
 
 export function formatDuration(ms = 0) {
   return ms >= 1000 ? `${(ms / 1000).toFixed(2)}s` : `${Math.round(ms)}ms`;
@@ -43,7 +47,7 @@ export function formatDuration(ms = 0) {
 
 export function TestStatusIcon(props: { status: TestStatus }) {
   return (
-    <Icon name={STATUS_ICON[props.status]} size="sm" label={LABEL[props.status]}
+    <Icon name={STATUS_ICON[props.status][0]} fallback={STATUS_ICON[props.status][1]} size="sm" label={LABEL[props.status]}
       class={`ds-tr__icon ds-tr__icon--${props.status}${props.status === "running" ? " ds-tr__spin" : ""}`} />
   );
 }

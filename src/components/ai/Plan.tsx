@@ -1,7 +1,9 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { For, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon, type IconName } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import type { IconName } from "../../icons/types";
+import { check, chevronDown, minus, x } from "../../icons/glyphs";
 import { Progress } from "../Progress";
 import { Spinner } from "../Spinner";
 import { Badge } from "../Badge";
@@ -37,13 +39,13 @@ const STATUS_LABEL: Record<PlanStepStatus, string> = {
   pending: "Pending", active: "In progress", done: "Done", error: "Failed", skipped: "Skipped",
 };
 
-const STATUS_GLYPH: Partial<Record<PlanStepStatus, IconName>> = { done: "check", error: "x", skipped: "minus" };
+const STATUS_GLYPH: Partial<Record<PlanStepStatus, [IconName, string]>> = { done: ["check", check], error: ["x", x], skipped: ["minus", minus] };
 
 function StepIcon(props: { status: PlanStepStatus }) {
   return (
     <span class={["ds-plan__icon", `ds-plan__icon--${props.status}`]} aria-hidden="true">
       <Show when={props.status === "active"}><Spinner size="sm" color="current" label="In progress" /></Show>
-      <Show when={STATUS_GLYPH[props.status]}>{(name) => <Icon name={name()} size="xs" class="ds-plan__glyph" />}</Show>
+      <Show when={STATUS_GLYPH[props.status]}>{(glyph) => <Icon name={glyph()[0]} fallback={glyph()[1]} size="xs" class="ds-plan__glyph" />}</Show>
     </span>
   );
 }
@@ -73,7 +75,7 @@ function PlanStepItem(props: { step: PlanStep; index: number; onToggle?: PlanPro
           <Collapsible class="ds-plan__step-collapse">
             <Collapsible.Trigger class="ds-plan__step-trigger">
               {title()}
-              <Icon name="chevron-down" size="xs" class="ds-plan__chev" />
+              <Icon name="chevron-down" fallback={chevronDown} size="xs" class="ds-plan__chev" />
             </Collapsible.Trigger>
             <Collapsible.Content class="ds-plan__detail"><div class="ds-plan__detail-body">{s().detail}</div></Collapsible.Content>
           </Collapsible>
@@ -106,7 +108,7 @@ export function Plan(props: PlanProps) {
           <Show when={props.description}><p class="ds-plan__desc">{props.description}</p></Show>
         </div>
         <Collapsible.Trigger class="ds-plan__toggle" aria-label="Toggle plan">
-          <Icon name="chevron-down" size="sm" class="ds-plan__chev" />
+          <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-plan__chev" />
         </Collapsible.Trigger>
       </div>
       <Progress size="sm" tone={hasError() ? "danger" : done() === total() ? "success" : "primary"}

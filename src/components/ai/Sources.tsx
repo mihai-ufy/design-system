@@ -1,7 +1,8 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { bookOpen, chevronDown } from "../../icons/glyphs";
 import "./Sources.css";
 
 export interface SourceItem {
@@ -48,7 +49,7 @@ export function SourcesTrigger(props: SourcesTriggerProps) {
       <Show when={props.children} fallback={<span>Used {props.count} {props.count === 1 ? "source" : "sources"}</span>}>
         {props.children}
       </Show>
-      <Icon name="chevron-down" size="xs" class="ds-sources__chevron" />
+      <Icon name="chevron-down" fallback={chevronDown} size="xs" class="ds-sources__chevron" />
     </Collapsible.Trigger>
   );
 }
@@ -65,7 +66,7 @@ export function Source(props: SourceProps) {
   return (
     <li class="ds-sources__item">
       <a class="ds-sources__link" href={props.href} target="_blank" rel="noreferrer noopener">
-        <Show when={props.children} fallback={<><Icon name="book-open" size="xs" class="ds-sources__icon" /><span class="ds-sources__title">{props.title ?? props.href}</span></>}>
+        <Show when={props.children} fallback={<><Icon name="book-open" fallback={bookOpen} size="xs" class="ds-sources__icon" /><span class="ds-sources__title">{props.title ?? props.href}</span></>}>
           {props.children}
         </Show>
       </a>

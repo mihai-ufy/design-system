@@ -1,7 +1,8 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { For, Match, Show, Switch } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { brain, check, chevronDown } from "../../icons/glyphs";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import { StatusDot } from "../StatusDot";
@@ -29,9 +30,9 @@ export function ChainOfThought(props: ChainOfThoughtProps) {
       onOpenChange={props.onOpenChange}
     >
       <Collapsible.Trigger class="ds-cot__trigger">
-        <Icon name="brain" size="sm" class="ds-cot__brain" />
+        <Icon name="brain" fallback={brain} size="sm" class="ds-cot__brain" />
         <span class="ds-cot__title">{props.title ?? "Chain of Thought"}</span>
-        <Icon name="chevron-down" size="sm" class="ds-cot__chevron" />
+        <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-cot__chevron" />
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-cot__content">
         <ol class="ds-cot__steps">{props.children}</ol>
@@ -59,7 +60,7 @@ export function ChainOfThoughtStep(props: ChainOfThoughtStepProps) {
         <Switch fallback={<StatusDot tone="neutral" />}>
           <Match when={props.icon}>{props.icon}</Match>
           <Match when={status() === "active"}><Spinner size="sm" color="current" /></Match>
-          <Match when={status() === "complete"}><Icon name="check" size="xs" class="ds-cot__check" /></Match>
+          <Match when={status() === "complete"}><Icon name="check" fallback={check} size="xs" class="ds-cot__check" /></Match>
         </Switch>
       </span>
       <div class="ds-cot__body">

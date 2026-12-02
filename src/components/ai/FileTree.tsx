@@ -1,6 +1,7 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { chevronRight, file, folder, folderOpen } from "../../icons/glyphs";
 import { Badge } from "../Badge";
 import { useControllable } from "../useControllable";
 import "./FileTree.css";
@@ -167,9 +168,9 @@ export function FileTree(props: FileTreeProps): JSX.Element {
               onFocus={() => setFocusPath(n().path)}
               onKeyDown={(e) => onKey(e, i())}
             >
-              <Icon name="chevron-right" size="xs"
+              <Icon name="chevron-right" fallback={chevronRight} size="xs"
                 class={`ds-filetree__chev${open() ? " ds-filetree__chev--open" : ""}${n().folder ? "" : " ds-filetree__chev--hidden"}`} />
-              <Icon name={n().folder ? (open() ? "folder-open" : "folder") : "file"} size="sm" class="ds-filetree__icon" />
+              <Icon name={n().folder ? (open() ? "folder-open" : "folder") : "file"} fallback={n().folder ? (open() ? folderOpen : folder) : file} size="sm" class="ds-filetree__icon" />
               <span class={["ds-filetree__name", n().status === "deleted" && "ds-filetree__name--deleted"]}>{n().name}</span>
               <Show when={n().folder}>
                 <span class="ds-filetree__count">{countFiles(n())}</span>

@@ -1,7 +1,8 @@
 import { Show } from "solid-js";
 import { useControllable } from "../useControllable";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { chevronLeft, chevronRight } from "../../icons/glyphs";
 import { Avatar } from "../Avatar";
 import { Button } from "../Button";
 import { Tooltip } from "../Tooltip";
@@ -100,11 +101,11 @@ export function MessageBranch(props: MessageBranchProps) {
         }}
       >
         <Button variant="ghost" size="sm" shape="circle" aria-label="Previous version" disabled={idx() <= 0} onClick={() => go(idx() - 1)}>
-          <Icon name="chevron-left" size="xs" class="ds-icon--mirror-rtl" />
+          <Icon name="chevron-left" fallback={chevronLeft} size="xs" class="ds-icon--mirror-rtl" />
         </Button>
         <span class="ds-msg__branch-count" aria-live="polite">{idx() + 1} / {props.count}</span>
         <Button variant="ghost" size="sm" shape="circle" aria-label="Next version" disabled={idx() >= props.count - 1} onClick={() => go(idx() + 1)}>
-          <Icon name="chevron-right" size="xs" class="ds-icon--mirror-rtl" />
+          <Icon name="chevron-right" fallback={chevronRight} size="xs" class="ds-icon--mirror-rtl" />
         </Button>
       </div>
     </Show>

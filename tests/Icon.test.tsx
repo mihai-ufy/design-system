@@ -1,5 +1,8 @@
+import { readFileSync, globSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { Icon, IconProvider, lucide, type IconSet } from "../src/icons";
+import { Icon, IconProvider, lucide, resolveIcon, useIconSet, type IconSet } from "../src/icons";
+import { Icon as GlyphIcon } from "../src/icons/Icon";
+import * as glyphs from "../src/icons/glyphs";
 import { ICON_NAMES } from "../src/icons/names";
 import { mount } from "./helpers";
 
@@ -61,5 +64,63 @@ describe("Icon", () => {
     expect(el.style.width).toBe("32px");
     expect(el.style.color).toBe("red");
     expect(el.getAttribute("data-icon")).toBe("x");
+  });
+});
+
+describe("per-glyph fallbacks", () => {
+  const camel = (n: string) => n.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
+
+  it("exports every Lucide glyph on its own, shared with the full map", () => {
+    for (const n of ICON_NAMES) expect((glyphs as Record<string, unknown>)[camel(n)], n).toBe(lucide.icons[n]);
+    expect(glyphs.lucideBase).toMatchObject({ id: lucide.id, viewBox: lucide.viewBox, stroke: true, icons: {} });
+  });
+
+  it("draws the fallback as Lucide when the active set lacks the name", () => {
+    const { container } = mount(() => (
+      <><GlyphIcon name="check" fallback={glyphs.check} /><IconProvider set={custom}><GlyphIcon name="check" fallback={glyphs.check} /></IconProvider></>
+    ));
+    const [root, inCustom] = container.querySelectorAll("svg");
+    for (const svg of [root, inCustom]) {
+      expect(svg.getAttribute("viewBox")).toBe("0 0 24 24");
+      expect(svg.classList.contains("ds-icon--lucide")).toBe(true);
+      expect(svg.querySelector("path")).not.toBeNull();
+    }
+  });
+
+  it("lets the active set and per-icon overrides win over the fallback", () => {
+    const { container } = mount(() => (
+      <>
+        <IconProvider set={custom}><GlyphIcon name="x" fallback={glyphs.x} /></IconProvider>
+        <IconProvider icons={{ x: '<circle r="1"/>' }}><GlyphIcon name="x" fallback={glyphs.x} /></IconProvider>
+      </>
+    ));
+    const [set, override] = container.querySelectorAll("svg");
+    expect(set.getAttribute("viewBox")).toBe("0 0 10 10");
+    expect(set.querySelector("rect")).not.toBeNull();
+    expect(override.innerHTML).toBe("<circle r=\"1\"></circle>");
+  });
+
+  it("renders an empty svg, not a crash, when there is neither a glyph nor a fallback", () => {
+    const { container } = mount(() => <GlyphIcon name="bot" />);
+    expect(container.querySelector("svg")!.innerHTML).toBe("");
+  });
+
+  it("keeps the public API on the full Lucide map", () => {
+    let root!: () => IconSet, patched!: () => IconSet;
+    mount(() => {
+      root = useIconSet();
+      return <IconProvider icons={{ x: "<g/>" }}>{(() => { patched = useIconSet(); return null; })()}</IconProvider>;
+    });
+    expect(root()).toBe(lucide);
+    expect(patched().icons.x).toBe("<g/>");
+    expect(patched().icons.bot).toBe(lucide.icons.bot);
+    expect(resolveIcon(custom, "bot")).toEqual({ def: lucide.icons.bot, set: lucide });
+  });
+
+  // Tree-shaking guard: only the public API (src/icons/public.tsx) may reach the full Lucide map.
+  it("keeps components and the icon runtime off the full Lucide map", () => {
+    const files = [...globSync("src/components/**/*.tsx"), "src/icons/Icon.tsx", "src/icons/context.tsx", "src/icons/glyphs.ts"];
+    const offenders = files.filter((f) => /from "(\.\.?\/)+(icons(\/index|\/public|\/sets\/lucide)?|index|public|sets\/lucide)"/.test(readFileSync(f, "utf8").replace(/^import type .*$/gm, "")));
+    expect(offenders).toEqual([]);
   });
 });

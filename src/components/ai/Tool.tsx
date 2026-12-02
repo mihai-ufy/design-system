@@ -1,7 +1,8 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { chevronDown, wrench } from "../../icons/glyphs";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import { CodeBlock } from "../CodeBlock";
@@ -74,12 +75,12 @@ export function ToolStatus(props: { state: ToolState }) {
 export function ToolHeader(props: ToolHeaderProps) {
   return (
     <Collapsible.Trigger class="ds-tool__trigger">
-      <Icon name="wrench" size="sm" class="ds-tool__icon" />
+      <Icon name="wrench" fallback={wrench} size="sm" class="ds-tool__icon" />
       <span class="ds-tool__name">{props.name}</span>
       <Show when={props.detail}><span class="ds-tool__detail" title={props.detail}>{props.detail}</span></Show>
       <ToolStatus state={props.state} />
       <Show when={props.duration}><span class="ds-tool__duration">{props.duration}</span></Show>
-      <Icon name="chevron-down" size="sm" class="ds-tool__chevron" />
+      <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-tool__chevron" />
     </Collapsible.Trigger>
   );
 }

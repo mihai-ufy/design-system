@@ -1,6 +1,7 @@
 import { createSignal, createMemo, createUniqueId, For, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { chevronRight } from "../../icons/glyphs";
 import { Badge } from "../Badge";
 import { Button } from "../Button";
 import { Checkbox } from "../Checkbox";
@@ -79,7 +80,7 @@ export function StackTrace(props: StackTraceProps) {
       <div class="ds-stacktrace__header">
         <button type="button" class="ds-stacktrace__toggle" aria-expanded={open() ? "true" : "false"} aria-controls={id}
           onClick={() => setOpen((o) => !o)}>
-          <Icon name="chevron-right" size="sm" class="ds-stacktrace__chev" />
+          <Icon name="chevron-right" fallback={chevronRight} size="sm" class="ds-stacktrace__chev" />
           <Badge tone="danger" mono size="sm">{parsed().type}</Badge>
           <span class="ds-stacktrace__message">{parsed().message}</span>
         </button>

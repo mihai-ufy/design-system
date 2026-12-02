@@ -2,7 +2,8 @@ import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button, type ButtonProps } from "./Button";
 import { Menu, type MenuEntry } from "./Menu";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { chevronDown } from "../icons/glyphs";
 import "./SplitButton.css";
 
 export interface SplitButtonProps extends Omit<ButtonProps, "shape" | "suffix"> {
@@ -27,7 +28,7 @@ export function SplitButton(props: SplitButtonProps) {
         disabled={!!props.disabled}
         aria-label={props.menuLabel ?? "More actions"}
         triggerClass={`ds-btn ds-btn--${variant()} ds-btn--${size()} ds-btn--square ds-split__toggle`}
-        trigger={<Icon name="chevron-down" size="sm" />}
+        trigger={<Icon name="chevron-down" fallback={chevronDown} size="sm" />}
       />
     </span>
   );
