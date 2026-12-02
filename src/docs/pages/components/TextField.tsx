@@ -32,7 +32,7 @@ export default function TextFieldPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { TextField } from "@mihai-ufy/design-system";
+        <Code code={`import { TextField } from "@neaguio/design-system";
 
 <TextField label="Email" type="email" hint="We never share your email." />`} />
       </Section>

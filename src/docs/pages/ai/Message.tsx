@@ -76,7 +76,7 @@ export default function MessagePage() {
   MessageContent,
   MessageActions,
   MessageAction,
-} from "@mihai-ufy/design-system";
+} from "@neaguio/design-system";
 
 <Message from="assistant">
   <MessageContent>Hello!</MessageContent>

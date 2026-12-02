@@ -55,8 +55,8 @@ function IconDetail(props: { lib: IconLibrary; catalog: Catalog; icon: CatalogIc
   const solid = () => toSolidComponent(props.catalog, props.icon);
   const usage = () => {
     const names = props.semantic ?? [];
-    const provider = props.lib.id === "lucide" ? "" : `\n\n// Draw it with ${props.lib.name} app-wide:\nimport { IconProvider } from "@mihai-ufy/design-system";\nimport { ${props.lib.id} } from "@mihai-ufy/design-system/icons/${props.lib.id}";\n<IconProvider set={${props.lib.id}}>…</IconProvider>`;
-    return `import { Icon } from "@mihai-ufy/design-system";\n\n${names.map((n) => `<Icon name="${n}" />`).join("\n")}${provider}`;
+    const provider = props.lib.id === "lucide" ? "" : `\n\n// Draw it with ${props.lib.name} app-wide:\nimport { IconProvider } from "@neaguio/design-system";\nimport { ${props.lib.id} } from "@neaguio/design-system/icons/${props.lib.id}";\n<IconProvider set={${props.lib.id}}>…</IconProvider>`;
+    return `import { Icon } from "@neaguio/design-system";\n\n${names.map((n) => `<Icon name="${n}" />`).join("\n")}${provider}`;
   };
   // The code view shows the SVG one element per line; Copy SVG and Download keep it on one line.
   const svgLines = () => svg().replace(/></g, ">\n<").split("\n").map((l, i, all) => (i && i < all.length - 1 ? `  ${l}` : l)).join("\n");

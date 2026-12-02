@@ -28,7 +28,7 @@ const CLI = [
   "\x1b[2m$ npm run ds -- docs lookup Reasoning\x1b[0m",
   "\x1b[1mReasoning\x1b[0m \x1b[32m(available, ai)\x1b[0m",
   "Collapsible panel that shows a model's thinking.",
-  "\x1b[36mimport\x1b[0m { Reasoning } \x1b[36mfrom\x1b[0m \"@mihai-ufy/design-system\";",
+  "\x1b[36mimport\x1b[0m { Reasoning } \x1b[36mfrom\x1b[0m \"@neaguio/design-system\";",
   "  streaming   boolean   Opens while the model thinks.",
   "  duration    number    Seconds spent thinking.",
 ].join("\n");
@@ -59,7 +59,7 @@ export function Home(props: { onSearch?: () => void }) {
             <a class="home-btn ds-btn ds-btn--primary ds-btn--lg ds-btn--square" href={href("/ai/chat")}><span class="ds-btn__label">Explore AI Elements</span></a>
             <a class="home-btn ds-btn ds-btn--secondary ds-btn--lg ds-btn--square" href={href("/getting-started/installation")}><span class="ds-btn__label">Get started</span></a>
           </div>
-          <Snippet class="home-hero__snippet" text="npm install @mihai-ufy/design-system solid-js @solidjs/web" />
+          <Snippet class="home-hero__snippet" text="npm install @neaguio/design-system solid-js @solidjs/web" />
           <ul class="home-hero__facts">
             <li><strong>Streaming-first</strong> states for every element</li>
             <li><strong>Accessible</strong> keyboard and screen-reader support</li>

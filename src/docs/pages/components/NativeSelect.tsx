@@ -31,7 +31,7 @@ export default function NativeSelectPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { NativeSelect } from "@mihai-ufy/design-system";
+        <Code code={`import { NativeSelect } from "@neaguio/design-system";
 
 const fruit = [{ value: "apple", label: "Apple" }, …];
 

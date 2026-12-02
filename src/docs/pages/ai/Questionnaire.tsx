@@ -54,7 +54,7 @@ export default function QuestionnairePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Questionnaire } from "@mihai-ufy/design-system";
+        <Code code={`import { Questionnaire } from "@neaguio/design-system";
 
 <Questionnaire items={items} onSubmit={(answers) => reply(answers)} />`} />
       </Section>

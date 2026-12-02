@@ -17,7 +17,7 @@ export default function StatusDotPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { StatusDot } from "@mihai-ufy/design-system";
+        <Code code={`import { StatusDot } from "@neaguio/design-system";
 
 <StatusDot tone="warning" /> Degraded`} />
       </Section>

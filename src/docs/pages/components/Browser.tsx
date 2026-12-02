@@ -18,7 +18,7 @@ export default function BrowserPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Browser } from "@mihai-ufy/design-system";
+        <Code code={`import { Browser } from "@neaguio/design-system";
 
 <Browser url="example.com">…</Browser>`} />
       </Section>

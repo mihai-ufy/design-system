@@ -18,7 +18,7 @@ export default function NotePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Note } from "@mihai-ufy/design-system";
+        <Code code={`import { Note } from "@neaguio/design-system";
 
 <Note tone="warning" title="Check your plan">You are close to the limit.</Note>`} />
       </Section>

@@ -18,7 +18,7 @@ export default function CodeBlockPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { CodeBlock } from "@mihai-ufy/design-system";
+        <Code code={`import { CodeBlock } from "@neaguio/design-system";
 
 <CodeBlock language="tsx" code={source} />`} />
       </Section>

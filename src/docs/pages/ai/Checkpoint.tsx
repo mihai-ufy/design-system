@@ -86,7 +86,7 @@ export default function CheckpointPage() {
   CheckpointIcon,
   CheckpointLabel,
   CheckpointTrigger,
-} from "@mihai-ufy/design-system";
+} from "@neaguio/design-system";
 
 <Checkpoint>
   <CheckpointIcon />

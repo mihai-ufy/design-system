@@ -17,7 +17,7 @@ export default function CapacityPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Capacity } from "@mihai-ufy/design-system";
+        <Code code={`import { Capacity } from "@neaguio/design-system";
 
 <Capacity value={75} label="Storage used" />`} />
       </Section>

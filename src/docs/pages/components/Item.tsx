@@ -42,7 +42,7 @@ export default function ItemPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Item, ItemContent, ItemTitle, ItemDescription } from "@mihai-ufy/design-system";
+        <Code code={`import { Item, ItemContent, ItemTitle, ItemDescription } from "@neaguio/design-system";
 
 <Item>
   <ItemContent>

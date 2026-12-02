@@ -84,7 +84,7 @@ export default function SidebarPage() {
         <Code code={`import {
   SidebarProvider, Sidebar, SidebarContent, SidebarInset, SidebarTrigger,
   SidebarMenu, SidebarMenuItem, SidebarMenuButton,
-} from "@mihai-ufy/design-system";
+} from "@neaguio/design-system";
 
 <SidebarProvider>
   <Sidebar aria-label="Main">

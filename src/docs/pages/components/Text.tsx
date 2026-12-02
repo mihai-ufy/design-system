@@ -23,7 +23,7 @@ export default function TextPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Text } from "@mihai-ufy/design-system";
+        <Code code={`import { Text } from "@neaguio/design-system";
 
 <Text size="sm" color="muted">Last updated today</Text>`} />
       </Section>

@@ -37,7 +37,7 @@ export default function MultiSelectPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { MultiSelect } from "@mihai-ufy/design-system";
+        <Code code={`import { MultiSelect } from "@neaguio/design-system";
 
 const langs = [{ value: "rust", label: "Rust" }, …];
 

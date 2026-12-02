@@ -37,7 +37,7 @@ export default function TabsPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Tabs } from "@mihai-ufy/design-system";
+        <Code code={`import { Tabs } from "@neaguio/design-system";
 
 ${itemsCode}
 

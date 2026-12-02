@@ -70,7 +70,7 @@ export default function ThemingPage() {
           its system option follows <code>prefers-color-scheme</code>. Neither persists the choice; the docs header stores
           it in <code>localStorage</code> (see <code>src/docs/App.tsx</code>).
         </p>
-        <Code code={`import { ThemeSwitcher } from "@mihai-ufy/design-system";
+        <Code code={`import { ThemeSwitcher } from "@neaguio/design-system";
 
 <ThemeSwitcher onChange={(theme) => localStorage.setItem("theme", theme)} />`} />
       </Section>

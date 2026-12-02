@@ -17,12 +17,12 @@ export default function InstallationPage() {
       </Section>
 
       <Section title="Install" description="The package plus its Solid peer dependencies, then build tooling.">
-        <Code lang="bash" code={`npm install @mihai-ufy/design-system solid-js @solidjs/web
+        <Code lang="bash" code={`npm install @neaguio/design-system solid-js @solidjs/web
 npm install -D vite vite-plugin-solid@next typescript`} />
         <DocTable
           columns={["Package", "Version", "Purpose"]}
           rows={[
-            [<code>@mihai-ufy/design-system</code>, <span dir="ltr">latest</span>, "Tokens, components and icon sets"],
+            [<code>@neaguio/design-system</code>, <span dir="ltr">latest</span>, "Tokens, components and icon sets"],
             [<code>solid-js</code>, <span dir="ltr">^2.0.0</span>, "Reactive core (peer dependency)"],
             [<code>@solidjs/web</code>, <span dir="ltr">^2.0.0</span>, "DOM renderer and JSX types (peer dependency)"],
             [<code>vite-plugin-solid</code>, <span dir="ltr">^3.0.0-next.27</span>, "JSX compilation for Solid 2.0"],
@@ -48,10 +48,10 @@ export default defineConfig({
 
       <Section
         title="Import the library"
-        description={<>Components, hooks and the default Lucide icons come from <code>@mihai-ufy/design-system</code>; other icon sets from <code>@mihai-ufy/design-system/icons/&lt;set&gt;</code>.</>}
+        description={<>Components, hooks and the default Lucide icons come from <code>@neaguio/design-system</code>; other icon sets from <code>@neaguio/design-system/icons/&lt;set&gt;</code>.</>}
       >
-        <Code code={`import { Button, Card, TextField } from "@mihai-ufy/design-system";
-import { tabler } from "@mihai-ufy/design-system/icons/tabler";`} />
+        <Code code={`import { Button, Card, TextField } from "@neaguio/design-system";
+import { tabler } from "@neaguio/design-system/icons/tabler";`} />
         <p>
           There is no separate CSS import: the entry point loads the tokens and base styles, and each component
           loads its own stylesheet, so your bundle only carries the CSS of the components you use.
@@ -71,7 +71,7 @@ import { tabler } from "@mihai-ufy/design-system/icons/tabler";`} />
       </Section>
 
       <Section title="First component">
-        <Code code={`import { Button, Card, TextField } from "@mihai-ufy/design-system";
+        <Code code={`import { Button, Card, TextField } from "@neaguio/design-system";
 
 export function Subscribe() {
   return (

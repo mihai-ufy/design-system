@@ -25,7 +25,7 @@ export default function CardPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Button, Card } from "@mihai-ufy/design-system";
+        <Code code={`import { Button, Card } from "@neaguio/design-system";
 
 <Card title="Deployment" footer={<Button size="sm">Redeploy</Button>}>
   Production is live and healthy.

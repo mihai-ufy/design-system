@@ -19,7 +19,7 @@ export default function GaugePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Gauge } from "@mihai-ufy/design-system";
+        <Code code={`import { Gauge } from "@neaguio/design-system";
 
 <Gauge value={72} max={100} label="CPU" />`} />
       </Section>

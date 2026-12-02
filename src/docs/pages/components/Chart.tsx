@@ -38,7 +38,7 @@ export default function ChartPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Chart } from "@mihai-ufy/design-system";
+        <Code code={`import { Chart } from "@neaguio/design-system";
 
 ${dataSnippet}
 

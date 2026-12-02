@@ -67,7 +67,7 @@ export default function SubagentPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Subagent } from "@mihai-ufy/design-system";
+        <Code code={`import { Subagent } from "@neaguio/design-system";
 
 <Subagent name="code-reviewer" task="Review the diff." result="No blocking issues." duration={12.4} />`} />
       </Section>

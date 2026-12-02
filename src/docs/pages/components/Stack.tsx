@@ -25,7 +25,7 @@ export default function StackPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Stack } from "@mihai-ufy/design-system";
+        <Code code={`import { Stack } from "@neaguio/design-system";
 
 <Stack direction="row" gap={4} align="center">…</Stack>`} />
       </Section>

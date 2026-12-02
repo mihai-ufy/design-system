@@ -61,7 +61,7 @@ const rows = () => users.slice((page() - 1) * size(), page() * size());
       </Example>
 
       <Section title="Usage" description="It only tracks the page and page size, so it works the same for client-side slices and server-side pages.">
-        <Code code={`import { TablePagination } from "@mihai-ufy/design-system";
+        <Code code={`import { TablePagination } from "@neaguio/design-system";
 
 <TablePagination count={120} defaultPageSize={20} />`} />
       </Section>

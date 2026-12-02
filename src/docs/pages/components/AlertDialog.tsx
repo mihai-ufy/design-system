@@ -38,7 +38,7 @@ export default function AlertDialogPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { AlertDialog, Button } from "@mihai-ufy/design-system";
+        <Code code={`import { AlertDialog, Button } from "@neaguio/design-system";
 
 <AlertDialog trigger={<Button>Open</Button>} title="Are you sure?" onAction={confirm} />`} />
       </Section>

@@ -22,7 +22,7 @@ export default function AvatarPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Avatar } from "@mihai-ufy/design-system";
+        <Code code={`import { Avatar } from "@neaguio/design-system";
 
 <Avatar name="Ada Lovelace" src="/ada.png" size="lg" />`} />
       </Section>

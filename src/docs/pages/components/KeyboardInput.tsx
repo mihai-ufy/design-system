@@ -16,7 +16,7 @@ export default function KeyboardInputPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { KeyboardInput } from "@mihai-ufy/design-system";
+        <Code code={`import { KeyboardInput } from "@neaguio/design-system";
 
 <KeyboardInput>Esc</KeyboardInput>`} />
       </Section>

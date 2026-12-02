@@ -84,7 +84,7 @@ export default function TracePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Icon, Trace, TraceLine, TraceIcon, TraceTitle } from "@mihai-ufy/design-system";
+        <Code code={`import { Icon, Trace, TraceLine, TraceIcon, TraceTitle } from "@neaguio/design-system";
 
 <Trace>
   <TraceLine><TraceIcon><Icon name="terminal" size="xs" /></TraceIcon><TraceTitle>Ran pnpm install</TraceTitle></TraceLine>

@@ -31,7 +31,7 @@ export default function SplitButtonPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { SplitButton } from "@mihai-ufy/design-system";
+        <Code code={`import { SplitButton } from "@neaguio/design-system";
 
 <SplitButton items={[{ label: "Save as draft" }]} onClick={publish}>Publish</SplitButton>`} />
       </Section>

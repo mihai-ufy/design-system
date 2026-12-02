@@ -24,7 +24,7 @@ export default function ContextCardPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { ContextCard } from "@mihai-ufy/design-system";
+        <Code code={`import { ContextCard } from "@neaguio/design-system";
 
 <ContextCard href="/users/ada" content="Design systems engineer.">@ada</ContextCard>`} />
       </Section>

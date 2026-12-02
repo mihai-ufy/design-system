@@ -87,7 +87,7 @@ export default function TaskPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Task, TaskTrigger, TaskContent, TaskItem } from "@mihai-ufy/design-system";
+        <Code code={`import { Task, TaskTrigger, TaskContent, TaskItem } from "@neaguio/design-system";
 
 <Task>
   <TaskTrigger title="Install dependencies" status="done" />

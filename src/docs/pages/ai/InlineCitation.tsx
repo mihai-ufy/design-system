@@ -45,7 +45,7 @@ export default function InlineCitationPage() {
   InlineCitation,
   InlineCitationText,
   InlineCitationCard,
-} from "@mihai-ufy/design-system";
+} from "@neaguio/design-system";
 
 <InlineCitation>
   <InlineCitationText>Responses expose a readable body stream</InlineCitationText>

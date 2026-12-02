@@ -17,7 +17,7 @@ export default function SnippetPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Snippet } from "@mihai-ufy/design-system";
+        <Code code={`import { Snippet } from "@neaguio/design-system";
 
 <Snippet text="npm install solid-js" />`} />
       </Section>

@@ -19,7 +19,7 @@ export default function BookPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Book } from "@mihai-ufy/design-system";
+        <Code code={`import { Book } from "@neaguio/design-system";
 
 <Book title="Tokens" subtitle="Color and space" color="#0a7a5a" width={140} />`} />
       </Section>

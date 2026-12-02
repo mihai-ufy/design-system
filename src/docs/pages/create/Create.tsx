@@ -23,12 +23,12 @@ const PRESET_ICONS: Record<string, string> = { Default: "lucide", Ocean: "tabler
 function iconSetup(id: string): string {
   if (id === DEFAULT_ICON_LIBRARY) {
     return `// Lucide is the default icon set: no provider needed.
-import { Icon } from "@mihai-ufy/design-system";
+import { Icon } from "@neaguio/design-system";
 
 <Icon name="search" />`;
   }
-  return `import { IconProvider } from "@mihai-ufy/design-system";
-import { ${id} } from "@mihai-ufy/design-system/icons/${id}";
+  return `import { IconProvider } from "@neaguio/design-system";
+import { ${id} } from "@neaguio/design-system/icons/${id}";
 
 <IconProvider set={${id}}>
   <App />
