@@ -1,8 +1,9 @@
-import { createSignal, For, Show, omit } from "solid-js";
+import { createEffect, createSignal, For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons";
 import { Button } from "../Button";
 import { Badge } from "../Badge";
+import { useControllable } from "../useControllable";
 import "./PromptInput.css";
 
 export type PromptInputStatus = "ready" | "submitted" | "streaming" | "error";
@@ -21,6 +22,12 @@ export interface PromptInputMessage {
 }
 
 export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElement>, "onSubmit"> {
+  /** The text (controlled). Pair with onValueChange. */
+  value?: string;
+  /** Initial text when uncontrolled. */
+  defaultValue?: string;
+  /** Called with the new text on every edit, and with "" when a send succeeds. */
+  onValueChange?: (value: string) => void;
   /**
    * Called with the trimmed text and attachments when the user sends. May return a Promise: while it is pending the
    * field is busy (read-only, no second send); the draft is cleared once it resolves and kept if it rejects.
@@ -54,8 +61,8 @@ const STATUS_TEXT: Record<PromptInputStatus, string> = { ready: "", submitted: "
 
 /** Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. */
 export function PromptInput(props: PromptInputProps) {
-  const rest = omit(props, "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "accept", "tools", "class", "aria-label");
-  const [text, setText] = createSignal("");
+  const rest = omit(props, "value", "defaultValue", "onValueChange", "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "accept", "tools", "class", "aria-label");
+  const [text, setText] = useControllable(() => props.value, props.defaultValue ?? "", (v) => props.onValueChange?.(v));
   const [files, setFiles] = createSignal<PromptInputAttachment[]>([]);
   const [dragging, setDragging] = createSignal(false);
   const [pending, setPending] = createSignal(false);
@@ -67,10 +74,11 @@ export function PromptInput(props: PromptInputProps) {
   const maxFiles = () => props.maxFiles ?? 5;
   const canSend = () => !props.disabled && (text().trim().length > 0 || files().length > 0);
 
-  const resize = () => {
+  // Fit the textarea to its text however it changed: typing, a controlled value, or the clear after a send.
+  createEffect(text, () => {
     ta.style.height = "auto";
     ta.style.height = `${Math.min(ta.scrollHeight, 200)}px`;
-  };
+  });
 
   const addFiles = (list: FileList | File[] | null | undefined) => {
     if (!list || props.disabled || pending()) return;
@@ -94,8 +102,6 @@ export function PromptInput(props: PromptInputProps) {
     }
     setText("");
     setFiles([]);
-    ta.value = "";
-    resize();
   };
 
   return (
@@ -131,7 +137,7 @@ export function PromptInput(props: PromptInputProps) {
         readonly={pending()}
         aria-label="Message"
         value={text()}
-        onInput={(e) => { setText(e.currentTarget.value); resize(); }}
+        onInput={(e) => setText(e.currentTarget.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy()) void submit(); }
           else if (e.key === "Backspace" && !pending() && text() === "" && files().length) setFiles((cur) => cur.slice(0, -1));

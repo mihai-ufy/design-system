@@ -184,4 +184,46 @@ describe("PromptInput", () => {
       }
     });
   });
+
+  describe("text value", () => {
+    it("defaultValue seeds the field; onValueChange reports typing", async () => {
+      const onValueChange = vi.fn();
+      const { container, user } = mount(() => <PromptInput defaultValue="draft" onValueChange={onValueChange} />);
+      expect(ta(container).value).toBe("draft");
+      expect(send(container).disabled).toBe(false);
+      await user.type(ta(container), "!");
+      expect(onValueChange).toHaveBeenLastCalledWith("draft!");
+    });
+
+    it("value is controlled: the field shows the parent's value and sends it", async () => {
+      const [v, setV] = createSignal("");
+      const onSubmit = vi.fn();
+      const { container, user, settle } = mount(() => <PromptInput value={v()} onValueChange={setV} onSubmit={onSubmit} />);
+      setV("from outside");
+      await settle();
+      expect(ta(container).value).toBe("from outside");
+      await user.type(ta(container), "!");
+      await settle();
+      expect(v()).toBe("from outside!");
+      await user.keyboard("{Enter}");
+      await settle();
+      expect(onSubmit).toHaveBeenCalledWith({ text: "from outside!", attachments: [] });
+      expect(v()).toBe("");
+      expect(ta(container).value).toBe("");
+    });
+
+    it("the field grows to fit text set from outside, up to 200px", async () => {
+      const [v, setV] = createSignal("");
+      const { container, settle } = mount(() => <PromptInput value={v()} />);
+      let h = 80;
+      Object.defineProperty(ta(container), "scrollHeight", { get: () => h });
+      setV("line\nline\nline");
+      await settle();
+      expect(ta(container).style.height).toBe("80px");
+      h = 500;
+      setV("much more");
+      await settle();
+      expect(ta(container).style.height).toBe("200px");
+    });
+  });
 });
