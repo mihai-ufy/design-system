@@ -4,6 +4,8 @@ import { Menu } from "../src/components/Menu";
 
 const menu = () => document.querySelector('[role="menu"]') as HTMLElement | null;
 const items = () => Array.from(document.querySelectorAll('[role="menuitem"]')) as HTMLElement[];
+/** Resolves after the next few animation frames, i.e. after work scheduled for "after paint" has run. */
+const painted = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 describe("Menu", () => {
   it("trigger has aria-haspopup, class and aria-label", () => {
@@ -52,6 +54,17 @@ describe("Menu", () => {
     expect(a).not.toHaveBeenCalled();
     expect(c).toHaveBeenCalledTimes(1);
     expect(container).toBeTruthy();
+  });
+  it("keyboard open keeps focus on the first item after the menu has painted, so Enter selects it", async () => {
+    const one = vi.fn();
+    const { user } = mount(() => <Menu trigger="A" items={[{ label: "One", onSelect: one }, { label: "Two" }]} />);
+    await user.tab();
+    await user.keyboard("{ArrowDown}"); await settle();
+    await vi.waitFor(() => expect(document.activeElement).toBe(items()[0]));
+    await painted();
+    expect(document.activeElement).toBe(items()[0]);
+    await user.keyboard("{Enter}"); await settle();
+    expect(one).toHaveBeenCalledTimes(1);
   });
   it("Escape closes and returns focus to trigger", async () => {
     const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "One" }]} />);
