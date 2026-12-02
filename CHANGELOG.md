@@ -25,6 +25,7 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Changed
 
+- Components no longer bundle the whole Lucide set (96 glyphs, about 4.4 KB gzipped) to draw a few icons. Each one imports only the glyphs it draws, as fallbacks for the active set, so an app using `Select` alone ships about 4 KB less JS. `IconProvider` sets and overrides still apply by name. The full Lucide map is bundled only when the app uses the public `Icon`, `useIconSet`, `resolveIcon` or `lucide`.
 - `Reasoning` without a `duration` and without having streamed (e.g. a replayed log) is labelled "Reasoning" instead of the invented "Thought for a few seconds".
 - Smaller package: about 1.4 MB unpacked instead of 2.7 MB, and 316 KB packed instead of 553 KB. Source maps are no longer shipped (the JS is unminified and `lib/solid/` is plain JSX, so it stays readable when debugging). Each stylesheet now ships once in `lib/`, and the `solid` build imports it from there. The `ds` CLI's registry is minified and moves from `cli/registry.json` to `lib/registry.json`.
 - Terminal: `maxHeight` also takes a CSS length string ("50vh", "none"); numbers are still pixels. The panel is now a flex column, so with `maxHeight="none"` a Terminal stretched by its parent (e.g. `flex: 1`) gives the space to the scroll area.

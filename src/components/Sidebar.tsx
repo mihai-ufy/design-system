@@ -1,7 +1,8 @@
 import "./Sidebar.css";
 import { createContext, createSignal, onCleanup, omit, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { panelLeft } from "../icons/glyphs";
 import { callHandler } from "./callHandler";
 import { Separator } from "./Separator";
 import { useControllable } from "./useControllable";
@@ -175,7 +176,7 @@ export function SidebarTrigger(props: JSX.ButtonHTMLAttributes<HTMLButtonElement
       aria-expanded={open() ? "true" : "false"}
       onClick={(e) => { callHandler(props.onClick, e); if (!e.defaultPrevented) toggle(); }}
     >
-      {props.children ?? <Icon name="panel-left" size="sm" class="ds-icon--mirror-rtl" />}
+      {props.children ?? <Icon name="panel-left" fallback={panelLeft} size="sm" class="ds-icon--mirror-rtl" />}
     </button>
   );
 }

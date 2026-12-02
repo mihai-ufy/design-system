@@ -2,7 +2,8 @@ import "./Combobox.css";
 import { createSignal, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { check, x } from "../icons/glyphs";
 
 export interface ComboboxOption {
   value: string;
@@ -76,7 +77,7 @@ export function ComboboxBase(props: ComboboxBaseProps) {
               <span class="ds-combobox__chip">
                 {labelOf(v)}
                 <button type="button" class="ds-combobox__chip-remove" tabindex="-1" disabled={props.disabled}
-                  aria-label={`Remove ${labelOf(v)}`} onClick={() => props.onSelect(v)}><Icon name="x" size={12} /></button>
+                  aria-label={`Remove ${labelOf(v)}`} onClick={() => props.onSelect(v)}><Icon name="x" fallback={x} size={12} /></button>
               </span>
             )}</For>
           </Show>
@@ -119,7 +120,7 @@ export function ComboboxBase(props: ComboboxBaseProps) {
                 onClick={() => pick(o)}
               >
                 {o.label}
-                <Show when={props.selected.includes(o.value)}><Icon name="check" size="sm" class="ds-combobox__check" /></Show>
+                <Show when={props.selected.includes(o.value)}><Icon name="check" fallback={check} size="sm" class="ds-combobox__check" /></Show>
               </li>
             )}</For>
           </ul>

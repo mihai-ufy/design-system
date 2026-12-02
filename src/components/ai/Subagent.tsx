@@ -1,7 +1,8 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { bot, chevronDown } from "../../icons/glyphs";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import { StatusDot } from "../StatusDot";
@@ -62,7 +63,7 @@ export function SubagentTool(props: { tool: SubagentToolCall }) {
           <Spinner size="sm" label="Running" />
         </Show>
         <code class="ds-subagent__tool-name">{t().name}</code>
-        <Show when={hasDetail()}><Icon name="chevron-down" size="sm" class="ds-subagent__chevron" /></Show>
+        <Show when={hasDetail()}><Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-subagent__chevron" /></Show>
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-subagent__tool-content">
         <div class="ds-subagent__tool-body">
@@ -97,7 +98,7 @@ export function Subagent(props: SubagentProps) {
       onOpenChange={props.onOpenChange}
     >
       <Collapsible.Trigger class="ds-subagent__trigger">
-        <span class="ds-subagent__icon"><Icon name="bot" size="sm" /></span>
+        <span class="ds-subagent__icon"><Icon name="bot" fallback={bot} size="sm" /></span>
         <span class="ds-subagent__name">{props.name}</span>
         <Badge tone={s().tone} size="sm">
           <Show when={status() === "running"}><Spinner size="sm" color="current" label="Running" /></Show>
@@ -107,7 +108,7 @@ export function Subagent(props: SubagentProps) {
           <Show when={count() > 0}>{count()} tool call{count() === 1 ? "" : "s"}</Show>
           <Show when={props.duration !== undefined}>{count() > 0 ? " · " : ""}{props.duration}s</Show>
         </span>
-        <Icon name="chevron-down" size="sm" class="ds-subagent__chevron" />
+        <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-subagent__chevron" />
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-subagent__content">
         <div class="ds-subagent__body">

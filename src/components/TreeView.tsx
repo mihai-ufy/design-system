@@ -1,7 +1,8 @@
 import "./TreeView.css";
 import { createSignal, For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { chevronRight } from "../icons/glyphs";
 import { useControllable } from "./useControllable";
 import { isRtl } from "./overlayDir";
 
@@ -67,7 +68,7 @@ export function TreeView(props: TreeViewProps) {
           onKeyDown={(e) => onKey(e, n)}
         >
           <div class="ds-tree__row" onClick={() => activate(n)}>
-            <span class="ds-tree__chevron" aria-hidden="true" data-open={open().has(n.id) ? "" : undefined} data-leaf={n.children?.length ? undefined : ""}><Icon name="chevron-right" size="xs" /></span>
+            <span class="ds-tree__chevron" aria-hidden="true" data-open={open().has(n.id) ? "" : undefined} data-leaf={n.children?.length ? undefined : ""}><Icon name="chevron-right" fallback={chevronRight} size="xs" /></span>
             {n.label}
           </div>
           <Show when={n.children?.length && open().has(n.id)}><Branch nodes={n.children!} /></Show>

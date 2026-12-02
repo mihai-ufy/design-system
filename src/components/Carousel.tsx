@@ -1,7 +1,8 @@
 import "./Carousel.css";
 import { createContext, useContext, createSignal, omit, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { chevronDown, chevronLeft, chevronRight, chevronUp } from "../icons/glyphs";
 import { callHandler } from "./callHandler";
 import { isRtl } from "./overlayDir";
 
@@ -221,6 +222,8 @@ export function CarouselItem(props: CarouselItemProps) {
 
 export interface CarouselButtonProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {}
 
+const ARROW_GLYPHS = { "chevron-up": chevronUp, "chevron-down": chevronDown, "chevron-left": chevronLeft, "chevron-right": chevronRight };
+
 function CarouselButton(props: CarouselButtonProps & { side: "prev" | "next" }) {
   const c = useCarousel();
   const rest = omit(props, "class", "children", "side", "onClick");
@@ -241,7 +244,7 @@ function CarouselButton(props: CarouselButtonProps & { side: "prev" | "next" }) 
         if (!e.defaultPrevented && !atEnd()) prev ? c.scrollPrev() : c.scrollNext();
       }}
     >
-      {props.children ?? <Icon name={icon()} size="sm" />}
+      {props.children ?? <Icon name={icon()} fallback={ARROW_GLYPHS[icon()]} size="sm" />}
     </button>
   );
 }

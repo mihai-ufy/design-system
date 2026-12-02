@@ -1,6 +1,7 @@
 import { Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { bookmark } from "../../icons/glyphs";
 import { Button, type ButtonProps } from "../Button";
 import { Tooltip } from "../Tooltip";
 import "./Checkpoint.css";
@@ -22,7 +23,7 @@ export function Checkpoint(props: CheckpointProps) {
 }
 
 export function CheckpointIcon(props: { children?: JSX.Element }) {
-  return <span class="ds-checkpoint__icon"><Show when={props.children} fallback={<Icon name="bookmark" size="xs" />}>{props.children}</Show></span>;
+  return <span class="ds-checkpoint__icon"><Show when={props.children} fallback={<Icon name="bookmark" fallback={bookmark} size="xs" />}>{props.children}</Show></span>;
 }
 
 export function CheckpointLabel(props: { children?: JSX.Element }) {

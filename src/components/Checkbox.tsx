@@ -1,7 +1,8 @@
 import { Checkbox as KCheckbox } from "@kobalte/core/checkbox";
 import type { JSX } from "@solidjs/web";
 import "./Checkbox.css";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { check, minus } from "../icons/glyphs";
 
 export interface CheckboxProps {
   label: JSX.Element;
@@ -36,7 +37,7 @@ export function Checkbox(props: CheckboxProps) {
       <KCheckbox.Input class="ds-checkbox__input" />
       <KCheckbox.Control class="ds-checkbox__control">
         <KCheckbox.Indicator>
-          <Icon name={props.indeterminate ? "minus" : "check"} size="xs" class="ds-checkbox__icon" />
+          <Icon name={props.indeterminate ? "minus" : "check"} fallback={props.indeterminate ? minus : check} size="xs" class="ds-checkbox__icon" />
         </KCheckbox.Indicator>
       </KCheckbox.Control>
       <div>

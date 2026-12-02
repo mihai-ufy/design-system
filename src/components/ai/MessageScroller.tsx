@@ -1,7 +1,8 @@
 import "./MessageScroller.css";
 import { createSignal, onSettled, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { arrowDown } from "../../icons/glyphs";
 import { callHandler } from "../callHandler";
 
 export interface MessageScrollerProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -76,7 +77,7 @@ export function MessageScroller(props: MessageScrollerProps) {
         aria-label={props.buttonLabel ?? "Scroll to latest message"}
         onClick={jump}
       >
-        <Icon name="arrow-down" size="sm" />
+        <Icon name="arrow-down" fallback={arrowDown} size="sm" />
       </button>
     </div>
   );

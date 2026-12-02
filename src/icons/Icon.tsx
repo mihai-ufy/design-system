@@ -1,25 +1,21 @@
 import "./Icon.css";
-import type { JSX } from "@solidjs/web";
-import { resolveIcon, useIconSet } from "./context";
-import type { IconName, IconRenderProps, IconSet } from "./types";
+import { resolveGlyph, useProvidedIconSet } from "./context";
+import type { IconDef, IconRenderProps, IconSet } from "./types";
+// Type-only (erased): ./public is the module that pulls in the whole Lucide map.
+import type { IconProps } from "./public";
 
-export type IconSize = "xs" | "sm" | "md" | "lg" | "xl";
-
-export interface IconProps {
-  /** Semantic name (Lucide vocabulary); the active `IconProvider` set decides the glyph. */
-  name: IconName;
-  /** Token size (`--ds-icon-size-*`) or a px number. Default "md" (20px); "xs" is 14px. */
-  size?: IconSize | number;
-  /** Accessible name. Omit for decorative icons (they get aria-hidden). */
-  label?: string;
-  class?: string;
-  style?: JSX.CSSProperties;
+export interface GlyphIconProps extends IconProps {
+  /** Drawn as a Lucide glyph when the active set has no `name`: pass the matching export of ./glyphs. */
+  fallback?: IconDef;
 }
 
-/** Renders a semantic icon from the active set. Inherits color through currentColor. */
-export function Icon(props: IconProps) {
-  const set = useIconSet();
-  const resolved = () => resolveIcon(set(), props.name);
+/**
+ * The icon renderer components use: `<Icon name="check" fallback={check} />`. Only the fallback glyphs a
+ * component passes get bundled; the public `Icon` (./public) passes the full Lucide map's glyph instead.
+ */
+export function Icon(props: GlyphIconProps) {
+  const set = useProvidedIconSet();
+  const resolved = () => resolveGlyph(set(), props.name, props.fallback);
   const px = () => (typeof props.size === "number" ? props.size : undefined);
   // Size classes go on every icon; the fill/stroke reset only on SVG-string icons, so plugged-in components keep their own paint.
   const cls = (set: IconSet, svg: boolean) =>
