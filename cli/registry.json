@@ -659,7 +659,7 @@
         {
           "name": "trigger",
           "type": "JSX.Element",
-          "description": "Opener."
+          "description": "Opener. Pass a Button: it stays the only tab stop (its wrapper is presentational). Text is wrapped in a button."
         },
         {
           "name": "open",
@@ -685,6 +685,11 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "description": "Width."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(e: SubmitEvent) => void",
+          "description": "Wraps body and actions in one form, so a type=\"submit\" Button in actions submits the body fields. Default submission is prevented."
         }
       ],
       "import": "Modal"

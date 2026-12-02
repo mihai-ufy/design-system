@@ -8,6 +8,7 @@ All notable changes to this package are documented here. The format follows [Kee
 
 - Tabs: `class` prop for the root element.
 - Menu: `triggerVariant` and `triggerSize` style the trigger with any Button variant and size, without passing internal `ds-btn` classes through `triggerClass`.
+- Modal: `onSubmit` wraps the body and actions in one `<form>`, so a `type="submit"` button in `actions` submits the fields in the body without a `form=` id.
 
 ### Changed
 
@@ -16,6 +17,7 @@ All notable changes to this package are documented here. The format follows [Kee
 ### Fixed
 
 - Tabs: when no item has `content`, only the tab strip renders. Previously every item got an empty, padded panel, and the selected one was an extra tab stop.
+- Modal: a Button `trigger` is no longer nested inside a focusable `role="button"` span (two tab stops, one interactive element inside another). The wrapper is presentational and forwards focus to the Button, as in AlertDialog. A text trigger is now a real button, so Enter and Space open the modal.
 
 ## [0.3.0] - 2026-12-02
 
