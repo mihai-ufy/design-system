@@ -6,11 +6,20 @@ import { PromptInput, type PromptInputActionsApi, type PromptInputAttachment } f
 const ta = (c: HTMLElement) => c.querySelector<HTMLTextAreaElement>("textarea")!;
 const send = (c: HTMLElement) => c.querySelector<HTMLButtonElement>("button[type=submit]")!;
 const file = (n: string, size = 10) => new File(["x".repeat(size)], n, { type: "text/plain" });
+const dataEvent = (type: string, key: "dataTransfer" | "clipboardData", files: File[]) =>
+  Object.assign(new Event(type, { bubbles: true, cancelable: true }), { [key]: { types: ["Files"], files } });
+const drop = (c: HTMLElement, files: File[]) => c.querySelector("form")!.dispatchEvent(dataEvent("drop", "dataTransfer", files));
 
 describe("PromptInput", () => {
   it("send is disabled until there is text; Enter submits trimmed text and clears", async () => {
     const onSubmit = vi.fn();
     const { container, user, settle } = mount(() => <PromptInput onSubmit={onSubmit} />);
+    expect(send(container).disabled).toBe(true);
+    expect(send(container).getAttribute("aria-label")).toBe("Send message");
+    expect(container.querySelector("form")!.getAttribute("aria-label")).toBe("Message");
+    expect(ta(container).placeholder).toBe("Send a message...");
+    await user.type(ta(container), "   ");
+    await settle();
     expect(send(container).disabled).toBe(true);
     await user.type(ta(container), "  hello  ");
     await settle();
@@ -92,6 +101,101 @@ describe("PromptInput", () => {
     expect(container.querySelector<HTMLButtonElement>("[aria-label='Attach files']")!.disabled).toBe(true);
   });
 
+  it("the send button shows an arrow when ready and a stop square while streaming", () => {
+    const icon = (c: HTMLElement) => send(c).querySelector("[data-icon]")?.getAttribute("data-icon");
+    expect(icon(mount(() => <PromptInput />).container)).toBe("arrow-up");
+    expect(icon(mount(() => <PromptInput status="streaming" />).container)).toBe("square-filled");
+  });
+  it("a custom aria-label names the form", () => {
+    const { container } = mount(() => <PromptInput aria-label="Ask the assistant" />);
+    expect(container.querySelector("form")!.getAttribute("aria-label")).toBe("Ask the assistant");
+  });
+  it("submitting the form never navigates", () => {
+    const { container } = mount(() => <PromptInput />);
+    const ev = new Event("submit", { bubbles: true, cancelable: true });
+    container.querySelector("form")!.dispatchEvent(ev);
+    expect(ev.defaultPrevented).toBe(true);
+  });
+  it("sizes and long extensions are shown compactly", async () => {
+    const { container, user, settle } = mount(() => <PromptInput />);
+    await user.upload(container.querySelector("input[type=file]")!, [file("a.txt", 1023), file("b.txt", 1024), file("notes.markdown", 1024 * 1024)]);
+    await settle();
+    expect([...container.querySelectorAll(".ds-pi__file")].map((e) => e.textContent)).toEqual(["TXTa.txt1023 B", "TXTb.txt1.0 KB", "MARKnotes.markdown1.0 MB"]);
+  });
+  it("Backspace with text deletes text, not the last attachment", async () => {
+    const { container, user, settle } = mount(() => <PromptInput />);
+    await user.upload(container.querySelector("input[type=file]")!, [file("a.txt")]);
+    await user.type(ta(container), "ab{Backspace}");
+    await settle();
+    expect(ta(container).value).toBe("a");
+    expect(container.querySelectorAll(".ds-pi__file").length).toBe(1);
+  });
+  it("submitted shows a spinner and a Stop button", () => {
+    const { container } = mount(() => <PromptInput status="submitted" />);
+    expect(send(container).getAttribute("aria-busy")).toBe("true");
+    expect(send(container).getAttribute("aria-label")).toBe("Stop generating");
+    expect(send(container).querySelector("[data-icon]")).toBeNull();
+  });
+  it("dragging files over the field highlights it; dropping attaches them", async () => {
+    const { container, settle } = mount(() => <PromptInput />);
+    const form = container.querySelector("form")!;
+    expect(form.classList.contains("ds-pi")).toBe(true);
+    expect(form.classList.contains("ds-pi--drag")).toBe(false);
+    const over = dataEvent("dragover", "dataTransfer", []);
+    form.dispatchEvent(over);
+    await settle();
+    expect(over.defaultPrevented).toBe(true);
+    expect(form.classList.contains("ds-pi--drag")).toBe(true);
+    form.dispatchEvent(new Event("dragleave", { bubbles: true }));
+    await settle();
+    expect(form.classList.contains("ds-pi--drag")).toBe(false);
+    form.dispatchEvent(dataEvent("dragover", "dataTransfer", []));
+    const ev = dataEvent("drop", "dataTransfer", [file("photo.png", 1.5 * 1024 * 1024)]);
+    form.dispatchEvent(ev);
+    await settle();
+    expect(ev.defaultPrevented).toBe(true);
+    expect(form.classList.contains("ds-pi--drag")).toBe(false);
+    expect(container.querySelector(".ds-pi__file")!.textContent).toBe("PNGphoto.png1.5 MB");
+  });
+  it("dragging text (not files) does not highlight the field", async () => {
+    const { container, settle } = mount(() => <PromptInput />);
+    const form = container.querySelector("form")!;
+    form.dispatchEvent(Object.assign(new Event("dragover", { bubbles: true, cancelable: true }), { dataTransfer: { types: ["text/plain"] } }));
+    await settle();
+    expect(form.classList.contains("ds-pi--drag")).toBe(false);
+  });
+  it("pasting files attaches them; pasting text does not", async () => {
+    const { container, settle } = mount(() => <PromptInput />);
+    const pasteFiles = dataEvent("paste", "clipboardData", [file("notes.md", 512)]);
+    ta(container).dispatchEvent(pasteFiles);
+    await settle();
+    expect(pasteFiles.defaultPrevented).toBe(true);
+    expect(container.querySelector(".ds-pi__file")!.textContent).toBe("MDnotes.md512 B");
+    const pasteText = dataEvent("paste", "clipboardData", []);
+    ta(container).dispatchEvent(pasteText);
+    expect(pasteText.defaultPrevented).toBe(false);
+  });
+  it("the attach button opens the file picker", async () => {
+    const { container, user } = mount(() => <PromptInput />);
+    const input = container.querySelector<HTMLInputElement>("input[type=file]")!;
+    const click = vi.spyOn(input, "click");
+    await user.click(container.querySelector("[aria-label='Attach files']")!);
+    expect(click).toHaveBeenCalledTimes(1);
+  });
+  it("disabled ignores dropped files and is styled as disabled", async () => {
+    const { container, settle } = mount(() => <PromptInput disabled />);
+    expect(container.querySelector("form")!.classList.contains("ds-pi--disabled")).toBe(true);
+    drop(container, [file("a.txt")]);
+    await settle();
+    expect(container.querySelector(".ds-pi__file")).toBeNull();
+  });
+  it("without onSubmit, sending still clears the field", async () => {
+    const { container, user, settle } = mount(() => <PromptInput />);
+    await user.type(ta(container), "hi{Enter}");
+    await settle();
+    expect(ta(container).value).toBe("");
+  });
+
   describe("async onSubmit", () => {
     const deferred = () => {
       let resolve!: () => void, reject!: (e: unknown) => void;
@@ -111,10 +215,12 @@ describe("PromptInput", () => {
       expect(files(container)).toBe(1);
       expect(container.querySelector("form")!.getAttribute("aria-busy")).toBe("true");
       expect(send(container).disabled).toBe(true);
+      expect(send(container).getAttribute("aria-busy")).toBe("true");
       d.resolve();
       await settle();
       expect(ta(container).value).toBe("");
       expect(files(container)).toBe(0);
+      expect(send(container).hasAttribute("aria-busy")).toBe(false);
       expect(container.querySelector("form")!.hasAttribute("aria-busy")).toBe(false);
     });
 
@@ -148,6 +254,22 @@ describe("PromptInput", () => {
       d.resolve();
       await settle();
       expect(ta(container).readOnly).toBe(false);
+      expect(container.querySelector<HTMLButtonElement>("[aria-label='Attach files']")!.disabled).toBe(false);
+    });
+
+    it("while an attachments-only send is pending, Backspace and drops do not change the files", async () => {
+      const d = deferred();
+      const { container, user, settle } = mount(() => <PromptInput onSubmit={() => d.promise} />);
+      await user.upload(container.querySelector("input[type=file]")!, [file("a.txt")]);
+      await user.click(send(container));
+      await settle();
+      ta(container).focus();
+      await user.keyboard("{Backspace}");
+      drop(container, [file("b.txt")]);
+      await settle();
+      expect(files(container)).toBe(1);
+      d.resolve();
+      await settle();
     });
 
     it("keeps the draft and reports the error to onSubmitError when the send rejects", async () => {
@@ -275,9 +397,16 @@ describe("PromptInput", () => {
       const onFilesRejected = vi.fn();
       const { container } = mount(() => <PromptInput maxFiles={1} files={[att("a.txt"), att("b.txt")]} onFilesRejected={onFilesRejected} />);
       const c = file("c.txt"), d = file("d.txt");
-      const dt = { types: ["Files"], files: [c, d] };
-      container.querySelector("form")!.dispatchEvent(Object.assign(new Event("drop", { bubbles: true, cancelable: true }), { dataTransfer: dt }));
+      drop(container, [c, d]);
       expect(onFilesRejected).toHaveBeenCalledWith([c, d], "max-files");
+    });
+
+    it("when no file fits, the list is left alone", async () => {
+      const onFilesChange = vi.fn(), onFilesRejected = vi.fn();
+      const { container } = mount(() => <PromptInput maxFiles={1} defaultFiles={[att("a.txt")]} onFilesChange={onFilesChange} onFilesRejected={onFilesRejected} />);
+      drop(container, [file("b.txt")]);
+      expect(onFilesRejected).toHaveBeenCalledTimes(1);
+      expect(onFilesChange).not.toHaveBeenCalled();
     });
 
     it("onFilesRejected is not called when everything fits", async () => {

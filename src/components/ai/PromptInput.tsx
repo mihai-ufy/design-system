@@ -143,7 +143,7 @@ export function PromptInput(props: PromptInputProps) {
         <ul class="ds-pi__files" aria-label="Attachments">
           <For each={files()}>{(f) => (
             <li class="ds-pi__file">
-              <Badge tone="neutral" mono>{(f.name.split(".").pop() ?? "file").slice(0, 4).toUpperCase()}</Badge>
+              <Badge tone="neutral" mono>{f.name.split(".").pop()!.slice(0, 4).toUpperCase()}</Badge>
               <span class="ds-pi__file-name" title={f.name}>{f.name}</span>
               <span class="ds-pi__file-size">{formatSize(f.size)}</span>
               <button type="button" class="ds-pi__file-remove" aria-label={`Remove ${f.name}`} disabled={pending()}
