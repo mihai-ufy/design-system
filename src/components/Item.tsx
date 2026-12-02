@@ -14,11 +14,13 @@ export interface ItemProps extends JSX.HTMLAttributes<HTMLElement> {
   rel?: string;
   /** Element to render when no href is set. */
   as?: "div" | "li" | "button" | "section";
+  /** Button type when rendered as a `<button>` (default "button", so it never submits a surrounding form by accident). */
+  type?: "button" | "submit" | "reset";
   disabled?: boolean;
 }
 
 export function Item(props: ItemProps) {
-  const rest = omit(props, "variant", "size", "href", "target", "rel", "as", "disabled", "class", "children");
+  const rest = omit(props, "variant", "size", "href", "target", "rel", "as", "type", "disabled", "class", "children");
   const variant = () => props.variant ?? "default";
   const size = () => props.size ?? "default";
   const tag = () => (props.href !== undefined && !props.disabled ? "a" : props.as ?? "div");
@@ -36,7 +38,7 @@ export function Item(props: ItemProps) {
   return (
     <Dynamic
       component={tag()}
-      type={tag() === "button" ? "button" : undefined}
+      type={tag() === "button" ? props.type ?? "button" : undefined}
       role={inGroup && (tag() === "div" || tag() === "section") ? "listitem" : undefined}
       {...rest}
       {...own()}

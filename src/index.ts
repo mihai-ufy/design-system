@@ -24,6 +24,7 @@ export { Calendar, type CalendarProps } from "./components/Calendar";
 export { Capacity, type CapacityProps } from "./components/Capacity";
 export { Choicebox, type ChoiceboxOption, type ChoiceboxProps } from "./components/Choicebox";
 export { CodeBlock, type CodeBlockProps } from "./components/CodeBlock";
+export { createCopy } from "./components/createCopy";
 export { Combobox, type ComboboxOption, type ComboboxBaseProps, type ComboboxProps } from "./components/Combobox";
 export { CommandMenu, type CommandItem, type CommandMenuProps } from "./components/CommandMenu";
 export { ContextCard, type ContextCardProps } from "./components/ContextCard";
