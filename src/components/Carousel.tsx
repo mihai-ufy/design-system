@@ -3,6 +3,7 @@ import { createContext, useContext, createSignal, omit, onCleanup } from "solid-
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons";
 import { callHandler } from "./callHandler";
+import { isRtl } from "./overlayDir";
 
 type Orientation = "horizontal" | "vertical";
 
@@ -42,18 +43,18 @@ export function Carousel(props: CarouselProps) {
   onCleanup(() => { clearTimeout(idle); observers.forEach((o) => o.disconnect()); });
 
   const vertical = () => orientation() === "vertical";
-  const rtl = (el: Element) => !vertical() && getComputedStyle(el).direction === "rtl";
+  const rtl = (el: Element) => !vertical() && isRtl(el);
   const pos = (vp: HTMLElement) => (vertical() ? vp.scrollTop : Math.abs(vp.scrollLeft));
   const max = (vp: HTMLElement) =>
     Math.max(0, vertical() ? vp.scrollHeight - vp.clientHeight : vp.scrollWidth - vp.clientWidth);
   const slides = (vp: HTMLElement) => [...vp.children].filter((el) => el.classList.contains("ds-carousel__item"));
   /** Scroll offset at which each slide starts, clamped to the scroll range. */
   const starts = (vp: HTMLElement) => {
-    const box = vp.getBoundingClientRect(), p = pos(vp), m = max(vp), isRtl = rtl(vp);
+    const box = vp.getBoundingClientRect(), p = pos(vp), m = max(vp), flip = rtl(vp);
     return slides(vp).map((el) => {
       const r = el.getBoundingClientRect();
       const off = vertical() ? r.top - box.top - vp.clientTop
-        : isRtl ? box.right - vp.clientLeft - r.right : r.left - box.left - vp.clientLeft;
+        : flip ? box.right - vp.clientLeft - r.right : r.left - box.left - vp.clientLeft;
       return Math.min(m, Math.max(0, Math.round(off + p)));
     });
   };
@@ -119,9 +120,9 @@ export function Carousel(props: CarouselProps) {
       (t.classList.contains("ds-carousel__btn") && t.closest(".ds-carousel") === e.currentTarget);
     if (!own) return;
     const v = vertical();
-    const isRtl = rtl(e.currentTarget);
-    const prev = v ? "ArrowUp" : isRtl ? "ArrowRight" : "ArrowLeft";
-    const next = v ? "ArrowDown" : isRtl ? "ArrowLeft" : "ArrowRight";
+    const flip = rtl(e.currentTarget);
+    const prev = v ? "ArrowUp" : flip ? "ArrowRight" : "ArrowLeft";
+    const next = v ? "ArrowDown" : flip ? "ArrowLeft" : "ArrowRight";
     if (e.key === prev) { e.preventDefault(); go(-1); }
     else if (e.key === next) { e.preventDefault(); go(1); }
     else if (t === viewport && (e.key === "Home" || e.key === "End")) { e.preventDefault(); go(e.key === "Home" ? -1 : 1, true); }
@@ -198,7 +199,7 @@ export function CarouselContent(props: CarouselContentProps) {
   return (
     <div
       {...rest}
-      ref={(el: HTMLDivElement) => { c.setViewport(el); (props.ref as any)?.(el); }}
+      ref={[c.setViewport, props.ref]}
       tabindex={props.tabindex ?? 0}
       class={["ds-carousel__viewport", props.class]}
     >
@@ -235,7 +236,7 @@ function CarouselButton(props: CarouselButtonProps & { side: "prev" | "next" }) 
       {...rest}
       aria-disabled={atEnd() ? "true" : undefined}
       class={["ds-carousel__btn", `ds-carousel__btn--${props.side}`, props.class]}
-      onClick={(e: any) => {
+      onClick={(e: MouseEvent & { currentTarget: HTMLButtonElement; target: Element }) => {
         callHandler(props.onClick, e);
         if (!e.defaultPrevented && !atEnd()) prev ? c.scrollPrev() : c.scrollNext();
       }}

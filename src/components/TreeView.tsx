@@ -3,6 +3,7 @@ import { createSignal, For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons";
 import { useControllable } from "./useControllable";
+import { isRtl } from "./overlayDir";
 
 export interface TreeNode {
   id: string;
@@ -36,7 +37,7 @@ export function TreeView(props: TreeViewProps) {
     const el = e.currentTarget as HTMLElement;
     const list = items(), i = list.indexOf(el);
     const has = !!n.children?.length;
-    const rtl = getComputedStyle(root).direction === "rtl";
+    const rtl = isRtl(root);
     const fwd = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft";
     if (e.key === "ArrowDown") focusAt(list[i + 1]);
     else if (e.key === "ArrowUp") focusAt(list[i - 1]);

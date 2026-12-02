@@ -64,5 +64,5 @@ export function tokenize(code: string, lang: Lang): [string, string][] {
 
 /** Renders highlighted code as spans (`.doc-tok--kw`, `--str`, …) for use inside `<code>`. */
 export function highlight(code: string, lang: Lang): JSX.Element {
-  return tokenize(code, lang).map(([text, cls]) => (cls ? <span class={`doc-tok--${cls}`}>{text}</span> : text)) as unknown as JSX.Element;
+  return tokenize(code, lang).map(([text, cls]) => (cls ? <span class={`doc-tok--${cls}`}>{text}</span> : text));
 }

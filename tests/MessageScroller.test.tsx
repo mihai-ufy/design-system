@@ -29,6 +29,12 @@ describe("MessageScroller", () => {
     expect(vp(container).hasAttribute("threshold")).toBe(false);
     expect(container.firstElementChild!.classList.contains("x")).toBe(true);
   });
+  it("calls a bound [handler, data] onScroll", () => {
+    const onScroll = vi.fn();
+    const { container } = mount(() => <MessageScroller onScroll={[onScroll, "x"]} />);
+    vp(container).dispatchEvent(new Event("scroll"));
+    expect(onScroll).toHaveBeenCalledWith("x", expect.any(Event));
+  });
   it("button is inactive and inert at the end", () => {
     const { container } = mount(() => <MessageScroller />);
     expect(btn(container).getAttribute("data-active")).toBe("false");

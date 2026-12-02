@@ -24,6 +24,8 @@ const STATE_META: Record<ToolState, { label: string; tone: "neutral" | "info" | 
   "output-denied": { label: "Denied", tone: "danger" },
 };
 
+const json = (v: unknown) => JSON.stringify(v, null, 2) ?? "";
+
 export interface ToolProps {
   children?: JSX.Element;
   open?: boolean;
@@ -85,11 +87,10 @@ export function ToolContent(props: { children?: JSX.Element }) {
 }
 
 export function ToolInput(props: { input: unknown }) {
-  const code = () => JSON.stringify(props.input, null, 2) ?? "";
   return (
     <section class="ds-tool__section">
       <h4 class="ds-tool__heading">Parameters</h4>
-      <CodeBlock code={code()} language="json" />
+      <CodeBlock code={json(props.input)} language="json" />
     </section>
   );
 }
@@ -100,7 +101,7 @@ export interface ToolOutputProps {
 }
 
 export function ToolOutput(props: ToolOutputProps) {
-  const code = () => (typeof props.output === "string" ? props.output : JSON.stringify(props.output, null, 2) ?? "");
+  const code = () => (typeof props.output === "string" ? props.output : json(props.output));
   return (
     <Show when={props.errorText || props.output !== undefined}>
       <section class="ds-tool__section">

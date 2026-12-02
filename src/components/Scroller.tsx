@@ -1,6 +1,7 @@
 import "./Scroller.css";
 import { createSignal, onCleanup, onSettled, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { callHandler } from "./callHandler";
 
 export interface ScrollerProps extends JSX.HTMLAttributes<HTMLDivElement> {
   orientation?: "vertical" | "horizontal";
@@ -28,7 +29,7 @@ export function Scroller(props: ScrollerProps) {
       class={["ds-scroller", `ds-scroller--${props.orientation ?? "vertical"}`, props.class]}
       data-start={edge().start ? "" : undefined}
       data-end={edge().end ? "" : undefined}
-      onScroll={(e) => { update(); if (typeof props.onScroll === "function") props.onScroll(e); }}
+      onScroll={(e) => { update(); callHandler(props.onScroll, e); }}
     >
       {props.children}
     </div>

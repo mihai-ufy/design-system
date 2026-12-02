@@ -117,7 +117,7 @@ import { tabler } from "@mihai-ufy/design-system/icons/tabler";
       </Section>
 
       <Section title="Override single icons" description={<>Pass <code>icons</code> to patch a few glyphs on top of the current set, as SVG markup or Solid components.</>}>
-        <Example class="icons__ctx" minHeight={160} code={`import { IconProvider, type IconRenderProps } from "@mihai-ufy/design-system";
+        <Example class="icons__ctx" minHeight={160} code={`import { Icon, IconProvider, type IconRenderProps } from "@mihai-ufy/design-system";
 
 function SparkX(p: IconRenderProps) {
   return (

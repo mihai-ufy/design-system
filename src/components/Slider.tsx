@@ -38,7 +38,7 @@ export function Slider(props: SliderProps) {
         id={id()}
         type="range"
         class="ds-slider__input"
-        style={{ ...(props.style as object), "--ds-slider-pct": pct() }}
+        style={{ ...(typeof props.style === "object" ? props.style : {}), "--ds-slider-pct": pct() }}
         min={min()}
         max={max()}
         step={props.step ?? 1}

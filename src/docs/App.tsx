@@ -69,7 +69,7 @@ export function App() {
   ];
   return (
     <IconProvider set={iconSet()}>
-    <div class={wide() ? "docs docs--wide" : "docs"}>
+    <div class={["docs", wide() && "docs--wide"]}>
       <header class="docs-header">
         <button type="button" class="docs-header__menu" ref={menuButton}
           aria-expanded={menuOpen() ? "true" : "false"} aria-controls="docs-menu" onClick={() => setMenu(!menuOpen())}>

@@ -27,7 +27,7 @@ export default function TooltipPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Tooltip } from "@mihai-ufy/design-system";
+        <Code code={`import { Button, Tooltip } from "@mihai-ufy/design-system";
 
 <Tooltip content="Delete item" placement="bottom">
   <Button aria-label="Delete">…</Button>

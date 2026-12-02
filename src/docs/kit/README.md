@@ -14,7 +14,7 @@ import { Code, DoDont, DocTable, Example, PropsTable, Section, SubSection, type 
 | `PageShell description` | One sentence under the title saying what the thing is. Replaces the old intro `<p>`. |
 | `Section title description?` | Every h2. `description` is **one** short sentence (optional). |
 | `SubSection title description?` | h3 inside a section, e.g. one subcomponent in "API reference". |
-| `Example code? layout? align? padding? minHeight? class?` | A live demo on a centred canvas with its source folded underneath ("View code"). |
+| `Example code? layout? align? padding? minHeight? class? label?` | A live demo on a centred canvas with its source folded underneath ("View code"). |
 | `Code code lang? title?` | Standalone highlighted code with copy (imports, CSS, shell). `lang`: `tsx` (default), `css`, `bash`, `text`. |
 | `PropsTable rows` | Props: `[name, type, default, description]`. Renders 3 columns (Prop, Type, Default); the description sits behind an ⓘ button and is still exported by "View as markdown". Use `"-"` for no default. |
 | `DocTable columns rows? / children? wrap?` | Any other table (tokens, keys, comparisons). Same look, scrolls sideways. |
