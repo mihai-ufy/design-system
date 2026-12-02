@@ -60,6 +60,7 @@ function Current() {
           <li>The wrapper uses <code>display: contents</code> and adds no landmark or role.</li>
           <li>Set the <code>lang</code> attribute alongside direction for correct pronunciation.</li>
         </ul>
+        <p>To check every component right to left, open these docs with <a href="?dir=rtl#/components/direction"><code>?dir=rtl</code></a> in the URL.</p>
       </Section>
 
       <Section title="API reference">
