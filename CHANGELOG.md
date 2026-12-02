@@ -4,6 +4,11 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The package is built with TypeScript 7 and Vite 8 (was TypeScript 5.9 and Vite 6).
+- Docs: the supported tooling is now stated as Vite 8 and TypeScript 5.7 or newer (Solid 2's own type declarations need TypeScript 5.7).
+
 ## [0.3.0] - 2026-12-02
 
 First release published to npm.

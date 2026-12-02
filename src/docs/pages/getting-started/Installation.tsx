@@ -11,8 +11,8 @@ export default function InstallationPage() {
       <Section title="Prerequisites">
         <ul>
           <li>Solid 2.0 (<code>solid-js</code> and <code>@solidjs/web</code>). The library does not work with Solid 1.x.</li>
-          <li>A bundler that handles CSS imports. Vite 6 with <code>vite-plugin-solid</code> is what the library is built and tested with.</li>
-          <li>TypeScript 5.6 or newer if you use TypeScript; types ship with the package.</li>
+          <li>A bundler that handles CSS imports. Vite 8 with <code>vite-plugin-solid</code> is what the library is built and tested with.</li>
+          <li>TypeScript 5.7 or newer if you use TypeScript (Solid 2's own types need it); types ship with the package.</li>
         </ul>
       </Section>
 
@@ -26,7 +26,8 @@ npm install -D vite vite-plugin-solid@next typescript`} />
             [<code>solid-js</code>, <span dir="ltr">^2.0.0</span>, "Reactive core (peer dependency)"],
             [<code>@solidjs/web</code>, <span dir="ltr">^2.0.0</span>, "DOM renderer and JSX types (peer dependency)"],
             [<code>vite-plugin-solid</code>, <span dir="ltr">^3.0.0-next.27</span>, "JSX compilation for Solid 2.0"],
-            [<code>vite</code>, <span dir="ltr">^6.0.0</span>, "Dev server and bundler"],
+            [<code>vite</code>, <span dir="ltr">^8.4.0</span>, "Dev server and bundler"],
+            [<code>typescript</code>, <span dir="ltr">&gt;=5.7</span>, "Type checking (optional)"],
           ]}
         />
       </Section>

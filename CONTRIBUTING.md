@@ -19,7 +19,7 @@ Design language: editorial precision (indigo `#6366F1` interactive color, Genera
 | `npm run dev` | Docs site dev server |
 | `npm run build` | Docs site build into `dist/` (deployed to Cloudflare: https://design-system.sentimentbox.workers.dev/) |
 | `npm run build:lib` | Package build into `lib/` (see below) |
-| `npm run typecheck` | `tsc --noEmit` |
+| `npm run typecheck` | `tsc --noEmit` (TypeScript 7) |
 | `npm test` | vitest + jsdom component tests |
 | `npm run test:cli` | `ds` CLI tests |
 | `npm run test:package` | Packs the tarball and builds a throwaway app against it |
@@ -63,6 +63,8 @@ Components with `status: "planned"` are documented but not implemented; the CLI 
 | `lib/**/*.d.ts` | `types` | `tsconfig.build.json` |
 | `lib/**/*.css` | Copied next to the modules that import them | `scripts/build-lib.mjs` |
 
+`tsconfig.build.json` has no Vite client types, so it turns off TypeScript 7's `noUncheckedSideEffectImports` to accept the `import "./X.css"` lines; `npm run typecheck` still checks them.
+
 `solid-js`, `@solidjs/web` and `@kobalte/core` stay external. `package.json` marks only CSS and the two `index.js` barrels as having side effects, so consumers tree-shake unused components and their stylesheets. `npm run test:package` proves the result works: it type-checks a consumer with `moduleResolution: "nodenext"`, renders it from the compiled and the `solid` builds, and server-renders it.
 
 ## Releasing
@@ -75,4 +77,4 @@ Releases are published to npm by `.github/workflows/release.yml` when a `v*` tag
 
 The workflow checks that the tag matches `package.json`, runs the full check suite, publishes with provenance, and creates a GitHub release from the changelog section. Versions with a prerelease suffix (`1.0.0-rc.1`) are published under the `next` dist-tag.
 
-One-time setup on npmjs.com: create the `@mihai-ufy` scope (or change `name` in `package.json`), then add this repository and `release.yml` as a [trusted publisher](https://docs.npmjs.com/trusted-publishers) for the package, so the workflow needs no token. For the very first publish, before the package exists on npm, either publish once by hand (`npm publish`) or add an `NPM_TOKEN` repository secret (the workflow uses it when present).
+The package is published as `@mihai-ufy/design-system`. One-time setup on npmjs.com: create the `@mihai-ufy` scope, then add this repository and `release.yml` as a [trusted publisher](https://docs.npmjs.com/trusted-publishers) for the package, so the workflow needs no token. For the very first publish, before the package exists on npm, either publish once by hand (`npm publish`) or add an `NPM_TOKEN` repository secret (the workflow uses it when present).

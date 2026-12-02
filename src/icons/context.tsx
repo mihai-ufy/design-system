@@ -13,7 +13,7 @@ export function useIconSet(): () => IconSet {
 }
 
 export interface IconProviderProps {
-  /** A whole set (e.g. `tabler` from "design-system/icons/tabler"). Defaults to the parent set. */
+  /** A whole set (e.g. `tabler` from "@mihai-ufy/design-system/icons/tabler"). Defaults to the parent set. */
   set?: IconSet;
   /** Per-icon overrides layered on top of the set; values are SVG markup or Solid components. */
   icons?: Partial<Record<IconName, IconDef>>;
