@@ -259,5 +259,34 @@ describe("PromptInput", () => {
       expect(fs()).toEqual([]);
       expect(chips(container)).toEqual([]);
     });
+
+    it("files over maxFiles are reported through onFilesRejected instead of vanishing", async () => {
+      const onFilesRejected = vi.fn();
+      const { container, user, settle } = mount(() => <PromptInput maxFiles={2} defaultFiles={[att("a.txt")]} onFilesRejected={onFilesRejected} />);
+      const b = file("b.txt"), c = file("c.txt"), d = file("d.txt");
+      await user.upload(container.querySelector("input[type=file]")!, [b, c, d]);
+      await settle();
+      expect(chips(container)).toEqual(["a.txt", "b.txt"]);
+      expect(onFilesRejected).toHaveBeenCalledTimes(1);
+      expect(onFilesRejected).toHaveBeenCalledWith([c, d], "max-files");
+    });
+
+    it("a controlled list already over maxFiles takes no more files", async () => {
+      const onFilesRejected = vi.fn();
+      const { container } = mount(() => <PromptInput maxFiles={1} files={[att("a.txt"), att("b.txt")]} onFilesRejected={onFilesRejected} />);
+      const c = file("c.txt"), d = file("d.txt");
+      const dt = { types: ["Files"], files: [c, d] };
+      container.querySelector("form")!.dispatchEvent(Object.assign(new Event("drop", { bubbles: true, cancelable: true }), { dataTransfer: dt }));
+      expect(onFilesRejected).toHaveBeenCalledWith([c, d], "max-files");
+    });
+
+    it("onFilesRejected is not called when everything fits", async () => {
+      const onFilesRejected = vi.fn();
+      const { container, user, settle } = mount(() => <PromptInput maxFiles={2} onFilesRejected={onFilesRejected} />);
+      await user.upload(container.querySelector("input[type=file]")!, [file("a.txt"), file("b.txt")]);
+      await settle();
+      expect(chips(container)).toEqual(["a.txt", "b.txt"]);
+      expect(onFilesRejected).not.toHaveBeenCalled();
+    });
   });
 });

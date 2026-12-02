@@ -46,7 +46,10 @@ export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElemen
   status?: PromptInputStatus;
   placeholder?: string;
   disabled?: boolean;
+  /** Most attachments the user can add (default 5). Files beyond it are not attached and go to onFilesRejected. */
   maxFiles?: number;
+  /** Called with the files that were picked, dropped or pasted but not attached because maxFiles was reached. */
+  onFilesRejected?: (files: File[], reason: "max-files") => void;
   /** Value for the file input's accept attribute. */
   accept?: string;
   /** Extra controls rendered in the footer, left of the submit button. */
@@ -67,7 +70,7 @@ const STATUS_TEXT: Record<PromptInputStatus, string> = { ready: "", submitted: "
 
 /** Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. */
 export function PromptInput(props: PromptInputProps) {
-  const rest = omit(props, "value", "defaultValue", "onValueChange", "files", "defaultFiles", "onFilesChange", "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "accept", "tools", "class", "aria-label");
+  const rest = omit(props, "value", "defaultValue", "onValueChange", "files", "defaultFiles", "onFilesChange", "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "onFilesRejected", "accept", "tools", "class", "aria-label");
   const [text, setText] = useControllable(() => props.value, props.defaultValue ?? "", (v) => props.onValueChange?.(v));
   const [files, setFiles] = useControllable(() => props.files, props.defaultFiles ?? [], (v) => props.onFilesChange?.(v));
   const [dragging, setDragging] = createSignal(false);
@@ -88,8 +91,10 @@ export function PromptInput(props: PromptInputProps) {
 
   const addFiles = (list: FileList | File[] | null | undefined) => {
     if (!list || props.disabled || pending()) return;
-    const incoming = Array.from(list).map((f) => ({ id: `pi-${++uid}`, name: f.name, size: f.size, type: f.type, file: f }));
-    setFiles([...files(), ...incoming].slice(0, maxFiles()));
+    const room = Math.max(0, maxFiles() - files().length);
+    const incoming = Array.from(list), accepted = incoming.slice(0, room), rejected = incoming.slice(room);
+    if (accepted.length) setFiles([...files(), ...accepted.map((f) => ({ id: `pi-${++uid}`, name: f.name, size: f.size, type: f.type, file: f }))]);
+    if (rejected.length) props.onFilesRejected?.(rejected, "max-files");
   };
 
   const submit = async () => {
