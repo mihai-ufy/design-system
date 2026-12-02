@@ -38,7 +38,7 @@ export default function TreeViewPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { TreeView, type TreeNode } from "design-system";
+        <Code code={`import { TreeView, type TreeNode } from "@mihai-ufy/design-system";
 
 <TreeView label="Files" nodes={nodes} onSelect={(id) => open(id)} />`} />
       </Section>

@@ -12,7 +12,7 @@ export default function ErrorMessagePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { ErrorMessage } from "design-system";
+        <Code code={`import { ErrorMessage } from "@mihai-ufy/design-system";
 
 <ErrorMessage>Email is required.</ErrorMessage>`} />
       </Section>

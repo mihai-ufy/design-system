@@ -29,7 +29,7 @@ export default function PopoverPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Popover } from "design-system";
+        <Code code={`import { Popover } from "@mihai-ufy/design-system";
 
 <Popover trigger="Details" title="Heading">Panel content</Popover>`} />
       </Section>

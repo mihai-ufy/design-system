@@ -35,7 +35,7 @@ export default function CheckboxPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Checkbox } from "design-system";
+        <Code code={`import { Checkbox } from "@mihai-ufy/design-system";
 
 <Checkbox label="Accept terms" name="terms" />`} />
       </Section>

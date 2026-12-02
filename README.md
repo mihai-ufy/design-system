@@ -1,50 +1,90 @@
-# design-system
+# @mihai-ufy/design-system
 
-SolidJS design system: tokens (`src/tokens/tokens.css`, CSS variables with a `[data-theme="dark"]` override) and components (see `src/index.ts` or `ds docs list`; every Components docs page now has a working component) exported from `src/index.ts`.
+A SolidJS 2.0 design system: CSS-variable design tokens (light and dark), over 100 accessible components built on [Kobalte](https://kobalte.dev) (forms, overlays, navigation, data display, charts and AI chat building blocks) and five swappable icon sets.
 
-- `npm run dev` serves the docs site (sidebar navigation + component pages)
+**Docs and live examples:** https://design-system.sentimentbox.workers.dev/
 
-## Structure
+## Install
 
-- `src/tokens`, `src/components`: the library (Solid 2.0: `@solidjs/web` JSX, `omit` instead of `splitProps`). Shared helpers: `useControllable` (controlled-or-uncontrolled state), `createCopy` (clipboard + "Copied" flag), `overlayDir` (RTL for portaled overlays); classes are written as arrays, `class={["ds-x", cond && "ds-x--on", props.class]}`
-- `src/docs/nav.ts`: single source of truth for sections/pages (Getting started, Foundations, Components, Resources)
-- `src/docs/pages/<section>/<Page>.tsx`: one page per entry, rendered via `PageShell`
-- `src/docs/kit`: the docs kit every page is built from (`Section`, `Example` with folded code, `Code`, 3-column `PropsTable`, `DocTable`, `DoDont`); conventions in `src/docs/kit/README.md`
-- `src/docs/router.ts`: tiny hash router (`#/components/button`)
+```bash
+npm install @mihai-ufy/design-system solid-js @solidjs/web
+```
 
-To add a page: create the file in `src/docs/pages/...` and add one line to `nav.ts`.
-- `npm run typecheck`, `npm run build`
+`solid-js` and `@solidjs/web` (Solid **2.0**) are peer dependencies; Solid 1.x is not supported. The library is built and tested with Vite 6 and `vite-plugin-solid`:
 
-Design language: editorial precision (indigo `#6366F1` interactive color, General Sans display, DM Sans body, JetBrains Mono code, flat bordered cards that lift on hover). Tokens live in `src/tokens`; `[data-theme="dark"]` overrides them.
+```bash
+npm install -D vite vite-plugin-solid@next
+```
 
-## Icons
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import solid from "vite-plugin-solid";
 
-Components draw icons through one semantic layer (`src/icons`): `<Icon name="search" />` takes a Lucide-vocabulary name (`ICON_NAMES`) and the active set decides the glyph. We render SVG data ourselves because `lucide-solid` and friends require Solid 1.x.
+export default defineConfig({ plugins: [solid()] });
+```
 
-- Library choice: Lucide (default, bundled), Tabler, Phosphor, Remix or Hugeicons. Swap app-wide with `<IconProvider set={tabler}>` (`import { tabler } from "design-system/icons/tabler"`); patch single glyphs with `<IconProvider icons={{ x: MyX }}>` (Solid component or SVG markup string). Docs: Foundations > Icons.
-- `#/icons` is a gallery of the full catalogs (lazy chunks built from the `@iconify-json/*` dev dependencies by the `icon-catalog` plugin in `vite.config.ts`): search, copy SVG / Solid component, and pick the docs-wide library.
-- Regenerate the sets after editing `scripts/icons/map.mjs`: `npm run icons:gen` (`node scripts/icons/gen.mjs`; `--check` only reports missing mappings).
-- Package entry points (`exports` in package.json, pointing at source): `design-system`, `design-system/icons`, `design-system/icons/<set>`.
+## Use
 
-## Hosting
+```tsx
+import { Button, Card, TextField } from "@mihai-ufy/design-system";
 
-Deployed on Cloudflare: https://design-system.sentimentbox.workers.dev/
+export function Subscribe() {
+  return (
+    <Card title="Newsletter">
+      <TextField label="Email" type="email" />
+      <Button variant="primary">Subscribe</Button>
+    </Card>
+  );
+}
+```
 
-## CLI for agents
+- **Styles load with the code.** The entry point imports the tokens and base styles, and each component imports its own stylesheet, so there is no separate CSS import and your bundle only carries the CSS of the components you use. Your bundler needs to handle CSS imports (Vite does).
+- **Dark mode:** set `data-theme="dark"` on `<html>`, or render `<ThemeSwitcher />`.
+- **Customizing:** override the `--ds-*` CSS variables in a stylesheet loaded after the library. The [Create](https://design-system.sentimentbox.workers.dev/#/create) page generates a full theme.
+- **Fonts:** the tokens name General Sans, DM Sans and JetBrains Mono with system fallbacks. Font files are not bundled; load them from [Fontshare](https://www.fontshare.com/fonts/general-sans) and [Google Fonts](https://fonts.google.com/specimen/DM+Sans), or self-host them.
+- **SSR:** the package has a `solid` export condition with JSX-preserving source, which `vite-plugin-solid` uses to compile it for the server (SolidStart works without extra configuration). Other tools get the compiled browser build.
 
-`npm run ds -- <command>` (or `node cli/ds.mjs`, bin `ds`). Zero dependencies; data lives in `cli/registry.json`.
+### Icons
 
-- `ds docs suggest "settings page with email field and save"`: which components fit a task
-- `ds docs search <query>`, `ds docs list [--category forms]`, `ds docs categories`
-- `ds docs lookup Button [--json]`: props, use/avoid guidance, example, related
-- `ds tokens [query]`: CSS variables from `tokens.css`
-- `ds validate`: fails if `src/index.ts` exports and the registry drift apart
+Components draw icons through `<Icon name="search" />`, using Lucide names. Lucide is bundled; swap the whole app to another set with a provider:
 
-Components with `status: "planned"` are documented but not implemented; the CLI flags them so agents don't import them. When you add a component, add its registry entry and run `ds validate`.
+```tsx
+import { IconProvider } from "@mihai-ufy/design-system";
+import { tabler } from "@mihai-ufy/design-system/icons/tabler"; // also: phosphor, remix, hugeicons
 
-## Tests
+<IconProvider set={tabler}><App /></IconProvider>;
+```
 
-- `npm test`: vitest + jsdom functional tests, one `tests/<Name>.test.tsx` per component (`tests/helpers.tsx` has `mount()`/`settle()`).
-- `npm run test:mutation` (or `npx stryker run --mutate src/components/<Name>.tsx`): Stryker mutation testing; most components score 80-100%.
-- `npm run test:bombadil [route|slug...]`: Bombadil property-based exploration of each docs page against a running app (`npm run build && npx vite preview`, or set `BOMBADIL_ORIGIN`). Needs chromium on PATH. Specs live at `tests/bombadil/<section>/<slug>.spec.ts` (path = route); `node tests/bombadil/gen.mjs` adds specs for new nav entries without touching existing ones. Bombadil turns smooth scrolling off; `BOMBADIL_SMOOTH=1` keeps it on to catch mid-animation bugs (the carousel spec models rapid clicks).
-- Known jsdom gaps: no layout/positioning (popper placement, auto-resize), Tabs arrow-key navigation, ContextCard needs a mocked `createEventListener` (Kobalte + Solid 2 dev check).
+### Entry points
+
+| Import | Contents |
+| --- | --- |
+| `@mihai-ufy/design-system` | Every component, hook and type, plus the Lucide icon set |
+| `@mihai-ufy/design-system/icons` | The icon layer only (`Icon`, `IconProvider`, `ICON_NAMES`, `lucide`) |
+| `@mihai-ufy/design-system/icons/<set>` | One extra icon set: `tabler`, `phosphor`, `remix`, `hugeicons` |
+
+## The `ds` CLI (for you and your agents)
+
+The package installs a zero-dependency `ds` command that answers "which component, and how?" from the registry the docs are built from:
+
+```bash
+npx ds docs suggest "settings page with email field and save"
+npx ds docs lookup Button --json
+npx ds docs list --category forms
+npx ds tokens primary
+```
+
+The docs site also serves an [`llms.txt`](https://design-system.sentimentbox.workers.dev/llms.txt).
+
+## Versioning
+
+The package follows [semantic versioning](https://semver.org). While it is `0.x`, a minor release may contain breaking changes; they are listed in the [changelog](CHANGELOG.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the repository layout, tests and the release process.
+
+## License
+
+[MIT](LICENSE)

@@ -37,7 +37,7 @@ export default function BreadcrumbPage_() {
       </Example>
 
       <Section title="Usage" description="Composed of small parts so you control links and separators.">
-        <Code code={`import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "design-system";
+        <Code code={`import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from "@mihai-ufy/design-system";
 
 <Breadcrumb>
   <BreadcrumbList>

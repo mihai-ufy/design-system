@@ -24,7 +24,7 @@ export default function FieldPage() {
       </Example>
 
       <Section title="Usage" description="TextField bundles an input with its own label; use Field to wrap a different control or lay the label out beside it.">
-        <Code code={`import { Field } from "design-system";
+        <Code code={`import { Field } from "@mihai-ufy/design-system";
 
 <Field label="Name">{(c) => <input {...c} />}</Field>`} />
       </Section>

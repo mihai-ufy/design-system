@@ -58,7 +58,7 @@ export default function ReasoningPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Reasoning } from "design-system";
+        <Code code={`import { Reasoning } from "@mihai-ufy/design-system";
 
 <Reasoning streaming={isThinking()}>{thoughts()}</Reasoning>`} />
       </Section>

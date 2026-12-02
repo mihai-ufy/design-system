@@ -53,7 +53,7 @@ export default function DataTablePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { DataTable, type DataTableColumn } from "design-system";
+        <Code code={`import { DataTable, type DataTableColumn } from "@mihai-ufy/design-system";
 
 const columns: DataTableColumn<Payment>[] = [
   { id: "email", header: "Email", sortable: true },

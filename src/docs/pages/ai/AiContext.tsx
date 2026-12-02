@@ -36,7 +36,7 @@ export default function AiContextPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { AiContext } from "design-system";
+        <Code code={`import { AiContext } from "@mihai-ufy/design-system";
 
 <AiContext usedTokens={42_000} maxTokens={200_000} />`} />
       </Section>

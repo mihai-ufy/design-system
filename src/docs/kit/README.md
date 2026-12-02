@@ -24,7 +24,7 @@ import { Code, DoDont, DocTable, Example, PropsTable, Section, SubSection, type 
 
 1. `PageShell` with `description`.
 2. A hero `Example` (no section) with the most typical use.
-3. `Section "Usage"`: a `Code` block with `import { X } from "design-system";` and a minimal snippet.
+3. `Section "Usage"`: a `Code` block with `import { X } from "@mihai-ufy/design-system";` and a minimal snippet.
 4. One `Section` per variant/feature, each with a short description and an `Example code=…`.
 5. `Section "Guidelines"` with `DoDont` (was "Usage" Do/Don't).
 6. `Section "Accessibility"`: a short list.

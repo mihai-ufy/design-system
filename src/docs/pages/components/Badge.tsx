@@ -22,7 +22,7 @@ export default function BadgePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Badge } from "design-system";
+        <Code code={`import { Badge } from "@mihai-ufy/design-system";
 
 <Badge tone="info" size="sm">Beta</Badge>`} />
       </Section>

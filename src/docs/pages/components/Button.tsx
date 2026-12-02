@@ -22,7 +22,7 @@ export default function ButtonPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Button } from "design-system";
+        <Code code={`import { Button } from "@mihai-ufy/design-system";
 
 <Button variant="secondary" onClick={save}>Save</Button>`} />
       </Section>

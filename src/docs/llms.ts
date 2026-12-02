@@ -20,7 +20,7 @@ export function generateLlmsTxt(sections: LlmsSection[], components: LlmsCompone
   const out: string[] = [
     "# design-system",
     "",
-    "> SolidJS 2.0 design system built on Kobalte: CSS-variable tokens (light and dark) and accessible components. Import everything from `src/index.ts`. Components with status `planned` are documented but not implemented.",
+    "> SolidJS 2.0 design system built on Kobalte: CSS-variable tokens (light and dark) and accessible components. Install `@mihai-ufy/design-system` and import components from it (other icon sets from `@mihai-ufy/design-system/icons/<set>`). Components with status `planned` are documented but not implemented.",
     "",
   ];
   for (const s of sections) {

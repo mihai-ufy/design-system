@@ -26,7 +26,7 @@ export default function ButtonGroupPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { ButtonGroup, ButtonGroupSeparator } from "design-system";
+        <Code code={`import { ButtonGroup, ButtonGroupSeparator } from "@mihai-ufy/design-system";
 
 <ButtonGroup label="View">
   <Button variant="secondary">List</Button>
