@@ -21,6 +21,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Use the same npm as release.yml
+        run: npm install -g npm@latest
       - run: npm ci
       - run: npm run typecheck
       - run: npm run ds -- validate

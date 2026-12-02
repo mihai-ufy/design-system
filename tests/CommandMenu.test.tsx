@@ -12,7 +12,8 @@ const mk = (over: Partial<Record<string, any>> = {}) => [
 const input = () => document.querySelector<HTMLInputElement>("input[role=combobox]")!;
 const items = () => Array.from(document.querySelectorAll<HTMLElement>("[role=option]"));
 const names = () => items().map((i) => i.querySelector(".ds-menu__label")!.textContent);
-const ready = () => new Promise((r) => setTimeout(r, 40));
+// The dialog's focus trap moves focus into the search input after paint; keys sent before that go nowhere.
+const ready = () => vi.waitFor(() => expect(document.activeElement).toBe(input()));
 const press = (init: KeyboardEventInit) => document.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init }));
 
 describe("CommandMenu", () => {

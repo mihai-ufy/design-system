@@ -5,6 +5,7 @@ import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons";
 import { Badge } from "../Badge";
 import { RtlLocale, useOverlayDir } from "../overlayDir";
+import { keepMenuAutoFocus } from "../menuFocus";
 import "./ModelSelector.css";
 
 export interface ModelOption {
@@ -70,7 +71,7 @@ export function ModelSelector(props: ModelSelectorProps) {
         <Icon name="chevron-down" size="xs" class="ds-model-selector__chevron" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content class="ds-model-selector__content" dir={dir()}>
+        <DropdownMenu.Content class="ds-model-selector__content" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus}>
           <DropdownMenu.RadioGroup value={value()} onChange={set}>
             <For each={groupByProvider(props.models)}>{(g) => (
               <DropdownMenu.Group>
@@ -112,7 +113,7 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
         <Icon name="chevron-down" size="xs" class="ds-model-selector__chevron" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content class="ds-model-selector__content ds-model-selector__content--narrow" dir={dir()}>
+        <DropdownMenu.Content class="ds-model-selector__content ds-model-selector__content--narrow" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus}>
           <DropdownMenu.RadioGroup value={value()} onChange={set}>
             <For each={options()}>{(e) => (
               <DropdownMenu.RadioItem class="ds-model-selector__item" value={e}>

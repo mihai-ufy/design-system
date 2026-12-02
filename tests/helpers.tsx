@@ -17,4 +17,6 @@ export function mount(ui: () => JSX.Element) {
 }
 /** Let microtasks / effects run. */
 export async function settle() { flush(); await new Promise((r) => setTimeout(r, 0)); flush(); }
+/** Resolves after the next few animation frames, i.e. after work scheduled for "after paint" has run. */
+export const painted = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
 export { userEvent };

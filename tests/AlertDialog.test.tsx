@@ -67,8 +67,8 @@ describe("AlertDialog", () => {
   });
   it("focuses cancel (safe choice) on open", async () => {
     mount(() => <AlertDialog defaultOpen title="x" />);
-    await settle(); await new Promise((r) => setTimeout(r, 50));
-    expect(document.activeElement).toBe(btn(".ds-alert-dialog__cancel"));
+    await settle();
+    await vi.waitFor(() => expect(document.activeElement).toBe(btn(".ds-alert-dialog__cancel")));
   });
   it("renders children as body", async () => {
     mount(() => <AlertDialog defaultOpen title="x"><p>Extra</p></AlertDialog>);

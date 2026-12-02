@@ -1,11 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
-import { mount, settle } from "./helpers";
+import { mount, settle, painted } from "./helpers";
 import { Menu } from "../src/components/Menu";
 
 const menu = () => document.querySelector('[role="menu"]') as HTMLElement | null;
 const items = () => Array.from(document.querySelectorAll('[role="menuitem"]')) as HTMLElement[];
-/** Resolves after the next few animation frames, i.e. after work scheduled for "after paint" has run. */
-const painted = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 describe("Menu", () => {
   it("trigger has aria-haspopup, class and aria-label", () => {
@@ -69,9 +67,9 @@ describe("Menu", () => {
   it("Escape closes and returns focus to trigger", async () => {
     const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "One" }]} />);
     await user.click(container.querySelector("button")!); await settle();
-    await user.keyboard("{Escape}"); await settle(); await new Promise((r) => setTimeout(r, 50));
-    expect(menu()).toBeNull();
-    expect(document.activeElement).toBe(container.querySelector("button"));
+    await user.keyboard("{Escape}"); await settle();
+    await vi.waitFor(() => expect(menu()).toBeNull());
+    await vi.waitFor(() => expect(document.activeElement).toBe(container.querySelector("button")));
   });
   it("disabled item has aria-disabled and does not select", async () => {
     const fn = vi.fn();
