@@ -5,9 +5,9 @@ import { Stack } from "../../../components/Stack";
 
 const props: PropRow[] = [
   ["as", "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"label\" | \"strong\" | \"em\"", "\"p\"", "Rendered element."],
-  ["size", "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"", "\"md\"", "Font size token."],
-  ["weight", "\"regular\" | \"medium\" | \"semibold\"", "\"regular\"", "Font weight."],
-  ["color", "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\"", "\"default\"", "Text color token."],
+  ["size", "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"inherit\"", "\"md\"", "Font size token; \"inherit\" keeps the size and line height of the surrounding text."],
+  ["weight", "\"regular\" | \"medium\" | \"semibold\" | \"inherit\"", "\"regular\"", "Font weight; \"inherit\" keeps the surrounding weight."],
+  ["color", "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\" | \"warning\"", "\"default\"", "Text color token. Danger, success and warning use the --ds-*-text tokens."],
   ["truncate", "boolean", "false", "Single line with ellipsis."],
   ["mono", "boolean", "false", "Monospace font."],
   ["class", "string", "-", "Extra class names."],
@@ -45,8 +45,17 @@ export default function TextPage() {
 <Text as="span" color="muted">Muted</Text>
 <Text as="span" color="primary">Primary</Text>
 <Text as="span" color="danger">Danger</Text>
-<Text as="span" color="success">Success</Text>`}>
-          <Text as="span">Default</Text><Text as="span" color="muted">Muted</Text><Text as="span" color="primary">Primary</Text><Text as="span" color="danger">Danger</Text><Text as="span" color="success">Success</Text>
+<Text as="span" color="success">Success</Text>
+<Text as="span" color="warning">Warning</Text>`}>
+          <Text as="span">Default</Text><Text as="span" color="muted">Muted</Text><Text as="span" color="primary">Primary</Text><Text as="span" color="danger">Danger</Text><Text as="span" color="success">Success</Text><Text as="span" color="warning">Warning</Text>
+        </Example>
+      </Section>
+
+      <Section title="Inherit the surrounding size" description={<><code>size="inherit"</code> and <code>weight="inherit"</code> color a word inside a title or label without resizing it.</>}>
+        <Example code={`<Text as="h3" size="lg" weight="semibold">
+  Deploy <Text as="span" size="inherit" weight="inherit" color="muted">· 3 min ago</Text>
+</Text>`}>
+          <Text as="h3" size="lg" weight="semibold">Deploy <Text as="span" size="inherit" weight="inherit" color="muted">· 3 min ago</Text></Text>
         </Example>
       </Section>
 

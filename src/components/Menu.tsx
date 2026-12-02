@@ -14,7 +14,7 @@ export type MenuEntry =
   | { type: "group"; label: string; items: MenuEntry[] };
 
 export interface MenuProps {
-  /** Content of the trigger button (restyle it with `triggerVariant` / `triggerSize`). */
+  /** Content of the trigger button (restyle it with `triggerVariant` / `triggerSize` / `triggerShape`). */
   trigger: JSX.Element;
   items: MenuEntry[];
   placement?: "bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "right-start" | "left-start" | "start-start" | "end-start";
@@ -23,7 +23,9 @@ export interface MenuProps {
   triggerVariant?: ButtonProps["variant"];
   /** Button size of the trigger (default "md"). */
   triggerSize?: ButtonProps["size"];
-  /** Replaces the trigger's classes entirely (overrides `triggerVariant` / `triggerSize`). */
+  /** Button shape of the trigger (default "square"); "circle" for an icon-only trigger such as "⋯". */
+  triggerShape?: ButtonProps["shape"];
+  /** Replaces the trigger's classes entirely (overrides `triggerVariant` / `triggerSize` / `triggerShape`). */
   triggerClass?: string;
   "aria-label"?: string;
 }
@@ -67,7 +69,7 @@ export function Menu(props: MenuProps) {
   return (
     <RtlLocale><DropdownMenu placement={resolvePlacement(props.placement ?? "bottom-start", dir()) as never} gutter={4}>
       <DropdownMenu.Trigger
-        class={props.triggerClass ?? ["ds-btn", `ds-btn--${props.triggerVariant ?? "secondary"}`, `ds-btn--${props.triggerSize ?? "md"}`, "ds-btn--square", "ds-menu__trigger"]} disabled={props.disabled} aria-label={props["aria-label"]}>
+        class={props.triggerClass ?? ["ds-btn", `ds-btn--${props.triggerVariant ?? "secondary"}`, `ds-btn--${props.triggerSize ?? "md"}`, `ds-btn--${props.triggerShape ?? "square"}`, "ds-menu__trigger"]} disabled={props.disabled} aria-label={props["aria-label"]}>
         {props.trigger}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

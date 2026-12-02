@@ -624,9 +624,14 @@
           "description": "Button size of the trigger (default md)."
         },
         {
+          "name": "triggerShape",
+          "type": "\"square\" | \"pill\" | \"circle\"",
+          "description": "Button shape of the trigger (default square); circle for an icon-only trigger such as \"⋯\"."
+        },
+        {
           "name": "triggerClass",
           "type": "string",
-          "description": "Replaces the trigger classes entirely; prefer triggerVariant / triggerSize."
+          "description": "Replaces the trigger classes entirely; prefer triggerVariant / triggerSize / triggerShape."
         }
       ],
       "import": "Menu"
@@ -1472,6 +1477,11 @@
           "name": "lineNumbers",
           "type": "boolean",
           "description": "Show line numbers."
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "description": "Caps the code area height (px or CSS length, e.g. \"50vh\"); it scrolls past that. Default: no cap."
         }
       ],
       "useWhen": [
@@ -2581,7 +2591,7 @@
       "name": "ShowMore",
       "status": "available",
       "category": "navigation",
-      "description": "Collapsible content with expand toggle.",
+      "description": "Collapsible content with expand toggle. The fade over the folded end ends in --ds-surface; set --ds-showmore-fade to the page background (e.g. var(--ds-bg)) when it sits outside a card.",
       "keywords": [
         "show more",
         "expand",
@@ -2752,6 +2762,47 @@
       ]
     },
     {
+      "name": "createCopy",
+      "status": "available",
+      "category": "actions",
+      "description": "Clipboard helper for custom copy buttons: copy(text, key?) writes to the clipboard and copied() returns the key (true by default) for 1.5 s, else false. Nothing is flagged when the write fails. Call it inside a component.",
+      "useWhen": [
+        "a custom copy-to-clipboard button",
+        "show \"Copied\" feedback after copying",
+        "several copy buttons sharing one copied state"
+      ],
+      "avoidWhen": [
+        "copying a shell command or a code sample (Snippet and CodeBlock have a copy button)"
+      ],
+      "keywords": [
+        "copy",
+        "clipboard",
+        "copied",
+        "hook",
+        "primitive",
+        "utility"
+      ],
+      "related": [
+        "Snippet",
+        "CodeBlock",
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "copied",
+          "type": "() => K | false",
+          "description": "First item returned: the key of the last successful copy for 1.5 s, else false."
+        },
+        {
+          "name": "copy",
+          "type": "(text: string, key?: K) => Promise<void>",
+          "description": "Second item returned: writes text to the clipboard and flags key (default true). K is the type parameter, e.g. createCopy<\"svg\" | \"jsx\">()."
+        }
+      ],
+      "example": "const [copied, copy] = createCopy();\n<Button onClick={() => copy(url)}>{copied() ? \"Copied\" : \"Copy link\"}</Button>",
+      "import": "createCopy"
+    },
+    {
       "name": "SplitButton",
       "status": "available",
       "category": "forms",
@@ -2911,20 +2962,20 @@
         },
         {
           "name": "size",
-          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
-          "description": "Size.",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"inherit\"",
+          "description": "Size token; \"inherit\" keeps the size and line height of the surrounding text (to colour a word inside a title).",
           "default": "md"
         },
         {
           "name": "weight",
-          "type": "\"regular\" | \"medium\" | \"semibold\"",
-          "description": "Weight.",
+          "type": "\"regular\" | \"medium\" | \"semibold\" | \"inherit\"",
+          "description": "Weight; \"inherit\" keeps the surrounding weight.",
           "default": "regular"
         },
         {
           "name": "color",
-          "type": "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\"",
-          "description": "Color.",
+          "type": "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\" | \"warning\"",
+          "description": "Color; danger, success and warning use the --ds-*-text tokens, readable on light and dark.",
           "default": "default"
         },
         {
@@ -4326,6 +4377,12 @@
           "type": "\"div\" | \"li\" | \"button\" | \"section\"",
           "description": "Element when no href.",
           "default": "div"
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "description": "Button type with as=\"button\".",
+          "default": "button"
         },
         {
           "name": "disabled",
