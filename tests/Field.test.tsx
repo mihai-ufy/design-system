@@ -74,7 +74,7 @@ describe("Field", () => {
     expect(container.querySelector(".ds-formfield__error")!.textContent).toBe("Nope");
   });
   it("vertical: the label sits as close to its control as TextField's does", () => {
-    useStyles("src/components/components.css", "src/components/Field.css", "src/components/TextField.css", "src/components/Label.css");
+    useStyles("src/components/field-base.css", "src/components/input-base.css", "src/components/Field.css", "src/components/TextField.css", "src/components/Label.css");
     const { container } = mount(() => <>
       <Field label="Email">{(a) => <input {...a} class="ds-input" />}</Field>
       <TextField label="Email" />
@@ -86,7 +86,7 @@ describe("Field", () => {
     expect(lineHeight(".ds-formfield__label")).toBe(lineHeight(".ds-textfield .ds-field__label"));
   });
   it("horizontal: keeps a wider gap between the label column and the control", () => {
-    useStyles("src/components/components.css", "src/components/Field.css");
+    useStyles("src/components/Field.css");
     const { container } = mount(() => <Field label="Email" orientation="horizontal">{(a) => <input {...a} />}</Field>);
     expect(getComputedStyle(root(container)).columnGap).toBe("8px");
   });

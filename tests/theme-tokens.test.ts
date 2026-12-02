@@ -28,7 +28,7 @@ describe("form controls use 16px text on touch screens", () => {
   });
 
   const controls: [file: string, cls: string][] = [
-    ["components/components.css", "ds-input"],
+    ["components/input-base.css", "ds-input"],
     ["components/TextField.css", "ds-textfield__control"],
     ["components/TextField.css", "ds-textfield__input"],
     ["components/NativeSelect.css", "ds-native-select__select"],
