@@ -31,6 +31,8 @@ export interface ToggleGroupProps extends Omit<JSX.HTMLAttributes<HTMLDivElement
 export function ToggleGroup(props: ToggleGroupProps) {
   const rest = omit(props, "items", "type", "value", "defaultValue", "onChange", "variant", "size", "orientation", "disabled", "class");
   const multiple = () => props.type === "multiple";
+  const variant = () => props.variant ?? "default";
+  const orientation = () => props.orientation ?? "horizontal";
   // RtlLocale gives Kobalte an RTL locale so Left/Right arrow keys follow the visual order.
   return (
     <RtlLocale><KToggleGroup
@@ -39,16 +41,16 @@ export function ToggleGroup(props: ToggleGroupProps) {
       value={props.value as never}
       defaultValue={props.defaultValue as never}
       onChange={(v: unknown) => props.onChange?.((multiple() ? v : v ?? undefined) as string | string[] | undefined)}
-      orientation={props.orientation ?? "horizontal"}
+      orientation={orientation()}
       disabled={props.disabled}
-      class={["ds-togglegroup", `ds-togglegroup--${props.variant ?? "default"}`, `ds-togglegroup--${props.orientation ?? "horizontal"}`, props.class]}
+      class={["ds-togglegroup", `ds-togglegroup--${variant()}`, `ds-togglegroup--${orientation()}`, props.class]}
     >
       <For each={props.items}>{(item) => (
         <KToggleGroup.Item
           value={item.value}
           disabled={item.disabled}
           aria-label={item["aria-label"]}
-          class={`ds-toggle ds-toggle--${props.variant ?? "default"} ds-toggle--${props.size ?? "md"}`}
+          class={["ds-toggle", `ds-toggle--${variant()}`, `ds-toggle--${props.size ?? "md"}`]}
         >
           {item.label}
         </KToggleGroup.Item>

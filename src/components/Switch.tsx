@@ -16,7 +16,7 @@ export interface SwitchProps {
 export function Switch(props: SwitchProps) {
   return (
     <KSwitch
-      class={`ds-switch ds-switch--${props.size ?? "md"}`}
+      class={["ds-switch", `ds-switch--${props.size ?? "md"}`]}
       checked={props.checked}
       defaultChecked={props.defaultChecked}
       disabled={props.disabled}

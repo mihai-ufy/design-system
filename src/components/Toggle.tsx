@@ -1,6 +1,7 @@
 import "./Toggle.css";
 import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { callHandler } from "./callHandler";
 import { useControllable } from "./useControllable";
 
 export interface ToggleProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "onChange"> {
@@ -22,7 +23,7 @@ export function Toggle(props: ToggleProps) {
       aria-pressed={pressed() ? "true" : "false"}
       class={["ds-toggle", `ds-toggle--${props.variant ?? "default"}`, `ds-toggle--${props.size ?? "md"}`, props.class]}
       onClick={(e) => {
-        if (typeof props.onClick === "function") props.onClick(e);
+        callHandler(props.onClick, e);
         setPressed(!pressed());
       }}
     />

@@ -8,7 +8,7 @@
   line-height: var(--ds-leading-normal); transform-origin: var(--kb-popover-content-transform-origin);
   animation: ds-popover-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
 .ds-popover[data-expanded] { animation: ds-popover-in var(--ds-duration-fast) var(--ds-ease-enter); }
-.ds-popover__title { margin: 0 0 var(--ds-space-2); margin-inline-end: var(--ds-space-5); font-size: var(--ds-text-md, var(--ds-text-sm)); font-weight: var(--ds-weight-semibold); }
+.ds-popover__title { margin: 0 0 var(--ds-space-2); margin-inline-end: var(--ds-space-5); font-size: var(--ds-text-md); font-weight: var(--ds-weight-semibold); }
 .ds-popover__arrow { color: var(--ds-surface); }
 .ds-popover__close { position: absolute; top: var(--ds-space-2); inset-inline-end: var(--ds-space-2); width: 24px; height: 24px; display: grid; place-items: center;
   border: 0; border-radius: var(--ds-radius-md); background: transparent; color: var(--ds-text-muted); cursor: pointer; }

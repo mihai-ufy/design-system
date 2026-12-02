@@ -1,7 +1,9 @@
 import { For, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "../Button";
+import { callHandler } from "../callHandler";
 import "./Suggestion.css";
+import { isRtl } from "../overlayDir";
 
 export interface SuggestionsProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Accessible name for the group. */
@@ -12,15 +14,14 @@ export interface SuggestionsProps extends JSX.HTMLAttributes<HTMLDivElement> {
 export function Suggestions(props: SuggestionsProps) {
   const rest = omit(props, "label", "class", "children", "onKeyDown");
   const onKeyDown = (e: KeyboardEvent & { currentTarget: HTMLDivElement; target: Element }) => {
-    const user = props.onKeyDown;
-    if (typeof user === "function") user(e);
+    callHandler(props.onKeyDown, e);
     const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
     if (e.defaultPrevented || !keys.includes(e.key)) return;
     const items = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"));
     if (!items.length) return;
     const i = items.indexOf(document.activeElement as HTMLButtonElement);
     let n: number;
-    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const rtl = isRtl(e.currentTarget);
     if (e.key === (rtl ? "ArrowLeft" : "ArrowRight")) n = (i + 1) % items.length;
     else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) n = (i - 1 + items.length) % items.length;
     else if (e.key === "Home") n = 0;

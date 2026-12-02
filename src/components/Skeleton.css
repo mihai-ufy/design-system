@@ -10,7 +10,7 @@
   background-size: 200% 100%;
   background-repeat: no-repeat;
   background-position: 200% 0;
-  animation: ds-skeleton-shimmer 1.6s var(--ds-ease-linear, linear) infinite;
+  animation: ds-skeleton-shimmer 1.6s var(--ds-ease-linear) infinite;
 }
 .ds-skeleton--text { margin-block: 0.25em; }
 .ds-skeleton--rect { height: var(--ds-skeleton-height, 80px); border-radius: var(--ds-radius-panel); }

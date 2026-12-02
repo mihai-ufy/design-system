@@ -23,6 +23,16 @@ describe("parseStackTrace", () => {
 });
 
 describe("StackTrace", () => {
+  it("forwards HTML attributes and an aria-label override to the root", () => {
+    const { container } = mount(() => <StackTrace trace={trace} id="st" data-a="1" aria-label="Crash" class="x" />);
+    const root = container.firstElementChild!;
+    expect(root.id).toBe("st");
+    expect(root.getAttribute("data-a")).toBe("1");
+    expect(root.getAttribute("aria-label")).toBe("Crash");
+    expect(root.getAttribute("role")).toBe("group");
+    expect(root.classList.contains("ds-stacktrace")).toBe(true);
+    expect(root.hasAttribute("trace")).toBe(false);
+  });
   it("hides internal frames until toggled", async () => {
     const { container, user, settle } = mount(() => <StackTrace trace={trace} />);
     const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);

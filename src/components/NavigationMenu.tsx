@@ -2,6 +2,7 @@ import "./NavigationMenu.css";
 import { For, Show, createSignal, createUniqueId, onCleanup, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons";
+import { isRtl } from "./overlayDir";
 
 export interface NavigationMenuItem {
   /** Unique key for the item. */
@@ -47,7 +48,7 @@ export function NavigationMenu(props: NavigationMenuProps) {
       .filter((c) => !c.closest(".ds-navigation-menu__panel"));
     const i = top.indexOf(target);
     let next: HTMLElement | undefined;
-    const rtl = getComputedStyle(root).direction === "rtl";
+    const rtl = isRtl(root);
     if (e.key === (rtl ? "ArrowLeft" : "ArrowRight")) next = top[(i + 1) % top.length];
     else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) next = top[(i - 1 + top.length) % top.length];
     else if (e.key === "Home") next = top[0];

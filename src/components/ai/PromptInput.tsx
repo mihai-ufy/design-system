@@ -53,8 +53,8 @@ export function PromptInput(props: PromptInputProps) {
   const [text, setText] = createSignal("");
   const [files, setFiles] = createSignal<PromptInputAttachment[]>([]);
   const [dragging, setDragging] = createSignal(false);
-  let ta: HTMLTextAreaElement | undefined;
-  let fileInput: HTMLInputElement | undefined;
+  let ta!: HTMLTextAreaElement;
+  let fileInput!: HTMLInputElement;
 
   const status = () => props.status ?? "ready";
   const busy = () => status() === "submitted" || status() === "streaming";
@@ -62,7 +62,6 @@ export function PromptInput(props: PromptInputProps) {
   const canSend = () => !props.disabled && (text().trim().length > 0 || files().length > 0);
 
   const resize = () => {
-    if (!ta) return;
     ta.style.height = "auto";
     ta.style.height = `${Math.min(ta.scrollHeight, 200)}px`;
   };
@@ -79,7 +78,8 @@ export function PromptInput(props: PromptInputProps) {
     props.onSubmit?.({ text: text().trim(), attachments: files() });
     setText("");
     setFiles([]);
-    if (ta) { ta.value = ""; resize(); }
+    ta.value = "";
+    resize();
   };
 
   return (
@@ -106,7 +106,7 @@ export function PromptInput(props: PromptInputProps) {
         </ul>
       </Show>
       <textarea
-        ref={(el) => (ta = el)}
+        ref={ta}
         class="ds-pi__textarea"
         rows={1}
         placeholder={props.placeholder ?? "Send a message..."}
@@ -125,10 +125,10 @@ export function PromptInput(props: PromptInputProps) {
       />
       <div class="ds-pi__footer">
         <div class="ds-pi__tools">
-          <input ref={(el) => (fileInput = el)} type="file" multiple hidden accept={props.accept} tabindex={-1}
+          <input ref={fileInput} type="file" multiple hidden accept={props.accept} tabindex={-1}
             onChange={(e) => { addFiles(e.currentTarget.files); e.currentTarget.value = ""; }} />
           <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={props.disabled || files().length >= maxFiles()}
-            onClick={() => fileInput?.click()}><Icon name="paperclip" size="sm" /></Button>
+            onClick={() => fileInput.click()}><Icon name="paperclip" size="sm" /></Button>
           {props.tools}
         </div>
         <Button

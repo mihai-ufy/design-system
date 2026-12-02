@@ -100,7 +100,7 @@ export function ModelSelector(props: ModelSelectorProps) {
 /** Menu for choosing reasoning effort. */
 export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
   const options = () => props.efforts ?? ALL_EFFORTS;
-  const [value, setValue] = useControllable<ReasoningEffort | undefined>(() => props.value, props.defaultValue ?? "medium", (v) => props.onChange?.(v!));
+  const [value, setValue] = useControllable<ReasoningEffort>(() => props.value, props.defaultValue ?? "medium", (v) => props.onChange?.(v));
   const set = (v: string) => setValue(v as ReasoningEffort);
   const dir = useOverlayDir();
   return (
@@ -108,7 +108,7 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
       <DropdownMenu.Trigger class="ds-model-selector__trigger" disabled={props.disabled || options().length === 0}
         aria-label={props["aria-label"] ?? "Reasoning effort"}>
         <span class="ds-model-selector__label">Effort</span>
-        <span class="ds-model-selector__name">{cap(value()!)}</span>
+        <span class="ds-model-selector__name">{cap(value())}</span>
         <Icon name="chevron-down" size="xs" class="ds-model-selector__chevron" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

@@ -6,6 +6,7 @@ import { Avatar } from "../Avatar";
 import { Button } from "../Button";
 import { Tooltip } from "../Tooltip";
 import "./Message.css";
+import { isRtl } from "../overlayDir";
 
 export interface MessageProps {
   /** Who authored the turn; user messages align right in a filled bubble. */
@@ -93,7 +94,7 @@ export function MessageBranch(props: MessageBranchProps) {
         role="group"
         aria-label="Response versions"
         onKeyDown={(e) => {
-          const d = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
+          const d = isRtl(e.currentTarget) ? -1 : 1;
           if (e.key === "ArrowLeft") go(idx() - d);
           else if (e.key === "ArrowRight") go(idx() + d);
         }}

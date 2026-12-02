@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { syncThemeColor } from "../theme/theme";
 import "./ThemeSwitcher.css";
 import { Icon, type IconName } from "../icons";
+import { isRtl } from "./overlayDir";
 
 export type Theme = "light" | "system" | "dark";
 
@@ -62,15 +63,15 @@ const htmlTheme = () => {
 export function ThemeSwitcher(props: ThemeSwitcherProps) {
   const rest = omit(props, "defaultValue", "onChange", "class");
   const [value, select] = useTheme(props.defaultValue ?? htmlTheme() ?? "system", (v) => props.onChange?.(v));
-  const onKeyDown = (e: KeyboardEvent) => {
-    const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
+  const onKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {
+    const rtl = isRtl(e.currentTarget);
     const fwd = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft";
     const step = e.key === fwd || e.key === "ArrowDown" ? 1 : e.key === back || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
     const next = OPTIONS[(OPTIONS.findIndex((o) => o.value === value()) + step + OPTIONS.length) % OPTIONS.length].value;
     select(next);
-    ((e.currentTarget as HTMLElement).querySelector(`[data-value="${next}"]`) as HTMLElement).focus();
+    e.currentTarget.querySelector<HTMLElement>(`[data-value="${next}"]`)?.focus();
   };
   return (
     <div {...rest} role="radiogroup" aria-label={props["aria-label"] ?? "Theme"} class={["ds-theme", props.class]} onKeyDown={onKeyDown}>

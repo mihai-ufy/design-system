@@ -9,12 +9,12 @@ export interface AspectRatioProps extends JSX.HTMLAttributes<HTMLDivElement> {
 
 export function AspectRatio(props: AspectRatioProps) {
   const rest = omit(props, "ratio", "class", "style", "children");
-  const style = () => {
-    const s = props.style;
-    return { ...(s && typeof s === "object" ? s : {}), "--ds-aspect-ratio": String(props.ratio ?? 1) } as JSX.CSSProperties;
-  };
   return (
-    <div {...rest} class={["ds-aspect-ratio", props.class]} style={style()}>
+    <div
+      {...rest}
+      class={["ds-aspect-ratio", props.class]}
+      style={{ ...(typeof props.style === "object" ? props.style : {}), "--ds-aspect-ratio": String(props.ratio ?? 1) }}
+    >
       {props.children}
     </div>
   );

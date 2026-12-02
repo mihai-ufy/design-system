@@ -1,6 +1,6 @@
 import "./Item.css";
 import { omit, createContext, useContext } from "solid-js";
-import type { JSX } from "@solidjs/web";
+import { Dynamic, type JSX } from "@solidjs/web";
 import { Separator } from "./Separator";
 
 const InGroup = createContext(false);
@@ -24,28 +24,30 @@ export function Item(props: ItemProps) {
   const tag = () => (props.href !== undefined && !props.disabled ? "a" : props.as ?? "div");
   const inGroup = useContext(InGroup);
   const interactive = () => tag() === "a" || tag() === "button";
-  const cls = () => [`ds-item ds-item--${variant()} ds-item--${size()}`, props.class];
-  const common = () => ({
-    "data-variant": variant(),
-    "data-size": size(),
-    "data-disabled": props.disabled ? "" : undefined,
-    "data-interactive": interactive() ? "" : undefined,
-  });
+  /** Attributes that depend on the rendered element; spread after `rest` so they win. */
+  const own = (): Record<string, unknown> => {
+    switch (tag()) {
+      case "a": return { href: props.href, target: props.target, rel: props.rel ?? (props.target === "_blank" ? "noopener noreferrer" : undefined) };
+      case "button": return { disabled: props.disabled };
+      case "section": return {};
+      default: return { "aria-disabled": props.disabled ? "true" : undefined };
+    }
+  };
   return (
-    <>
-      {tag() === "a" ? (
-        <a {...(rest as any)} {...common()} class={cls()} href={props.href} target={props.target}
-          rel={props.rel ?? (props.target === "_blank" ? "noopener noreferrer" : undefined)}>{props.children}</a>
-      ) : tag() === "button" ? (
-        <button type="button" {...(rest as any)} {...common()} class={cls()} disabled={props.disabled}>{props.children}</button>
-      ) : tag() === "li" ? (
-        <li {...(rest as any)} {...common()} class={cls()} aria-disabled={props.disabled ? "true" : undefined}>{props.children}</li>
-      ) : tag() === "section" ? (
-        <section role={inGroup ? "listitem" : undefined} {...(rest as any)} {...common()} class={cls()}>{props.children}</section>
-      ) : (
-        <div role={inGroup ? "listitem" : undefined} {...(rest as any)} {...common()} class={cls()} aria-disabled={props.disabled ? "true" : undefined}>{props.children}</div>
-      )}
-    </>
+    <Dynamic
+      component={tag()}
+      type={tag() === "button" ? "button" : undefined}
+      role={inGroup && (tag() === "div" || tag() === "section") ? "listitem" : undefined}
+      {...rest}
+      {...own()}
+      data-variant={variant()}
+      data-size={size()}
+      data-disabled={props.disabled ? "" : undefined}
+      data-interactive={interactive() ? "" : undefined}
+      class={["ds-item", `ds-item--${variant()}`, `ds-item--${size()}`, props.class]}
+    >
+      {props.children}
+    </Dynamic>
   );
 }
 
@@ -60,7 +62,7 @@ export interface ItemMediaProps extends JSX.HTMLAttributes<HTMLDivElement> {
 export function ItemMedia(props: ItemMediaProps) {
   const rest = omit(props, "variant", "class", "children");
   const v = () => props.variant ?? "default";
-  return <div {...rest} data-variant={v()} class={[`ds-item__media ds-item__media--${v()}`, props.class]}>{props.children}</div>;
+  return <div {...rest} data-variant={v()} class={["ds-item__media", `ds-item__media--${v()}`, props.class]}>{props.children}</div>;
 }
 
 export function ItemContent(props: JSX.HTMLAttributes<HTMLDivElement>) {
