@@ -233,8 +233,7 @@
         {
           "name": "label",
           "type": "string",
-          "required": true,
-          "description": "Visible label; always required for accessibility."
+          "description": "Visible label, linked to the input. Required unless you pass aria-label or aria-labelledby."
         },
         {
           "name": "hint",
@@ -2935,7 +2934,7 @@
         {
           "name": "label",
           "type": "string",
-          "description": "Field label."
+          "description": "Visible label, linked to the textarea. Required unless you pass aria-label or aria-labelledby."
         },
         {
           "name": "hint",

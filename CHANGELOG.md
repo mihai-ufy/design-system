@@ -7,6 +7,7 @@ All notable changes to this package are documented here. The format follows [Kee
 ### Added
 
 - `NativeSelect` takes `fullWidth`. It still fills its container by default, like the other form fields; `fullWidth={false}` sizes the select to its options (for example in a toolbar).
+- `Textarea` can be named with `aria-label` or `aria-labelledby` instead of a visible `label`, like `TextField`. One of the three is required.
 
 ### Changed
 

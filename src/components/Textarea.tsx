@@ -3,8 +3,7 @@ import { createUniqueId, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 
-export interface TextareaProps extends Omit<JSX.TextareaHTMLAttributes<HTMLTextAreaElement>, "value" | "onChange"> {
-  label: string;
+interface TextareaBaseProps extends Omit<JSX.TextareaHTMLAttributes<HTMLTextAreaElement>, "value" | "onChange" | "aria-label" | "aria-labelledby"> {
   hint?: string;
   error?: string;
   value?: string;
@@ -16,6 +15,13 @@ export interface TextareaProps extends Omit<JSX.TextareaHTMLAttributes<HTMLTextA
   maxLength?: number;
   onChange?: (value: string) => void;
 }
+
+/** A visible `label` is required unless the textarea is named via `aria-label` or `aria-labelledby`. */
+export type TextareaProps = TextareaBaseProps & (
+  | { label: string; "aria-label"?: string; "aria-labelledby"?: string }
+  | { label?: undefined; "aria-label": string; "aria-labelledby"?: string }
+  | { label?: undefined; "aria-label"?: string; "aria-labelledby": string }
+);
 
 export function Textarea(props: TextareaProps) {
   const rest = omit(props, "label", "hint", "error", "id", "class", "value", "defaultValue", "resize", "autoResize", "onChange", "onInput");
@@ -29,7 +35,7 @@ export function Textarea(props: TextareaProps) {
   };
   return (
     <div class={["ds-field ds-textarea", props.class]}>
-      <label class="ds-field__label" for={id()}>{props.label}</label>
+      <Show when={props.label}><label class="ds-field__label" for={id()}>{props.label}</label></Show>
       <textarea
         rows={3}
         {...rest}

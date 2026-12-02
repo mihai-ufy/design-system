@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
+import { getByRole } from "@testing-library/dom";
 import { Textarea } from "../src/components/Textarea";
 
 const ta = (c: HTMLElement) => c.querySelector("textarea")!;
@@ -16,6 +17,16 @@ describe("Textarea", () => {
     expect(t.hasAttribute("aria-describedby")).toBe(false);
     expect(container.querySelector(".ds-textarea__footer")).toBeNull();
     expect(t.value).toBe("");
+  });
+  it("can be named with aria-label instead of a visible label", () => {
+    const { container } = mount(() => <Textarea aria-label="Notes" />);
+    expect(getByRole(container, "textbox", { name: "Notes" })).toBe(ta(container));
+    expect(container.querySelector("label")).toBeNull();
+  });
+  it("can be named with aria-labelledby instead of a visible label", () => {
+    const { container } = mount(() => <><h2 id="t">Release notes</h2><Textarea aria-labelledby="t" /></>);
+    expect(getByRole(container, "textbox", { name: "Release notes" })).toBe(ta(container));
+    expect(container.querySelector("label")).toBeNull();
   });
   it("custom id/class/rows/placeholder", () => {
     const { container } = mount(() => <Textarea label="x" id="my" class="zz" rows={6} placeholder="p" />);
