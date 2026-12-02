@@ -6,11 +6,15 @@
 //   3. builds and renders with vite-plugin-solid (JSX-preserving "solid" condition),
 //   4. builds and renders from per-component entry points (`/button`) under both conditions, without the root barrel,
 //   5. server-renders with vite-plugin-solid in SSR mode,
-//   6. runs the shipped `ds` CLI against its packed registry.
-// The app sits inside the repo so solid-js, Kobalte and Vite resolve from the repo's node_modules.
+//   6. runs the shipped `ds` CLI against its packed registry,
+//   7. builds and renders from per-component entry points with no `@kobalte/core` installed (it is an optional
+//      peer), and only the entry points in KOBALTE_ENTRIES import it.
+// The app sits inside the repo so solid-js, Kobalte and Vite resolve from the repo's node_modules; step 7
+// copies it to the OS temp dir, where Kobalte cannot be found.
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 import { build } from "vite";
@@ -23,6 +27,14 @@ const app = join(root, ".smoke");
 const installed = join(app, "node_modules", ...pkg.name.split("/"));
 const write = (file, text) => { mkdirSync(dirname(join(app, file)), { recursive: true }); writeFileSync(join(app, file), text); };
 const step = (name) => console.log(`\n> ${name}`);
+
+// Per-component entry points that need `@kobalte/core` installed (directly or through Tooltip, Menu, …).
+// The root entry needs it too. Keep in sync with README.md and the Installation docs page.
+const KOBALTE_ENTRIES = [
+  "ai-context", "alert-dialog", "checkpoint", "command-menu", "context-card", "context-menu", "date-picker",
+  "description", "drawer", "inline-citation", "menu", "menubar", "message", "modal", "model-selector", "popover",
+  "relative-time-card", "select", "split-button", "toast", "tooltip",
+];
 
 rmSync(app, { recursive: true, force: true });
 mkdirSync(installed, { recursive: true });
@@ -90,9 +102,9 @@ step("tsc (nodenext) against the shipped types");
 execFileSync(join(root, "node_modules/.bin/tsc"), ["-p", join(app, "tsconfig.json")], { stdio: "inherit" });
 
 /** Builds an html entry, runs the bundle in jsdom and returns the rendered DOM, emitted CSS and bundled module ids. */
-async function client(name, html, plugins) {
-  const outDir = join(app, "dist", name);
-  const { output } = await build({ root: app, configFile: false, logLevel: "warn", plugins, build: { outDir, rollupOptions: { input: join(app, html) } } });
+async function client(name, html, plugins, dir = app) {
+  const outDir = join(dir, "dist", name);
+  const { output } = await build({ root: dir, configFile: false, logLevel: "warn", plugins, build: { outDir, rollupOptions: { input: join(dir, html) } } });
   const assets = join(outDir, "assets");
   const read = (ext) => readdirSync(assets).filter((f) => f.endsWith(ext)).map((f) => readFileSync(join(assets, f), "utf8")).join("\n");
   const dom = new JSDOM(`<!doctype html><div id="root"></div>`, { runScripts: "outside-only" });
@@ -142,6 +154,40 @@ const ds = (...args) => JSON.parse(execFileSync("node", [join(installed, pkg.bin
 assert.equal(ds("docs", "lookup", "Button").name, "Button", "ds docs lookup Button");
 assert.ok(ds("tokens", "primary").length > 0, "ds tokens primary");
 console.log("  ok: ds reads the packed registry and tokens");
+
+step("@kobalte/core is an optional peer");
+/** Whether a compiled module imports `@kobalte/*`, directly or through its relative imports. */
+const kobalteMemo = new Map();
+function importsKobalte(file) {
+  if (kobalteMemo.has(file)) return kobalteMemo.get(file);
+  kobalteMemo.set(file, false); // import cycles
+  const specs = [...readFileSync(file, "utf8").matchAll(/^\s*(?:import|export)\b[^"'`]*["']([^"']+)["']/gm)].map((m) => m[1]);
+  const result = specs.some((s) => s.startsWith("@kobalte/") || (s.startsWith(".") && s.endsWith(".js") && importsKobalte(resolve(dirname(file), s))));
+  kobalteMemo.set(file, result);
+  return result;
+}
+const entriesDir = join(installed, "lib", "entries");
+const kobalteEntries = readdirSync(entriesDir).filter((f) => f.endsWith(".js") && importsKobalte(join(entriesDir, f))).map((f) => f.slice(0, -3)).sort();
+assert.deepEqual(kobalteEntries, KOBALTE_ENTRIES, "entry points importing @kobalte/core changed: update KOBALTE_ENTRIES, README.md and the Installation docs page");
+assert.ok(importsKobalte(join(installed, "lib", "index.js")), "the root entry no longer needs @kobalte/core: update README.md and the Installation docs page");
+console.log(`  ok: ${kobalteEntries.length} entry points and the root entry import Kobalte`);
+
+// The same app outside the repo, with Solid linked in but no Kobalte anywhere up the tree.
+const bare = mkdtempSync(join(tmpdir(), "ds-smoke-no-kobalte-"));
+try {
+  for (const f of ["src", "subpath.html", "subpath-plain.html", "package.json"]) cpSync(join(app, f), join(bare, f), { recursive: true });
+  cpSync(installed, join(bare, "node_modules", ...pkg.name.split("/")), { recursive: true });
+  for (const dep of Object.keys(pkg.peerDependencies).filter((d) => !d.startsWith("@kobalte/"))) {
+    mkdirSync(dirname(join(bare, "node_modules", dep)), { recursive: true });
+    symlinkSync(join(root, "node_modules", dep), join(bare, "node_modules", dep), "dir");
+  }
+  for (const [label, html, plugins] of [["no-kobalte compiled", "subpath-plain.html", []], ["no-kobalte solid", "subpath.html", [solid()]]]) {
+    const result = await client(label.replace(" ", "-"), html, plugins, bare);
+    assertRendered(result, label);
+  }
+} finally {
+  rmSync(bare, { recursive: true, force: true });
+}
 
 rmSync(app, { recursive: true, force: true });
 console.log("\npackage smoke test passed");
