@@ -4,7 +4,8 @@
 //   1. type-checks against the shipped .d.ts with `moduleResolution: "nodenext"`,
 //   2. builds and renders with plain Vite (compiled "default" export condition),
 //   3. builds and renders with vite-plugin-solid (JSX-preserving "solid" condition),
-//   4. server-renders with vite-plugin-solid in SSR mode.
+//   4. server-renders with vite-plugin-solid in SSR mode,
+//   5. runs the shipped `ds` CLI against its packed registry.
 // The app sits inside the repo so solid-js, Kobalte and Vite resolve from the repo's node_modules.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -105,6 +106,12 @@ const out = html();
 assert.match(out, /class="[^"]*ds-btn[^"]*"/, `SSR: Button missing from ${out.slice(0, 200)}`);
 assert.match(out, /<svg/, "SSR: Icon missing");
 console.log(`  ok: SSR renders ${out.length} bytes of HTML`);
+
+step("ds CLI from the package");
+const ds = (...args) => JSON.parse(execFileSync("node", [join(installed, pkg.bin.ds), ...args, "--json"], { encoding: "utf8" }));
+assert.equal(ds("docs", "lookup", "Button").name, "Button", "ds docs lookup Button");
+assert.ok(ds("tokens", "primary").length > 0, "ds tokens primary");
+console.log("  ok: ds reads the packed registry and tokens");
 
 rmSync(app, { recursive: true, force: true });
 console.log("\npackage smoke test passed");

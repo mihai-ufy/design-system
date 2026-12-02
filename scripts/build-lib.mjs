@@ -5,13 +5,15 @@
 //   lib/**/*.d.ts   type declarations
 //   lib/solid/**    JSX-preserving output (the "solid" condition: Solid-aware bundlers compile it
 //                   themselves, which SSR/hydration needs)
-//   **/*.css        every stylesheet next to the module that imports it
+//   lib/**/*.css    every stylesheet next to the compiled module that imports it; the solid tree's
+//                   `./X.css` imports are rewritten to point at these, so each stylesheet ships once
+//   lib/registry.json  the `ds` CLI's registry (cli/registry.json), minified
 //
 // Relative imports in the tsc output are made fully specified ("./Button" -> "./Button.js"/".jsx") so the
 // types resolve under `moduleResolution: "nodenext"` and the solid tree works in any bundler.
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, globSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -24,9 +26,18 @@ run(bin("vite"), ["build", "--config", "vite.lib.config.ts", "--logLevel", "warn
 run(bin("tsc"), ["-p", "tsconfig.build.json"]);
 
 const css = globSync("src/**/*.css", { cwd: root }).filter((f) => !f.startsWith(join("src", "docs")));
-for (const file of css) {
-  const rel = relative("src", file);
-  for (const out of [lib, join(lib, "solid")]) cpSync(join(root, file), join(out, rel));
+for (const file of css) cpSync(join(root, file), join(lib, relative("src", file)));
+const registry = JSON.parse(readFileSync(join(root, "cli", "registry.json"), "utf8"));
+writeFileSync(join(lib, "registry.json"), JSON.stringify(registry));
+
+/** Points a stylesheet import from lib/solid/** at the single copy in lib/ (declarations drop theirs first). */
+function sharedCss(dir, spec) {
+  const solid = join(lib, "solid");
+  const target = join(dir, spec);
+  if (!target.startsWith(solid + sep)) return spec;
+  const shared = join(lib, relative(solid, target));
+  if (!existsSync(shared)) throw new Error(`${relative(root, dir)}: no stylesheet for "${spec}"`);
+  return relative(dir, shared).split(sep).join("/");
 }
 /** Rewrites relative specifiers in `file` to the file they point at, using `ext(base)` to pick it. */
 function specify(file, ext) {
@@ -34,7 +45,8 @@ function specify(file, ext) {
   const src = readFileSync(file, "utf8").replace(
     /(\bfrom\s*|\bimport\s*\(?\s*)(["'])(\.{1,2}\/[^"']+)\2/g,
     (m, pre, q, spec) => {
-      if (/\.(css|js|jsx)$/.test(spec)) return m;
+      if (/\.(js|jsx)$/.test(spec)) return m;
+      if (spec.endsWith(".css")) return `${pre}${q}${sharedCss(dir, spec)}${q}`;
       const target = [spec, `${spec}/index`].map((s) => ext(join(dir, s))).find(Boolean);
       if (!target) throw new Error(`${relative(root, file)}: cannot resolve "${spec}"`);
       return `${pre}${q}${spec}${target.slice(join(dir, spec).length)}${q}`;
