@@ -27,7 +27,9 @@ mkdirSync(installed, { recursive: true });
 
 step("build + npm pack");
 execFileSync("npm", ["run", "build:lib"], { cwd: root, stdio: "inherit" });
-const [{ filename }] = JSON.parse(execFileSync("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", app], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }));
+const packed = JSON.parse(execFileSync("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", app], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }));
+// npm 10 prints an array of packed packages; npm 12 (used by the release workflow) an object keyed by package name.
+const [{ filename }] = Array.isArray(packed) ? packed : Object.values(packed);
 execFileSync("tar", ["-xzf", join(app, filename), "-C", installed, "--strip-components=1"]);
 
 // Consumer code: JSX (for the solid-plugin builds and tsc) and plain JS (for the compiled build).
