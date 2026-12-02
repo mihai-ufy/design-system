@@ -5,6 +5,8 @@ export default defineConfig({
   resolve: { conditions: ["browser", "development"] },
   test: {
     environment: "jsdom",
+    // Run test files in VM contexts instead of isolated child workers (each file still gets a fresh jsdom): ~7x faster.
+    pool: "vmThreads",
     include: ["tests/**/*.test.{ts,tsx}"],
     setupFiles: ["tests/setup.ts"],
     css: false,

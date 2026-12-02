@@ -15,8 +15,6 @@ const tree = extract((s: State) => {
     }).length,
     badLevel: items.filter((i) => !(Number(i.getAttribute("aria-level")) >= 1) || Number(i.getAttribute("aria-posinset")) > Number(i.getAttribute("aria-setsize"))).length,
     selClass: items.filter((i) => i.classList.contains("ds-filetree__item--selected")).length,
-    focusInside: items.some((i) => i === s.document.activeElement),
-    paths: items.map((i) => i.dataset.path),
   };
 });
 export const tree_is_reachable_by_tab = always(() => tree.current.n === 0 || tree.current.tabbable >= 1);
