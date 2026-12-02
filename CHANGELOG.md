@@ -6,6 +6,7 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Added
 
+- Per-component entry points: `import { Button } from "@neaguio/design-system/button"` (also `/data-table`, `/prompt-input`, … one per component module, named after it in kebab-case). Each exports what the root exports from that module, types included, and loads the tokens and base styles itself. With `vite-plugin-solid`, which does not pre-bundle the package, a dev server loads about 20 modules for `Button` from its subpath instead of about 360 from the root (cold first load about 0.2 s instead of 0.5 s). They also help bundlers that ignore `sideEffects`. The root entry is unchanged.
 - `ToolHeader` takes a `detail` (the command or file a call works on), shown after the name in monospace and truncated, with the full text as its tooltip.
 - `ToolState` gains `interrupted` for calls that never got a result (an interrupted or replayed session): a neutral "Interrupted" badge without the spinner that `input-available` shows forever.
 - `ToolOutput` takes a `language` label; without it, string output is labelled `text` instead of `json`.
@@ -47,6 +48,7 @@ First release published to npm.
 
 ### Added
 
+- Per-component entry points: `import { Button } from "@neaguio/design-system/button"` (also `/data-table`, `/prompt-input`, … one per component module, named after it in kebab-case). Each exports what the root exports from that module, types included, and loads the tokens and base styles itself. With `vite-plugin-solid`, which does not pre-bundle the package, a dev server loads about 20 modules for `Button` from its subpath instead of about 360 from the root (cold first load about 0.2 s instead of 0.5 s). They also help bundlers that ignore `sideEffects`. The root entry is unchanged.
 - Published as `@neaguio/design-system`, with entry points `.`, `./icons` and `./icons/<set>` (`tabler`, `phosphor`, `remix`, `hugeicons`).
 - Compiled ES modules with source maps and TypeScript declarations that resolve under `moduleResolution: "bundler"` and `"nodenext"`.
 - A `solid` export condition with JSX-preserving source, so `vite-plugin-solid` compiles the library for SSR and hydration (SolidStart).

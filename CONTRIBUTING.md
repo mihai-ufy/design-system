@@ -8,7 +8,7 @@ Requires Node.js 22 (see `.nvmrc`). `npm ci` installs everything; `npm run dev` 
 - `src/docs`: the docs site (not published). `src/docs/nav.ts` is the single source of truth for sections/pages; `src/docs/pages/<section>/<Page>.tsx` is one page per entry, rendered via `PageShell`; `src/docs/kit` is the kit every page is built from (conventions in `src/docs/kit/README.md`); `src/docs/router.ts` is a tiny hash router (`#/components/button`).
 - `cli/`: the `ds` CLI and `cli/registry.json`, which also feeds `llms.txt`.
 
-To add a page: create the file in `src/docs/pages/...` and add one line to `nav.ts`. To add a component: export it from `src/index.ts`, add its registry entry and run `npm run ds -- validate`.
+To add a page: create the file in `src/docs/pages/...` and add one line to `nav.ts`. To add a component: export it from `src/index.ts` (one `export { ... } from "./components/X"` line per module; that line also becomes its `@neaguio/design-system/x` subpath), add its registry entry and run `npm run ds -- validate`.
 
 Design language: editorial precision (indigo `#6366F1` interactive color, General Sans display, DM Sans body, JetBrains Mono code, flat bordered cards that lift on hover). Tokens live in `src/tokens`; `[data-theme="dark"]` overrides them.
 
@@ -63,13 +63,14 @@ Components with `status: "planned"` are documented but not implemented; the CLI 
 | `lib/solid/**` | `solid`: JSX-preserving output that Solid-aware bundlers compile themselves (needed for SSR) | `tsconfig.build.json` |
 | `lib/**/*.d.ts` | `types` | `tsconfig.build.json` |
 | `lib/**/*.css` | Copied next to the compiled modules that import them; `lib/solid/**` imports the same copies (`../../components/Button.css`), so each stylesheet ships once | `scripts/build-lib.mjs` |
+| `lib/entries/*`, `lib/solid/entries/*` | Per-component entry points (`./*` in `exports`, e.g. `@neaguio/design-system/prompt-input`). One per `export { ... } from "./components/X"` line of `src/index.ts`, named after the module in kebab-case (`scripts/entries.mjs`). Each imports `lib/styles.js` (tokens and base styles, `src/styles.ts`) and re-exports what the root exports from that module | `scripts/build-lib.mjs` |
 | `lib/registry.json` | Minified `cli/registry.json` for the packaged `ds` CLI, which falls back to it when `cli/registry.json` is absent | `scripts/build-lib.mjs` |
 
 No source maps are built: they doubled the package size, and the unminified `lib/` and the JSX in `lib/solid/` read fine in a debugger.
 
 `tsconfig.build.json` has no Vite client types, so it turns off TypeScript 7's `noUncheckedSideEffectImports` to accept the `import "./X.css"` lines; `npm run typecheck` still checks them.
 
-`solid-js`, `@solidjs/web` and `@kobalte/core` stay external. `package.json` marks only CSS and the two `index.js` barrels as having side effects, so consumers tree-shake unused components and their stylesheets. `npm run test:package` proves the result works: it type-checks a consumer with `moduleResolution: "nodenext"`, renders it from the compiled and the `solid` builds, and server-renders it.
+`solid-js`, `@solidjs/web` and `@kobalte/core` stay external. `package.json` marks only CSS, the two `index.js` barrels, the two `styles.js` modules and the entry points as having side effects (they import stylesheets), so consumers tree-shake unused components and their stylesheets. `npm run test:package` proves the result works: it type-checks a consumer with `moduleResolution: "nodenext"`, renders it from the compiled and the `solid` builds, renders it from per-component entry points without loading the root barrel, and server-renders it.
 
 ## Releasing
 

@@ -39,7 +39,7 @@ export function Subscribe() {
 }
 ```
 
-- **Styles load with the code.** The entry point imports the tokens and base styles, and each component imports its own stylesheet, so there is no separate CSS import and your bundle only carries the CSS of the components you use. Your bundler needs to handle CSS imports (Vite does).
+- **Styles load with the code.** Every entry point imports the tokens and base styles, and each component imports its own stylesheet, so there is no separate CSS import and your bundle only carries the CSS of the components you use. Your bundler needs to handle CSS imports (Vite does).
 - **Dark mode:** set `data-theme="dark"` on `<html>`, or render `<ThemeSwitcher />`.
 - **Customizing:** override the `--ds-*` CSS variables in a stylesheet loaded after the library. The [Create](https://design-system.sentimentbox.workers.dev/#/create) page generates a full theme.
 - **Fonts:** the tokens name General Sans, DM Sans and JetBrains Mono with system fallbacks. Font files are not bundled; load them from [Fontshare](https://www.fontshare.com/fonts/general-sans) and [Google Fonts](https://fonts.google.com/specimen/DM+Sans), or self-host them.
@@ -61,8 +61,16 @@ import { tabler } from "@neaguio/design-system/icons/tabler"; // also: phosphor,
 | Import | Contents |
 | --- | --- |
 | `@neaguio/design-system` | Every component, hook and type, plus the Lucide icon set |
+| `@neaguio/design-system/<component>` | One component module, e.g. `button`, `data-table`, `prompt-input`: the same exports (and types) as the root, under the same names |
 | `@neaguio/design-system/icons` | The icon layer only (`Icon`, `IconProvider`, `ICON_NAMES`, `lucide`) |
 | `@neaguio/design-system/icons/<set>` | One extra icon set: `tabler`, `phosphor`, `remix`, `hugeicons` |
+
+A component subpath is the component's file name in kebab-case; components that come in parts export all of them (`Table`, `TableRow`, … from `/table`; `Toaster` and `toast` from `/toast`). Production builds tree-shake the root import just as well, so use the subpaths when the dev server matters: with `vite-plugin-solid` the package is not pre-bundled, and importing `Button` from the root loads every component module and stylesheet (about 360 modules) where `@neaguio/design-system/button` loads about 20. They also help bundlers that ignore `sideEffects`. Both import styles can be mixed; they share the same modules.
+
+```tsx
+import { Button } from "@neaguio/design-system/button";
+import { PromptInput, type PromptInputMessage } from "@neaguio/design-system/prompt-input";
+```
 
 ## The `ds` CLI (for you and your agents)
 

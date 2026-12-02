@@ -26,8 +26,13 @@
   "sideEffects": [
     "**/*.css",
     "./src/index.ts",
+    "./src/styles.ts",
     "./lib/index.js",
-    "./lib/solid/index.js"
+    "./lib/solid/index.js",
+    "./lib/styles.js",
+    "./lib/solid/styles.js",
+    "./lib/entries/*.js",
+    "./lib/solid/entries/*.js"
   ],
   "exports": {
     ".": {
@@ -44,6 +49,11 @@
       "types": "./lib/icons/sets/*.d.ts",
       "solid": "./lib/solid/icons/sets/*.js",
       "default": "./lib/icons/sets/*.js"
+    },
+    "./*": {
+      "types": "./lib/entries/*.d.ts",
+      "solid": "./lib/solid/entries/*.js",
+      "default": "./lib/entries/*.js"
     },
     "./package.json": "./package.json"
   },
@@ -76,7 +86,7 @@
     "test:bombadil": "node tests/bombadil/run.mjs",
     "icons:gen": "node scripts/icons/gen.mjs",
     "build:lib": "node scripts/build-lib.mjs",
-    "check:package": "publint --strict && attw --pack . --profile esm-only",
+    "check:package": "publint --strict && attw --pack . --profile esm-only --include-entrypoints ./button ./prompt-input ./icons/tabler",
     "test:package": "node scripts/smoke-package.mjs",
     "prepack": "npm run build:lib"
   },

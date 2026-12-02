@@ -8,13 +8,16 @@
 //   lib/**/*.css    every stylesheet next to the compiled module that imports it; the solid tree's
 //                   `./X.css` imports are rewritten to point at these, so each stylesheet ships once
 //   lib/registry.json  the `ds` CLI's registry (cli/registry.json), minified
+//   lib/entries/*    per-component entry points (`@neaguio/design-system/button`), see scripts/entries.mjs;
+//                    lib/solid/entries/* is the same for the solid tree
 //
 // Relative imports in the tsc output are made fully specified ("./Button" -> "./Button.js"/".jsx") so the
 // types resolve under `moduleResolution: "nodenext"` and the solid tree works in any bundler.
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, globSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { componentEntries, entrySource } from "./entries.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lib = join(root, "lib");
@@ -63,4 +66,15 @@ for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: root })) {
   specify(join(root, file), (base) => [".js", ".jsx"].map((e) => base + e).find(existsSync));
 }
 
-console.log(`lib/ built (${css.length} stylesheets)`);
+// Written after `specify` so the entries' (already fully specified) imports are left alone.
+const entries = componentEntries(readFileSync(join(root, "src", "index.ts"), "utf8"));
+for (const dir of ["lib/entries", "lib/solid/entries"]) mkdirSync(join(root, dir), { recursive: true });
+for (const entry of entries) {
+  const solidExt = [".jsx", ".js"].find((e) => existsSync(join(lib, "solid", entry.module + e)));
+  if (!existsSync(join(lib, `${entry.module}.js`)) || !solidExt) throw new Error(`entry "${entry.name}": ${entry.module} was not built`);
+  writeFileSync(join(lib, "entries", `${entry.name}.js`), entrySource(entry));
+  writeFileSync(join(lib, "entries", `${entry.name}.d.ts`), entrySource(entry, { declaration: true }));
+  writeFileSync(join(lib, "solid", "entries", `${entry.name}.js`), entrySource(entry, { ext: solidExt }));
+}
+
+console.log(`lib/ built (${css.length} stylesheets, ${entries.length} component entry points)`);

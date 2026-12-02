@@ -1,14 +1,4 @@
-import "./tokens/tokens.css";
-import "./tokens/motion.css";
-import "./tokens/grid.css";
-import "./tokens/icons.css";
-import "./tokens/materials.css";
-import "./tokens/radius.css";
-import "./tokens/spacing.css";
-import "./tokens/typography.css";
-import "./tokens/colors.css";
-import "./components/components.css";
-import "./theme/scroll-fade.css";
+import "./styles";
 export * from "./icons";
 export { Button, type ButtonProps } from "./components/Button";
 export { TextField, type TextFieldProps } from "./components/TextField";
