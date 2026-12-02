@@ -91,4 +91,24 @@ describe("Tabs", () => {
     expect(container.querySelector(".ds-tabs__indicator")).toBeTruthy();
     expect(container.querySelector(".ds-tabs__content")).toBeTruthy();
   });
+  it("a tab strip without content renders no panels, so the selected tab is the only tab stop", async () => {
+    const { container, user } = mount(() => (
+      <><Tabs items={[{ value: "a", label: "Alpha" }, { value: "b", label: "Beta" }]} /><button>after</button></>
+    ));
+    expect(container.querySelectorAll('[role="tabpanel"]').length).toBe(0);
+    expect(container.querySelector(".ds-tabs__panels")).toBeNull();
+    expect(tabs(container)[0].hasAttribute("aria-controls")).toBe(false);
+    await user.tab();
+    expect(document.activeElement).toBe(tabs(container)[0]);
+    await user.tab();
+    expect(document.activeElement!.textContent).toBe("after");
+  });
+  it("renders a panel for every item when any item has content", () => {
+    const { container } = mount(() => <Tabs items={[{ value: "a", label: "Alpha", content: "A" }, { value: "b", label: "Beta" }]} />);
+    expect(container.querySelectorAll(".ds-tabs__content").length).toBe(2);
+  });
+  it("passes class to the root", () => {
+    const { container } = mount(() => <Tabs items={items} class="mine" />);
+    expect(container.querySelector(".ds-tabs")!.classList.contains("mine")).toBe(true);
+  });
 });

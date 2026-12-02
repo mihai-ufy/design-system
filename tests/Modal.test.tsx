@@ -4,6 +4,7 @@ import { mount, settle } from "./helpers";
 import { Modal } from "../src/components/Modal";
 import { Drawer } from "../src/components/Drawer";
 import { AlertDialog } from "../src/components/AlertDialog";
+import { Button } from "../src/components/Button";
 
 const dlg = () => document.querySelector('[role="dialog"]') as HTMLElement | null;
 
@@ -118,5 +119,67 @@ describe("Modal", () => {
     await user.keyboard("{Escape}"); await settle();
     await user.click([...document.querySelectorAll("button")].find((b) => b.textContent === "Drawer")!); await settle();
     expect(document.querySelector(".ds-drawer")!.getAttribute("role")).toBe("dialog");
+  });
+  it("a Button trigger is the only interactive element: one tab stop, no role=button wrapper", async () => {
+    const { container, user } = mount(() => <><Modal trigger={<Button>Open</Button>} title="T" /><button>after</button></>);
+    const open = [...container.querySelectorAll("button")].find((b) => b.textContent === "Open")!;
+    expect(container.querySelectorAll('[role="button"]').length).toBe(0);
+    await user.tab();
+    expect(document.activeElement).toBe(open);
+    await user.tab();
+    expect(document.activeElement!.textContent).toBe("after");
+    await user.tab({ shift: true });
+    await user.tab({ shift: true });
+    expect(document.activeElement).toBe(document.body); // the wrapper is not a tab stop of its own
+    await user.click(open); await settle();
+    expect(dlg()).not.toBeNull();
+    await user.keyboard("{Escape}"); await settle();
+    await vi.waitFor(() => expect(document.activeElement).toBe(open));
+  });
+  it("a text trigger stays a keyboard-operable button", async () => {
+    const { container, user } = mount(() => <Modal trigger="Open" title="T" />);
+    const t = container.querySelector(".ds-modal__trigger")!;
+    expect(t.tagName).toBe("BUTTON");
+    await user.tab();
+    expect(document.activeElement).toBe(t);
+    await user.keyboard("{Enter}"); await settle();
+    expect(dlg()).not.toBeNull();
+  });
+  it("onSubmit wraps body and actions in one form, so a submit button in actions submits the body's fields", async () => {
+    const fn = vi.fn();
+    const { user } = mount(() => (
+      <Modal defaultOpen title="Rename" onSubmit={fn} actions={<Button type="submit">Save</Button>}>
+        <input name="name" value="x" />
+      </Modal>
+    ));
+    await settle();
+    const save = [...dlg()!.querySelectorAll("button")].find((b) => b.textContent === "Save")!;
+    const input = dlg()!.querySelector("input")!;
+    expect(save.form).not.toBeNull();
+    expect(save.form).toBe(input.form);
+    await user.click(save); await settle();
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(fn.mock.calls[0][0].defaultPrevented).toBe(true);
+  });
+  it("without onSubmit there is no form", async () => {
+    mount(() => <Modal defaultOpen title="x" actions={<button>Save</button>}><p>Body</p></Modal>);
+    await settle();
+    expect(dlg()!.querySelector("form")).toBeNull();
+  });
+  it("focus returns to the Button on close even if clicking it did not focus it (Safari)", async () => {
+    const { container, user } = mount(() => <Modal trigger={<Button>Open</Button>} title="T" />);
+    const open = container.querySelector("button")!;
+    open.click(); await settle(); // a programmatic click does not move focus
+    expect(dlg()).not.toBeNull();
+    await user.keyboard("{Escape}"); await settle();
+    await vi.waitFor(() => expect(document.activeElement).toBe(open));
+  });
+  it("a control anywhere in the trigger keeps the wrapper presentational", () => {
+    const { container } = mount(() => <Modal trigger={<>Rename <span><button>Open</button></span></>} title="T" />);
+    expect(container.querySelectorAll('button, [role="button"]').length).toBe(1);
+  });
+  it("a non-interactive element trigger (e.g. an icon) is wrapped in a button", () => {
+    const { container } = mount(() => <Modal trigger={<span>Open</span>} title="T" />);
+    expect(container.querySelector(".ds-modal__trigger")!.tagName).toBe("BUTTON");
   });
 });

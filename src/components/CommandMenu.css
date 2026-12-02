@@ -4,7 +4,7 @@
   animation: ds-modal-in var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-cmd[data-closed] { animation: ds-modal-in var(--ds-duration-fast) var(--ds-ease-exit) reverse; }
 .ds-cmd__input { flex: none; box-sizing: border-box; height: 48px; min-height: 48px; margin: 0; padding: 0 var(--ds-space-4); border: 0; border-bottom: 1px solid var(--ds-border); background: transparent;
-  color: inherit; font: inherit; font-size: var(--ds-text-md); outline: none; }
+  color: inherit; font: inherit; font-size: max(var(--ds-text-md), var(--ds-text-control-min)); outline: none; }
 .ds-cmd__input:focus-visible { box-shadow: inset 0 -2px 0 var(--ds-focus); }
 .ds-cmd__list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--ds-space-1); }
 .ds-cmd__item { cursor: pointer; }

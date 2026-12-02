@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
+import { getByRole, queryByRole } from "@testing-library/dom";
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "../src/components/Breadcrumb";
 
 const full = () => (
@@ -68,5 +69,31 @@ describe("Breadcrumb", () => {
     expect(nav.getAttribute("data-a")).toBe("1");
     expect(container.querySelector("ol")!.classList.contains("y")).toBe(true);
     expect(nav.hasAttribute("label")).toBe(false);
+  });
+  describe("BreadcrumbLink without href", () => {
+    it("onClick without href renders a button styled as a crumb, and clicking calls it", () => {
+      let clicks = 0;
+      const { container } = mount(() => <BreadcrumbLink class="x" onClick={() => clicks++}>Projects</BreadcrumbLink>);
+      const button = getByRole(container, "button", { name: "Projects" });
+      expect(button.getAttribute("type")).toBe("button");
+      expect(button.className).toBe("ds-breadcrumb__link x");
+      expect(queryByRole(container, "link")).toBeNull();
+      button.click();
+      expect(clicks).toBe(1);
+    });
+    it("forwards attributes to the button", () => {
+      const { container } = mount(() => <BreadcrumbLink onClick={() => {}} aria-label="Back to projects" disabled>Projects</BreadcrumbLink>);
+      const button = getByRole(container, "button", { name: "Back to projects" }) as HTMLButtonElement;
+      expect(button.disabled).toBe(true);
+    });
+    it("with href stays a link even when it has onClick", () => {
+      let clicks = 0;
+      const { container } = mount(() => <BreadcrumbLink href="#p" onClick={(e) => { e.preventDefault(); clicks++; }}>Projects</BreadcrumbLink>);
+      const link = getByRole(container, "link", { name: "Projects" });
+      expect(link.getAttribute("href")).toBe("#p");
+      expect(queryByRole(container, "button")).toBeNull();
+      link.click();
+      expect(clicks).toBe(1);
+    });
   });
 });

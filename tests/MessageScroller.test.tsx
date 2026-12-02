@@ -1,5 +1,7 @@
-import { describe, it, expect, vi } from "vitest";
-import { mount } from "./helpers";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { render } from "@solidjs/web";
+import { mount, settle } from "./helpers";
+import { flush } from "solid-js";
 import { MessageScroller } from "../src/components/ai/MessageScroller";
 
 const vp = (c: HTMLElement) => c.querySelector(".ds-message-scroller__viewport") as HTMLElement;
@@ -94,5 +96,103 @@ describe("MessageScroller", () => {
   it("button has a default and custom accessible name", () => {
     expect(btn(mount(() => <MessageScroller />).container).getAttribute("aria-label")).toBe("Scroll to latest message");
     expect(btn(mount(() => <MessageScroller buttonLabel="Latest" />).container).getAttribute("aria-label")).toBe("Latest");
+  });
+});
+
+describe("MessageScroller content resizes", () => {
+  /** jsdom has no ResizeObserver. This one records what each observer watches; grow() fires every observer
+   *  watching an element whose height changes when `node` grows: its ancestors inside the scrollable
+   *  viewport (the viewport itself keeps its fixed height, so it does not fire). */
+  const observers: Array<{ cb: ResizeObserverCallback; targets: Set<Element>; self: ResizeObserver }> = [];
+  class FakeResizeObserver {
+    rec: (typeof observers)[number];
+    constructor(cb: ResizeObserverCallback) { this.rec = { cb, targets: new Set(), self: this as unknown as ResizeObserver }; observers.push(this.rec); }
+    observe(el: Element) { this.rec.targets.add(el); }
+    unobserve(el: Element) { this.rec.targets.delete(el); }
+    disconnect() { this.rec.targets.clear(); }
+  }
+  const grow = (node: Element, viewport: Element) => {
+    const changed: Element[] = [];
+    for (let n: Element | null = node; n && n !== viewport; n = n.parentElement) changed.push(n);
+    for (const o of observers) {
+      const entries = changed.filter((el) => o.targets.has(el)).map((target) => ({ target }) as ResizeObserverEntry);
+      if (entries.length) o.cb(entries, o.self);
+    }
+  };
+  afterEach(() => { observers.length = 0; vi.unstubAllGlobals(); });
+
+  it("keeps following when content grows without a DOM change (an image finished loading)", async () => {
+    vi.stubGlobal("ResizeObserver", FakeResizeObserver);
+    const { container, settle } = mount(() => <MessageScroller><p><img alt="chart" /></p></MessageScroller>);
+    const v = vp(container);
+    const m = { scrollHeight: 500, clientHeight: 200 };
+    metrics(v, m); scrollTo(v, 300); await settle();
+    m.scrollHeight = 900;
+    grow(container.querySelector("img")!, v); await settle();
+    expect(v.scrollTop).toBe(900);
+    expect(btn(container).getAttribute("data-active")).toBe("false");
+  });
+
+  it("does not follow a content resize when the reader scrolled away, and shows the button", async () => {
+    vi.stubGlobal("ResizeObserver", FakeResizeObserver);
+    const { container, settle } = mount(() => <MessageScroller><p><img alt="chart" /></p></MessageScroller>);
+    const v = vp(container);
+    const m = { scrollHeight: 500, clientHeight: 200 };
+    metrics(v, m); scrollTo(v, 100); await settle();
+    m.scrollHeight = 900;
+    grow(container.querySelector("img")!, v); await settle();
+    expect(v.scrollTop).toBe(100);
+    expect(btn(container).getAttribute("data-active")).toBe("true");
+  });
+
+  it("with autoScroll off, content growing past the end shows the button", async () => {
+    vi.stubGlobal("ResizeObserver", FakeResizeObserver);
+    const { container, settle } = mount(() => <MessageScroller autoScroll={false}><p><img alt="chart" /></p></MessageScroller>);
+    const v = vp(container);
+    const m = { scrollHeight: 500, clientHeight: 200 };
+    metrics(v, m); scrollTo(v, 300); await settle();
+    expect(btn(container).getAttribute("data-active")).toBe("false");
+    m.scrollHeight = 900;
+    grow(container.querySelector("img")!, v); await settle();
+    expect(v.scrollTop).toBe(300);
+    expect(btn(container).getAttribute("data-active")).toBe("true");
+  });
+
+  it("stops observing when unmounted", () => {
+    vi.stubGlobal("ResizeObserver", FakeResizeObserver);
+    const host = document.createElement("div");
+    const dispose = render(() => <MessageScroller><p>hi</p></MessageScroller>, host);
+    flush();
+    expect(observers.some((o) => o.targets.size > 0)).toBe(true);
+    dispose();
+    expect(observers.every((o) => o.targets.size === 0)).toBe(true);
+  });
+
+  it("still follows added rows where ResizeObserver does not exist", async () => {
+    vi.stubGlobal("ResizeObserver", undefined);
+    const host = document.createElement("div");
+    document.body.appendChild(host);
+    const dispose = render(() => <MessageScroller />, host);
+    flush(); await settle();
+    const v = vp(host);
+    const m = { scrollHeight: 500, clientHeight: 200 };
+    metrics(v, m); scrollTo(v, 300); await settle();
+    m.scrollHeight = 700;
+    v.appendChild(document.createElement("p")); await settle();
+    expect(v.scrollTop).toBe(700);
+    expect(() => dispose()).not.toThrow();
+  });
+});
+
+describe("MessageScroller ref", () => {
+  it("passes the scrollable viewport to a caller's ref and keeps working", async () => {
+    let got: HTMLDivElement | undefined;
+    const { container, user, settle } = mount(() => <MessageScroller ref={(el) => { got = el; }} />);
+    const v = vp(container);
+    expect(got).toBe(v);
+    metrics(v, { scrollHeight: 1000, clientHeight: 200 });
+    scrollTo(v, 0); await settle();
+    await user.click(btn(container)); await settle();
+    expect(v.scrollTop).toBe(1000);
   });
 });

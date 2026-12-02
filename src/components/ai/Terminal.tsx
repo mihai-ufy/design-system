@@ -17,8 +17,11 @@ export interface TerminalProps {
   command?: string;
   /** Called when the Clear button is pressed; Clear is hidden when omitted. */
   onClear?: () => void;
-  /** Max height of the scroll area in px. */
-  maxHeight?: number;
+  /**
+   * Max height of the scroll area: a number of pixels (default 320) or any CSS length ("50vh", "none").
+   * To fill a flex parent, pass "none" and stretch the Terminal itself (e.g. `flex: 1` via `class`).
+   */
+  maxHeight?: number | string;
   class?: string;
 }
 
@@ -105,7 +108,7 @@ export function Terminal(props: TerminalProps) {
         aria-live="off"
         aria-label="Terminal output"
         tabindex="0"
-        style={{ "max-height": `${props.maxHeight ?? 320}px` }}
+        style={{ "max-height": typeof props.maxHeight === "string" ? props.maxHeight : `${props.maxHeight ?? 320}px` }}
         onScroll={onScroll}
         onKeyDown={onKey}
       >

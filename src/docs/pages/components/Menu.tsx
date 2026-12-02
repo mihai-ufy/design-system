@@ -24,7 +24,9 @@ const props: PropRow[] = [
   ["items", "MenuEntry[]", "-", "Items, separators and groups."],
   ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | …', '"bottom-start"', "Panel placement; also right-start, left-start and the logical start-start / end-start."],
   ["disabled", "boolean", "false", "Disables the trigger."],
-  ["triggerClass", "string", "-", "Replaces the default trigger styling."],
+  ["triggerVariant", '"primary" | "secondary" | "ghost" | "danger"', '"secondary"', "Button variant of the trigger."],
+  ["triggerSize", '"sm" | "md" | "lg"', '"md"', "Button size of the trigger."],
+  ["triggerClass", "string", "-", "Replaces the trigger classes entirely (overrides triggerVariant / triggerSize)."],
   ["aria-label", "string", "-", "Accessible name for icon-only triggers."],
 ];
 const itemProps: PropRow[] = [

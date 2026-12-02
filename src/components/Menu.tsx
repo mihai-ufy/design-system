@@ -1,6 +1,7 @@
 import { DropdownMenu } from "@kobalte/core/dropdown-menu";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import type { ButtonProps } from "./Button";
 import "./Button.css";
 import "./Menu.css";
 import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
@@ -12,11 +13,16 @@ export type MenuEntry =
   | { type: "group"; label: string; items: MenuEntry[] };
 
 export interface MenuProps {
-  /** Content of the trigger button (or use `triggerClass` to restyle). */
+  /** Content of the trigger button (restyle it with `triggerVariant` / `triggerSize`). */
   trigger: JSX.Element;
   items: MenuEntry[];
   placement?: "bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "right-start" | "left-start" | "start-start" | "end-start";
   disabled?: boolean;
+  /** Button variant of the trigger (default "secondary"). */
+  triggerVariant?: ButtonProps["variant"];
+  /** Button size of the trigger (default "md"). */
+  triggerSize?: ButtonProps["size"];
+  /** Replaces the trigger's classes entirely (overrides `triggerVariant` / `triggerSize`). */
   triggerClass?: string;
   "aria-label"?: string;
 }
@@ -59,7 +65,8 @@ export function Menu(props: MenuProps) {
   const dir = useOverlayDir();
   return (
     <RtlLocale><DropdownMenu placement={resolvePlacement(props.placement ?? "bottom-start", dir()) as never} gutter={4}>
-      <DropdownMenu.Trigger class={props.triggerClass ?? "ds-btn ds-btn--secondary ds-btn--md ds-btn--square ds-menu__trigger"} disabled={props.disabled} aria-label={props["aria-label"]}>
+      <DropdownMenu.Trigger
+        class={props.triggerClass ?? ["ds-btn", `ds-btn--${props.triggerVariant ?? "secondary"}`, `ds-btn--${props.triggerSize ?? "md"}`, "ds-btn--square", "ds-menu__trigger"]} disabled={props.disabled} aria-label={props["aria-label"]}>
         {props.trigger}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

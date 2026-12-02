@@ -21,7 +21,7 @@
 .ds-field__label { font-weight: var(--ds-weight-medium); }
 .ds-field__hint { color: var(--ds-text-secondary); }
 .ds-field__error { color: var(--ds-danger-text); }
-.ds-input { font: inherit; font-size: var(--ds-text-input); padding: 10px 14px; background: var(--ds-surface); color: var(--ds-text);
+.ds-input { font: inherit; font-size: max(var(--ds-text-input), var(--ds-text-control-min)); padding: 10px 14px; background: var(--ds-surface); color: var(--ds-text);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); transition: border-color var(--ds-duration-fast), box-shadow var(--ds-duration-fast); }
 .ds-input::placeholder { color: var(--ds-neutral); }
 .ds-input:focus { outline: none; border-color: var(--ds-primary); box-shadow: var(--ds-ring); }

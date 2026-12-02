@@ -5,7 +5,7 @@ import { Textarea } from "../../../components/Textarea";
 import "./Textarea.css";
 
 const props: PropRow[] = [
-  ["label", "string", "-", "Required. Visible label and accessible name."],
+  ["label", "string", "-", "Visible label, linked to the textarea. Required unless you pass aria-label or aria-labelledby."],
   ["hint", "string", "-", "Helper text below the field."],
   ["error", "string", "-", "Error message; marks the field invalid and replaces the hint."],
   ["value", "string", "-", "Text (controlled)."],

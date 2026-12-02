@@ -22,6 +22,8 @@ export interface NativeSelectProps extends Omit<JSX.SelectHTMLAttributes<HTMLSel
   /** Adds a disabled, empty first option shown until a value is chosen. */
   placeholder?: string;
   defaultValue?: string;
+  /** Fill the container's width (default, like the other form fields); `false` sizes the select to its options. */
+  fullWidth?: boolean;
 }
 
 const Opt = (p: { o: NativeSelectOption }) => <option value={p.o.value} disabled={p.o.disabled}>{p.o.label}</option>;
@@ -30,14 +32,14 @@ const isGroup = (o: NativeSelectOption | NativeSelectGroup): o is NativeSelectGr
 
 /** Styled native <select>. Use Select for a custom listbox. */
 export function NativeSelect(props: NativeSelectProps) {
-  const rest = omit(props, "size", "invalid", "options", "placeholder", "class", "children", "defaultValue");
+  const rest = omit(props, "size", "invalid", "options", "placeholder", "class", "children", "defaultValue", "fullWidth");
   // Only set `value` when known: assigning undefined clears the selection (selectedIndex -1) instead of keeping the browser default.
   const initial = () => {
     const v = props.value ?? props.defaultValue ?? (props.placeholder ? "" : undefined);
     return v === undefined ? {} : { value: v };
   };
   return (
-    <span class={["ds-native-select", `ds-native-select--${props.size ?? "md"}`, props.invalid && "ds-native-select--invalid", props.class]}>
+    <span class={["ds-native-select", `ds-native-select--${props.size ?? "md"}`, props.invalid && "ds-native-select--invalid", props.fullWidth !== false && "ds-native-select--full", props.class]}>
       <select
         {...rest}
         class="ds-native-select__select"

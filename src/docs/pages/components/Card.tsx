@@ -11,6 +11,7 @@ const props: PropRow[] = [
   ["padding", '"none" | "sm" | "md" | "lg"', '"md"', "Inner padding. Use none for edge-to-edge media."],
   ["interactive", "boolean", "false", "Adds hover elevation and focus ring."],
   ["footer", "JSX.Element", "-", "Footer area separated by a divider."],
+  ["href", "string", "-", "Renders the whole card as a link (<a>) with hover and focus styles. target and rel pass through."],
   ["children", "JSX.Element", "-", "Card body."],
   ["class", "string", "-", "Extra class names. Other HTML attributes pass through."],
 ];
@@ -74,6 +75,14 @@ export default function CardPage() {
         </Example>
       </Section>
 
+      <Section title="Link card" description={<>With <code>href</code> the whole card is one link, with the interactive hover and focus styles. Don't put buttons or other links inside it.</>}>
+        <Example class="cardp__demo" code={`<Card href="#/components/card" title="Read the card guide" footer="2 min read">
+  Variants, padding and footers.
+</Card>`}>
+          <Card href="#/components/card" title="Read the card guide" footer="2 min read"><p>Variants, padding and footers.</p></Card>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Keep one subject per card.", "Place actions in the footer.", "Make the entire card interactive only when it has a single destination."]}
@@ -83,7 +92,7 @@ export default function CardPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>The card renders a <code>section</code>; the title is an <code>h3</code>, so keep heading levels in order.</li>
+          <li>The card renders a <code>section</code> (an <code>a</code> with <code>href</code>, named by its whole text); the title is an <code>h3</code>, so keep heading levels in order.</li>
           <li>An interactive card should contain a real link or button, or be given a role and <code>tabindex</code> with key handling.</li>
           <li>Focus is shown with a visible ring using the focus token in light and dark themes.</li>
         </ul>

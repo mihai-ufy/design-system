@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { Label } from "../src/components/Label";
 
 const el = (c: HTMLElement) => c.querySelector(".ds-label") as HTMLLabelElement;
@@ -45,5 +45,29 @@ describe("Label", () => {
   it("exact class", () => {
     const { container } = mount(() => <Label>N</Label>);
     expect(el(container).className.trim()).toBe("ds-label");
+  });
+  describe("wrapping its control", () => {
+    it("puts a text control on its own full-width row under the text, after the required mark", () => {
+      useStyles("src/components/Label.css");
+      for (const control of [<input class="ds-input" />, <textarea />, <select />]) {
+        const { container } = mount(() => <Label required>Email{control}</Label>);
+        const c = container.querySelector("input, textarea, select")!;
+        const label = getComputedStyle(el(container));
+        expect(label.display).toBe("flex");
+        expect(label.flexWrap).toBe("wrap");
+        expect(getComputedStyle(c).flexBasis).toBe("100%");
+        expect(Number(getComputedStyle(c).order)).toBeGreaterThan(0);
+      }
+    });
+    it("keeps a checkbox or radio inline next to its text", () => {
+      useStyles("src/components/Label.css");
+      for (const type of ["checkbox", "radio"]) {
+        const { container } = mount(() => <Label><input type={type} />Accept</Label>);
+        const label = getComputedStyle(el(container));
+        expect(label.display).toBe("inline-flex");
+        expect(label.alignItems).toBe("center");
+        expect(getComputedStyle(container.querySelector("input")!).flexBasis).not.toBe("100%");
+      }
+    });
   });
 });

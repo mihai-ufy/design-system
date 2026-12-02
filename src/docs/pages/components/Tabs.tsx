@@ -12,7 +12,7 @@ const items = [
 const withDisabled = [...items, { value: "beta", label: "Beta", content: "Beta features.", disabled: true }];
 
 const props: PropRow[] = [
-  ["items", "TabItem[]", "-", "Tabs: { value, label, content?, disabled? }."],
+  ["items", "TabItem[]", "-", "Tabs: { value, label, content?, disabled? }. With no content on any item only the tab strip renders."],
   ["value", "string", "-", "Selected tab (controlled)."],
   ["defaultValue", "string", "first tab", "Initially selected tab when uncontrolled."],
   ["onChange", "(value: string) => void", "-", "Called when selection changes."],
@@ -21,6 +21,7 @@ const props: PropRow[] = [
   ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Layout and arrow-key axis."],
   ["disabled", "boolean", "false", "Disables all tabs."],
   ["aria-label", "string", "-", "Accessible name for the tab list."],
+  ["class", "string", "-", "Extra class on the root."],
 ];
 
 const itemsCode = `const items = [

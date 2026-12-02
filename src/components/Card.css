@@ -14,3 +14,5 @@
 
 @media (prefers-reduced-motion: reduce) { .ds-card--interactive:hover { transform: none; } }
 .ds-card .ds-card__title { margin: 0 0 var(--ds-space-2); }
+/* Link cards (href): block box, the card's own text color, no underline. */
+a.ds-card { display: block; color: inherit; text-decoration: none; }

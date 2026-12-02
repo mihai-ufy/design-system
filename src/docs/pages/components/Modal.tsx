@@ -3,16 +3,18 @@ import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Modal } from "../../../components/Modal";
 import { Button } from "../../../components/Button";
+import { TextField } from "../../../components/TextField";
 
 const props: PropRow[] = [
   ["open", "boolean", "-", "Controlled open state."],
   ["defaultOpen", "boolean", "false", "Initial open state."],
   ["onOpenChange", "(open: boolean) => void", "-", "Called when the modal opens or closes."],
-  ["trigger", "JSX.Element", "-", "Element that opens the modal."],
+  ["trigger", "JSX.Element", "-", "Opens the modal. A Button (or other control) stays the only tab stop; text is wrapped in a button."],
   ["title", "JSX.Element", "-", "Required. Labels the dialog."],
   ["description", "JSX.Element", "-", "Optional supporting text under the title."],
   ["children", "JSX.Element", "-", "Body content."],
   ["actions", "JSX.Element", "-", "Footer buttons, right-aligned."],
+  ["onSubmit", "(e: SubmitEvent) => void", "-", "Wraps body and actions in one form: a type=\"submit\" action submits the body's fields. Default submission is prevented."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Max width: 360, 480 or 720px."],
   ["showClose", "boolean", "true", "Corner close button."],
 ];
@@ -86,6 +88,26 @@ export default function ModalPage() {
               <Button variant="danger" onClick={() => setOpen(false)}>Delete</Button>
             </>}
           />
+        </Example>
+      </Section>
+
+      <Section title="Form" description="With onSubmit, body and actions share one form: a submit button in actions (or Enter in a field) submits it.">
+        <Example code={`<Modal
+  trigger={<Button>Rename</Button>}
+  title="Rename project"
+  onSubmit={(e) => save(new FormData(e.currentTarget as HTMLFormElement))}
+  actions={<Button type="submit">Save</Button>}
+>
+  <TextField name="name" label="Name" />
+</Modal>`}>
+          <Modal
+            trigger={<Button>Rename</Button>}
+            title="Rename project"
+            onSubmit={() => {}}
+            actions={<Button type="submit">Save</Button>}
+          >
+            <TextField name="name" label="Name" />
+          </Modal>
         </Example>
       </Section>
 

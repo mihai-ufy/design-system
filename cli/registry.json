@@ -233,8 +233,7 @@
         {
           "name": "label",
           "type": "string",
-          "required": true,
-          "description": "Visible label; always required for accessibility."
+          "description": "Visible label, linked to the input. Required unless you pass aria-label or aria-labelledby."
         },
         {
           "name": "hint",
@@ -328,6 +327,11 @@
           "name": "footer",
           "type": "JSX.Element",
           "description": "Footer."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Render the whole card as a link (<a class=\"ds-card\">) with hover and focus styles; target and rel pass through. No links or buttons inside."
         }
       ],
       "example": "<Card title=\"Profile\">...</Card>",
@@ -608,6 +612,21 @@
           "name": "placement",
           "type": "string",
           "description": "e.g. bottom-start, top, right-start."
+        },
+        {
+          "name": "triggerVariant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+          "description": "Button variant of the trigger (default secondary)."
+        },
+        {
+          "name": "triggerSize",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Button size of the trigger (default md)."
+        },
+        {
+          "name": "triggerClass",
+          "type": "string",
+          "description": "Replaces the trigger classes entirely; prefer triggerVariant / triggerSize."
         }
       ],
       "import": "Menu"
@@ -644,7 +663,7 @@
         {
           "name": "trigger",
           "type": "JSX.Element",
-          "description": "Opener."
+          "description": "Opener. Pass a Button: it stays the only tab stop (its wrapper is presentational). Text is wrapped in a button."
         },
         {
           "name": "open",
@@ -670,6 +689,11 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "description": "Width."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(e: SubmitEvent) => void",
+          "description": "Wraps body and actions in one form, so a type=\"submit\" Button in actions submits the body fields. Default submission is prevented."
         }
       ],
       "import": "Modal"
@@ -1037,7 +1061,7 @@
         {
           "name": "items",
           "type": "{value,label,content?,disabled?}[]",
-          "description": "Tabs.",
+          "description": "Tabs. Without any content the component renders only the tab strip (no panels).",
           "required": true
         },
         {
@@ -1064,6 +1088,11 @@
           "name": "onChange",
           "type": "(value: string) => void",
           "description": "Change handler."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
         }
       ],
       "import": "Tabs"
@@ -2935,7 +2964,7 @@
         {
           "name": "label",
           "type": "string",
-          "description": "Field label."
+          "description": "Visible label, linked to the textarea. Required unless you pass aria-label or aria-labelledby."
         },
         {
           "name": "hint",
@@ -3297,6 +3326,11 @@
           "type": "string",
           "description": "Accessible name of the nav landmark.",
           "default": "Breadcrumb"
+        },
+        {
+          "name": "BreadcrumbLink",
+          "type": "a attributes | button attributes",
+          "description": "Ancestor crumb: a link with href; with onClick and no href, a <button type=\"button\"> styled the same (state-driven navigation)."
         }
       ],
       "import": "Breadcrumb",
@@ -3630,6 +3664,12 @@
           "name": "disabled",
           "type": "boolean",
           "description": "Disable the control."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "default": "true",
+          "description": "Fill the container's width; false sizes the select to its options."
         }
       ]
     },
@@ -5084,7 +5124,7 @@
         {
           "name": "autoScroll",
           "type": "boolean",
-          "description": "Follow new content while the reader is at the bottom. Scrolling away releases follow mode. Default true."
+          "description": "Follow new content while the reader is at the bottom, including content that grows without a DOM change (an image finishing loading). Scrolling away releases follow mode. Default true."
         },
         {
           "name": "defaultScrollPosition",
@@ -5115,6 +5155,11 @@
           "name": "onAtEndChange",
           "type": "(atEnd: boolean) => void",
           "description": "Called when the reader moves away from / back to the end."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the scrollable viewport: ref, id, data-*, onScroll, etc."
         }
       ],
       "import": "MessageScroller",
@@ -5244,46 +5289,101 @@
       "name": "PromptInput",
       "status": "available",
       "category": "ai",
-      "description": "Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button.",
+      "description": "Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. Text and attachments can be controlled; onSubmit may return a Promise, and the draft is cleared only when it resolves.",
       "useWhen": [
-        "building prompt input UI in an AI or chat interface"
+        "building prompt input UI in an AI or chat interface",
+        "a chat composer that sends over the network and must keep the message if the send fails"
       ],
       "keywords": [
         "ai",
         "prompt",
-        "input"
+        "input",
+        "composer",
+        "chat",
+        "send",
+        "attachments"
       ],
       "related": [],
       "props": [
         {
           "name": "onSubmit",
-          "type": "(message: PromptInputMessage) => void",
-          "description": "Called with the trimmed text and attachments when the user sends. The field is cleared afterwards."
+          "type": "(message: PromptInputMessage) => unknown",
+          "description": "Called with the trimmed text and attachments on send (Enter or the button). May return a Promise: while it is pending the form is aria-busy, read-only and cannot send again; the draft is cleared when it resolves and kept when it rejects."
         },
         {
-          "name": "onStop",
-          "type": "() => void",
-          "description": "Called when the submit button is pressed while streaming."
+          "name": "onSubmitError",
+          "type": "(error: unknown, message: PromptInputMessage) => void",
+          "description": "Called when a send throws or rejects; the draft is kept. Without it the error is re-thrown (unhandled rejection), so failures are never swallowed."
         },
         {
-          "name": "status",
-          "type": "PromptInputStatus",
-          "description": "status."
-        },
-        {
-          "name": "placeholder",
+          "name": "value",
           "type": "string",
-          "description": "placeholder."
+          "description": "Controlled text. Pair with onValueChange."
         },
         {
-          "name": "disabled",
-          "type": "boolean",
-          "description": "disabled."
+          "name": "defaultValue",
+          "type": "string",
+          "default": "\"\"",
+          "description": "Initial text when uncontrolled."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called on every edit, and with \"\" after a successful send."
+        },
+        {
+          "name": "files",
+          "type": "PromptInputAttachment[]",
+          "description": "Controlled attachments ({ id, name, size, type, file? }). Pair with onFilesChange; also how to add files from outside, e.g. a page-wide drop."
+        },
+        {
+          "name": "defaultFiles",
+          "type": "PromptInputAttachment[]",
+          "default": "[]",
+          "description": "Initial attachments when uncontrolled."
+        },
+        {
+          "name": "onFilesChange",
+          "type": "(files: PromptInputAttachment[]) => void",
+          "description": "Called when the user attaches or removes files, and with [] after a successful send."
         },
         {
           "name": "maxFiles",
           "type": "number",
-          "description": "max Files."
+          "default": "5",
+          "description": "Most attachments the user can add. Extra files are not attached and go to onFilesRejected."
+        },
+        {
+          "name": "onFilesRejected",
+          "type": "(files: File[], reason: \"max-files\") => void",
+          "description": "Called with picked, dropped or pasted files that were not attached because maxFiles was reached."
+        },
+        {
+          "name": "onStop",
+          "type": "() => void",
+          "description": "Called when the submit button is pressed while status is submitted or streaming."
+        },
+        {
+          "name": "status",
+          "type": "PromptInputStatus",
+          "default": "\"ready\"",
+          "description": "\"ready\" | \"submitted\" | \"streaming\" | \"error\": spinner while submitted, stop button while streaming, announced in a live region."
+        },
+        {
+          "name": "actions",
+          "type": "JSX.Element | ((api: PromptInputActionsApi) => JSX.Element)",
+          "description": "Extra actions right before the submit button. A function receives { submit(handler?), canSend() }: submit sends the draft through handler (default onSubmit) with the same pending/clear/keep rules, also while streaming (\"Interrupt and send\")."
+        },
+        {
+          "name": "tools",
+          "type": "JSX.Element",
+          "description": "Extra controls in the footer next to the attach button (model picker, toggles)."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "\"Send a message...\"",
+          "description": "Textarea placeholder."
         },
         {
           "name": "accept",
@@ -5291,11 +5391,13 @@
           "description": "Value for the file input's accept attribute."
         },
         {
-          "name": "tools",
-          "type": "JSX.Element",
-          "description": "Extra controls rendered in the footer, left of the submit button."
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disables typing, attaching and sending."
         }
       ],
+      "example": "const [text, setText] = createSignal(\"\");\nconst [files, setFiles] = createSignal<PromptInputAttachment[]>([]);\n\n<PromptInput\n  value={text()} onValueChange={setText}\n  files={files()} onFilesChange={setFiles}\n  status={status()}\n  onSubmit={(msg) => api.send(msg)}            // Promise: cleared on success, kept on failure\n  onSubmitError={(e) => toast.error(String(e))}\n  onFilesRejected={(fs) => toast(`${fs.length} file(s) over the limit`)}\n  onStop={abort}\n  actions={(a) => <Button size=\"sm\" variant=\"ghost\" disabled={!a.canSend()} onClick={() => a.submit(api.interruptAndSend)}>Interrupt and send</Button>}\n/>",
       "import": "PromptInput",
       "exports": [
         "PromptInput"
@@ -5318,17 +5420,32 @@
         {
           "name": "items",
           "type": "QuestionnaireItem[]",
-          "description": "items."
+          "description": "Questions, shown one at a time: { name, prompt, description?, required?, multiple?, choices?, input? }."
         },
         {
           "name": "onSubmit",
-          "type": "(answers: QuestionnaireAnswers) => void",
-          "description": "Called with the answers once the last question is submitted. Skipped questions are omitted."
+          "type": "(answers: QuestionnaireAnswers) => void | Promise<unknown>",
+          "description": "Called with the answers once the last question is submitted. Skipped questions are omitted. Return a Promise to keep the form busy (locked, Submit loading) until it settles."
         },
         {
           "name": "onStepChange",
           "type": "(index: number) => void",
           "description": "Called whenever the active step changes."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Locks every control."
+        },
+        {
+          "name": "busy",
+          "type": "boolean",
+          "description": "Locks every control, sets aria-busy and shows Submit loading, e.g. while the answers are being sent."
+        },
+        {
+          "name": "actions",
+          "type": "JSX.Element",
+          "description": "Extra controls for the action row, e.g. a \"Decline\" button."
         },
         {
           "name": "label",
@@ -5425,7 +5542,7 @@
         {
           "name": "duration",
           "type": "number",
-          "description": "Seconds spent thinking. When omitted it is measured from the streaming flag."
+          "description": "Seconds spent thinking. When omitted it is measured from the streaming flag; if neither is known the label reads \"Reasoning\"."
         },
         {
           "name": "open",
@@ -5772,8 +5889,8 @@
         },
         {
           "name": "maxHeight",
-          "type": "number",
-          "description": "Max height of the scroll area in px."
+          "type": "number | string",
+          "description": "Max height of the scroll area: pixels (default 320) or any CSS length (\"50vh\", \"none\"). To fill a flex parent pass \"none\" and stretch the Terminal via class (e.g. flex: 1)."
         },
         {
           "name": "class",
@@ -5873,6 +5990,46 @@
           "name": "class",
           "type": "string",
           "description": "class."
+        },
+        {
+          "name": "ToolHeader.name",
+          "type": "string",
+          "description": "Tool identifier, e.g. \"web_search\"."
+        },
+        {
+          "name": "ToolHeader.detail",
+          "type": "string",
+          "description": "What the call does (command, file path); shown after the name, truncated, full text as tooltip."
+        },
+        {
+          "name": "ToolHeader.state",
+          "type": "ToolState",
+          "description": "\"input-streaming\" | \"input-available\" | \"approval-requested\" | \"output-available\" | \"output-error\" | \"output-denied\" | \"interrupted\". Only input-available spins; use interrupted for calls that never got a result."
+        },
+        {
+          "name": "ToolHeader.duration",
+          "type": "string",
+          "description": "Optional duration text, e.g. \"1.2s\"."
+        },
+        {
+          "name": "ToolInput.input",
+          "type": "unknown",
+          "description": "Parameters, pretty-printed as JSON."
+        },
+        {
+          "name": "ToolOutput.output",
+          "type": "unknown",
+          "description": "Result; strings shown as-is, other values pretty-printed as JSON."
+        },
+        {
+          "name": "ToolOutput.language",
+          "type": "string",
+          "description": "Label above the result. Default \"text\" for strings, \"json\" otherwise."
+        },
+        {
+          "name": "ToolOutput.errorText",
+          "type": "string",
+          "description": "Error message (role=alert); takes precedence over output."
         }
       ],
       "import": "Tool",
