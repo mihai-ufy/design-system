@@ -33,13 +33,13 @@ export function Field(props: FieldProps) {
   const descId = () => `${id()}-description`;
   const errId = () => `${id()}-error`;
   const describedBy = () => [props.description ? descId() : "", props.error ? errId() : ""].filter(Boolean).join(" ") || undefined;
-  const control = {
+  const control: FieldControlProps = {
     get id() { return id(); },
     get "aria-describedby"() { return describedBy(); },
-    get "aria-invalid"() { return props.error ? ("true" as const) : undefined; },
+    get "aria-invalid"() { return props.error ? "true" : undefined; },
     get required() { return props.required || undefined; },
     get disabled() { return props.disabled || undefined; },
-  } as FieldControlProps;
+  };
   const kids = () => {
     const c = props.children;
     return typeof c === "function" ? (c as (p: FieldControlProps) => JSX.Element)(control) : c;

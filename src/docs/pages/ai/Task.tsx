@@ -49,7 +49,7 @@ function Live() {
         <Badge tone={overall() === "done" ? "success" : overall() === "running" ? "info" : "neutral"}>{overall()}</Badge>
       </div>
       <Task>
-        <TaskTrigger title="Fix token refresh bug" status={overall()} meta={`${Math.min(n(), steps.length)}/${steps.length}`} />
+        <TaskTrigger title="Fix token refresh bug" status={overall()} meta={`${n()}/${steps.length}`} />
         <TaskContent>
           <For each={steps}>{(s, i) => (
             <TaskItem status={status(i())}>

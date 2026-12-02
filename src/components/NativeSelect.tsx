@@ -26,7 +26,7 @@ export interface NativeSelectProps extends Omit<JSX.SelectHTMLAttributes<HTMLSel
 
 const Opt = (p: { o: NativeSelectOption }) => <option value={p.o.value} disabled={p.o.disabled}>{p.o.label}</option>;
 
-const isGroup = (o: NativeSelectOption | NativeSelectGroup) => "options" in o;
+const isGroup = (o: NativeSelectOption | NativeSelectGroup): o is NativeSelectGroup => "options" in o;
 
 /** Styled native <select>. Use Select for a custom listbox. */
 export function NativeSelect(props: NativeSelectProps) {
@@ -46,13 +46,11 @@ export function NativeSelect(props: NativeSelectProps) {
       >
         <Show when={props.placeholder}><option value="" disabled>{props.placeholder}</option></Show>
         <Show when={props.options} fallback={props.children}>
-          <For each={props.options}>{(o) => (
-            <Show when={isGroup(o)} fallback={<Opt o={o as NativeSelectOption} />}>
-              <optgroup label={(o as NativeSelectGroup).label} disabled={(o as NativeSelectGroup).disabled}>
-                <For each={(o as NativeSelectGroup).options}>{(x) => <Opt o={x} />}</For>
-              </optgroup>
-            </Show>
-          )}</For>
+          <For each={props.options}>{(o) => isGroup(o) ? (
+            <optgroup label={o.label} disabled={o.disabled}>
+              <For each={o.options}>{(x) => <Opt o={x} />}</For>
+            </optgroup>
+          ) : <Opt o={o} />}</For>
         </Show>
       </select>
       <Icon name="chevron-down" size="sm" class="ds-native-select__icon" />

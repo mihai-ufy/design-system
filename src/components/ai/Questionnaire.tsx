@@ -141,9 +141,7 @@ export function Questionnaire(props: QuestionnaireProps) {
           <Show when={total() > 1}><Button size="sm" variant="ghost" disabled={step() === 0} onClick={() => go(step() - 1)}>Previous</Button></Show>
           <span class="ds-questionnaire__spacer" />
           <Show when={!item().required}><Button size="sm" variant="ghost" onClick={skip}>Skip</Button></Show>
-          <Show when={!isLast()} fallback={<Button size="sm" type="submit">Submit</Button>}>
-            <Button size="sm" type="submit">Next</Button>
-          </Show>
+          <Button size="sm" type="submit">{isLast() ? "Submit" : "Next"}</Button>
         </div>
       </Show>
     </form>

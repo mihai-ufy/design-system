@@ -54,7 +54,6 @@ export default function MotionPage() {
         <Example
           layout="column"
           align="stretch"
-          class="motion__demo"
           code={`.dot {
   transition-property: transform;
   transition-duration: var(--ds-duration-base);

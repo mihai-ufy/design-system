@@ -33,26 +33,25 @@ export function ConfirmationRequest(props: JSX.HTMLAttributes<HTMLDivElement>) {
   return <div {...rest} class={["ds-confirmation__body", "ds-confirmation__request", props.class]}>{props.children}</div>;
 }
 
-/** Shown only after approval. */
-export function ConfirmationAccepted(props: JSX.HTMLAttributes<HTMLDivElement>) {
-  const rest = omit(props, "class", "children");
+/** Status line with a leading icon, shared by the accepted and rejected parts. */
+function ConfirmationOutcome(props: JSX.HTMLAttributes<HTMLDivElement> & { kind: "accepted" | "rejected" }) {
+  const rest = omit(props, "kind", "class", "children");
   return (
-    <div {...rest} role="status" class={["ds-confirmation__body", "ds-confirmation__accepted", props.class]}>
-      <Icon name="check" size="xs" />
+    <div {...rest} role="status" class={["ds-confirmation__body", `ds-confirmation__${props.kind}`, props.class]}>
+      <Icon name={props.kind === "accepted" ? "check" : "x"} size="xs" />
       <span>{props.children}</span>
     </div>
   );
 }
 
+/** Shown only after approval. */
+export function ConfirmationAccepted(props: JSX.HTMLAttributes<HTMLDivElement>) {
+  return <ConfirmationOutcome {...props} kind="accepted" />;
+}
+
 /** Shown only after denial. */
 export function ConfirmationRejected(props: JSX.HTMLAttributes<HTMLDivElement>) {
-  const rest = omit(props, "class", "children");
-  return (
-    <div {...rest} role="status" class={["ds-confirmation__body", "ds-confirmation__rejected", props.class]}>
-      <Icon name="x" size="xs" />
-      <span>{props.children}</span>
-    </div>
-  );
+  return <ConfirmationOutcome {...props} kind="rejected" />;
 }
 
 /** Button row; only shown while approval is requested. */

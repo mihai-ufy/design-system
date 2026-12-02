@@ -68,6 +68,9 @@ const custom = (text: string): Scenario => ({
   tokens: 9_600,
 });
 
+/** Context already used before the first message (system prompt, tools). */
+const START_TOKENS = 4_200;
+
 const MODELS: ModelOption[] = [
   { id: "opus", name: "Opus", provider: "Anthropic", description: "Most capable", context: "1M" },
   { id: "sonnet", name: "Sonnet", provider: "Anthropic", description: "Fast and balanced", context: "200K" },
@@ -105,7 +108,7 @@ export function Playground() {
   const [turns, setTurns] = createSignal<Turn[]>([]);
   const [status, setStatus] = createSignal<PromptInputStatus>("ready");
   const [model, setModel] = createSignal("sonnet");
-  const [used, setUsed] = createSignal(4_200);
+  const [used, setUsed] = createSignal(START_TOKENS);
   const [xray, setXray] = createSignal(false);
   let nextId = 0;
   let run = 0;
@@ -183,7 +186,7 @@ export function Playground() {
     const known = SCENARIOS.find((s) => s.prompt.toLowerCase() === t.toLowerCase());
     play(known ?? custom(t));
   };
-  const reset = () => { stop?.(); run++; setTurns([]); setUsed(4_200); setStatus("ready"); };
+  const reset = () => { stop?.(); run++; setTurns([]); setUsed(START_TOKENS); setStatus("ready"); };
 
   // Play the first conversation once the window is on screen, so the page opens on something moving.
   let root!: HTMLDivElement;

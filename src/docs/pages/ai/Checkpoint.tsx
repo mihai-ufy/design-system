@@ -45,7 +45,7 @@ export default function CheckpointPage() {
 
   return (
     <PageShell title="Checkpoint" section="AI Elements" description="Marks a point in a conversation you can return to. Restoring removes everything after it.">
-      <Example align="stretch" layout="column" minHeight={0} class="cpd__chat" code={`<Checkpoint active={active() === id}>
+      <Example align="stretch" layout="column" minHeight={0} code={`<Checkpoint active={active() === id}>
   <CheckpointIcon />
   <CheckpointLabel>10:02</CheckpointLabel>
   <CheckpointTrigger

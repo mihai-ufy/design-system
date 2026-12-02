@@ -67,14 +67,13 @@ function BlockFrame(props: { block: BlockEntry }) {
   );
 }
 
+// Static: BLOCKS never changes at runtime.
+const COUNTS = new Map<string, number>([["All", BLOCKS.length]]);
+for (const b of BLOCKS) COUNTS.set(b.meta.category, (COUNTS.get(b.meta.category) ?? 0) + 1);
+
 export default function BlocksPage() {
   const [category, setCategory] = createSignal("All");
   const list = createMemo(() => (category() === "All" ? BLOCKS : BLOCKS.filter((b) => b.meta.category === category())));
-  const counts = createMemo(() => {
-    const m = new Map<string, number>([["All", BLOCKS.length]]);
-    for (const b of BLOCKS) m.set(b.meta.category, (m.get(b.meta.category) ?? 0) + 1);
-    return m;
-  });
   return (
     <div class="blocks">
       <header class="blocks__hero">
@@ -85,7 +84,7 @@ export default function BlocksPage() {
         <nav class="blocks__filters" aria-label="Block categories">
           <For each={["All", ...CATEGORIES]}>{(c) => (
             <Toggle variant="outline" pressed={category() === c} onClick={() => setCategory(c)}>
-              {c} <span class="blocks__chip-count">{counts().get(c) ?? 0}</span>
+              {c} <span class="blocks__chip-count">{COUNTS.get(c) ?? 0}</span>
             </Toggle>
           )}</For>
         </nav>

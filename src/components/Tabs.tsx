@@ -28,7 +28,7 @@ export function Tabs(props: TabsProps) {
   return (
     <RtlLocale>
     <KTabs
-      class={`ds-tabs ds-tabs--${props.variant ?? "underline"} ds-tabs--${props.size ?? "md"}`}
+      class={["ds-tabs", `ds-tabs--${props.variant ?? "underline"}`, `ds-tabs--${props.size ?? "md"}`]}
       value={props.value}
       defaultValue={props.defaultValue ?? props.items[0]?.value}
       onChange={props.onChange}

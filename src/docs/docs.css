@@ -2,13 +2,12 @@
    at each scroll container (sidebar, code blocks, wide tables, the chat scroller), so text inside one would still zoom. */
 * { touch-action: manipulation; }
 html { -webkit-tap-highlight-color: transparent; }
-body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-font); }
 .docs { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: 56px 1fr; min-height: 100vh; }
 .docs-header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;
   padding: 0 var(--ds-space-6); position: sticky; top: 0; z-index: 40; height: 56px; box-sizing: border-box;
   background: color-mix(in srgb, var(--ds-surface) 80%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--ds-border); }
-.docs-header__brand { margin-inline-end: auto; font-family: var(--ds-font-display); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-tight); color: inherit; text-decoration: none; }
+.docs-header__brand { font-family: var(--ds-font-display); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-tight); }
 .docs-nav { padding: var(--ds-space-4); border-inline-end: 1px solid var(--ds-border); background: var(--ds-surface); overflow-y: auto;
   position: sticky; top: 56px; height: calc(100vh - 56px); box-sizing: border-box; }
 .docs-nav ul { list-style: none; margin: 0 0 var(--ds-space-4); padding: 0; }
@@ -29,12 +28,13 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
 .docs--wide { grid-template-columns: 1fr; }
 .docs--wide .docs-nav { display: none; }
 .docs--wide .docs-main { max-width: none; padding: 0; }
-.docs-header__menu { display: none; align-items: center; justify-content: center; width: 36px; height: 36px; margin-inline-end: var(--ds-space-2);
-  padding: 0; border: 0; border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-text); cursor: pointer; }
+/* The burger and the "Menu" label are one button, so clicking either opens the site menu. */
+.docs-header__menu { display: inline-flex; align-items: center; gap: var(--ds-space-2); height: 36px; margin-inline: calc(-1 * var(--ds-space-2)) auto;
+  padding: 0 var(--ds-space-2); border: 0; border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-text); font: inherit; cursor: pointer; }
 @media (hover: hover) { .docs-header__menu:hover { background: var(--ds-bg-alt); } }
 /* Desktop shows the light/system/dark pill; phones get shadcn's single one-tap toggle. */
 .docs-header .docs-header__toggle { display: none; }
-/* Mobile menu (shadcn-style): a full-screen panel under the header with large display-type links. */
+/* Burger icon: two bars that cross into an X while the site menu is open. */
 .docs-header__burger { position: relative; display: block; width: 18px; height: 12px; }
 .docs-header__burger span { position: absolute; inset-inline: 0; height: 2px; border-radius: 1px; background: currentColor;
   transition: top var(--ds-duration-fast) var(--ds-ease-standard), transform var(--ds-duration-fast) var(--ds-ease-standard); }
@@ -45,8 +45,9 @@ body { margin: 0; background: var(--ds-bg); color: var(--ds-text); font-family: 
 .docs-header__menu[aria-expanded="true"] .docs-header__burger span:last-child { transform: rotate(-45deg); }
 .docs-header__menu:focus-visible { outline: none; box-shadow: var(--ds-ring); }
 html.docs-menu-open { overflow: hidden; }
-.docs-menu { position: fixed; top: 56px; inset-inline: 0; bottom: 0; z-index: 39; display: flex; flex-direction: column; gap: var(--ds-space-10, 40px);
-  padding: var(--ds-space-6) var(--ds-space-6) calc(var(--ds-space-12, 48px) + env(safe-area-inset-bottom, 0px)); box-sizing: border-box;
+/* Site menu (shadcn-style): a full-screen panel under the header with large display-type links. */
+.docs-menu { position: fixed; top: 56px; inset-inline: 0; bottom: 0; z-index: 39; display: flex; flex-direction: column; gap: var(--ds-space-10);
+  padding: var(--ds-space-6) var(--ds-space-6) calc(var(--ds-space-12) + env(safe-area-inset-bottom, 0px)); box-sizing: border-box;
   overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
   background: color-mix(in srgb, var(--ds-bg) 94%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
   animation: docs-menu-in var(--ds-duration-fast) var(--ds-ease-enter); }
@@ -68,18 +69,23 @@ html.docs-menu-open { overflow: hidden; }
   font: inherit; font-size: var(--ds-text-md); font-weight: var(--ds-weight-medium); text-align: start; cursor: pointer; }
 .docs-menu__search:hover { color: var(--ds-text); }
 .docs-menu__search:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: -1px; box-shadow: var(--ds-ring); }
-@media (min-width: 769px) { .docs-menu { display: none; } }
+/* Wider screens: the groups flow into columns instead of one long list. */
+@media (min-width: 769px) {
+  .docs-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); align-content: start; gap: var(--ds-space-8) var(--ds-space-6);
+    padding-inline: max(var(--ds-space-6), calc((100% - 1200px) / 2)); }
+  .docs-menu__search { grid-column: 1 / -1; max-width: 480px; }
+  .docs-menu a { font-size: var(--ds-text-lg); min-height: 32px; }
+}
 @media (max-width: 768px) {
   .docs, .docs--wide { grid-template-columns: minmax(0, 1fr); }
   .docs > .docs-nav { display: none; }
   /* Solid on phones: the frosted 80% header let scrolled content (headings, demo buttons) ghost
      through as smudges and, near its edges where the blur mirrors, as nearly sharp text. */
   .docs-header { padding: 0 var(--ds-space-3); background: var(--ds-surface); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .docs-header__menu { display: inline-flex; }
   .docs-header__nav { display: none; }
   .docs-header .docs-header__theme { display: none; }
   .docs-header .docs-header__toggle { display: inline-grid; margin-inline-end: calc(-1 * var(--ds-space-1)); }
-  .docs-main { padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-12, 48px); max-width: none; }
+  .docs-main { padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-12); max-width: none; }
   .docs--wide .docs-main { padding: 0; }
 }
 .docs-page__tools { display: flex; align-items: center; gap: var(--ds-space-2); flex-shrink: 0; padding-top: var(--ds-space-6); }
@@ -106,9 +112,7 @@ html.docs-menu-open { overflow: hidden; }
   .docs-page__desc { grid-column: 1 / -1; }
 }
 .docs-page__md { margin: 0; padding: var(--ds-space-4); overflow: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);
-  background: var(--ds-bg-alt); font-family: var(--ds-font-mono, monospace); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
-.docs-header__dir { margin-inline-end: var(--ds-space-2); padding: var(--ds-space-1) var(--ds-space-2); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); background: transparent; color: var(--ds-text-secondary); font: inherit; font-size: var(--ds-text-sm, 13px); cursor: pointer; }
-.docs-header__dir[aria-pressed="true"] { background: var(--ds-primary-soft); color: var(--ds-primary); }
+  background: var(--ds-bg-alt); font-family: var(--ds-font-mono); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
 /* Up to tablet width (with the sidebar open the main column is narrowest around 800px) */
 @media (max-width: 1100px) {
   /* Doc tables (props, tokens…) scroll inside their own box instead of widening the page.
@@ -123,13 +127,13 @@ html.docs-menu-open { overflow: hidden; }
 @media (max-width: 360px) { .docs-main { padding-inline: var(--ds-space-3); } }
 /* Loading page: skeleton of the docs page shown while a page's code loads (PageLoading.tsx).
    Fades in after a short delay so fast navigations don't flash it. */
-.docs-loading { animation: docs-loading-in 200ms var(--ds-ease-enter, ease-out) 150ms both; }
+.docs-loading { animation: docs-loading-in 200ms var(--ds-ease-enter) 150ms both; }
 @keyframes docs-loading-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .docs-loading { animation-duration: 1ms; } }
 .docs-loading__tools { display: flex; gap: var(--ds-space-1); flex-shrink: 0; }
 .docs-loading__lines { margin-bottom: var(--ds-space-6); }
 .docs-loading__heading { margin-block: var(--ds-space-8) var(--ds-space-4); }
-.docs-loading--wide { display: grid; gap: var(--ds-space-3); max-width: 1280px; margin-inline: auto; padding: var(--ds-space-10, 40px) var(--ds-space-6) var(--ds-space-16); box-sizing: border-box; }
+.docs-loading--wide { display: grid; gap: var(--ds-space-3); max-width: 1280px; margin-inline: auto; padding: var(--ds-space-10) var(--ds-space-6) var(--ds-space-16); box-sizing: border-box; }
 .docs-loading__chips { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-block: var(--ds-space-4); }
 .docs-loading__frame { display: grid; gap: var(--ds-space-3); margin-bottom: var(--ds-space-8); }
 @media (max-width: 768px) { .docs-loading--wide { padding: var(--ds-space-6) var(--ds-space-4); } }

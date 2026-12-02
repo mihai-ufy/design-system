@@ -61,7 +61,7 @@ const CalendarIcon = () => <Icon name="calendar" size="sm" class="ds-datepicker_
 
 export function DatePicker(props: DatePickerProps) {
   const rest = omit(props, "value", "defaultValue", "onChange", "placeholder", "disabled", "min", "max", "locale", "weekStart", "formatOptions", "clearable", "native", "name", "class", "id", "aria-labelledby");
-  const [value, setValue] = useControllable<Date | null>(() => props.value, props.defaultValue ?? null, props.onChange);
+  const [value, setValue] = useControllable<Date | null>(() => props.value, props.defaultValue ?? null, (d) => props.onChange?.(d));
   const [open, setOpen] = createSignal(false);
   const text = () => value() ? value()!.toLocaleDateString(props.locale, props.formatOptions ?? { dateStyle: "long" }) : (props.placeholder ?? "Pick a date");
   const select = (d: Date) => { setValue(d); setOpen(false); };

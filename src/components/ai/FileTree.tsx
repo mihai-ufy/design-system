@@ -4,6 +4,7 @@ import { Icon } from "../../icons";
 import { Badge } from "../Badge";
 import { useControllable } from "../useControllable";
 import "./FileTree.css";
+import { isRtl } from "../overlayDir";
 
 export type FileChangeStatus = "added" | "modified" | "deleted";
 
@@ -24,19 +25,19 @@ export interface FileTreeProps {
   class?: string;
 }
 
-interface Node {
+interface FileNode {
   name: string;
   path: string;
   folder: boolean;
   status?: FileChangeStatus;
-  children: Node[];
+  children: FileNode[];
 }
 
-interface Row { node: Node; level: number; index: number; size: number }
+interface Row { node: FileNode; level: number; index: number; size: number }
 
 /** Build a nested, folders-first sorted tree from flat paths. */
-export function buildFileTree(files: FileChange[]): Node[] {
-  const root: Node = { name: "", path: "", folder: true, children: [] };
+export function buildFileTree(files: FileChange[]): FileNode[] {
+  const root: FileNode = { name: "", path: "", folder: true, children: [] };
   for (const f of files) {
     const parts = f.path.split("/").filter(Boolean);
     let cur = root;
@@ -51,7 +52,7 @@ export function buildFileTree(files: FileChange[]): Node[] {
       cur = next;
     });
   }
-  const sort = (n: Node) => {
+  const sort = (n: FileNode) => {
     n.children.sort((a, b) => Number(b.folder) - Number(a.folder) || a.name.localeCompare(b.name));
     n.children.forEach(sort);
   };
@@ -59,12 +60,12 @@ export function buildFileTree(files: FileChange[]): Node[] {
   return root.children;
 }
 
-function collectFolders(nodes: Node[], out: string[] = []) {
+function collectFolders(nodes: FileNode[], out: string[] = []) {
   for (const n of nodes) if (n.folder) { out.push(n.path); collectFolders(n.children, out); }
   return out;
 }
 
-function countFiles(n: Node): number {
+function countFiles(n: FileNode): number {
   return n.folder ? n.children.reduce((s, c) => s + countFiles(c), 0) : 1;
 }
 
@@ -83,7 +84,7 @@ export function FileTree(props: FileTreeProps): JSX.Element {
   const rows = createMemo<Row[]>(() => {
     const out: Row[] = [];
     const open = expanded();
-    const walk = (nodes: Node[], level: number) => {
+    const walk = (nodes: FileNode[], level: number) => {
       nodes.forEach((node, i) => {
         out.push({ node, level, index: i + 1, size: nodes.length });
         if (node.folder && open.includes(node.path)) walk(node.children, level + 1);
@@ -105,7 +106,7 @@ export function FileTree(props: FileTreeProps): JSX.Element {
       return want === has ? cur : want ? [...cur, path] : cur.filter((p) => p !== path);
     });
 
-  const select = (n: Node) => {
+  const select = (n: FileNode) => {
     setFocusPath(n.path);
     if (n.folder) toggle(n.path);
     else setSelected(n.path);
@@ -118,10 +119,10 @@ export function FileTree(props: FileTreeProps): JSX.Element {
     queueMicrotask(() => el.querySelector<HTMLElement>(`[data-path="${CSS.escape(path)}"]`)?.focus());
   };
 
-  const onKey = (e: KeyboardEvent, i: number) => {
+  const onKey = (e: KeyboardEvent & { currentTarget: HTMLElement }, i: number) => {
     const r = rows();
     const { node, level } = r[i];
-    const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
+    const rtl = isRtl(e.currentTarget);
     const key = (rtl && MIRRORED_KEY[e.key]) || e.key;
     switch (key) {
       case "ArrowDown": focusRow(r[Math.min(i + 1, r.length - 1)].node.path); break;
@@ -164,7 +165,7 @@ export function FileTree(props: FileTreeProps): JSX.Element {
               aria-selected={n().folder ? undefined : (selected() === n().path ? "true" : "false")}
               onClick={() => select(n())}
               onFocus={() => setFocusPath(n().path)}
-              onKeyDown={(e: KeyboardEvent) => onKey(e, i())}
+              onKeyDown={(e) => onKey(e, i())}
             >
               <Icon name="chevron-right" size="xs"
                 class={`ds-filetree__chev${open() ? " ds-filetree__chev--open" : ""}${n().folder ? "" : " ds-filetree__chev--hidden"}`} />

@@ -18,30 +18,28 @@ const contentProps: PropRow[] = [
   ["children", "JSX.Element", "-", "The marker text."],
 ];
 
-const Dot = () => <Icon name="clock" size="xs" />;
-
 export default function MarkerPage() {
   return (
     <PageShell title="Marker" section="AI Elements" description="Adds inline status updates, system notes and labeled dividers to a conversation timeline.">
       <Example align="stretch" layout="column" code={`<Marker variant="separator"><MarkerContent>Today</MarkerContent></Marker>
 <Marker>
-  <MarkerIcon><ClockIcon /></MarkerIcon>
+  <MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon>
   <MarkerContent>Conversation resumed</MarkerContent>
 </Marker>
 <Marker role="status">
-  <MarkerIcon><ClockIcon /></MarkerIcon>
+  <MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon>
   <MarkerContent shimmer>Searching the web</MarkerContent>
 </Marker>`}>
         <Marker variant="separator"><MarkerContent>Today</MarkerContent></Marker>
-        <Marker><MarkerIcon><Dot /></MarkerIcon><MarkerContent>Conversation resumed</MarkerContent></Marker>
-        <Marker role="status"><MarkerIcon><Dot /></MarkerIcon><MarkerContent shimmer>Searching the web</MarkerContent></Marker>
+        <Marker><MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon><MarkerContent>Conversation resumed</MarkerContent></Marker>
+        <Marker role="status"><MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon><MarkerContent shimmer>Searching the web</MarkerContent></Marker>
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Marker, MarkerIcon, MarkerContent } from "@mihai-ufy/design-system";
+        <Code code={`import { Icon, Marker, MarkerIcon, MarkerContent } from "@mihai-ufy/design-system";
 
 <Marker>
-  <MarkerIcon><ClockIcon /></MarkerIcon>
+  <MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon>
   <MarkerContent>Conversation resumed</MarkerContent>
 </Marker>`} />
       </Section>
@@ -56,23 +54,23 @@ export default function MarkerPage() {
 
       <Section title="Default and border" description="An inline note, optionally with a bottom rule.">
         <Example align="stretch" layout="column" code={`<Marker>
-  <MarkerIcon><ClockIcon /></MarkerIcon>
+  <MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon>
   <MarkerContent>Conversation resumed</MarkerContent>
 </Marker>
 <Marker variant="border">
   <MarkerContent>Model switched to Sonnet</MarkerContent>
 </Marker>`}>
-          <Marker><MarkerIcon><Dot /></MarkerIcon><MarkerContent>Conversation resumed</MarkerContent></Marker>
+          <Marker><MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon><MarkerContent>Conversation resumed</MarkerContent></Marker>
           <Marker variant="border"><MarkerContent>Model switched to Sonnet</MarkerContent></Marker>
         </Example>
       </Section>
 
       <Section title="Status" description={<>Use <code>role="status"</code> with <code>shimmer</code> for work in progress.</>}>
         <Example align="stretch" layout="column" code={`<Marker role="status">
-  <MarkerIcon><ClockIcon /></MarkerIcon>
+  <MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon>
   <MarkerContent shimmer>Searching the web</MarkerContent>
 </Marker>`}>
-          <Marker role="status"><MarkerIcon><Dot /></MarkerIcon><MarkerContent shimmer>Searching the web</MarkerContent></Marker>
+          <Marker role="status"><MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon><MarkerContent shimmer>Searching the web</MarkerContent></Marker>
         </Example>
       </Section>
 

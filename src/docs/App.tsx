@@ -19,7 +19,7 @@ export function App() {
   const NavLink = (props: { path: string; title: string }) => (
     <a href={href(props.path)} aria-current={path() === props.path ? "page" : undefined}>{props.title}</a>
   );
-  // One titled list of links, in the sidebar (`docs-nav`) or the mobile menu (`docs-menu`).
+  // one titled list of links, in the sidebar (`docs-nav`) or the site menu (`docs-menu`).
   const NavGroup = (props: { block: "docs-nav" | "docs-menu"; title: string; items: { path: string; title: string }[] }) => (
     <div class={`${props.block}__group`}>
       <h2 class={`${props.block}__title`}>{props.title}</h2>
@@ -32,14 +32,7 @@ export function App() {
   const persistTheme = () => {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
   };
-  const [rtl, setRtl] = createSignal(document.documentElement.dir === "rtl");
-  const toggleRtl = () => {
-    const next = !rtl();
-    document.documentElement.dir = next ? "rtl" : "ltr";
-    setRtl(next);
-    try { localStorage.setItem("ds-dir", next ? "rtl" : "ltr"); } catch {}
-  };
-  // Mobile menu: a full-screen panel under the header (shadcn-style) that the burger toggles.
+  // Site menu: a full-screen panel under the header (shadcn-style) that the "Menu" button toggles at every width.
   // The header stays usable; the page behind is inert and doesn't scroll.
   const [menuOpen, setMenuOpen] = createSignal(false);
   const [searchOpen, setSearchOpen] = createSignal(false);
@@ -51,6 +44,8 @@ export function App() {
     const link = menuPanel?.querySelector<HTMLElement>('[aria-current="page"]');
     if (!link || !menuPanel) return;
     const offset = link.getBoundingClientRect().top - menuPanel.getBoundingClientRect().top;
+    // Only scroll when the current page is out of view (wide screens often show it in the first fold).
+    if (offset >= 0 && offset + link.offsetHeight <= menuPanel.clientHeight) return;
     menuPanel.scrollTop += offset - (menuPanel.clientHeight - link.offsetHeight) / 2;
   };
   const setMenu = (open: boolean) => {
@@ -64,8 +59,6 @@ export function App() {
     setMenu(false);
     menuButton?.focus();
   });
-  // Growing past the phone breakpoint hides the burger: don't leave the page locked behind it.
-  window.matchMedia("(max-width: 768px)").addEventListener("change", (e) => { if (!e.matches) setMenu(false); });
   const openSearch = () => { setMenu(false); setSearchOpen(true); };
   // The header and mobile menus both start with Home, then the top-bar pages.
   const menuItems = [{ path: "/", title: "Home" }, ...TOP_NAV];
@@ -76,19 +69,18 @@ export function App() {
   ];
   return (
     <IconProvider set={iconSet()}>
-    <div class={wide() ? "docs docs--wide" : "docs"}>
+    <div class={["docs", wide() && "docs--wide"]}>
       <header class="docs-header">
-        <button type="button" class="docs-header__menu" ref={menuButton} aria-label={menuOpen() ? "Close menu" : "Open menu"}
+        <button type="button" class="docs-header__menu" ref={menuButton}
           aria-expanded={menuOpen() ? "true" : "false"} aria-controls="docs-menu" onClick={() => setMenu(!menuOpen())}>
           <span class="docs-header__burger" aria-hidden="true"><span /><span /></span>
+          <span class="docs-header__brand">Menu</span>
         </button>
-        <span class="docs-header__brand">Menu</span>
         <nav class="docs-header__nav" aria-label="Primary">
           <For each={menuItems}>
             {(item) => <NavLink path={item.path} title={item.title} />}
           </For>
         </nav>
-        <button type="button" class="docs-header__dir" aria-pressed={rtl() ? "true" : "false"} aria-label="Toggle right-to-left layout" onClick={toggleRtl}>{rtl() ? "RTL" : "LTR"}</button>
         <ThemeSwitcher class="docs-header__theme" onChange={persistTheme} />
         <ThemeToggle class="docs-header__toggle" onChange={persistTheme} />
       </header>

@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 // Kobalte HoverCard calls createEventListener inside an effect (rejected by Solid 2 diagnostics); see ContextCard.test.tsx.
 vi.mock("@solid-primitives/event-listener", async (orig) => ({ ...(await orig<any>()), createEventListener: () => {} }));
 import { mount, settle } from "./helpers";
+import { DirectionProvider } from "../src/components/Direction";
 import { InlineCitation, InlineCitationText, InlineCitationCard, InlineCitationSource } from "../src/components/ai/InlineCitation";
 
 const sources = [
@@ -49,6 +50,14 @@ describe("InlineCitation", () => {
     expect(card.textContent).toContain("1/2");
     await user.click(card.querySelector<HTMLElement>("[aria-label='Previous source']")!); await settle();
     expect(card.textContent).toContain("2/2");
+  });
+  it("the portaled card follows a DirectionProvider's rtl", async () => {
+    const { container } = mount(() => (
+      <DirectionProvider direction="rtl"><InlineCitationCard sources={sources} openDelay={0} /></DirectionProvider>
+    ));
+    container.querySelector("a")!.focus();
+    await new Promise((r) => setTimeout(r, 50)); await settle();
+    expect(document.querySelector(".ds-icite__card")!.getAttribute("dir")).toBe("rtl");
   });
   it("source block renders optional parts only when given", () => {
     const { container } = mount(() => <InlineCitationSource title="T" url="https://x.y" />);

@@ -8,7 +8,7 @@
 .ds-progress__track { position: relative; flex: 1; height: var(--ds-progress-h); overflow: hidden;
   border-radius: var(--ds-radius-full); background: var(--ds-border); }
 .ds-progress__bar { height: 100%; border-radius: inherit; background: var(--ds-progress-color);
-  transition: width var(--ds-duration-base, 200ms) var(--ds-ease-standard, ease); }
+  transition: width var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-progress__track--indeterminate .ds-progress__bar { position: absolute; width: 40%; animation: ds-progress-slide 1.4s ease-in-out infinite; }
 .ds-progress__value { min-width: 3ch; text-align: end; font-size: var(--ds-text-sm); color: var(--ds-text-muted); font-variant-numeric: tabular-nums; }
 @keyframes ds-progress-slide { from { inset-inline-start: -40%; } to { inset-inline-start: 100%; } }

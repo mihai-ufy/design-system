@@ -10,6 +10,17 @@ describe("Suggestion", () => {
     await user.click([...container.querySelectorAll("button")][1]);
     expect(onSelect).toHaveBeenCalledWith("Two");
   });
+  it("calls a bound [handler, data] onKeyDown and still navigates", async () => {
+    const onKeyDown = vi.fn();
+    const { container, user } = mount(() => (
+      <Suggestions onKeyDown={[onKeyDown, "x"]}><Suggestion suggestion="A" /><Suggestion suggestion="B" /></Suggestions>
+    ));
+    const b = [...container.querySelectorAll<HTMLButtonElement>("button")];
+    b[0].focus();
+    await user.keyboard("{ArrowRight}");
+    expect(onKeyDown).toHaveBeenCalledWith("x", expect.any(KeyboardEvent));
+    expect(document.activeElement).toBe(b[1]);
+  });
   it("uses children as label instead of suggestion text", () => {
     const { container } = mount(() => <Suggestion suggestion="raw">Pretty</Suggestion>);
     expect(container.querySelector("button")!.textContent).toBe("Pretty");
