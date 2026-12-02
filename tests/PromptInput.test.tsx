@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount } from "./helpers";
-import { PromptInput } from "../src/components/ai/PromptInput";
+import { PromptInput, type PromptInputAttachment } from "../src/components/ai/PromptInput";
 
 const ta = (c: HTMLElement) => c.querySelector<HTMLTextAreaElement>("textarea")!;
 const send = (c: HTMLElement) => c.querySelector<HTMLButtonElement>("button[type=submit]")!;
@@ -224,6 +224,40 @@ describe("PromptInput", () => {
       setV("much more");
       await settle();
       expect(ta(container).style.height).toBe("200px");
+    });
+  });
+
+  describe("files", () => {
+    const att = (name: string, size = 10): PromptInputAttachment => ({ id: name, name, size, type: "text/plain", file: file(name, size) });
+    const chips = (c: HTMLElement) => [...c.querySelectorAll(".ds-pi__file-name")].map((e) => e.textContent);
+
+    it("defaultFiles seeds the attachments; onFilesChange reports attach and remove", async () => {
+      const onFilesChange = vi.fn();
+      const { container, user, settle } = mount(() => <PromptInput defaultFiles={[att("a.txt")]} onFilesChange={onFilesChange} />);
+      expect(chips(container)).toEqual(["a.txt"]);
+      expect(send(container).disabled).toBe(false);
+      await user.upload(container.querySelector("input[type=file]")!, [file("b.txt")]);
+      await settle();
+      expect(chips(container)).toEqual(["a.txt", "b.txt"]);
+      expect(onFilesChange.mock.lastCall![0].map((a: PromptInputAttachment) => a.name)).toEqual(["a.txt", "b.txt"]);
+      await user.click(container.querySelector("[aria-label='Remove a.txt']")!);
+      await settle();
+      expect(chips(container)).toEqual(["b.txt"]);
+      expect(onFilesChange.mock.lastCall![0].map((a: PromptInputAttachment) => a.name)).toEqual(["b.txt"]);
+    });
+
+    it("files is controlled: files added from outside (a page-wide drop) show up and are sent, then cleared", async () => {
+      const [fs, setFs] = createSignal<PromptInputAttachment[]>([]);
+      const onSubmit = vi.fn();
+      const { container, user, settle } = mount(() => <PromptInput files={fs()} onFilesChange={setFs} onSubmit={onSubmit} />);
+      setFs([att("dropped.png")]);
+      await settle();
+      expect(chips(container)).toEqual(["dropped.png"]);
+      await user.click(send(container));
+      await settle();
+      expect(onSubmit).toHaveBeenCalledWith({ text: "", attachments: [att("dropped.png")] });
+      expect(fs()).toEqual([]);
+      expect(chips(container)).toEqual([]);
     });
   });
 });

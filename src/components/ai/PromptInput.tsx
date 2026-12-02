@@ -28,6 +28,12 @@ export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElemen
   defaultValue?: string;
   /** Called with the new text on every edit, and with "" when a send succeeds. */
   onValueChange?: (value: string) => void;
+  /** The attachments (controlled). Pair with onFilesChange; also the way to add files from outside, e.g. a page-wide drop. */
+  files?: PromptInputAttachment[];
+  /** Initial attachments when uncontrolled. */
+  defaultFiles?: PromptInputAttachment[];
+  /** Called with the new list when the user attaches or removes files, and with [] when a send succeeds. */
+  onFilesChange?: (files: PromptInputAttachment[]) => void;
   /**
    * Called with the trimmed text and attachments when the user sends. May return a Promise: while it is pending the
    * field is busy (read-only, no second send); the draft is cleared once it resolves and kept if it rejects.
@@ -61,9 +67,9 @@ const STATUS_TEXT: Record<PromptInputStatus, string> = { ready: "", submitted: "
 
 /** Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. */
 export function PromptInput(props: PromptInputProps) {
-  const rest = omit(props, "value", "defaultValue", "onValueChange", "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "accept", "tools", "class", "aria-label");
+  const rest = omit(props, "value", "defaultValue", "onValueChange", "files", "defaultFiles", "onFilesChange", "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "accept", "tools", "class", "aria-label");
   const [text, setText] = useControllable(() => props.value, props.defaultValue ?? "", (v) => props.onValueChange?.(v));
-  const [files, setFiles] = createSignal<PromptInputAttachment[]>([]);
+  const [files, setFiles] = useControllable(() => props.files, props.defaultFiles ?? [], (v) => props.onFilesChange?.(v));
   const [dragging, setDragging] = createSignal(false);
   const [pending, setPending] = createSignal(false);
   let ta!: HTMLTextAreaElement;
@@ -83,7 +89,7 @@ export function PromptInput(props: PromptInputProps) {
   const addFiles = (list: FileList | File[] | null | undefined) => {
     if (!list || props.disabled || pending()) return;
     const incoming = Array.from(list).map((f) => ({ id: `pi-${++uid}`, name: f.name, size: f.size, type: f.type, file: f }));
-    setFiles((cur) => [...cur, ...incoming].slice(0, maxFiles()));
+    setFiles([...files(), ...incoming].slice(0, maxFiles()));
   };
 
   const submit = async () => {
@@ -123,7 +129,7 @@ export function PromptInput(props: PromptInputProps) {
               <span class="ds-pi__file-name" title={f.name}>{f.name}</span>
               <span class="ds-pi__file-size">{formatSize(f.size)}</span>
               <button type="button" class="ds-pi__file-remove" aria-label={`Remove ${f.name}`} disabled={pending()}
-                onClick={() => setFiles((cur) => cur.filter((x) => x.id !== f.id))}><Icon name="x" size="xs" /></button>
+                onClick={() => setFiles(files().filter((x) => x.id !== f.id))}><Icon name="x" size="xs" /></button>
             </li>
           )}</For>
         </ul>
@@ -140,7 +146,7 @@ export function PromptInput(props: PromptInputProps) {
         onInput={(e) => setText(e.currentTarget.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy()) void submit(); }
-          else if (e.key === "Backspace" && !pending() && text() === "" && files().length) setFiles((cur) => cur.slice(0, -1));
+          else if (e.key === "Backspace" && !pending() && text() === "" && files().length) setFiles(files().slice(0, -1));
         }}
         onPaste={(e) => {
           const pasted = Array.from(e.clipboardData?.files ?? []);
