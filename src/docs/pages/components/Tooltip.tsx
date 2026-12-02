@@ -10,7 +10,7 @@ const props: PropRow[] = [
   ["placement", '"top" | "bottom" | "left" | "right"', '"top"', "Preferred side; flips if there is no room."],
   ["openDelay", "number", "300", "Milliseconds before opening on hover."],
   ["closeDelay", "number", "0", "Milliseconds before closing."],
-  ["inverted", "boolean", "false", "Dark style on a light surface, light on dark."],
+  ["inverted", "boolean", "false", "Surface colours with a border instead of the default contrasting fill."],
   ["disabled", "boolean", "false", "Prevents the tooltip from opening."],
   ["open", "boolean", "-", "Open state (controlled)."],
   ["defaultOpen", "boolean", "false", "Initial open state when uncontrolled."],
@@ -45,7 +45,7 @@ export default function TooltipPage() {
         </Example>
       </Section>
 
-      <Section title="Inverted" description="Dark on a light surface, light on dark.">
+      <Section title="Inverted" description="By default a tooltip contrasts with the page: dark on a light theme, light on a dark one. Inverted uses the surface colours with a border instead.">
         <Example minHeight={160} code={`<Tooltip inverted content="Inverted tooltip"><Button variant="secondary">Hover me</Button></Tooltip>`}>
           <Tooltip inverted content="Inverted tooltip"><Button variant="secondary">Hover me</Button></Tooltip>
         </Example>

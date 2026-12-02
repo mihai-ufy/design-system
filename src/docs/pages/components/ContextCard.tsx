@@ -39,6 +39,7 @@ export default function ContextCardPage() {
       <Section title="Accessibility">
         <ul>
           <li>Opens on keyboard focus as well as hover, and closes on Escape.</li>
+          <li>While it is open, Tab from the trigger moves to the links in the card, then on to the rest of the page.</li>
           <li>Content is supplementary: the trigger link must work on its own.</li>
           <li>Not available on touch; the link navigates instead.</li>
         </ul>

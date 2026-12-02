@@ -1,9 +1,8 @@
-import { Popover as KPopover } from "@kobalte/core/popover";
-import { createSignal, onCleanup } from "solid-js";
+import type { Placement } from "@floating-ui/dom";
 import type { JSX } from "@solidjs/web";
 import "./Popover.css";
 import "./ContextCard.css";
-import { RtlLocale } from "./rtlLocale";
+import { createHoverOverlay } from "./hoverOverlay";
 import { resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export interface ContextCardProps {
@@ -20,38 +19,29 @@ export interface ContextCardProps {
 
 /**
  * Hover/focus preview card. Supplementary only; never put essential actions inside.
- * Built on Kobalte's Popover (anchored, non-modal) with its own hover/focus timers: Kobalte's HoverCard creates
- * listeners inside an effect callback, which Solid 2 rejects (PRIMITIVE_IN_EFFECT_CALLBACK) and halts the page.
+ * Built on the in-house hover overlay (src/components/hoverOverlay.tsx), like InlineCitationCard: Escape or a press
+ * outside close it, the pointer can move onto the card, and Tab from the trigger reaches links inside it.
  */
 export function ContextCard(props: ContextCardProps) {
   const dir = useOverlayDir();
-  const [open, setOpen] = createSignal(false);
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const clear = () => { clearTimeout(timer); timer = undefined; };
-  const schedule = (next: boolean) => {
-    clear();
-    const delay = next ? props.openDelay ?? 300 : props.closeDelay ?? 200;
-    if (open() === next) return;
-    timer = setTimeout(() => setOpen(next), delay);
-  };
-  const close = () => { clear(); setOpen(false); };
-  onCleanup(clear);
+  const overlay = createHoverOverlay({
+    kind: "card",
+    openDelay: () => props.openDelay ?? 300,
+    closeDelay: () => props.closeDelay ?? 200,
+  });
   return (
-    <RtlLocale><KPopover open={open()} onOpenChange={(o) => { if (!o) close(); }} modal={false}
-      placement={resolvePlacement(props.placement ?? "bottom-start", dir()) as never} gutter={6}>
-      <KPopover.Anchor as="a" class="ds-contextcard__trigger" href={props.href}
-        onPointerEnter={(e: PointerEvent) => { if (e.pointerType !== "touch") schedule(true); }}
-        onPointerLeave={() => schedule(false)}
-        onFocus={() => schedule(true)}
-        onBlur={() => schedule(false)}
-        onKeyDown={(e: KeyboardEvent) => { if (e.key === "Escape" && open()) { e.preventDefault(); close(); } }}
-      >{props.children}</KPopover.Anchor>
-      <KPopover.Portal>
-        <KPopover.Content class="ds-popover ds-contextcard" dir={dir()}
-          onOpenAutoFocus={(e: Event) => e.preventDefault()} onCloseAutoFocus={(e: Event) => e.preventDefault()}
-          onPointerEnter={() => schedule(true)} onPointerLeave={() => schedule(false)}
-        >{props.content}</KPopover.Content>
-      </KPopover.Portal>
-    </KPopover></RtlLocale>
+    <>
+      <a {...overlay.triggerProps} {...overlay.dataset()} class="ds-contextcard__trigger" href={props.href}>
+        {props.children}
+      </a>
+      <overlay.Content
+        class="ds-popover ds-contextcard"
+        placement={resolvePlacement(props.placement ?? "bottom-start", dir()) as Placement}
+        gutter={6}
+        dir={dir()}
+      >
+        {props.content}
+      </overlay.Content>
+    </>
   );
 }

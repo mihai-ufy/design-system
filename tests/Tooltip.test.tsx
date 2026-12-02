@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, painted, settle } from "./helpers";
+import { mount, painted, settle, useStyles } from "./helpers";
 import { Tooltip } from "../src/components/Tooltip";
 import { Modal } from "../src/components/Modal";
 
@@ -50,6 +50,15 @@ describe("Tooltip", () => {
     mount(() => <Tooltip content="Tip" defaultOpen inverted><button>B</button></Tooltip>);
     await settle();
     expect(tip()!.className).toContain("ds-tooltip--inverted");
+  });
+  it("inverted looks different from the default", async () => {
+    useStyles("src/components/Tooltip.css");
+    mount(() => <><Tooltip content="A" defaultOpen><button>A</button></Tooltip><Tooltip content="B" defaultOpen inverted><button>B</button></Tooltip></>);
+    await settle();
+    const [plain, inverted] = [...document.querySelectorAll<HTMLElement>('[role="tooltip"]')].map((el) => getComputedStyle(el));
+    expect(inverted.backgroundColor).not.toBe("");
+    expect(inverted.backgroundColor).not.toBe(plain.backgroundColor);
+    expect(inverted.color).not.toBe(plain.color);
   });
   it("non-inverted by default", async () => {
     mount(() => <Tooltip content="Tip" defaultOpen><button>B</button></Tooltip>);
