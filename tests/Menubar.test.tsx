@@ -116,6 +116,8 @@ describe("Menubar", () => {
     const { container, user } = mount(() => <Demo />);
     await user.click(container.querySelector(".ds-menubar__trigger")!);
     await settle();
+    // Kobalte moves focus into the opened menu on a deferred timer; focusing the sub trigger before that loses focus to it.
+    await vi.waitFor(() => expect(q("[role=menu]")!.contains(document.activeElement)).toBe(true));
     const sub = q(".ds-menubar__sub-trigger")!;
     expect(sub.getAttribute("aria-haspopup")).toBe("true");
     sub.focus();
