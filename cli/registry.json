@@ -1037,7 +1037,7 @@
         {
           "name": "items",
           "type": "{value,label,content?,disabled?}[]",
-          "description": "Tabs.",
+          "description": "Tabs. Without any content the component renders only the tab strip (no panels).",
           "required": true
         },
         {
@@ -1064,6 +1064,11 @@
           "name": "onChange",
           "type": "(value: string) => void",
           "description": "Change handler."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
         }
       ],
       "import": "Tabs"
