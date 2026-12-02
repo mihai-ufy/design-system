@@ -1,15 +1,16 @@
 import { omit, createSignal, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "./Button";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { angry, frown, laugh, meh, smile } from "../icons/glyphs";
 import "./Feedback.css";
 
 const RATINGS = [
-  ["Very unhappy", "angry"],
-  ["Unhappy", "frown"],
-  ["Neutral", "meh"],
-  ["Happy", "smile"],
-  ["Very happy", "laugh"],
+  ["Very unhappy", "angry", angry],
+  ["Unhappy", "frown", frown],
+  ["Neutral", "meh", meh],
+  ["Happy", "smile", smile],
+  ["Very happy", "laugh", laugh],
 ] as const;
 
 export interface FeedbackProps extends Omit<JSX.HTMLAttributes<HTMLFormElement>, "onSubmit"> {
@@ -57,7 +58,7 @@ export function Feedback(props: FeedbackProps) {
                 class={["ds-feedback__rating", rating() === i() + 1 && "ds-feedback__rating--on"]}
                 onClick={() => setRating(i() + 1)}
               >
-                <Icon name={r[1]} />
+                <Icon name={r[1]} fallback={r[2]} />
               </button>
             )}
           </For>

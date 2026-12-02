@@ -1,7 +1,8 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { brain, chevronDown } from "../../icons/glyphs";
 import { Spinner } from "../Spinner";
 import { useControllable } from "../useControllable";
 import "./Reasoning.css";
@@ -57,12 +58,12 @@ export function Reasoning(props: ReasoningProps) {
     <Collapsible class={["ds-reasoning", props.class]} open={open()} onOpenChange={set}>
       <Collapsible.Trigger class="ds-reasoning__trigger">
         <span class="ds-reasoning__lead">
-          <Show when={props.streaming} fallback={<Icon name="brain" size="sm" />}>
+          <Show when={props.streaming} fallback={<Icon name="brain" fallback={brain} size="sm" />}>
             <Spinner size="sm" label="Thinking" />
           </Show>
         </span>
         <span class={["ds-reasoning__label", props.streaming && "ds-reasoning__label--shimmer"]}>{label()}</span>
-        <Icon name="chevron-down" size="sm" class="ds-reasoning__icon" />
+        <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-reasoning__icon" />
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-reasoning__content">
         <div class="ds-reasoning__body">{props.children}</div>

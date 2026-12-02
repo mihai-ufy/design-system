@@ -1,7 +1,8 @@
 import "./NavigationMenu.css";
 import { For, Show, createSignal, createUniqueId, onCleanup, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { chevronDown } from "../icons/glyphs";
 import { isRtl } from "./overlayDir";
 
 export interface NavigationMenuItem {
@@ -94,7 +95,7 @@ export function NavigationMenu(props: NavigationMenuProps) {
                   onClick={() => setOpen(isOpen() ? null : item.value)}
                 >
                   {item.label}
-                  <Icon name="chevron-down" size="sm" class="ds-navigation-menu__chevron" />
+                  <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-navigation-menu__chevron" />
                 </button>
                 <div
                   id={`${uid}-${item.value}`}

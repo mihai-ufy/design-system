@@ -2,7 +2,9 @@ import { createSignal, omit, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { syncThemeColor } from "../theme/theme";
 import "./ThemeSwitcher.css";
-import { Icon, type IconName } from "../icons";
+import { Icon } from "../icons/Icon";
+import type { IconName } from "../icons/types";
+import { monitor, moon, sun } from "../icons/glyphs";
 import { isRtl } from "./overlayDir";
 
 export type Theme = "light" | "system" | "dark";
@@ -13,10 +15,10 @@ export interface ThemeSwitcherProps extends Omit<JSX.HTMLAttributes<HTMLDivEleme
   onChange?: (theme: Theme) => void;
 }
 
-const OPTIONS: { value: Theme; label: string; icon: IconName }[] = [
-  { value: "light", label: "Light", icon: "sun" },
-  { value: "system", label: "System", icon: "monitor" },
-  { value: "dark", label: "Dark", icon: "moon" },
+const OPTIONS: { value: Theme; label: string; icon: IconName; glyph: string }[] = [
+  { value: "light", label: "Light", icon: "sun", glyph: sun },
+  { value: "system", label: "System", icon: "monitor", glyph: monitor },
+  { value: "dark", label: "Dark", icon: "moon", glyph: moon },
 ];
 
 /**
@@ -78,7 +80,7 @@ export function ThemeSwitcher(props: ThemeSwitcherProps) {
       {OPTIONS.map((o) => (
         <button type="button" role="radio" data-value={o.value} aria-checked={value() === o.value ? "true" : "false"} aria-label={o.label} title={o.label}
           tabindex={value() === o.value ? 0 : -1} class="ds-theme__option" onClick={() => select(o.value)}>
-          <Icon name={o.icon} size="sm" />
+          <Icon name={o.icon} fallback={o.glyph} size="sm" />
         </button>
       ))}
     </div>
@@ -104,7 +106,7 @@ export function ThemeToggle(props: ThemeToggleProps) {
     <button {...rest} type="button" class={["ds-theme-toggle", props.class]} aria-label={props["aria-label"] ?? label()} title={props.title ?? label()}
       onClick={() => select(isDark() ? "light" : "dark")}>
       {/* Shows the theme a tap switches to. */}
-      <Icon name={isDark() ? "sun" : "moon"} size={18} class="ds-theme-toggle__icon" />
+      <Icon name={isDark() ? "sun" : "moon"} fallback={isDark() ? sun : moon} size={18} class="ds-theme-toggle__icon" />
     </button>
   );
 }

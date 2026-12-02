@@ -1,6 +1,7 @@
 import { Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { file as fileGlyph, x } from "../../icons/glyphs";
 import "./Attachment.css";
 
 export interface AttachmentProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onClick"> {
@@ -36,7 +37,7 @@ export function Attachment(props: AttachmentProps) {
       class={["ds-attachment", `ds-attachment--${variant()}`, props.class]}
     >
       <span class="ds-attachment__preview" aria-hidden="true">
-        <Show when={image()} fallback={<Icon name="file" size="sm" />}>
+        <Show when={image()} fallback={<Icon name="file" fallback={fileGlyph} size="sm" />}>
           <img class="ds-attachment__img" src={props.url} alt="" />
         </Show>
       </span>
@@ -54,7 +55,7 @@ export function Attachment(props: AttachmentProps) {
           aria-label={props.removeLabel ?? `Remove ${props.name}`}
           onClick={() => props.onRemove?.()}
         >
-          <Icon name="x" size="xs" class="ds-attachment__remove-icon" />
+          <Icon name="x" fallback={x} size="xs" class="ds-attachment__remove-icon" />
         </button>
       </Show>
     </div>

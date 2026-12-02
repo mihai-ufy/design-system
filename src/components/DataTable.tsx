@@ -1,6 +1,7 @@
 import { createMemo, createRenderEffect, createSignal, For, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { arrowDown, arrowUp, chevronsUpDown } from "../icons/glyphs";
 import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "./Table";
 import { Pagination } from "./Pagination";
 import { TablePagination } from "./TablePagination";
@@ -51,6 +52,8 @@ export interface DataTableProps<T> extends Omit<JSX.HTMLAttributes<HTMLDivElemen
   "aria-label"?: string;
   emptyMessage?: JSX.Element;
 }
+
+const SORT_GLYPHS = { "arrow-up": arrowUp, "arrow-down": arrowDown, "chevrons-up-down": chevronsUpDown };
 
 export function DataTable<T extends Record<string, any>>(props: DataTableProps<T>) {
   const rest = omit(props, "columns", "data", "getRowId", "selectable", "selected", "defaultSelected", "onSelectionChange",
@@ -106,6 +109,10 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
     const s = sort();
     setSort(!s || s.id !== id ? { id, direction: "asc" } : s.direction === "asc" ? { id, direction: "desc" } : null);
   };
+  const sortIcon = (c: DataTableColumn<T>) => {
+    const s = sort();
+    return s?.id === c.id ? (s.direction === "asc" ? "arrow-up" : "arrow-down") : "chevrons-up-down";
+  };
   const ariaSort = (c: DataTableColumn<T>) => {
     const s = sort();
     return c.sortable ? (s?.id === c.id ? (s.direction === "asc" ? "ascending" : "descending") : "none") : undefined;
@@ -145,7 +152,7 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
                 {c.sortable ? (
                   <button type="button" class="ds-datatable__sort" onClick={() => toggleSort(c.id)}>
                     {c.header}
-                    <span class="ds-datatable__sort-icon" aria-hidden="true"><Icon name={sort()?.id === c.id ? (sort()!.direction === "asc" ? "arrow-up" : "arrow-down") : "chevrons-up-down"} size="xs" /></span>
+                    <span class="ds-datatable__sort-icon" aria-hidden="true"><Icon name={sortIcon(c)} fallback={SORT_GLYPHS[sortIcon(c)]} size="xs" /></span>
                   </button>
                 ) : c.header}
               </TableHeaderCell>

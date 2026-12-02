@@ -2,7 +2,8 @@ import { DropdownMenu } from "@kobalte/core/dropdown-menu";
 import { For, Show } from "solid-js";
 import { useControllable } from "../useControllable";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { check, chevronDown } from "../../icons/glyphs";
 import { Badge } from "../Badge";
 import { RtlLocale, useOverlayDir } from "../overlayDir";
 import { keepMenuAutoFocus } from "../menuFocus";
@@ -68,7 +69,7 @@ export function ModelSelector(props: ModelSelectorProps) {
       <DropdownMenu.Trigger class="ds-model-selector__trigger" disabled={props.disabled} aria-label={props["aria-label"] ?? "Select model"}>
         <span class="ds-model-selector__provider-dot" aria-hidden="true">{current()?.provider[0]}</span>
         <span class="ds-model-selector__name">{current()?.name ?? "Select model"}</span>
-        <Icon name="chevron-down" size="xs" class="ds-model-selector__chevron" />
+        <Icon name="chevron-down" fallback={chevronDown} size="xs" class="ds-model-selector__chevron" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content class="ds-model-selector__content" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus}>
@@ -86,7 +87,7 @@ export function ModelSelector(props: ModelSelectorProps) {
                       <Show when={m.description}><span class="ds-model-selector__desc">{m.description}</span></Show>
                     </span>
                     <Show when={m.context}><span class="ds-model-selector__meta">{m.context}</span></Show>
-                    <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Icon name="check" size="xs" /></DropdownMenu.ItemIndicator>
+                    <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Icon name="check" fallback={check} size="xs" /></DropdownMenu.ItemIndicator>
                   </DropdownMenu.RadioItem>
                 )}</For>
               </DropdownMenu.Group>
@@ -110,7 +111,7 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
         aria-label={props["aria-label"] ?? "Reasoning effort"}>
         <span class="ds-model-selector__label">Effort</span>
         <span class="ds-model-selector__name">{cap(value())}</span>
-        <Icon name="chevron-down" size="xs" class="ds-model-selector__chevron" />
+        <Icon name="chevron-down" fallback={chevronDown} size="xs" class="ds-model-selector__chevron" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content class="ds-model-selector__content ds-model-selector__content--narrow" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus}>
@@ -121,7 +122,7 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
                   <span class="ds-model-selector__title">{cap(e)}</span>
                   <span class="ds-model-selector__desc">{EFFORT_HINT[e]}</span>
                 </span>
-                <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Icon name="check" size="xs" /></DropdownMenu.ItemIndicator>
+                <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Icon name="check" fallback={check} size="xs" /></DropdownMenu.ItemIndicator>
               </DropdownMenu.RadioItem>
             )}</For>
           </DropdownMenu.RadioGroup>

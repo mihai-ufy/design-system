@@ -1,7 +1,8 @@
 import { HoverCard } from "@kobalte/core/hover-card";
 import { createSignal, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { chevronLeft, chevronRight } from "../../icons/glyphs";
 import { Badge } from "../Badge";
 import { useOverlayDir } from "../overlayDir";
 import "./InlineCitation.css";
@@ -65,9 +66,9 @@ export function InlineCitationCard(props: InlineCitationCardProps) {
             <>
               <Show when={count() > 1}>
                 <div class="ds-icite__nav">
-                  <button type="button" class="ds-icite__arrow" aria-label="Previous source" onClick={() => step(-1)}><Icon name="chevron-left" size="sm" class="ds-icon--mirror-rtl" /></button>
+                  <button type="button" class="ds-icite__arrow" aria-label="Previous source" onClick={() => step(-1)}><Icon name="chevron-left" fallback={chevronLeft} size="sm" class="ds-icon--mirror-rtl" /></button>
                   <span class="ds-icite__count" aria-live="polite">{index() + 1}/{count()}</span>
-                  <button type="button" class="ds-icite__arrow" aria-label="Next source" onClick={() => step(1)}><Icon name="chevron-right" size="sm" class="ds-icon--mirror-rtl" /></button>
+                  <button type="button" class="ds-icite__arrow" aria-label="Next source" onClick={() => step(1)}><Icon name="chevron-right" fallback={chevronRight} size="sm" class="ds-icon--mirror-rtl" /></button>
                 </div>
               </Show>
               <Show when={current()}>

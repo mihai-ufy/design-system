@@ -3,7 +3,8 @@ import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Menu.css";
 import "./Menubar.css";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { check, chevronRight } from "../icons/glyphs";
 import { RtlLocale, useOverlayDir } from "./overlayDir";
 
 export interface MenubarProps {
@@ -81,7 +82,7 @@ export function MenubarCheckboxItem(props: MenubarCheckboxItemProps) {
   return (
     <KMenubar.CheckboxItem {...rest} class={["ds-menu__item ds-menubar__check-item", props.class]}>
       <span class="ds-menubar__indicator">
-        <KMenubar.ItemIndicator><Icon name="check" size="xs" /></KMenubar.ItemIndicator>
+        <KMenubar.ItemIndicator><Icon name="check" fallback={check} size="xs" /></KMenubar.ItemIndicator>
       </span>
       {props.children}
     </KMenubar.CheckboxItem>
@@ -139,7 +140,7 @@ export function MenubarSubTrigger(props: ClassChildren & { inset?: boolean }) {
   return (
     <KMenubar.SubTrigger {...rest} class={["ds-menu__item ds-menubar__sub-trigger", props.inset && "ds-menubar__item--inset", props.class]}>
       <span class="ds-menu__label">{props.children}</span>
-      <Icon name="chevron-right" size="xs" class="ds-menubar__chevron" />
+      <Icon name="chevron-right" fallback={chevronRight} size="xs" class="ds-menubar__chevron" />
     </KMenubar.SubTrigger>
   );
 }
