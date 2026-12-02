@@ -32,13 +32,6 @@ export function App() {
   const persistTheme = () => {
     try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
   };
-  const [rtl, setRtl] = createSignal(document.documentElement.dir === "rtl");
-  const toggleRtl = () => {
-    const next = !rtl();
-    document.documentElement.dir = next ? "rtl" : "ltr";
-    setRtl(next);
-    try { localStorage.setItem("ds-dir", next ? "rtl" : "ltr"); } catch {}
-  };
   // Site menu: a full-screen panel under the header (shadcn-style) that the "Menu" button toggles at every width.
   // The header stays usable; the page behind is inert and doesn't scroll.
   const [menuOpen, setMenuOpen] = createSignal(false);
@@ -88,7 +81,6 @@ export function App() {
             {(item) => <NavLink path={item.path} title={item.title} />}
           </For>
         </nav>
-        <button type="button" class="docs-header__dir" aria-pressed={rtl() ? "true" : "false"} aria-label="Toggle right-to-left layout" onClick={toggleRtl}>{rtl() ? "RTL" : "LTR"}</button>
         <ThemeSwitcher class="docs-header__theme" onChange={persistTheme} />
         <ThemeToggle class="docs-header__toggle" onChange={persistTheme} />
       </header>
