@@ -90,8 +90,8 @@ describe("Modal", () => {
   });
   it("moves focus into dialog on open", async () => {
     const { user } = mount(() => <Modal trigger={<button>Open</button>} title="x"><button>Inner</button></Modal>);
-    await user.click(document.querySelector("button")!); await settle(); await new Promise((r) => setTimeout(r, 50));
-    expect(dlg()!.contains(document.activeElement)).toBe(true);
+    await user.click(document.querySelector("button")!); await settle();
+    await vi.waitFor(() => expect(dlg()!.contains(document.activeElement)).toBe(true));
   });
   it("controlled open prop", async () => {
     const [o, setO] = createSignal(false);

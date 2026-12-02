@@ -67,9 +67,9 @@ describe("Menu", () => {
   it("Escape closes and returns focus to trigger", async () => {
     const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "One" }]} />);
     await user.click(container.querySelector("button")!); await settle();
-    await user.keyboard("{Escape}"); await settle(); await new Promise((r) => setTimeout(r, 50));
-    expect(menu()).toBeNull();
-    expect(document.activeElement).toBe(container.querySelector("button"));
+    await user.keyboard("{Escape}"); await settle();
+    await vi.waitFor(() => expect(menu()).toBeNull());
+    await vi.waitFor(() => expect(document.activeElement).toBe(container.querySelector("button")));
   });
   it("disabled item has aria-disabled and does not select", async () => {
     const fn = vi.fn();
