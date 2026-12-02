@@ -35,7 +35,7 @@ Components draw icons through one semantic layer (`src/icons`): `<Icon name="sea
 
 ## The `ds` CLI
 
-`npm run ds -- <command>` in the repo, `npx ds <command>` where the package is installed. Zero dependencies; data lives in `cli/registry.json`, tokens are read from `src/tokens/tokens.css` (shipped in the package for this).
+`npm run ds -- <command>` in the repo, `npx ds <command>` where the package is installed. Zero dependencies; data lives in `cli/registry.json` (the package ships a minified copy as `lib/registry.json`), tokens are read from `src/tokens/tokens.css` (shipped in the package for this).
 
 - `ds docs suggest "settings page with email field and save"`: which components fit a task
 - `ds docs search <query>`, `ds docs list [--category forms]`, `ds docs categories`
@@ -61,7 +61,10 @@ Components with `status: "planned"` are documented but not implemented; the CLI 
 | `lib/**/*.js` | `default`: compiled Solid DOM output, one module per source file | `vite.lib.config.ts` |
 | `lib/solid/**` | `solid`: JSX-preserving output that Solid-aware bundlers compile themselves (needed for SSR) | `tsconfig.build.json` |
 | `lib/**/*.d.ts` | `types` | `tsconfig.build.json` |
-| `lib/**/*.css` | Copied next to the modules that import them | `scripts/build-lib.mjs` |
+| `lib/**/*.css` | Copied next to the compiled modules that import them; `lib/solid/**` imports the same copies (`../../components/Button.css`), so each stylesheet ships once | `scripts/build-lib.mjs` |
+| `lib/registry.json` | Minified `cli/registry.json` for the packaged `ds` CLI, which falls back to it when `cli/registry.json` is absent | `scripts/build-lib.mjs` |
+
+No source maps are built: they doubled the package size, and the unminified `lib/` and the JSX in `lib/solid/` read fine in a debugger.
 
 `tsconfig.build.json` has no Vite client types, so it turns off TypeScript 7's `noUncheckedSideEffectImports` to accept the `import "./X.css"` lines; `npm run typecheck` still checks them.
 

@@ -6,7 +6,9 @@ import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const registry = JSON.parse(readFileSync(join(root, "cli", "registry.json"), "utf8"));
+// The repo reads the source; the published package ships only the minified copy build:lib writes to lib/.
+const registryFile = [join(root, "cli", "registry.json"), join(root, "lib", "registry.json")].find(existsSync);
+const registry = JSON.parse(readFileSync(registryFile, "utf8"));
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
 const BANNER = `
