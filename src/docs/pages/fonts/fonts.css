@@ -11,7 +11,7 @@
 .fp__baseline { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
 .fp__heroText { font-size: 1em; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; position: relative; }
 .fp__guide { position: absolute; inset-inline: 0; border-top: 1px solid var(--ds-border); pointer-events: none; }
-.fp__guideTag { position: absolute; inset-inline-end: 0; top: -9px; padding: 1px 6px; font: 11px var(--ds-font-mono); background: var(--ds-text); color: var(--ds-bg, #fff); }
+.fp__guideTag { position: absolute; inset-inline-end: 0; top: -9px; padding: 1px 6px; font: 11px var(--ds-font-mono); background: var(--ds-text); color: var(--ds-bg); }
 .fp__guide--sm { height: 0; }
 .fp__heroTools { display: flex; gap: var(--ds-space-3); align-items: flex-end; margin-top: var(--ds-space-4); }
 .fp__heroTools .ds-select { width: min(100%, 260px); }
@@ -47,7 +47,7 @@
 .fp__glyphs { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); border-top: 1px solid var(--ds-border); border-inline-start: 1px solid var(--ds-border); }
 .fp__glyph { aspect-ratio: 1; font: inherit; font-size: 1.5rem; color: inherit; background: transparent; border: 0; border-inline-end: 1px solid var(--ds-border); border-bottom: 1px solid var(--ds-border); cursor: pointer; }
 .fp__glyph:hover { background: var(--ds-primary-soft); }
-.fp__glyph[aria-selected="true"] { background: var(--ds-text); color: var(--ds-bg, #fff); }
+.fp__glyph[aria-selected="true"] { background: var(--ds-text); color: var(--ds-bg); }
 .fp__glyph:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: -2px; }
 
 .fp__controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--ds-space-4); align-items: end; margin-bottom: var(--ds-space-4); }
