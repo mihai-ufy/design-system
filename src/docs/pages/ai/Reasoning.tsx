@@ -7,7 +7,7 @@ import "./Reasoning.css";
 
 const props: PropRow[] = [
   ["streaming", "boolean", "false", "True while the model is thinking. Opens the panel and shows a spinner and shimmer."],
-  ["duration", "number", "measured", "Seconds spent thinking. If omitted, measured from the streaming flag."],
+  ["duration", "number", "measured", "Seconds spent thinking. If omitted, measured from the streaming flag; when neither is known (a replayed log) the label is \"Reasoning\"."],
   ["open / defaultOpen", "boolean", "-", "Controlled or initial open state. Defaults to open when streaming."],
   ["autoClose", "boolean", "true", "Collapse about a second after streaming finishes."],
   ["label", "JSX.Element", "-", "Replace the trigger label."],

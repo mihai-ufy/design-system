@@ -5445,7 +5445,7 @@
         {
           "name": "duration",
           "type": "number",
-          "description": "Seconds spent thinking. When omitted it is measured from the streaming flag."
+          "description": "Seconds spent thinking. When omitted it is measured from the streaming flag; if neither is known the label reads \"Reasoning\"."
         },
         {
           "name": "open",
