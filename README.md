@@ -39,7 +39,7 @@ export function Subscribe() {
 }
 ```
 
-- **Styles load with the code.** Every entry point imports the tokens and base styles, and each component imports its own stylesheet, so there is no separate CSS import and your bundle only carries the CSS of the components you use. Your bundler needs to handle CSS imports (Vite does).
+- **Styles load with the code.** Every entry point imports the tokens and global styles, and each component imports its own stylesheets, so there is no separate CSS import and your bundle only carries the CSS of the components you use. Your bundler needs to handle CSS imports (Vite does).
 - **Dark mode:** set `data-theme="dark"` on `<html>`, or render `<ThemeSwitcher />`.
 - **Customizing:** override the `--ds-*` CSS variables in a stylesheet loaded after the library. The [Create](https://design-system.sentimentbox.workers.dev/#/create) page generates a full theme.
 - **Fonts:** the tokens name General Sans, DM Sans and JetBrains Mono with system fallbacks. Font files are not bundled; load them from [Fontshare](https://www.fontshare.com/fonts/general-sans) and [Google Fonts](https://fonts.google.com/specimen/DM+Sans), or self-host them.

@@ -63,7 +63,7 @@ Components with `status: "planned"` are documented but not implemented; the CLI 
 | `lib/solid/**` | `solid`: JSX-preserving output that Solid-aware bundlers compile themselves (needed for SSR) | `tsconfig.build.json` |
 | `lib/**/*.d.ts` | `types` | `tsconfig.build.json` |
 | `lib/**/*.css` | Copied next to the compiled modules that import them; `lib/solid/**` imports the same copies (`../../components/Button.css`), so each stylesheet ships once | `scripts/build-lib.mjs` |
-| `lib/entries/*`, `lib/solid/entries/*` | Per-component entry points (`./*` in `exports`, e.g. `@neaguio/design-system/prompt-input`). One per `export { ... } from "./components/X"` line of `src/index.ts`, named after the module in kebab-case (`scripts/entries.mjs`). Each imports `lib/styles.js` (tokens and base styles, `src/styles.ts`) and re-exports what the root exports from that module | `scripts/build-lib.mjs` |
+| `lib/entries/*`, `lib/solid/entries/*` | Per-component entry points (`./*` in `exports`, e.g. `@neaguio/design-system/prompt-input`). One per `export { ... } from "./components/X"` line of `src/index.ts`, named after the module in kebab-case (`scripts/entries.mjs`). Each imports `lib/styles.js` (tokens and global styles, `src/styles.ts`) and re-exports what the root exports from that module | `scripts/build-lib.mjs` |
 | `lib/registry.json` | Minified `cli/registry.json` for the packaged `ds` CLI, which falls back to it when `cli/registry.json` is absent | `scripts/build-lib.mjs` |
 
 No source maps are built: they doubled the package size, and the unminified `lib/` and the JSX in `lib/solid/` read fine in a debugger.

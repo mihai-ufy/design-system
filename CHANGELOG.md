@@ -6,7 +6,7 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Added
 
-- Per-component entry points: `import { Button } from "@neaguio/design-system/button"` (also `/data-table`, `/prompt-input`, … one per component module, named after it in kebab-case). Each exports what the root exports from that module, types included, and loads the tokens and base styles itself. With `vite-plugin-solid`, which does not pre-bundle the package, a dev server loads about 20 modules for `Button` from its subpath instead of about 360 from the root (cold first load about 0.2 s instead of 0.5 s). They also help bundlers that ignore `sideEffects`. The root entry is unchanged.
+- Per-component entry points: `import { Button } from "@neaguio/design-system/button"` (also `/data-table`, `/prompt-input`, … one per component module, named after it in kebab-case). Each exports what the root exports from that module, types included, and loads the tokens and global styles itself. With `vite-plugin-solid`, which does not pre-bundle the package, a dev server loads about 20 modules for `Button` from its subpath instead of about 360 from the root (cold first load about 0.2 s instead of 0.5 s). They also help bundlers that ignore `sideEffects`. The root entry is unchanged.
 - `ToolHeader` takes a `detail` (the command or file a call works on), shown after the name in monospace and truncated, with the full text as its tooltip.
 - `ToolState` gains `interrupted` for calls that never got a result (an interrupted or replayed session): a neutral "Interrupted" badge without the spinner that `input-available` shows forever.
 - `ToolOutput` takes a `language` label; without it, string output is labelled `text` instead of `json`.
@@ -26,6 +26,7 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Changed
 
+- The base styles of `.ds-btn`, `.ds-card`, `.ds-badge`, `.ds-switch`, `.ds-field` and `.ds-input` no longer load with every import from the package root; they ship with the components that use them (Button, Card, Badge, Switch, the form fields, and Field and Label for `<input class="ds-input">`), so unused ones are tree-shaken. If you use these classes on your own elements, import at least one component that renders them. The global part, the 16px text on touch screens that stops iOS Safari zooming, still loads from the root.
 - Components no longer bundle the whole Lucide set (96 glyphs, about 4.4 KB gzipped) to draw a few icons. Each one imports only the glyphs it draws, as fallbacks for the active set, so an app using `Select` alone ships about 4 KB less JS. `IconProvider` sets and overrides still apply by name. The full Lucide map is bundled only when the app uses the public `Icon`, `useIconSet`, `resolveIcon` or `lucide`.
 - `Reasoning` without a `duration` and without having streamed (e.g. a replayed log) is labelled "Reasoning" instead of the invented "Thought for a few seconds".
 - Smaller package: about 1.4 MB unpacked instead of 2.7 MB, and 316 KB packed instead of 553 KB. Source maps are no longer shipped (the JS is unminified and `lib/solid/` is plain JSX, so it stays readable when debugging). Each stylesheet now ships once in `lib/`, and the `solid` build imports it from there. The `ds` CLI's registry is minified and moves from `cli/registry.json` to `lib/registry.json`.
@@ -48,7 +49,6 @@ First release published to npm.
 
 ### Added
 
-- Per-component entry points: `import { Button } from "@neaguio/design-system/button"` (also `/data-table`, `/prompt-input`, … one per component module, named after it in kebab-case). Each exports what the root exports from that module, types included, and loads the tokens and base styles itself. With `vite-plugin-solid`, which does not pre-bundle the package, a dev server loads about 20 modules for `Button` from its subpath instead of about 360 from the root (cold first load about 0.2 s instead of 0.5 s). They also help bundlers that ignore `sideEffects`. The root entry is unchanged.
 - Published as `@neaguio/design-system`, with entry points `.`, `./icons` and `./icons/<set>` (`tabler`, `phosphor`, `remix`, `hugeicons`).
 - Compiled ES modules with source maps and TypeScript declarations that resolve under `moduleResolution: "bundler"` and `"nodenext"`.
 - A `solid` export condition with JSX-preserving source, so `vite-plugin-solid` compiles the library for SSR and hydration (SolidStart).

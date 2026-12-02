@@ -1,4 +1,12 @@
-/* RTL flip for the md thumb (md is the default defined in components.css), then the size modifiers. */
+/* Base (the md size), its RTL flip, then the size modifiers. */
+.ds-switch { display: inline-flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-text-md); color: var(--ds-text); }
+.ds-switch__control { display: inline-flex; align-items: center; width: 40px; height: 22px; padding: 2px; border-radius: var(--ds-radius-full); background: var(--ds-border); cursor: pointer; transition: background var(--ds-duration-fast); }
+.ds-switch__control[data-checked] { background: var(--ds-primary); }
+.ds-switch__input:focus-visible + .ds-switch__control { outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); }
+.ds-switch__thumb { width: 18px; height: 18px; border-radius: var(--ds-radius-full); background: var(--ds-surface); box-shadow: var(--ds-shadow-sm); transition: transform var(--ds-duration-fast) var(--ds-ease-standard); }
+.ds-switch__thumb[data-checked] { transform: translateX(18px); }
+.ds-switch[data-disabled] { opacity: 0.5; }
+.ds-switch[data-disabled] .ds-switch__control { cursor: not-allowed; }
 [dir="rtl"] .ds-switch__thumb[data-checked] { transform: translateX(-18px); }
 .ds-switch--sm { font-size: var(--ds-text-sm); }
 .ds-switch--sm .ds-switch__control { width: 32px; height: 18px; }

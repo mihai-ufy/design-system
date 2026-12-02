@@ -3,9 +3,9 @@ import { Code, DocTable, Section } from "../../kit";
 
 const structure = [
   ["src/tokens", "CSS variables (--ds-*) with a [data-theme=\"dark\"] override"],
-  ["src/components", "Component sources, each with its own Name.css; shared base styles in components.css"],
+  ["src/components", "Component sources, each with its own Name.css; field-base.css and input-base.css are shared by the form components"],
   ["tests", "One Vitest file per component (tests/Name.test.tsx)"],
-  ["src/index.ts", "Public exports; also imports token and component CSS"],
+  ["src/index.ts", "Public exports; also imports the token and global theme CSS (components import their own)"],
   ["src/docs/nav.ts", "Single source of truth for docs sections and pages"],
   ["src/docs/pages/<section>/<Page>.tsx", "One docs page per nav entry, rendered with PageShell"],
   ["src/docs/router.ts", "Small hash router (#/components/button)"],
