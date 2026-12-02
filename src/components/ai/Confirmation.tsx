@@ -1,6 +1,7 @@
 import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { check, x } from "../../icons/glyphs";
 import { Button, type ButtonProps } from "../Button";
 import "./Confirmation.css";
 
@@ -38,7 +39,7 @@ function ConfirmationOutcome(props: JSX.HTMLAttributes<HTMLDivElement> & { kind:
   const rest = omit(props, "kind", "class", "children");
   return (
     <div {...rest} role="status" class={["ds-confirmation__body", `ds-confirmation__${props.kind}`, props.class]}>
-      <Icon name={props.kind === "accepted" ? "check" : "x"} size="xs" />
+      <Icon name={props.kind === "accepted" ? "check" : "x"} fallback={props.kind === "accepted" ? check : x} size="xs" />
       <span>{props.children}</span>
     </div>
   );

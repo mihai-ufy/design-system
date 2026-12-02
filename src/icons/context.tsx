@@ -1,14 +1,16 @@
 import { createContext, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { lucide } from "./sets/lucide";
+import { lucideBase } from "./glyphs";
 import type { IconDef, IconName, IconSet } from "./types";
 
 export interface ResolvedIcon { def: IconDef; set: IconSet }
 
-const IconContext = createContext<() => IconSet>(() => lucide);
+// The default is Lucide without its glyphs: components bring the glyphs they draw as fallbacks
+// (see ./glyphs), so nothing here pulls in the whole Lucide map.
+const IconContext = createContext<() => IconSet>(() => lucideBase);
 
-/** Accessor for the active icon set (Lucide unless an `IconProvider` says otherwise). */
-export function useIconSet(): () => IconSet {
+/** The active set as provided: at the root that is `lucideBase`, whose glyphs come from fallbacks. */
+export function useProvidedIconSet(): () => IconSet {
   return useContext(IconContext);
 }
 
@@ -25,7 +27,7 @@ export interface IconProviderProps {
  * `icons` patches individual glyphs without replacing the set.
  */
 export function IconProvider(props: IconProviderProps) {
-  const parent = useIconSet();
+  const parent = useProvidedIconSet();
   const value = () => {
     const base = props.set ?? parent();
     return props.icons ? { ...base, icons: { ...base.icons, ...props.icons } } : base;
@@ -33,9 +35,9 @@ export function IconProvider(props: IconProviderProps) {
   return <IconContext value={value}>{props.children}</IconContext>;
 }
 
-/** Look up an icon in the active set, falling back to Lucide so a partial custom set never renders blank. */
-export function resolveIcon(set: IconSet, name: IconName): ResolvedIcon {
+/** The set's own glyph, else `fallback` drawn as a Lucide glyph, so a partial set never renders blank. */
+export function resolveGlyph(set: IconSet, name: IconName, fallback: IconDef | undefined): ResolvedIcon {
   const def = set.icons[name];
   if (def !== undefined) return { def, set };
-  return { def: lucide.icons[name] ?? "", set: lucide };
+  return { def: fallback ?? "", set: lucideBase };
 }

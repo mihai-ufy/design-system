@@ -3,7 +3,8 @@ import { createUniqueId, For, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { NativeSelect } from "./NativeSelect";
 import { useControllable } from "./useControllable";
-import { Icon, type IconName } from "../icons";
+import { Icon } from "../icons/Icon";
+import { chevronLeft, chevronRight, chevronsLeft, chevronsRight } from "../icons/glyphs";
 
 export interface TablePaginationProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Total number of rows across all pages. */
@@ -26,7 +27,8 @@ export interface TablePaginationProps extends Omit<JSX.HTMLAttributes<HTMLDivEle
 const DEFAULT_SIZES = [10, 20, 30, 40, 50];
 
 /** Icon chevrons (not glyphs: those are bidi-mirrored, so the CSS RTL flip would double-mirror them). */
-const NavIcon = (p: { name: IconName }) => <Icon name={p.name} size="sm" class="ds-table-pagination__icon" />;
+const NAV_GLYPHS = { "chevrons-left": chevronsLeft, "chevron-left": chevronLeft, "chevron-right": chevronRight, "chevrons-right": chevronsRight };
+const NavIcon = (p: { name: keyof typeof NAV_GLYPHS }) => <Icon name={p.name} fallback={NAV_GLYPHS[p.name]} size="sm" class="ds-table-pagination__icon" />;
 
 /** Table footer pagination: rows-per-page select, "Page X of Y" and first/previous/next/last buttons. */
 export function TablePagination(props: TablePaginationProps) {

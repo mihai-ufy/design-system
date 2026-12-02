@@ -2,7 +2,8 @@ import { Dialog } from "@kobalte/core/dialog";
 import { children } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Modal.css";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { x } from "../icons/glyphs";
 import { RtlLocale, useOverlayDir } from "./overlayDir";
 
 export interface ModalProps {
@@ -60,7 +61,7 @@ export function Modal(props: ModalProps) {
               ? <form class="ds-modal__form" onSubmit={(e) => { e.preventDefault(); props.onSubmit!(e); }}>{content()}</form>
               : content()}
             {props.showClose !== false && (
-              <Dialog.CloseButton class="ds-modal__close" aria-label="Close"><Icon name="x" size="sm" /></Dialog.CloseButton>
+              <Dialog.CloseButton class="ds-modal__close" aria-label="Close"><Icon name="x" fallback={x} size="sm" /></Dialog.CloseButton>
             )}
           </Dialog.Content>
         </div>

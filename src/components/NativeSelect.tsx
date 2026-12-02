@@ -1,7 +1,8 @@
 import "./NativeSelect.css";
 import { For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { chevronDown } from "../icons/glyphs";
 
 export interface NativeSelectOption {
   value: string;
@@ -55,7 +56,7 @@ export function NativeSelect(props: NativeSelectProps) {
           ) : <Opt o={o} />}</For>
         </Show>
       </select>
-      <Icon name="chevron-down" size="sm" class="ds-native-select__icon" />
+      <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-native-select__icon" />
     </span>
   );
 }

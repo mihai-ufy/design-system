@@ -4,10 +4,34 @@ import { flush } from "solid-js";
 import userEvent from "@testing-library/user-event";
 import { afterEach } from "vitest";
 import type { JSX } from "@solidjs/web";
+import { lucide } from "../src/icons/sets/lucide";
 
 const disposers: Array<() => void> = [];
 const styles: HTMLStyleElement[] = [];
-afterEach(() => { while (disposers.length) disposers.pop()!(); document.body.innerHTML = ""; while (styles.length) styles.pop()!.remove(); });
+afterEach(() => {
+  try { checkFallbackGlyphs(); } finally { while (disposers.length) disposers.pop()!(); document.body.innerHTML = ""; while (styles.length) styles.pop()!.remove(); }
+});
+
+let lucideNames: Map<string, string[]> | undefined;
+/**
+ * Components pass each Icon its Lucide glyph by hand (`<Icon name="check" fallback={check} />`), so a test can
+ * catch a mismatched pair: any Lucide glyph left on screen must be the one its `data-icon` names.
+ */
+function checkFallbackGlyphs() {
+  if (!lucideNames) {
+    lucideNames = new Map();
+    for (const [name, body] of Object.entries(lucide.icons)) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.innerHTML = body as string;
+      lucideNames.set(svg.innerHTML, [...(lucideNames.get(svg.innerHTML) ?? []), name]);
+    }
+  }
+  for (const svg of document.querySelectorAll("svg[data-icon]")) {
+    const drawn = lucideNames.get(svg.innerHTML);
+    const name = svg.getAttribute("data-icon")!;
+    if (drawn && !drawn.includes(name)) throw new Error(`<Icon name="${name}"> drew Lucide's "${drawn[0]}" glyph: its fallback does not match its name`);
+  }
+}
 
 /**
  * Inject real stylesheets (vitest runs with `css: false`) so getComputedStyle sees the declared values; removed after

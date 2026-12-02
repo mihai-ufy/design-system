@@ -5,7 +5,8 @@ import type { JSX } from "@solidjs/web";
 import { Calendar } from "./Calendar";
 import { RtlLocale, useOverlayDir } from "./overlayDir";
 import { useControllable } from "./useControllable";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { calendar as calendarGlyph, x } from "../icons/glyphs";
 
 export interface DatePickerProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "value" | "children" | "name"> {
   /** Selected date (controlled). Use null for "no date". */
@@ -57,7 +58,7 @@ function useCoarsePointer() {
   return coarse;
 }
 
-const CalendarIcon = () => <Icon name="calendar" size="sm" class="ds-datepicker__icon" />;
+const CalendarIcon = () => <Icon name="calendar" fallback={calendarGlyph} size="sm" class="ds-datepicker__icon" />;
 
 export function DatePicker(props: DatePickerProps) {
   const rest = omit(props, "value", "defaultValue", "onChange", "placeholder", "disabled", "min", "max", "locale", "weekStart", "formatOptions", "clearable", "native", "name", "class", "id", "aria-labelledby");
@@ -163,7 +164,7 @@ export function DatePicker(props: DatePickerProps) {
         <input type="hidden" name={props.name} value={toISODate(value())} />
       </Show>
       <Show when={props.clearable && value() && !props.disabled}>
-        <button type="button" class="ds-datepicker__clear" aria-label="Clear date" onClick={clear}><Icon name="x" size="xs" /></button>
+        <button type="button" class="ds-datepicker__clear" aria-label="Clear date" onClick={clear}><Icon name="x" fallback={x} size="xs" /></button>
       </Show>
     </span>
   );

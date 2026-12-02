@@ -2,7 +2,8 @@ import { Dialog } from "@kobalte/core/dialog";
 import type { JSX } from "@solidjs/web";
 import "./Modal.css";
 import "./Drawer.css";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { x } from "../icons/glyphs";
 import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export interface DrawerProps {
@@ -55,7 +56,7 @@ export function Drawer(props: DrawerProps) {
           </div>
           <div class="ds-drawer__body">{props.children}</div>
           {props.actions && <div class="ds-drawer__actions">{props.actions}</div>}
-          <Dialog.CloseButton class="ds-modal__close" aria-label="Close"><Icon name="x" size="sm" /></Dialog.CloseButton>
+          <Dialog.CloseButton class="ds-modal__close" aria-label="Close"><Icon name="x" fallback={x} size="sm" /></Dialog.CloseButton>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog></RtlLocale>

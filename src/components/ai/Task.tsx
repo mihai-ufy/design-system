@@ -1,7 +1,8 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { check, chevronDown, circle, file as fileGlyph, x } from "../../icons/glyphs";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import "./Task.css";
@@ -42,13 +43,13 @@ function StatusIcon(props: { status: TaskStatus }) {
     <span class={["ds-task__status", `ds-task__status--${props.status}`]} data-status={props.status}>
       <Show when={props.status === "running"}><Spinner size="sm" color="current" label="In progress" /></Show>
       <Show when={props.status === "done"}>
-        <Icon name="check" size="sm" label="Completed" />
+        <Icon name="check" fallback={check} size="sm" label="Completed" />
       </Show>
       <Show when={props.status === "error"}>
-        <Icon name="x" size="sm" label="Failed" />
+        <Icon name="x" fallback={x} size="sm" label="Failed" />
       </Show>
       <Show when={props.status === "pending"}>
-        <Icon name="circle" size="sm" label="Pending" class="ds-task__pending" />
+        <Icon name="circle" fallback={circle} size="sm" label="Pending" class="ds-task__pending" />
       </Show>
     </span>
   );
@@ -60,7 +61,7 @@ export function TaskTrigger(props: TaskTriggerProps) {
       <StatusIcon status={props.status ?? "pending"} />
       <span class="ds-task__title">{props.title}</span>
       <Show when={props.meta}><span class="ds-task__meta">{props.meta}</span></Show>
-      <Icon name="chevron-down" size="sm" class="ds-task__chevron" />
+      <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-task__chevron" />
     </Collapsible.Trigger>
   );
 }
@@ -91,7 +92,7 @@ export function TaskItem(props: TaskItemProps) {
 export function TaskItemFile(props: { children?: JSX.Element }) {
   return (
     <Badge mono size="sm" tone="outline" class="ds-task__file">
-      <Icon name="file" size="xs" class="ds-task__file-icon" />
+      <Icon name="file" fallback={fileGlyph} size="xs" class="ds-task__file-icon" />
       {props.children}
     </Badge>
   );

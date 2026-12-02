@@ -1,6 +1,7 @@
 import { createEffect, createSignal, For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { arrowUp, paperclip, squareFilled, x as xGlyph } from "../../icons/glyphs";
 import { Button } from "../Button";
 import { Badge } from "../Badge";
 import { useControllable } from "../useControllable";
@@ -147,7 +148,7 @@ export function PromptInput(props: PromptInputProps) {
               <span class="ds-pi__file-name" title={f.name}>{f.name}</span>
               <span class="ds-pi__file-size">{formatSize(f.size)}</span>
               <button type="button" class="ds-pi__file-remove" aria-label={`Remove ${f.name}`} disabled={pending()}
-                onClick={() => setFiles(files().filter((x) => x.id !== f.id))}><Icon name="x" size="xs" /></button>
+                onClick={() => setFiles(files().filter((x) => x.id !== f.id))}><Icon name="x" fallback={xGlyph} size="xs" /></button>
             </li>
           )}</For>
         </ul>
@@ -176,7 +177,7 @@ export function PromptInput(props: PromptInputProps) {
           <input ref={fileInput} type="file" multiple hidden accept={props.accept} tabindex={-1}
             onChange={(e) => { addFiles(e.currentTarget.files); e.currentTarget.value = ""; }} />
           <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={props.disabled || pending() || files().length >= maxFiles()}
-            onClick={() => fileInput.click()}><Icon name="paperclip" size="sm" /></Button>
+            onClick={() => fileInput.click()}><Icon name="paperclip" fallback={paperclip} size="sm" /></Button>
           {props.tools}
         </div>
         <div class="ds-pi__actions">
@@ -191,7 +192,7 @@ export function PromptInput(props: PromptInputProps) {
             aria-label={busy() ? "Stop generating" : "Send message"}
           >
             {/* Filled square: a solid stop glyph reads better than an outline on the primary button. */}
-            {status() === "streaming" ? <Icon name="square-filled" size="xs" /> : status() === "submitted" ? null : <Icon name="arrow-up" size="sm" />}
+            {status() === "streaming" ? <Icon name="square-filled" fallback={squareFilled} size="xs" /> : status() === "submitted" ? null : <Icon name="arrow-up" fallback={arrowUp} size="sm" />}
           </Button>
         </div>
       </div>

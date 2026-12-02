@@ -1,7 +1,8 @@
 import "./Breadcrumb.css";
 import { omit } from "solid-js";
 import { Dynamic, type JSX } from "@solidjs/web";
-import { Icon } from "../icons";
+import { Icon } from "../icons/Icon";
+import { chevronRight, ellipsis } from "../icons/glyphs";
 
 export interface BreadcrumbProps extends JSX.HTMLAttributes<HTMLElement> {
   /** Accessible name of the navigation landmark. */
@@ -44,7 +45,7 @@ export function BreadcrumbSeparator(props: JSX.LiHTMLAttributes<HTMLLIElement>) 
   const rest = omit(props, "class", "children");
   return (
     <li {...rest} role="presentation" aria-hidden="true" class={["ds-breadcrumb__separator", props.class]}>
-      {props.children ?? <Icon name="chevron-right" size="xs" />}
+      {props.children ?? <Icon name="chevron-right" fallback={chevronRight} size="xs" />}
     </li>
   );
 }
@@ -54,7 +55,7 @@ export function BreadcrumbEllipsis(props: JSX.HTMLAttributes<HTMLSpanElement>) {
   return (
     <>
       <span {...rest} role="presentation" aria-hidden="true" class={["ds-breadcrumb__ellipsis", props.class]}>
-        <Icon name="ellipsis" size="sm" />
+        <Icon name="ellipsis" fallback={ellipsis} size="sm" />
       </span>
       <span class="ds-breadcrumb__sr">More</span>
     </>

@@ -1,6 +1,7 @@
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon } from "../../icons/Icon";
+import { check, x } from "../../icons/glyphs";
 import { Collapse } from "../Collapse";
 import { Badge } from "../Badge";
 import { Button } from "../Button";
@@ -37,7 +38,7 @@ export function QueueItem(props: { item: QueueItemData; onToggle?: QueueProps["o
         class="ds-queue__indicator"
         onClick={() => props.onToggle?.(props.item.id, !props.item.completed)}
       >
-        <Show when={props.item.completed}><Icon name="check" size="xs" class="ds-queue__check-icon" /></Show>
+        <Show when={props.item.completed}><Icon name="check" fallback={check} size="xs" class="ds-queue__check-icon" /></Show>
       </button>
       <div class="ds-queue__main">
         <span class="ds-queue__title">{props.item.title}</span>
@@ -53,7 +54,7 @@ export function QueueItem(props: { item: QueueItemData; onToggle?: QueueProps["o
       <Show when={props.onRemove}>
         <Button size="sm" variant="ghost" shape="circle" aria-label={`Remove ${props.item.title}`}
           onClick={() => props.onRemove?.(props.item.id)}>
-          <Icon name="x" size="xs" />
+          <Icon name="x" fallback={x} size="xs" />
         </Button>
       </Show>
     </li>
