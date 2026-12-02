@@ -138,4 +138,8 @@ describe("Menu", () => {
     await user.click(container.querySelector("button")!); await settle();
     expect(items()[0].className.trim()).toBe("ds-menu__item");
   });
+  it("triggerShape sets the trigger's Button shape", () => {
+    const { container } = mount(() => <Menu trigger="⋯" aria-label="Row actions" triggerVariant="ghost" triggerShape="circle" items={[]} />);
+    expect(container.querySelector("button")!.className).toBe("ds-btn ds-btn--ghost ds-btn--md ds-btn--circle ds-menu__trigger");
+  });
 });

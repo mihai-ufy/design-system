@@ -195,4 +195,13 @@ describe("MessageScroller ref", () => {
     await user.click(btn(container)); await settle();
     expect(v.scrollTop).toBe(1000);
   });
+  it("forwards ref to the viewport and still follows the end", async () => {
+    let r: HTMLDivElement | undefined;
+    const { container, settle } = mount(() => <MessageScroller ref={(e) => { r = e; }}><p>a</p></MessageScroller>);
+    await settle();
+    expect(r).toBe(vp(container));
+    metrics(vp(container), { scrollHeight: 1000, clientHeight: 200 });
+    btn(container).click();
+    expect(vp(container).scrollTop).toBe(1000);
+  });
 });

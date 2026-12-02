@@ -22,11 +22,14 @@ export interface MessageScrollerProps extends JSX.HTMLAttributes<HTMLDivElement>
   onAtEndChange?: (atEnd: boolean) => void;
 }
 
-/** Chat transcript container: sticks to the bottom as messages arrive and offers a "scroll to latest" button when scrolled away. */
+/**
+ * Chat transcript container: sticks to the bottom as messages arrive and offers a "scroll to latest" button when scrolled away.
+ * `ref` and the other HTML attributes go to the scrollable viewport (`role="log"`), not the outer wrapper.
+ */
 export function MessageScroller(props: MessageScrollerProps) {
   const rest = omit(
     props, "autoScroll", "defaultScrollPosition", "threshold", "label", "buttonLabel", "busy",
-    "onAtEndChange", "class", "children", "onScroll", "aria-label",
+    "onAtEndChange", "class", "children", "onScroll", "aria-label", "ref",
   );
   const [atEnd, setAtEnd] = createSignal(true);
   let el!: HTMLDivElement;
@@ -59,7 +62,7 @@ export function MessageScroller(props: MessageScrollerProps) {
   return (
     <div class={["ds-message-scroller", props.class]}>
       <div
-        {...rest} ref={el} tabindex="0" role="log"
+        {...rest} ref={[(e: HTMLDivElement) => { el = e; }, props.ref]} tabindex="0" role="log"
         aria-label={props.label ?? props["aria-label"] ?? "Messages"}
         aria-live="polite" aria-relevant="additions"
         aria-busy={props.busy ? "true" : undefined}

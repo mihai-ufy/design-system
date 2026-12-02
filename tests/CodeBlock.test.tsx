@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { CodeBlock } from "../src/components/CodeBlock";
 
 let write: ReturnType<typeof vi.fn>;
@@ -72,5 +72,15 @@ describe("CodeBlock", () => {
   it("single trailing newline is stripped (no extra blank line)", () => {
     const { container } = mount(() => <CodeBlock code={"a\n"} />);
     expect(container.querySelector("code")!.textContent).toBe("a\n");
+  });
+  it("maxHeight caps the code area (px number or CSS length), which scrolls", () => {
+    useStyles("src/components/CodeBlock.css");
+    const pre = (c: HTMLElement) => c.querySelector(".ds-codeblock__pre") as HTMLElement;
+    expect(pre(mount(() => <CodeBlock code="x" maxHeight={240} />).container).style.maxHeight).toBe("240px");
+    expect(pre(mount(() => <CodeBlock code="x" maxHeight="50vh" />).container).style.maxHeight).toBe("50vh");
+    const none = pre(mount(() => <CodeBlock code="x" />).container);
+    expect(none.style.maxHeight).toBe("");
+    expect(none.hasAttribute("maxheight")).toBe(false);
+    expect(getComputedStyle(none).overflowY).toBe("auto");
   });
 });

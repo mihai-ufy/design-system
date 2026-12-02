@@ -26,7 +26,8 @@ const props: PropRow[] = [
   ["disabled", "boolean", "false", "Disables the trigger."],
   ["triggerVariant", '"primary" | "secondary" | "ghost" | "danger"', '"secondary"', "Button variant of the trigger."],
   ["triggerSize", '"sm" | "md" | "lg"', '"md"', "Button size of the trigger."],
-  ["triggerClass", "string", "-", "Replaces the trigger classes entirely (overrides triggerVariant / triggerSize)."],
+  ["triggerShape", '"square" | "pill" | "circle"', '"square"', "Button shape of the trigger; circle for an icon-only trigger."],
+  ["triggerClass", "string", "-", "Replaces the trigger classes entirely (overrides triggerVariant / triggerSize / triggerShape)."],
   ["aria-label", "string", "-", "Accessible name for icon-only triggers."],
 ];
 const itemProps: PropRow[] = [
@@ -82,6 +83,12 @@ const items: MenuEntry[] = [
           <Menu trigger="Bottom start" items={basic} />
           <Menu trigger="Bottom end" placement="bottom-end" items={basic} />
           <Menu trigger="Top" placement="top" items={basic} />
+        </Example>
+      </Section>
+
+      <Section title="Trigger style" description={<>Style the trigger like any Button with <code>triggerVariant</code>, <code>triggerSize</code> and <code>triggerShape</code>; an icon-only trigger needs an <code>aria-label</code>.</>}>
+        <Example minHeight={300} code={`<Menu trigger="⋯" aria-label="Row actions" triggerVariant="ghost" triggerShape="circle" items={items} />`}>
+          <Menu trigger="⋯" aria-label="Row actions" triggerVariant="ghost" triggerShape="circle" items={basic} />
         </Example>
       </Section>
 

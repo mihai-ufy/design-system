@@ -4,6 +4,25 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `Menu` takes `triggerShape` (`"square"`, `"pill"` or `"circle"`), so a round icon-only trigger such as "⋯" no longer needs the internal `ds-btn` classes in `triggerClass`.
+- `Text` takes `size="inherit"` and `weight="inherit"`: no size or weight token, so it takes the size, line height and weight of the text around it (a muted word inside an `ItemTitle`, a `Toggle` or a `Modal` title). The defaults are unchanged (`md`, `regular`).
+- `Text` takes `color="warning"`.
+- `CodeBlock` takes `maxHeight` (px number or CSS length): the code area scrolls past it, under the header. No cap by default, as before.
+- `Item` takes `type` when rendered `as="button"` (default `"button"`), so it can submit a form with `type="submit"`.
+- `createCopy` is exported from the package root (and `@neaguio/design-system/create-copy`): copies text to the clipboard and flags it for 1.5 s, for custom copy buttons.
+- `ShowMore` reads `--ds-showmore-fade` for the color its fade ends in (default `--ds-surface`). Set it to `var(--ds-bg)` when the content sits on the page background rather than in a card.
+
+### Changed
+
+- `Text` `color="danger"` and `color="success"` use `--ds-danger-text` and `--ds-success-text` (like the new `warning`, `--ds-warning-text`): lighter on dark backgrounds and darker on light ones, for readable text, instead of the base hues meant for fills and borders. `primary` keeps `--ds-primary`.
+- The `CodeBlock` code area scrolls on both axes (`overflow: auto`), so content capped by `maxHeight` or by your own CSS on `.ds-codeblock__pre` can scroll.
+
+### Fixed
+
+- `MessageScroller` forwards `ref` to its scrollable viewport. The component's own ref used to override it, so the viewport could not be reached.
+
 ## [0.4.0] - 2026-12-03
 
 ### Added

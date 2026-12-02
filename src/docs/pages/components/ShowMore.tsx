@@ -44,6 +44,10 @@ export default function ShowMorePage() {
         </Example>
       </Section>
 
+      <Section title="Fade color" description={<>The fade over the folded end ends in <code>--ds-surface</code>, the card color. Outside a card, set <code>--ds-showmore-fade</code> to the background it sits on.</>}>
+        <Code code={`<ShowMore style={{ "--ds-showmore-fade": "var(--ds-bg)" }}>…</ShowMore>`} />
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use it for optional detail such as long descriptions."]}
