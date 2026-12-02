@@ -10,6 +10,7 @@ All notable changes to this package are documented here. The format follows [Kee
 - `Textarea` can be named with `aria-label` or `aria-labelledby` instead of a visible `label`, like `TextField`. One of the three is required.
 - `Card` takes `href` to render the whole card as a link (`<a class="ds-card">`, with the interactive hover and focus styles); `target` and `rel` pass through.
 - `BreadcrumbLink` with `onClick` and no `href` renders a `<button type="button">` styled like the links, for navigation driven by app state instead of URLs.
+- Missing prop and option types are exported from the package root: `AspectRatioProps`, `BadgeProps`, `BreadcrumbProps`, `BreadcrumbLinkProps`, `ButtonGroupProps`, `ButtonGroupSeparatorProps`, `CardProps`, `CarouselContentProps`, `CarouselItemProps`, `CarouselButtonProps`, `CollapseSize`, `CollapseGroupItem`, `ContextMenuProps`, `FieldProps`, `FieldControlProps`, `InputOtpProps`, the `Menubar*Props` types, `NativeSelectProps`, `NativeSelectOption`, `NativeSelectGroup`, `TableProps`, `TableSectionProps`, `TableCellProps`, `TableHeaderCellProps`, `ToastType`, `ToggleGroupProps` and `ToggleGroupItem`.
 
 ### Changed
 
