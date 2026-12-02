@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 import userEvent from "@testing-library/user-event";
@@ -5,7 +6,23 @@ import { afterEach } from "vitest";
 import type { JSX } from "@solidjs/web";
 
 const disposers: Array<() => void> = [];
-afterEach(() => { while (disposers.length) disposers.pop()!(); document.body.innerHTML = ""; });
+const styles: HTMLStyleElement[] = [];
+afterEach(() => { while (disposers.length) disposers.pop()!(); document.body.innerHTML = ""; while (styles.length) styles.pop()!.remove(); });
+
+/**
+ * Inject real stylesheets (vitest runs with `css: false`) so getComputedStyle sees the declared values; removed after
+ * the test. jsdom drops var(), so `var(--ds-*)` is replaced by the token's default value first. jsdom does no layout
+ * and ignores media queries: this checks which declarations apply, not rendered sizes.
+ */
+export function useStyles(...files: string[]) {
+  const tokens = new Map<string, string>();
+  for (const f of readdirSync("src/tokens").filter((f) => f.endsWith(".css")))
+    for (const m of readFileSync(`src/tokens/${f}`, "utf8").matchAll(/(--ds-[\w-]+)\s*:\s*([^;]+);/g)) if (!tokens.has(m[1])) tokens.set(m[1], m[2].trim());
+  const style = document.createElement("style");
+  style.textContent = files.map((f) => readFileSync(f, "utf8")).join("\n").replace(/var\((--ds-[\w-]+)\)/g, (s, name) => tokens.get(name) ?? s);
+  document.head.append(style);
+  styles.push(style);
+}
 
 /** Mount a component into document.body; returns the container, a user-event instance and a settle() helper. */
 export function mount(ui: () => JSX.Element) {

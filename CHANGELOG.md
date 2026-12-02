@@ -13,6 +13,11 @@ All notable changes to this package are documented here. The format follows [Kee
 - Tabs: `class` prop for the root element.
 - Menu: `triggerVariant` and `triggerSize` style the trigger with any Button variant and size, without passing internal `ds-btn` classes through `triggerClass`.
 - Modal: `onSubmit` wraps the body and actions in one `<form>`, so a `type="submit"` button in `actions` submits the fields in the body without a `form=` id.
+- `NativeSelect` takes `fullWidth`. It still fills its container by default, like the other form fields; `fullWidth={false}` sizes the select to its options (for example in a toolbar).
+- `Textarea` can be named with `aria-label` or `aria-labelledby` instead of a visible `label`, like `TextField`. One of the three is required.
+- `Card` takes `href` to render the whole card as a link (`<a class="ds-card">`, with the interactive hover and focus styles); `target` and `rel` pass through.
+- `BreadcrumbLink` with `onClick` and no `href` renders a `<button type="button">` styled like the links, for navigation driven by app state instead of URLs.
+- Missing prop and option types are exported from the package root: `AspectRatioProps`, `BadgeProps`, `BreadcrumbProps`, `BreadcrumbLinkProps`, `ButtonGroupProps`, `ButtonGroupSeparatorProps`, `CardProps`, `CarouselContentProps`, `CarouselItemProps`, `CarouselButtonProps`, `CollapseSize`, `CollapseGroupItem`, `ContextMenuProps`, `FieldProps`, `FieldControlProps`, `InputOtpProps`, the `Menubar*Props` types, `NativeSelectProps`, `NativeSelectOption`, `NativeSelectGroup`, `TableProps`, `TableSectionProps`, `TableCellProps`, `TableHeaderCellProps`, `ToastType`, `ToggleGroupProps` and `ToggleGroupItem`.
 
 ### Changed
 
@@ -26,6 +31,9 @@ All notable changes to this package are documented here. The format follows [Kee
 - Modal: a Button `trigger` is no longer nested inside a focusable `role="button"` span (two tab stops, one interactive element inside another). The wrapper is presentational and forwards focus to the Button, as in AlertDialog. A text trigger is now a real button, so Enter and Space open the modal.
 - `MessageScroller` keeps following the end when content grows without a DOM change (an image or embed finishing loading): it now also observes the size of its content. The rows sit in a new `.ds-message-scroller__content` wrapper inside the viewport, which carries the column layout and gap.
 - `Questionnaire` reads `items` once per change instead of on every access, so items written inline in JSX no longer rebuild their prompt and label elements on each render step.
+- iOS Safari no longer zooms the page when a form field gets focus: on touch screens (`pointer: coarse`) the text in text fields, textareas, native selects, input groups, comboboxes, the command menu search, the feedback comment box and the chat input is at least 16px. Desktop sizes are unchanged. The floor is the new `--ds-text-control-min` token (`0px`, `16px` on touch screens).
+- `Label` wrapping a text input, textarea or select (instead of using `for`) puts the control on its own full-width row under the label text. It used to squeeze it into one centered row next to the text. Checkboxes and radios still sit inline.
+- `Field`'s label sits 4px above its control, like `TextField`, `Textarea` and `Combobox`; it was 8px. Horizontal fields keep the 8px gap between the label column and the control.
 
 ## [0.3.0] - 2026-12-02
 

@@ -233,8 +233,7 @@
         {
           "name": "label",
           "type": "string",
-          "required": true,
-          "description": "Visible label; always required for accessibility."
+          "description": "Visible label, linked to the input. Required unless you pass aria-label or aria-labelledby."
         },
         {
           "name": "hint",
@@ -328,6 +327,11 @@
           "name": "footer",
           "type": "JSX.Element",
           "description": "Footer."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Render the whole card as a link (<a class=\"ds-card\">) with hover and focus styles; target and rel pass through. No links or buttons inside."
         }
       ],
       "example": "<Card title=\"Profile\">...</Card>",
@@ -2960,7 +2964,7 @@
         {
           "name": "label",
           "type": "string",
-          "description": "Field label."
+          "description": "Visible label, linked to the textarea. Required unless you pass aria-label or aria-labelledby."
         },
         {
           "name": "hint",
@@ -3322,6 +3326,11 @@
           "type": "string",
           "description": "Accessible name of the nav landmark.",
           "default": "Breadcrumb"
+        },
+        {
+          "name": "BreadcrumbLink",
+          "type": "a attributes | button attributes",
+          "description": "Ancestor crumb: a link with href; with onClick and no href, a <button type=\"button\"> styled the same (state-driven navigation)."
         }
       ],
       "import": "Breadcrumb",
@@ -3655,6 +3664,12 @@
           "name": "disabled",
           "type": "boolean",
           "description": "Disable the control."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "default": "true",
+          "description": "Fill the container's width; false sizes the select to its options."
         }
       ]
     },

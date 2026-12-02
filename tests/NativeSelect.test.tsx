@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { NativeSelect } from "../src/components/NativeSelect";
 
 const sel = (c: HTMLElement) => c.querySelector("select")!;
@@ -68,6 +68,11 @@ describe("NativeSelect", () => {
     expect(container.querySelector(".ds-native-select__icon")!.getAttribute("aria-hidden")).toBe("true");
     for (const a of ["size", "invalid", "options", "placeholder"]) expect(sel(container).hasAttribute(a)).toBe(false);
   });
+  it("its own props don't become select attributes (size would turn it into a listbox)", () => {
+    const { container } = mount(() => <NativeSelect options={opts} aria-label="x" size="lg" invalid placeholder="Pick" defaultValue="a" />);
+    expect(sel(container).size).toBe(0);
+    for (const a of ["size", "invalid", "placeholder", "defaultvalue"]) expect(sel(container).hasAttribute(a)).toBe(false);
+  });
 });
 
 describe("NativeSelect initial selection", () => {
@@ -88,5 +93,23 @@ describe("NativeSelect initial selection", () => {
     const { container, settle } = mount(() => <NativeSelect aria-label="x" defaultValue="b" options={[{ label: "G", options: [{ value: "a", label: "A" }, { value: "b", label: "B" }] }]} />);
     await settle();
     expect(container.querySelector("select")!.value).toBe("b");
+  });
+  describe("fullWidth", () => {
+    const width = (ui: () => any) => {
+      useStyles("src/components/NativeSelect.css");
+      return getComputedStyle(mount(ui).container.querySelector(".ds-native-select")!).width;
+    };
+    it("fills its container by default, like the other form fields", () => {
+      expect(width(() => <NativeSelect aria-label="x" options={opts} />)).toBe("100%");
+      expect(width(() => <NativeSelect aria-label="x" options={opts} fullWidth />)).toBe("100%");
+    });
+    it("fullWidth={false} sizes to its content", () => {
+      expect(width(() => <NativeSelect aria-label="x" options={opts} fullWidth={false} />)).not.toBe("100%");
+    });
+    it("does not leak fullWidth onto the select", () => {
+      const { container } = mount(() => <NativeSelect aria-label="x" options={opts} fullWidth />);
+      expect(container.querySelector("select")!.hasAttribute("fullwidth")).toBe(false);
+      expect(container.querySelector("select")!.hasAttribute("fullWidth")).toBe(false);
+    });
   });
 });

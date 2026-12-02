@@ -68,6 +68,15 @@ font-family: var(--ds-font-mono);`}
         </DocTable>
       </Section>
 
+      <Section
+        title="Form controls on touch screens"
+        description="iOS Safari zooms into a focused field whose text is under 16px. Form controls floor their font size with this token, which is 16px under (pointer: coarse)."
+      >
+        <DocTable columns={["Token", "Value", "Use"]}>
+          <tr><td><code>--ds-text-control-min</code></td><td>0px; 16px on touch screens</td><td><code>font-size: max(var(--ds-text-input), var(--ds-text-control-min))</code> on custom text inputs, textareas and selects</td></tr>
+        </DocTable>
+      </Section>
+
       <Section title="Weights">
         <Example class="ty__weights" minHeight={140} code={`font-weight: var(--ds-weight-medium);`} lang="css">
           <For each={weights}>{(w) => <span style={{ "font-weight": `var(${w[0]})` }}>{w[1]} Aa</span>}</For>
