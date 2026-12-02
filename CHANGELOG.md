@@ -16,6 +16,7 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Changed
 
+- `@kobalte/core` is now an optional peer dependency instead of a dependency, so it is no longer installed with the package. Add it yourself (`npm install @kobalte/core`) if you import from the package root, or from the entry points of the overlays, menus and selects (`alert-dialog`, `command-menu`, `context-card`, `context-menu`, `date-picker`, `drawer`, `menu`, `menubar`, `modal`, `popover`, `select`, `split-button`, `toast`, `tooltip`) or of the components built on them (`ai-context`, `checkpoint`, `description`, `inline-citation`, `message`, `model-selector`, `relative-time-card`). An app that imports only other components from their own entry points (`@neaguio/design-system/button`, …) can leave it out.
 - `Text` `color="danger"` and `color="success"` use `--ds-danger-text` and `--ds-success-text` (like the new `warning`, `--ds-warning-text`): lighter on dark backgrounds and darker on light ones, for readable text, instead of the base hues meant for fills and borders. `primary` keeps `--ds-primary`.
 - The `CodeBlock` code area scrolls on both axes (`overflow: auto`), so content capped by `maxHeight` or by your own CSS on `.ds-codeblock__pre` can scroll.
 
