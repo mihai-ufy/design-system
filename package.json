@@ -55,7 +55,6 @@
   "files": [
     "lib",
     "cli/ds.mjs",
-    "cli/registry.json",
     "src/tokens/tokens.css",
     "CHANGELOG.md",
     "THIRD_PARTY_NOTICES.md"
