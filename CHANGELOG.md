@@ -4,9 +4,22 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `ToolHeader` takes a `detail` (the command or file a call works on), shown after the name in monospace and truncated, with the full text as its tooltip.
+- `ToolState` gains `interrupted` for calls that never got a result (an interrupted or replayed session): a neutral "Interrupted" badge without the spinner that `input-available` shows forever.
+- `ToolOutput` takes a `language` label; without it, string output is labelled `text` instead of `json`.
+- `Questionnaire` takes `disabled` and `busy` (locks the controls, `aria-busy`, Submit shows a spinner) and an `actions` slot for extra buttons such as "Decline". When `onSubmit` returns a Promise the form stays busy until it settles, so answers cannot be sent twice.
+
 ### Changed
 
+- `Reasoning` without a `duration` and without having streamed (e.g. a replayed log) is labelled "Reasoning" instead of the invented "Thought for a few seconds".
 - Smaller package: about 1.4 MB unpacked instead of 2.7 MB, and 316 KB packed instead of 553 KB. Source maps are no longer shipped (the JS is unminified and `lib/solid/` is plain JSX, so it stays readable when debugging). Each stylesheet now ships once in `lib/`, and the `solid` build imports it from there. The `ds` CLI's registry is minified and moves from `cli/registry.json` to `lib/registry.json`.
+
+### Fixed
+
+- `MessageScroller` keeps following the end when content grows without a DOM change (an image or embed finishing loading): it now also observes the size of its content. The rows sit in a new `.ds-message-scroller__content` wrapper inside the viewport, which carries the column layout and gap.
+- `Questionnaire` reads `items` once per change instead of on every access, so items written inline in JSX no longer rebuild their prompt and label elements on each render step.
 
 ## [0.3.0] - 2026-12-02
 

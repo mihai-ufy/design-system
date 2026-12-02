@@ -1,12 +1,16 @@
 import { createSignal, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Button } from "../../../components/Button";
 import { Questionnaire, type QuestionnaireItem, type QuestionnaireAnswers } from "../../../components/ai/Questionnaire";
 import "./Questionnaire.css";
 
 const props: PropRow[] = [
   ["items", "QuestionnaireItem[]", "-", "Questions, shown one at a time."],
-  ["onSubmit", "(answers) => void", "-", "Called with { [name]: string | string[] } after the last step. Skipped questions are omitted."],
+  ["onSubmit", "(answers) => void | Promise", "-", "Called with { [name]: string | string[] } after the last step. Skipped questions are omitted. A returned Promise keeps the form busy until it settles."],
+  ["busy", "boolean", "false", "Locks the controls, sets aria-busy and shows Submit loading, e.g. while the answers are sent."],
+  ["disabled", "boolean", "false", "Locks every control."],
+  ["actions", "JSX.Element", "-", "Extra controls in the action row, before Skip and Submit (e.g. Decline)."],
   ["onStepChange", "(index: number) => void", "-", "Called when the active question changes."],
   ["label", "string", '"Questionnaire"', "Accessible name of the form."],
   ["item.name", "string", "-", "Key in the answers."],
@@ -65,6 +69,20 @@ export default function QuestionnairePage() {
         </Example>
       </Section>
 
+      <Section title="Sending and declining" description="Return a Promise from onSubmit to lock the form until it settles; add other actions with actions.">
+        <Example align="stretch" class="qst__demo" code={`<Questionnaire
+  items={[items[0]]}
+  onSubmit={(answers) => sendAnswers(answers)} // a Promise: busy until it settles
+  actions={<Button size="sm" variant="ghost" onClick={decline}>Decline</Button>}
+/>`}>
+          <Questionnaire
+            items={[items[0]]}
+            onSubmit={() => new Promise((r) => setTimeout(r, 1500))}
+            actions={<Button size="sm" variant="ghost">Decline</Button>}
+          />
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={[
@@ -85,6 +103,7 @@ export default function QuestionnairePage() {
           <li>Progress is a <code>progressbar</code> with text such as "Question 2 of 3".</li>
           <li>Validation errors are announced through <code>role="alert"</code>; the free-text field gets <code>aria-invalid</code>.</li>
           <li>Enter in the text field moves to the next question or submits on the last one.</li>
+          <li>While busy the form has <code>aria-busy</code> and the Submit button shows a spinner; locked controls are disabled, so a second submit is impossible.</li>
         </ul>
       </Section>
 

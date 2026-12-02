@@ -7,14 +7,14 @@ import { Button } from "../../../components/Button";
 import "./MessageScroller.css";
 
 const props: PropRow[] = [
-  ["autoScroll", "boolean", "true", "Follow new content while the reader is at the bottom. Scrolling away releases follow mode; the button re-engages it."],
+  ["autoScroll", "boolean", "true", "Follow new content while the reader is at the bottom, including content that grows in place (an image finishing loading). Scrolling away releases follow mode; the button re-engages it."],
   ["defaultScrollPosition", '"start" | "end"', '"end"', "Where the transcript opens."],
   ["threshold", "number", "24", "Pixels from the bottom still counted as at the end."],
   ["label", "string", '"Messages"', "Accessible name of the log region."],
   ["buttonLabel", "string", '"Scroll to latest message"', "Accessible name of the jump button."],
   ["busy", "boolean", "false", "Sets aria-busy while a reply streams so announcements wait for the finished row."],
   ["onAtEndChange", "(atEnd: boolean) => void", "-", "Called when the reader leaves or returns to the bottom."],
-  ["class", "string", "-", "Extra class names on the frame. Other div attributes are forwarded."],
+  ["class", "string", "-", "Extra class names on the frame. Other div attributes, including ref, go to the scrollable viewport."],
   ["children", "JSX.Element", "-", "The transcript rows."],
 ];
 
