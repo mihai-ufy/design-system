@@ -35,7 +35,7 @@ export default function CommandMenuPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { CommandMenu } from "design-system";
+        <Code code={`import { CommandMenu } from "@mihai-ufy/design-system";
 
 const items = [
   { id: "home", label: "Go to Home", group: "Navigation", shortcut: "G H", onSelect: () => … },

@@ -34,7 +34,7 @@ export default function FileTreePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { FileTree } from "design-system";
+        <Code code={`import { FileTree } from "@mihai-ufy/design-system";
 
 <FileTree
   files={[

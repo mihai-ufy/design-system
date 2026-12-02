@@ -39,7 +39,7 @@ export default function StackTracePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { StackTrace } from "design-system";
+        <Code code={`import { StackTrace } from "@mihai-ufy/design-system";
 
 <StackTrace trace={error.stack} />`} />
       </Section>

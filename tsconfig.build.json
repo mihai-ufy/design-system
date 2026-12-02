@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "lib/solid",
+    "declaration": true,
+    "declarationDir": "lib",
+    "types": []
+  },
+  "include": ["src/index.ts", "src/icons/index.ts", "src/icons/sets/*.ts"]
+}

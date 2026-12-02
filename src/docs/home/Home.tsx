@@ -26,7 +26,7 @@ const CLI = [
   "\x1b[2m$ npm run ds -- docs lookup Reasoning\x1b[0m",
   "\x1b[1mReasoning\x1b[0m \x1b[32m(available, ai)\x1b[0m",
   "Collapsible panel that shows a model's thinking.",
-  "\x1b[36mimport\x1b[0m { Reasoning } \x1b[36mfrom\x1b[0m \"design-system\";",
+  "\x1b[36mimport\x1b[0m { Reasoning } \x1b[36mfrom\x1b[0m \"@mihai-ufy/design-system\";",
   "  streaming   boolean   Opens while the model thinks.",
   "  duration    number    Seconds spent thinking.",
 ].join("\n");

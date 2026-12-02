@@ -56,7 +56,7 @@ export default function ChainOfThoughtPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { ChainOfThought, ChainOfThoughtStep } from "design-system";
+        <Code code={`import { ChainOfThought, ChainOfThoughtStep } from "@mihai-ufy/design-system";
 
 <ChainOfThought title="Thought for 3 seconds">
   <ChainOfThoughtStep label="Read the file" />

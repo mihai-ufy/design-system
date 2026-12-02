@@ -19,7 +19,7 @@ export default function SpinnerPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Spinner } from "design-system";
+        <Code code={`import { Spinner } from "@mihai-ufy/design-system";
 
 <Spinner size="sm" label="Saving" />`} />
       </Section>

@@ -20,7 +20,7 @@ export default function LabelPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Label } from "design-system";
+        <Code code={`import { Label } from "@mihai-ufy/design-system";
 
 <Label for="name">Name</Label>
 <input class="ds-input" id="name" />`} />

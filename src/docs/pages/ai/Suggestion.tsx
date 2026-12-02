@@ -66,7 +66,7 @@ export default function SuggestionPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { SuggestionList } from "design-system";
+        <Code code={`import { SuggestionList } from "@mihai-ufy/design-system";
 
 <SuggestionList items={["Explain quantum computing", "How does machine learning work?"]} onSelect={send} />`} />
       </Section>

@@ -32,7 +32,7 @@ export default function PhonePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Phone } from "design-system";
+        <Code code={`import { Phone } from "@mihai-ufy/design-system";
 
 <Phone width={240}>Mobile screen content</Phone>`} />
       </Section>

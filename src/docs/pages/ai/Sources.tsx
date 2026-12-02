@@ -64,7 +64,7 @@ export default function SourcesPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { SourcesList } from "design-system";
+        <Code code={`import { SourcesList } from "@mihai-ufy/design-system";
 
 <SourcesList sources={[{ href: "https://docs.solidjs.com/", title: "SolidJS Documentation" }]} />`} />
       </Section>

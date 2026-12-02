@@ -69,7 +69,7 @@ export default function ConfirmationPage() {
   ConfirmationRequest,
   ConfirmationActions,
   ConfirmationAction,
-} from "design-system";
+} from "@mihai-ufy/design-system";
 
 <Confirmation state="approval-requested">
   <ConfirmationTitle>delete_file</ConfirmationTitle>

@@ -50,7 +50,7 @@ export default function CarouselPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "design-system";`} />
+        <Code code={`import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@mihai-ufy/design-system";`} />
       </Section>
 
       <Section title="Vertical" description={<>Set <code>orientation="vertical"</code>; Up and Down then move between slides.</>}>

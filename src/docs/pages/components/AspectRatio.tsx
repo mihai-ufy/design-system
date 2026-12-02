@@ -21,7 +21,7 @@ export default function AspectRatioPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { AspectRatio } from "design-system";
+        <Code code={`import { AspectRatio } from "@mihai-ufy/design-system";
 
 <AspectRatio ratio={16 / 9}>…</AspectRatio>`} />
       </Section>

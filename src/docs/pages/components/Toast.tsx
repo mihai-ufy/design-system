@@ -24,7 +24,7 @@ export default function ToastPage() {
       </Example>
 
       <Section title="Usage" description="Render one Toaster near the app root, then call toast from anywhere.">
-        <Code code={`import { Toaster, toast } from "design-system";
+        <Code code={`import { Toaster, toast } from "@mihai-ufy/design-system";
 
 // once, near the app root
 <Toaster />

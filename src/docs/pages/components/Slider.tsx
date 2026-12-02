@@ -25,7 +25,7 @@ export default function SliderPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Slider } from "design-system";
+        <Code code={`import { Slider } from "@mihai-ufy/design-system";
 
 <Slider label="Volume" showValue defaultValue={40} />`} />
       </Section>

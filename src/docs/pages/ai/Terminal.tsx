@@ -75,7 +75,7 @@ export default function TerminalPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Terminal } from "design-system";
+        <Code code={`import { Terminal } from "@mihai-ufy/design-system";
 
 <Terminal command="npm test" output={log()} streaming={running()} />`} />
       </Section>

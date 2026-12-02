@@ -24,7 +24,7 @@ export default function EmptyStatePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { EmptyState } from "design-system";
+        <Code code={`import { EmptyState } from "@mihai-ufy/design-system";
 
 <EmptyState title="No results" />`} />
       </Section>

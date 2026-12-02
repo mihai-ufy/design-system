@@ -40,7 +40,7 @@ export default function ModalPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Modal, Button } from "design-system";
+        <Code code={`import { Modal, Button } from "@mihai-ufy/design-system";
 
 <Modal trigger={<Button>Open</Button>} title="Title">
   Body
