@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-03
+
 ### Added
 
 - Per-component entry points: `import { Button } from "@neaguio/design-system/button"` (also `/data-table`, `/prompt-input`, … one per component module, named after it in kebab-case). Each exports what the root exports from that module, types included, and loads the tokens and global styles itself. With `vite-plugin-solid`, which does not pre-bundle the package, a dev server loads about 20 modules for `Button` from its subpath instead of about 360 from the root (cold first load about 0.2 s instead of 0.5 s). They also help bundlers that ignore `sideEffects`. The root entry is unchanged.
@@ -47,6 +49,7 @@ All notable changes to this package are documented here. The format follows [Kee
 - iOS Safari no longer zooms the page when a form field gets focus: on touch screens (`pointer: coarse`) the text in text fields, textareas, native selects, input groups, comboboxes, the command menu search, the feedback comment box, the chat input, the questionnaire answer field and the prompt input is at least 16px. Desktop sizes are unchanged. The floor is the new `--ds-text-control-min` token (`0px`, `16px` on touch screens).
 - `Label` wrapping a text input, textarea or select (instead of using `for`) puts the control on its own full-width row under the label text. It used to squeeze it into one centered row next to the text. Checkboxes and radios still sit inline.
 - `Field`'s label sits 4px above its control, like `TextField`, `Textarea` and `Combobox`; it was 8px. Horizontal fields keep the 8px gap between the label column and the control.
+- `ContextMenu`, `ModelSelector` and `ReasoningEffortSelector` keep keyboard focus on the highlighted item. A frame after opening, focus used to move to the menu container, so Enter selected nothing and screen readers announced the menu instead of the item. (`Menu` got the same fix in 0.3.0.)
 
 ## [0.3.0] - 2026-12-02
 
@@ -66,5 +69,6 @@ First release published to npm.
 - `solid-js` and `@solidjs/web` are peer dependencies (`^2.0.0`); `@kobalte/core` remains a regular dependency.
 - The package is built with TypeScript 7 and Vite 8. Supported tooling for apps: Vite 8 and TypeScript 5.7 or newer (Solid 2's own type declarations need TypeScript 5.7).
 
-[Unreleased]: https://github.com/mihai-ufy/design-system/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/mihai-ufy/design-system/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/mihai-ufy/design-system/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/mihai-ufy/design-system/releases/tag/v0.3.0
