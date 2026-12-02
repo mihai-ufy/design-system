@@ -5318,17 +5318,32 @@
         {
           "name": "items",
           "type": "QuestionnaireItem[]",
-          "description": "items."
+          "description": "Questions, shown one at a time: { name, prompt, description?, required?, multiple?, choices?, input? }."
         },
         {
           "name": "onSubmit",
-          "type": "(answers: QuestionnaireAnswers) => void",
-          "description": "Called with the answers once the last question is submitted. Skipped questions are omitted."
+          "type": "(answers: QuestionnaireAnswers) => void | Promise<unknown>",
+          "description": "Called with the answers once the last question is submitted. Skipped questions are omitted. Return a Promise to keep the form busy (locked, Submit loading) until it settles."
         },
         {
           "name": "onStepChange",
           "type": "(index: number) => void",
           "description": "Called whenever the active step changes."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Locks every control."
+        },
+        {
+          "name": "busy",
+          "type": "boolean",
+          "description": "Locks every control, sets aria-busy and shows Submit loading, e.g. while the answers are being sent."
+        },
+        {
+          "name": "actions",
+          "type": "JSX.Element",
+          "description": "Extra controls for the action row, e.g. a \"Decline\" button."
         },
         {
           "name": "label",
