@@ -1,3 +1,4 @@
+import "./input-base.css";
 import "./Label.css";
 import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";

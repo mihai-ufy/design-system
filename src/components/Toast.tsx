@@ -1,10 +1,10 @@
 import { Toast as KToast, toaster } from "@kobalte/core/toast";
 import type { JSX } from "@solidjs/web";
-import "./Toast.css";
 import { Icon } from "../icons/Icon";
 import { x } from "../icons/glyphs";
 import { Button } from "./Button";
 import { useOverlayDir } from "./overlayDir";
+import "./Toast.css";
 
 export type ToastType = "default" | "success" | "error" | "info" | "warning";
 

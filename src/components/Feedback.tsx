@@ -1,9 +1,9 @@
-import "./Feedback.css";
 import { omit, createSignal, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "./Button";
 import { Icon } from "../icons/Icon";
 import { angry, frown, laugh, meh, smile } from "../icons/glyphs";
+import "./Feedback.css";
 
 const RATINGS = [
   ["Very unhappy", "angry", angry],

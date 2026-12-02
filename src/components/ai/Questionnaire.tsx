@@ -1,7 +1,7 @@
-import "./Questionnaire.css";
 import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "../Button";
+import "./Questionnaire.css";
 
 export interface QuestionnaireChoice { value: string; label: JSX.Element; disabled?: boolean }
 export interface QuestionnaireItem {

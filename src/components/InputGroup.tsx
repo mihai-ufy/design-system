@@ -1,8 +1,8 @@
-import "./InputGroup.css";
 import { omit, createContext, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button, type ButtonProps } from "./Button";
 import { callHandler } from "./callHandler";
+import "./InputGroup.css";
 
 const GroupContext = createContext<{ disabled: () => boolean; invalid: () => boolean }>();
 const useGroup = () => useContext(GroupContext);
