@@ -21,7 +21,7 @@ describe("SplitButton", () => {
     const tc = toggle(container).className;
     for (const k of ["ds-btn--primary", "ds-btn--md", "ds-btn--square"]) expect(tc).toContain(k);
     expect(toggle(container).getAttribute("aria-haspopup")).toBe("true");
-    expect(container.querySelector(".ds-split")!.className.trim()).toBe("ds-split");
+    expect(container.querySelector(".ds-split")!.className.trim()).toBe("ds-split ds-split--md");
     expect(main(container).className.trim()).toBe("ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__main");
   });
   it("does not leak items/menuLabel to the main button", () => {
@@ -33,6 +33,7 @@ describe("SplitButton", () => {
     const { items } = mk();
     const { container } = mount(() => <SplitButton items={items} variant="secondary" size="lg" menuLabel="More" class="zz">Run</SplitButton>);
     expect(container.querySelector(".ds-split")!.className).toContain("zz");
+    expect(container.querySelector(".ds-split")!.className).toContain("ds-split--lg");
     expect(main(container).className).toContain("ds-btn--secondary");
     expect(main(container).className).toContain("ds-btn--lg");
     const tc = toggle(container).className;
