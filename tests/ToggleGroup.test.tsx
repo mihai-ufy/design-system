@@ -108,3 +108,41 @@ describe("ToggleGroup", () => {
     } finally { document.documentElement.dir = ""; }
   });
 });
+
+describe("ToggleGroup roving tab stop", () => {
+  it("only one item is tabbable: the pressed one, then the last focused one", async () => {
+    const { container, user } = mount(() => <><ToggleGroup items={items} defaultValue="italic" /><button>after</button></>);
+    const tabindex = () => btns(container).slice(0, 3).map((b) => b.getAttribute("tabindex"));
+    expect(tabindex()).toEqual(["-1", "0", "-1"]);
+    await user.tab();
+    expect(document.activeElement).toBe(btns(container)[1]);
+    await user.keyboard("{End}");
+    expect(document.activeElement).toBe(btns(container)[2]);
+    expect(tabindex()).toEqual(["-1", "-1", "0"]);
+    await user.tab();
+    expect(document.activeElement!.textContent).toBe("after");
+    await user.tab({ shift: true });
+    expect(document.activeElement).toBe(btns(container)[2]);
+    await user.keyboard("{Home}");
+    expect(document.activeElement).toBe(btns(container)[0]);
+  });
+  it("arrow keys wrap and skip disabled items", async () => {
+    const { container, user } = mount(() => <ToggleGroup items={[...items.slice(0, 2), { value: "x", label: "X", disabled: true }]} />);
+    await user.tab();
+    await user.keyboard("{ArrowLeft}");
+    expect(document.activeElement).toBe(btns(container)[1]);
+    await user.keyboard("{ArrowRight}");
+    expect(document.activeElement).toBe(btns(container)[0]);
+  });
+});
+
+describe("ToggleGroup controlled clearing", () => {
+  it("a rejected click does not leak into state once the parent clears the value", async () => {
+    const [v, setV] = createSignal<string | undefined>("bold");
+    const { container, user } = mount(() => <ToggleGroup items={items} value={v()} />);
+    await user.click(btns(container)[1]); await settle();
+    expect(pressed(container)).toEqual(["true", "false", "false"]);
+    setV(undefined); await settle();
+    expect(pressed(container)).toEqual(["false", "false", "false"]);
+  });
+});

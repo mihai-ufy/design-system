@@ -5,7 +5,8 @@ import type { JSX } from "@solidjs/web";
 import "./Modal.css";
 import "./Menu.css";
 import "./CommandMenu.css";
-import { RtlLocale, useOverlayDir } from "./overlayDir";
+import { RtlLocale } from "./rtlLocale";
+import { useOverlayDir } from "./overlayDir";
 
 export interface CommandItem {
   id: string;

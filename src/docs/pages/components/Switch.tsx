@@ -68,7 +68,7 @@ export default function SwitchPage() {
         </ul>
       </Section>
 
-      <Section title="API reference" description="Built on Kobalte, so keyboard and screen reader support come built in.">
+      <Section title="API reference" description="A native checkbox input with role=switch, so keyboard, form and screen reader support come from the browser.">
         <PropsTable rows={props} />
       </Section>
     </PageShell>

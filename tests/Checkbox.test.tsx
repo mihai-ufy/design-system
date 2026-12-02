@@ -92,3 +92,50 @@ describe("Checkbox", () => {
     expect(input(container).value).toBe("v");
   });
 });
+
+describe("Checkbox (native input)", () => {
+  it("controlled without a parent update keeps the input unchecked", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <Checkbox label="x" checked={false} onChange={fn} />);
+    await user.click(container.querySelector(".ds-checkbox__label")!); await settle();
+    expect(fn).toHaveBeenCalledWith(true);
+    expect(input(container).checked).toBe(false);
+    expect(container.querySelector(".ds-checkbox__control")!.hasAttribute("data-checked")).toBe(false);
+  });
+  it("indeterminate stays set after a click while the prop says so", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <Checkbox label="x" indeterminate onChange={fn} />);
+    await user.click(input(container)); await settle();
+    expect(fn).toHaveBeenCalledWith(true);
+    expect(input(container).indeterminate).toBe(true);
+  });
+  it("label is associated with the input, the control is hidden from AT", () => {
+    const { container } = mount(() => <Checkbox label="Accept terms" />);
+    expect(input(container).labels![0].textContent).toBe("Accept terms");
+    expect(container.querySelector(".ds-checkbox__control")!.getAttribute("aria-hidden")).toBe("true");
+  });
+  it("posts with its form", () => {
+    const { container } = mount(() => <form><Checkbox label="x" name="terms" defaultChecked /></form>);
+    expect(new FormData(container.querySelector("form")!).get("terms")).toBe("on");
+  });
+});
+
+describe("Checkbox form reset", () => {
+  it("returns to defaultChecked and reports it", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <form><Checkbox label="x" name="c" defaultChecked onChange={fn} /></form>);
+    await user.click(input(container)); await settle();
+    expect(input(container).checked).toBe(false);
+    container.querySelector("form")!.reset();
+    await new Promise((r) => setTimeout(r, 0)); await settle();
+    expect(input(container).checked).toBe(true);
+    expect(fn).toHaveBeenLastCalledWith(true);
+    expect(container.querySelector(".ds-checkbox__control")!.hasAttribute("data-checked")).toBe(true);
+  });
+  it("a controlled checkbox keeps its prop after a reset", async () => {
+    const { container } = mount(() => <form><Checkbox label="x" checked /></form>);
+    container.querySelector("form")!.reset();
+    await new Promise((r) => setTimeout(r, 0)); await settle();
+    expect(input(container).checked).toBe(true);
+  });
+});

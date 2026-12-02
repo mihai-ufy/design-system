@@ -1,5 +1,4 @@
-import { Collapsible } from "@kobalte/core/collapsible";
-import { Accordion } from "@kobalte/core/accordion";
+import { Disclosure, DisclosureGroup, DisclosureGroupItem } from "./disclosure";
 import { For } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Collapse.css";
@@ -39,51 +38,50 @@ function Chevron() {
   return <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-collapse__icon" />;
 }
 
-/** Single expandable section, built on Kobalte Collapsible. */
+/** Single expandable section. */
 export function Collapse(props: CollapseProps) {
   return (
-    <Collapsible
+    <Disclosure
       class={["ds-collapse", `ds-collapse--${props.size ?? "md"}`]}
       open={props.open}
       defaultOpen={props.defaultOpen}
       disabled={props.disabled}
       onOpenChange={props.onOpenChange}
     >
-      <Collapsible.Trigger class="ds-collapse__trigger">
+      <Disclosure.Trigger class="ds-collapse__trigger">
         <span class="ds-collapse__title">{props.title}</span>
         <Chevron />
-      </Collapsible.Trigger>
-      <Collapsible.Content class="ds-collapse__content">
+      </Disclosure.Trigger>
+      <Disclosure.Content class="ds-collapse__content">
         <div class="ds-collapse__body">{props.children}</div>
-      </Collapsible.Content>
-    </Collapsible>
+      </Disclosure.Content>
+    </Disclosure>
   );
 }
 
-/** Grouped collapses (accordion), built on Kobalte Accordion. */
+/** Grouped collapses (accordion): arrow keys move between the headers. */
 export function CollapseGroup(props: CollapseGroupProps) {
   return (
-    <Accordion
+    <DisclosureGroup
       class={["ds-collapse-group", `ds-collapse--${props.size ?? "md"}`]}
       multiple={props.type === "multiple"}
-      collapsible
       value={props.value}
       defaultValue={props.defaultValue}
       onChange={props.onChange}
     >
       <For each={props.items}>{(item) => (
-        <Accordion.Item class="ds-collapse ds-collapse--grouped" value={item.value} disabled={item.disabled}>
-          <Accordion.Header class="ds-collapse__header">
-            <Accordion.Trigger class="ds-collapse__trigger">
+        <DisclosureGroupItem class="ds-collapse ds-collapse--grouped" value={item.value} disabled={item.disabled}>
+          <Disclosure.Header class="ds-collapse__header">
+            <Disclosure.Trigger class="ds-collapse__trigger">
               <span class="ds-collapse__title">{item.title}</span>
               <Chevron />
-            </Accordion.Trigger>
-          </Accordion.Header>
-          <Accordion.Content class="ds-collapse__content ds-collapse__content--accordion">
+            </Disclosure.Trigger>
+          </Disclosure.Header>
+          <Disclosure.Content class="ds-collapse__content ds-collapse__content--accordion">
             <div class="ds-collapse__body">{item.content}</div>
-          </Accordion.Content>
-        </Accordion.Item>
+          </Disclosure.Content>
+        </DisclosureGroupItem>
       )}</For>
-    </Accordion>
+    </DisclosureGroup>
   );
 }

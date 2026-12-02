@@ -1,4 +1,4 @@
-import { Collapsible } from "@kobalte/core/collapsible";
+import { Disclosure } from "../disclosure";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
@@ -36,29 +36,29 @@ export interface SourceProps {
 /** Collapsible list of links the agent used for a reply. */
 export function Sources(props: SourcesProps) {
   return (
-    <Collapsible class={["ds-sources", props.class]} open={props.open} defaultOpen={props.defaultOpen}
+    <Disclosure class={["ds-sources", props.class]} open={props.open} defaultOpen={props.defaultOpen}
       onOpenChange={props.onOpenChange}>
       {props.children}
-    </Collapsible>
+    </Disclosure>
   );
 }
 
 export function SourcesTrigger(props: SourcesTriggerProps) {
   return (
-    <Collapsible.Trigger class="ds-sources__trigger">
+    <Disclosure.Trigger class="ds-sources__trigger">
       <Show when={props.children} fallback={<span>Used {props.count} {props.count === 1 ? "source" : "sources"}</span>}>
         {props.children}
       </Show>
       <Icon name="chevron-down" fallback={chevronDown} size="xs" class="ds-sources__chevron" />
-    </Collapsible.Trigger>
+    </Disclosure.Trigger>
   );
 }
 
 export function SourcesContent(props: SourcesContentProps) {
   return (
-    <Collapsible.Content class="ds-sources__content">
+    <Disclosure.Content class="ds-sources__content">
       <ul class="ds-sources__list">{props.children}</ul>
-    </Collapsible.Content>
+    </Disclosure.Content>
   );
 }
 

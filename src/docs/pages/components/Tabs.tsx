@@ -87,7 +87,7 @@ ${itemsCode}
 
       <Section title="Accessibility">
         <ul>
-          <li>Built on Kobalte: roles <code>tablist</code>, <code>tab</code> and <code>tabpanel</code> with <code>aria-selected</code> and <code>aria-controls</code>.</li>
+          <li>Roles <code>tablist</code>, <code>tab</code> and <code>tabpanel</code> with <code>aria-selected</code> and <code>aria-controls</code>; only the selected tab is a tab stop, and arrow keys (mirrored in RTL), Home and End select.</li>
           <li>Arrow keys move between tabs (the axis follows <code>orientation</code>); Home and End jump to the ends.</li>
           <li>Focus rings appear on keyboard focus only. Give the list an <code>aria-label</code>.</li>
         </ul>

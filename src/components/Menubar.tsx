@@ -5,7 +5,8 @@ import "./Menu.css";
 import "./Menubar.css";
 import { Icon } from "../icons/Icon";
 import { check, chevronRight } from "../icons/glyphs";
-import { RtlLocale, useOverlayDir } from "./overlayDir";
+import { RtlLocale } from "./rtlLocale";
+import { useOverlayDir } from "./overlayDir";
 
 export interface MenubarProps {
   children?: JSX.Element;

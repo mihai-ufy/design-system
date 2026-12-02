@@ -9,11 +9,14 @@ const lists = extract((s: State) =>
     const tabs = [...l.querySelectorAll('[role="tab"]')] as HTMLElement[];
     const enabled = tabs.filter((t) => !(t as HTMLButtonElement).disabled);
     const selected = tabs.filter((t) => t.getAttribute("aria-selected") === "true");
+    // a tab strip without content renders no panels at all; then there is nothing to link or show
+    const strip = !l.parentElement?.querySelector('[role="tabpanel"]');
     return {
+      strip,
       n: tabs.length,
       selected: selected.length,
-      // the selected tab (Kobalte only sets aria-controls on it) points at a panel labelled by it
-      linked: selected.every((t) => {
+      // the selected tab points at a panel labelled by it
+      linked: strip || selected.every((t) => {
         const id = t.getAttribute("aria-controls");
         const p = id ? s.document.getElementById(id) : null;
         return !!p && p.getAttribute("aria-labelledby") === t.id;
@@ -33,6 +36,6 @@ const lists = extract((s: State) =>
   }));
 export const one_selected_tab = always(() => lists.current.every((l) => l.n === 0 || l.selected === 1));
 export const tabs_panels_linked = always(() => lists.current.every((l) => l.linked));
-export const selected_panel_visible = always(() => lists.current.every((l) => l.selected === 0 || l.visiblePanels === 1));
+export const selected_panel_visible = always(() => lists.current.every((l) => l.strip || l.selected === 0 || l.visiblePanels === 1));
 export const roving_tabindex = always(() => lists.current.every((l) => l.n === 0 || l.tabbable <= 1));
 export const inactive_panels_hidden = always(() => lists.current.every((l) => l.inactiveHidden));

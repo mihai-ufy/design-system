@@ -55,7 +55,6 @@ describe("Tabs", () => {
     expect(tabs(container)[1].getAttribute("aria-selected")).toBe("true");
   });
   it("roving tabindex: only the selected tab is tabbable and receives focus", async () => {
-    // NOTE: arrow-key navigation inside Kobalte's Tabs does not fire under jsdom/Solid 2 (library limitation), so it is not covered.
     const { container, user } = mount(() => <Tabs items={items} defaultValue="b" />);
     expect(tabs(container).map((t) => t.getAttribute("tabindex")).slice(0, 2)).toEqual(["-1", "0"]);
     await user.tab();
@@ -110,5 +109,96 @@ describe("Tabs", () => {
   it("passes class to the root", () => {
     const { container } = mount(() => <Tabs items={items} class="mine" />);
     expect(container.querySelector(".ds-tabs")!.classList.contains("mine")).toBe(true);
+  });
+});
+
+describe("Tabs keyboard", () => {
+  it("arrow keys move focus and select, skipping disabled tabs and wrapping; Home/End jump", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <Tabs items={items} onChange={fn} />);
+    await user.tab();
+    await user.keyboard("{ArrowRight}"); await settle();
+    expect(document.activeElement).toBe(tabs(container)[1]);
+    expect(fn).toHaveBeenLastCalledWith("b");
+    expect(tabs(container)[1].getAttribute("aria-selected")).toBe("true");
+    expect(tabs(container).map((t) => t.getAttribute("tabindex"))).toEqual(["-1", "0", "-1"]);
+    await user.keyboard("{ArrowRight}"); await settle(); // Gamma is disabled: wraps to Alpha
+    expect(document.activeElement).toBe(tabs(container)[0]);
+    await user.keyboard("{ArrowLeft}"); await settle();
+    expect(document.activeElement).toBe(tabs(container)[1]);
+    await user.keyboard("{Home}"); await settle();
+    expect(document.activeElement).toBe(tabs(container)[0]);
+    await user.keyboard("{End}"); await settle();
+    expect(document.activeElement).toBe(tabs(container)[1]);
+    expect(fn).toHaveBeenLastCalledWith("b");
+  });
+  it("vertical tabs use Up/Down; Left/Right do nothing", async () => {
+    const { container, user } = mount(() => <Tabs items={items} orientation="vertical" />);
+    await user.tab();
+    await user.keyboard("{ArrowRight}"); await settle();
+    expect(document.activeElement).toBe(tabs(container)[0]);
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(document.activeElement).toBe(tabs(container)[1]);
+    await user.keyboard("{ArrowUp}"); await settle();
+    expect(document.activeElement).toBe(tabs(container)[0]);
+  });
+  it("in RTL ArrowLeft moves to the next tab", async () => {
+    document.documentElement.dir = "rtl";
+    try {
+      const { container, user } = mount(() => <Tabs items={items} />);
+      await user.tab();
+      await user.keyboard("{ArrowLeft}"); await settle();
+      expect(document.activeElement).toBe(tabs(container)[1]);
+    } finally { document.documentElement.dir = ""; }
+  });
+  it("controlled tabs keep the selection but move focus until the parent updates", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <Tabs items={items} value="a" onChange={fn} />);
+    await user.tab();
+    await user.keyboard("{ArrowRight}"); await settle();
+    expect(fn).toHaveBeenCalledWith("b");
+    expect(tabs(container)[0].getAttribute("aria-selected")).toBe("true");
+  });
+  it("panels are labelled tab stops and ids survive values with spaces", () => {
+    const { container } = mount(() => <Tabs items={[{ value: "a b", label: "AB", content: "x" }]} />);
+    const tab = tabs(container)[0];
+    const panel = container.querySelector('[role="tabpanel"]')!;
+    expect(tab.id).not.toContain(" ");
+    expect(tab.getAttribute("aria-controls")).toBe(panel.id);
+    expect(panel.getAttribute("tabindex")).toBe("0");
+  });
+  it("positions the indicator under the selected tab", async () => {
+    const { container } = mount(() => <Tabs items={items} />);
+    await settle();
+    const ind = container.querySelector<HTMLElement>(".ds-tabs__indicator")!;
+    expect(ind.style.getPropertyValue("--ds-tabs-indicator-size")).toMatch(/px$/);
+    expect(ind.style.getPropertyValue("--ds-tabs-indicator-offset")).toMatch(/px$/);
+  });
+});
+
+describe("Tabs selection is always valid", () => {
+  it("a disabled first tab is not selected by default", async () => {
+    const fn = vi.fn();
+    const { container } = mount(() => <Tabs items={[{ value: "a", label: "A", disabled: true }, { value: "b", label: "B", content: "b" }]} onChange={fn} />);
+    await settle();
+    expect(tabs(container).map((t) => t.getAttribute("aria-selected"))).toEqual(["false", "true"]);
+    expect(fn).toHaveBeenCalledWith("b");
+  });
+  it("removing the selected item selects the first enabled one", async () => {
+    const [list, setList] = createSignal(items);
+    const { container, user } = mount(() => <Tabs items={list()} />);
+    await user.click(tabs(container)[1]); await settle();
+    setList([items[0], items[2]]); await settle();
+    expect(tabs(container).map((t) => t.getAttribute("aria-selected"))).toEqual(["true", "false"]);
+    expect(container.querySelectorAll(".ds-tabs__content[data-selected]").length).toBe(1);
+  });
+  it("a panel with focusable content is not itself a tab stop", () => {
+    const { container } = mount(() => <Tabs items={[{ value: "a", label: "A", content: <button>in</button> }]} />);
+    expect(container.querySelector('[role="tabpanel"]')!.hasAttribute("tabindex")).toBe(false);
+  });
+  it("ids stay unique for values differing only in escaped characters", () => {
+    const { container } = mount(() => <Tabs items={[{ value: "a.b", label: "1" }, { value: "a_2eb", label: "2" }]} />);
+    const [x, y] = tabs(container);
+    expect(x.id).not.toBe(y.id);
   });
 });

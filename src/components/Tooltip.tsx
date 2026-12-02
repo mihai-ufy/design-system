@@ -1,7 +1,8 @@
 import { Tooltip as KTooltip } from "@kobalte/core/tooltip";
 import type { JSX } from "@solidjs/web";
 import "./Tooltip.css";
-import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
+import { RtlLocale } from "./rtlLocale";
+import { resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export interface TooltipProps {
   /** Tooltip content. */

@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
 import { Avatar, AvatarGroup } from "../src/components/Avatar";
 
@@ -55,5 +56,44 @@ describe("Avatar", () => {
   it("exact class names without extras", () => {
     expect(mount(() => <Avatar name="A" />).container.querySelector(".ds-avatar")!.className).toBe("ds-avatar ds-avatar--md");
     expect(mount(() => <Avatar name="A" shape="square" size="sm" />).container.querySelector(".ds-avatar")!.className).toBe("ds-avatar ds-avatar--sm ds-avatar--square");
+  });
+});
+
+describe("Avatar image loading", () => {
+  it("shows the image once it loads and drops the fallback", async () => {
+    const { container } = mount(() => <Avatar name="Ada Lovelace" src="http://x/y.png" />);
+    const img = container.querySelector<HTMLImageElement>(".ds-avatar__image")!;
+    expect(img.style.display).toBe("none");
+    expect(img.getAttribute("alt")).toBe("");
+    img.dispatchEvent(new Event("load")); await settle();
+    expect(img.style.display).toBe("");
+    expect(container.querySelector(".ds-avatar__fallback")).toBeNull();
+  });
+  it("keeps initials and removes the image when it fails", async () => {
+    const { container } = mount(() => <Avatar name="Ada Lovelace" src="http://x/broken.png" />);
+    container.querySelector(".ds-avatar__image")!.dispatchEvent(new Event("error")); await settle();
+    expect(container.querySelector(".ds-avatar__image")).toBeNull();
+    expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("AL");
+  });
+  it("a new src starts loading again after an error", async () => {
+    const [src, setSrc] = createSignal("http://x/broken.png");
+    const { container } = mount(() => <Avatar name="Ada Lovelace" src={src()} />);
+    container.querySelector(".ds-avatar__image")!.dispatchEvent(new Event("error")); await settle();
+    setSrc("http://x/ok.png"); await settle();
+    expect(container.querySelector<HTMLImageElement>(".ds-avatar__image")!.src).toBe("http://x/ok.png");
+  });
+});
+
+describe("Avatar src changes", () => {
+  it("falls back to initials when src is removed after an image loaded", async () => {
+    const [src, setSrc] = createSignal<string | undefined>("http://x/y.png");
+    const { container } = mount(() => <Avatar name="Ada Lovelace" src={src()} />);
+    const img = container.querySelector<HTMLImageElement>(".ds-avatar__image")!;
+    Object.defineProperty(img, "complete", { value: true });
+    Object.defineProperty(img, "naturalWidth", { value: 10 });
+    img.dispatchEvent(new Event("load")); await settle();
+    expect(container.querySelector(".ds-avatar__fallback")).toBeNull();
+    setSrc(undefined); await settle();
+    expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("AL");
   });
 });

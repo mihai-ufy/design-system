@@ -4,7 +4,8 @@ import type { JSX } from "@solidjs/web";
 import type { ButtonProps } from "./Button";
 import "./Button.css";
 import "./Menu.css";
-import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
+import { RtlLocale } from "./rtlLocale";
+import { resolvePlacement, useOverlayDir } from "./overlayDir";
 import { keepMenuAutoFocus } from "./menuFocus";
 
 export type MenuEntry =

@@ -6,7 +6,7 @@ import { DocTable, Example, Section } from "../../kit";
 const checklist = [
   ["Button", "Native <button>; type defaults to \"button\"; focus-visible ring.", "Give icon-only buttons an aria-label."],
   ["TextField", "Visible <label for>; aria-invalid on error; aria-describedby points at the hint or error.", "Always pass label. Write errors that say how to fix the problem."],
-  ["Switch", "Kobalte Switch: role=\"switch\", real hidden input, label association, Space toggles.", "Keep the label describing the setting, not the state."],
+  ["Switch", "Native <input type=\"checkbox\" role=\"switch\">, visually hidden; <label for> association, Space toggles.", "Keep the label describing the setting, not the state."],
   ["Card", "Title renders as <h3>.", "Check the heading level fits the page outline."],
   ["Badge", "Plain text in a span; no role.", "Do not rely on tone color alone; the text must carry the meaning."],
 ];
@@ -38,11 +38,11 @@ export default function AccessibilityPage() {
       </Section>
 
       <Section title="Keyboard support" description="Native controls keep native behavior.">
-        <p>Tab and Shift+Tab move focus, Enter or Space activate a Button, and disabled buttons leave the tab order. Switch, built on Kobalte, toggles with Space. Keep tab order matching visual order and do not use positive <code>tabindex</code> values.</p>
+        <p>Tab and Shift+Tab move focus, Enter or Space activate a Button, and disabled buttons leave the tab order. Switch and Checkbox are native inputs, so Space toggles them and forms post them. Keep tab order matching visual order and do not use positive <code>tabindex</code> values.</p>
       </Section>
 
-      <Section title="Kobalte primitives" description="Where a widget needs roles, state and keyboard handling that HTML lacks, the system wraps Kobalte rather than reimplementing it.">
-        <p>Switch, Checkbox, Select, Menu, Modal, Tabs, and Tooltip are built this way. Kobalte exposes state as data attributes (<code>data-checked</code>, <code>data-disabled</code>) which the styles use, so visual and accessible state cannot drift apart. Overlays and composite widgets rely on Kobalte for focus trapping and return of focus.</p>
+      <Section title="Kobalte primitives" description="Where a widget needs behaviour that is hard to rebuild well, the system wraps Kobalte rather than reimplementing it.">
+        <p>Select, Menu, ContextMenu, Menubar, Modal, Drawer, AlertDialog, Popover, Tooltip and Toast are built this way: typeahead, submenus, focus trapping, scroll locking, dismissal layering and return of focus come from Kobalte. Simpler widgets are built in-house on native elements: Checkbox and Switch are real inputs, Collapse, Accordion and the AI panels share a small disclosure primitive, and Tabs and ToggleGroup share a roving-focus helper. Either way, state is exposed as data attributes (<code>data-checked</code>, <code>data-expanded</code>, <code>data-disabled</code>) which the styles use, so visual and accessible state cannot drift apart.</p>
       </Section>
 
       <Section title="ARIA labelling">

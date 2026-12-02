@@ -116,3 +116,71 @@ describe("CollapseGroup", () => {
     expect(d.container.querySelector(".ds-collapse-group")!.className).toContain("ds-collapse--md");
   });
 });
+
+const animEvent = (type: string, animationName: string) => Object.assign(new Event(type), { animationName });
+
+describe("Collapse content presence", () => {
+  const animate = () => {
+    const style = document.createElement("style");
+    style.textContent = ".ds-collapse__content[data-closed] { animation-name: ds-collapse-up; animation-duration: 200ms; }";
+    document.head.append(style);
+    return () => style.remove();
+  };
+  it("stays mounted while its closing animation runs, then unmounts", async () => {
+    const cleanup = animate();
+    try {
+      const { container, user } = mount(() => <Collapse title="T" defaultOpen>Body</Collapse>);
+      const content = container.querySelector<HTMLElement>(".ds-collapse__content")!;
+      expect(content.style.animationName).toBe("none"); // open on first render: no entrance animation
+      await user.click(trig(container)[0]); await settle();
+      expect(content.isConnected).toBe(true);
+      expect(content.hasAttribute("data-closed")).toBe(true);
+      expect(content.style.animationName).toBe("");
+      expect(content.style.getPropertyValue("--ds-disclosure-height")).toMatch(/px$/);
+      content.dispatchEvent(animEvent("animationcancel", "ds-collapse-down")); await settle(); // the cancelled opening animation
+      expect(content.isConnected).toBe(true);
+      content.dispatchEvent(animEvent("animationend", "ds-collapse-up")); await settle();
+      expect(container.querySelector(".ds-collapse__content")).toBeNull();
+    } finally { cleanup(); }
+  });
+  it("reopening during the closing animation keeps the same content", async () => {
+    const cleanup = animate();
+    try {
+      const { container, user } = mount(() => <Collapse title="T" defaultOpen>Body</Collapse>);
+      const content = container.querySelector(".ds-collapse__content")!;
+      await user.click(trig(container)[0]); await settle();
+      await user.click(trig(container)[0]); await settle();
+      content.dispatchEvent(animEvent("animationend", "ds-collapse-up")); await settle();
+      expect(container.querySelector(".ds-collapse__content")).toBe(content);
+      expect(content.hasAttribute("data-expanded")).toBe(true);
+    } finally { cleanup(); }
+  });
+  it("root and trigger expose data-expanded / data-closed", async () => {
+    const { container, user } = mount(() => <Collapse title="T">Body</Collapse>);
+    const root = container.querySelector(".ds-collapse")!;
+    expect(root.hasAttribute("data-closed")).toBe(true);
+    await user.click(trig(container)[0]); await settle();
+    expect(root.hasAttribute("data-expanded")).toBe(true);
+    expect(trig(container)[0].hasAttribute("data-expanded")).toBe(true);
+    expect(trig(container)[0].getAttribute("type")).toBe("button");
+  });
+});
+
+describe("Collapse aria-controls", () => {
+  it("only points at content that is rendered", async () => {
+    const { Disclosure } = await import("../src/components/disclosure");
+    const { container, user } = mount(() => <Disclosure><Disclosure.Trigger>T</Disclosure.Trigger></Disclosure>);
+    const t = container.querySelector("button")!;
+    await user.click(t); await settle();
+    expect(t.getAttribute("aria-expanded")).toBe("true");
+    expect(t.hasAttribute("aria-controls")).toBe(false);
+  });
+  it("group headers carry the section's data attributes", async () => {
+    const { container, user } = mount(() => <CollapseGroup items={items} />);
+    const h = container.querySelector(".ds-collapse__header")!;
+    expect(h.hasAttribute("data-closed")).toBe(true);
+    await user.click(trig(container)[0]); await settle();
+    expect(h.hasAttribute("data-expanded")).toBe(true);
+    expect(container.querySelectorAll(".ds-collapse__header")[2].hasAttribute("data-disabled")).toBe(true);
+  });
+});

@@ -61,7 +61,7 @@ decorative Spinner) would unlock about 15 more reuse changes. They are API decis
 ## Considered and skipped
 
 - **Pagination items, ThemeSwitcher radios, Feedback rating:** different semantics (radio or `aria-current`) or a different look; Button/ToggleGroup would change behaviour.
-- **AI disclosures (Reasoning, ChainOfThought, Task, Tool, Plan, Subagent, Sources, Trace):** they use Kobalte Collapsible parts with custom headers. `Collapse` is all-in-one (title + chevron at the end) and can't express them.
+- **AI disclosures (Reasoning, ChainOfThought, Task, Tool, Plan, Subagent, Sources, Trace):** they use the in-house disclosure parts (`src/components/disclosure.tsx`) with custom headers. `Collapse` is all-in-one (title + chevron at the end) and can't express them.
 - **Menu/Menubar/CommandMenu/ContextMenu shortcuts:** these are plain muted `<kbd>` on purpose; `KeyboardInput` draws a keycap.
 - **TextField/Textarea/Radio/Slider labels:** these share `.ds-field__*` classes, which is consistent already. Moving them to `Label`/`ErrorMessage` is a system-wide design call.
 - **ButtonGroup separator:** Separator leaves out `aria-orientation` for horizontal, which the test and a11y need.

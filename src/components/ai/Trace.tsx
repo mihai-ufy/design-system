@@ -1,4 +1,4 @@
-import { Collapsible } from "@kobalte/core/collapsible";
+import { Disclosure } from "../disclosure";
 import { createContext, omit, Show, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
@@ -60,9 +60,9 @@ export function TraceCollapsible(props: TraceCollapsibleProps) {
   const [isOpen, setOpen] = useControllable(() => props.open, props.defaultOpen ?? false, (o) => props.onOpenChange?.(o));
   return (
     <OpenContext value={isOpen}>
-      <Collapsible class={["ds-trace__collapsible", props.class]} open={isOpen()} onOpenChange={setOpen}>
+      <Disclosure class={["ds-trace__collapsible", props.class]} open={isOpen()} onOpenChange={setOpen}>
         {props.children}
-      </Collapsible>
+      </Disclosure>
     </OpenContext>
   );
 }
@@ -70,10 +70,10 @@ export function TraceCollapsible(props: TraceCollapsibleProps) {
 /** Toggle button wrapping a TraceLine. Adds a chevron after the line. */
 export function TraceCollapsibleTrigger(props: { children?: JSX.Element; class?: string }) {
   return (
-    <Collapsible.Trigger class={["ds-trace__trigger", props.class]}>
+    <Disclosure.Trigger class={["ds-trace__trigger", props.class]}>
       {props.children}
       <Icon name="chevron-right" fallback={chevronRight} size="xs" class="ds-trace__chevron" />
-    </Collapsible.Trigger>
+    </Disclosure.Trigger>
   );
 }
 
@@ -90,7 +90,7 @@ export function TraceCollapsibleContent(props: TraceCollapsibleContentProps) {
   return (
     <Show
       when={props.keepMounted}
-      fallback={<Collapsible.Content class={["ds-trace__content", props.class]}>{inner()}</Collapsible.Content>}
+      fallback={<Disclosure.Content class={["ds-trace__content", props.class]}>{inner()}</Disclosure.Content>}
     >
       <div class={["ds-trace__content", props.class]} hidden={!open()}>{inner()}</div>
     </Show>
