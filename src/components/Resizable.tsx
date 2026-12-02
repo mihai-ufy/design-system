@@ -1,6 +1,7 @@
 import "./Resizable.css";
 import { createContext, createSignal, omit, onSettled, Show, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { isRtl } from "./overlayDir";
 
 type Direction = "horizontal" | "vertical";
 interface PanelCfg { min: () => number; max: () => number; def: () => number | undefined }
@@ -145,14 +146,14 @@ export function ResizableHandle(props: ResizableHandleProps) {
   const onPointerMove: JSX.EventHandler<HTMLDivElement, PointerEvent> = (e) => {
     if (!active || !startLen) return;
     const pos = vertical() ? e.clientY : e.clientX;
-    const sign = !vertical() && getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1;
+    const sign = !vertical() && isRtl(e.currentTarget) ? -1 : 1;
     ctx.resize(index, startSize + (sign * (pos - startPos) / startLen) * 100 - (now() ?? 0));
   };
   const end = () => { active = false; setDragging(false); };
 
   const onKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {
     if (props.disabled) return;
-    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    const rtl = isRtl(e.currentTarget);
     const dec = vertical() ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
     const inc = vertical() ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
     const cur = now() ?? 0;

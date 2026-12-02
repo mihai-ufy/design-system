@@ -48,7 +48,7 @@ export function InputGroupAddon(props: InputGroupAddonProps) {
     <div
       {...rest}
       data-align={align()}
-      class={[`ds-input-group__addon ds-input-group__addon--${align()}`, props.class]}
+      class={["ds-input-group__addon", `ds-input-group__addon--${align()}`, props.class]}
       onClick={onClick}
     >
       {props.children}
@@ -65,7 +65,7 @@ export function InputGroupInput(props: InputGroupInputProps) {
     <input
       {...rest}
       disabled={props.disabled || g?.disabled()}
-      aria-invalid={g?.invalid() ? "true" : (props["aria-invalid"] as any)}
+      aria-invalid={g?.invalid() ? "true" : props["aria-invalid"]}
       class={["ds-input-group__control", props.class]}
     />
   );
@@ -80,7 +80,7 @@ export function InputGroupTextarea(props: InputGroupTextareaProps) {
     <textarea
       {...rest}
       disabled={props.disabled || g?.disabled()}
-      aria-invalid={g?.invalid() ? "true" : (props["aria-invalid"] as any)}
+      aria-invalid={g?.invalid() ? "true" : props["aria-invalid"]}
       class={["ds-input-group__control ds-input-group__textarea", props.class]}
     />
   );

@@ -2,6 +2,7 @@ import "./MessageScroller.css";
 import { createSignal, onSettled, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons";
+import { callHandler } from "../callHandler";
 
 export interface MessageScrollerProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Follow new content while the reader is at the bottom. Scrolling away releases follow mode. Default true. */
@@ -59,7 +60,7 @@ export function MessageScroller(props: MessageScrollerProps) {
         aria-busy={props.busy ? "true" : undefined}
         class="ds-message-scroller__viewport"
         data-at-end={atEnd() ? "" : undefined}
-        onScroll={(e) => { sync(); const h = props.onScroll; if (typeof h === "function") h(e); }}
+        onScroll={(e) => { sync(); callHandler(props.onScroll, e); }}
       >
         {props.children}
       </div>

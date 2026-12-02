@@ -1,7 +1,7 @@
 import "./Icon.css";
 import type { JSX } from "@solidjs/web";
 import { resolveIcon, useIconSet } from "./context";
-import type { IconName, IconRenderProps } from "./types";
+import type { IconName, IconRenderProps, IconSet } from "./types";
 
 export type IconSize = "xs" | "sm" | "md" | "lg" | "xl";
 
@@ -22,17 +22,15 @@ export function Icon(props: IconProps) {
   const resolved = () => resolveIcon(set(), props.name);
   const px = () => (typeof props.size === "number" ? props.size : undefined);
   // Size classes go on every icon; the fill/stroke reset only on SVG-string icons, so plugged-in components keep their own paint.
-  const cls = (svg: boolean) => {
-    const s = resolved().set;
-    return [
+  const cls = (set: IconSet, svg: boolean) =>
+    [
       "ds-icon",
       px() === undefined && `ds-icon--${props.size ?? "md"}`,
       svg && "ds-icon--svg",
-      svg && (s.stroke ? "ds-icon--stroke" : "ds-icon--fill"),
-      `ds-icon--${s.id}`,
+      svg && (set.stroke ? "ds-icon--stroke" : "ds-icon--fill"),
+      `ds-icon--${set.id}`,
       props.class,
     ].filter(Boolean).join(" ");
-  };
   const style = () => (px() === undefined ? props.style : { width: `${px()}px`, height: `${px()}px`, ...props.style });
   const a11y = (): Pick<IconRenderProps, "aria-hidden" | "aria-label" | "role"> =>
     props.label ? { role: "img", "aria-label": props.label } : { "aria-hidden": "true" };
@@ -43,7 +41,7 @@ export function Icon(props: IconProps) {
         const r = resolved();
         if (typeof r.def === "function") {
           const Custom = r.def;
-          return <Custom class={cls(false)} size={px()} style={style()} data-icon={props.name} {...a11y()} />;
+          return <Custom class={cls(r.set, false)} size={px()} style={style()} data-icon={props.name} {...a11y()} />;
         }
         return (
           <svg
@@ -51,7 +49,7 @@ export function Icon(props: IconProps) {
             viewBox={r.set.viewBox}
             width={px()}
             height={px()}
-            class={cls(true)}
+            class={cls(r.set, true)}
             style={style()}
             data-icon={props.name}
             {...a11y()}

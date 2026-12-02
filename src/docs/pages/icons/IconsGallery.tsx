@@ -229,13 +229,13 @@ export default function IconsGallery() {
 
       <div class="icons-gallery__bar">
         <label class="icons-search">
-          <Icon name="search" size="sm" class="icons-search__icon" />
+          <Icon name="search" size="sm" />
           <span class="doc-sr">Search icons</span>
           <input ref={search} type="search" placeholder={`Search ${fmt(data()?.catalog.icons.length ?? ICON_COUNTS[lib().prefix] ?? 0)} ${lib().name} icons…`} value={input()}
             onInput={(e) => onInput(e.currentTarget.value)} autocomplete="off" spellcheck={false} />
           <kbd class="icons-search__kbd" aria-hidden="true">/</kbd>
         </label>
-        <ToggleGroup class="icons-gallery__only" aria-label="Show" size="sm" variant="outline" value={only()}
+        <ToggleGroup aria-label="Show" size="sm" variant="outline" value={only()}
           onChange={(v) => { if (v) { setOnly(v as "all" | "semantic"); setLimit(PAGE); } }}
           items={[{ value: "all", label: "All" }, { value: "semantic", label: `Design system (${ICON_NAMES.length})` }]} />
         <div class="icons-gallery__default">
@@ -256,7 +256,7 @@ export default function IconsGallery() {
 
       <div class="icons-gallery__body">
         <div class="icons-gallery__main">
-          <Show when={data()} fallback={<div class="icons-grid icons-grid--loading" aria-hidden="true"><For each={Array.from({ length: 48 })}>{() => <div class="icons-tile icons-tile--ghost" />}</For></div>}>
+          <Show when={data()} fallback={<div class="icons-grid" aria-hidden="true"><For each={Array.from({ length: 48 })}>{() => <div class="icons-tile icons-tile--ghost" />}</For></div>}>
             {(d) => (
               <Show when={results().length} fallback={
                 <div class="icons-empty">

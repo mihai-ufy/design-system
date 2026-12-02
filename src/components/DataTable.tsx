@@ -55,8 +55,8 @@ export interface DataTableProps<T> extends Omit<JSX.HTMLAttributes<HTMLDivElemen
 export function DataTable<T extends Record<string, any>>(props: DataTableProps<T>) {
   const rest = omit(props, "columns", "data", "getRowId", "selectable", "selected", "defaultSelected", "onSelectionChange",
     "filterable", "filterPlaceholder", "filterColumn", "pageSize", "pageSizeOptions", "onPageSizeChange", "sort", "defaultSort", "onSortChange", "aria-label", "emptyMessage", "class");
-  const [selected, setSelected] = useControllable(() => props.selected, props.defaultSelected ?? [], props.onSelectionChange);
-  const [sort, setSort] = useControllable<DataTableSort>(() => props.sort, props.defaultSort ?? null, props.onSortChange);
+  const [selected, setSelected] = useControllable(() => props.selected, props.defaultSelected ?? [], (ids) => props.onSelectionChange?.(ids));
+  const [sort, setSort] = useControllable<DataTableSort>(() => props.sort, props.defaultSort ?? null, (s) => props.onSortChange?.(s));
   const [filter, setFilter] = createSignal("");
   const [pageRaw, setPage] = createSignal(1);
   const [innerSize, setInnerSize] = createSignal<number | undefined>(undefined);

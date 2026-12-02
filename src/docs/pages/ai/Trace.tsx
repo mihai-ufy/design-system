@@ -23,11 +23,6 @@ const props: PropRow[] = [
   ["TraceCollapsibleContent: keepMounted", "boolean", "false", "Keep detail mounted while closed to preserve nested state."],
 ];
 
-const SearchIcon = () => <Icon name="search" size="xs" />;
-const TerminalIcon = () => <Icon name="terminal" size="xs" />;
-const FileIcon = () => <Icon name="file" size="xs" />;
-const CheckIcon = () => <Icon name="check" size="xs" />;
-
 function Live() {
   const [running, setRunning] = createSignal(false);
   const [open, setOpen] = createSignal<boolean>();
@@ -45,7 +40,7 @@ function Live() {
         <TraceCollapsible open={open() ?? running()} onOpenChange={setOpen}>
           <TraceCollapsibleTrigger>
             <TraceLine status={running() ? "running" : undefined}>
-              <TraceIcon><TerminalIcon /></TraceIcon>
+              <TraceIcon><Icon name="terminal" size="xs" /></TraceIcon>
               <TraceTitle>{running() ? "Running pnpm test" : "Ran pnpm test"}</TraceTitle>
               <TraceDescription>{running() ? "" : "3.5s"}</TraceDescription>
             </TraceLine>
@@ -71,28 +66,28 @@ export default function TracePage() {
         class="trc__demo"
         code={`<Trace>
   <TraceLine>
-    <TraceIcon><SearchIcon /></TraceIcon>
+    <TraceIcon><Icon name="search" size="xs" /></TraceIcon>
     <TraceTitle>Searched for minimumReleaseAge</TraceTitle>
     <TraceDescription>12 results</TraceDescription>
   </TraceLine>
   <TraceLine>
-    <TraceIcon><FileIcon /></TraceIcon>
+    <TraceIcon><Icon name="file" size="xs" /></TraceIcon>
     <TraceTitle>Edited src/config.ts</TraceTitle>
-    <TraceIcon><CheckIcon /></TraceIcon>
+    <TraceIcon><Icon name="check" size="xs" /></TraceIcon>
   </TraceLine>
 </Trace>`}
       >
         <Trace>
-          <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Searched for minimumReleaseAge</TraceTitle><TraceDescription>12 results</TraceDescription></TraceLine>
-          <TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceIcon><CheckIcon /></TraceIcon></TraceLine>
+          <TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Searched for minimumReleaseAge</TraceTitle><TraceDescription>12 results</TraceDescription></TraceLine>
+          <TraceLine><TraceIcon><Icon name="file" size="xs" /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceIcon><Icon name="check" size="xs" /></TraceIcon></TraceLine>
         </Trace>
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Trace, TraceLine, TraceIcon, TraceTitle, TraceDescription } from "@mihai-ufy/design-system";
+        <Code code={`import { Icon, Trace, TraceLine, TraceIcon, TraceTitle } from "@mihai-ufy/design-system";
 
 <Trace>
-  <TraceLine><TraceIcon>{icon}</TraceIcon><TraceTitle>Ran pnpm install</TraceTitle></TraceLine>
+  <TraceLine><TraceIcon><Icon name="terminal" size="xs" /></TraceIcon><TraceTitle>Ran pnpm install</TraceTitle></TraceLine>
 </Trace>`} />
       </Section>
 
@@ -100,7 +95,7 @@ export default function TracePage() {
         <Example align="stretch" class="trc__demo" code={`<Trace>
   <TraceCollapsible>
     <TraceCollapsibleTrigger>
-      <TraceLine><TraceIcon><TerminalIcon /></TraceIcon><TraceTitle>Ran node --version</TraceTitle></TraceLine>
+      <TraceLine><TraceIcon><Icon name="terminal" size="xs" /></TraceIcon><TraceTitle>Ran node --version</TraceTitle></TraceLine>
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent>v24.18.0</TraceCollapsibleContent>
   </TraceCollapsible>
@@ -108,7 +103,7 @@ export default function TracePage() {
           <Trace>
             <TraceCollapsible>
               <TraceCollapsibleTrigger>
-                <TraceLine><TraceIcon><TerminalIcon /></TraceIcon><TraceTitle>Ran node --version</TraceTitle></TraceLine>
+                <TraceLine><TraceIcon><Icon name="terminal" size="xs" /></TraceIcon><TraceTitle>Ran node --version</TraceTitle></TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent><span class="trc__out">v24.18.0</span></TraceCollapsibleContent>
             </TraceCollapsible>
@@ -120,10 +115,10 @@ export default function TracePage() {
         <Example align="stretch" class="trc__demo" code={`<Trace>
   <TraceCollapsible defaultOpen>
     <TraceCollapsibleTrigger>
-      <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Explored the codebase</TraceTitle><TraceDescription>3 steps</TraceDescription></TraceLine>
+      <TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Explored the codebase</TraceTitle><TraceDescription>3 steps</TraceDescription></TraceLine>
     </TraceCollapsibleTrigger>
     <TraceCollapsibleContent keepMounted>
-      <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Searched for session refresh</TraceTitle></TraceLine>
+      <TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Searched for session refresh</TraceTitle></TraceLine>
       <TraceCollapsible>
         <TraceCollapsibleTrigger>…</TraceCollapsibleTrigger>
         <TraceCollapsibleContent>212 lines</TraceCollapsibleContent>
@@ -134,13 +129,13 @@ export default function TracePage() {
           <Trace>
             <TraceCollapsible defaultOpen>
               <TraceCollapsibleTrigger>
-                <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Explored the codebase</TraceTitle><TraceDescription>3 steps</TraceDescription></TraceLine>
+                <TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Explored the codebase</TraceTitle><TraceDescription>3 steps</TraceDescription></TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent keepMounted>
-                <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Searched for session refresh</TraceTitle></TraceLine>
+                <TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Searched for session refresh</TraceTitle></TraceLine>
                 <TraceCollapsible>
                   <TraceCollapsibleTrigger>
-                    <TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Read auth/session.ts</TraceTitle></TraceLine>
+                    <TraceLine><TraceIcon><Icon name="file" size="xs" /></TraceIcon><TraceTitle>Read auth/session.ts</TraceTitle></TraceLine>
                   </TraceCollapsibleTrigger>
                   <TraceCollapsibleContent><span class="trc__out">212 lines</span></TraceCollapsibleContent>
                 </TraceCollapsible>
@@ -154,12 +149,12 @@ export default function TracePage() {
         <Example align="stretch" class="trc__demo" code={`<Trace>
   <TraceLink href="#/ai/trace"><TraceLine>…</TraceLine></TraceLink>
   <TraceLink href="https://ui.shadcn.com/docs/components/base/trace" target="_blank">
-    <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Read the shadcn Trace docs</TraceTitle></TraceLine>
+    <TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Read the shadcn Trace docs</TraceTitle></TraceLine>
   </TraceLink>
 </Trace>`}>
           <Trace>
-            <TraceLink href="#/ai/trace"><TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Opened the changelog</TraceTitle></TraceLine></TraceLink>
-            <TraceLink href="https://ui.shadcn.com/docs/components/base/trace" target="_blank"><TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Read the shadcn Trace docs</TraceTitle></TraceLine></TraceLink>
+            <TraceLink href="#/ai/trace"><TraceLine><TraceIcon><Icon name="file" size="xs" /></TraceIcon><TraceTitle>Opened the changelog</TraceTitle></TraceLine></TraceLink>
+            <TraceLink href="https://ui.shadcn.com/docs/components/base/trace" target="_blank"><TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Read the shadcn Trace docs</TraceTitle></TraceLine></TraceLink>
           </Trace>
         </Example>
       </Section>
@@ -167,7 +162,7 @@ export default function TracePage() {
       <Section title="Sources" description="A collapsible whose content is a list of links.">
         <Example align="stretch" class="trc__demo" code={`<TraceCollapsible>
   <TraceCollapsibleTrigger>
-    <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Searched the web</TraceTitle><TraceDescription>3 sources</TraceDescription></TraceLine>
+    <TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Searched the web</TraceTitle><TraceDescription>3 sources</TraceDescription></TraceLine>
   </TraceCollapsibleTrigger>
   <TraceCollapsibleContent>
     <TraceLink href="https://nodejs.org" target="_blank"><TraceLine><TraceTitle>Node.js releases</TraceTitle></TraceLine></TraceLink>
@@ -177,7 +172,7 @@ export default function TracePage() {
           <Trace>
             <TraceCollapsible>
               <TraceCollapsibleTrigger>
-                <TraceLine><TraceIcon><SearchIcon /></TraceIcon><TraceTitle>Searched the web</TraceTitle><TraceDescription>3 sources</TraceDescription></TraceLine>
+                <TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Searched the web</TraceTitle><TraceDescription>3 sources</TraceDescription></TraceLine>
               </TraceCollapsibleTrigger>
               <TraceCollapsibleContent>
                 <TraceLink href="https://nodejs.org" target="_blank"><TraceLine><TraceTitle>Node.js releases</TraceTitle></TraceLine></TraceLink>
@@ -192,7 +187,7 @@ export default function TracePage() {
       <Section title="Popover" description={<>Open details in a Popover; give its trigger the <code>ds-trace__trigger</code> class.</>}>
         <Example align="stretch" minHeight={280} class="trc__demo" code={`<Trace>
   <Popover triggerClass="ds-trace__trigger" title="Edited src/config.ts" trigger={
-    <TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceDescription>+4 -1</TraceDescription></TraceLine>
+    <TraceLine><TraceIcon><Icon name="file" size="xs" /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceDescription>+4 -1</TraceDescription></TraceLine>
   }>
     - minimumReleaseAge: 0
     + minimumReleaseAge: 1440
@@ -200,7 +195,7 @@ export default function TracePage() {
 </Trace>`}>
           <Trace>
             <Popover triggerClass="ds-trace__trigger" title="Edited src/config.ts" trigger={
-              <TraceLine><TraceIcon><FileIcon /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceDescription>+4 -1</TraceDescription></TraceLine>
+              <TraceLine><TraceIcon><Icon name="file" size="xs" /></TraceIcon><TraceTitle>Edited src/config.ts</TraceTitle><TraceDescription>+4 -1</TraceDescription></TraceLine>
             }>
               <span class="trc__out">- minimumReleaseAge: 0{"\n"}+ minimumReleaseAge: 1440</span>
             </Popover>
@@ -214,10 +209,10 @@ export default function TracePage() {
 <TraceLine status="error">…Failed to run pnpm lint</TraceLine>
 <TraceLine status="pending">…Waiting to run pnpm deploy</TraceLine>`}>
           <Trace>
-            <TraceLine><TraceIcon><TerminalIcon /></TraceIcon><TraceTitle>Ran pnpm install</TraceTitle></TraceLine>
-            <TraceLine status="running"><TraceIcon><TerminalIcon /></TraceIcon><TraceTitle>Running pnpm build</TraceTitle></TraceLine>
-            <TraceLine status="error"><TraceIcon><TerminalIcon /></TraceIcon><TraceTitle>Failed to run pnpm lint</TraceTitle></TraceLine>
-            <TraceLine status="pending"><TraceIcon><TerminalIcon /></TraceIcon><TraceTitle>Waiting to run pnpm deploy</TraceTitle></TraceLine>
+            <TraceLine><TraceIcon><Icon name="terminal" size="xs" /></TraceIcon><TraceTitle>Ran pnpm install</TraceTitle></TraceLine>
+            <TraceLine status="running"><TraceIcon><Icon name="terminal" size="xs" /></TraceIcon><TraceTitle>Running pnpm build</TraceTitle></TraceLine>
+            <TraceLine status="error"><TraceIcon><Icon name="terminal" size="xs" /></TraceIcon><TraceTitle>Failed to run pnpm lint</TraceTitle></TraceLine>
+            <TraceLine status="pending"><TraceIcon><Icon name="terminal" size="xs" /></TraceIcon><TraceTitle>Waiting to run pnpm deploy</TraceTitle></TraceLine>
           </Trace>
         </Example>
       </Section>
@@ -226,7 +221,7 @@ export default function TracePage() {
         <Example layout="column" align="stretch" class="trc__demo" code={`<TraceCollapsible open={open() ?? running()} onOpenChange={setOpen}>
   <TraceCollapsibleTrigger>
     <TraceLine status={running() ? "running" : undefined}>
-      <TraceIcon><TerminalIcon /></TraceIcon>
+      <TraceIcon><Icon name="terminal" size="xs" /></TraceIcon>
       <TraceTitle>{running() ? "Running pnpm test" : "Ran pnpm test"}</TraceTitle>
       <TraceDescription>{running() ? "" : "3.5s"}</TraceDescription>
     </TraceLine>

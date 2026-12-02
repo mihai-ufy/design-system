@@ -16,6 +16,8 @@ import { Icon } from "../../icons";
 import "./Home.css";
 
 const section = (id: string) => NAV.find((s) => s.id === id)!;
+/** Links per sitemap column; longer sections end with an "N more" link to the next page. */
+const MAP_LIMIT = 8;
 
 const CLI = [
   "\x1b[2m$ npm run ds -- docs suggest \"chat that streams answers and shows tool calls\"\x1b[0m",
@@ -145,11 +147,11 @@ export function Home(props: { onSearch?: () => void }) {
             <div class="home-map__col">
               <h2 class="home-map__title">{s.title}</h2>
               <ul>
-                <For each={s.id === "components" || s.id === "ai" ? s.items.slice(0, 8) : s.items}>
+                <For each={s.items.slice(0, MAP_LIMIT)}>
                   {(i) => <li><a href={href(i.path)}>{i.title}</a></li>}
                 </For>
-                <Show when={s.items.length > 8}>
-                  <li><a class="home-map__more" href={href(s.items[8].path)}>{s.items.length - 8} more</a></li>
+                <Show when={s.items.length > MAP_LIMIT}>
+                  <li><a class="home-map__more" href={href(s.items[MAP_LIMIT].path)}>{s.items.length - MAP_LIMIT} more</a></li>
                 </Show>
               </ul>
             </div>

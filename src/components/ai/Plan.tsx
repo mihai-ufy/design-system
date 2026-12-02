@@ -1,7 +1,7 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { For, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Icon } from "../../icons";
+import { Icon, type IconName } from "../../icons";
 import { Progress } from "../Progress";
 import { Spinner } from "../Spinner";
 import { Badge } from "../Badge";
@@ -37,19 +37,13 @@ const STATUS_LABEL: Record<PlanStepStatus, string> = {
   pending: "Pending", active: "In progress", done: "Done", error: "Failed", skipped: "Skipped",
 };
 
+const STATUS_GLYPH: Partial<Record<PlanStepStatus, IconName>> = { done: "check", error: "x", skipped: "minus" };
+
 function StepIcon(props: { status: PlanStepStatus }) {
   return (
     <span class={["ds-plan__icon", `ds-plan__icon--${props.status}`]} aria-hidden="true">
       <Show when={props.status === "active"}><Spinner size="sm" color="current" label="In progress" /></Show>
-      <Show when={props.status === "done"}>
-        <Icon name="check" size="xs" class="ds-plan__glyph" />
-      </Show>
-      <Show when={props.status === "error"}>
-        <Icon name="x" size="xs" class="ds-plan__glyph" />
-      </Show>
-      <Show when={props.status === "skipped"}>
-        <Icon name="minus" size="xs" class="ds-plan__glyph" />
-      </Show>
+      <Show when={STATUS_GLYPH[props.status]}>{(name) => <Icon name={name()} size="xs" class="ds-plan__glyph" />}</Show>
     </span>
   );
 }

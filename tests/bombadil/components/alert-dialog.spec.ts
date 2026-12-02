@@ -1,6 +1,6 @@
-import { always, eventually, extract } from "@antithesishq/bombadil";
+import { always, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
-import { pageProperties } from "../shared.ts";
+import { focusSettles, pageProperties } from "../shared.ts";
 export * from "@antithesishq/bombadil/browser/defaults";
 export const { page_never_blank } = pageProperties("/components/alert-dialog");
 const dlg = extract((s: State) => {
@@ -15,7 +15,5 @@ const dlg = extract((s: State) => {
 });
 export const at_most_one_dialog = always(() => dlg.current.count <= 1);
 export const open_dialog_is_labelled = always(() => dlg.current.count === 0 || dlg.current.labelled);
-// Kobalte moves focus in after the first paint and back to the trigger while the content is still animating out,
-// so allow focus a moment to settle; a dialog that never gets (or loses) focus still fails after 1s.
-export const open_dialog_traps_focus = always(eventually(() => dlg.current.count === 0 || dlg.current.focusInside).within(1, "seconds"));
+export const open_dialog_traps_focus = focusSettles(() => dlg.current.count === 0 || dlg.current.focusInside);
 export const open_dialog_has_two_buttons = always(() => dlg.current.count === 0 || dlg.current.buttons === 2);

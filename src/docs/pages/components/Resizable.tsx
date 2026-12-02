@@ -27,7 +27,7 @@ const Cell = (p: { children: string }) => <div class="rsz__cell">{p.children}</d
 export default function ResizablePage() {
   return (
     <PageShell title="Resizable" section="Components" description="Resizable panel groups with a draggable, keyboard-operable divider.">
-      <Example class="rsz__canvas" align="stretch" padding="sm" code={`<ResizablePanelGroup direction="horizontal">
+      <Example align="stretch" padding="sm" code={`<ResizablePanelGroup direction="horizontal">
   <ResizablePanel defaultSize={50} minSize={20}>One</ResizablePanel>
   <ResizableHandle aria-label="Resize panels" />
   <ResizablePanel defaultSize={50} minSize={20}>Two</ResizablePanel>
@@ -52,7 +52,7 @@ export default function ResizablePage() {
       </Section>
 
       <Section title="Vertical, with grip" description={<>Set <code>direction="vertical"</code> and <code>withHandle</code> to show a grip on the divider.</>}>
-        <Example class="rsz__canvas" align="stretch" padding="sm" code={`<ResizablePanelGroup direction="vertical">
+        <Example align="stretch" padding="sm" code={`<ResizablePanelGroup direction="vertical">
   <ResizablePanel defaultSize={25}>Header</ResizablePanel>
   <ResizableHandle withHandle aria-label="Resize header" />
   <ResizablePanel defaultSize={75}>Content</ResizablePanel>
@@ -68,7 +68,7 @@ export default function ResizablePage() {
       </Section>
 
       <Section title="Nested" description="Groups can nest to build editor-style layouts, with min and max sizes limiting each panel.">
-        <Example class="rsz__canvas" align="stretch" padding="sm" code={`<ResizablePanelGroup direction="horizontal">
+        <Example align="stretch" padding="sm" code={`<ResizablePanelGroup direction="horizontal">
   <ResizablePanel defaultSize={25} minSize={15} maxSize={40}>Sidebar</ResizablePanel>
   <ResizableHandle withHandle aria-label="Resize sidebar" />
   <ResizablePanel>

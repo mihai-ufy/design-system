@@ -47,6 +47,9 @@ const meta = (c) => ({
   import: c.import ?? null, package: registry.package, description: c.description,
 });
 
+/** Export names a registry entry owns: `exports` when listed, else its `import`. */
+const exportsOf = (c) => c.exports ?? (c.import ? [c.import] : []);
+
 function find(name) {
   const n = norm(name);
   return registry.components.find((c) => norm(c.name) === n);
@@ -125,15 +128,15 @@ function validate() {
   const sources = publicExports();
   const exported = [...sources.keys()];
   const errors = [];
-  const owner = new Map(registry.components.flatMap((c) => (c.exports ?? (c.import ? [c.import] : [])).map((e) => [e, c])));
+  const owner = new Map(registry.components.flatMap((c) => exportsOf(c).map((e) => [e, c])));
   for (const e of exported) {
     const c = owner.get(e);
     if (!c) errors.push(`export ${e} missing from registry`);
     else if (c.status !== "available") errors.push(`${e} is exported but status is "${c.status}"`);
   }
-  for (const c of registry.components) {
-    if (c.status === "available") for (const e of c.exports ?? [c.import]) if (!sources.has(e)) errors.push(`${c.name} marked available but ${e} not exported`);
-    if (c.status === "available" && !c.props) errors.push(`${c.name} has no props documented`);
+  for (const c of registry.components.filter((c) => c.status === "available")) {
+    for (const e of exportsOf(c)) if (!sources.has(e)) errors.push(`${c.name} marked available but ${e} not exported`);
+    if (!c.props) errors.push(`${c.name} has no props documented`);
   }
   return { ok: !errors.length, exported, sources: Object.fromEntries([...sources].map(([k, f]) => [k, f.slice(root.length + 1)])), errors };
 }
@@ -172,11 +175,12 @@ if (cmd === "tokens") {
     for (const c of registry.components) (cats[c.category] ??= []).push(c.name);
     if (opt.json) json(cats); else for (const [k, v] of Object.entries(cats)) console.log(`${k.padEnd(14)} ${v.join(", ")}`);
   } else if (sub === "lookup") {
-    if (!rest.length) fail("Usage: ds docs lookup <Component> [--json]");
-    const c = find(rest.join(" "));
+    const q = rest.join(" ");
+    if (!q) fail("Usage: ds docs lookup <Component> [--json]");
+    const c = find(q);
     if (!c) {
-      const near = rank(rest.join(" ")).slice(0, 3).map((x) => x.c.name);
-      fail(`No component "${rest.join(" ")}".${near.length ? ` Did you mean: ${near.join(", ")}?` : ""} Try: ds docs search <query>`);
+      const near = rank(q).slice(0, 3).map((x) => x.c.name);
+      fail(`No component "${q}".${near.length ? ` Did you mean: ${near.join(", ")}?` : ""} Try: ds docs search <query>`);
     }
     if (opt.json) {
       json({

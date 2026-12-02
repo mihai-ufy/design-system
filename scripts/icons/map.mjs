@@ -66,7 +66,7 @@ export const MAP = {
     angry: "smiley-angry", frown: "smiley-sad", meh: "smiley-meh", smile: "smiley", laugh: "smiley-wink",
   },
   remix: {
-    zap: "flashlight-line", link: "link", reply: "reply-line", "star-filled": "star-fill", "square-filled": "stop-fill",
+    zap: "flashlight-line", link: "link", "star-filled": "star-fill", "square-filled": "stop-fill",
     "bell": "notification-3-line", "settings": "settings-3-line",
     "arrow-up-right": "arrow-right-up-line", "bot": "robot-2-line", "chart-line": "line-chart-line",
     "chevron-down": "arrow-down-s-line", "chevron-left": "arrow-left-s-line", "chevron-right": "arrow-right-s-line",
@@ -84,7 +84,7 @@ export const MAP = {
   },
   hugeicons: {
     shield: "shield-01", link: "link-01", reply: "arrow-turn-backward",
-    "menu": "menu-01", "moon": "moon-02", "globe": "globe-02", "house": "home-03", "pencil": "edit-02", "bot": "robot-01", "dices": "dice-faces-05", "lock": "locked", "key-round": "key-01", "receipt": "receipt-dollar",
+    "menu": "menu-01", "moon": "moon-02", "globe": "globe-02", "pencil": "edit-02", "bot": "robot-01", "dices": "dice-faces-05", "lock": "locked", "key-round": "key-01", "receipt": "receipt-dollar",
     "arrow-down": "arrow-down-02", "arrow-left": "arrow-left-02", "arrow-right": "arrow-right-02", "arrow-up": "arrow-up-02",
     "arrow-up-right": "arrow-up-right-01", "book-open": "book-open-01", "bookmark": "bookmark-01", "calendar": "calendar-01",
     "chevrons-up-down": "unfold-more", "circle-alert": "alert-circle", "circle-help": "help-circle", "clock": "clock-01",

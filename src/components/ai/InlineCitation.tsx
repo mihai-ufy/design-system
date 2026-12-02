@@ -3,6 +3,7 @@ import { createSignal, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons";
 import { Badge } from "../Badge";
+import { useOverlayDir } from "../overlayDir";
 import "./InlineCitation.css";
 
 export interface CitationSource {
@@ -43,6 +44,7 @@ export function InlineCitationCard(props: InlineCitationCardProps) {
   const current = () => props.sources[index()];
   const step = (d: number) => setIndex((i) => (i + d + count()) % count());
   const host = () => hostname(props.sources[0]?.url ?? "");
+  const dir = useOverlayDir();
   return (
     <HoverCard openDelay={props.openDelay ?? 150} closeDelay={150} placement="top" gutter={6}>
       <HoverCard.Trigger
@@ -58,7 +60,7 @@ export function InlineCitationCard(props: InlineCitationCardProps) {
         </Badge>
       </HoverCard.Trigger>
       <HoverCard.Portal>
-        <HoverCard.Content class="ds-icite__card">
+        <HoverCard.Content class="ds-icite__card" dir={dir()}>
           <Show when={props.children} fallback={
             <>
               <Show when={count() > 1}>

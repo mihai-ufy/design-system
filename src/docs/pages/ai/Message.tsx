@@ -51,9 +51,9 @@ export default function MessagePage() {
   <MessageContent>{versions[idx()]}</MessageContent>
   <MessageActions>
     <MessageBranch count={versions.length} index={idx()} onIndexChange={setIdx} />
-    <MessageAction label="Copy" onClick={copy}><CopyIcon /></MessageAction>
-    <MessageAction label="Helpful" pressed={liked()} onClick={() => setLiked(!liked())}><ThumbIcon /></MessageAction>
-    <MessageAction label="Regenerate" onClick={next}><RefreshIcon /></MessageAction>
+    <MessageAction label="Copy" onClick={copy}><Icon name="copy" size="xs" /></MessageAction>
+    <MessageAction label="Helpful" pressed={liked()} onClick={() => setLiked(!liked())}><Icon name="thumbs-up" size="xs" /></MessageAction>
+    <MessageAction label="Regenerate" onClick={next}><Icon name="refresh-cw" size="xs" /></MessageAction>
   </MessageActions>
 </Message>`}>
         <Message from="user" name="Mihai" showAvatar>
@@ -91,7 +91,7 @@ export default function MessagePage() {
   <MessageContent>Signals hold state and track who reads them.</MessageContent>
   <MessageActions>
     <MessageBranch count={3} defaultIndex={2} />
-    <MessageAction label="Copy" onClick={copy}><CopyIcon /></MessageAction>
+    <MessageAction label="Copy" onClick={copy}><Icon name="copy" size="xs" /></MessageAction>
   </MessageActions>
 </Message>`}>
           <Message from="assistant">

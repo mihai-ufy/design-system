@@ -27,7 +27,7 @@ function ToastView(props: ToastViewProps) {
     <KToast
       toastId={props.toastId}
       duration={props.duration}
-      class={`ds-toast ds-toast--${props.type ?? "default"}`}
+      class={["ds-toast", `ds-toast--${props.type ?? "default"}`]}
     >
       <div class="ds-toast__body">
         {props.title && <KToast.Title class="ds-toast__title">{props.title}</KToast.Title>}

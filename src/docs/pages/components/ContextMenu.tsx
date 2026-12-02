@@ -1,6 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { ContextMenu } from "../../../components/ContextMenu";
+import type { MenuEntry } from "../../../components/Menu";
 
 const props: PropRow[] = [
   ["children", "JSX.Element", "-", "The trigger area that responds to right-click."],
@@ -9,12 +10,12 @@ const props: PropRow[] = [
   ["triggerClass", "string", "-", "Replaces the default dashed trigger-area styling."],
 ];
 
-const items = [
+const items: MenuEntry[] = [
   { label: "Back", shortcut: "Alt+Left" },
   { label: "Reload", shortcut: "Ctrl+R" },
-  { type: "separator" as const },
-  { type: "group" as const, label: "Page", items: [{ label: "Save as...", shortcut: "Ctrl+S" }, { label: "Print", disabled: true }] },
-  { type: "separator" as const },
+  { type: "separator" },
+  { type: "group", label: "Page", items: [{ label: "Save as...", shortcut: "Ctrl+S" }, { label: "Print", disabled: true }] },
+  { type: "separator" },
   { label: "Delete", danger: true },
 ];
 
@@ -26,9 +27,9 @@ export default function ContextMenuPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { ContextMenu } from "@mihai-ufy/design-system";
+        <Code code={`import { ContextMenu, type MenuEntry } from "@mihai-ufy/design-system";
 
-const items = [
+const items: MenuEntry[] = [
   { label: "Back", shortcut: "Alt+Left" },
   { type: "separator" },
   { type: "group", label: "Page", items: [{ label: "Print", disabled: true }] },

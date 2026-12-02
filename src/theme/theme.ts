@@ -60,7 +60,7 @@ const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n
 
 /** Build a random theme. `rand` is injectable for tests. */
 export function randomTheme(rand: () => number = Math.random): ThemeConfig {
-  const pick = <T,>(a: T[]): T => a[Math.floor(rand() * a.length) % a.length];
+  const pick = <T>(a: T[]): T => a[Math.floor(rand() * a.length) % a.length];
   const hex = () => "#" + [0, 0, 0].map(() => Math.floor(rand() * 256).toString(16).padStart(2, "0")).join("");
   return {
     base: pick(BASES).name,

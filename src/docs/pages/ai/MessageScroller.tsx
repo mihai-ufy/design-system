@@ -18,7 +18,7 @@ const props: PropRow[] = [
   ["children", "JSX.Element", "-", "The transcript rows."],
 ];
 
-const seed = Array.from({ length: 12 }, (_, i) => ({ id: i, user: i % 2 === 0, text: i % 2 === 0 ? `Question ${i / 2 + 1}` : `Answer ${(i + 1) / 2}: here is a reply with some detail.` }));
+const seed = Array.from({ length: 12 }, (_, i) => ({ user: i % 2 === 0, text: i % 2 === 0 ? `Question ${i / 2 + 1}` : `Answer ${(i + 1) / 2}: here is a reply with some detail.` }));
 
 const Row = (m: { user: boolean; text: string }) => (
   <Bubble align={m.user ? "end" : "start"} variant={m.user ? "outline" : "secondary"}>
@@ -28,7 +28,7 @@ const Row = (m: { user: boolean; text: string }) => (
 
 function Live() {
   const [msgs, setMsgs] = createSignal(seed);
-  const add = () => setMsgs((m) => [...m, { id: m.length, user: m.length % 2 === 0, text: `Message ${m.length + 1}` }]);
+  const add = () => setMsgs((m) => [...m, { user: m.length % 2 === 0, text: `Message ${m.length + 1}` }]);
   return (
     <div class="msc__demo">
       <Button size="sm" onClick={add}>Add message</Button>

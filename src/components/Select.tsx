@@ -26,10 +26,9 @@ export interface SelectProps {
 /** Styled single-select built on Kobalte's Select. */
 export function Select(props: SelectProps) {
   const find = (v?: string) => props.options.find((o) => o.value === v);
-  const size = () => props.size ?? "md";
   return (
     <KSelect<SelectOption>
-      class={`ds-select ds-select--${size()}`}
+      class={["ds-select", `ds-select--${props.size ?? "md"}`]}
       options={props.options}
       optionValue="value"
       optionTextValue="label"

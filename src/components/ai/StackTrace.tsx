@@ -1,4 +1,4 @@
-import { createSignal, createMemo, createUniqueId, For, Show } from "solid-js";
+import { createSignal, createMemo, createUniqueId, For, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons";
 import { Badge } from "../Badge";
@@ -65,6 +65,7 @@ export interface StackTraceProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>
 
 /** Failed tool call with a collapsible, filterable list of stack frames. */
 export function StackTrace(props: StackTraceProps) {
+  const rest = omit(props, "trace", "defaultOpen", "defaultShowInternal", "onFrameClick", "class", "aria-label");
   const parsed = createMemo(() => parseStackTrace(props.trace));
   const [open, setOpen] = createSignal(props.defaultOpen ?? true);
   const [showInternal, setShowInternal] = createSignal(props.defaultShowInternal ?? false);
@@ -74,7 +75,7 @@ export function StackTrace(props: StackTraceProps) {
   const id = `ds-st-${createUniqueId()}`;
 
   return (
-    <div class={["ds-stacktrace", props.class]} role="group" aria-label="Stack trace">
+    <div role="group" {...rest} class={["ds-stacktrace", props.class]} aria-label={props["aria-label"] ?? "Stack trace"}>
       <div class="ds-stacktrace__header">
         <button type="button" class="ds-stacktrace__toggle" aria-expanded={open() ? "true" : "false"} aria-controls={id}
           onClick={() => setOpen((o) => !o)}>

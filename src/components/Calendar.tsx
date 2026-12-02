@@ -3,6 +3,7 @@ import { createSignal, For, omit, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { Icon } from "../icons";
+import { isRtl } from "./overlayDir";
 
 export interface CalendarProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Selected date (controlled). */
@@ -44,10 +45,6 @@ export function Calendar(props: CalendarProps) {
       short: d.toLocaleDateString(props.locale, { weekday: "narrow" }),
       long: d.toLocaleDateString(props.locale, { weekday: "long" }),
     }));
-  const pick = (d: Date) => {
-    if (disabled(d)) return;
-    select(d);
-  };
   const shiftMonth = (n: number) => { const f = focus(); setFocus(new Date(f.getFullYear(), f.getMonth() + n, 1)); };
   let grid!: HTMLDivElement;
   const move = (d: Date) => {
@@ -55,7 +52,7 @@ export function Calendar(props: CalendarProps) {
     queueMicrotask(() => grid.querySelector<HTMLElement>('[tabindex="0"]')?.focus());
   };
   const onKey = (e: KeyboardEvent) => {
-    const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
+    const rtl = isRtl(e.currentTarget as Element);
     const f = focus();
     const k: Record<string, Date> = {
       ArrowLeft: add(f, rtl ? 1 : -1), ArrowRight: add(f, rtl ? -1 : 1), ArrowUp: add(f, -7), ArrowDown: add(f, 7),
@@ -91,7 +88,7 @@ export function Calendar(props: CalendarProps) {
                 aria-label={d.toLocaleDateString(props.locale, { dateStyle: "full" })}
                 disabled={disabled(d)}
                 data-outside={d.getMonth() !== focus().getMonth() ? "" : undefined}
-                onClick={() => { setFocus(d); pick(d); }}
+                onClick={() => { setFocus(d); if (!disabled(d)) select(d); }}
               >{d.getDate()}</button>
             )}</For>
           </div>

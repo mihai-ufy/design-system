@@ -80,7 +80,7 @@ for (const c of available) {
     assert.match(ok("docs", "lookup", c.name), new RegExp(`import \\{ ${c.import} \\} from`));
   });
 
-  test(`${c.name}: source file, css, and export exist`, () => {
+  test(`${c.name}: source file and exports exist`, () => {
     assert.ok(srcPath(c.name), "tsx");
     for (const e of c.exports ?? [c.import]) assert.ok(exported.includes(e), e);
   });
@@ -89,7 +89,7 @@ for (const c of available) {
     const src = readFileSync(srcPath(c.name), "utf8");
     // skip inherited-attribute pseudo-props (JSX.*) and dotted/compound entries
     for (const p of c.props.filter((p) => /^[A-Za-z]\w*$/.test(p.name) && p.name !== "parts")) {
-      assert.match(src, new RegExp(`\\b${p.name.replace(/\W/g, "")}\\b`), `${c.name}.${p.name} not in source`);
+      assert.match(src, new RegExp(`\\b${p.name}\\b`), `${c.name}.${p.name} not in source`);
     }
   });
 
@@ -97,7 +97,7 @@ for (const c of available) {
     for (const p of c.props) {
       assert.ok(p.name && p.type && p.description, `${c.name} prop incomplete`);
       if (p.default && /^"/.test(p.type) && !p.type.includes("boolean"))
-        assert.ok(p.type.includes(`"${p.default}"`) || p.type.includes(p.default), `${c.name}.${p.name} default "${p.default}" not in type ${p.type}`);
+        assert.ok(p.type.includes(p.default), `${c.name}.${p.name} default "${p.default}" not in type ${p.type}`);
     }
   });
 
@@ -114,8 +114,9 @@ for (const c of planned) {
 }
 
 test("lookup unknown component fails with suggestion", () => {
-  const r = run("docs", "lookup", "Buton");
+  const r = run("docs", "lookup", "date");
   assert.equal(r.status, 1);
+  assert.match(r.stderr, /Did you mean: DatePicker/);
   const r2 = run("docs", "lookup", "Button2x");
   assert.equal(r2.status, 1);
   assert.match(r2.stderr, /No component/);

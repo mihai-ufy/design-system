@@ -27,7 +27,7 @@
 .ds-chart__tooltip-title { font-weight: 600; margin-bottom: var(--ds-space-1); }
 .ds-chart__tooltip-row { display: flex; align-items: center; gap: var(--ds-space-2); justify-content: space-between; }
 .ds-chart__tooltip-name { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-text-muted); }
-.ds-chart__tooltip-value { font-variant-numeric: tabular-nums; font-weight: 500; }
+.ds-chart__tooltip-value { font-variant-numeric: tabular-nums; font-weight: var(--ds-weight-medium); }
 .ds-chart__legend { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ds-space-4); margin: 0; padding: 0; list-style: none; }
 .ds-chart__legend-item { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-text); }
 .ds-chart__swatch { width: 8px; height: 8px; border-radius: 2px; flex: none; }

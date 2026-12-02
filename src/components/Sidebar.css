@@ -35,8 +35,8 @@
   .ds-sidebar { position: absolute; z-index: 10; inset-block: 0; inset-inline-start: 0; }
   .ds-sidebar--right { inset-inline-start: auto; inset-inline-end: 0; }
   .ds-sidebar[data-collapsible="icon"][data-state="collapsed"] { position: relative; }
-  .ds-sidebar[data-state="expanded"] { box-shadow: var(--ds-shadow-lg, 0 8px 24px rgb(0 0 0 / 0.18)); }
+  .ds-sidebar[data-state="expanded"] { box-shadow: var(--ds-shadow-lg); }
 }
 .ds-sidebar-provider__scrim { position: absolute; inset: 0; z-index: 9; background: color-mix(in srgb, #000 35%, transparent); }
 /* Icon rail: header/footer content is clipped to the rail instead of wrapping. */
-.ds-sidebar[data-collapsible="icon"][data-state="collapsed"] :is(.ds-sidebar__header, .ds-sidebar__footer) { overflow: hidden; white-space: nowrap; padding-inline: 12px; }
+.ds-sidebar[data-collapsible="icon"][data-state="collapsed"] :is(.ds-sidebar__header, .ds-sidebar__footer) { overflow: hidden; white-space: nowrap; padding-inline: var(--ds-space-3); }
