@@ -1,4 +1,5 @@
-.ds-native-select { position: relative; display: inline-flex; vertical-align: top; width: 100%; color: var(--ds-text); }
+.ds-native-select { position: relative; display: inline-flex; vertical-align: top; color: var(--ds-text); }
+.ds-native-select--full { width: 100%; }
 .ds-native-select__select { font: inherit; appearance: none; display: block; box-sizing: border-box; line-height: inherit; width: 100%; padding: 10px; padding-inline: 14px 36px; font-size: max(var(--ds-text-input), var(--ds-text-control-min));
   background: var(--ds-surface); color: var(--ds-text); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); cursor: pointer;
   transition: border-color var(--ds-duration-fast) var(--ds-ease-standard), box-shadow var(--ds-duration-fast) var(--ds-ease-standard); }

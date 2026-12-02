@@ -3630,6 +3630,12 @@
           "name": "disabled",
           "type": "boolean",
           "description": "Disable the control."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "default": "true",
+          "description": "Fill the container's width; false sizes the select to its options."
         }
       ]
     },

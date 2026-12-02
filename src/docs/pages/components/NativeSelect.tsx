@@ -9,6 +9,7 @@ const props: PropRow[] = [
   ["placeholder", "string", "-", "Disabled empty first option shown until a value is chosen."],
   ["defaultValue", "string", "-", "Initially selected value."],
   ["disabled", "boolean", "false", "Disables the control."],
+  ["fullWidth", "boolean", "true", "Fills the container's width; false sizes the select to its options (e.g. in a toolbar)."],
   ["class", "string", "-", "Extra class on the wrapper."],
   ["...rest", "select attributes", "-", "name, value, onChange, aria-label, etc. go to the native select."],
 ];
@@ -18,6 +19,7 @@ const fruit = [
   { value: "banana", label: "Banana" },
   { value: "cherry", label: "Cherry", disabled: true },
 ];
+const sort = [{ value: "new", label: "Newest" }, { value: "old", label: "Oldest" }];
 const grouped = [
   { label: "Fruit", options: fruit },
   { label: "Vegetables", options: [{ value: "carrot", label: "Carrot" }, { value: "leek", label: "Leek" }] },
@@ -68,6 +70,12 @@ const fruit = [{ value: "apple", label: "Apple" }, …];
           <NativeSelect size="sm" aria-label="Small" options={fruit} />
           <NativeSelect size="md" aria-label="Medium" options={fruit} />
           <NativeSelect size="lg" aria-label="Large" options={fruit} />
+        </Example>
+      </Section>
+
+      <Section title="Width" description={<>Fills its container by default, like the other form fields. Set <code>fullWidth={"{false}"}</code> to size it to its options, for example in a toolbar.</>}>
+        <Example code={`<NativeSelect fullWidth={false} aria-label="Sort" options={sort} />`}>
+          <NativeSelect fullWidth={false} aria-label="Sort" options={sort} />
         </Example>
       </Section>
 

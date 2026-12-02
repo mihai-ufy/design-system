@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { mount } from "./helpers";
 import { NativeSelect } from "../src/components/NativeSelect";
 
@@ -88,5 +89,26 @@ describe("NativeSelect initial selection", () => {
     const { container, settle } = mount(() => <NativeSelect aria-label="x" defaultValue="b" options={[{ label: "G", options: [{ value: "a", label: "A" }, { value: "b", label: "B" }] }]} />);
     await settle();
     expect(container.querySelector("select")!.value).toBe("b");
+  });
+  describe("fullWidth", () => {
+    // Load the real stylesheet: vitest runs with css: false, and jsdom resolves declared widths (not layout).
+    const width = (ui: () => any) => {
+      const style = document.createElement("style");
+      style.textContent = readFileSync("src/components/NativeSelect.css", "utf8");
+      document.head.append(style);
+      try { return getComputedStyle(mount(ui).container.querySelector(".ds-native-select")!).width; } finally { style.remove(); }
+    };
+    it("fills its container by default, like the other form fields", () => {
+      expect(width(() => <NativeSelect aria-label="x" options={opts} />)).toBe("100%");
+      expect(width(() => <NativeSelect aria-label="x" options={opts} fullWidth />)).toBe("100%");
+    });
+    it("fullWidth={false} sizes to its content", () => {
+      expect(width(() => <NativeSelect aria-label="x" options={opts} fullWidth={false} />)).not.toBe("100%");
+    });
+    it("does not leak fullWidth onto the select", () => {
+      const { container } = mount(() => <NativeSelect aria-label="x" options={opts} fullWidth />);
+      expect(container.querySelector("select")!.hasAttribute("fullwidth")).toBe(false);
+      expect(container.querySelector("select")!.hasAttribute("fullWidth")).toBe(false);
+    });
   });
 });
