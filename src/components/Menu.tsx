@@ -4,6 +4,7 @@ import type { JSX } from "@solidjs/web";
 import "./Button.css";
 import "./Menu.css";
 import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
+import { keepMenuAutoFocus } from "./menuFocus";
 
 export type MenuEntry =
   | { type?: "item"; label: JSX.Element; onSelect?: () => void; disabled?: boolean; danger?: boolean; shortcut?: string; icon?: JSX.Element; href?: string }
@@ -62,9 +63,7 @@ export function Menu(props: MenuProps) {
         {props.trigger}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        {/* Kobalte focuses the first item (keyboard) or the menu (pointer) itself; without this, the focus
-            trap's own initial focus lands a frame later and pulls focus off the highlighted item. */}
-        <DropdownMenu.Content class="ds-menu" dir={dir()} onOpenAutoFocus={(e: Event) => e.preventDefault()}>
+        <DropdownMenu.Content class="ds-menu" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus}>
           <MenuEntries items={props.items} />
         </DropdownMenu.Content>
       </DropdownMenu.Portal>

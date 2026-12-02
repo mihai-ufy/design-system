@@ -1,11 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
-import { mount, settle } from "./helpers";
+import { mount, settle, painted } from "./helpers";
 import { Menu } from "../src/components/Menu";
 
 const menu = () => document.querySelector('[role="menu"]') as HTMLElement | null;
 const items = () => Array.from(document.querySelectorAll('[role="menuitem"]')) as HTMLElement[];
-/** Resolves after the next few animation frames, i.e. after work scheduled for "after paint" has run. */
-const painted = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
 
 describe("Menu", () => {
   it("trigger has aria-haspopup, class and aria-label", () => {

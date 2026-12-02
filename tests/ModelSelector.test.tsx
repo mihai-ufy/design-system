@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, painted } from "./helpers";
 import { ModelSelector, ReasoningEffortSelector, ModelSelectorBar } from "../src/components/ai/ModelSelector";
 
 const models = [
@@ -12,6 +12,15 @@ const radios = () => [...document.querySelectorAll<HTMLElement>("[role=menuitemr
 const open = async (c: HTMLElement, user: any) => { await user.click(c.querySelector("button")!); await settle(); };
 
 describe("ModelSelector", () => {
+  it("keyboard open keeps focus on the highlighted model after the menu has painted", async () => {
+    const { user } = mount(() => <ModelSelector models={models} />);
+    await user.tab();
+    await user.keyboard("{ArrowDown}"); await settle();
+    await vi.waitFor(() => expect(radios()).toContain(document.activeElement));
+    const focused = document.activeElement;
+    await painted();
+    expect(document.activeElement).toBe(focused);
+  });
   it("trigger shows the default (first) model and a name", () => {
     const { container } = mount(() => <ModelSelector models={models} />);
     const b = container.querySelector("button")!;
@@ -53,6 +62,15 @@ describe("ModelSelector", () => {
 });
 
 describe("ReasoningEffortSelector", () => {
+  it("keyboard open keeps focus on the highlighted effort after the menu has painted", async () => {
+    const { user } = mount(() => <ReasoningEffortSelector />);
+    await user.tab();
+    await user.keyboard("{ArrowDown}"); await settle();
+    await vi.waitFor(() => expect(radios()).toContain(document.activeElement));
+    const focused = document.activeElement;
+    await painted();
+    expect(document.activeElement).toBe(focused);
+  });
   it("defaults to medium; selecting fires onChange", async () => {
     const fn = vi.fn();
     const { container, user } = mount(() => <ReasoningEffortSelector onChange={fn} />);

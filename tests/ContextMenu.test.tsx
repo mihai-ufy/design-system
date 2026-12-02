@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { mount, settle } from "./helpers";
+import { mount, settle, painted } from "./helpers";
 import { ContextMenu } from "../src/components/ContextMenu";
 
 const menu = () => document.querySelector('[role="menu"]') as HTMLElement | null;
@@ -11,6 +11,18 @@ const rightClick = async (el: HTMLElement) => {
 };
 
 describe("ContextMenu", () => {
+  it("arrow-key focus stays on the item after the menu has painted, so Enter selects it", async () => {
+    const one = vi.fn();
+    const { container, user } = mount(() => <ContextMenu items={[{ label: "One", onSelect: one }, { label: "Two" }]}><p>Area</p></ContextMenu>);
+    await rightClick(area(container));
+    await vi.waitFor(() => expect(menu()!.contains(document.activeElement)).toBe(true));
+    await user.keyboard("{ArrowDown}"); await settle();
+    await vi.waitFor(() => expect(document.activeElement).toBe(items()[0]));
+    await painted();
+    expect(document.activeElement).toBe(items()[0]);
+    await user.keyboard("{Enter}"); await settle();
+    expect(one).toHaveBeenCalledTimes(1);
+  });
   it("renders the trigger area closed", () => {
     const { container } = mount(() => <ContextMenu items={[{ label: "One" }]}>Right click</ContextMenu>);
     expect(area(container).textContent).toBe("Right click");
