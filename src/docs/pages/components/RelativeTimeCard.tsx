@@ -24,7 +24,7 @@ export default function RelativeTimeCardPage() {
       </Example>
 
       <Section title="Usage" description="The text is computed once at render and does not tick.">
-        <Code code={`import { RelativeTimeCard } from "design-system";
+        <Code code={`import { RelativeTimeCard } from "@mihai-ufy/design-system";
 
 <RelativeTimeCard date={comment.createdAt} />`} />
       </Section>

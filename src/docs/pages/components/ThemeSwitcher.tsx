@@ -21,7 +21,7 @@ export default function ThemeSwitcherPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { ThemeSwitcher, ThemeToggle } from "design-system";
+        <Code code={`import { ThemeSwitcher, ThemeToggle } from "@mihai-ufy/design-system";
 
 <ThemeSwitcher defaultValue="system" onChange={(theme) => localStorage.setItem("theme", theme)} />
 <ThemeToggle onChange={(theme) => localStorage.setItem("theme", theme)} />`} />

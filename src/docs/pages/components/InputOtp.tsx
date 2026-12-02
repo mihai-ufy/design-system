@@ -27,7 +27,7 @@ export default function InputOtpPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { InputOtp } from "design-system";
+        <Code code={`import { InputOtp } from "@mihai-ufy/design-system";
 
 <InputOtp length={6} onComplete={(code) => verify(code)} />`} />
       </Section>

@@ -23,7 +23,7 @@ export default function SkeletonPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Skeleton } from "design-system";
+        <Code code={`import { Skeleton } from "@mihai-ufy/design-system";
 
 <Skeleton width="60%" />`} />
       </Section>

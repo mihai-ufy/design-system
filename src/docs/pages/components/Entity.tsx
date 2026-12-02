@@ -20,7 +20,7 @@ export default function EntityPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Entity } from "design-system";
+        <Code code={`import { Entity } from "@mihai-ufy/design-system";
 
 <Entity title="Ada Lovelace" subtitle="ada@example.com" src="/ada.png" />`} />
       </Section>

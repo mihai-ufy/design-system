@@ -33,7 +33,7 @@ Commands:
   docs suggest <task description> which components to use for a page/task
   docs categories
   tokens [query]                  design tokens (CSS variables)
-  validate                        check registry against src/index.ts exports
+  validate                        check registry against src/index.ts exports (repo only)
 `;
 
 const json = (o) => console.log(JSON.stringify(o, null, 2));
@@ -158,6 +158,7 @@ if (cmd === "tokens") {
   const list = tokens().filter((t) => !q || `${t.name} ${t.value} ${t.group}`.toLowerCase().includes(q));
   if (opt.json) json(list); else list.forEach((t) => console.log(`${t.name.padEnd(24)} ${t.value}${t.scope === "dark" ? "  (dark)" : ""}`));
 } else if (cmd === "validate") {
+  if (!existsSync(join(root, "src/index.ts"))) fail("ds validate checks the design-system source; run it in a clone of the repository.");
   const r = validate();
   if (opt.json) json(r); else console.log(r.ok ? "registry OK" : r.errors.join("\n"));
   process.exit(r.ok ? 0 : 1);

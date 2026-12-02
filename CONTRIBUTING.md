@@ -1,0 +1,78 @@
+# Contributing
+
+Requires Node.js 22 (see `.nvmrc`). `npm ci` installs everything; `npm run dev` serves the docs site.
+
+## Structure
+
+- `src/tokens`, `src/components`, `src/icons`, `src/theme`: the library (Solid 2.0: `@solidjs/web` JSX, `omit` instead of `splitProps`). Public API = `src/index.ts`. Shared helpers: `useControllable` (controlled-or-uncontrolled state), `createCopy` (clipboard + "Copied" flag), `overlayDir` (RTL for portaled overlays); classes are written as arrays, `class={["ds-x", cond && "ds-x--on", props.class]}`. Each component imports its own stylesheet (`import "./Button.css"`); keep it that way, the package build relies on it.
+- `src/docs`: the docs site (not published). `src/docs/nav.ts` is the single source of truth for sections/pages; `src/docs/pages/<section>/<Page>.tsx` is one page per entry, rendered via `PageShell`; `src/docs/kit` is the kit every page is built from (conventions in `src/docs/kit/README.md`); `src/docs/router.ts` is a tiny hash router (`#/components/button`).
+- `cli/`: the `ds` CLI and `cli/registry.json`, which also feeds `llms.txt`.
+
+To add a page: create the file in `src/docs/pages/...` and add one line to `nav.ts`. To add a component: export it from `src/index.ts`, add its registry entry and run `npm run ds -- validate`.
+
+Design language: editorial precision (indigo `#6366F1` interactive color, General Sans display, DM Sans body, JetBrains Mono code, flat bordered cards that lift on hover). Tokens live in `src/tokens`; `[data-theme="dark"]` overrides them.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Docs site dev server |
+| `npm run build` | Docs site build into `dist/` (deployed to Cloudflare: https://design-system.sentimentbox.workers.dev/) |
+| `npm run build:lib` | Package build into `lib/` (see below) |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm test` | vitest + jsdom component tests |
+| `npm run test:cli` | `ds` CLI tests |
+| `npm run test:package` | Packs the tarball and builds a throwaway app against it |
+| `npm run check:package` | `publint` and `arethetypeswrong` on the packed package |
+
+## Icons
+
+Components draw icons through one semantic layer (`src/icons`): `<Icon name="search" />` takes a Lucide-vocabulary name (`ICON_NAMES`) and the active set decides the glyph. We render SVG data ourselves because `lucide-solid` and friends require Solid 1.x.
+
+- Sets: Lucide (default, bundled), Tabler, Phosphor, Remix, Hugeicons, each published as `@mihai-ufy/design-system/icons/<set>`.
+- `#/icons` is a gallery of the full catalogs (lazy chunks built from the `@iconify-json/*` dev dependencies by the `icon-catalog` plugin in `vite.config.ts`).
+- Regenerate the sets after editing `scripts/icons/map.mjs`: `npm run icons:gen` (`--check` only reports missing mappings).
+
+## The `ds` CLI
+
+`npm run ds -- <command>` in the repo, `npx ds <command>` where the package is installed. Zero dependencies; data lives in `cli/registry.json`, tokens are read from `src/tokens/tokens.css` (shipped in the package for this).
+
+- `ds docs suggest "settings page with email field and save"`: which components fit a task
+- `ds docs search <query>`, `ds docs list [--category forms]`, `ds docs categories`
+- `ds docs lookup Button [--json]`: props, use/avoid guidance, example, related
+- `ds tokens [query]`: CSS variables from `tokens.css`
+- `ds validate` (repo only): fails if `src/index.ts` exports and the registry drift apart
+
+Components with `status: "planned"` are documented but not implemented; the CLI flags them so agents don't import them.
+
+## Tests
+
+- `npm test`: vitest + jsdom functional tests, one `tests/<Name>.test.tsx` per component (`tests/helpers.tsx` has `mount()`/`settle()`).
+- `npm run test:mutation` (or `npx stryker run --mutate src/components/<Name>.tsx`): Stryker mutation testing; most components score 80-100%.
+- `npm run test:bombadil [route|slug...]`: Bombadil property-based exploration of each docs page against a running app (`npm run build && npx vite preview`, or set `BOMBADIL_ORIGIN`). Needs chromium on PATH. Specs live at `tests/bombadil/<section>/<slug>.spec.ts` (path = route); `node tests/bombadil/gen.mjs` adds specs for new nav entries without touching existing ones. Bombadil turns smooth scrolling off; `BOMBADIL_SMOOTH=1` keeps it on to catch mid-animation bugs (the carousel spec models rapid clicks).
+- Known jsdom gaps: no layout/positioning (popper placement, auto-resize), Tabs arrow-key navigation, ContextCard needs a mocked `createEventListener` (Kobalte + Solid 2 dev check).
+
+## The package build
+
+`npm run build:lib` (`scripts/build-lib.mjs`, run automatically by `npm pack`/`npm publish`) writes `lib/`:
+
+| Path | Export condition | Built by |
+| --- | --- | --- |
+| `lib/**/*.js` | `default`: compiled Solid DOM output, one module per source file | `vite.lib.config.ts` |
+| `lib/solid/**` | `solid`: JSX-preserving output that Solid-aware bundlers compile themselves (needed for SSR) | `tsconfig.build.json` |
+| `lib/**/*.d.ts` | `types` | `tsconfig.build.json` |
+| `lib/**/*.css` | Copied next to the modules that import them | `scripts/build-lib.mjs` |
+
+`solid-js`, `@solidjs/web` and `@kobalte/core` stay external. `package.json` marks only CSS and the two `index.js` barrels as having side effects, so consumers tree-shake unused components and their stylesheets. `npm run test:package` proves the result works: it type-checks a consumer with `moduleResolution: "nodenext"`, renders it from the compiled and the `solid` builds, and server-renders it.
+
+## Releasing
+
+Releases are published to npm by `.github/workflows/release.yml` when a `v*` tag is pushed.
+
+1. Update `CHANGELOG.md`: move the `Unreleased` entries under a new version heading.
+2. `npm version <patch|minor|major> --no-git-tag-version` (pre-1.0: `minor` for breaking changes, `patch` otherwise).
+3. Commit (`Release vX.Y.Z`), merge to `main`, then tag that commit: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+The workflow checks that the tag matches `package.json`, runs the full check suite, publishes with provenance, and creates a GitHub release from the changelog section. Versions with a prerelease suffix (`1.0.0-rc.1`) are published under the `next` dist-tag.
+
+One-time setup on npmjs.com: create the `@mihai-ufy` scope (or change `name` in `package.json`), then add this repository and `release.yml` as a [trusted publisher](https://docs.npmjs.com/trusted-publishers) for the package, so the workflow needs no token. For the very first publish, before the package exists on npm, either publish once by hand (`npm publish`) or add an `NPM_TOKEN` repository secret (the workflow uses it when present).

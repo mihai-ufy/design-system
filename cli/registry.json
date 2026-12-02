@@ -1,5 +1,5 @@
 {
-  "package": "design-system",
+  "package": "@mihai-ufy/design-system",
   "components": [
     {
       "name": "Icon",
@@ -102,7 +102,7 @@
         {
           "name": "set",
           "type": "IconSet",
-          "description": "Whole set, e.g. tabler from \"design-system/icons/tabler\". Defaults to the parent set (Lucide at the root)."
+          "description": "Whole set, e.g. tabler from \"@mihai-ufy/design-system/icons/tabler\". Defaults to the parent set (Lucide at the root)."
         },
         {
           "name": "icons",

@@ -40,7 +40,7 @@ export default function SelectPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Select } from "design-system";
+        <Code code={`import { Select } from "@mihai-ufy/design-system";
 
 ${data}
 

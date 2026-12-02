@@ -44,7 +44,7 @@ export default function TestResultsPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { TestResults } from "design-system";
+        <Code code={`import { TestResults } from "@mihai-ufy/design-system";
 
 <TestResults
   suites={[{ name: "auth/session.test.ts", tests: [{ name: "creates a session", status: "passed", duration: 42 }, …] }]}

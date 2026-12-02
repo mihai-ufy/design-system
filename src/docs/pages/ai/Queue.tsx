@@ -47,7 +47,7 @@ export default function QueuePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Queue } from "design-system";
+        <Code code={`import { Queue } from "@mihai-ufy/design-system";
 
 <Queue items={[{ id: "1", title: "Write docs" }, { id: "2", title: "Ship", completed: true }]} />`} />
       </Section>

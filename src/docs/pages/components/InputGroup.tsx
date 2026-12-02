@@ -32,7 +32,7 @@ export default function InputGroupPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "design-system";
+        <Code code={`import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@mihai-ufy/design-system";
 
 <InputGroup>
   <InputGroupAddon><InputGroupText>$</InputGroupText></InputGroupAddon>

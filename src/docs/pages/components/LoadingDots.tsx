@@ -17,7 +17,7 @@ export default function LoadingDotsPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { LoadingDots } from "design-system";
+        <Code code={`import { LoadingDots } from "@mihai-ufy/design-system";
 
 <span>Thinking <LoadingDots /></span>`} />
       </Section>

@@ -26,7 +26,7 @@ export default function ContextMenuPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { ContextMenu } from "design-system";
+        <Code code={`import { ContextMenu } from "@mihai-ufy/design-system";
 
 const items = [
   { label: "Back", shortcut: "Alt+Left" },

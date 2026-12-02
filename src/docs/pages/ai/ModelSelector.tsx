@@ -54,7 +54,7 @@ export default function ModelSelectorPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { ModelSelector } from "design-system";
+        <Code code={`import { ModelSelector } from "@mihai-ufy/design-system";
 
 const models = [
   {

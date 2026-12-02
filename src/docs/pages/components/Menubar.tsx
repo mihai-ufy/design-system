@@ -97,7 +97,7 @@ export default function MenubarPage() {
       <Section title="Usage">
         <Code code={`import {
   Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem,
-} from "design-system";
+} from "@mihai-ufy/design-system";
 
 <Menubar aria-label="Application">
   <MenubarMenu>

@@ -6,25 +6,25 @@ export default function InstallationPage() {
     <PageShell
       title="Installation"
       section="Getting started"
-      description="Set up a Solid 2.0 project, import the library and learn the day-to-day commands."
+      description="Install the package in a Solid 2.0 project, import components and look them up from the terminal."
     >
       <Section title="Prerequisites">
         <ul>
-          <li>Node.js with npm (the repo is an ES module project, <code>"type": "module"</code>).</li>
-          <li>A Vite 6 build, with TypeScript 5.6 or newer.</li>
-          <li>Solid 2.0 packages. The library does not work with Solid 1.x.</li>
+          <li>Solid 2.0 (<code>solid-js</code> and <code>@solidjs/web</code>). The library does not work with Solid 1.x.</li>
+          <li>A bundler that handles CSS imports. Vite 6 with <code>vite-plugin-solid</code> is what the library is built and tested with.</li>
+          <li>TypeScript 5.6 or newer if you use TypeScript; types ship with the package.</li>
         </ul>
       </Section>
 
-      <Section title="Install dependencies" description="Runtime dependencies first, then build tooling.">
-        <Code lang="bash" code={`npm install solid-js @solidjs/web @kobalte/core
+      <Section title="Install" description="The package plus its Solid peer dependencies, then build tooling.">
+        <Code lang="bash" code={`npm install @mihai-ufy/design-system solid-js @solidjs/web
 npm install -D vite vite-plugin-solid@next typescript`} />
         <DocTable
           columns={["Package", "Version", "Purpose"]}
           rows={[
-            [<code>solid-js</code>, <span dir="ltr">^2.0.4</span>, "Reactive core"],
-            [<code>@solidjs/web</code>, <span dir="ltr">^2.0.4</span>, "DOM renderer and JSX types"],
-            [<code>@kobalte/core</code>, <span dir="ltr">^2.0.0</span>, "Accessible primitives behind overlays, menus and form controls"],
+            [<code>@mihai-ufy/design-system</code>, <span dir="ltr">latest</span>, "Tokens, components and icon sets"],
+            [<code>solid-js</code>, <span dir="ltr">^2.0.0</span>, "Reactive core (peer dependency)"],
+            [<code>@solidjs/web</code>, <span dir="ltr">^2.0.0</span>, "DOM renderer and JSX types (peer dependency)"],
             [<code>vite-plugin-solid</code>, <span dir="ltr">^3.0.0-next.27</span>, "JSX compilation for Solid 2.0"],
             [<code>vite</code>, <span dir="ltr">^6.0.0</span>, "Dev server and bundler"],
           ]}
@@ -38,22 +38,39 @@ import solid from "vite-plugin-solid";
 export default defineConfig({
   plugins: [solid()],
 });`} />
+        <p>
+          The package ships compiled JavaScript plus a <code>solid</code> export condition with JSX-preserving
+          source. <code>vite-plugin-solid</code> picks the latter, so server rendering and hydration (SolidStart)
+          work without extra configuration.
+        </p>
       </Section>
 
       <Section
         title="Import the library"
-        description={<>Everything is exported from one entry point, <code>src/index.ts</code>, published as <code>design-system</code>.</>}
+        description={<>Components, hooks and the default Lucide icons come from <code>@mihai-ufy/design-system</code>; other icon sets from <code>@mihai-ufy/design-system/icons/&lt;set&gt;</code>.</>}
       >
-        <p>Importing it also loads the token and component stylesheets as side effects, so there is no separate CSS import.</p>
-        <Code code={`import { Button, Card, TextField } from "design-system";`} />
+        <Code code={`import { Button, Card, TextField } from "@mihai-ufy/design-system";
+import { tabler } from "@mihai-ufy/design-system/icons/tabler";`} />
         <p>
-          Every component has a page under Components, and <code>npm run ds -- docs list</code> prints the full
-          list from the terminal.
+          There is no separate CSS import: the entry point loads the tokens and base styles, and each component
+          loads its own stylesheet, so your bundle only carries the CSS of the components you use.
+        </p>
+        <p>
+          Every component has a page under Components, and <code>npx ds docs list</code> prints the full list from
+          the terminal.
         </p>
       </Section>
 
+      <Section
+        title="Fonts"
+        description={<>The tokens name General Sans (display), DM Sans (body) and JetBrains Mono (code), with system fallbacks. The package does not bundle font files; load them in your <code>index.html</code>.</>}
+      >
+        <Code title="index.html" lang="text" code={`<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600,700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=JetBrains+Mono:wght@400&display=swap" />`} />
+      </Section>
+
       <Section title="First component">
-        <Code code={`import { Button, Card, TextField } from "design-system";
+        <Code code={`import { Button, Card, TextField } from "@mihai-ufy/design-system";
 
 export function Subscribe() {
   return (
@@ -70,36 +87,36 @@ export function Subscribe() {
         </p>
       </Section>
 
-      <Section title="Scripts">
-        <DocTable
-          columns={["Command", "What it does"]}
-          rows={[
-            [<code>npm run dev</code>, <>Starts the Vite dev server (<code>vite --host 0.0.0.0</code>)</>],
-            [<code>npm run build</code>, <>Production build with <code>vite build</code></>],
-            [<code>npm run typecheck</code>, <>Runs <code>tsc --noEmit</code></>],
-            [<code>npm run ds -- &lt;command&gt;</code>, <>Runs the <code>ds</code> CLI</>],
-          ]}
-        />
-      </Section>
-
       <Section
         title="The ds CLI"
-        description={<><code>ds</code> is a zero-dependency CLI (<code>cli/ds.mjs</code>) that reads <code>cli/registry.json</code> and the token file.</>}
+        description={<>The package installs <code>ds</code>, a zero-dependency CLI that reads the component registry and the token file, so you and your agents get props, guidance and examples from the terminal.</>}
       >
-        <Code lang="bash" code={`npm run ds -- docs suggest "settings page with email field and save"
-npm run ds -- docs search button
-npm run ds -- docs list --category forms
-npm run ds -- docs categories
-npm run ds -- docs lookup Button --json
-npm run ds -- tokens color
-npm run ds -- validate`} />
+        <Code lang="bash" code={`npx ds docs suggest "settings page with email field and save"
+npx ds docs search button
+npx ds docs list --category forms
+npx ds docs categories
+npx ds docs lookup Button --json
+npx ds tokens color`} />
         <ul>
           <li><code>docs suggest</code> recommends components for a task description.</li>
           <li><code>docs lookup</code> prints props, use and avoid guidance, an example and related components.</li>
           <li><code>tokens</code> lists CSS variables from <code>tokens.css</code>, optionally filtered.</li>
-          <li><code>validate</code> fails if the exports in <code>src/index.ts</code> and the registry drift apart.</li>
         </ul>
-        <p>You can also run it with <code>node cli/ds.mjs</code>.</p>
+      </Section>
+
+      <Section title="Working on the design system" description="Commands in a clone of the repository.">
+        <DocTable
+          columns={["Command", "What it does"]}
+          rows={[
+            [<code>npm run dev</code>, <>Starts this docs site (<code>vite --host 0.0.0.0</code>)</>],
+            [<code>npm run build</code>, <>Builds the docs site</>],
+            [<code>npm run build:lib</code>, <>Builds the publishable package into <code>lib/</code></>],
+            [<code>npm test</code>, <>Runs the component tests</>],
+            [<code>npm run test:package</code>, <>Packs the package and builds a throwaway app against it</>],
+            [<code>npm run typecheck</code>, <>Runs <code>tsc --noEmit</code></>],
+            [<code>npm run ds -- validate</code>, <>Fails if the exports in <code>src/index.ts</code> and the registry drift apart</>],
+          ]}
+        />
       </Section>
     </PageShell>
   );

@@ -25,7 +25,7 @@ export default function IntroductionPage() {
           columns={["Part", "Where", "What it gives you"]}
           rows={[
             ["Tokens", <code>src/tokens/tokens.css</code>, "Color scales, semantic colors, type, spacing, radius, shadows, materials, icons, grid and motion."],
-            ["Components", <code>src/index.ts</code>, "Over 100 components, from Button and TextField to DataTable and Chart; overlays and menus are built on Kobalte."],
+            ["Components", <code>@mihai-ufy/design-system</code>, "Over 100 components, from Button and TextField to DataTable and Chart; overlays and menus are built on Kobalte."],
             ["Docs", <code>src/docs</code>, "This site: foundations, component pages and guides."],
             [<><code>ds</code> CLI</>, <code>cli/ds.mjs</code>, "Search and lookup of components and tokens from the terminal, with no dependencies."],
           ]}
@@ -33,7 +33,7 @@ export default function IntroductionPage() {
       </Section>
 
       <Section title="A quick look" description="Importing from the package entry also loads the token and component styles.">
-        <Code code={`import { Button, Card, TextField } from "design-system";
+        <Code code={`import { Button, Card, TextField } from "@mihai-ufy/design-system";
 
 export function Example() {
   return (
@@ -49,10 +49,9 @@ export function Example() {
         title="Built for agents"
         description={<>The <code>ds</code> CLI reads <code>cli/registry.json</code> and <code>tokens.css</code>, so agents get props, guidance and examples without scraping pages.</>}
       >
-        <Code lang="bash" code={`npm run ds -- docs suggest "settings page with email field and save"
-npm run ds -- docs lookup Button --json
-npm run ds -- tokens primary
-npm run ds -- validate`} />
+        <Code lang="bash" code={`npx ds docs suggest "settings page with email field and save"
+npx ds docs lookup Button --json
+npx ds tokens primary`} />
       </Section>
 
       <Section title="Where to go next">

@@ -41,7 +41,7 @@ export default function ComboboxPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Combobox } from "design-system";
+        <Code code={`import { Combobox } from "@mihai-ufy/design-system";
 
 ${optionsSnippet}
 

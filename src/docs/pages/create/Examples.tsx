@@ -267,7 +267,7 @@ const BASE_EXAMPLES: Example[] = [
   ) },
   { title: "Developer", padding: "md", render: () => (
     <Stack>
-      <Snippet text="npm install design-system" />
+      <Snippet text="npm install @mihai-ufy/design-system" />
       <CodeBlock filename="theme.ts" language="ts" code={"export const theme = {\n  base: \"zinc\",\n  radius: 8,\n};"} />
       <Collapse title="More"><Text size="sm">Tokens are applied as CSS variables.</Text></Collapse>
     </Stack>

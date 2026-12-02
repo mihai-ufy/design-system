@@ -62,7 +62,7 @@ export default function PlanPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Plan } from "design-system";
+        <Code code={`import { Plan } from "@mihai-ufy/design-system";
 
 <Plan
   title="Harden authentication"
