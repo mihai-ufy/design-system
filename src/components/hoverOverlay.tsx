@@ -14,7 +14,9 @@ import { useControllable } from "./useControllable";
  * - the content is positioned with Floating UI (flip and shift inside the viewport) and exposes
  *   `--ds-floating-transform-origin`, the side it grows from, for the scale-in keyframes;
  * - the pointer may cross from the trigger to the content (WCAG 1.4.13): a safe area between the two keeps it open;
- * - Escape (marked handled, so an enclosing Modal stays open) and a press outside close it.
+ * - Escape (marked handled, so an enclosing Modal stays open) and a press outside close it;
+ * - cards: Tab from the trigger moves into the open content, Tab past its last control moves on to what follows the
+ *   trigger and Shift+Tab from its first control goes back to the trigger, as if the content sat right after it.
  *
  * Inside a dialog (Modal, Drawer, Popover, ...) the content is portaled into that dialog instead of `<body>`, so the
  * dialog's focus trap, outside-press dismissal and `aria-hidden` on the rest of the page leave it alone. It uses
@@ -71,6 +73,17 @@ function safeArea(placement: Placement, a: DOMRect, f: DOMRect): [number, number
   const cx = a.left + a.width / 2;
   const [near, far] = side === "left" ? [f.right, f.left] : [f.left, f.right];
   return [[cx, a.top], [near, f.top], [far, f.top], [far, f.bottom], [near, f.bottom], [cx, a.bottom]];
+}
+
+const TABBABLE =
+  'a[href], area[href], button, input, select, textarea, iframe, summary, [tabindex], [contenteditable]:not([contenteditable="false"])';
+
+/** Elements in `root` that Tab stops on, in document order (not disabled, hidden or `tabindex="-1"`). */
+function tabbables(root: ParentNode) {
+  return [...root.querySelectorAll<HTMLElement>(TABBABLE)].filter(
+    (el) => el.tabIndex >= 0 && !(el as HTMLButtonElement).disabled && !el.closest("[hidden], [inert]") &&
+      !(el instanceof HTMLInputElement && el.type === "hidden"),
+  );
 }
 
 function inPolygon(x: number, y: number, poly: [number, number][]) {
@@ -156,6 +169,34 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
     focused = false;
     release(tooltip);
   };
+  // Cards are portaled away from their trigger, so the browser's Tab order skips them: bridge it by hand.
+  const onTriggerKeyDown = (e: KeyboardEvent) => {
+    const c = content();
+    if (tooltip || e.key !== "Tab" || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || !open() || !c) return;
+    const first = tabbables(c)[0];
+    if (!first) return;
+    e.preventDefault();
+    first.focus();
+  };
+  const onContentKeyDown = (e: KeyboardEvent) => {
+    const t = trigger(), c = content();
+    if (tooltip || e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey || !t || !c) return;
+    const items = tabbables(c);
+    if (e.shiftKey) {
+      if (e.target !== items[0]) return;
+      e.preventDefault();
+      t.focus();
+      return;
+    }
+    if (e.target !== items[items.length - 1]) return;
+    // The next stop after the trigger, within the enclosing dialog if any (its focus trap would refuse the rest).
+    const scope = t.closest('[role="dialog"], [role="alertdialog"]') ?? t.ownerDocument;
+    const next = tabbables(scope).find((el) =>
+      !c.contains(el) && !t.contains(el) && !!(t.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING));
+    if (!next) return;
+    e.preventDefault();
+    next.focus();
+  };
 
   // Document listeners while open: leaving the safe area, Escape, a press outside and (tooltips) scrolling.
   createEffect(open, (isOpen) => {
@@ -203,6 +244,7 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
     onPointerDown,
     onFocusIn,
     onFocusOut,
+    onKeyDown: onTriggerKeyDown,
     // A click on a tooltip's trigger acts on it: get out of the way until the pointer comes back.
     onClick: () => { if (tooltip) { hovering = false; focused = false; hide(); } },
   };
@@ -263,6 +305,7 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
             onPointerDown={onPointerDown}
             onFocusIn={onFocusIn}
             onFocusOut={onFocusOut}
+            onKeyDown={onContentKeyDown}
           >
             {props.children}
           </div>
