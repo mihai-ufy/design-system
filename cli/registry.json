@@ -5244,46 +5244,101 @@
       "name": "PromptInput",
       "status": "available",
       "category": "ai",
-      "description": "Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button.",
+      "description": "Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. Text and attachments can be controlled; onSubmit may return a Promise, and the draft is cleared only when it resolves.",
       "useWhen": [
-        "building prompt input UI in an AI or chat interface"
+        "building prompt input UI in an AI or chat interface",
+        "a chat composer that sends over the network and must keep the message if the send fails"
       ],
       "keywords": [
         "ai",
         "prompt",
-        "input"
+        "input",
+        "composer",
+        "chat",
+        "send",
+        "attachments"
       ],
       "related": [],
       "props": [
         {
           "name": "onSubmit",
-          "type": "(message: PromptInputMessage) => void",
-          "description": "Called with the trimmed text and attachments when the user sends. The field is cleared afterwards."
+          "type": "(message: PromptInputMessage) => unknown",
+          "description": "Called with the trimmed text and attachments on send (Enter or the button). May return a Promise: while it is pending the form is aria-busy, read-only and cannot send again; the draft is cleared when it resolves and kept when it rejects."
         },
         {
-          "name": "onStop",
-          "type": "() => void",
-          "description": "Called when the submit button is pressed while streaming."
+          "name": "onSubmitError",
+          "type": "(error: unknown, message: PromptInputMessage) => void",
+          "description": "Called when a send throws or rejects; the draft is kept. Without it the error is re-thrown (unhandled rejection), so failures are never swallowed."
         },
         {
-          "name": "status",
-          "type": "PromptInputStatus",
-          "description": "status."
-        },
-        {
-          "name": "placeholder",
+          "name": "value",
           "type": "string",
-          "description": "placeholder."
+          "description": "Controlled text. Pair with onValueChange."
         },
         {
-          "name": "disabled",
-          "type": "boolean",
-          "description": "disabled."
+          "name": "defaultValue",
+          "type": "string",
+          "default": "\"\"",
+          "description": "Initial text when uncontrolled."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": "Called on every edit, and with \"\" after a successful send."
+        },
+        {
+          "name": "files",
+          "type": "PromptInputAttachment[]",
+          "description": "Controlled attachments ({ id, name, size, type, file? }). Pair with onFilesChange; also how to add files from outside, e.g. a page-wide drop."
+        },
+        {
+          "name": "defaultFiles",
+          "type": "PromptInputAttachment[]",
+          "default": "[]",
+          "description": "Initial attachments when uncontrolled."
+        },
+        {
+          "name": "onFilesChange",
+          "type": "(files: PromptInputAttachment[]) => void",
+          "description": "Called when the user attaches or removes files, and with [] after a successful send."
         },
         {
           "name": "maxFiles",
           "type": "number",
-          "description": "max Files."
+          "default": "5",
+          "description": "Most attachments the user can add. Extra files are not attached and go to onFilesRejected."
+        },
+        {
+          "name": "onFilesRejected",
+          "type": "(files: File[], reason: \"max-files\") => void",
+          "description": "Called with picked, dropped or pasted files that were not attached because maxFiles was reached."
+        },
+        {
+          "name": "onStop",
+          "type": "() => void",
+          "description": "Called when the submit button is pressed while status is submitted or streaming."
+        },
+        {
+          "name": "status",
+          "type": "PromptInputStatus",
+          "default": "\"ready\"",
+          "description": "\"ready\" | \"submitted\" | \"streaming\" | \"error\": spinner while submitted, stop button while streaming, announced in a live region."
+        },
+        {
+          "name": "actions",
+          "type": "JSX.Element | ((api: PromptInputActionsApi) => JSX.Element)",
+          "description": "Extra actions right before the submit button. A function receives { submit(handler?), canSend() }: submit sends the draft through handler (default onSubmit) with the same pending/clear/keep rules, also while streaming (\"Interrupt and send\")."
+        },
+        {
+          "name": "tools",
+          "type": "JSX.Element",
+          "description": "Extra controls in the footer next to the attach button (model picker, toggles)."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "default": "\"Send a message...\"",
+          "description": "Textarea placeholder."
         },
         {
           "name": "accept",
@@ -5291,11 +5346,13 @@
           "description": "Value for the file input's accept attribute."
         },
         {
-          "name": "tools",
-          "type": "JSX.Element",
-          "description": "Extra controls rendered in the footer, left of the submit button."
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Disables typing, attaching and sending."
         }
       ],
+      "example": "const [text, setText] = createSignal(\"\");\nconst [files, setFiles] = createSignal<PromptInputAttachment[]>([]);\n\n<PromptInput\n  value={text()} onValueChange={setText}\n  files={files()} onFilesChange={setFiles}\n  status={status()}\n  onSubmit={(msg) => api.send(msg)}            // Promise: cleared on success, kept on failure\n  onSubmitError={(e) => toast.error(String(e))}\n  onFilesRejected={(fs) => toast(`${fs.length} file(s) over the limit`)}\n  onStop={abort}\n  actions={(a) => <Button size=\"sm\" variant=\"ghost\" disabled={!a.canSend()} onClick={() => a.submit(api.interruptAndSend)}>Interrupt and send</Button>}\n/>",
       "import": "PromptInput",
       "exports": [
         "PromptInput"
