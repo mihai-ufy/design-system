@@ -46,9 +46,11 @@ describe("Menu", () => {
     // Kobalte focuses the first item on a deferred timer; on a slow runner that lands after a fixed settle().
     await vi.waitFor(() => expect(document.activeElement).toBe(items()[0]));
     await user.keyboard("{ArrowDown}"); await settle();
+    expect(document.activeElement).toBe(items()[2]);
     await user.keyboard("{Enter}"); await settle();
     expect(b).not.toHaveBeenCalled();
-    expect(a.mock.calls.length + c.mock.calls.length).toBe(1);
+    expect(a).not.toHaveBeenCalled();
+    expect(c).toHaveBeenCalledTimes(1);
     expect(container).toBeTruthy();
   });
   it("Escape closes and returns focus to trigger", async () => {
