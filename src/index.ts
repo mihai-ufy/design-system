@@ -7,7 +7,7 @@ import "./tokens/radius.css";
 import "./tokens/spacing.css";
 import "./tokens/typography.css";
 import "./tokens/colors.css";
-import "./components/components.css";
+import "./theme/touch.css";
 import "./theme/scroll-fade.css";
 export * from "./icons";
 export { Button, type ButtonProps } from "./components/Button";

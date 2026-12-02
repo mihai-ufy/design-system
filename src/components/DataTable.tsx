@@ -1,4 +1,3 @@
-import "./DataTable.css";
 import { createMemo, createRenderEffect, createSignal, For, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons";
@@ -7,6 +6,7 @@ import { Pagination } from "./Pagination";
 import { TablePagination } from "./TablePagination";
 import { TextField } from "./TextField";
 import { useControllable } from "./useControllable";
+import "./DataTable.css";
 
 export interface DataTableColumn<T> {
   /** Unique column id; also the default key into the row. */

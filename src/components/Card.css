@@ -1,3 +1,8 @@
+/* Cards rest flat: border only. Elevation appears on hover (.ds-card--interactive). */
+.ds-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg);
+  overflow: hidden; padding: var(--ds-space-4); }
+.ds-card__title { margin: 0 0 var(--ds-space-2); font-family: var(--ds-font-display); font-weight: var(--ds-weight-bold);
+  letter-spacing: var(--ds-tracking-tight); font-size: var(--ds-text-lg); }
 .ds-card--pad-none { padding: 0; }
 .ds-card--pad-sm { padding: var(--ds-space-3); }
 .ds-card--pad-md { padding: var(--ds-space-4); }

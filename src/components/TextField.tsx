@@ -1,5 +1,7 @@
 import { createUniqueId, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import "./field-base.css";
+import "./input-base.css";
 import "./TextField.css";
 
 interface TextFieldBaseProps extends Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "prefix" | "size" | "aria-label" | "aria-labelledby"> {
