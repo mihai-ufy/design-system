@@ -52,4 +52,11 @@ describe("Terminal", () => {
     expect(container.textContent).toContain("Running");
     expect(container.querySelector(".ds-terminal__cursor")).not.toBeNull();
   });
+  it("maxHeight takes pixels (default 320) or any CSS length", () => {
+    const body = (c: HTMLElement) => c.querySelector<HTMLElement>("[role=log]")!.style.maxHeight;
+    expect(body(mount(() => <Terminal output="" />).container)).toBe("320px");
+    expect(body(mount(() => <Terminal output="" maxHeight={240} />).container)).toBe("240px");
+    expect(body(mount(() => <Terminal output="" maxHeight="50vh" />).container)).toBe("50vh");
+    expect(body(mount(() => <Terminal output="" maxHeight="none" />).container)).toBe("none");
+  });
 });
