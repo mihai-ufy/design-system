@@ -29,6 +29,7 @@ export function MessageScroller(props: MessageScrollerProps) {
   );
   const [atEnd, setAtEnd] = createSignal(true);
   let el!: HTMLDivElement;
+  let inner!: HTMLDivElement;
   let following = true;
   const threshold = () => props.threshold ?? 24;
   const distance = () => el.scrollHeight - el.scrollTop - el.clientHeight;
@@ -47,7 +48,10 @@ export function MessageScroller(props: MessageScrollerProps) {
     const mo = new MutationObserver(() => { content(); sync(); });
     mo.observe(el, { childList: true, subtree: true, characterData: true });
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => { content(); sync(); }) : undefined;
+    // The viewport's own size (window resize) and the content's size (an image or embed finishing
+    // loading grows the log without any DOM mutation).
     ro?.observe(el);
+    ro?.observe(inner);
     return () => { mo.disconnect(); ro?.disconnect(); };
   });
 
@@ -62,7 +66,7 @@ export function MessageScroller(props: MessageScrollerProps) {
         data-at-end={atEnd() ? "" : undefined}
         onScroll={(e) => { sync(); callHandler(props.onScroll, e); }}
       >
-        {props.children}
+        <div ref={inner} class="ds-message-scroller__content">{props.children}</div>
       </div>
       <button
         type="button" class="ds-message-scroller__button"

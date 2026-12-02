@@ -17,6 +17,7 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Fixed
 
+- `MessageScroller` keeps following the end when content grows without a DOM change (an image or embed finishing loading): it now also observes the size of its content. The rows sit in a new `.ds-message-scroller__content` wrapper inside the viewport, which carries the column layout and gap.
 - `Questionnaire` reads `items` once per change instead of on every access, so items written inline in JSX no longer rebuild their prompt and label elements on each render step.
 
 ## [0.3.0] - 2026-12-02

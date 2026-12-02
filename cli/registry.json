@@ -5084,7 +5084,7 @@
         {
           "name": "autoScroll",
           "type": "boolean",
-          "description": "Follow new content while the reader is at the bottom. Scrolling away releases follow mode. Default true."
+          "description": "Follow new content while the reader is at the bottom, including content that grows without a DOM change (an image finishing loading). Scrolling away releases follow mode. Default true."
         },
         {
           "name": "defaultScrollPosition",
@@ -5115,6 +5115,11 @@
           "name": "onAtEndChange",
           "type": "(atEnd: boolean) => void",
           "description": "Called when the reader moves away from / back to the end."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the scrollable viewport: ref, id, data-*, onScroll, etc."
         }
       ],
       "import": "MessageScroller",
