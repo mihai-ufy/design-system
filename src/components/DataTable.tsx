@@ -1,6 +1,7 @@
 import "./DataTable.css";
 import { createMemo, createRenderEffect, createSignal, For, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../icons";
 import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "./Table";
 import { Pagination } from "./Pagination";
 import { TablePagination } from "./TablePagination";
@@ -54,8 +55,8 @@ export interface DataTableProps<T> extends Omit<JSX.HTMLAttributes<HTMLDivElemen
 export function DataTable<T extends Record<string, any>>(props: DataTableProps<T>) {
   const rest = omit(props, "columns", "data", "getRowId", "selectable", "selected", "defaultSelected", "onSelectionChange",
     "filterable", "filterPlaceholder", "filterColumn", "pageSize", "pageSizeOptions", "onPageSizeChange", "sort", "defaultSort", "onSortChange", "aria-label", "emptyMessage", "class");
-  const [selected, setSelected] = useControllable(() => props.selected, props.defaultSelected ?? [], (v) => props.onSelectionChange?.(v));
-  const [sort, setSort] = useControllable<DataTableSort>(() => props.sort, props.defaultSort ?? null, (v) => props.onSortChange?.(v));
+  const [selected, setSelected] = useControllable(() => props.selected, props.defaultSelected ?? [], props.onSelectionChange);
+  const [sort, setSort] = useControllable<DataTableSort>(() => props.sort, props.defaultSort ?? null, props.onSortChange);
   const [filter, setFilter] = createSignal("");
   const [pageRaw, setPage] = createSignal(1);
   const [innerSize, setInnerSize] = createSignal<number | undefined>(undefined);
@@ -103,8 +104,7 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
 
   const toggleSort = (id: string) => {
     const s = sort();
-    const next: DataTableSort = !s || s.id !== id ? { id, direction: "asc" } : s.direction === "asc" ? { id, direction: "desc" } : null;
-    setSort(next);
+    setSort(!s || s.id !== id ? { id, direction: "asc" } : s.direction === "asc" ? { id, direction: "desc" } : null);
   };
   const ariaSort = (c: DataTableColumn<T>) => {
     const s = sort();
@@ -145,7 +145,7 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
                 {c.sortable ? (
                   <button type="button" class="ds-datatable__sort" onClick={() => toggleSort(c.id)}>
                     {c.header}
-                    <span class="ds-datatable__sort-icon" aria-hidden="true">{sort()?.id === c.id ? (sort()!.direction === "asc" ? "↑" : "↓") : "↕"}</span>
+                    <span class="ds-datatable__sort-icon" aria-hidden="true"><Icon name={sort()?.id === c.id ? (sort()!.direction === "asc" ? "arrow-up" : "arrow-down") : "chevrons-up-down"} size="xs" /></span>
                   </button>
                 ) : c.header}
               </TableHeaderCell>

@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Badge, Button, Card, Switch } from "../../../../index";
+import { Badge, Button, Card, Icon, Switch, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Pricing tiers with billing toggle", category: "Marketing", description: "Three plan cards with a monthly/yearly Switch that updates prices.", height: 640 };
@@ -29,13 +29,13 @@ export default function Mkt03() {
               </div>
               <div>
                 <span style={{ "font-size": "2.5rem", "font-weight": 700, color: "var(--ds-text)" }}>${price(p.monthly)}</span>
-                <span style={{ color: "var(--ds-text-muted)" }}> /month</span>
-                <div style={{ color: "var(--ds-text-muted)", "font-size": "0.875rem" }}>{p.desc}{yearly() && p.monthly ? " Billed yearly." : ""}</div>
+                <Text as="span" color="muted"> /month</Text>
+                <Text size="sm" color="muted">{p.desc}{yearly() && p.monthly ? " Billed yearly." : ""}</Text>
               </div>
               <ul style={{ margin: 0, padding: 0, "list-style": "none", display: "grid", gap: "var(--ds-space-2)", color: "var(--ds-text)" }}>
                 <For each={p.features}>{(f) => (
                   <li style={{ display: "flex", gap: "var(--ds-space-2)", "align-items": "center" }}>
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--ds-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>{f}
+                    <Icon name="check" size="sm" style={{ color: "var(--ds-primary)" }} />{f}
                   </li>
                 )}</For>
               </ul>

@@ -20,5 +20,4 @@
 @media (prefers-reduced-motion: reduce) {
   .ds-marker__content--shimmer { animation: none; color: var(--ds-text-muted); background: none; }
 }
-[dir="rtl"] .ds-marker__content--shimmer { background-position: 0 0; animation-name: ds-marker-shimmer-rtl; }
-@keyframes ds-marker-shimmer-rtl { from { background-position: -150% 0; } to { background-position: 100% 0; } }
+[dir="rtl"] .ds-marker__content--shimmer { animation-direction: reverse; }

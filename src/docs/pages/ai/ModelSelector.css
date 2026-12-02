@@ -1,2 +1,2 @@
-.msel__row { align-items: center; gap: var(--ds-space-4); }
+.msel__row { gap: var(--ds-space-4); }
 .msel__out { color: var(--ds-text-muted); font-size: var(--ds-text-sm); }

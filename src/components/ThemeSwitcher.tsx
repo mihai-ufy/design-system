@@ -2,6 +2,7 @@ import { createSignal, omit, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { syncThemeColor } from "../theme/theme";
 import "./ThemeSwitcher.css";
+import { Icon, type IconName } from "../icons";
 
 export type Theme = "light" | "system" | "dark";
 
@@ -11,10 +12,10 @@ export interface ThemeSwitcherProps extends Omit<JSX.HTMLAttributes<HTMLDivEleme
   onChange?: (theme: Theme) => void;
 }
 
-const OPTIONS: { value: Theme; label: string; icon: string }[] = [
-  { value: "light", label: "Light", icon: "☀" },
-  { value: "system", label: "System", icon: "◐" },
-  { value: "dark", label: "Dark", icon: "☾" },
+const OPTIONS: { value: Theme; label: string; icon: IconName }[] = [
+  { value: "light", label: "Light", icon: "sun" },
+  { value: "system", label: "System", icon: "monitor" },
+  { value: "dark", label: "Dark", icon: "moon" },
 ];
 
 /**
@@ -35,10 +36,10 @@ function apply(theme: Theme) {
   requestAnimationFrame(() => pause.remove());
 }
 
-/** Mounted switchers and toggles (ThemeToggle.tsx), so that picking a theme in one (e.g. a docs demo) updates the others (e.g. the header). */
+/** Mounted switchers and toggles, so that picking a theme in one (e.g. a docs demo) updates the others (e.g. the header). */
 const mounted = new Set<(theme: Theme) => void>();
 
-export function useTheme(initial: Theme, onChange?: (theme: Theme) => void) {
+function useTheme(initial: Theme, onChange?: (theme: Theme) => void) {
   const [value, setValue] = createSignal<Theme>(initial);
   const sync = (v: Theme) => { if (v !== value()) { setValue(v); onChange?.(v); } };
   mounted.add(sync);
@@ -52,7 +53,7 @@ export function useTheme(initial: Theme, onChange?: (theme: Theme) => void) {
   return [value, select] as const;
 }
 
-export const htmlTheme = () => {
+const htmlTheme = () => {
   const t = document.documentElement.dataset.theme;
   return t === "dark" || t === "light" ? t : undefined;
 };
@@ -63,7 +64,8 @@ export function ThemeSwitcher(props: ThemeSwitcherProps) {
   const [value, select] = useTheme(props.defaultValue ?? htmlTheme() ?? "system", (v) => props.onChange?.(v));
   const onKeyDown = (e: KeyboardEvent) => {
     const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
-    const step = (rtl ? e.key === "ArrowLeft" : e.key === "ArrowRight") || e.key === "ArrowDown" ? 1 : (rtl ? e.key === "ArrowRight" : e.key === "ArrowLeft") || e.key === "ArrowUp" ? -1 : 0;
+    const fwd = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft";
+    const step = e.key === fwd || e.key === "ArrowDown" ? 1 : e.key === back || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
     const next = OPTIONS[(OPTIONS.findIndex((o) => o.value === value()) + step + OPTIONS.length) % OPTIONS.length].value;
@@ -75,9 +77,33 @@ export function ThemeSwitcher(props: ThemeSwitcherProps) {
       {OPTIONS.map((o) => (
         <button type="button" role="radio" data-value={o.value} aria-checked={value() === o.value ? "true" : "false"} aria-label={o.label} title={o.label}
           tabindex={value() === o.value ? 0 : -1} class="ds-theme__option" onClick={() => select(o.value)}>
-          <span aria-hidden="true">{o.icon}</span>
+          <Icon name={o.icon} size="sm" />
         </button>
       ))}
     </div>
+  );
+}
+
+export interface ThemeToggleProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "onClick"> {
+  /** Called with the new theme ("light" or "dark") after each toggle, also when another mounted switcher changes it. */
+  onChange?: (theme: Theme) => void;
+}
+
+/**
+ * One-tap light/dark toggle: a single icon button for tight headers (phones). Flips the theme
+ * that is showing now, so from "system" it goes to the opposite of what the OS shows.
+ */
+export function ThemeToggle(props: ThemeToggleProps) {
+  const rest = omit(props, "onChange", "class");
+  const [value, select] = useTheme(htmlTheme() ?? "system", (v) => props.onChange?.(v));
+  // `value` tracks other switchers; the html attribute is the truth for what is on screen.
+  const isDark = () => (value(), document.documentElement.dataset.theme === "dark");
+  const label = () => (isDark() ? "Switch to light theme" : "Switch to dark theme");
+  return (
+    <button {...rest} type="button" class={["ds-theme-toggle", props.class]} aria-label={props["aria-label"] ?? label()} title={props.title ?? label()}
+      onClick={() => select(isDark() ? "light" : "dark")}>
+      {/* Shows the theme a tap switches to. */}
+      <Icon name={isDark() ? "sun" : "moon"} size={18} class="ds-theme-toggle__icon" />
+    </button>
   );
 }

@@ -26,7 +26,7 @@ export function ContextCard(props: ContextCardProps) {
   const dir = useOverlayDir();
   const [open, setOpen] = createSignal(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const clear = () => { if (timer !== undefined) clearTimeout(timer); timer = undefined; };
+  const clear = () => { clearTimeout(timer); timer = undefined; };
   const schedule = (next: boolean) => {
     clear();
     const delay = next ? props.openDelay ?? 300 : props.closeDelay ?? 200;

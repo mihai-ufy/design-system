@@ -1,7 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { ThemeSwitcher } from "../../../components/ThemeSwitcher";
-import { ThemeToggle } from "../../../components/ThemeToggle";
+import { ThemeSwitcher, ThemeToggle } from "../../../components/ThemeSwitcher";
 
 const props: PropRow[] = [
   ["defaultValue", '"light" | "system" | "dark"', "-", "Initially selected option. Defaults to the current data-theme on <html>, else \"system\"."],

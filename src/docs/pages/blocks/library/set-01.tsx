@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Avatar, Button, Card, Select, TextField } from "../../../../index";
+import { Avatar, Button, Card, Icon, Select, Text, TextField } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Profile settings", category: "Settings", description: "Account profile form with avatar, name, email and locale.", height: 600 };
@@ -10,11 +10,11 @@ export default function Set01() {
     <div style={{ padding: "clamp(var(--ds-space-3), 4cqi, var(--ds-space-8))", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
       <Card title="Profile" style={{ "max-width": "640px", margin: "0 auto" }}>
         <form style={{ display: "grid", gap: "var(--ds-space-5)" }} onSubmit={(e) => { e.preventDefault(); setSaved(true); }}>
-          <p style={{ margin: 0, color: "var(--ds-text-muted)" }}>This information is shown to other members of your workspace.</p>
+          <Text color="muted">This information is shown to other members of your workspace.</Text>
           <div style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-4)", "flex-wrap": "wrap" }}>
             <Avatar name="Maya Okafor" size="xl" />
             <div style={{ display: "flex", gap: "var(--ds-space-2)" }}>
-              <Button type="button" variant="secondary" size="sm">Upload photo</Button>
+              <Button type="button" variant="secondary" size="sm" prefix={<Icon name="upload" size="sm" />}>Upload photo</Button>
               <Button type="button" variant="ghost" size="sm">Remove</Button>
             </div>
           </div>
@@ -29,7 +29,7 @@ export default function Set01() {
             <Select label="Timezone" defaultValue="utc" options={[{ value: "utc", label: "UTC" }, { value: "cet", label: "Europe/Berlin" }, { value: "pst", label: "America/Los_Angeles" }]} />
           </div>
           <div style={{ display: "flex", "justify-content": "flex-end", "align-items": "center", gap: "var(--ds-space-3)" }}>
-            {saved() && <span style={{ color: "var(--ds-text-muted)" }}>Changes saved</span>}
+            {saved() && <Text as="span" color="muted">Changes saved</Text>}
             <Button type="button" variant="ghost" onClick={() => setSaved(false)}>Cancel</Button>
             <Button type="submit">Save changes</Button>
           </div>

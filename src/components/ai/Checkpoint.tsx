@@ -1,5 +1,6 @@
 import { Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Button, type ButtonProps } from "../Button";
 import { Tooltip } from "../Tooltip";
 import "./Checkpoint.css";
@@ -7,15 +8,6 @@ import "./Checkpoint.css";
 export interface CheckpointProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Marks this checkpoint as the one currently restored/active. */
   active?: boolean;
-}
-
-function BookmarkIcon() {
-  return (
-    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 2.5h8v11l-4-3-4 3z" />
-    </svg>
-  );
 }
 
 /** A marked point in a conversation: icon, label/actions and a rule. Compose with CheckpointIcon, CheckpointLabel and CheckpointTrigger. */
@@ -30,7 +22,7 @@ export function Checkpoint(props: CheckpointProps) {
 }
 
 export function CheckpointIcon(props: { children?: JSX.Element }) {
-  return <span class="ds-checkpoint__icon"><Show when={props.children} fallback={<BookmarkIcon />}>{props.children}</Show></span>;
+  return <span class="ds-checkpoint__icon"><Show when={props.children} fallback={<Icon name="bookmark" size="xs" />}>{props.children}</Show></span>;
 }
 
 export function CheckpointLabel(props: { children?: JSX.Element }) {

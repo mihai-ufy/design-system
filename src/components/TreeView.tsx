@@ -1,6 +1,8 @@
 import "./TreeView.css";
 import { createSignal, For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../icons";
+import { useControllable } from "./useControllable";
 
 export interface TreeNode {
   id: string;
@@ -21,14 +23,14 @@ export interface TreeViewProps extends Omit<JSX.HTMLAttributes<HTMLUListElement>
 export function TreeView(props: TreeViewProps) {
   const rest = omit(props, "nodes", "selected", "onSelect", "defaultExpanded", "label", "class");
   const [open, setOpen] = createSignal(new Set(props.defaultExpanded ?? []));
-  const [sel, setSel] = createSignal<string | undefined>(undefined);
-  const current = () => props.selected ?? sel();
+  const [current, select] = useControllable<string | undefined>(() => props.selected, undefined, (id) => props.onSelect?.(id!));
   const toggle = (id: string, to?: boolean) =>
     setOpen((s) => { const n = new Set(s); (to ?? !n.has(id)) ? n.add(id) : n.delete(id); return n; });
+  /** Click, Enter or Space: select the node and open or close it if it has children. */
+  const activate = (n: TreeNode) => { select(n.id); if (n.children?.length) toggle(n.id); };
   let root!: HTMLUListElement;
   const items = () => [...root.querySelectorAll<HTMLElement>('[role="treeitem"]')].filter((el) => el.offsetParent !== null);
   const focusAt = (el?: HTMLElement | null) => el?.focus();
-  const activate = (n: TreeNode) => { setSel(n.id); props.onSelect?.(n.id); if (n.children?.length) toggle(n.id); };
 
   const onKey = (e: KeyboardEvent, n: TreeNode) => {
     const el = e.currentTarget as HTMLElement;
@@ -64,7 +66,7 @@ export function TreeView(props: TreeViewProps) {
           onKeyDown={(e) => onKey(e, n)}
         >
           <div class="ds-tree__row" onClick={() => activate(n)}>
-            <span class="ds-tree__chevron" aria-hidden="true" data-open={open().has(n.id) ? "" : undefined} data-leaf={n.children?.length ? undefined : ""}><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4" /></svg></span>
+            <span class="ds-tree__chevron" aria-hidden="true" data-open={open().has(n.id) ? "" : undefined} data-leaf={n.children?.length ? undefined : ""}><Icon name="chevron-right" size="xs" /></span>
             {n.label}
           </div>
           <Show when={n.children?.length && open().has(n.id)}><Branch nodes={n.children!} /></Show>

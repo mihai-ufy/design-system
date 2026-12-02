@@ -1,10 +1,10 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import { StatusDot } from "../StatusDot";
-import { ChevronDownIcon } from "./icons";
 import "./Subagent.css";
 
 export type SubagentStatus = "pending" | "running" | "completed" | "error";
@@ -47,19 +47,6 @@ const STATUS: Record<SubagentStatus, { label: string; tone: "neutral" | "info" |
   error: { label: "Error", tone: "danger" },
 };
 
-const Chevron = () => <ChevronDownIcon class="ds-subagent__chevron" />;
-
-function BotIcon() {
-  return (
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="3" y="5.5" width="10" height="7" rx="2" />
-      <path d="M8 5.5V3M6 8.5v1M10 8.5v1" />
-      <circle cx="8" cy="2.5" r=".5" />
-    </svg>
-  );
-}
-
 const fmt = (v: unknown) => (typeof v === "string" ? v : JSON.stringify(v, null, 2));
 
 /** A single tool call row inside a Subagent. Expands to show input and output. */
@@ -75,21 +62,21 @@ export function SubagentTool(props: { tool: SubagentToolCall }) {
           <Spinner size="sm" label="Running" />
         </Show>
         <code class="ds-subagent__tool-name">{t().name}</code>
-        <Show when={hasDetail()}><Chevron /></Show>
+        <Show when={hasDetail()}><Icon name="chevron-down" size="sm" class="ds-subagent__chevron" /></Show>
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-subagent__tool-content">
         <div class="ds-subagent__tool-body">
           <Show when={t().input !== undefined}>
             <div class="ds-subagent__label">Input</div>
-            <pre class="ds-subagent__pre">{fmt(t().input)}</pre>
+            <pre class="ds-subagent__pre" dir="ltr">{fmt(t().input)}</pre>
           </Show>
           <Show when={t().error}>
             <div class="ds-subagent__label">Error</div>
-            <pre class="ds-subagent__pre ds-subagent__pre--error">{t().error}</pre>
+            <pre class="ds-subagent__pre ds-subagent__pre--error" dir="auto">{t().error}</pre>
           </Show>
           <Show when={t().output !== undefined && !t().error}>
             <div class="ds-subagent__label">Output</div>
-            <pre class="ds-subagent__pre">{fmt(t().output)}</pre>
+            <pre class="ds-subagent__pre" dir="ltr">{fmt(t().output)}</pre>
           </Show>
         </div>
       </Collapsible.Content>
@@ -104,13 +91,13 @@ export function Subagent(props: SubagentProps) {
   const count = () => props.tools?.length ?? 0;
   return (
     <Collapsible
-      class={`ds-subagent ds-subagent--${status()} ${props.class ?? ""}`}
+      class={["ds-subagent", `ds-subagent--${status()}`, props.class]}
       open={props.open}
       defaultOpen={props.defaultOpen}
       onOpenChange={props.onOpenChange}
     >
       <Collapsible.Trigger class="ds-subagent__trigger">
-        <span class="ds-subagent__icon"><BotIcon /></span>
+        <span class="ds-subagent__icon"><Icon name="bot" size="sm" /></span>
         <span class="ds-subagent__name">{props.name}</span>
         <Badge tone={s().tone} size="sm">
           <Show when={status() === "running"}><Spinner size="sm" color="current" label="Running" /></Show>
@@ -120,7 +107,7 @@ export function Subagent(props: SubagentProps) {
           <Show when={count() > 0}>{count()} tool call{count() === 1 ? "" : "s"}</Show>
           <Show when={props.duration !== undefined}>{count() > 0 ? " · " : ""}{props.duration}s</Show>
         </span>
-        <Chevron />
+        <Icon name="chevron-down" size="sm" class="ds-subagent__chevron" />
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-subagent__content">
         <div class="ds-subagent__body">

@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Badge, Button, Card, Progress } from "../../../../index";
+import { Badge, Button, Card, Progress, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Usage and billing meters", category: "Dashboard", description: "Plan summary with metered usage and an upgrade prompt.", height: 520 };
@@ -15,8 +15,8 @@ export default function Dash06() {
   return (
     <div style={{ padding: "var(--ds-space-6)", background: "var(--ds-bg-alt)", "min-height": "100%", "box-sizing": "border-box" }}>
       <Card style={{ "max-width": "640px", margin: "0 auto" }}
-        footer={<div style={{ display: "flex", "justify-content": "space-between", "align-items": "center", "flex-wrap": "wrap", gap: "var(--ds-space-3)" }}>
-          <span style={{ color: "var(--ds-text-muted)" }}>Resets on Jan 1, 2027</span>
+        footer={<div style={{ flex: 1, display: "flex", "justify-content": "space-between", "align-items": "center", "flex-wrap": "wrap", gap: "var(--ds-space-3)" }}>
+          <Text as="span" size="xs" color="muted">Resets on Jan 1, 2027</Text>
           <Button size="sm">Upgrade plan</Button>
         </div>}>
         <div style={{ display: "grid", gap: "var(--ds-space-5)" }}>
@@ -25,9 +25,9 @@ export default function Dash06() {
               <div style={{ display: "flex", gap: "var(--ds-space-2)", "align-items": "center" }}>
                 <h3 style={{ margin: 0, color: "var(--ds-text)" }}>Pro plan</h3><Badge tone="info" size="sm">Monthly</Badge>
               </div>
-              <div style={{ color: "var(--ds-text-muted)" }}>Next invoice: $49.00 on Jan 1</div>
+              <Text color="muted">Next invoice: $49.00 on Jan 1</Text>
             </div>
-            <div style={{ color: "var(--ds-text)", "font-size": "1.5rem", "font-weight": 600 }}>$49<span style={{ color: "var(--ds-text-muted)", "font-size": "0.875rem", "font-weight": 400 }}>/mo</span></div>
+            <div style={{ color: "var(--ds-text)", "font-size": "1.5rem", "font-weight": 600 }}>$49<Text as="span" size="sm" color="muted">/mo</Text></div>
           </div>
           <For each={meters}>{(m) => {
             const pct = (m.used / m.limit) * 100;
@@ -35,7 +35,7 @@ export default function Dash06() {
               <div style={{ display: "grid", gap: "var(--ds-space-2)" }}>
                 <div style={{ display: "flex", "justify-content": "space-between", color: "var(--ds-text)" }}>
                   <span>{m.name}</span>
-                  <span style={{ color: "var(--ds-text-muted)" }}>{m.used.toLocaleString("en-US")} / {m.limit.toLocaleString("en-US")} {m.unit}</span>
+                  <Text as="span" color="muted">{m.used.toLocaleString("en-US")} / {m.limit.toLocaleString("en-US")} {m.unit}</Text>
                 </div>
                 <Progress value={pct} label={`${m.name} usage`} tone={pct >= 90 ? "danger" : "primary"} />
               </div>

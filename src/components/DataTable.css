@@ -3,7 +3,7 @@
 .ds-datatable__sort { display: inline-flex; align-items: center; gap: var(--ds-space-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
 .ds-datatable__sort:hover { color: var(--ds-text); }
 .ds-datatable__sort:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); border-radius: var(--ds-radius-sm, 4px); }
-.ds-datatable__sort-icon { opacity: 0.7; }
+.ds-datatable__sort-icon { display: inline-flex; opacity: 0.7; }
 .ds-datatable .ds-datatable__select { width: 1%; }
 .ds-datatable__check { accent-color: var(--ds-primary); width: 16px; height: 16px; cursor: pointer; margin: 0; }
 .ds-datatable__check:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }

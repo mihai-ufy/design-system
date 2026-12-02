@@ -1,6 +1,5 @@
 .ds-btn-group { display: inline-flex; align-items: stretch; }
 .ds-btn-group--vertical { flex-direction: column; }
-.ds-btn-group > .ds-btn { position: relative; }
 .ds-btn-group > .ds-btn:hover, .ds-btn-group > .ds-btn:focus-visible { z-index: 1; }
 .ds-btn-group--horizontal > .ds-btn:not(:first-child) { border-start-start-radius: 0; border-end-start-radius: 0; margin-inline-start: -1px; }
 .ds-btn-group--horizontal > .ds-btn:not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }

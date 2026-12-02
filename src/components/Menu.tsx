@@ -21,8 +21,8 @@ export interface MenuProps {
 }
 
 /**
- * Renders MenuEntry items. DropdownMenu and ContextMenu share Kobalte's Menu parts (Item, Group, GroupLabel,
- * Separator are the same components), so ContextMenu reuses this too.
+ * Renders `MenuEntry` items. Kobalte's DropdownMenu and ContextMenu share the same item, group and
+ * separator primitives, so ContextMenu renders its entries with this too.
  */
 export function MenuEntries(props: { items: MenuEntry[] }) {
   return <For each={props.items}>{(e) => <Entry entry={e} />}</For>;

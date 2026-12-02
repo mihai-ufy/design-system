@@ -1,6 +1,8 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Badge } from "../Badge";
+import { useControllable } from "../useControllable";
 import "./FileTree.css";
 
 export type FileChangeStatus = "added" | "modified" | "deleted";
@@ -71,24 +73,12 @@ const LETTER = { added: "A", modified: "M", deleted: "D" } as const;
 /** Left/right arrows swap meaning in RTL. */
 const MIRRORED_KEY: Record<string, string> = { ArrowLeft: "ArrowRight", ArrowRight: "ArrowLeft" };
 
-function Icon(props: { folder: boolean; open: boolean }) {
-  return (
-    <svg class="ds-filetree__icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor"
-      stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      {props.folder
-        ? <path d={props.open ? "M2 12.5V4a1 1 0 011-1h3l1.5 1.5H13a1 1 0 011 1V6M2 12.5l1.6-5.2a1 1 0 01.95-.7H14.5a.6.6 0 01.57.78L13.6 12a1 1 0 01-.95.7H3a1 1 0 01-1-.2z" : "M2 4a1 1 0 011-1h3l1.5 1.5H13a1 1 0 011 1V12a1 1 0 01-1 1H3a1 1 0 01-1-1z"} />
-        : <path d="M4 2h5l3 3v8a1 1 0 01-1 1H4a1 1 0 01-1-1V3a1 1 0 011-1zM9 2v3h3" />}
-    </svg>
-  );
-}
-
 /** Folder tree of files an agent changed. Roving-tabindex tree with full keyboard support. */
 export function FileTree(props: FileTreeProps): JSX.Element {
   const tree = createMemo(() => buildFileTree(props.files));
-  const [expanded, setExpanded] = createSignal<string[]>(props.defaultExpanded ?? collectFolders(buildFileTree(props.files)));
-  const [inner, setInner] = createSignal<string | undefined>(undefined);
+  const [expanded, setExpanded] = createSignal<string[]>(props.defaultExpanded ?? collectFolders(tree()));
+  const [selected, setSelected] = useControllable<string | undefined>(() => props.selected, undefined, (p) => props.onSelect?.(p!));
   const [focusPath, setFocusPath] = createSignal<string | undefined>(undefined);
-  const selected = () => props.selected ?? inner();
 
   const rows = createMemo<Row[]>(() => {
     const out: Row[] = [];
@@ -118,7 +108,7 @@ export function FileTree(props: FileTreeProps): JSX.Element {
   const select = (n: Node) => {
     setFocusPath(n.path);
     if (n.folder) toggle(n.path);
-    else { setInner(n.path); props.onSelect?.(n.path); }
+    else setSelected(n.path);
   };
 
   let el!: HTMLUListElement;
@@ -176,10 +166,9 @@ export function FileTree(props: FileTreeProps): JSX.Element {
               onFocus={() => setFocusPath(n().path)}
               onKeyDown={(e: KeyboardEvent) => onKey(e, i())}
             >
-              <svg class={["ds-filetree__chev", open() && "ds-filetree__chev--open", !n().folder && "ds-filetree__chev--hidden"]}
-                viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4" /></svg>
-              <Icon folder={n().folder} open={open()} />
+              <Icon name="chevron-right" size="xs"
+                class={`ds-filetree__chev${open() ? " ds-filetree__chev--open" : ""}${n().folder ? "" : " ds-filetree__chev--hidden"}`} />
+              <Icon name={n().folder ? (open() ? "folder-open" : "folder") : "file"} size="sm" class="ds-filetree__icon" />
               <span class={["ds-filetree__name", n().status === "deleted" && "ds-filetree__name--deleted"]}>{n().name}</span>
               <Show when={n().folder}>
                 <span class="ds-filetree__count">{countFiles(n())}</span>

@@ -1,9 +1,9 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Spinner } from "../Spinner";
 import { useControllable } from "../useControllable";
-import { ChevronDownIcon } from "./icons";
 import "./Reasoning.css";
 
 export interface ReasoningProps {
@@ -24,16 +24,6 @@ export interface ReasoningProps {
 }
 
 const AUTO_CLOSE_MS = 1000;
-
-function Brain() {
-  return (
-    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M6 2.5a2 2 0 0 0-2 2 2 2 0 0 0-1.5 3.3A2.2 2.2 0 0 0 4 11a2 2 0 0 0 4 .5V3.5A1.5 1.5 0 0 0 6 2.5z" />
-      <path d="M10 2.5a2 2 0 0 1 2 2 2 2 0 0 1 1.5 3.3A2.2 2.2 0 0 1 12 11a2 2 0 0 1-4 .5" />
-    </svg>
-  );
-}
 
 /** Collapsible panel that shows a model's thinking; opens while streaming and folds away when done. */
 export function Reasoning(props: ReasoningProps) {
@@ -64,15 +54,15 @@ export function Reasoning(props: ReasoningProps) {
     : seconds() === undefined ? "Thought for a few seconds" : `Thought for ${seconds()} second${seconds() === 1 ? "" : "s"}`);
 
   return (
-    <Collapsible class={`ds-reasoning ${props.class ?? ""}`} open={open()} onOpenChange={set}>
+    <Collapsible class={["ds-reasoning", props.class]} open={open()} onOpenChange={set}>
       <Collapsible.Trigger class="ds-reasoning__trigger">
         <span class="ds-reasoning__lead">
-          <Show when={props.streaming} fallback={<Brain />}>
+          <Show when={props.streaming} fallback={<Icon name="brain" size="sm" />}>
             <Spinner size="sm" label="Thinking" />
           </Show>
         </span>
-        <span class={`ds-reasoning__label ${props.streaming ? "ds-reasoning__label--shimmer" : ""}`}>{label()}</span>
-        <ChevronDownIcon class="ds-reasoning__icon" />
+        <span class={["ds-reasoning__label", props.streaming && "ds-reasoning__label--shimmer"]}>{label()}</span>
+        <Icon name="chevron-down" size="sm" class="ds-reasoning__icon" />
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-reasoning__content">
         <div class="ds-reasoning__body">{props.children}</div>

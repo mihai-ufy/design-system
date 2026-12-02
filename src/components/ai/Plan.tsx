@@ -1,10 +1,10 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { For, Show, createMemo } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Progress } from "../Progress";
 import { Spinner } from "../Spinner";
 import { Badge } from "../Badge";
-import { ChevronDownIcon } from "./icons";
 import "./Plan.css";
 
 export type PlanStepStatus = "pending" | "active" | "done" | "error" | "skipped";
@@ -39,16 +39,16 @@ const STATUS_LABEL: Record<PlanStepStatus, string> = {
 
 function StepIcon(props: { status: PlanStepStatus }) {
   return (
-    <span class={`ds-plan__icon ds-plan__icon--${props.status}`} aria-hidden="true">
+    <span class={["ds-plan__icon", `ds-plan__icon--${props.status}`]} aria-hidden="true">
       <Show when={props.status === "active"}><Spinner size="sm" color="current" label="In progress" /></Show>
       <Show when={props.status === "done"}>
-        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7" /></svg>
+        <Icon name="check" size="xs" class="ds-plan__glyph" />
       </Show>
       <Show when={props.status === "error"}>
-        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+        <Icon name="x" size="xs" class="ds-plan__glyph" />
       </Show>
       <Show when={props.status === "skipped"}>
-        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h8" /></svg>
+        <Icon name="minus" size="xs" class="ds-plan__glyph" />
       </Show>
     </span>
   );
@@ -63,7 +63,7 @@ function PlanStepItem(props: { step: PlanStep; index: number; onToggle?: PlanPro
     </span>
   );
   return (
-    <li class={`ds-plan__step ds-plan__step--${s().status}`} aria-current={s().status === "active" ? "step" : undefined}>
+    <li class={["ds-plan__step", `ds-plan__step--${s().status}`]} aria-current={s().status === "active" ? "step" : undefined}>
       <div class="ds-plan__row">
         <Show when={toggleable()} fallback={<StepIcon status={s().status} />}>
           <button
@@ -79,7 +79,7 @@ function PlanStepItem(props: { step: PlanStep; index: number; onToggle?: PlanPro
           <Collapsible class="ds-plan__step-collapse">
             <Collapsible.Trigger class="ds-plan__step-trigger">
               {title()}
-              <ChevronDownIcon class="ds-plan__chev" size={14} />
+              <Icon name="chevron-down" size="xs" class="ds-plan__chev" />
             </Collapsible.Trigger>
             <Collapsible.Content class="ds-plan__detail"><div class="ds-plan__detail-body">{s().detail}</div></Collapsible.Content>
           </Collapsible>
@@ -97,7 +97,7 @@ export function Plan(props: PlanProps) {
   const hasError = () => props.steps.some((s) => s.status === "error");
   return (
     <Collapsible
-      class={`ds-plan ${props.class ?? ""}`}
+      class={["ds-plan", props.class]}
       open={props.open} defaultOpen={props.defaultOpen ?? true} onOpenChange={props.onOpenChange}
     >
       <div class="ds-plan__header">
@@ -112,7 +112,7 @@ export function Plan(props: PlanProps) {
           <Show when={props.description}><p class="ds-plan__desc">{props.description}</p></Show>
         </div>
         <Collapsible.Trigger class="ds-plan__toggle" aria-label="Toggle plan">
-          <ChevronDownIcon class="ds-plan__chev" />
+          <Icon name="chevron-down" size="sm" class="ds-plan__chev" />
         </Collapsible.Trigger>
       </div>
       <Progress size="sm" tone={hasError() ? "danger" : done() === total() ? "success" : "primary"}

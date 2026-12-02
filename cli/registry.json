@@ -2,6 +2,131 @@
   "package": "design-system",
   "components": [
     {
+      "name": "Icon",
+      "status": "available",
+      "category": "data-display",
+      "description": "Semantic icon (Lucide names such as \"search\" or \"chevron-left\") drawn from the active icon set; inherits color through currentColor and sizes from --ds-icon-size-* tokens.",
+      "useWhen": [
+        "show an icon",
+        "icon inside a button, menu item or input",
+        "status, navigation or action glyph"
+      ],
+      "avoidWhen": [
+        "logos or illustrations (use an img or inline SVG)",
+        "a glyph outside ICON_NAMES (copy it from the /icons gallery, or add it with IconProvider icons)"
+      ],
+      "keywords": [
+        "icon",
+        "glyph",
+        "svg",
+        "symbol",
+        "lucide",
+        "tabler",
+        "phosphor",
+        "remix",
+        "hugeicons",
+        "pictogram"
+      ],
+      "related": [
+        "IconProvider",
+        "Button"
+      ],
+      "props": [
+        {
+          "name": "name",
+          "type": "IconName",
+          "description": "Semantic name from ICON_NAMES (Lucide vocabulary); the active set decides the glyph."
+        },
+        {
+          "name": "size",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | number",
+          "default": "md",
+          "description": "Token size (14/16/20/24/32px via --ds-icon-size-*) or a px number."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name (role=img). Omit for decorative icons, which get aria-hidden."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra classes, e.g. ds-icon--mirror-rtl to flip directional glyphs in RTL."
+        },
+        {
+          "name": "style",
+          "type": "JSX.CSSProperties",
+          "description": "Inline styles on the svg."
+        }
+      ],
+      "example": "<Icon name=\"search\" size=\"sm\" />",
+      "import": "Icon",
+      "exports": [
+        "Icon",
+        "ICON_NAMES"
+      ]
+    },
+    {
+      "name": "IconProvider",
+      "status": "available",
+      "category": "layout",
+      "description": "Context provider that swaps the icon set every Icon (and every component) draws with, or overrides single glyphs with SVG markup or Solid components.",
+      "useWhen": [
+        "use Tabler, Phosphor, Remix or Hugeicons instead of Lucide",
+        "replace one icon app-wide",
+        "plug in your own icon components or a custom IconSet"
+      ],
+      "avoidWhen": [
+        "changing a single Icon's size or color (use its props or CSS)"
+      ],
+      "keywords": [
+        "icon",
+        "icons",
+        "set",
+        "library",
+        "theme",
+        "provider",
+        "swap",
+        "override",
+        "lucide",
+        "tabler",
+        "phosphor",
+        "remix",
+        "hugeicons"
+      ],
+      "related": [
+        "Icon",
+        "Direction"
+      ],
+      "props": [
+        {
+          "name": "set",
+          "type": "IconSet",
+          "description": "Whole set, e.g. tabler from \"design-system/icons/tabler\". Defaults to the parent set (Lucide at the root)."
+        },
+        {
+          "name": "icons",
+          "type": "Partial<Record<IconName, IconDef>>",
+          "description": "Per-icon overrides layered on the set: SVG markup strings or Solid components."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Subtree that draws with the set."
+        }
+      ],
+      "example": "<IconProvider set={tabler}><App /></IconProvider>",
+      "import": "IconProvider",
+      "exports": [
+        "IconProvider",
+        "useIconSet",
+        "resolveIcon",
+        "ICON_LIBRARIES",
+        "DEFAULT_ICON_LIBRARY",
+        "lucide"
+      ]
+    },
+    {
       "name": "Button",
       "status": "available",
       "category": "actions",
@@ -3694,7 +3819,7 @@
       "name": "Carousel",
       "status": "available",
       "category": "data-display",
-      "description": "Scroll-snap carousel with previous/next buttons, arrow-key navigation and horizontal or vertical orientation.",
+      "description": "Scroll-snap carousel with previous/next buttons (rapid clicks add up), arrow/Home/End keys that leave slide controls alone, a \"Slide n of m\" live region and horizontal or vertical orientation.",
       "useWhen": [
         "browse a series of cards or images one at a time",
         "image gallery or featured content slider"

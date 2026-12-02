@@ -3,13 +3,14 @@ import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Menu.css";
 import "./Menubar.css";
+import { Icon } from "../icons";
 import { RtlLocale, useOverlayDir } from "./overlayDir";
 
 export interface MenubarProps {
   children?: JSX.Element;
   class?: string;
   "aria-label"?: string;
-  /** Close menus when focus leaves / hover opens sibling menus. Defaults follow Kobalte. */
+  /** Keyboard navigation loops from the last menu to the first. Default true (Kobalte). */
   loop?: boolean;
   value?: string | null;
   defaultValue?: string;
@@ -44,7 +45,7 @@ export function MenubarContent(props: ClassChildren) {
   const rest = omit(props, "class", "children");
   return (
     <KMenubar.Portal>
-      <KMenubar.Content {...rest} dir={dir()} class={["ds-menu", "ds-menubar__content", props.class]}>{props.children}</KMenubar.Content>
+      <KMenubar.Content {...rest} dir={dir()} class={["ds-menu ds-menubar__content", props.class]}>{props.children}</KMenubar.Content>
     </KMenubar.Portal>
   );
 }
@@ -67,9 +68,7 @@ export function MenubarItem(props: MenubarItemProps) {
   );
 }
 
-const Check = () => (
-  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>
-);
+/** Radio indicator: a filled dot, not a semantic icon, so it stays drawn here. */
 const Dot = () => <svg viewBox="0 0 16 16" width="8" height="8" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6" /></svg>;
 
 export interface MenubarCheckboxItemProps extends ClassChildren {
@@ -80,9 +79,9 @@ export interface MenubarCheckboxItemProps extends ClassChildren {
 export function MenubarCheckboxItem(props: MenubarCheckboxItemProps) {
   const rest = omit(props, "class", "children");
   return (
-    <KMenubar.CheckboxItem {...rest} class={["ds-menu__item", "ds-menubar__check-item", props.class]}>
+    <KMenubar.CheckboxItem {...rest} class={["ds-menu__item ds-menubar__check-item", props.class]}>
       <span class="ds-menubar__indicator">
-        <KMenubar.ItemIndicator><Check /></KMenubar.ItemIndicator>
+        <KMenubar.ItemIndicator><Icon name="check" size="xs" /></KMenubar.ItemIndicator>
       </span>
       {props.children}
     </KMenubar.CheckboxItem>
@@ -105,7 +104,7 @@ export interface MenubarRadioItemProps extends ClassChildren { value: string }
 export function MenubarRadioItem(props: MenubarRadioItemProps) {
   const rest = omit(props, "class", "children");
   return (
-    <KMenubar.RadioItem {...rest} class={["ds-menu__item", "ds-menubar__check-item", props.class]}>
+    <KMenubar.RadioItem {...rest} class={["ds-menu__item ds-menubar__check-item", props.class]}>
       <span class="ds-menubar__indicator">
         <KMenubar.ItemIndicator><Dot /></KMenubar.ItemIndicator>
       </span>
@@ -127,7 +126,7 @@ export function MenubarLabel(props: { class?: string; inset?: boolean; children?
 
 /** Keyboard shortcut hint, right-aligned inside an item. */
 export function MenubarShortcut(props: { class?: string; children?: JSX.Element }) {
-  return <kbd class={["ds-menu__shortcut", "ds-menubar__shortcut", props.class]}>{props.children}</kbd>;
+  return <kbd class={["ds-menu__shortcut ds-menubar__shortcut", props.class]}>{props.children}</kbd>;
 }
 
 export interface MenubarSubProps { children?: JSX.Element; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }
@@ -138,9 +137,9 @@ export function MenubarSub(props: MenubarSubProps) {
 export function MenubarSubTrigger(props: ClassChildren & { inset?: boolean }) {
   const rest = omit(props, "class", "children", "inset");
   return (
-    <KMenubar.SubTrigger {...rest} class={["ds-menu__item", "ds-menubar__sub-trigger", props.inset && "ds-menubar__item--inset", props.class]}>
+    <KMenubar.SubTrigger {...rest} class={["ds-menu__item ds-menubar__sub-trigger", props.inset && "ds-menubar__item--inset", props.class]}>
       <span class="ds-menu__label">{props.children}</span>
-      <svg class="ds-menubar__chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+      <Icon name="chevron-right" size="xs" class="ds-menubar__chevron" />
     </KMenubar.SubTrigger>
   );
 }
@@ -150,7 +149,7 @@ export function MenubarSubContent(props: ClassChildren) {
   const rest = omit(props, "class", "children");
   return (
     <KMenubar.Portal>
-      <KMenubar.SubContent {...rest} dir={dir()} class={["ds-menu", "ds-menubar__content", props.class]}>{props.children}</KMenubar.SubContent>
+      <KMenubar.SubContent {...rest} dir={dir()} class={["ds-menu ds-menubar__content", props.class]}>{props.children}</KMenubar.SubContent>
     </KMenubar.Portal>
   );
 }

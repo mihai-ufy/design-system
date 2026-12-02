@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Badge, Button, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../index";
+import { Badge, Button, Icon, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Table with badges and row actions", category: "Data", description: "Deployments table with status badges and inline actions.", height: 420 };
@@ -34,8 +34,8 @@ export default function Data02() {
               <TableCell>{r.time}</TableCell>
               <TableCell align="end">
                 <div style={{ display: "inline-flex", gap: "var(--ds-space-2)" }}>
-                  <Button size="sm" variant="secondary">Logs</Button>
-                  <Button size="sm" variant="secondary">Redeploy</Button>
+                  <Button size="sm" variant="secondary" prefix={<Icon name="terminal" size="sm" />}>Logs</Button>
+                  <Button size="sm" variant="secondary" prefix={<Icon name="refresh-cw" size="sm" />}>Redeploy</Button>
                 </div>
               </TableCell>
             </TableRow>

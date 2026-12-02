@@ -1,6 +1,7 @@
 import { Show } from "solid-js";
 import { useControllable } from "../useControllable";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Avatar } from "../Avatar";
 import { Button } from "../Button";
 import { Tooltip } from "../Tooltip";
@@ -79,9 +80,10 @@ export interface MessageBranchProps {
 /** Previous/next pager for alternative versions of a response. */
 export function MessageBranch(props: MessageBranchProps) {
   const [raw, setIdx] = useControllable<number>(() => props.index, props.defaultIndex ?? 0, (v) => props.onIndexChange?.(v));
-  const idx = () => Math.min(Math.max(raw(), 0), props.count - 1);
+  const clamp = (n: number) => Math.min(Math.max(n, 0), props.count - 1);
+  const idx = () => clamp(raw());
   const go = (n: number) => {
-    const next = Math.min(Math.max(n, 0), props.count - 1);
+    const next = clamp(n);
     if (next !== idx()) setIdx(next);
   };
   return (
@@ -97,11 +99,11 @@ export function MessageBranch(props: MessageBranchProps) {
         }}
       >
         <Button variant="ghost" size="sm" shape="circle" aria-label="Previous version" disabled={idx() <= 0} onClick={() => go(idx() - 1)}>
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+          <Icon name="chevron-left" size="xs" class="ds-icon--mirror-rtl" />
         </Button>
         <span class="ds-msg__branch-count" aria-live="polite">{idx() + 1} / {props.count}</span>
         <Button variant="ghost" size="sm" shape="circle" aria-label="Next version" disabled={idx() >= props.count - 1} onClick={() => go(idx() + 1)}>
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+          <Icon name="chevron-right" size="xs" class="ds-icon--mirror-rtl" />
         </Button>
       </div>
     </Show>

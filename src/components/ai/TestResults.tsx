@@ -1,5 +1,6 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon, type IconName } from "../../icons";
 import { Badge } from "../Badge";
 import { Progress } from "../Progress";
 import { Collapse } from "../Collapse";
@@ -34,9 +35,7 @@ export interface TestResultsProps {
 }
 
 const LABEL: Record<TestStatus, string> = { passed: "Passed", failed: "Failed", skipped: "Skipped", running: "Running" };
-const TONE: Record<TestStatus, "success" | "danger" | "neutral" | "info"> = {
-  passed: "success", failed: "danger", skipped: "neutral", running: "info",
-};
+const STATUS_ICON: Record<TestStatus, IconName> = { passed: "circle-check", failed: "circle-x", skipped: "circle-minus", running: "loader-circle" };
 
 export function formatDuration(ms = 0) {
   return ms >= 1000 ? `${(ms / 1000).toFixed(2)}s` : `${Math.round(ms)}ms`;
@@ -44,13 +43,8 @@ export function formatDuration(ms = 0) {
 
 export function TestStatusIcon(props: { status: TestStatus }) {
   return (
-    <svg class={`ds-tr__icon ds-tr__icon--${props.status}`} viewBox="0 0 16 16" width="16" height="16" fill="none"
-      stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label={LABEL[props.status]}>
-      <Show when={props.status === "passed"}><circle cx="8" cy="8" r="6.2" /><path d="M5.3 8.2l1.9 1.9 3.5-3.9" /></Show>
-      <Show when={props.status === "failed"}><circle cx="8" cy="8" r="6.2" /><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" /></Show>
-      <Show when={props.status === "skipped"}><circle cx="8" cy="8" r="6.2" /><path d="M5.5 8h5" /></Show>
-      <Show when={props.status === "running"}><circle cx="8" cy="8" r="6.2" stroke-dasharray="20 20" class="ds-tr__spin" /></Show>
-    </svg>
+    <Icon name={STATUS_ICON[props.status]} size="sm" label={LABEL[props.status]}
+      class={`ds-tr__icon ds-tr__icon--${props.status}${props.status === "running" ? " ds-tr__spin" : ""}`} />
   );
 }
 
@@ -95,17 +89,13 @@ export function TestRow(props: { test: TestCase; onSelect?: () => void }) {
   );
   return (
     <li class="ds-tr__test" data-status={props.test.status}>
-      <Show when={expandable()} fallback={
-        <button type="button" class="ds-tr__row" onClick={() => props.onSelect?.()}>{head}</button>
-      }>
-        <button type="button" class="ds-tr__row" aria-expanded={open() ? "true" : "false"}
-          onClick={() => { setOpen(!open()); props.onSelect?.(); }}>{head}</button>
-        <Show when={open()}>
-          <div class="ds-tr__error" role="group" aria-label="Failure details">
-            <Show when={props.test.error}><p class="ds-tr__error-msg" dir="auto">{props.test.error}</p></Show>
-            <Show when={props.test.stack}><pre class="ds-tr__stack" dir="ltr">{props.test.stack}</pre></Show>
-          </div>
-        </Show>
+      <button type="button" class="ds-tr__row" aria-expanded={expandable() ? (open() ? "true" : "false") : undefined}
+        onClick={() => { if (expandable()) setOpen(!open()); props.onSelect?.(); }}>{head}</button>
+      <Show when={expandable() && open()}>
+        <div class="ds-tr__error" role="group" aria-label="Failure details">
+          <Show when={props.test.error}><p class="ds-tr__error-msg" dir="auto">{props.test.error}</p></Show>
+          <Show when={props.test.stack}><pre class="ds-tr__stack" dir="ltr">{props.test.stack}</pre></Show>
+        </div>
       </Show>
     </li>
   );
@@ -126,11 +116,11 @@ export function TestResults(props: TestResultsProps): JSX.Element {
       .filter((x) => x.tests.length > 0),
   );
   return (
-    <section class={`ds-tr ${props.class ?? ""}`} aria-label={props.label ?? "Test results"}>
+    <section class={["ds-tr", props.class]} aria-label={props.label ?? "Test results"}>
       <TestSummary suites={props.suites} />
       <div class="ds-tr__filters" role="group" aria-label="Filter by status">
         <For each={filters()}>{(f) => (
-          <button type="button" class="ds-tr__filter" aria-pressed={active() === f ? "true" : "false"} onClick={() => { setFilter(f); }}>
+          <button type="button" class="ds-tr__filter" aria-pressed={active() === f ? "true" : "false"} onClick={() => setFilter(f)}>
             {f === "all" ? "All" : LABEL[f]}
             <span class="ds-tr__count">{f === "all" ? counts().total : counts()[f]}</span>
           </button>

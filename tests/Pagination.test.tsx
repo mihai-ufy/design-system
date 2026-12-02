@@ -109,8 +109,8 @@ describe("Pagination", () => {
     const { container } = mount(() => <Pagination total={3} />);
     const icon = (label: string) => container.querySelector(`[aria-label='${label}'] svg.ds-pagination__icon`)!;
     expect(icon("Previous page").getAttribute("aria-hidden")).toBe("true");
-    expect(icon("Previous page").querySelector("path")!.getAttribute("d")).toBe("M10 4 6 8l4 4");
-    expect(icon("Next page").querySelector("path")!.getAttribute("d")).toBe("M6 4l4 4-4 4");
+    expect(icon("Previous page").getAttribute("data-icon")).toBe("chevron-left");
+    expect(icon("Next page").getAttribute("data-icon")).toBe("chevron-right");
     expect(container.textContent).not.toMatch(/[‹›]/);
   });
 });

@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Avatar, Badge, Menu, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../index";
+import { Avatar, Badge, Entity, Icon, Menu, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Users table with actions menu", category: "Data", description: "Team members with avatar, role, status and a per-row menu.", height: 460 };
@@ -11,10 +11,6 @@ const users = [
   { name: "Tom Becker", email: "tom@acme.dev", role: "Viewer", active: false },
   { name: "Aiko Tanaka", email: "aiko@acme.dev", role: "Editor", active: true },
 ];
-
-const dots = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="8" r="1.4" /><circle cx="8" cy="8" r="1.4" /><circle cx="13" cy="8" r="1.4" /></svg>
-);
 
 export default function Data03() {
   return (
@@ -32,18 +28,12 @@ export default function Data03() {
           <For each={users}>{(u) => (
             <TableRow>
               <TableCell>
-                <div style={{ display: "flex", "align-items": "center", gap: "var(--ds-space-3)" }}>
-                  <Avatar name={u.name} size="sm" />
-                  <div style={{ display: "grid" }}>
-                    <span style={{ color: "var(--ds-text)" }}>{u.name}</span>
-                    <span style={{ color: "var(--ds-text-muted)", "font-size": "0.8125rem" }}>{u.email}</span>
-                  </div>
-                </div>
+                <Entity title={u.name} subtitle={u.email} media={<Avatar name={u.name} size="sm" />} />
               </TableCell>
               <TableCell>{u.role}</TableCell>
               <TableCell><Badge tone={u.active ? "success" : "neutral"} size="sm">{u.active ? "Active" : "Suspended"}</Badge></TableCell>
               <TableCell align="end">
-                <Menu placement="bottom-end" aria-label={`Actions for ${u.name}`} trigger={dots()} items={[
+                <Menu placement="bottom-end" aria-label={`Actions for ${u.name}`} trigger={<Icon name="ellipsis" size="sm" />} items={[
                   { label: "Edit profile" }, { label: "Change role" }, { label: "Copy email" },
                   { type: "separator" }, { label: "Remove user", danger: true },
                 ]} />

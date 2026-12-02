@@ -1,6 +1,7 @@
 import { For, Show, createMemo, createSignal, onSettled } from "solid-js";
-import { Badge, CodeBlock, ToggleGroup, Button } from "../../../index";
-import { createCopy } from "../../../components/Snippet";
+import { Badge, CodeBlock, Toggle, ToggleGroup, Button, Select, Text, ICON_LIBRARIES } from "../../../index";
+import { createCopy } from "../../../components/createCopy";
+import { iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import { BLOCKS, CATEGORIES, type BlockEntry } from "./registry";
 import "./Blocks.css";
 
@@ -26,7 +27,7 @@ function BlockFrame(props: { block: BlockEntry }) {
         <div class="blocks__item-title">
           <h2 id={`${props.block.id}-title`}>{props.block.meta.title}</h2>
           <Badge>{props.block.meta.category}</Badge>
-          <span class="blocks__item-desc">{props.block.meta.description}</span>
+          <Text as="span" size="sm" color="muted">{props.block.meta.description}</Text>
         </div>
         <div class="blocks__item-tools">
           <Show when={view() === "preview"}>
@@ -55,7 +56,7 @@ function BlockFrame(props: { block: BlockEntry }) {
           <Button size="sm" variant="secondary" onClick={() => copy(props.block.code)}>{copied() ? "Copied" : "Copy code"}</Button>
         </div>
       </header>
-      <Show when={view() === "preview"} fallback={<CodeBlock class="blocks__code" code={props.block.code} language="tsx" filename={`${props.block.file}.tsx`} />}>
+      <Show when={view() === "preview"} fallback={<CodeBlock class="blocks__code" code={props.block.code} language="tsx" filename={`${props.block.id}.tsx`} />}>
         <div ref={stage} class="blocks__stage" style={{ "--blocks-h": `${props.block.meta.height ?? 480}px` }}>
           <div class="blocks__viewport" style={{ width: VIEWPORTS[vp()] }} data-viewport={vp()}>
             <Show when={seen()}><props.block.component /></Show>
@@ -78,15 +79,27 @@ export default function BlocksPage() {
     <div class="blocks">
       <header class="blocks__hero">
         <h1>Blocks</h1>
-        <p>Ready-made sections and full pages built only from this design system's components. Preview them at any width, then copy the code.</p>
+        <Text color="muted">Ready-made sections and full pages built only from this design system's components. Preview them at any width, then copy the code.</Text>
       </header>
-      <nav class="blocks__filters" aria-label="Block categories">
-        <For each={["All", ...CATEGORIES]}>{(c) => (
-          <button type="button" class="blocks__chip" aria-pressed={category() === c ? "true" : "false"} onClick={() => setCategory(c)}>
-            {c} <span class="blocks__chip-count">{counts().get(c) ?? 0}</span>
-          </button>
-        )}</For>
-      </nav>
+      <div class="blocks__bar">
+        <nav class="blocks__filters" aria-label="Block categories">
+          <For each={["All", ...CATEGORIES]}>{(c) => (
+            <Toggle variant="outline" pressed={category() === c} onClick={() => setCategory(c)}>
+              {c} <span class="blocks__chip-count">{counts().get(c) ?? 0}</span>
+            </Toggle>
+          )}</For>
+        </nav>
+        {/* Docs-wide preference (shared with Create and the Icons page): every preview redraws with the chosen library. */}
+        <div class="blocks__icons">
+          <Select
+            label="Icons"
+            size="sm"
+            value={iconLibraryId()}
+            onChange={(v) => v && setIconLibrary(v)}
+            options={ICON_LIBRARIES.map((l) => ({ value: l.id, label: l.name }))}
+          />
+        </div>
+      </div>
       <div class="blocks__list">
         <For each={list()}>{(b) => <BlockFrame block={b} />}</For>
       </div>

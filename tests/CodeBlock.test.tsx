@@ -32,6 +32,11 @@ describe("CodeBlock", () => {
     const b = mount(() => <CodeBlock code={"a\nb"} />);
     expect(lines(b.container).every((l) => !l.hasAttribute("data-line"))).toBe(true);
   });
+  it("code is always left to right; the header follows the page direction", () => {
+    const { container } = mount(() => <CodeBlock code="x" filename="a.ts" />);
+    expect(container.querySelector("pre")!.getAttribute("dir")).toBe("ltr");
+    expect(container.querySelector(".ds-codeblock__header")!.hasAttribute("dir")).toBe(false);
+  });
   it("pre is focusable for keyboard scrolling", () => {
     const { container } = mount(() => <CodeBlock code="x" />);
     expect(container.querySelector("pre")!.getAttribute("tabindex")).toBe("0");

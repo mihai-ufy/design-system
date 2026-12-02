@@ -1,13 +1,13 @@
 .icons__muted { color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
-.icons__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: var(--ds-space-3); min-height: 0; }
-.icons__cell { display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-space-2);
-  background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); font-size: var(--ds-text-sm); }
+.icons__hero { gap: var(--ds-space-6); }
+.icons__libs { margin-bottom: var(--ds-space-4); flex-wrap: wrap; }
+.icons__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--ds-space-2); }
+.icons__cell { display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-2); min-width: 0; padding: var(--ds-space-4) var(--ds-space-2) var(--ds-space-3);
+  background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
+.icons__cell code { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--ds-text-muted); background: none; padding: 0; }
 .icons__row { align-items: flex-end; gap: var(--ds-space-6); }
 .icons__row > div { display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
-.icon { fill: none; stroke: currentColor; stroke-width: var(--ds-icon-stroke); stroke-linecap: round; stroke-linejoin: round; flex: none; }
-.icon--sm { width: var(--ds-icon-size-sm); height: var(--ds-icon-size-sm); }
-.icon--md { width: var(--ds-icon-size-md); height: var(--ds-icon-size-md); }
-.icon--lg { width: var(--ds-icon-size-lg); height: var(--ds-icon-size-lg); }
-.icon--xl { width: var(--ds-icon-size-xl); height: var(--ds-icon-size-xl); }
 .icons__ctx { gap: var(--ds-space-4); }
-.icons__ctx > span { display: inline-flex; align-items: center; gap: var(--ds-space-2); }
+.icons__ctx > span { display: inline-flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-text-sm); color: var(--ds-text-secondary); }
+@media (max-width: 480px) { .icons__grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); } .icons__cell code { font-size: 10px; } }
+.icons__ctx > .icons__dir { padding: var(--ds-space-2) var(--ds-space-3); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); background: var(--ds-surface); }

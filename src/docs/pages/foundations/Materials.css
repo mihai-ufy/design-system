@@ -1,10 +1,3 @@
-.mat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--ds-space-6); min-height: 0; background: var(--ds-bg); }
+.mat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--ds-space-6); background: var(--ds-bg); }
 .mat-card { background: var(--ds-material-base); color: var(--ds-text); padding: var(--ds-space-4); font-size: var(--ds-text-sm); min-height: 72px; display: flex; flex-direction: column; justify-content: end; gap: var(--ds-space-1); }
 .mat-card code { color: var(--ds-text-muted); font-size: 0.75rem; }
-.mat-card--small { box-shadow: var(--ds-material-small); border-radius: var(--ds-radius-sm); }
-.mat-card--medium { box-shadow: var(--ds-material-medium); border-radius: var(--ds-radius-md); }
-.mat-card--large { box-shadow: var(--ds-material-large); border-radius: var(--ds-radius-lg); }
-.mat-card--tooltip { box-shadow: var(--ds-material-tooltip); border-radius: var(--ds-radius-md); }
-.mat-card--menu { box-shadow: var(--ds-material-menu); border-radius: var(--ds-radius-lg); }
-.mat-card--modal { box-shadow: var(--ds-material-modal); border-radius: var(--ds-radius-lg); }
-.mat-card--fullscreen { box-shadow: var(--ds-material-fullscreen); border-radius: var(--ds-radius-lg); }

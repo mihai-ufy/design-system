@@ -1,9 +1,9 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
-import { ChevronDownIcon } from "./icons";
 import "./Task.css";
 
 export type TaskStatus = "pending" | "running" | "done" | "error";
@@ -20,7 +20,7 @@ export interface TaskProps {
 export function Task(props: TaskProps) {
   return (
     <Collapsible
-      class={`ds-task ${props.class ?? ""}`}
+      class={["ds-task", props.class]}
       open={props.open}
       defaultOpen={props.defaultOpen ?? true}
       onOpenChange={props.onOpenChange}
@@ -39,16 +39,16 @@ export interface TaskTriggerProps {
 
 function StatusIcon(props: { status: TaskStatus }) {
   return (
-    <span class={`ds-task__status ds-task__status--${props.status}`} data-status={props.status}>
+    <span class={["ds-task__status", `ds-task__status--${props.status}`]} data-status={props.status}>
       <Show when={props.status === "running"}><Spinner size="sm" color="current" label="In progress" /></Show>
       <Show when={props.status === "done"}>
-        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Completed"><path d="M3.5 8.5l3 3 6-7" /></svg>
+        <Icon name="check" size="sm" label="Completed" />
       </Show>
       <Show when={props.status === "error"}>
-        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" role="img" aria-label="Failed"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+        <Icon name="x" size="sm" label="Failed" />
       </Show>
       <Show when={props.status === "pending"}>
-        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Pending"><circle cx="8" cy="8" r="5" /></svg>
+        <Icon name="circle" size="sm" label="Pending" class="ds-task__pending" />
       </Show>
     </span>
   );
@@ -60,7 +60,7 @@ export function TaskTrigger(props: TaskTriggerProps) {
       <StatusIcon status={props.status ?? "pending"} />
       <span class="ds-task__title">{props.title}</span>
       <Show when={props.meta}><span class="ds-task__meta">{props.meta}</span></Show>
-      <ChevronDownIcon class="ds-task__chevron" />
+      <Icon name="chevron-down" size="sm" class="ds-task__chevron" />
     </Collapsible.Trigger>
   );
 }
@@ -80,7 +80,7 @@ export interface TaskItemProps extends JSX.HTMLAttributes<HTMLLIElement> {
 export function TaskItem(props: TaskItemProps) {
   const rest = omit(props, "status", "class", "children");
   return (
-    <li {...rest} class={`ds-task__item ds-task__item--${props.status ?? "done"} ${props.class ?? ""}`}
+    <li {...rest} class={["ds-task__item", `ds-task__item--${props.status ?? "done"}`, props.class]}
       aria-current={props.status === "running" ? "step" : undefined}>
       {props.children}
     </li>
@@ -91,7 +91,7 @@ export function TaskItem(props: TaskItemProps) {
 export function TaskItemFile(props: { children?: JSX.Element }) {
   return (
     <Badge mono size="sm" tone="outline" class="ds-task__file">
-      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5l3 3v9.5H4z M9 1.75v3h3" /></svg>
+      <Icon name="file" size="xs" class="ds-task__file-icon" />
       {props.children}
     </Badge>
   );

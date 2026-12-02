@@ -1,6 +1,8 @@
 import { Collapsible } from "@kobalte/core/collapsible";
-import { createContext, createSignal, omit, Show, useContext } from "solid-js";
+import { createContext, omit, Show, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
+import { useControllable } from "../useControllable";
 import "./Trace.css";
 
 export type TraceStatus = "running" | "error" | "pending";
@@ -10,7 +12,7 @@ export interface TraceProps extends JSX.HTMLAttributes<HTMLDivElement> {}
 /** List of rows for the steps an agent takes. Also styles any trigger or link wrapping a TraceLine. */
 export function Trace(props: TraceProps) {
   const rest = omit(props, "class", "children");
-  return <div {...rest} class={`ds-trace ${props.class ?? ""}`}>{props.children}</div>;
+  return <div {...rest} class={["ds-trace", props.class]}>{props.children}</div>;
 }
 
 export interface TraceLineProps extends JSX.HTMLAttributes<HTMLSpanElement> {
@@ -22,7 +24,7 @@ export interface TraceLineProps extends JSX.HTMLAttributes<HTMLSpanElement> {
 export function TraceLine(props: TraceLineProps) {
   const rest = omit(props, "class", "children", "status");
   return (
-    <span {...rest} class={`ds-trace__line ${props.class ?? ""}`} data-status={props.status} aria-busy={props.status === "running" ? "true" : undefined}>
+    <span {...rest} class={["ds-trace__line", props.class]} data-status={props.status} aria-busy={props.status === "running" ? "true" : undefined}>
       {props.children}
     </span>
   );
@@ -30,17 +32,17 @@ export function TraceLine(props: TraceLineProps) {
 
 /** Decorative icon. Before the title it names the action; after it, it is an indicator. */
 export function TraceIcon(props: { children?: JSX.Element; class?: string }) {
-  return <span class={`ds-trace__icon ${props.class ?? ""}`} aria-hidden="true">{props.children}</span>;
+  return <span class={["ds-trace__icon", props.class]} aria-hidden="true">{props.children}</span>;
 }
 
 /** One line of text. Truncates, and shimmers while the line is running. */
 export function TraceTitle(props: { children?: JSX.Element; class?: string }) {
-  return <span class={`ds-trace__title ${props.class ?? ""}`}>{props.children}</span>;
+  return <span class={["ds-trace__title", props.class]}>{props.children}</span>;
 }
 
 /** Secondary text such as a count or duration. Does not truncate. */
 export function TraceDescription(props: { children?: JSX.Element; class?: string }) {
-  return <span class={`ds-trace__description ${props.class ?? ""}`}>{props.children}</span>;
+  return <span class={["ds-trace__description", props.class]}>{props.children}</span>;
 }
 
 export interface TraceCollapsibleProps {
@@ -54,16 +56,10 @@ export interface TraceCollapsibleProps {
 const OpenContext = createContext<() => boolean>(() => false);
 
 export function TraceCollapsible(props: TraceCollapsibleProps) {
-  const [inner, setInner] = createSignal(props.defaultOpen ?? false);
-  const isOpen = () => props.open ?? inner();
+  const [isOpen, setOpen] = useControllable(() => props.open, props.defaultOpen ?? false, (o) => props.onOpenChange?.(o));
   return (
     <OpenContext value={isOpen}>
-      <Collapsible
-        class={`ds-trace__collapsible ${props.class ?? ""}`}
-        open={props.open}
-        defaultOpen={props.defaultOpen ?? false}
-        onOpenChange={(o) => { setInner(o); props.onOpenChange?.(o); }}
-      >
+      <Collapsible class={["ds-trace__collapsible", props.class]} open={isOpen()} onOpenChange={setOpen}>
         {props.children}
       </Collapsible>
     </OpenContext>
@@ -73,9 +69,9 @@ export function TraceCollapsible(props: TraceCollapsibleProps) {
 /** Toggle button wrapping a TraceLine. Adds a chevron after the line. */
 export function TraceCollapsibleTrigger(props: { children?: JSX.Element; class?: string }) {
   return (
-    <Collapsible.Trigger class={`ds-trace__trigger ${props.class ?? ""}`}>
+    <Collapsible.Trigger class={["ds-trace__trigger", props.class]}>
       {props.children}
-      <svg class="ds-trace__chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4" /></svg>
+      <Icon name="chevron-right" size="xs" class="ds-trace__chevron" />
     </Collapsible.Trigger>
   );
 }
@@ -93,9 +89,9 @@ export function TraceCollapsibleContent(props: TraceCollapsibleContentProps) {
   return (
     <Show
       when={props.keepMounted}
-      fallback={<Collapsible.Content class={`ds-trace__content ${props.class ?? ""}`}>{inner()}</Collapsible.Content>}
+      fallback={<Collapsible.Content class={["ds-trace__content", props.class]}>{inner()}</Collapsible.Content>}
     >
-      <div class={`ds-trace__content ${props.class ?? ""}`} hidden={!open()}>{inner()}</div>
+      <div class={["ds-trace__content", props.class]} hidden={!open()}>{inner()}</div>
     </Show>
   );
 }
@@ -109,10 +105,10 @@ export function TraceLink(props: TraceLinkProps) {
   const rest = omit(props, "class", "children", "target", "rel");
   const external = () => props.target === "_blank";
   return (
-    <a {...rest} target={props.target} rel={external() ? "noopener noreferrer" : props.rel} class={`ds-trace__link ${props.class ?? ""}`}>
+    <a {...rest} target={props.target} rel={external() ? "noopener noreferrer" : props.rel} class={["ds-trace__link", props.class]}>
       {props.children}
       <Show when={external()}>
-        <svg class="ds-trace__arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" /></svg>
+        <Icon name="arrow-up-right" size="xs" class="ds-trace__arrow" />
         <span class="ds-trace__sr">(opens in a new tab)</span>
       </Show>
     </a>

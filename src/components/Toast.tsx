@@ -1,6 +1,7 @@
 import { Toast as KToast, toaster } from "@kobalte/core/toast";
 import type { JSX } from "@solidjs/web";
 import "./Toast.css";
+import { Icon } from "../icons";
 import { Button } from "./Button";
 import { useOverlayDir } from "./overlayDir";
 
@@ -45,7 +46,7 @@ function ToastView(props: ToastViewProps) {
           {props.action}
         </Button>
       )}
-      <KToast.CloseButton class="ds-toast__close" aria-label="Dismiss">×</KToast.CloseButton>
+      <KToast.CloseButton class="ds-toast__close" aria-label="Dismiss"><Icon name="x" size="xs" /></KToast.CloseButton>
     </KToast>
   );
 }
@@ -60,22 +61,22 @@ export function Toaster(props: { class?: string }) {
   );
 }
 
-const toOptions = (o: ToastProps | string): ToastProps => (typeof o === "string" ? { title: o } : o);
+const toProps = (o: ToastProps | string): ToastProps => (typeof o === "string" ? { title: o } : o);
 
 function show(options: ToastProps | string): number {
-  const p = toOptions(options);
+  const p = toProps(options);
   return toaster.show((t) => <ToastView toastId={t.toastId} {...p} />);
 }
 
-const showAs = (type: ToastType) => (o: ToastProps | string) => show({ ...toOptions(o), type });
+const typed = (type: ToastType) => (o: ToastProps | string) => show({ ...toProps(o), type });
 
 /** Imperative helper: `toast.show("Saved")`, `toast.success(...)`, `toast.dismiss(id)`. */
 export const toast = {
   show,
-  success: showAs("success"),
-  error: showAs("error"),
-  info: showAs("info"),
-  warning: showAs("warning"),
+  success: typed("success"),
+  error: typed("error"),
+  info: typed("info"),
+  warning: typed("warning"),
   dismiss: (id: number) => toaster.dismiss(id),
   clear: () => toaster.clear(),
 };

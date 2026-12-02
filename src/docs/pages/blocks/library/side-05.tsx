@@ -1,13 +1,10 @@
 import { For, createSignal } from "solid-js";
-import { Badge, Button, Card, Progress, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, Text } from "../../../../index";
+import { Badge, Button, Card, Icon, Progress, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, Text, type IconName } from "../../../../index";
 import type { BlockMeta } from "../registry";
-const Ic = (p: { d: string; s?: number }) => (
-  <svg viewBox="0 0 24 24" width={p.s ?? 16} height={p.s ?? 16} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={p.d} /></svg>
-);
 
 export const meta: BlockMeta = { title: "Floating inset sidebar", category: "Sidebar", description: "Inset layout: the content area is a rounded card floating beside the sidebar.", height: 520 };
 
-const nav = [["Overview", "M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"], ["Reports", "M3 3v18h18M7 15l4-4 3 3 5-6"], ["Customers", "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"], ["Invoices", "M6 2h12v20l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"]];
+const nav: [string, IconName][] = [["Overview", "layout-dashboard"], ["Reports", "chart-line"], ["Customers", "users"], ["Invoices", "receipt"]];
 
 export default function Side05() {
   const [active, setActive] = createSignal("Overview");
@@ -19,7 +16,7 @@ export default function Side05() {
           <SidebarGroup>
             <SidebarMenu>
               <For each={nav}>{(it) => (
-                <SidebarMenuItem><SidebarMenuButton icon={<Ic d={it[1]} />} isActive={active() === it[0]} onClick={() => setActive(it[0])}>{it[0]}</SidebarMenuButton></SidebarMenuItem>
+                <SidebarMenuItem><SidebarMenuButton icon={<Icon name={it[1]} size="sm" />} isActive={active() === it[0]} onClick={() => setActive(it[0])}>{it[0]}</SidebarMenuButton></SidebarMenuItem>
               )}</For>
             </SidebarMenu>
           </SidebarGroup>

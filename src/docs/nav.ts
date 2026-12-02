@@ -182,6 +182,9 @@ const CREATE_ROUTE: NavItem = { title: "Create", path: CREATE_PATH, component: l
 export const BLOCKS_PATH = "/blocks";
 const BLOCKS_ROUTE: NavItem = { title: "Blocks", path: BLOCKS_PATH, component: lazy(() => import("./pages/blocks/Blocks")) };
 
+export const ICONS_PATH = "/icons";
+const ICONS_ROUTE: NavItem = { title: "Icons", path: ICONS_PATH, component: lazy(() => import("./pages/icons/IconsGallery")) };
+
 /** Top-bar pages that are not part of the sidebar. */
-export const TOP_NAV: NavItem[] = [BLOCKS_ROUTE, CREATE_ROUTE];
+export const TOP_NAV: NavItem[] = [BLOCKS_ROUTE, ICONS_ROUTE, CREATE_ROUTE];
 export const ROUTES: NavItem[] = [...NAV.flatMap((s) => s.items), ...TOP_NAV];

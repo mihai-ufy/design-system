@@ -1,7 +1,8 @@
 import { For, Show, createSignal, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Popover } from "../../components/Popover";
-import { createCopy } from "../../components/Snippet";
+import { createCopy } from "../../components/createCopy";
+import { Icon } from "../../icons";
 import { highlight, type Lang } from "./highlight";
 import "./kit.css";
 
@@ -20,8 +21,8 @@ import "./kit.css";
  */
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-/** Drops leading blank lines and trailing whitespace from a template-literal snippet. */
-const trimCode = (s: string) => s.replace(/^\n+|\s+$/g, "");
+/** Drops leading blank lines and trailing whitespace, so template-literal snippets can start on their own line. */
+const trimCode = (code: string) => code.replace(/^\n+|\s+$/g, "");
 
 export interface SectionProps {
   /** Heading text; also the anchor id unless `id` is given. */
@@ -68,23 +69,22 @@ function CopyButton(props: { code: string }) {
   const [copied, copy] = createCopy();
   return (
     <button type="button" class="doc-code__copy" aria-label={copied() ? "Copied" : "Copy code"} title="Copy" onClick={() => copy(props.code)}>
-      <Show when={copied()} fallback={
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5" /><path d="M10.5 5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5H5" /></svg>
-      }>
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7" /></svg>
-      </Show>
+      <Icon name={copied() ? "check" : "copy"} size="xs" />
     </button>
   );
 }
 
-/** Standalone highlighted code block with a copy button (imports, setup, CSS, shell commands). */
+/**
+ * Standalone highlighted code block with a copy button (imports, setup, CSS, shell commands).
+ * Code always reads left to right (`dir="ltr"` on the `<pre>`); the title and copy button follow the page direction.
+ */
 export function Code(props: CodeProps) {
   const code = () => trimCode(props.code);
   return (
     <div class={["doc-code", props.class]}>
       <Show when={props.title}><div class="doc-code__title">{props.title}</div></Show>
       <CopyButton code={code()} />
-      <pre class="doc-code__pre" tabindex="0"><code>{highlight(code(), props.lang ?? "tsx")}</code></pre>
+      <pre class="doc-code__pre" dir="ltr" tabindex="0"><code>{highlight(code(), props.lang ?? "tsx")}</code></pre>
     </div>
   );
 }
@@ -132,7 +132,7 @@ export function Example(props: ExampleProps) {
       <Show when={code()}>
         <div class="doc-example__code" data-open={expanded() ? "true" : "false"} data-foldable={foldable() ? "true" : "false"}>
           <Show when={expanded()}><CopyButton code={code()} /></Show>
-          <pre id={id} class="doc-code__pre" tabindex={expanded() ? "0" : "-1"}><code>{highlight(code(), props.lang ?? "tsx")}</code></pre>
+          <pre id={id} class="doc-code__pre" dir="ltr" tabindex={expanded() ? "0" : "-1"}><code>{highlight(code(), props.lang ?? "tsx")}</code></pre>
           <Show when={foldable()}>
             <div class="doc-example__fold" data-md="skip">
               <button type="button" class="doc-example__toggle" aria-expanded={open() ? "true" : "false"} aria-controls={id} onClick={() => setOpen(!open())}>
@@ -169,7 +169,7 @@ export function PropsTable(props: { rows: PropRow[]; label?: string }) {
                       triggerClass="doc-props__info"
                       placement="bottom-start"
                       title={<code>{r[0]}</code>}
-                      trigger={<><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><path d="M8 7.25V11" /><circle cx="8" cy="5" r="0.6" fill="currentColor" stroke="none" /></svg><span class="doc-sr">About {r[0]}</span></>}
+                      trigger={<><Icon name="info" size="xs" /><span class="doc-sr">About {r[0]}</span></>}
                     >
                       {r[3]}
                     </Popover>
@@ -191,11 +191,7 @@ export function DoDont(props: { do: JSX.Element[]; dont: JSX.Element[] }) {
   const card = (kind: "do" | "dont", items: JSX.Element[]) => (
     <div class="doc-dodont__card" data-kind={kind}>
       <p class="doc-dodont__label">
-        <Show when={kind === "do"} fallback={
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m4.5 4.5 7 7m0-7-7 7" /></svg>
-        }>
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7" /></svg>
-        </Show>
+        <Icon name={kind === "do" ? "check" : "x"} size="xs" />
         {kind === "do" ? "Do" : "Don't"}
       </p>
       <ul><For each={items}>{(it) => <li>{it}</li>}</For></ul>

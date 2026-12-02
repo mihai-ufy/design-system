@@ -50,7 +50,7 @@ export function Tooltip(props: TooltipProps) {
         {props.children}
       </KTooltip.Trigger>
       <KTooltip.Portal>
-        <KTooltip.Content class={`ds-tooltip${props.inverted ? " ds-tooltip--inverted" : ""}`} dir={dir()}>
+        <KTooltip.Content class={["ds-tooltip", props.inverted && "ds-tooltip--inverted"]} dir={dir()}>
           {props.content}
         </KTooltip.Content>
       </KTooltip.Portal>

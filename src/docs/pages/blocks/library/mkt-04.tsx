@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Avatar, Card } from "../../../../index";
+import { Avatar, Card, Icon, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Testimonials", category: "Marketing", description: "Customer quotes with avatars in a responsive grid.", height: 520 };
@@ -12,7 +12,7 @@ const quotes = [
 ];
 const stars = () => (
   <div style={{ display: "flex", gap: "2px", color: "var(--ds-primary)" }} aria-label="5 out of 5 stars" role="img">
-    <For each={[1, 2, 3, 4, 5]}>{() => <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z" /></svg>}</For>
+    <For each={[1, 2, 3, 4, 5]}>{() => <Icon name="star-filled" size="sm" />}</For>
   </div>
 );
 
@@ -30,7 +30,7 @@ export default function Mkt04() {
                 <Avatar name={q.name} />
                 <span style={{ display: "grid" }}>
                   <strong style={{ color: "var(--ds-text)" }}>{q.name}</strong>
-                  <span style={{ color: "var(--ds-text-muted)", "font-size": "0.875rem" }}>{q.role}</span>
+                  <Text as="span" size="sm" color="muted">{q.role}</Text>
                 </span>
               </figcaption>
             </figure>

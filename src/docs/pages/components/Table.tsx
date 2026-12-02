@@ -1,4 +1,4 @@
-import { For, createSignal } from "solid-js";
+import { For, createSignal, omit } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell } from "../../../components/Table";
@@ -6,16 +6,19 @@ import { TablePagination } from "../../../components/TablePagination";
 import type { TableProps } from "../../../components/Table";
 import "./Table.css";
 
-const rows = [
-  ["api-gateway", "Ready", "us-east-1", "124"],
-  ["web-app", "Building", "eu-west-1", "86"],
-  ["docs-site", "Ready", "ap-south-1", "41"],
-  ["worker", "Error", "us-west-2", "9"],
+type Deployment = { name: string; status: string; region: string; requests: number };
+
+const sample: Deployment[] = [
+  { name: "api-gateway", status: "Ready", region: "us-east-1", requests: 124 },
+  { name: "web-app", status: "Building", region: "eu-west-1", requests: 86 },
+  { name: "docs-site", status: "Ready", region: "ap-south-1", requests: 41 },
+  { name: "worker", status: "Error", region: "us-west-2", requests: 9 },
 ];
 
-function Demo(props: Partial<TableProps>) {
+function Demo(props: Partial<TableProps> & { items?: Deployment[] }) {
+  const rest = omit(props, "items");
   return (
-    <Table aria-label="Deployments" {...props}>
+    <Table aria-label="Deployments" {...rest}>
       <TableHead>
         <TableRow>
           <TableHeaderCell>Project</TableHeaderCell>
@@ -25,12 +28,12 @@ function Demo(props: Partial<TableProps>) {
         </TableRow>
       </TableHead>
       <TableBody>
-        <For each={rows}>{(r) => (
+        <For each={props.items ?? sample}>{(r) => (
           <TableRow>
-            <TableCell>{r[0]}</TableCell>
-            <TableCell>{r[1]}</TableCell>
-            <TableCell>{r[2]}</TableCell>
-            <TableCell align="end">{r[3]}</TableCell>
+            <TableCell>{r.name}</TableCell>
+            <TableCell>{r.status}</TableCell>
+            <TableCell>{r.region}</TableCell>
+            <TableCell align="end">{r.requests}</TableCell>
           </TableRow>
         )}</For>
       </TableBody>
@@ -82,7 +85,7 @@ const services = ["api-gateway", "web-app", "docs-site", "worker", "auth", "bill
   "graphql", "admin", "cron", "export", "import"];
 const regions = ["us-east-1", "eu-west-1", "ap-south-1", "us-west-2"];
 const states = ["Ready", "Building", "Ready", "Error", "Ready"];
-const deployments = services.map((name, i) => ({ name, status: states[i % states.length], region: regions[i % regions.length], requests: ((i * 37) % 200) + 5 }));
+const deployments: Deployment[] = services.map((name, i) => ({ name, status: states[i % states.length], region: regions[i % regions.length], requests: ((i * 37) % 200) + 5 }));
 
 function PaginatedDemo() {
   const [page, setPage] = createSignal(1);
@@ -90,26 +93,7 @@ function PaginatedDemo() {
   const rows = () => deployments.slice((page() - 1) * size(), page() * size());
   return (
     <div class="tbl__stack">
-      <Table aria-label="Deployments">
-        <TableHead>
-          <TableRow>
-            <TableHeaderCell>Project</TableHeaderCell>
-            <TableHeaderCell>Status</TableHeaderCell>
-            <TableHeaderCell>Region</TableHeaderCell>
-            <TableHeaderCell align="end">Requests</TableHeaderCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          <For each={rows()}>{(r) => (
-            <TableRow>
-              <TableCell>{r.name}</TableCell>
-              <TableCell>{r.status}</TableCell>
-              <TableCell>{r.region}</TableCell>
-              <TableCell align="end">{r.requests}</TableCell>
-            </TableRow>
-          )}</For>
-        </TableBody>
-      </Table>
+      <Demo items={rows()} />
       <TablePagination count={deployments.length} page={page()} onPageChange={setPage}
         pageSize={size()} onPageSizeChange={setSize} pageSizeOptions={[5, 10, 20]} />
     </div>

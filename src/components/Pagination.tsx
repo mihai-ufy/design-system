@@ -2,6 +2,7 @@ import "./Pagination.css";
 import { For, omit } from "solid-js";
 import { useControllable } from "./useControllable";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../icons";
 
 export interface PaginationProps extends Omit<JSX.HTMLAttributes<HTMLElement>, "onChange"> {
   /** Total number of pages. */
@@ -18,10 +19,8 @@ export interface PaginationProps extends Omit<JSX.HTMLAttributes<HTMLElement>, "
 
 const ELLIPSIS = 0;
 
-/** SVG chevron (not a ‹ › glyph: those are bidi-mirrored by the browser, so a CSS flip would double-mirror them). */
-const Chevron = (p: { d: string }) => (
-  <svg class="ds-pagination__icon" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d={p.d} /></svg>
-);
+/** Icon chevron (not a ‹ › glyph: those are bidi-mirrored by the browser, so the CSS RTL flip would double-mirror them). */
+const Chevron = (p: { name: "chevron-left" | "chevron-right" }) => <Icon name={p.name} size="xs" class="ds-pagination__icon" />;
 
 function range(page: number, total: number, sib: number): number[] {
   const set = new Set([1, total]);
@@ -42,12 +41,12 @@ export function Pagination(props: PaginationProps) {
   const go = (p: number) => { if (p < 1 || p > props.total || p === page()) return; setPage(p); };
   return (
     <nav aria-label="Pagination" {...rest} class={["ds-pagination", props.class]}>
-      <button type="button" class="ds-pagination__item" aria-label="Previous page" disabled={page() <= 1} onClick={() => go(page() - 1)}><Chevron d="M10 4 6 8l4 4" />{props.showLabels && <span class="ds-pagination__label">Previous</span>}</button>
+      <button type="button" class="ds-pagination__item" aria-label="Previous page" disabled={page() <= 1} onClick={() => go(page() - 1)}><Chevron name="chevron-left" />{props.showLabels && <span class="ds-pagination__label">Previous</span>}</button>
       <For each={range(page(), props.total, props.siblings ?? 1)}>{(n) => n === ELLIPSIS
-        ? <span class="ds-pagination__ellipsis" aria-hidden="true">…</span>
+        ? <span class="ds-pagination__ellipsis" aria-hidden="true"><Icon name="ellipsis" size="sm" /></span>
         : <button type="button" class="ds-pagination__item" aria-label={`Page ${n}`} aria-current={n === page() ? "page" : undefined} onClick={() => go(n)}>{n}</button>}
       </For>
-      <button type="button" class="ds-pagination__item" aria-label="Next page" disabled={page() >= props.total} onClick={() => go(page() + 1)}>{props.showLabels && <span class="ds-pagination__label">Next</span>}<Chevron d="M6 4l4 4-4 4" /></button>
+      <button type="button" class="ds-pagination__item" aria-label="Next page" disabled={page() >= props.total} onClick={() => go(page() + 1)}>{props.showLabels && <span class="ds-pagination__label">Next</span>}<Chevron name="chevron-right" /></button>
     </nav>
   );
 }

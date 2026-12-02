@@ -11,7 +11,7 @@ const opts = [
 ];
 const input = (c: HTMLElement) => c.querySelector<HTMLInputElement>("input[role=combobox]")!;
 const options = () => Array.from(document.querySelectorAll<HTMLElement>("[role=option]"));
-const labels = () => options().map((o) => o.textContent!.replace("✓", ""));
+const labels = () => options().map((o) => o.textContent!);
 
 describe("Combobox", () => {
   it("renders labelled combobox, closed by default", () => {
@@ -89,7 +89,7 @@ describe("Combobox", () => {
     expect(input(container).getAttribute("aria-expanded")).toBe("false");
     await user.keyboard("{ArrowDown}"); await settle();
     expect(input(container).getAttribute("aria-expanded")).toBe("true");
-    const active = () => document.querySelector("[data-active]")!.textContent!.replace("✓", "");
+    const active = () => document.querySelector("[data-active]")!.textContent!;
     expect(active()).toBe("Apple");
     expect(input(container).getAttribute("aria-activedescendant")).toBe(options()[0].id);
     await user.keyboard("{ArrowDown}"); await settle();

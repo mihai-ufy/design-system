@@ -28,7 +28,7 @@ export function Scroller(props: ScrollerProps) {
       class={["ds-scroller", `ds-scroller--${props.orientation ?? "vertical"}`, props.class]}
       data-start={edge().start ? "" : undefined}
       data-end={edge().end ? "" : undefined}
-      onScroll={(e) => { update(); const h = props.onScroll; if (typeof h === "function") h(e); }}
+      onScroll={(e) => { update(); if (typeof props.onScroll === "function") props.onScroll(e); }}
     >
       {props.children}
     </div>

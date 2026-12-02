@@ -22,11 +22,11 @@ npm install -D vite vite-plugin-solid@next typescript`} />
         <DocTable
           columns={["Package", "Version", "Purpose"]}
           rows={[
-            [<code>solid-js</code>, "^2.0.4", "Reactive core"],
-            [<code>@solidjs/web</code>, "^2.0.4", "DOM renderer and JSX types"],
-            [<code>@kobalte/core</code>, "^2.0.0", "Accessible primitives behind overlays, menus and form controls"],
-            [<code>vite-plugin-solid</code>, "^3.0.0-next.27", "JSX compilation for Solid 2.0"],
-            [<code>vite</code>, "^6.0.0", "Dev server and bundler"],
+            [<code>solid-js</code>, <span dir="ltr">^2.0.4</span>, "Reactive core"],
+            [<code>@solidjs/web</code>, <span dir="ltr">^2.0.4</span>, "DOM renderer and JSX types"],
+            [<code>@kobalte/core</code>, <span dir="ltr">^2.0.0</span>, "Accessible primitives behind overlays, menus and form controls"],
+            [<code>vite-plugin-solid</code>, <span dir="ltr">^3.0.0-next.27</span>, "JSX compilation for Solid 2.0"],
+            [<code>vite</code>, <span dir="ltr">^6.0.0</span>, "Dev server and bundler"],
           ]}
         />
       </Section>

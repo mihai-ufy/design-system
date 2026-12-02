@@ -1,6 +1,7 @@
 import { Checkbox as KCheckbox } from "@kobalte/core/checkbox";
 import type { JSX } from "@solidjs/web";
 import "./Checkbox.css";
+import { Icon } from "../icons";
 
 export interface CheckboxProps {
   label: JSX.Element;
@@ -21,7 +22,7 @@ export interface CheckboxProps {
 export function Checkbox(props: CheckboxProps) {
   return (
     <KCheckbox
-      class={`ds-checkbox ds-checkbox--${props.size ?? "md"}`}
+      class={["ds-checkbox", `ds-checkbox--${props.size ?? "md"}`]}
       checked={props.checked}
       defaultChecked={props.defaultChecked}
       indeterminate={props.indeterminate}
@@ -35,9 +36,7 @@ export function Checkbox(props: CheckboxProps) {
       <KCheckbox.Input class="ds-checkbox__input" />
       <KCheckbox.Control class="ds-checkbox__control">
         <KCheckbox.Indicator>
-          <svg class="ds-checkbox__icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            {props.indeterminate ? <path d="M2.5 6h7" /> : <path d="M2.5 6.5l2.5 2.5 4.5-5.5" />}
-          </svg>
+          <Icon name={props.indeterminate ? "minus" : "check"} size="xs" class="ds-checkbox__icon" />
         </KCheckbox.Indicator>
       </KCheckbox.Control>
       <div>

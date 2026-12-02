@@ -2,6 +2,7 @@ import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Bubble, BubbleContent, BubbleReactions, BubbleGroup } from "../../../components/ai/Bubble";
+import { Icon } from "../../../icons";
 
 const variants = ["default", "secondary", "muted", "tinted", "outline", "ghost", "destructive"] as const;
 
@@ -65,11 +66,11 @@ export default function BubblePage() {
       <Section title="Reactions" description="BubbleReactions overlaps an edge of the bubble.">
         <Example align="stretch" layout="column" code={`<Bubble variant="secondary">
   <BubbleContent>Shipped the fix.</BubbleContent>
-  <BubbleReactions aria-label="Reactions"><span>👍</span><span>🎉</span></BubbleReactions>
+  <BubbleReactions aria-label="Reactions"><Icon name="thumbs-up" size="xs" label="Thumbs up" /><Icon name="heart" size="xs" label="Heart" /></BubbleReactions>
 </Bubble>`}>
           <Bubble variant="secondary">
             <BubbleContent>Shipped the fix.</BubbleContent>
-            <BubbleReactions aria-label="Reactions"><span>👍</span><span>🎉</span></BubbleReactions>
+            <BubbleReactions aria-label="Reactions"><Icon name="thumbs-up" size="xs" label="Thumbs up" /><Icon name="heart" size="xs" label="Heart" /></BubbleReactions>
           </Bubble>
         </Example>
       </Section>

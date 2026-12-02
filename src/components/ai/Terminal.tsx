@@ -1,9 +1,10 @@
 import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Button } from "../Button";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
-import { createCopy } from "../Snippet";
+import { createCopy } from "../createCopy";
 import "./Terminal.css";
 
 export interface TerminalProps {
@@ -62,10 +63,11 @@ export function Terminal(props: TerminalProps) {
   const [copied, copy] = createCopy();
   const spans = createMemo(() => parseAnsi(props.output));
 
+  const toEnd = () => { scroller.scrollTop = scroller.scrollHeight; };
   createEffect(
     () => props.output,
     () => {
-      if (stick() && scroller) scroller.scrollTop = scroller.scrollHeight;
+      if (stick() && scroller) toEnd();
     },
   );
 
@@ -73,16 +75,15 @@ export function Terminal(props: TerminalProps) {
     setStick(scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 24);
   };
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === "End") { scroller.scrollTop = scroller.scrollHeight; }
-    else if (e.key === "Home") { scroller.scrollTop = 0; }
+    if (e.key === "End") toEnd();
+    else if (e.key === "Home") scroller.scrollTop = 0;
   };
 
   return (
-    <div class={`ds-terminal ${props.class ?? ""}`}>
+    <div class={["ds-terminal", props.class]}>
       <div class="ds-terminal__header">
         <span class="ds-terminal__title">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l4 4-4 4M8 12h5" /></svg>
+          <Icon name="terminal" size="xs" />
           {props.title ?? "Terminal"}
         </span>
         <Show when={props.command}><code class="ds-terminal__cmd" dir="ltr">{props.command}</code></Show>
@@ -117,7 +118,7 @@ export function Terminal(props: TerminalProps) {
       </div>
       <Show when={!stick() && props.streaming}>
         <Button class="ds-terminal__jump" size="sm" variant="secondary" shape="pill"
-          onClick={() => { scroller.scrollTop = scroller.scrollHeight; setStick(true); }}>
+          onClick={() => { toEnd(); setStick(true); }}>
           Jump to latest
         </Button>
       </Show>

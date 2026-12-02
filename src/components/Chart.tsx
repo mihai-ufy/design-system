@@ -69,6 +69,8 @@ export function Chart(props: ChartProps) {
   const ih = () => H() - M.t - M.b;
   const band = () => iw() / Math.max(1, n());
   const bar = () => type() === "bar";
+  /** Width of each point's hover target, centred on the point: a bar band, or the gap between line points. */
+  const hitW = () => (bar() || n() < 2 ? band() : iw() / (n() - 1));
   const x0 = (i: number) => M.l + (bar() ? band() * (i + 0.5) : n() > 1 ? (iw() * i) / (n() - 1) : iw() / 2);
   const x = (i: number) => mx(x0(i));
   const y = (v: number) => M.t + ih() - (v / max()) * ih();
@@ -76,9 +78,6 @@ export function Chart(props: ChartProps) {
   const path = (s: number) => props.data.map((r, i) => `${i ? "L" : "M"}${x(i)},${y(val(r, s))}`).join(" ");
   const areaPath = (s: number) => `${path(s)} L${x(n() - 1)},${y(0)} L${x(0)},${y(0)} Z`;
   const barW = () => Math.min(40, (band() * 0.7) / Math.max(1, props.series.length));
-  /** Hover target per category: its band for bars (or a single point), else the span between neighbouring points. */
-  const hitW = () => (bar() || n() < 2 ? band() : iw() / (n() - 1));
-  const hitX = (i: number) => mx(bar() || n() < 2 ? M.l + band() * i : x0(i) - hitW() / 2) - (rtl() ? hitW() : 0);
 
   const onKey = (e: KeyboardEvent) => {
     const cur = active();
@@ -137,7 +136,8 @@ export function Chart(props: ChartProps) {
           </Show>
           <Show when={props.tooltip !== false}>
             <For each={props.data}>{(_r, i) => (
-              <rect class="ds-chart__hit" x={hitX(i())} y={M.t} width={hitW()} height={ih()} onMouseEnter={() => setActive(i())} />
+              <rect class="ds-chart__hit" x={mx(x0(i()) - hitW() / 2) - (rtl() ? hitW() : 0)} y={M.t}
+                width={hitW()} height={ih()} onMouseEnter={() => setActive(i())} />
             )}</For>
           </Show>
         </svg>

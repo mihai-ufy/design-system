@@ -1,6 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Progress } from "../../../components/Progress";
+import "./Progress.css";
 
 const props: PropRow[] = [
   ["value", "number", "-", "Current value; omit for indeterminate."],
@@ -14,8 +15,8 @@ const props: PropRow[] = [
 export default function ProgressPage() {
   return (
     <PageShell title="Progress" section="Components" description="Shows how far a task with a known length has advanced.">
-      <Example layout="column" align="stretch" code={`<Progress value={60} label="Upload" />`}>
-        <div style={{ width: "100%", "max-width": "400px", margin: "0 auto", display: "flex", "flex-direction": "column", gap: "var(--ds-space-4)" }}><Progress value={60} label="Upload" /></div>
+      <Example layout="column" align="stretch" class="prg__demo" code={`<Progress value={60} label="Upload" />`}>
+        <Progress value={60} label="Upload" />
       </Example>
 
       <Section title="Usage">
@@ -25,20 +26,18 @@ export default function ProgressPage() {
       </Section>
 
       <Section title="Sizes and tones" description="Use success and danger tones for outcomes, and a larger size for emphasis.">
-        <Example layout="column" align="stretch" code={`<Progress size="sm" value={30} showValue />
+        <Example layout="column" align="stretch" class="prg__demo" code={`<Progress size="sm" value={30} showValue />
 <Progress value={70} tone="success" showValue />
 <Progress size="lg" value={90} tone="danger" showValue />`}>
-          <div style={{ width: "100%", "max-width": "400px", margin: "0 auto", display: "flex", "flex-direction": "column", gap: "var(--ds-space-4)" }}>
-            <Progress size="sm" value={30} showValue />
-            <Progress value={70} tone="success" showValue />
-            <Progress size="lg" value={90} tone="danger" showValue />
-          </div>
+          <Progress size="sm" value={30} showValue />
+          <Progress value={70} tone="success" showValue />
+          <Progress size="lg" value={90} tone="danger" showValue />
         </Example>
       </Section>
 
       <Section title="Indeterminate" description={<>Omit <code>value</code> when the length of the task is unknown.</>}>
-        <Example layout="column" align="stretch" code={`<Progress label="Loading" />`}>
-          <div style={{ width: "100%", "max-width": "400px", margin: "0 auto", display: "flex", "flex-direction": "column", gap: "var(--ds-space-4)" }}><Progress label="Loading" /></div>
+        <Example layout="column" align="stretch" class="prg__demo" code={`<Progress label="Loading" />`}>
+          <Progress label="Loading" />
         </Example>
       </Section>
 

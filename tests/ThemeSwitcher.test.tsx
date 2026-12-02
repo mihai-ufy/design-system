@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { mount, settle } from "./helpers";
-import { ThemeSwitcher } from "../src/components/ThemeSwitcher";
-import { ThemeToggle } from "../src/components/ThemeToggle";
+import { ThemeSwitcher, ThemeToggle } from "../src/components/ThemeSwitcher";
 
 const radios = (c: HTMLElement) => [...c.querySelectorAll('[role="radio"]')] as HTMLElement[];
 const checked = (c: HTMLElement) => radios(c).filter((r) => r.getAttribute("aria-checked") === "true").map((r) => r.dataset.value);
@@ -115,9 +114,11 @@ describe("ThemeToggle", () => {
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(fn).toHaveBeenLastCalledWith("dark");
     expect(btn(container).getAttribute("aria-label")).toBe("Switch to light theme");
+    expect(btn(container).querySelector("svg")!.getAttribute("data-icon")).toBe("sun");
     await user.click(btn(container)); await settle();
     expect(document.documentElement.dataset.theme).toBe("light");
     expect(fn).toHaveBeenLastCalledWith("light");
+    expect(btn(container).querySelector("svg")!.getAttribute("data-icon")).toBe("moon");
   });
   it("from system, flips what the OS shows", async () => {
     mm(true);

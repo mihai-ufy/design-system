@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Design-system CLI for agents: find which component to use, and how.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { parseArgs } from "node:util";
@@ -72,7 +72,7 @@ function score(c, terms, phrase) {
     if (hay.cat.includes(t)) s += 1;
     if (hay.avoid.includes(t)) s -= 1;
   }
-  if (c.status === "available") s += s > 0 ? 0.5 : 0;
+  if (c.status === "available" && s > 0) s += 0.5;
   return s;
 }
 
@@ -103,10 +103,27 @@ function tokens() {
   return out;
 }
 
+/**
+ * Value exports of a module (default src/index.ts) mapped to the file that re-exports them, following
+ * `export * from "./x"` into ./x.ts(x) or ./x/index.ts(x). Type-only exports are skipped.
+ */
+function publicExports(file = join(root, "src/index.ts"), out = new Map()) {
+  const src = readFileSync(file, "utf8");
+  const resolve = (spec) => [".ts", ".tsx", "/index.ts", "/index.tsx"].map((ext) => join(dirname(file), spec + ext)).find(existsSync);
+  for (const m of src.matchAll(/export\s*\{\s*([^}]*?)\s*(?:,\s*type[^}]*)?\}\s*from\s*"([^"]+)"/g)) {
+    const from = m[2].startsWith(".") ? resolve(m[2]) ?? file : file;
+    for (const x of m[1].split(",").map((x) => x.trim()).filter((x) => x && !x.startsWith("type "))) out.set(x.split(/\s+as\s+/).pop(), from);
+  }
+  for (const m of src.matchAll(/export\s*\*\s*from\s*"(\.[^"]+)"/g)) {
+    const next = resolve(m[1]);
+    if (next) publicExports(next, out);
+  }
+  return out;
+}
+
 function validate() {
-  const src = readFileSync(join(root, "src/index.ts"), "utf8");
-  const exported = [...src.matchAll(/export\s*\{\s*([^}]*?)\s*(?:,\s*type[^}]*)?\}\s*from/g)]
-    .flatMap((m) => m[1].split(",").map((x) => x.trim()).filter((x) => x && !x.startsWith("type ")));
+  const sources = publicExports();
+  const exported = [...sources.keys()];
   const errors = [];
   const owner = new Map(registry.components.flatMap((c) => (c.exports ?? (c.import ? [c.import] : [])).map((e) => [e, c])));
   for (const e of exported) {
@@ -115,10 +132,10 @@ function validate() {
     else if (c.status !== "available") errors.push(`${e} is exported but status is "${c.status}"`);
   }
   for (const c of registry.components) {
-    if (c.status === "available") for (const e of c.exports ?? [c.import]) if (!exported.includes(e)) errors.push(`${c.name} marked available but ${e} not exported`);
+    if (c.status === "available") for (const e of c.exports ?? [c.import]) if (!sources.has(e)) errors.push(`${c.name} marked available but ${e} not exported`);
     if (c.status === "available" && !c.props) errors.push(`${c.name} has no props documented`);
   }
-  return { ok: !errors.length, exported, errors };
+  return { ok: !errors.length, exported, sources: Object.fromEntries([...sources].map(([k, f]) => [k, f.slice(root.length + 1)])), errors };
 }
 
 const { values: opt, positionals } = parseArgs({

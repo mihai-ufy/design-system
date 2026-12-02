@@ -82,7 +82,7 @@ export function Questionnaire(props: QuestionnaireProps) {
 
   return (
     <form
-      class={`ds-questionnaire ${props.class ?? ""}`.trim()}
+      class={["ds-questionnaire", props.class]}
       aria-label={props.label ?? "Questionnaire"}
       novalidate
       onSubmit={(e) => { e.preventDefault(); isLast() ? submit() : next(); }}

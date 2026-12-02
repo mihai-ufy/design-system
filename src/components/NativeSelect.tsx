@@ -1,6 +1,7 @@
 import "./NativeSelect.css";
 import { For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../icons";
 
 export interface NativeSelectOption {
   value: string;
@@ -54,7 +55,7 @@ export function NativeSelect(props: NativeSelectProps) {
           )}</For>
         </Show>
       </select>
-      <svg class="ds-native-select__icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+      <Icon name="chevron-down" size="sm" class="ds-native-select__icon" />
     </span>
   );
 }

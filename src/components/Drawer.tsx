@@ -2,6 +2,7 @@ import { Dialog } from "@kobalte/core/dialog";
 import type { JSX } from "@solidjs/web";
 import "./Modal.css";
 import "./Drawer.css";
+import { Icon } from "../icons";
 import { RtlLocale, resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export interface DrawerProps {
@@ -47,14 +48,14 @@ export function Drawer(props: DrawerProps) {
       {props.trigger && <Dialog.Trigger as="span" class="ds-modal__trigger">{props.trigger}</Dialog.Trigger>}
       <Dialog.Portal>
         <Dialog.Overlay class="ds-modal__overlay" />
-        <Dialog.Content role="dialog" class={`ds-drawer ds-drawer--${side()}`} dir={dir()} onOpenAutoFocus={focusFirst}>
+        <Dialog.Content role="dialog" class={["ds-drawer", `ds-drawer--${side()}`]} dir={dir()} onOpenAutoFocus={focusFirst}>
           <div class="ds-drawer__header">
             <Dialog.Title class="ds-drawer__title">{props.title}</Dialog.Title>
             {props.description && <Dialog.Description class="ds-drawer__description">{props.description}</Dialog.Description>}
           </div>
           <div class="ds-drawer__body">{props.children}</div>
           {props.actions && <div class="ds-drawer__actions">{props.actions}</div>}
-          <Dialog.CloseButton class="ds-modal__close" aria-label="Close">×</Dialog.CloseButton>
+          <Dialog.CloseButton class="ds-modal__close" aria-label="Close"><Icon name="x" size="sm" /></Dialog.CloseButton>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog></RtlLocale>

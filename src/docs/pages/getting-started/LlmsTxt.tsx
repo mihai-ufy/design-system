@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, Section } from "../../kit";
 import { Button } from "../../../components/Button";
-import { createCopy } from "../../../components/Snippet";
+import { createCopy } from "../../../components/createCopy";
 import { NAV } from "../../nav";
 import { generateLlmsTxt } from "../../llms";
 import registry from "../../../../cli/registry.json";

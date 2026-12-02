@@ -1,6 +1,7 @@
 import "./NavigationMenu.css";
 import { For, Show, createSignal, createUniqueId, onCleanup, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../icons";
 
 export interface NavigationMenuItem {
   /** Unique key for the item. */
@@ -32,18 +33,18 @@ export function NavigationMenu(props: NavigationMenuProps) {
   document.addEventListener("pointerdown", onDocDown);
   onCleanup(() => document.removeEventListener("pointerdown", onDocDown));
 
-  const controls = () => Array.from(root.querySelectorAll<HTMLElement>(".ds-navigation-menu__trigger:not(:disabled), .ds-navigation-menu__link:not([aria-disabled='true'])"));
-
   const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === "Escape" && open() !== null) {
-      const id = open();
+    const id = open();
+    if (e.key === "Escape" && id !== null) {
       setOpen(null);
       root.querySelector<HTMLElement>(`[data-value="${id}"]`)?.focus();
       return;
     }
     const target = e.target as HTMLElement;
     if (!target.matches(".ds-navigation-menu__trigger, .ds-navigation-menu__link") || target.closest(".ds-navigation-menu__panel")) return;
-    const top = controls().filter((c) => !c.closest(".ds-navigation-menu__panel"));
+    // Enabled top-level triggers and links (not those inside an open panel).
+    const top = Array.from(root.querySelectorAll<HTMLElement>(".ds-navigation-menu__trigger:not(:disabled), .ds-navigation-menu__link:not([aria-disabled='true'])"))
+      .filter((c) => !c.closest(".ds-navigation-menu__panel"));
     const i = top.indexOf(target);
     let next: HTMLElement | undefined;
     const rtl = getComputedStyle(root).direction === "rtl";
@@ -63,44 +64,47 @@ export function NavigationMenu(props: NavigationMenuProps) {
       onKeyDown={onKeyDown}
     >
       <ul class="ds-navigation-menu__list">
-        <For each={props.items}>{(item) => (
-          <li class="ds-navigation-menu__item">
-            <Show
-              when={item.content !== undefined}
-              fallback={
-                <a
-                  class="ds-navigation-menu__link"
-                  href={item.disabled ? undefined : item.href}
-                  data-value={item.value}
-                  aria-current={item.active ? "page" : undefined}
-                  aria-disabled={item.disabled ? "true" : undefined}
-                  data-active={item.active ? "" : undefined}
-                  onClick={() => setOpen(null)}
-                >{item.label}</a>
-              }
-            >
-              <button
-                type="button"
-                class="ds-navigation-menu__trigger"
-                data-value={item.value}
-                disabled={item.disabled}
-                aria-expanded={open() === item.value ? "true" : "false"}
-                aria-controls={`${uid}-${item.value}`}
-                data-state={open() === item.value ? "open" : "closed"}
-                onClick={() => setOpen(open() === item.value ? null : item.value)}
+        <For each={props.items}>{(item) => {
+          const isOpen = () => open() === item.value;
+          return (
+            <li class="ds-navigation-menu__item">
+              <Show
+                when={item.content !== undefined}
+                fallback={
+                  <a
+                    class="ds-navigation-menu__link"
+                    href={item.disabled ? undefined : item.href}
+                    data-value={item.value}
+                    aria-current={item.active ? "page" : undefined}
+                    aria-disabled={item.disabled ? "true" : undefined}
+                    data-active={item.active ? "" : undefined}
+                    onClick={() => setOpen(null)}
+                  >{item.label}</a>
+                }
               >
-                {item.label}
-                <svg class="ds-navigation-menu__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
-              </button>
-              <div
-                id={`${uid}-${item.value}`}
-                class="ds-navigation-menu__panel"
-                hidden={open() !== item.value}
-                data-state={open() === item.value ? "open" : "closed"}
-              >{item.content}</div>
-            </Show>
-          </li>
-        )}</For>
+                <button
+                  type="button"
+                  class="ds-navigation-menu__trigger"
+                  data-value={item.value}
+                  disabled={item.disabled}
+                  aria-expanded={isOpen() ? "true" : "false"}
+                  aria-controls={`${uid}-${item.value}`}
+                  data-state={isOpen() ? "open" : "closed"}
+                  onClick={() => setOpen(isOpen() ? null : item.value)}
+                >
+                  {item.label}
+                  <Icon name="chevron-down" size="sm" class="ds-navigation-menu__chevron" />
+                </button>
+                <div
+                  id={`${uid}-${item.value}`}
+                  class="ds-navigation-menu__panel"
+                  hidden={!isOpen()}
+                  data-state={isOpen() ? "open" : "closed"}
+                >{item.content}</div>
+              </Show>
+            </li>
+          );
+        }}</For>
       </ul>
     </nav>
   );

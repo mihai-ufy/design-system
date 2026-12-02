@@ -2,6 +2,7 @@ import "./Combobox.css";
 import { createSignal, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
+import { Icon } from "../icons";
 
 export interface ComboboxOption {
   value: string;
@@ -69,13 +70,13 @@ export function ComboboxBase(props: ComboboxBaseProps) {
     <div class={["ds-field ds-combobox", props.class]} style={props.style}>
       <label class="ds-field__label" for={id}>{props.label}</label>
       <div class="ds-combobox__anchor">
-        <div class={`ds-combobox__control${props.error ? " ds-combobox__control--invalid" : ""}${props.disabled ? " ds-combobox__control--disabled" : ""}`}>
+        <div class={["ds-combobox__control", props.error && "ds-combobox__control--invalid", props.disabled && "ds-combobox__control--disabled"]}>
           <Show when={props.multiple}>
             <For each={props.selected}>{(v) => (
               <span class="ds-combobox__chip">
                 {labelOf(v)}
                 <button type="button" class="ds-combobox__chip-remove" tabindex="-1" disabled={props.disabled}
-                  aria-label={`Remove ${labelOf(v)}`} onClick={() => props.onSelect(v)}>×</button>
+                  aria-label={`Remove ${labelOf(v)}`} onClick={() => props.onSelect(v)}><Icon name="x" size={12} /></button>
               </span>
             )}</For>
           </Show>
@@ -118,7 +119,7 @@ export function ComboboxBase(props: ComboboxBaseProps) {
                 onClick={() => pick(o)}
               >
                 {o.label}
-                <Show when={props.selected.includes(o.value)}><span class="ds-combobox__check" aria-hidden="true">✓</span></Show>
+                <Show when={props.selected.includes(o.value)}><Icon name="check" size="sm" class="ds-combobox__check" /></Show>
               </li>
             )}</For>
           </ul>

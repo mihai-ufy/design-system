@@ -1,5 +1,6 @@
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Collapse } from "../Collapse";
 import { Badge } from "../Badge";
 import { Button } from "../Button";
@@ -25,13 +26,6 @@ export interface QueueProps {
   class?: string;
 }
 
-function Check() {
-  return (
-    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
-  );
-}
-
 export function QueueItem(props: { item: QueueItemData; onToggle?: QueueProps["onToggle"]; onRemove?: QueueProps["onRemove"] }) {
   return (
     <li class="ds-queue__item" data-completed={props.item.completed ? "" : undefined}>
@@ -43,7 +37,7 @@ export function QueueItem(props: { item: QueueItemData; onToggle?: QueueProps["o
         class="ds-queue__indicator"
         onClick={() => props.onToggle?.(props.item.id, !props.item.completed)}
       >
-        <Show when={props.item.completed}><Check /></Show>
+        <Show when={props.item.completed}><Icon name="check" size="xs" class="ds-queue__check-icon" /></Show>
       </button>
       <div class="ds-queue__main">
         <span class="ds-queue__title">{props.item.title}</span>
@@ -59,8 +53,7 @@ export function QueueItem(props: { item: QueueItemData; onToggle?: QueueProps["o
       <Show when={props.onRemove}>
         <Button size="sm" variant="ghost" shape="circle" aria-label={`Remove ${props.item.title}`}
           onClick={() => props.onRemove?.(props.item.id)}>
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"
-            stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+          <Icon name="x" size="xs" />
         </Button>
       </Show>
     </li>
@@ -88,7 +81,7 @@ export function Queue(props: QueueProps) {
   const pending = () => props.items.filter((i) => !i.completed);
   const done = () => props.items.filter((i) => i.completed);
   return (
-    <div class={`ds-queue ${props.class ?? ""}`}>
+    <div class={["ds-queue", props.class]}>
       <Show when={props.items.length} fallback={<p class="ds-queue__none">{props.empty ?? "Queue is empty."}</p>}>
         <QueueSection label={props.pendingLabel ?? "Queued"} tone="info" items={pending()} onToggle={props.onToggle} onRemove={props.onRemove} />
         <QueueSection label={props.completedLabel ?? "Completed"} tone="success" items={done()} onToggle={props.onToggle} onRemove={props.onRemove} />

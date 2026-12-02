@@ -2,9 +2,9 @@ import { DropdownMenu } from "@kobalte/core/dropdown-menu";
 import { For, Show } from "solid-js";
 import { useControllable } from "../useControllable";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Badge } from "../Badge";
 import { RtlLocale, useOverlayDir } from "../overlayDir";
-import { ChevronDownIcon } from "./icons";
 import "./ModelSelector.css";
 
 export interface ModelOption {
@@ -50,14 +50,6 @@ const EFFORT_HINT: Record<ReasoningEffort, string> = {
 };
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-const Chevron = () => <ChevronDownIcon class="ds-model-selector__chevron" size={14} />;
-function Check() {
-  return (
-    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
-  );
-}
-
 /** Groups models by provider, preserving first-seen order. */
 function groupByProvider(models: ModelOption[]) {
   const map = new Map<string, ModelOption[]>();
@@ -75,7 +67,7 @@ export function ModelSelector(props: ModelSelectorProps) {
       <DropdownMenu.Trigger class="ds-model-selector__trigger" disabled={props.disabled} aria-label={props["aria-label"] ?? "Select model"}>
         <span class="ds-model-selector__provider-dot" aria-hidden="true">{current()?.provider[0]}</span>
         <span class="ds-model-selector__name">{current()?.name ?? "Select model"}</span>
-        <Chevron />
+        <Icon name="chevron-down" size="xs" class="ds-model-selector__chevron" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content class="ds-model-selector__content" dir={dir()}>
@@ -93,7 +85,7 @@ export function ModelSelector(props: ModelSelectorProps) {
                       <Show when={m.description}><span class="ds-model-selector__desc">{m.description}</span></Show>
                     </span>
                     <Show when={m.context}><span class="ds-model-selector__meta">{m.context}</span></Show>
-                    <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Check /></DropdownMenu.ItemIndicator>
+                    <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Icon name="check" size="xs" /></DropdownMenu.ItemIndicator>
                   </DropdownMenu.RadioItem>
                 )}</For>
               </DropdownMenu.Group>
@@ -117,7 +109,7 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
         aria-label={props["aria-label"] ?? "Reasoning effort"}>
         <span class="ds-model-selector__label">Effort</span>
         <span class="ds-model-selector__name">{cap(value()!)}</span>
-        <Chevron />
+        <Icon name="chevron-down" size="xs" class="ds-model-selector__chevron" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content class="ds-model-selector__content ds-model-selector__content--narrow" dir={dir()}>
@@ -128,7 +120,7 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
                   <span class="ds-model-selector__title">{cap(e)}</span>
                   <span class="ds-model-selector__desc">{EFFORT_HINT[e]}</span>
                 </span>
-                <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Check /></DropdownMenu.ItemIndicator>
+                <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Icon name="check" size="xs" /></DropdownMenu.ItemIndicator>
               </DropdownMenu.RadioItem>
             )}</For>
           </DropdownMenu.RadioGroup>

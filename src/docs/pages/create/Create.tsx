@@ -1,18 +1,46 @@
-import { For, createSignal, onCleanup, untrack } from "solid-js";
-import { Button, Slider, Select, Toaster } from "../../../index";
+import { For, Show, createSignal, onCleanup, untrack } from "solid-js";
+import {
+  Button, Card, CodeBlock, Icon, IconProvider, ICON_LIBRARIES, DEFAULT_ICON_LIBRARY, Slider, Select, Text, Toaster, Toggle, ToggleGroup,
+  type IconName, type IconSet,
+} from "../../../index";
+import { createCopy } from "../../../components/createCopy";
+import { iconLibrary, iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import {
   ACCENTS, BASES, FONTS, PRESETS, DEFAULT_THEME, applyTheme, randomTheme, loadTheme, saveTheme, themeToCss, resetTheme,
   type ThemeConfig,
 } from "../../../theme/theme";
-import { createCopy } from "../../../components/Snippet";
 import { EXAMPLES } from "./Examples";
 import "./Create.css";
 
 const shuffled = () => EXAMPLES.map((_, i) => i).sort(() => Math.random() - 0.5);
 
+/** Glyphs shown on each icon-library card: a mix of outline, detail and fill-prone shapes so the styles read apart. */
+const ICON_PREVIEW: IconName[] = ["search", "house", "bell", "settings", "heart"];
+/** Presets also carry an icon library that suits their mood. */
+const PRESET_ICONS: Record<string, string> = { Default: "lucide", Ocean: "tabler", Forest: "phosphor", Sunset: "hugeicons", Mono: "remix", Editorial: "phosphor" };
+
+/** The code users paste into their app to draw with the chosen library. */
+function iconSetup(id: string): string {
+  if (id === DEFAULT_ICON_LIBRARY) {
+    return `// Lucide is the default icon set: no provider needed.
+import { Icon } from "design-system";
+
+<Icon name="search" />`;
+  }
+  return `import { IconProvider } from "design-system";
+import { ${id} } from "design-system/icons/${id}";
+
+<IconProvider set={${id}}>
+  <App />
+</IconProvider>`;
+}
+
 export default function CreatePage() {
   const [theme, setTheme] = createSignal<ThemeConfig>(loadTheme());
-  const [copied, copy] = createCopy();
+  const [copied, copy] = createCopy<"css" | "icons">();
+  // Each library card previews its glyphs in that library, so load every set (non-Lucide sets are lazy chunks).
+  const [sets, setSets] = createSignal<Record<string, IconSet>>({});
+  for (const lib of ICON_LIBRARIES) lib.load().then((s) => setSets((prev) => ({ ...prev, [lib.id]: s })), () => {});
   const update = (patch: Partial<ThemeConfig>) => {
     const next = { ...theme(), ...patch };
     setTheme(next);
@@ -21,19 +49,21 @@ export default function CreatePage() {
   };
   untrack(() => applyTheme(theme()));
   // Leaving the page restores the stock theme so other docs pages are unaffected.
+  // The icon library is deliberately kept: it is a docs-wide preference (Blocks and the Icons page use it too).
   onCleanup(resetTheme);
 
   const [order, setOrder] = createSignal<number[]>(shuffled());
 
   const css = () => themeToCss(theme());
+  const icons = () => iconSetup(iconLibraryId());
 
   return (
     <div class="create">
       <main class="create-preview" aria-label="Preview">
         <Toaster />
         <header class="create-preview__bar">
-          <span class="create-preview__title">Preview</span>
-          <Button size="sm" variant="secondary" onClick={() => setOrder(shuffled())}>↻ Shuffle</Button>
+          <Text as="span" size="sm" weight="medium">Preview</Text>
+          <Button size="sm" variant="secondary" prefix={<Icon name="shuffle" size="sm" />} onClick={() => setOrder(shuffled())}>Shuffle</Button>
         </header>
         <div class="create-preview__scroll">
           <div class="create-grid">
@@ -41,8 +71,8 @@ export default function CreatePage() {
               const ex = EXAMPLES[i];
               return (
                 <section class="create-frame">
-                  <div class="create-frame__bar">{ex.title}</div>
-                  <div class={`create-frame__card create-frame__card--${ex.padding}`}>{ex.render()}</div>
+                  <Text as="div" size="xs" color="muted" class="create-frame__bar">{ex.title}</Text>
+                  <Card padding={ex.padding} class="create-frame__card">{ex.render()}</Card>
                 </section>
               );
             }}</For>
@@ -52,33 +82,36 @@ export default function CreatePage() {
       <aside class="create-panel" aria-label="Theme customizer">
         <header class="create-panel__head">
           <h1 class="create-panel__title">Create</h1>
-          <p class="create-panel__lead">Pick a look. Every example in the preview updates live.</p>
+          <Text size="sm" color="muted" class="create-panel__lead">Pick a look. Every example in the preview updates live.</Text>
         </header>
         <div class="create-panel__body">
 
         <section class="create-group">
           <h2 class="create-group__title">Presets</h2>
           <div class="create-chips">
-            <For each={PRESETS}>{(p) => <button type="button" class="create-chip" onClick={() => update(p.theme)}>{p.name}</button>}</For>
-            <button type="button" class="create-chip create-chip--random" onClick={() => update(randomTheme())}><span aria-hidden="true">🎲 </span>Random</button>
-          </div>
-        </section>
-
-        <section class="create-group">
-          <h2 class="create-group__title">Base color</h2>
-          <div class="create-chips">
-            <For each={BASES}>{(b) => (
-              <button type="button" class="create-chip" aria-pressed={theme().base === b.name ? "true" : "false"} onClick={() => update({ base: b.name })}>{b.name}</button>
+            <For each={PRESETS}>{(p) => (
+              <Button size="sm" variant="secondary" onClick={() => { update(p.theme); setIconLibrary(PRESET_ICONS[p.name] ?? DEFAULT_ICON_LIBRARY); }}>{p.name}</Button>
             )}</For>
+            <Button size="sm" variant="ghost" prefix={<Icon name="dices" size="sm" />} onClick={() => {
+              update(randomTheme());
+              setIconLibrary(ICON_LIBRARIES[Math.floor(Math.random() * ICON_LIBRARIES.length)].id);
+            }}>Random</Button>
           </div>
         </section>
 
         <section class="create-group">
-          <h2 class="create-group__title">Accent</h2>
-          <div class="create-swatches">
+          <h2 class="create-group__title" id="create-base-title">Base color</h2>
+          <ToggleGroup aria-labelledby="create-base-title" variant="outline" size="sm" value={theme().base}
+            onChange={(v) => typeof v === "string" && update({ base: v })} items={BASES.map((b) => ({ value: b.name, label: b.name }))} />
+        </section>
+
+        <section class="create-group">
+          <h2 class="create-group__title" id="create-accent-title">Accent</h2>
+          <div class="create-swatches" role="group" aria-labelledby="create-accent-title">
             <For each={ACCENTS}>{(a) => (
-              <button type="button" class="create-swatch" title={a.name} aria-label={a.name} aria-pressed={theme().accent === a.value ? "true" : "false"}
-                style={{ background: a.value }} onClick={() => update({ accent: a.value })} />
+              <Toggle size="sm" title={a.name} aria-label={a.name} pressed={theme().accent === a.value} onClick={() => update({ accent: a.value })}>
+                <span class="create-swatch" style={{ background: a.value }} />
+              </Toggle>
             )}</For>
             <label class="create-custom" title="Custom color">
               <input type="color" value={theme().accent} aria-label="Custom accent color" onInput={(e) => update({ accent: e.currentTarget.value })} />
@@ -104,16 +137,45 @@ export default function CreatePage() {
         </section>
 
         <section class="create-group">
+          <h2 class="create-group__title" id="create-icons-title">Icons</h2>
+          {/* Each option shows the library's name and a preview row drawn in that library. */}
+          <ToggleGroup class="create-iconlibs" aria-labelledby="create-icons-title" orientation="vertical" variant="outline" value={iconLibraryId()}
+            onChange={(v) => typeof v === "string" && setIconLibrary(v)}
+            items={ICON_LIBRARIES.map((lib) => ({
+              value: lib.id,
+              label: (
+                <span class="create-iconlib">
+                  <span>{lib.name}</span>
+                  <span class="create-iconlib__preview" aria-hidden="true">
+                    <Show when={sets()[lib.id]} fallback={<For each={ICON_PREVIEW}>{() => <span class="create-iconlib__dot" />}</For>}>
+                      {(set) => <IconProvider set={set()}><For each={ICON_PREVIEW}>{(n) => <Icon name={n} size="sm" />}</For></IconProvider>}
+                    </Show>
+                  </span>
+                </span>
+              ),
+            }))} />
+        </section>
+
+        <section class="create-group">
           <h2 class="create-group__title">Export</h2>
-          <pre class="create-css" tabindex="0" aria-label="Generated CSS"><code>{css()}</code></pre>
-          <p class="create-hint">Paste into a stylesheet loaded after the library CSS.</p>
+          <CodeBlock class="create-code" role="group" aria-label="Generated CSS" filename="theme.css" code={css()} />
+          <Text size="xs" color="muted" class="create-hint">Paste into a stylesheet loaded after the library CSS.</Text>
+          <CodeBlock class="create-code" role="group" aria-label="Icon library setup" filename="App.tsx" code={icons()} />
+          <Text size="xs" color="muted" class="create-hint">
+            {iconLibraryId() === DEFAULT_ICON_LIBRARY
+              ? "Lucide ships with the library; nothing to set up."
+              : `Wrap your app root once; every component then draws ${iconLibrary().name} icons (${iconLibrary().license}).`}
+          </Text>
         </section>
         </div>
 
         <footer class="create-panel__foot">
-          <Button size="sm" onClick={() => copy(css())}>{copied() ? "Copied" : "Copy CSS"}</Button>
-          <Button size="sm" variant="ghost" onClick={() => update(DEFAULT_THEME)}>Reset</Button>
-          <span class="create-sr" role="status" aria-live="polite">{copied() ? "CSS copied to clipboard" : ""}</span>
+          <Button size="sm" onClick={() => copy(css(), "css")}>{copied() === "css" ? "Copied" : "Copy CSS"}</Button>
+          <Show when={iconLibraryId() !== DEFAULT_ICON_LIBRARY}>
+            <Button size="sm" variant="secondary" onClick={() => copy(icons(), "icons")}>{copied() === "icons" ? "Copied" : "Copy icons"}</Button>
+          </Show>
+          <Button size="sm" variant="ghost" class="create-panel__reset" onClick={() => { update(DEFAULT_THEME); setIconLibrary(DEFAULT_ICON_LIBRARY); }}>Reset</Button>
+          <span class="doc-sr" role="status" aria-live="polite">{copied() === "css" ? "CSS copied to clipboard" : copied() === "icons" ? "Icon setup copied to clipboard" : ""}</span>
         </footer>
       </aside>
     </div>

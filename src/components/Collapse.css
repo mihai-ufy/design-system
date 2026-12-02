@@ -21,9 +21,5 @@
 .ds-collapse__content[data-closed] { animation: ds-collapse-up var(--ds-duration-base) var(--ds-ease-exit); }
 .ds-collapse__body { padding: 0 0 var(--ds-collapse-pad); color: var(--ds-text-secondary); font-size: var(--ds-collapse-body-font, var(--ds-text-md)); line-height: var(--ds-leading-relaxed); }
 .ds-collapse-group .ds-collapse__body { padding-inline: var(--ds-collapse-pad); }
-@keyframes ds-collapse-down { from { height: 0; } to { height: var(--kb-collapsible-content-height); } }
-@keyframes ds-collapse-up { from { height: var(--kb-collapsible-content-height); } to { height: 0; } }
-.ds-collapse__content--accordion[data-expanded] { animation-name: ds-collapse-acc-down; }
-.ds-collapse__content--accordion[data-closed] { animation-name: ds-collapse-acc-up; }
-@keyframes ds-collapse-acc-down { from { height: 0; } to { height: var(--kb-accordion-content-height); } }
-@keyframes ds-collapse-acc-up { from { height: var(--kb-accordion-content-height); } to { height: 0; } }
+.ds-collapse__content--accordion[data-expanded] { animation-name: ds-accordion-down; }
+.ds-collapse__content--accordion[data-closed] { animation-name: ds-accordion-up; }

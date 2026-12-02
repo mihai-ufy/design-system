@@ -1,4 +1,4 @@
-import { Badge, Card, Chart, Progress } from "../../../../index";
+import { Badge, Card, Chart, Progress, Text } from "../../../../index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Analytics overview", category: "Dashboard", description: "Traffic line chart, signups bar chart and channel breakdown.", height: 640 };
@@ -31,7 +31,7 @@ export default function Dash03() {
                   <span>{c.name}</span>
                   <span style={{ display: "inline-flex", gap: "var(--ds-space-2)", "align-items": "center" }}>
                     {i === 0 && <Badge tone="success" size="sm">Top</Badge>}
-                    <span style={{ color: "var(--ds-text-muted)" }}>{c.pct}%</span>
+                    <Text as="span" color="muted">{c.pct}%</Text>
                   </span>
                 </div>
                 <Progress value={c.pct} max={50} size="sm" label={c.name} />

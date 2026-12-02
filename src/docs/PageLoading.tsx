@@ -9,7 +9,7 @@ import { NAV, type NavItem } from "./nav";
  */
 export function PageLoading(props: { route: NavItem; wide?: boolean }) {
   const section = () => NAV.find((s) => s.items.includes(props.route))?.title;
-  const status = () => <span class="docs-loading__status" role="status">Loading {props.route.title}…</span>;
+  const status = () => <span class="doc-sr" role="status">Loading {props.route.title}…</span>;
   return (
     <Show
       when={!props.wide}

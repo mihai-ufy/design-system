@@ -1,7 +1,6 @@
 import { Tabs as KTabs } from "@kobalte/core/tabs";
-import { I18nProvider } from "@kobalte/core/i18n";
 import { For } from "solid-js";
-import { useOverlayDir } from "./overlayDir";
+import { RtlLocale } from "./overlayDir";
 import type { JSX } from "@solidjs/web";
 import "./Tabs.css";
 
@@ -26,9 +25,8 @@ export interface TabsProps {
 
 /** Styled wrapper around Kobalte's Tabs. */
 export function Tabs(props: TabsProps) {
-  const dir = useOverlayDir();
   return (
-    <I18nProvider locale={dir() === "rtl" ? "ar" : "en"}>
+    <RtlLocale>
     <KTabs
       class={`ds-tabs ds-tabs--${props.variant ?? "underline"} ds-tabs--${props.size ?? "md"}`}
       value={props.value}
@@ -53,6 +51,6 @@ export function Tabs(props: TabsProps) {
         )}</For>
       </div>
     </KTabs>
-    </I18nProvider>
+    </RtlLocale>
   );
 }

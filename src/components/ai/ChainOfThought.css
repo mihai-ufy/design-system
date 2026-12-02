@@ -7,10 +7,8 @@
 .ds-cot__chevron { flex: none; transition: transform var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-cot__trigger[data-expanded] .ds-cot__chevron { transform: rotate(180deg); }
 .ds-cot__content { overflow: hidden; }
-.ds-cot__content[data-expanded] { animation: ds-cot-down var(--ds-duration-base) var(--ds-ease-enter); }
-.ds-cot__content[data-closed] { animation: ds-cot-up var(--ds-duration-base) var(--ds-ease-exit); }
-@keyframes ds-cot-down { from { height: 0; } to { height: var(--kb-collapsible-content-height); } }
-@keyframes ds-cot-up { from { height: var(--kb-collapsible-content-height); } to { height: 0; } }
+.ds-cot__content[data-expanded] { animation: ds-collapse-down var(--ds-duration-base) var(--ds-ease-enter); }
+.ds-cot__content[data-closed] { animation: ds-collapse-up var(--ds-duration-base) var(--ds-ease-exit); }
 .ds-cot__steps { list-style: none; margin: 0; padding: var(--ds-space-1) var(--ds-space-4) var(--ds-space-4); }
 .ds-cot__step { position: relative; display: flex; gap: var(--ds-space-3); padding-bottom: var(--ds-space-4); }
 .ds-cot__step:last-child { padding-bottom: 0; }
@@ -29,3 +27,4 @@
 /* Reset list-item margins so host prose styles (e.g. `li + li`) don't shift steps or badges. */
 .ds-cot .ds-cot__steps > .ds-cot__step, .ds-cot .ds-cot__results > li { margin: 0; }
 .ds-cot .ds-cot__results { padding: 0; }
+.ds-icon.ds-cot__check { width: 12px; height: 12px; }

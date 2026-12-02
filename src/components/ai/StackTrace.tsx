@@ -1,9 +1,10 @@
 import { createSignal, createMemo, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { Icon } from "../../icons";
 import { Badge } from "../Badge";
 import { Button } from "../Button";
 import { Checkbox } from "../Checkbox";
-import { createCopy } from "../Snippet";
+import { createCopy } from "../createCopy";
 import "./StackTrace.css";
 
 export interface StackFrame {
@@ -73,14 +74,11 @@ export function StackTrace(props: StackTraceProps) {
   const id = `ds-st-${createUniqueId()}`;
 
   return (
-    <div class={`ds-stacktrace ${props.class ?? ""}`} role="group" aria-label="Stack trace">
+    <div class={["ds-stacktrace", props.class]} role="group" aria-label="Stack trace">
       <div class="ds-stacktrace__header">
         <button type="button" class="ds-stacktrace__toggle" aria-expanded={open() ? "true" : "false"} aria-controls={id}
-          onClick={() => setOpen(!open())}>
-          <svg class="ds-stacktrace__chev" viewBox="0 0 16 16" width="16" height="16" fill="none"
-            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 4l4 4-4 4" />
-          </svg>
+          onClick={() => setOpen((o) => !o)}>
+          <Icon name="chevron-right" size="sm" class="ds-stacktrace__chev" />
           <Badge tone="danger" mono size="sm">{parsed().type}</Badge>
           <span class="ds-stacktrace__message">{parsed().message}</span>
         </button>
@@ -98,7 +96,7 @@ export function StackTrace(props: StackTraceProps) {
           </Show>
           <ol class="ds-stacktrace__frames" dir="ltr">
             <For each={visible()}>{(f) => (
-              <li class={f.internal ? "ds-stacktrace__frame ds-stacktrace__frame--internal" : "ds-stacktrace__frame"}>
+              <li class={["ds-stacktrace__frame", f.internal && "ds-stacktrace__frame--internal"]}>
                 <Show when={f.file} fallback={<span class="ds-stacktrace__fn">{f.raw}</span>}>
                   <button type="button" class="ds-stacktrace__frame-btn" disabled={!props.onFrameClick}
                     onClick={() => props.onFrameClick?.(f)}>
