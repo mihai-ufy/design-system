@@ -327,6 +327,11 @@
           "name": "footer",
           "type": "JSX.Element",
           "description": "Footer."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Render the whole card as a link (<a class=\"ds-card\">) with hover and focus styles; target and rel pass through. No links or buttons inside."
         }
       ],
       "example": "<Card title=\"Profile\">...</Card>",
