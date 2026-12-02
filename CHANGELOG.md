@@ -7,6 +7,7 @@ All notable changes to this package are documented here. The format follows [Kee
 ### Added
 
 - Tabs: `class` prop for the root element.
+- Menu: `triggerVariant` and `triggerSize` style the trigger with any Button variant and size, without passing internal `ds-btn` classes through `triggerClass`.
 
 ### Changed
 

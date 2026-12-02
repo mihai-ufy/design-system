@@ -608,6 +608,21 @@
           "name": "placement",
           "type": "string",
           "description": "e.g. bottom-start, top, right-start."
+        },
+        {
+          "name": "triggerVariant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+          "description": "Button variant of the trigger (default secondary)."
+        },
+        {
+          "name": "triggerSize",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Button size of the trigger (default md)."
+        },
+        {
+          "name": "triggerClass",
+          "type": "string",
+          "description": "Replaces the trigger classes entirely; prefer triggerVariant / triggerSize."
         }
       ],
       "import": "Menu"
