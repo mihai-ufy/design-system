@@ -10,7 +10,7 @@ A SolidJS 2.0 design system: CSS-variable design tokens (light and dark), over 1
 npm install @mihai-ufy/design-system solid-js @solidjs/web
 ```
 
-`solid-js` and `@solidjs/web` (Solid **2.0**) are peer dependencies; Solid 1.x is not supported. The library is built and tested with Vite 6 and `vite-plugin-solid`:
+`solid-js` and `@solidjs/web` (Solid **2.0**) are peer dependencies; Solid 1.x is not supported. The library is built and tested with Vite 8 and `vite-plugin-solid`; if you use TypeScript, 5.7 or newer is required:
 
 ```bash
 npm install -D vite vite-plugin-solid@next
