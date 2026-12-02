@@ -30,7 +30,7 @@ export interface RadioProps {
 /** A radiogroup built on native radio inputs: arrow keys, form posting and focus come from the browser. */
 export function Radio(props: RadioProps) {
   const uid = createUniqueId();
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? "", props.onChange);
+  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? "", (v) => props.onChange?.(v));
   const name = () => props.name ?? `ds-radio-${uid}`;
   return (
     <div

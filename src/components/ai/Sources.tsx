@@ -1,6 +1,7 @@
 import { Collapsible } from "@kobalte/core/collapsible";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { ChevronDownIcon } from "./icons";
 import "./Sources.css";
 
 export interface SourceItem {
@@ -31,13 +32,6 @@ export interface SourceProps {
   children?: JSX.Element;
 }
 
-function Chevron() {
-  return (
-    <svg class="ds-sources__chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"
-      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
-  );
-}
-
 function BookIcon() {
   return (
     <svg class="ds-sources__icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"
@@ -63,7 +57,7 @@ export function SourcesTrigger(props: SourcesTriggerProps) {
       <Show when={props.children} fallback={<span>Used {props.count} {props.count === 1 ? "source" : "sources"}</span>}>
         {props.children}
       </Show>
-      <Chevron />
+      <ChevronDownIcon class="ds-sources__chevron" size={14} />
     </Collapsible.Trigger>
   );
 }

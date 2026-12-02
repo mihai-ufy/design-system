@@ -3,7 +3,6 @@
 .ds-collapse--sm { --ds-collapse-pad: var(--ds-space-3); --ds-collapse-font: var(--ds-text-sm); --ds-collapse-body-font: var(--ds-text-sm); }
 .ds-collapse--lg { --ds-collapse-pad: var(--ds-space-5); --ds-collapse-font: var(--ds-text-lg); }
 .ds-collapse-group { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); overflow: hidden; }
-.ds-collapse-group .ds-collapse { border-bottom: 1px solid var(--ds-border); }
 .ds-collapse-group .ds-collapse:last-child { border-bottom: 0; }
 .ds-collapse__header { margin: 0; font: inherit; }
 .ds-collapse__trigger {

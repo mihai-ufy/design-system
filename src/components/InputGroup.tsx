@@ -2,11 +2,10 @@ import "./InputGroup.css";
 import { omit, createContext, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button, type ButtonProps } from "./Button";
+import { callHandler } from "./callHandler";
 
 const GroupContext = createContext<{ disabled: () => boolean; invalid: () => boolean }>();
 const useGroup = () => useContext(GroupContext);
-
-const cx = (base: string, extra?: unknown) => `${base} ${typeof extra === "string" ? extra : ""}`.trim();
 
 export interface InputGroupProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Disables the contained input/textarea/buttons and dims the group. */
@@ -24,7 +23,7 @@ export function InputGroup(props: InputGroupProps) {
         {...rest}
         data-disabled={props.disabled ? "" : undefined}
         data-invalid={props.invalid ? "" : undefined}
-        class={cx("ds-input-group", props.class)}
+        class={["ds-input-group", props.class]}
       >
         {props.children}
       </div>
@@ -40,16 +39,17 @@ export interface InputGroupAddonProps extends JSX.HTMLAttributes<HTMLDivElement>
 export function InputGroupAddon(props: InputGroupAddonProps) {
   const rest = omit(props, "align", "class", "children", "onClick");
   const align = () => props.align ?? "start";
+  // Clicking the addon's empty space focuses the group's input, like clicking inside a text field.
   const onClick: JSX.EventHandler<HTMLDivElement, MouseEvent> = (e) => {
-    if ((e.target as HTMLElement).closest("button, a, input, textarea")) return;
-    e.currentTarget.parentElement?.querySelector<HTMLElement>("input, textarea")?.focus();
+    if (!e.target.closest("button, a, input, textarea")) e.currentTarget.parentElement?.querySelector<HTMLElement>("input, textarea")?.focus();
+    callHandler(props.onClick, e);
   };
   return (
     <div
       {...rest}
       data-align={align()}
-      class={cx(`ds-input-group__addon ds-input-group__addon--${align()}`, props.class)}
-      onClick={(e: any) => { onClick(e); (props.onClick as any)?.(e); }}
+      class={["ds-input-group__addon", `ds-input-group__addon--${align()}`, props.class]}
+      onClick={onClick}
     >
       {props.children}
     </div>
@@ -65,8 +65,8 @@ export function InputGroupInput(props: InputGroupInputProps) {
     <input
       {...rest}
       disabled={props.disabled || g?.disabled()}
-      aria-invalid={g?.invalid() ? "true" : (props["aria-invalid"] as any)}
-      class={cx("ds-input-group__control", props.class)}
+      aria-invalid={g?.invalid() ? "true" : props["aria-invalid"]}
+      class={["ds-input-group__control", props.class]}
     />
   );
 }
@@ -80,8 +80,8 @@ export function InputGroupTextarea(props: InputGroupTextareaProps) {
     <textarea
       {...rest}
       disabled={props.disabled || g?.disabled()}
-      aria-invalid={g?.invalid() ? "true" : (props["aria-invalid"] as any)}
-      class={cx("ds-input-group__control ds-input-group__textarea", props.class)}
+      aria-invalid={g?.invalid() ? "true" : props["aria-invalid"]}
+      class={["ds-input-group__control", "ds-input-group__textarea", props.class]}
     />
   );
 }
@@ -90,7 +90,7 @@ export interface InputGroupTextProps extends JSX.HTMLAttributes<HTMLSpanElement>
 
 export function InputGroupText(props: InputGroupTextProps) {
   const rest = omit(props, "class");
-  return <span {...rest} class={cx("ds-input-group__text", props.class)} />;
+  return <span {...rest} class={["ds-input-group__text", props.class]} />;
 }
 
 export type InputGroupButtonProps = ButtonProps;
@@ -104,7 +104,7 @@ export function InputGroupButton(props: InputGroupButtonProps) {
       variant={props.variant ?? "ghost"}
       size={props.size ?? "sm"}
       disabled={props.disabled || g?.disabled()}
-      class={cx("ds-input-group__button", props.class)}
+      class={["ds-input-group__button", props.class]}
     />
   );
 }

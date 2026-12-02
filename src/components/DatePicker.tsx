@@ -4,6 +4,7 @@ import { createSignal, createUniqueId, omit, onCleanup, onSettled, Show } from "
 import type { JSX } from "@solidjs/web";
 import { Calendar } from "./Calendar";
 import { RtlLocale, useOverlayDir } from "./overlayDir";
+import { useControllable } from "./useControllable";
 
 export interface DatePickerProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "value" | "children" | "name"> {
   /** Selected date (controlled). Use null for "no date". */
@@ -63,11 +64,9 @@ const CalendarIcon = () => (
 
 export function DatePicker(props: DatePickerProps) {
   const rest = omit(props, "value", "defaultValue", "onChange", "placeholder", "disabled", "min", "max", "locale", "weekStart", "formatOptions", "clearable", "native", "name", "class", "id", "aria-labelledby");
-  const [inner, setInner] = createSignal<Date | null>(props.defaultValue ?? null);
+  // null is a valid controlled value ("no date"); useControllable only falls back to internal state on undefined.
+  const [value, setValue] = useControllable<Date | null>(() => props.value, props.defaultValue ?? null, (v) => props.onChange?.(v));
   const [open, setOpen] = createSignal(false);
-  // null is a valid controlled value ("no date"), so test for undefined rather than using ??.
-  const value = () => (props.value !== undefined ? props.value : inner());
-  const setValue = (d: Date | null) => { setInner(d); props.onChange?.(d); };
   const text = () => value() ? value()!.toLocaleDateString(props.locale, props.formatOptions ?? { dateStyle: "long" }) : (props.placeholder ?? "Pick a date");
   const select = (d: Date) => { setValue(d); setOpen(false); };
   const dir = useOverlayDir();
@@ -83,7 +82,7 @@ export function DatePicker(props: DatePickerProps) {
   // the selected date from screen readers. Name the trigger "<label> <date>" instead by referencing itself and
   // the text (the APG pattern). Without a label the content already is the name, so leave it alone.
   const [hasLabelEl, setHasLabelEl] = createSignal(false);
-  onSettled(() => { setHasLabelEl(!!(control as HTMLButtonElement | undefined)?.labels?.length); });
+  onSettled(() => { setHasLabelEl(!!control?.labels?.length); });
   const labelledBy = () => {
     if (props["aria-labelledby"]) return `${props["aria-labelledby"]} ${textId}`;
     return props["aria-label"] || hasLabelEl() ? `${id()} ${textId}` : undefined;

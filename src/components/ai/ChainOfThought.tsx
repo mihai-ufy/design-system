@@ -1,9 +1,10 @@
 import { Collapsible } from "@kobalte/core/collapsible";
-import { Show, For } from "solid-js";
+import { For, Match, Show, Switch } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import { StatusDot } from "../StatusDot";
+import { ChevronDownIcon } from "./icons";
 import "./ChainOfThought.css";
 
 export type ChainOfThoughtStatus = "complete" | "active" | "pending";
@@ -33,10 +34,7 @@ export function ChainOfThought(props: ChainOfThoughtProps) {
           <path d="M8 2a3 3 0 0 0-3 3 2.5 2.5 0 0 0-1.5 4.3A2.5 2.5 0 0 0 6 13.5a2 2 0 0 0 2 0 2.5 2.5 0 0 0 2.5-4.2A2.5 2.5 0 0 0 11 5a3 3 0 0 0-3-3zM8 2v11.5" />
         </svg>
         <span class="ds-cot__title">{props.title ?? "Chain of Thought"}</span>
-        <svg class="ds-cot__chevron" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor"
-          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 6l4 4 4-4" />
-        </svg>
+        <ChevronDownIcon class="ds-cot__chevron" />
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-cot__content">
         <ol class="ds-cot__steps">{props.children}</ol>
@@ -62,12 +60,13 @@ export function ChainOfThoughtStep(props: ChainOfThoughtStepProps) {
     <li class={["ds-cot__step", `ds-cot__step--${status()}`]} aria-current={status() === "active" ? "step" : undefined}>
       <span class="ds-cot__marker" aria-hidden="true">
         <Show when={props.icon} fallback={
-          <Show when={status() === "active"} fallback={
-            <Show when={status() === "complete"} fallback={<StatusDot tone="neutral" />}>
+          <Switch fallback={<StatusDot tone="neutral" />}>
+            <Match when={status() === "active"}><Spinner size="sm" color="current" /></Match>
+            <Match when={status() === "complete"}>
               <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
-            </Show>
-          }><Spinner size="sm" color="current" /></Show>
+            </Match>
+          </Switch>
         }>{props.icon}</Show>
       </span>
       <div class="ds-cot__body">

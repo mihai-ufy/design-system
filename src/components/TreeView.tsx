@@ -27,7 +27,8 @@ export function TreeView(props: TreeViewProps) {
     setOpen((s) => { const n = new Set(s); (to ?? !n.has(id)) ? n.add(id) : n.delete(id); return n; });
   let root!: HTMLUListElement;
   const items = () => [...root.querySelectorAll<HTMLElement>('[role="treeitem"]')].filter((el) => el.offsetParent !== null);
-  const focusAt = (el?: HTMLElement) => el?.focus();
+  const focusAt = (el?: HTMLElement | null) => el?.focus();
+  const activate = (n: TreeNode) => { setSel(n.id); props.onSelect?.(n.id); if (n.children?.length) toggle(n.id); };
 
   const onKey = (e: KeyboardEvent, n: TreeNode) => {
     const el = e.currentTarget as HTMLElement;
@@ -39,9 +40,9 @@ export function TreeView(props: TreeViewProps) {
     else if (e.key === "ArrowUp") focusAt(list[i - 1]);
     else if (e.key === "Home") focusAt(list[0]);
     else if (e.key === "End") focusAt(list[list.length - 1]);
-    else if (e.key === fwd && has) open().has(n.id) ? focusAt(el.querySelector<HTMLElement>('[role="treeitem"]') ?? undefined) : toggle(n.id, true);
-    else if (e.key === back) open().has(n.id) && has ? toggle(n.id, false) : focusAt(el.parentElement?.closest<HTMLElement>('[role="treeitem"]') ?? undefined);
-    else if (e.key === "Enter" || e.key === " ") { setSel(n.id); props.onSelect?.(n.id); if (has) toggle(n.id); }
+    else if (e.key === fwd && has) open().has(n.id) ? focusAt(el.querySelector<HTMLElement>('[role="treeitem"]')) : toggle(n.id, true);
+    else if (e.key === back) open().has(n.id) && has ? toggle(n.id, false) : focusAt(el.parentElement?.closest<HTMLElement>('[role="treeitem"]'));
+    else if (e.key === "Enter" || e.key === " ") activate(n);
     else return;
     e.preventDefault(); e.stopPropagation();
   };
@@ -62,7 +63,7 @@ export function TreeView(props: TreeViewProps) {
           aria-selected={current() === n.id ? "true" : "false"}
           onKeyDown={(e) => onKey(e, n)}
         >
-          <div class="ds-tree__row" onClick={() => { setSel(n.id); props.onSelect?.(n.id); if (n.children?.length) toggle(n.id); }}>
+          <div class="ds-tree__row" onClick={() => activate(n)}>
             <span class="ds-tree__chevron" aria-hidden="true" data-open={open().has(n.id) ? "" : undefined} data-leaf={n.children?.length ? undefined : ""}><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l4 4-4 4" /></svg></span>
             {n.label}
           </div>

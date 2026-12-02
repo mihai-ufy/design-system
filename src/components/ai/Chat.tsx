@@ -28,19 +28,18 @@ export function Chat(props: ChatProps) {
   const [atBottom, setAtBottom] = createSignal(true);
   let stick = true;
 
-  const distance = () => viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
+  const nearBottom = () => viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight <= (props.threshold ?? 32);
   const scrollToBottom = (smooth = false) => {
     viewport.scrollTo({ top: viewport.scrollHeight, behavior: smooth ? "smooth" : "auto" });
   };
   const onScroll = () => {
-    const near = distance() <= (props.threshold ?? 32);
-    stick = near;
-    setAtBottom(near);
+    stick = nearBottom();
+    setAtBottom(stick);
   };
 
   onSettled(() => {
     scrollToBottom();
-    const ro = new ResizeObserver(() => { if (stick) scrollToBottom(); else setAtBottom(distance() <= (props.threshold ?? 32)); });
+    const ro = new ResizeObserver(() => { if (stick) scrollToBottom(); else setAtBottom(nearBottom()); });
     ro.observe(content);
     return () => ro.disconnect();
   });

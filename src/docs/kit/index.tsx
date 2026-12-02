@@ -20,6 +20,8 @@ import "./kit.css";
  */
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+/** Drops leading blank lines and trailing whitespace from a template-literal snippet. */
+const trimCode = (s: string) => s.replace(/^\n+|\s+$/g, "");
 
 export interface SectionProps {
   /** Heading text; also the anchor id unless `id` is given. */
@@ -77,7 +79,7 @@ function CopyButton(props: { code: string }) {
 
 /** Standalone highlighted code block with a copy button (imports, setup, CSS, shell commands). */
 export function Code(props: CodeProps) {
-  const code = () => props.code.replace(/^\n+|\s+$/g, "");
+  const code = () => trimCode(props.code);
   return (
     <div class={["doc-code", props.class]}>
       <Show when={props.title}><div class="doc-code__title">{props.title}</div></Show>
@@ -110,7 +112,7 @@ export interface ExampleProps {
 export function Example(props: ExampleProps) {
   const [open, setOpen] = createSignal(false);
   const id = createUniqueId();
-  const code = () => (props.code ?? "").replace(/^\n+|\s+$/g, "");
+  const code = () => trimCode(props.code ?? "");
   // Short snippets are shown whole; longer ones fold to a few lines behind "View code".
   const foldable = () => code().split("\n").length > 4;
   const expanded = () => open() || !foldable();

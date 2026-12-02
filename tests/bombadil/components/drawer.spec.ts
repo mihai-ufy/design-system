@@ -1,4 +1,4 @@
-import { always, extract } from "@antithesishq/bombadil";
+import { always, eventually, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
 import { pageProperties } from "../shared.ts";
 export * from "@antithesishq/bombadil/browser/defaults";
@@ -15,4 +15,6 @@ const drawers = extract((s: State) => [...s.document.querySelectorAll(".ds-drawe
   };
 }));
 export const open_drawer_is_labelled_dialog = always(() => drawers.current.every((d) => d.role === "dialog" && d.labelled && d.side && d.close));
-export const open_drawer_traps_focus = always(() => drawers.current.every((d) => d.focusInside));
+// Kobalte moves focus in after the first paint and back to the trigger while the content is still animating out,
+// so allow focus a moment to settle; a dialog that never gets (or loses) focus still fails after 1s.
+export const open_drawer_traps_focus = always(eventually(() => drawers.current.every((d) => d.focusInside)).within(1, "seconds"));

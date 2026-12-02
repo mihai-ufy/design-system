@@ -60,18 +60,22 @@ export function Toaster(props: { class?: string }) {
   );
 }
 
+const toOptions = (o: ToastProps | string): ToastProps => (typeof o === "string" ? { title: o } : o);
+
 function show(options: ToastProps | string): number {
-  const p: ToastProps = typeof options === "string" ? { title: options } : options;
+  const p = toOptions(options);
   return toaster.show((t) => <ToastView toastId={t.toastId} {...p} />);
 }
+
+const showAs = (type: ToastType) => (o: ToastProps | string) => show({ ...toOptions(o), type });
 
 /** Imperative helper: `toast.show("Saved")`, `toast.success(...)`, `toast.dismiss(id)`. */
 export const toast = {
   show,
-  success: (o: ToastProps | string) => show({ ...(typeof o === "string" ? { title: o } : o), type: "success" }),
-  error: (o: ToastProps | string) => show({ ...(typeof o === "string" ? { title: o } : o), type: "error" }),
-  info: (o: ToastProps | string) => show({ ...(typeof o === "string" ? { title: o } : o), type: "info" }),
-  warning: (o: ToastProps | string) => show({ ...(typeof o === "string" ? { title: o } : o), type: "warning" }),
+  success: showAs("success"),
+  error: showAs("error"),
+  info: showAs("info"),
+  warning: showAs("warning"),
   dismiss: (id: number) => toaster.dismiss(id),
   clear: () => toaster.clear(),
 };

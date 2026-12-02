@@ -24,7 +24,7 @@ export function Slider(props: SliderProps) {
   const id = () => props.id ?? generated;
   const min = () => props.min ?? 0;
   const max = () => props.max ?? 100;
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? min(), props.onChange);
+  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? min(), (v) => props.onChange?.(v));
   const text = () => props.format?.(value()) ?? String(value());
   const pct = () => (max() > min() ? `${((value() - min()) / (max() - min())) * 100}%` : "0%");
   return (

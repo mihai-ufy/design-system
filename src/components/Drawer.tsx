@@ -47,7 +47,7 @@ export function Drawer(props: DrawerProps) {
       {props.trigger && <Dialog.Trigger as="span" class="ds-modal__trigger">{props.trigger}</Dialog.Trigger>}
       <Dialog.Portal>
         <Dialog.Overlay class="ds-modal__overlay" />
-        <Dialog.Content class={`ds-drawer ds-drawer--${side()}`} dir={dir()} onOpenAutoFocus={focusFirst}>
+        <Dialog.Content role="dialog" class={`ds-drawer ds-drawer--${side()}`} dir={dir()} onOpenAutoFocus={focusFirst}>
           <div class="ds-drawer__header">
             <Dialog.Title class="ds-drawer__title">{props.title}</Dialog.Title>
             {props.description && <Dialog.Description class="ds-drawer__description">{props.description}</Dialog.Description>}

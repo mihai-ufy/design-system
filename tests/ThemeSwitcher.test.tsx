@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { mount, settle } from "./helpers";
-import { ThemeSwitcher, ThemeToggle } from "../src/components/ThemeSwitcher";
+import { ThemeSwitcher } from "../src/components/ThemeSwitcher";
+import { ThemeToggle } from "../src/components/ThemeToggle";
 
 const radios = (c: HTMLElement) => [...c.querySelectorAll('[role="radio"]')] as HTMLElement[];
 const checked = (c: HTMLElement) => radios(c).filter((r) => r.getAttribute("aria-checked") === "true").map((r) => r.dataset.value);

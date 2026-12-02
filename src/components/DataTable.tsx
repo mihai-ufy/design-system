@@ -5,6 +5,7 @@ import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } fro
 import { Pagination } from "./Pagination";
 import { TablePagination } from "./TablePagination";
 import { TextField } from "./TextField";
+import { useControllable } from "./useControllable";
 
 export interface DataTableColumn<T> {
   /** Unique column id; also the default key into the row. */
@@ -53,14 +54,12 @@ export interface DataTableProps<T> extends Omit<JSX.HTMLAttributes<HTMLDivElemen
 export function DataTable<T extends Record<string, any>>(props: DataTableProps<T>) {
   const rest = omit(props, "columns", "data", "getRowId", "selectable", "selected", "defaultSelected", "onSelectionChange",
     "filterable", "filterPlaceholder", "filterColumn", "pageSize", "pageSizeOptions", "onPageSizeChange", "sort", "defaultSort", "onSortChange", "aria-label", "emptyMessage", "class");
-  const [innerSel, setInnerSel] = createSignal<string[]>(props.defaultSelected ?? []);
-  const [innerSort, setInnerSort] = createSignal<DataTableSort>(props.defaultSort ?? null);
+  const [selected, setSelected] = useControllable(() => props.selected, props.defaultSelected ?? [], (v) => props.onSelectionChange?.(v));
+  const [sort, setSort] = useControllable<DataTableSort>(() => props.sort, props.defaultSort ?? null, (v) => props.onSortChange?.(v));
   const [filter, setFilter] = createSignal("");
   const [pageRaw, setPage] = createSignal(1);
   const [innerSize, setInnerSize] = createSignal<number | undefined>(undefined);
 
-  const selected = () => props.selected ?? innerSel();
-  const sort = () => (props.sort !== undefined ? props.sort : innerSort());
   const rowId = (r: T, i: number) => (props.getRowId ? props.getRowId(r, i) : String(i));
   const value = (c: DataTableColumn<T>, r: T) => (c.accessor ? c.accessor(r) : r[c.id]);
 
@@ -91,7 +90,6 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
   const visible = () => (pageSize() ? rows().slice((page() - 1) * pageSize()!, page() * pageSize()!) : rows());
   const changePageSize = (n: number) => { setInnerSize(n); props.onPageSizeChange?.(n); };
 
-  const setSelected = (ids: string[]) => { setInnerSel(ids); props.onSelectionChange?.(ids); };
   const toggleRow = (id: string) => setSelected(selected().includes(id) ? selected().filter((x) => x !== id) : [...selected(), id]);
   const pageIds = () => visible().map((r) => r.id);
   const allSelected = () => pageIds().length > 0 && pageIds().every((id) => selected().includes(id));
@@ -106,8 +104,7 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
   const toggleSort = (id: string) => {
     const s = sort();
     const next: DataTableSort = !s || s.id !== id ? { id, direction: "asc" } : s.direction === "asc" ? { id, direction: "desc" } : null;
-    setInnerSort(next);
-    props.onSortChange?.(next);
+    setSort(next);
   };
   const ariaSort = (c: DataTableColumn<T>) => {
     const s = sort();

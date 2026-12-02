@@ -41,6 +41,7 @@ export function InlineCitationCard(props: InlineCitationCardProps) {
   const count = () => props.sources.length;
   const current = () => props.sources[index()];
   const step = (d: number) => setIndex((i) => (i + d + count()) % count());
+  const host = () => hostname(props.sources[0]?.url ?? "");
   return (
     <HoverCard openDelay={props.openDelay ?? 150} closeDelay={150} placement="top" gutter={6}>
       <HoverCard.Trigger
@@ -49,10 +50,10 @@ export function InlineCitationCard(props: InlineCitationCardProps) {
         href={props.sources[0]?.url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Source: ${hostname(props.sources[0]?.url ?? "")}${count() > 1 ? ` and ${count() - 1} more` : ""}`}
+        aria-label={`Source: ${host()}${count() > 1 ? ` and ${count() - 1} more` : ""}`}
       >
         <Badge tone="neutral" size="sm" mono>
-          {hostname(props.sources[0]?.url ?? "")}{count() > 1 ? ` +${count() - 1}` : ""}
+          {host()}{count() > 1 ? ` +${count() - 1}` : ""}
         </Badge>
       </HoverCard.Trigger>
       <HoverCard.Portal>

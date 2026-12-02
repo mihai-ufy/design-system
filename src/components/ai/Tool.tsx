@@ -1,9 +1,10 @@
 import { Collapsible } from "@kobalte/core/collapsible";
-import { Show, createMemo } from "solid-js";
+import { Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import { CodeBlock } from "../CodeBlock";
+import { ChevronDownIcon } from "./icons";
 import "./Tool.css";
 
 export type ToolState =
@@ -54,7 +55,7 @@ export interface ToolHeaderProps {
 }
 
 export function ToolStatus(props: { state: ToolState }) {
-  const meta = createMemo(() => STATE_META[props.state]);
+  const meta = () => STATE_META[props.state];
   return (
     <Badge tone={meta().tone} size="sm" class="ds-tool__status" data-state={props.state}>
       <Show when={props.state === "input-available"}><Spinner size="sm" color="current" label="Running" /></Show>
@@ -73,10 +74,7 @@ export function ToolHeader(props: ToolHeaderProps) {
       <span class="ds-tool__name">{props.name}</span>
       <ToolStatus state={props.state} />
       <Show when={props.duration}><span class="ds-tool__duration">{props.duration}</span></Show>
-      <svg class="ds-tool__chevron" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor"
-        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 6l4 4 4-4" />
-      </svg>
+      <ChevronDownIcon class="ds-tool__chevron" />
     </Collapsible.Trigger>
   );
 }

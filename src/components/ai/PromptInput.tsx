@@ -37,6 +37,10 @@ export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElemen
 
 let uid = 0;
 
+const STATUS_TEXT: Record<PromptInputStatus, string> = {
+  ready: "", submitted: "Sending", streaming: "Responding", error: "Something went wrong",
+};
+
 function formatSize(n: number) {
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
@@ -73,6 +77,7 @@ export function PromptInput(props: PromptInputProps) {
   let fileInput: HTMLInputElement | undefined;
 
   const status = () => props.status ?? "ready";
+  const maxFiles = () => props.maxFiles ?? 5;
   const busy = () => status() === "submitted" || status() === "streaming";
   const canSend = () => !props.disabled && (text().trim().length > 0 || files().length > 0);
 
@@ -84,9 +89,8 @@ export function PromptInput(props: PromptInputProps) {
 
   const addFiles = (list: FileList | File[] | null | undefined) => {
     if (!list || props.disabled) return;
-    const max = props.maxFiles ?? 5;
     const incoming = Array.from(list).map((f) => ({ id: `pi-${++uid}`, name: f.name, size: f.size, type: f.type, file: f }));
-    setFiles((cur) => [...cur, ...incoming].slice(0, max));
+    setFiles((cur) => [...cur, ...incoming].slice(0, maxFiles()));
   };
 
   const submit = () => {
@@ -143,7 +147,7 @@ export function PromptInput(props: PromptInputProps) {
         <div class="ds-pi__tools">
           <input ref={(el) => (fileInput = el)} type="file" multiple hidden accept={props.accept} tabindex={-1}
             onChange={(e) => { addFiles(e.currentTarget.files); e.currentTarget.value = ""; }} />
-          <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={props.disabled || files().length >= (props.maxFiles ?? 5)}
+          <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={props.disabled || files().length >= maxFiles()}
             onClick={() => fileInput?.click()}><PaperclipIcon /></Button>
           {props.tools}
         </div>
@@ -160,7 +164,7 @@ export function PromptInput(props: PromptInputProps) {
         </Button>
       </div>
       <span class="ds-pi__status" role="status" aria-live="polite">
-        {status() === "submitted" ? "Sending" : status() === "streaming" ? "Responding" : status() === "error" ? "Something went wrong" : ""}
+        {STATUS_TEXT[status()]}
       </span>
     </form>
   );

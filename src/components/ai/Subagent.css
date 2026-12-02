@@ -32,5 +32,4 @@
   .ds-subagent__trigger { flex-wrap: wrap; row-gap: 2px; }
   .ds-subagent__trigger > .ds-subagent__chevron { margin-inline-start: auto; }
   .ds-subagent__meta { order: 1; flex-basis: 100%; margin-inline-start: calc(16px + var(--ds-space-3)); }
-  .ds-subagent__meta:empty { display: none; }
 }

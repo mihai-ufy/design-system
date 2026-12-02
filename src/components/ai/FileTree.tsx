@@ -68,6 +68,8 @@ function countFiles(n: Node): number {
 
 const TONE = { added: "success", modified: "warning", deleted: "danger" } as const;
 const LETTER = { added: "A", modified: "M", deleted: "D" } as const;
+/** Left/right arrows swap meaning in RTL. */
+const MIRRORED_KEY: Record<string, string> = { ArrowLeft: "ArrowRight", ArrowRight: "ArrowLeft" };
 
 function Icon(props: { folder: boolean; open: boolean }) {
   return (
@@ -130,7 +132,7 @@ export function FileTree(props: FileTreeProps): JSX.Element {
     const r = rows();
     const { node, level } = r[i];
     const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
-    const key = rtl && (e.key === "ArrowLeft" || e.key === "ArrowRight") ? (e.key === "ArrowLeft" ? "ArrowRight" : "ArrowLeft") : e.key;
+    const key = (rtl && MIRRORED_KEY[e.key]) || e.key;
     switch (key) {
       case "ArrowDown": focusRow(r[Math.min(i + 1, r.length - 1)].node.path); break;
       case "ArrowUp": focusRow(r[Math.max(i - 1, 0)].node.path); break;
@@ -162,7 +164,7 @@ export function FileTree(props: FileTreeProps): JSX.Element {
             <div
               role="treeitem"
               data-path={n().path}
-              class={`ds-filetree__item${!n().folder && selected() === n().path ? " ds-filetree__item--selected" : ""}`}
+              class={["ds-filetree__item", !n().folder && selected() === n().path && "ds-filetree__item--selected"]}
               style={{ "padding-inline-start": `calc(var(--ds-space-2) + ${row().level - 1} * var(--ds-space-4))` }}
               tabindex={tabbable() === n().path ? 0 : -1}
               aria-level={row().level}
@@ -174,11 +176,11 @@ export function FileTree(props: FileTreeProps): JSX.Element {
               onFocus={() => setFocusPath(n().path)}
               onKeyDown={(e: KeyboardEvent) => onKey(e, i())}
             >
-              <svg class={`ds-filetree__chev${open() ? " ds-filetree__chev--open" : ""}${n().folder ? "" : " ds-filetree__chev--hidden"}`}
+              <svg class={["ds-filetree__chev", open() && "ds-filetree__chev--open", !n().folder && "ds-filetree__chev--hidden"]}
                 viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l4 4-4 4" /></svg>
               <Icon folder={n().folder} open={open()} />
-              <span class={`ds-filetree__name${n().status === "deleted" ? " ds-filetree__name--deleted" : ""}`}>{n().name}</span>
+              <span class={["ds-filetree__name", n().status === "deleted" && "ds-filetree__name--deleted"]}>{n().name}</span>
               <Show when={n().folder}>
                 <span class="ds-filetree__count">{countFiles(n())}</span>
               </Show>

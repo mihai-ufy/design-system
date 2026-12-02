@@ -1,4 +1,4 @@
-import { always, extract } from "@antithesishq/bombadil";
+import { always, eventually, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
 import { pageProperties } from "../shared.ts";
 export * from "@antithesishq/bombadil/browser/defaults";
@@ -14,6 +14,8 @@ const dlg = extract((s: State) => {
   };
 });
 export const modal_labelled = always(() => dlg.current.labelled);
-export const modal_has_focus_inside_when_open = always(() => dlg.current.focusInside);
+// Kobalte moves focus in after the first paint and back to the trigger while the content is still animating out,
+// so allow focus a moment to settle; a dialog that never gets (or loses) focus still fails after 1s.
+export const modal_has_focus_inside_when_open = always(eventually(() => dlg.current.focusInside).within(1, "seconds"));
 export const close_buttons_named = always(() => dlg.current.closeNamed);
 export const at_most_one_modal = always(() => dlg.current.n <= 1);

@@ -65,14 +65,15 @@ export function FontPage(props: { id: FontId }) {
             onChange={(v) => { location.hash = href(fontById(v as FontId).path); }}
             items={FONTS.map((f) => ({ value: f.id, label: <span style={{ "font-family": familyStack(f, f.families[0]) }}>{f.name}</span> }))}
           />
-          <a class="fp__get" href="#install"><Button variant="primary" shape="pill" size="sm" suffix={<span aria-hidden="true">↓</span>}>Get it</Button></a>
+          {/* The hash router would treat "#install" as a page path, so scroll to the section by hand. */}
+          <a class="fp__get" href="#install" onClick={(e) => { e.preventDefault(); document.getElementById("install")?.scrollIntoView(); }}><Button variant="primary" shape="pill" size="sm" suffix={<span aria-hidden="true">↓</span>}>Get it</Button></a>
         </div>
 
         <section class="fp__hero" aria-label={`${font().name} specimen`}>
           <div class="fp__heroBox">
             <div class="fp__heroText" ref={heroText} style={heroStyle()}>{font().name}.<span class="fp__baseline" ref={marker} /></div>
             <Show when={guides()}>
-              <For each={m()}>{(v, i) => (
+              <For each={m()}>{(v) => (
                 <div class="fp__guide" style={{ top: guideTop(v) }}>
                   <span class="fp__guideTag">{v}</span>
                 </div>

@@ -29,7 +29,7 @@ export interface ChoiceboxProps {
 export function Choicebox(props: ChoiceboxProps) {
   const uid = createUniqueId();
   const name = () => props.name ?? `ds-choicebox-${uid}`;
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? [], props.onChange);
+  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? [], (v) => props.onChange?.(v));
   const toggle = (v: string) =>
     setValue(!props.multiple ? [v] : value().includes(v) ? value().filter((x) => x !== v) : [...value(), v]);
   return (

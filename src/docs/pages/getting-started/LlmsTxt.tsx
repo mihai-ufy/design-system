@@ -1,7 +1,7 @@
-import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, Section } from "../../kit";
 import { Button } from "../../../components/Button";
+import { createCopy } from "../../../components/Snippet";
 import { NAV } from "../../nav";
 import { generateLlmsTxt } from "../../llms";
 import registry from "../../../../cli/registry.json";
@@ -10,10 +10,7 @@ import "./LlmsTxt.css";
 const text = generateLlmsTxt(NAV, registry.components);
 
 export default function LlmsTxtPage() {
-  const [copied, setCopied] = createSignal(false);
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
-  };
+  const [copied, copy] = createCopy();
   const download = () => {
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
     const a = document.createElement("a");
@@ -40,7 +37,7 @@ export default function LlmsTxtPage() {
 
       <Section title="Contents">
         <div class="llms__actions">
-          <Button variant="secondary" size="sm" onClick={copy}>{copied() ? "Copied" : "Copy"}</Button>
+          <Button variant="secondary" size="sm" onClick={() => copy(text)}>{copied() ? "Copied" : "Copy"}</Button>
           <Button variant="secondary" size="sm" onClick={download}>Download</Button>
         </div>
         <Code class="llms__code" lang="text" code={text} />

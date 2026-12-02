@@ -3,7 +3,7 @@ const clean = (s: string) => s.replace(/\s+/g, " ");
 
 function inline(node: Node): string {
   if (node.nodeType === Node.TEXT_NODE) return clean(node.textContent ?? "");
-  if (!(node instanceof HTMLElement)) return "";
+  if (!(node instanceof HTMLElement)) return ""; // also drops inline SVG icons (SVGElement)
   if (node.dataset.md === "skip") return "";
   const inner = () => Array.from(node.childNodes).map(inline).join("");
   switch (node.tagName) {
@@ -12,7 +12,7 @@ function inline(node: Node): string {
     case "EM": case "I": { const t = inner().trim(); return t ? `*${t}*` : ""; }
     case "A": { const t = inner().trim(); const h = node.getAttribute("href"); return h && t ? `[${t}](${h})` : t; }
     case "BR": return "\n";
-    case "SCRIPT": case "STYLE": case "SVG": case "svg": return "";
+    case "SCRIPT": case "STYLE": return "";
     default: return inner();
   }
 }
@@ -51,7 +51,7 @@ function blocks(node: Node, out: string[]) {
     }
     const tag = child.tagName;
     if (child.dataset.md === "skip") continue;
-    if (tag === "SCRIPT" || tag === "STYLE" || child.getAttribute("aria-hidden") === "true" && !BLOCK.has(tag)) continue;
+    if (tag === "SCRIPT" || tag === "STYLE" || (child.getAttribute("aria-hidden") === "true" && !BLOCK.has(tag))) continue;
     if (/^H[1-6]$/.test(tag)) out.push(`${"#".repeat(Number(tag[1]))} ${inline(child).trim()}`);
     else if (tag === "P") { const t = inline(child).trim(); if (t) out.push(t); }
     else if (tag === "UL" || tag === "OL") out.push(list(child, 0));

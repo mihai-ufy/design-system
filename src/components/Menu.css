@@ -18,7 +18,7 @@
 .ds-menu__icon { display: inline-flex; color: var(--ds-text-secondary); }
 .ds-menu__item--danger .ds-menu__icon { color: inherit; }
 .ds-menu__label { flex: 1; }
-.ds-menu__shortcut { font: var(--ds-font-mono); font-size: var(--ds-text-xs); color: var(--ds-neutral); }
+.ds-menu__shortcut { font-family: var(--ds-font-mono); font-size: var(--ds-text-xs); color: var(--ds-neutral); }
 .ds-menu__separator { height: 1px; margin: var(--ds-space-1) calc(var(--ds-space-1) * -1); background: var(--ds-border); border: 0; }
 .ds-menu__group-label { padding: var(--ds-space-2) var(--ds-space-3) var(--ds-space-1); font-size: var(--ds-text-overline); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ds-neutral); }
 .ds-menu[data-expanded] { animation: ds-menu-in 120ms ease-out; }

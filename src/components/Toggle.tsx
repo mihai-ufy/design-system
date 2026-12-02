@@ -14,7 +14,7 @@ export interface ToggleProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonEle
 /** A two-state button (bold, mute, pin). Use aria-label when the content is only an icon. */
 export function Toggle(props: ToggleProps) {
   const rest = omit(props, "pressed", "defaultPressed", "variant", "size", "onChange", "onClick", "class");
-  const [pressed, setPressed] = useControllable(() => props.pressed, props.defaultPressed ?? false, props.onChange);
+  const [pressed, setPressed] = useControllable(() => props.pressed, props.defaultPressed ?? false, (v) => props.onChange?.(v));
   return (
     <button
       type="button"

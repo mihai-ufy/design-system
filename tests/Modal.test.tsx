@@ -2,6 +2,8 @@ import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
 import { Modal } from "../src/components/Modal";
+import { Drawer } from "../src/components/Drawer";
+import { AlertDialog } from "../src/components/AlertDialog";
 
 const dlg = () => document.querySelector('[role="dialog"]') as HTMLElement | null;
 
@@ -103,5 +105,18 @@ describe("Modal", () => {
     expect(dlg()).not.toBeNull(); // parent did not update
     setO(false); await settle();
     expect(dlg()).toBeNull();
+  });
+  it("keeps role=dialog next to an AlertDialog (Modal and Drawer)", async () => {
+    // Kobalte's AlertDialog sets role="alertdialog" on the shared Dialog content; it used to leak into other dialogs.
+    const { user } = mount(() => <>
+      <Modal trigger={<button>Modal</button>} title="M" />
+      <Drawer trigger={<button>Drawer</button>} title="D" />
+      <AlertDialog trigger={<button>Alert</button>} title="A" />
+    </>);
+    await user.click(document.querySelector(".ds-modal__trigger button")!); await settle();
+    expect(document.querySelector(".ds-modal")!.getAttribute("role")).toBe("dialog");
+    await user.keyboard("{Escape}"); await settle();
+    await user.click([...document.querySelectorAll("button")].find((b) => b.textContent === "Drawer")!); await settle();
+    expect(document.querySelector(".ds-drawer")!.getAttribute("role")).toBe("dialog");
   });
 });

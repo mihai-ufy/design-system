@@ -6,7 +6,6 @@
 .ds-carousel--vertical .ds-carousel__viewport { flex-direction: column; overflow-x: hidden; overflow-y: auto;
   scroll-snap-type: y mandatory; height: 100%; max-height: inherit; }
 .ds-carousel__item { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
-.ds-carousel--vertical .ds-carousel__item { flex: 0 0 100%; }
 .ds-carousel__btn { position: absolute; display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; padding: 0; border-radius: var(--ds-radius-full); cursor: pointer;
   border: 1px solid var(--ds-border); background: var(--ds-surface); color: var(--ds-text); }

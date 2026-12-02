@@ -24,7 +24,7 @@ export interface InputOtpProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 
 export function InputOtp(props: InputOtpProps) {
   const rest = omit(props, "length", "value", "defaultValue", "onChange", "onComplete", "type", "disabled", "invalid", "name", "label", "class", "children");
   const len = () => props.length ?? 6;
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? "", props.onChange);
+  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? "", (v) => props.onChange?.(v));
   let root!: HTMLDivElement;
   const slotEls = () => Array.from(root.querySelectorAll<HTMLInputElement>(".ds-input-otp__slot"));
   /** Index of the first empty slot (or the last slot when full): where the next character goes. */

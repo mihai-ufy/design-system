@@ -42,5 +42,4 @@
 .ds-trace__arrow { flex: none; opacity: 0; transition: opacity var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-trace__link:hover .ds-trace__arrow, .ds-trace__link:focus-visible .ds-trace__arrow { opacity: 1; }
 .ds-trace__link { width: fit-content; }
-[dir="rtl"] .ds-trace__trigger[data-expanded] .ds-trace__chevron { transform: rotate(90deg); }
 [dir="rtl"] .ds-trace__chevron { transform: scaleX(-1); }

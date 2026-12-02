@@ -12,10 +12,7 @@
 .ds-resizable__handle:hover, .ds-resizable__handle[data-dragging] { background: var(--ds-focus); }
 .ds-resizable__handle:focus-visible { background: var(--ds-focus); box-shadow: var(--ds-ring); }
 .ds-resizable__handle[aria-disabled="true"] { cursor: default; opacity: 0.5; pointer-events: none; }
-.ds-resizable__grip { z-index: 1; width: 12px; height: 16px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm, 4px);
-  background: var(--ds-surface); }
-.ds-resizable--vertical > .ds-resizable__handle > .ds-resizable__grip { width: 16px; height: 12px; }
 /* Grip dots (2x3, or 3x2 when vertical) drawn with a repeating radial gradient. */
-.ds-resizable__grip { box-sizing: border-box; width: 14px; height: 20px; padding: 3px 2px;
+.ds-resizable__grip { z-index: 1; box-sizing: border-box; width: 14px; height: 20px; padding: 3px 2px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm, 4px);
   background: radial-gradient(circle, var(--ds-text-muted) 1px, transparent 1.25px) 0 0 / 4px 4px content-box, var(--ds-surface); }
 .ds-resizable--vertical > .ds-resizable__handle > .ds-resizable__grip { width: 20px; height: 14px; padding: 2px 3px; }

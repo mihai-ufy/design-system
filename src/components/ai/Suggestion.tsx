@@ -16,13 +16,12 @@ export function Suggestions(props: SuggestionsProps) {
     if (typeof user === "function") user(e);
     const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
     if (e.defaultPrevented || !keys.includes(e.key)) return;
-    const items = Array.from((e.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>("button:not(:disabled)"));
+    const items = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"));
     if (!items.length) return;
     const i = items.indexOf(document.activeElement as HTMLButtonElement);
-    let n = i;
-    const rtl = getComputedStyle(e.currentTarget as HTMLElement).direction === "rtl";
-    const fwd = rtl ? "ArrowLeft" : "ArrowRight";
-    if (e.key === fwd) n = (i + 1) % items.length;
+    let n: number;
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    if (e.key === (rtl ? "ArrowLeft" : "ArrowRight")) n = (i + 1) % items.length;
     else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) n = (i - 1 + items.length) % items.length;
     else if (e.key === "Home") n = 0;
     else n = items.length - 1;

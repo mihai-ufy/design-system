@@ -11,7 +11,7 @@ export interface MultiSelectProps extends Omit<ComboboxBaseProps, "selected" | "
 
 /** Searchable multi select: chosen options appear as removable chips; Backspace removes the last one. */
 export function MultiSelect(props: MultiSelectProps) {
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? [], props.onChange);
+  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? [], (v) => props.onChange?.(v));
   return (
     <ComboboxBase
       {...props}

@@ -21,7 +21,7 @@ export function Textarea(props: TextareaProps) {
   const rest = omit(props, "label", "hint", "error", "id", "class", "value", "defaultValue", "resize", "autoResize", "onChange", "onInput");
   const generated = createUniqueId();
   const id = () => props.id ?? generated;
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? "", props.onChange);
+  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? "", (v) => props.onChange?.(v));
   const fit = (el: HTMLTextAreaElement) => {
     if (!props.autoResize) return;
     el.style.height = "auto";

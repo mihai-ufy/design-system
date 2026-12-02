@@ -4,6 +4,7 @@ import type { JSX } from "@solidjs/web";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import { StatusDot } from "../StatusDot";
+import { ChevronDownIcon } from "./icons";
 import "./Subagent.css";
 
 export type SubagentStatus = "pending" | "running" | "completed" | "error";
@@ -46,14 +47,7 @@ const STATUS: Record<SubagentStatus, { label: string; tone: "neutral" | "info" |
   error: { label: "Error", tone: "danger" },
 };
 
-function Chevron() {
-  return (
-    <svg class="ds-subagent__chevron" viewBox="0 0 16 16" width="16" height="16" fill="none"
-      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 6l4 4 4-4" />
-    </svg>
-  );
-}
+const Chevron = () => <ChevronDownIcon class="ds-subagent__chevron" />;
 
 function BotIcon() {
   return (

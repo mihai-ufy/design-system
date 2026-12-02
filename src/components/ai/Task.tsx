@@ -3,6 +3,7 @@ import { omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
+import { ChevronDownIcon } from "./icons";
 import "./Task.css";
 
 export type TaskStatus = "pending" | "running" | "done" | "error";
@@ -59,7 +60,7 @@ export function TaskTrigger(props: TaskTriggerProps) {
       <StatusIcon status={props.status ?? "pending"} />
       <span class="ds-task__title">{props.title}</span>
       <Show when={props.meta}><span class="ds-task__meta">{props.meta}</span></Show>
-      <svg class="ds-task__chevron" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4" /></svg>
+      <ChevronDownIcon class="ds-task__chevron" />
     </Collapsible.Trigger>
   );
 }

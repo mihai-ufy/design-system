@@ -92,11 +92,9 @@ function line(c) {
 function tokens() {
   const css = readFileSync(join(root, "src/tokens/tokens.css"), "utf8");
   const out = [];
-  let scope = "default";
   for (const block of css.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
-    const sel = block[1].trim();
     if (!block[2].includes("--ds-")) continue;
-    scope = sel.includes("dark") ? "dark" : "default";
+    const scope = block[1].includes("dark") ? "dark" : "default";
     for (const m of block[2].matchAll(/(--ds-[\w-]+)\s*:\s*([^;]+);/g)) {
       const name = m[1], group = name.split("-")[3];
       out.push({ name, value: m[2].trim(), scope, group });

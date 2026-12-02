@@ -1,6 +1,7 @@
 import "./Sidebar.css";
 import { createContext, createSignal, onCleanup, omit, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { callHandler } from "./callHandler";
 import { Separator } from "./Separator";
 import { useControllable } from "./useControllable";
 
@@ -43,6 +44,8 @@ export function SidebarProvider(props: SidebarProviderProps) {
     const next = w <= NARROW_PX;
     if (next !== narrow()) { setNarrow(next); setOpen(!next); }
   };
+  let observer: ResizeObserver | undefined;
+  onCleanup(() => observer?.disconnect());
   const onEscape = (e: KeyboardEvent) => { if (e.key === "Escape" && narrow() && open()) setOpen(false); };
   document.addEventListener("keydown", onEscape);
   onCleanup(() => document.removeEventListener("keydown", onEscape));
@@ -61,7 +64,7 @@ export function SidebarProvider(props: SidebarProviderProps) {
   return (
     <SidebarContext value={{ open, setOpen, toggle }}>
       <div {...rest} class={cx("ds-sidebar-provider", props.class)} data-state={open() ? "expanded" : "collapsed"} data-narrow={narrow() ? "" : undefined}
-        ref={(el: HTMLDivElement) => { if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => measure(el)).observe(el); }}>
+        ref={(el: HTMLDivElement) => { if (typeof ResizeObserver !== "undefined") { observer = new ResizeObserver(() => measure(el)); observer.observe(el); } }}>
         {props.children}
         {narrow() && open() && <div class="ds-sidebar-provider__scrim" aria-hidden="true" onClick={() => setOpen(false)} />}
       </div>
@@ -171,7 +174,7 @@ export function SidebarTrigger(props: JSX.ButtonHTMLAttributes<HTMLButtonElement
       type="button"
       class={cx("ds-sidebar__trigger", props.class)}
       aria-expanded={open() ? "true" : "false"}
-      onClick={((e: MouseEvent) => { (props.onClick as ((e: MouseEvent) => void) | undefined)?.(e); if (!e.defaultPrevented) toggle(); }) as any}
+      onClick={(e) => { callHandler(props.onClick, e); if (!e.defaultPrevented) toggle(); }}
     >
       {props.children ?? (
         <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">

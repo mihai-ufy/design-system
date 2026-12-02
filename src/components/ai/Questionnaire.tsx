@@ -89,20 +89,20 @@ export function Questionnaire(props: QuestionnaireProps) {
     >
       <Show when={total() > 0}>
         <Show when={total() > 1}>
-        <div
-          class="ds-questionnaire__progress"
-          role="progressbar"
-          aria-label="Progress"
-          aria-valuemin="1"
-          aria-valuemax={total()}
-          aria-valuenow={step() + 1}
-          aria-valuetext={`Question ${step() + 1} of ${total()}`}
-        >
-          <span class="ds-questionnaire__progress-text" dir="auto">{step() + 1} of {total()}</span>
-          <span class="ds-questionnaire__track" aria-hidden="true">
-            <span class="ds-questionnaire__bar" style={{ width: `${((step() + 1) / total()) * 100}%` }} />
-          </span>
-        </div>
+          <div
+            class="ds-questionnaire__progress"
+            role="progressbar"
+            aria-label="Progress"
+            aria-valuemin="1"
+            aria-valuemax={total()}
+            aria-valuenow={step() + 1}
+            aria-valuetext={`Question ${step() + 1} of ${total()}`}
+          >
+            <span class="ds-questionnaire__progress-text" dir="auto">{step() + 1} of {total()}</span>
+            <span class="ds-questionnaire__track" aria-hidden="true">
+              <span class="ds-questionnaire__bar" style={{ width: `${((step() + 1) / total()) * 100}%` }} />
+            </span>
+          </div>
         </Show>
         <fieldset class="ds-questionnaire__item" aria-describedby={[item().description && `${uid}-d`, `${uid}-e`].filter(Boolean).join(" ")} aria-required={item().required ? "true" : undefined}>
           <legend class="ds-questionnaire__title">{item().prompt}</legend>

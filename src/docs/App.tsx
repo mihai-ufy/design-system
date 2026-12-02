@@ -2,7 +2,8 @@ import { Errored, For, Loading, Show, createMemo, createSignal } from "solid-js"
 import { Dynamic } from "@solidjs/web";
 import { NAV, ROUTES, TOP_NAV, CREATE_PATH, BLOCKS_PATH } from "./nav";
 import { href, path } from "./router";
-import { ThemeSwitcher, ThemeToggle } from "../components/ThemeSwitcher";
+import { ThemeSwitcher } from "../components/ThemeSwitcher";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { CommandMenu } from "../components/CommandMenu";
 import { Drawer } from "../components/Drawer";
 import { Home } from "./Home";
@@ -37,9 +38,11 @@ export function App() {
     const offset = link.getBoundingClientRect().top - list.getBoundingClientRect().top;
     list.scrollTop += offset - (list.clientHeight - link.offsetHeight) / 2;
   };
+  const ariaCurrent = (p: string) => (path() === p ? "page" : undefined);
+  const go = (p: string) => () => { window.location.hash = href(p); };
   const searchItems = [
-    ...NAV.flatMap((s) => s.items.map((i) => ({ id: i.path, label: i.title, group: s.title, keywords: s.title, onSelect: () => { window.location.hash = href(i.path); } }))),
-    ...TOP_NAV.map((i) => ({ id: i.path, label: i.title, group: "Pages", onSelect: () => { window.location.hash = href(i.path); } })),
+    ...NAV.flatMap((s) => s.items.map((i) => ({ id: i.path, label: i.title, group: s.title, keywords: s.title, onSelect: go(i.path) }))),
+    ...TOP_NAV.map((i) => ({ id: i.path, label: i.title, group: "Pages", onSelect: go(i.path) })),
   ];
   const NavLinks = () => (
     <For each={NAV}>
@@ -50,7 +53,7 @@ export function App() {
             <For each={section.items}>
               {(item) => (
                 <li>
-                  <a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>
+                  <a href={href(item.path)} aria-current={ariaCurrent(item.path)}>
                     {item.title}
                   </a>
                 </li>
@@ -70,7 +73,7 @@ export function App() {
         <a class="docs-header__brand" href="#/">Design System</a>
         <nav class="docs-header__nav" aria-label="Primary">
           <For each={TOP_NAV}>
-            {(item) => <a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>{item.title}</a>}
+            {(item) => <a href={href(item.path)} aria-current={ariaCurrent(item.path)}>{item.title}</a>}
           </For>
         </nav>
         <button type="button" class="docs-header__dir" aria-pressed={rtl() ? "true" : "false"} aria-label="Toggle right-to-left layout" onClick={toggleRtl}>{rtl() ? "RTL" : "LTR"}</button>
@@ -91,7 +94,7 @@ export function App() {
               </button>
             </li>
             <For each={TOP_NAV}>
-              {(item) => <li><a href={href(item.path)} aria-current={path() === item.path ? "page" : undefined}>{item.title}</a></li>}
+              {(item) => <li><a href={href(item.path)} aria-current={ariaCurrent(item.path)}>{item.title}</a></li>}
             </For>
           </ul>
           <NavLinks />

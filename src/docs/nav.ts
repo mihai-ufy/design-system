@@ -185,4 +185,3 @@ const BLOCKS_ROUTE: NavItem = { title: "Blocks", path: BLOCKS_PATH, component: l
 /** Top-bar pages that are not part of the sidebar. */
 export const TOP_NAV: NavItem[] = [BLOCKS_ROUTE, CREATE_ROUTE];
 export const ROUTES: NavItem[] = [...NAV.flatMap((s) => s.items), ...TOP_NAV];
-export const HOME_PATH = NAV[0].items[0].path;

@@ -3,6 +3,7 @@ import { createEffect, createSignal, onCleanup, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Spinner } from "../Spinner";
 import { useControllable } from "../useControllable";
+import { ChevronDownIcon } from "./icons";
 import "./Reasoning.css";
 
 export interface ReasoningProps {
@@ -23,15 +24,6 @@ export interface ReasoningProps {
 }
 
 const AUTO_CLOSE_MS = 1000;
-
-function Chevron() {
-  return (
-    <svg class="ds-reasoning__icon" viewBox="0 0 16 16" width="16" height="16" fill="none"
-      stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 6l4 4 4-4" />
-    </svg>
-  );
-}
 
 function Brain() {
   return (
@@ -80,7 +72,7 @@ export function Reasoning(props: ReasoningProps) {
           </Show>
         </span>
         <span class={`ds-reasoning__label ${props.streaming ? "ds-reasoning__label--shimmer" : ""}`}>{label()}</span>
-        <Chevron />
+        <ChevronDownIcon class="ds-reasoning__icon" />
       </Collapsible.Trigger>
       <Collapsible.Content class="ds-reasoning__content">
         <div class="ds-reasoning__body">{props.children}</div>

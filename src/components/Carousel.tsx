@@ -1,6 +1,7 @@
 import "./Carousel.css";
-import { createContext, useContext, createSignal, omit } from "solid-js";
+import { createContext, useContext, createSignal, omit, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { callHandler } from "./callHandler";
 
 type Orientation = "horizontal" | "vertical";
 
@@ -28,6 +29,8 @@ export function Carousel(props: CarouselProps) {
   const rest = omit(props, "orientation", "class", "children", "onKeyDown");
   const orientation = () => props.orientation ?? "horizontal";
   let viewport: HTMLElement | undefined;
+  let ro: ResizeObserver | undefined;
+  onCleanup(() => ro?.disconnect());
   const [canPrev, setCanPrev] = createSignal(false);
   const [canNext, setCanNext] = createSignal(false);
 
@@ -49,8 +52,8 @@ export function Carousel(props: CarouselProps) {
   const scrollPrev = () => by(-1);
   const scrollNext = () => by(1);
 
-  const onKeyDown = (e: KeyboardEvent & { currentTarget: HTMLDivElement; target: Element }) => {
-    (props.onKeyDown as any)?.(e);
+  const onKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {
+    callHandler(props.onKeyDown, e);
     if (e.defaultPrevented) return;
     const v = orientation() === "vertical";
     const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
@@ -66,7 +69,7 @@ export function Carousel(props: CarouselProps) {
       setViewport: (el) => {
         viewport = el; update();
         // The ref runs before layout; re-check once the viewport (and its slides) have a size.
-        if (typeof ResizeObserver !== "undefined") new ResizeObserver(update).observe(el);
+        if (typeof ResizeObserver !== "undefined") { ro?.disconnect(); ro = new ResizeObserver(update); ro.observe(el); }
       },
     }}>
       <div
@@ -75,7 +78,7 @@ export function Carousel(props: CarouselProps) {
         {...rest}
         data-orientation={orientation()}
         class={["ds-carousel", `ds-carousel--${orientation()}`, props.class]}
-        onKeyDown={onKeyDown as any}
+        onKeyDown={onKeyDown}
       >
         {props.children}
       </div>
@@ -126,7 +129,7 @@ export function CarouselPrevious(props: CarouselButtonProps) {
       {...rest}
       disabled={props.disabled || !c.canPrev()}
       class={["ds-carousel__btn", "ds-carousel__btn--prev", props.class]}
-      onClick={(e: any) => { (props.onClick as any)?.(e); if (!e.defaultPrevented) c.scrollPrev(); }}
+      onClick={(e) => { callHandler(props.onClick, e); if (!e.defaultPrevented) c.scrollPrev(); }}
     >
       {props.children ?? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={v() ? "M4 10l4-4 4 4" : "M10 4L6 8l4 4"} /></svg>}
     </button>
@@ -144,7 +147,7 @@ export function CarouselNext(props: CarouselButtonProps) {
       {...rest}
       disabled={props.disabled || !c.canNext()}
       class={["ds-carousel__btn", "ds-carousel__btn--next", props.class]}
-      onClick={(e: any) => { (props.onClick as any)?.(e); if (!e.defaultPrevented) c.scrollNext(); }}
+      onClick={(e) => { callHandler(props.onClick, e); if (!e.defaultPrevented) c.scrollNext(); }}
     >
       {props.children ?? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={v() ? "M4 6l4 4 4-4" : "M6 4l4 4-4 4"} /></svg>}
     </button>

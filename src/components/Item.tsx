@@ -3,7 +3,6 @@ import { omit, createContext, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Separator } from "./Separator";
 
-
 const InGroup = createContext(false);
 
 const cx = (base: string, extra?: unknown) => `${base} ${typeof extra === "string" ? extra : ""}`.trim();

@@ -1,4 +1,4 @@
-/* Size modifiers (md is the default defined in components.css). */
+/* RTL flip for the md thumb (md is the default defined in components.css), then the size modifiers. */
 [dir="rtl"] .ds-switch__thumb[data-checked] { transform: translateX(-18px); }
 .ds-switch--sm { font-size: var(--ds-text-sm); }
 .ds-switch--sm .ds-switch__control { width: 32px; height: 18px; }

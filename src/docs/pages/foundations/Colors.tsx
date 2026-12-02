@@ -11,28 +11,28 @@ const ramps: Record<string, string[]> = {
   Green: ["100", "500", "600"],
 };
 
-const semantic: [string, string, string][] = [
-  ["--ds-bg", "Page background", "App canvas behind surfaces"],
-  ["--ds-bg-alt", "Alternate background", "Code panels, wells, hovered rows"],
-  ["--ds-surface", "Surface", "Cards, menus, modals, inputs"],
-  ["--ds-border", "Border", "Dividers and component outlines"],
-  ["--ds-text", "Text", "Primary copy and headings"],
-  ["--ds-text-secondary", "Secondary text", "Descriptions and supporting copy"],
-  ["--ds-text-muted", "Muted text", "Captions, hints, placeholders"],
-  ["--ds-primary", "Primary", "Main actions, links, selected state"],
-  ["--ds-primary-hover", "Primary hover", "Hover/pressed state of primary"],
-  ["--ds-primary-soft", "Primary soft", "Tinted backgrounds for info"],
-  ["--ds-on-primary", "On primary", "Text and icons on primary fills"],
-  ["--ds-danger", "Danger", "Destructive actions and errors"],
-  ["--ds-danger-soft", "Danger soft", "Error backgrounds"],
-  ["--ds-danger-text", "Danger text", "Text on danger soft"],
-  ["--ds-success", "Success", "Confirmation and positive status"],
-  ["--ds-success-soft", "Success soft", "Success backgrounds"],
-  ["--ds-success-text", "Success text", "Text on success soft"],
-  ["--ds-warning", "Warning", "Caution and pending states"],
-  ["--ds-warning-soft", "Warning soft", "Warning backgrounds"],
-  ["--ds-warning-text", "Warning text", "Text on warning soft"],
-  ["--ds-focus", "Focus", "Keyboard focus ring"],
+const semantic: [token: string, use: string][] = [
+  ["--ds-bg", "App canvas behind surfaces"],
+  ["--ds-bg-alt", "Code panels, wells, hovered rows"],
+  ["--ds-surface", "Cards, menus, modals, inputs"],
+  ["--ds-border", "Dividers and component outlines"],
+  ["--ds-text", "Primary copy and headings"],
+  ["--ds-text-secondary", "Descriptions and supporting copy"],
+  ["--ds-text-muted", "Captions, hints, placeholders"],
+  ["--ds-primary", "Main actions, links, selected state"],
+  ["--ds-primary-hover", "Hover/pressed state of primary"],
+  ["--ds-primary-soft", "Tinted backgrounds for info"],
+  ["--ds-on-primary", "Text and icons on primary fills"],
+  ["--ds-danger", "Destructive actions and errors"],
+  ["--ds-danger-soft", "Error backgrounds"],
+  ["--ds-danger-text", "Text on danger soft"],
+  ["--ds-success", "Confirmation and positive status"],
+  ["--ds-success-soft", "Success backgrounds"],
+  ["--ds-success-text", "Text on success soft"],
+  ["--ds-warning", "Caution and pending states"],
+  ["--ds-warning-soft", "Warning backgrounds"],
+  ["--ds-warning-text", "Text on warning soft"],
+  ["--ds-focus", "Keyboard focus ring"],
 ];
 
 export default function ColorsPage() {
@@ -67,7 +67,7 @@ export default function ColorsPage() {
       <Section title="Semantic tokens" description="These switch values in dark mode. Prefer them in all component styles.">
         <DocTable columns={["Token", "Use for"]}>
           <For each={semantic}>
-            {([token, , use]) => (
+            {([token, use]) => (
               <tr>
                 <td><span class="colors__dot" style={{ background: `var(${token})` }} /><code>{token}</code></td>
                 <td>{use}</td>

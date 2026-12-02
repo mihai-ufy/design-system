@@ -37,13 +37,13 @@ function range(page: number, total: number, sib: number): number[] {
 
 export function Pagination(props: PaginationProps) {
   const rest = omit(props, "total", "page", "defaultPage", "onChange", "siblings", "showLabels", "class");
-  const [raw, setPage] = useControllable(() => props.page, props.defaultPage ?? 1, props.onChange);
+  const [raw, setPage] = useControllable(() => props.page, props.defaultPage ?? 1, (p) => props.onChange?.(p));
   const page = () => Math.min(Math.max(raw(), 1), Math.max(props.total, 1));
   const go = (p: number) => { if (p < 1 || p > props.total || p === page()) return; setPage(p); };
   return (
     <nav aria-label="Pagination" {...rest} class={["ds-pagination", props.class]}>
       <button type="button" class="ds-pagination__item" aria-label="Previous page" disabled={page() <= 1} onClick={() => go(page() - 1)}><Chevron d="M10 4 6 8l4 4" />{props.showLabels && <span class="ds-pagination__label">Previous</span>}</button>
-      <For each={range(page(), props.total, props.siblings ?? 1)}>{(n, i) => n === ELLIPSIS
+      <For each={range(page(), props.total, props.siblings ?? 1)}>{(n) => n === ELLIPSIS
         ? <span class="ds-pagination__ellipsis" aria-hidden="true">…</span>
         : <button type="button" class="ds-pagination__item" aria-label={`Page ${n}`} aria-current={n === page() ? "page" : undefined} onClick={() => go(n)}>{n}</button>}
       </For>

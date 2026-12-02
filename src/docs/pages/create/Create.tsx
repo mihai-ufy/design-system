@@ -4,6 +4,7 @@ import {
   ACCENTS, BASES, FONTS, PRESETS, DEFAULT_THEME, applyTheme, randomTheme, loadTheme, saveTheme, themeToCss, resetTheme,
   type ThemeConfig,
 } from "../../../theme/theme";
+import { createCopy } from "../../../components/Snippet";
 import { EXAMPLES } from "./Examples";
 import "./Create.css";
 
@@ -11,7 +12,7 @@ const shuffled = () => EXAMPLES.map((_, i) => i).sort(() => Math.random() - 0.5)
 
 export default function CreatePage() {
   const [theme, setTheme] = createSignal<ThemeConfig>(loadTheme());
-  const [copied, setCopied] = createSignal(false);
+  const [copied, copy] = createCopy();
   const update = (patch: Partial<ThemeConfig>) => {
     const next = { ...theme(), ...patch };
     setTheme(next);
@@ -25,9 +26,6 @@ export default function CreatePage() {
   const [order, setOrder] = createSignal<number[]>(shuffled());
 
   const css = () => themeToCss(theme());
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(css()); setCopied(true); setTimeout(() => setCopied(false), 1500); } catch {}
-  };
 
   return (
     <div class="create">
@@ -113,7 +111,7 @@ export default function CreatePage() {
         </div>
 
         <footer class="create-panel__foot">
-          <Button size="sm" onClick={copy}>{copied() ? "Copied" : "Copy CSS"}</Button>
+          <Button size="sm" onClick={() => copy(css())}>{copied() ? "Copied" : "Copy CSS"}</Button>
           <Button size="sm" variant="ghost" onClick={() => update(DEFAULT_THEME)}>Reset</Button>
           <span class="create-sr" role="status" aria-live="polite">{copied() ? "CSS copied to clipboard" : ""}</span>
         </footer>

@@ -139,6 +139,6 @@ export interface ComboboxProps extends Omit<ComboboxBaseProps, "selected" | "mul
 
 /** Searchable single select: type to filter, arrows to move, Enter to choose. */
 export function Combobox(props: ComboboxProps) {
-  const [value, setValue] = useControllable<string | null>(() => props.value, props.defaultValue ?? null, props.onChange);
+  const [value, setValue] = useControllable<string | null>(() => props.value, props.defaultValue ?? null, (v) => props.onChange?.(v));
   return <ComboboxBase {...props} selected={value() ? [value()!] : []} onSelect={(v) => setValue(v)} />;
 }

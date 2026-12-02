@@ -35,7 +35,7 @@ export function CommandMenu(props: CommandMenuProps) {
   const dir = useOverlayDir();
   const [query, setQuery] = createSignal("");
   const [active, setActive] = createSignal(0);
-  const [open, setOpenState] = useControllable(() => props.open, props.defaultOpen ?? false, props.onOpenChange);
+  const [open, setOpenState] = useControllable(() => props.open, props.defaultOpen ?? false, (v) => props.onOpenChange?.(v));
   const setOpen = (v: boolean) => { setQuery(""); setActive(0); setOpenState(v); };
 
   if (props.hotkey !== false) {

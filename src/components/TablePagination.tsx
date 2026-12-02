@@ -37,8 +37,8 @@ const LAST = "M4.5 4l4 4-4 4M11 4v8";
 export function TablePagination(props: TablePaginationProps) {
   const rest = omit(props, "count", "page", "defaultPage", "onPageChange", "pageSize", "defaultPageSize", "onPageSizeChange", "pageSizeOptions", "children", "class");
   const options = () => props.pageSizeOptions ?? DEFAULT_SIZES;
-  const [size, setSize] = useControllable(() => props.pageSize, props.defaultPageSize ?? options()[0] ?? 10, props.onPageSizeChange);
-  const [rawPage, setPage] = useControllable(() => props.page, props.defaultPage ?? 1, props.onPageChange);
+  const [size, setSize] = useControllable(() => props.pageSize, props.defaultPageSize ?? options()[0] ?? 10, (s) => props.onPageSizeChange?.(s));
+  const [rawPage, setPage] = useControllable(() => props.page, props.defaultPage ?? 1, (p) => props.onPageChange?.(p));
   const pages = () => Math.max(1, Math.ceil(Math.max(props.count, 0) / Math.max(size(), 1)));
   const page = () => Math.min(Math.max(rawPage(), 1), pages());
   const go = (p: number) => { if (p >= 1 && p <= pages() && p !== page()) setPage(p); };

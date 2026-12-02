@@ -69,7 +69,7 @@ export function StackTrace(props: StackTraceProps) {
   const [showInternal, setShowInternal] = createSignal(props.defaultShowInternal ?? false);
   const [copied, copy] = createCopy();
   const visible = createMemo(() => parsed().frames.filter((f) => showInternal() || !f.internal));
-  const hidden = () => parsed().frames.length - parsed().frames.filter((f) => !f.internal).length;
+  const hidden = () => parsed().frames.filter((f) => f.internal).length;
   const id = `ds-st-${createUniqueId()}`;
 
   return (
