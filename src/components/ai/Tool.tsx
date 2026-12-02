@@ -13,7 +13,9 @@ export type ToolState =
   | "approval-requested"
   | "output-available"
   | "output-error"
-  | "output-denied";
+  | "output-denied"
+  /** The call never got a result (session interrupted, or a replayed log without one). */
+  | "interrupted";
 
 const STATE_META: Record<ToolState, { label: string; tone: "neutral" | "info" | "success" | "warning" | "danger" }> = {
   "input-streaming": { label: "Pending", tone: "neutral" },
@@ -22,6 +24,7 @@ const STATE_META: Record<ToolState, { label: string; tone: "neutral" | "info" | 
   "output-available": { label: "Completed", tone: "success" },
   "output-error": { label: "Error", tone: "danger" },
   "output-denied": { label: "Denied", tone: "danger" },
+  interrupted: { label: "Interrupted", tone: "neutral" },
 };
 
 const json = (v: unknown) => JSON.stringify(v, null, 2) ?? "";
@@ -51,6 +54,8 @@ export function Tool(props: ToolProps) {
 export interface ToolHeaderProps {
   /** Tool name, e.g. "web_search". */
   name: string;
+  /** What the call does, e.g. the command or file path. Shown after the name, truncated, with the full text as a tooltip. */
+  detail?: string;
   state: ToolState;
   /** Optional duration text, e.g. "1.2s". */
   duration?: string;
@@ -71,6 +76,7 @@ export function ToolHeader(props: ToolHeaderProps) {
     <Collapsible.Trigger class="ds-tool__trigger">
       <Icon name="wrench" size="sm" class="ds-tool__icon" />
       <span class="ds-tool__name">{props.name}</span>
+      <Show when={props.detail}><span class="ds-tool__detail" title={props.detail}>{props.detail}</span></Show>
       <ToolStatus state={props.state} />
       <Show when={props.duration}><span class="ds-tool__duration">{props.duration}</span></Show>
       <Icon name="chevron-down" size="sm" class="ds-tool__chevron" />
@@ -98,6 +104,8 @@ export function ToolInput(props: { input: unknown }) {
 export interface ToolOutputProps {
   output?: unknown;
   errorText?: string;
+  /** Label shown above the result. Default "json" for structured output, "text" for strings. */
+  language?: string;
 }
 
 export function ToolOutput(props: ToolOutputProps) {
@@ -106,7 +114,7 @@ export function ToolOutput(props: ToolOutputProps) {
     <Show when={props.errorText || props.output !== undefined}>
       <section class="ds-tool__section">
         <h4 class="ds-tool__heading">{props.errorText ? "Error" : "Result"}</h4>
-        <Show when={props.errorText} fallback={<CodeBlock code={code()} language="json" />}>
+        <Show when={props.errorText} fallback={<CodeBlock code={code()} language={props.language ?? (typeof props.output === "string" ? "text" : "json")} />}>
           <div class="ds-tool__error" role="alert">{props.errorText}</div>
         </Show>
       </section>

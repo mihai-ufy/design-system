@@ -5873,6 +5873,46 @@
           "name": "class",
           "type": "string",
           "description": "class."
+        },
+        {
+          "name": "ToolHeader.name",
+          "type": "string",
+          "description": "Tool identifier, e.g. \"web_search\"."
+        },
+        {
+          "name": "ToolHeader.detail",
+          "type": "string",
+          "description": "What the call does (command, file path); shown after the name, truncated, full text as tooltip."
+        },
+        {
+          "name": "ToolHeader.state",
+          "type": "ToolState",
+          "description": "\"input-streaming\" | \"input-available\" | \"approval-requested\" | \"output-available\" | \"output-error\" | \"output-denied\" | \"interrupted\". Only input-available spins; use interrupted for calls that never got a result."
+        },
+        {
+          "name": "ToolHeader.duration",
+          "type": "string",
+          "description": "Optional duration text, e.g. \"1.2s\"."
+        },
+        {
+          "name": "ToolInput.input",
+          "type": "unknown",
+          "description": "Parameters, pretty-printed as JSON."
+        },
+        {
+          "name": "ToolOutput.output",
+          "type": "unknown",
+          "description": "Result; strings shown as-is, other values pretty-printed as JSON."
+        },
+        {
+          "name": "ToolOutput.language",
+          "type": "string",
+          "description": "Label above the result. Default \"text\" for strings, \"json\" otherwise."
+        },
+        {
+          "name": "ToolOutput.errorText",
+          "type": "string",
+          "description": "Error message (role=alert); takes precedence over output."
         }
       ],
       "import": "Tool",
