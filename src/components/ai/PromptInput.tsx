@@ -21,8 +21,13 @@ export interface PromptInputMessage {
 }
 
 export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElement>, "onSubmit"> {
-  /** Called with the trimmed text and attachments when the user sends. The field is cleared afterwards. */
-  onSubmit?: (message: PromptInputMessage) => void;
+  /**
+   * Called with the trimmed text and attachments when the user sends. May return a Promise: while it is pending the
+   * field is busy (read-only, no second send); the draft is cleared once it resolves and kept if it rejects.
+   */
+  onSubmit?: (message: PromptInputMessage) => unknown;
+  /** Called when onSubmit throws or rejects (the draft is kept). Without it the error is re-thrown, so it is never swallowed. */
+  onSubmitError?: (error: unknown, message: PromptInputMessage) => void;
   /** Called when the submit button is pressed while streaming. */
   onStop?: () => void;
   status?: PromptInputStatus;
@@ -49,10 +54,11 @@ const STATUS_TEXT: Record<PromptInputStatus, string> = { ready: "", submitted: "
 
 /** Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. */
 export function PromptInput(props: PromptInputProps) {
-  const rest = omit(props, "onSubmit", "onStop", "status", "placeholder", "disabled", "maxFiles", "accept", "tools", "class", "aria-label");
+  const rest = omit(props, "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "accept", "tools", "class", "aria-label");
   const [text, setText] = createSignal("");
   const [files, setFiles] = createSignal<PromptInputAttachment[]>([]);
   const [dragging, setDragging] = createSignal(false);
+  const [pending, setPending] = createSignal(false);
   let ta!: HTMLTextAreaElement;
   let fileInput!: HTMLInputElement;
 
@@ -67,15 +73,25 @@ export function PromptInput(props: PromptInputProps) {
   };
 
   const addFiles = (list: FileList | File[] | null | undefined) => {
-    if (!list || props.disabled) return;
+    if (!list || props.disabled || pending()) return;
     const incoming = Array.from(list).map((f) => ({ id: `pi-${++uid}`, name: f.name, size: f.size, type: f.type, file: f }));
     setFiles((cur) => [...cur, ...incoming].slice(0, maxFiles()));
   };
 
-  const submit = () => {
+  const submit = async () => {
     if (busy()) { props.onStop?.(); return; }
-    if (!canSend()) return;
-    props.onSubmit?.({ text: text().trim(), attachments: files() });
+    if (pending() || !canSend()) return;
+    const message = { text: text().trim(), attachments: files() };
+    setPending(true);
+    try {
+      await props.onSubmit?.(message);
+    } catch (error) {
+      if (!props.onSubmitError) throw error;
+      props.onSubmitError(error, message);
+      return;
+    } finally {
+      setPending(false);
+    }
     setText("");
     setFiles([]);
     ta.value = "";
@@ -87,7 +103,8 @@ export function PromptInput(props: PromptInputProps) {
       {...rest}
       class={["ds-pi", dragging() && "ds-pi--drag", props.disabled && "ds-pi--disabled", props.class]}
       aria-label={props["aria-label"] ?? "Message"}
-      onSubmit={(e) => { e.preventDefault(); submit(); }}
+      aria-busy={pending() ? "true" : undefined}
+      onSubmit={(e) => { e.preventDefault(); void submit(); }}
       onDragOver={(e) => { if (e.dataTransfer?.types.includes("Files")) { e.preventDefault(); setDragging(true); } }}
       onDragLeave={() => setDragging(false)}
       onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer?.files); }}
@@ -99,7 +116,7 @@ export function PromptInput(props: PromptInputProps) {
               <Badge tone="neutral" mono>{(f.name.split(".").pop() ?? "file").slice(0, 4).toUpperCase()}</Badge>
               <span class="ds-pi__file-name" title={f.name}>{f.name}</span>
               <span class="ds-pi__file-size">{formatSize(f.size)}</span>
-              <button type="button" class="ds-pi__file-remove" aria-label={`Remove ${f.name}`}
+              <button type="button" class="ds-pi__file-remove" aria-label={`Remove ${f.name}`} disabled={pending()}
                 onClick={() => setFiles((cur) => cur.filter((x) => x.id !== f.id))}><Icon name="x" size="xs" /></button>
             </li>
           )}</For>
@@ -111,12 +128,13 @@ export function PromptInput(props: PromptInputProps) {
         rows={1}
         placeholder={props.placeholder ?? "Send a message..."}
         disabled={props.disabled}
+        readonly={pending()}
         aria-label="Message"
         value={text()}
         onInput={(e) => { setText(e.currentTarget.value); resize(); }}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy()) submit(); }
-          else if (e.key === "Backspace" && text() === "" && files().length) setFiles((cur) => cur.slice(0, -1));
+          if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!busy()) void submit(); }
+          else if (e.key === "Backspace" && !pending() && text() === "" && files().length) setFiles((cur) => cur.slice(0, -1));
         }}
         onPaste={(e) => {
           const pasted = Array.from(e.clipboardData?.files ?? []);
@@ -127,7 +145,7 @@ export function PromptInput(props: PromptInputProps) {
         <div class="ds-pi__tools">
           <input ref={fileInput} type="file" multiple hidden accept={props.accept} tabindex={-1}
             onChange={(e) => { addFiles(e.currentTarget.files); e.currentTarget.value = ""; }} />
-          <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={props.disabled || files().length >= maxFiles()}
+          <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={props.disabled || pending() || files().length >= maxFiles()}
             onClick={() => fileInput.click()}><Icon name="paperclip" size="sm" /></Button>
           {props.tools}
         </div>
@@ -136,7 +154,7 @@ export function PromptInput(props: PromptInputProps) {
           variant="primary"
           size="sm"
           shape="circle"
-          loading={status() === "submitted"}
+          loading={status() === "submitted" || pending()}
           disabled={props.disabled || (!busy() && !canSend())}
           aria-label={busy() ? "Stop generating" : "Send message"}
         >

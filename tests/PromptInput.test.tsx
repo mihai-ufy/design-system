@@ -91,4 +91,97 @@ describe("PromptInput", () => {
     expect(send(container).disabled).toBe(true);
     expect(container.querySelector<HTMLButtonElement>("[aria-label='Attach files']")!.disabled).toBe(true);
   });
+
+  describe("async onSubmit", () => {
+    const deferred = () => {
+      let resolve!: () => void, reject!: (e: unknown) => void;
+      const promise = new Promise<void>((res, rej) => { resolve = res; reject = rej; });
+      return { promise, resolve, reject };
+    };
+    const files = (c: HTMLElement) => c.querySelectorAll(".ds-pi__file").length;
+
+    it("keeps the draft while the send is pending, then clears it when it resolves", async () => {
+      const d = deferred();
+      const onSubmit = vi.fn(() => d.promise);
+      const { container, user, settle } = mount(() => <PromptInput onSubmit={onSubmit} />);
+      await user.upload(container.querySelector("input[type=file]")!, [file("a.txt")]);
+      await user.type(ta(container), "hello{Enter}");
+      await settle();
+      expect(ta(container).value).toBe("hello");
+      expect(files(container)).toBe(1);
+      expect(container.querySelector("form")!.getAttribute("aria-busy")).toBe("true");
+      expect(send(container).disabled).toBe(true);
+      d.resolve();
+      await settle();
+      expect(ta(container).value).toBe("");
+      expect(files(container)).toBe(0);
+      expect(container.querySelector("form")!.hasAttribute("aria-busy")).toBe(false);
+    });
+
+    it("does not submit twice while pending", async () => {
+      const d = deferred();
+      const onSubmit = vi.fn(() => d.promise);
+      const { container, user, settle } = mount(() => <PromptInput onSubmit={onSubmit} />);
+      await user.type(ta(container), "hello{Enter}");
+      await settle();
+      await user.keyboard("{Enter}");
+      container.querySelector("form")!.requestSubmit();
+      await settle();
+      expect(onSubmit).toHaveBeenCalledTimes(1);
+      d.resolve();
+      await settle();
+    });
+
+    it("locks the draft while pending so what is cleared is what was sent", async () => {
+      const d = deferred();
+      const { container, user, settle } = mount(() => <PromptInput onSubmit={() => d.promise} />);
+      await user.upload(container.querySelector("input[type=file]")!, [file("a.txt")]);
+      await user.type(ta(container), "hello{Enter}");
+      await settle();
+      expect(ta(container).readOnly).toBe(true);
+      expect(container.querySelector<HTMLButtonElement>("[aria-label='Attach files']")!.disabled).toBe(true);
+      expect(container.querySelector<HTMLButtonElement>("[aria-label='Remove a.txt']")!.disabled).toBe(true);
+      await user.type(ta(container), "{Backspace}");
+      await settle();
+      expect(ta(container).value).toBe("hello");
+      expect(files(container)).toBe(1);
+      d.resolve();
+      await settle();
+      expect(ta(container).readOnly).toBe(false);
+    });
+
+    it("keeps the draft and reports the error to onSubmitError when the send rejects", async () => {
+      const d = deferred();
+      const onSubmitError = vi.fn();
+      const { container, user, settle } = mount(() => <PromptInput onSubmit={() => d.promise} onSubmitError={onSubmitError} />);
+      await user.upload(container.querySelector("input[type=file]")!, [file("a.txt")]);
+      await user.type(ta(container), "hello{Enter}");
+      await settle();
+      const err = new Error("offline");
+      d.reject(err);
+      await settle();
+      expect(onSubmitError).toHaveBeenCalledWith(err, { text: "hello", attachments: [expect.objectContaining({ name: "a.txt" })] });
+      expect(ta(container).value).toBe("hello");
+      expect(files(container)).toBe(1);
+      expect(send(container).disabled).toBe(false);
+      expect(ta(container).readOnly).toBe(false);
+    });
+
+    it("without onSubmitError a failed send is re-thrown, not swallowed", async () => {
+      const err = new Error("boom");
+      const seen: unknown[] = [];
+      const onRejection = (e: unknown) => { seen.push(e); };
+      process.on("unhandledRejection", onRejection);
+      try {
+        const { container, user, settle } = mount(() => <PromptInput onSubmit={() => Promise.reject(err)} />);
+        await user.type(ta(container), "hello{Enter}");
+        await settle();
+        await new Promise((r) => setTimeout(r, 10));
+        expect(seen).toEqual([err]);
+        expect(ta(container).value).toBe("hello");
+      } finally {
+        process.off("unhandledRejection", onRejection);
+      }
+    });
+  });
 });
