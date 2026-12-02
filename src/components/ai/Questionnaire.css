@@ -14,7 +14,7 @@
 .ds-questionnaire__choice:has(:focus-visible) { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
 .ds-questionnaire__choice:has(:disabled) { opacity: .5; cursor: not-allowed; }
 .ds-questionnaire__control { margin: 0; accent-color: var(--ds-primary); }
-.ds-questionnaire__input { box-sizing: border-box; width: 100%; padding: var(--ds-space-2) var(--ds-space-3); font: inherit; color: var(--ds-text);
+.ds-questionnaire__input { box-sizing: border-box; width: 100%; padding: var(--ds-space-2) var(--ds-space-3); font: inherit; font-size: max(var(--ds-text-md), var(--ds-text-control-min)); color: var(--ds-text);
   background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
 .ds-questionnaire__input::placeholder { color: var(--ds-text-muted); }
 .ds-questionnaire__input:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }

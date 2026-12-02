@@ -37,6 +37,7 @@ describe("form controls use 16px text on touch screens", () => {
     ["components/CommandMenu.css", "ds-cmd__input"],
     ["components/Feedback.css", "ds-feedback__text"],
     ["components/ai/Chat.css", "ds-chat-input__field"],
+    ["components/ai/Questionnaire.css", "ds-questionnaire__input"],
   ];
   for (const [file, cls] of controls) {
     it(`.${cls} (${file})`, () => {
