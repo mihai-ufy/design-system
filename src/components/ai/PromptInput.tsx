@@ -21,6 +21,18 @@ export interface PromptInputMessage {
   attachments: PromptInputAttachment[];
 }
 
+/** What a render-function `actions` slot receives. */
+export interface PromptInputActionsApi {
+  /**
+   * Sends the current draft through `handler` (default: onSubmit) with the same rules as the send button: busy while
+   * pending, cleared on success, kept on failure. Works while streaming, e.g. for "Interrupt and send". Resolves when
+   * the send settles; rejects with the handler's error when there is no onSubmitError.
+   */
+  submit: (handler?: (message: PromptInputMessage) => unknown) => Promise<void>;
+  /** True when there is text or an attachment, the field is enabled and no send is pending. */
+  canSend: () => boolean;
+}
+
 export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElement>, "onSubmit"> {
   /** The text (controlled). Pair with onValueChange. */
   value?: string;
@@ -54,6 +66,8 @@ export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElemen
   accept?: string;
   /** Extra controls rendered in the footer, left of the submit button. */
   tools?: JSX.Element;
+  /** Extra actions rendered right before the submit button, e.g. a second send action. A function receives submit() and canSend(). */
+  actions?: JSX.Element | ((api: PromptInputActionsApi) => JSX.Element);
   "aria-label"?: string;
 }
 
@@ -70,7 +84,7 @@ const STATUS_TEXT: Record<PromptInputStatus, string> = { ready: "", submitted: "
 
 /** Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. */
 export function PromptInput(props: PromptInputProps) {
-  const rest = omit(props, "value", "defaultValue", "onValueChange", "files", "defaultFiles", "onFilesChange", "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "onFilesRejected", "accept", "tools", "class", "aria-label");
+  const rest = omit(props, "value", "defaultValue", "onValueChange", "files", "defaultFiles", "onFilesChange", "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "onFilesRejected", "accept", "tools", "actions", "class", "aria-label");
   const [text, setText] = useControllable(() => props.value, props.defaultValue ?? "", (v) => props.onValueChange?.(v));
   const [files, setFiles] = useControllable(() => props.files, props.defaultFiles ?? [], (v) => props.onFilesChange?.(v));
   const [dragging, setDragging] = createSignal(false);
@@ -81,7 +95,7 @@ export function PromptInput(props: PromptInputProps) {
   const status = () => props.status ?? "ready";
   const busy = () => status() === "submitted" || status() === "streaming";
   const maxFiles = () => props.maxFiles ?? 5;
-  const canSend = () => !props.disabled && (text().trim().length > 0 || files().length > 0);
+  const canSend = () => !props.disabled && !pending() && (text().trim().length > 0 || files().length > 0);
 
   // Fit the textarea to its text however it changed: typing, a controlled value, or the clear after a send.
   createEffect(text, () => {
@@ -97,13 +111,12 @@ export function PromptInput(props: PromptInputProps) {
     if (rejected.length) props.onFilesRejected?.(rejected, "max-files");
   };
 
-  const submit = async () => {
-    if (busy()) { props.onStop?.(); return; }
-    if (pending() || !canSend()) return;
+  const submit: PromptInputActionsApi["submit"] = async (handler) => {
+    if (!canSend()) return;
     const message = { text: text().trim(), attachments: files() };
     setPending(true);
     try {
-      await props.onSubmit?.(message);
+      await (handler ?? props.onSubmit)?.(message);
     } catch (error) {
       if (!props.onSubmitError) throw error;
       props.onSubmitError(error, message);
@@ -121,7 +134,7 @@ export function PromptInput(props: PromptInputProps) {
       class={["ds-pi", dragging() && "ds-pi--drag", props.disabled && "ds-pi--disabled", props.class]}
       aria-label={props["aria-label"] ?? "Message"}
       aria-busy={pending() ? "true" : undefined}
-      onSubmit={(e) => { e.preventDefault(); void submit(); }}
+      onSubmit={(e) => { e.preventDefault(); if (busy()) props.onStop?.(); else void submit(); }}
       onDragOver={(e) => { if (e.dataTransfer?.types.includes("Files")) { e.preventDefault(); setDragging(true); } }}
       onDragLeave={() => setDragging(false)}
       onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer?.files); }}
@@ -166,18 +179,21 @@ export function PromptInput(props: PromptInputProps) {
             onClick={() => fileInput.click()}><Icon name="paperclip" size="sm" /></Button>
           {props.tools}
         </div>
-        <Button
-          type="submit"
-          variant="primary"
-          size="sm"
-          shape="circle"
-          loading={status() === "submitted" || pending()}
-          disabled={props.disabled || (!busy() && !canSend())}
-          aria-label={busy() ? "Stop generating" : "Send message"}
-        >
-          {/* Filled square: a solid stop glyph reads better than an outline on the primary button. */}
-          {status() === "streaming" ? <Icon name="square-filled" size="xs" /> : status() === "submitted" ? null : <Icon name="arrow-up" size="sm" />}
-        </Button>
+        <div class="ds-pi__actions">
+          {typeof props.actions === "function" ? props.actions({ submit, canSend }) : props.actions}
+          <Button
+            type="submit"
+            variant="primary"
+            size="sm"
+            shape="circle"
+            loading={status() === "submitted" || pending()}
+            disabled={props.disabled || (!busy() && !canSend())}
+            aria-label={busy() ? "Stop generating" : "Send message"}
+          >
+            {/* Filled square: a solid stop glyph reads better than an outline on the primary button. */}
+            {status() === "streaming" ? <Icon name="square-filled" size="xs" /> : status() === "submitted" ? null : <Icon name="arrow-up" size="sm" />}
+          </Button>
+        </div>
       </div>
       <span class="ds-pi__status" role="status" aria-live="polite">
         {STATUS_TEXT[status()]}

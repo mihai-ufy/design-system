@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount } from "./helpers";
-import { PromptInput, type PromptInputAttachment } from "../src/components/ai/PromptInput";
+import { PromptInput, type PromptInputActionsApi, type PromptInputAttachment } from "../src/components/ai/PromptInput";
 
 const ta = (c: HTMLElement) => c.querySelector<HTMLTextAreaElement>("textarea")!;
 const send = (c: HTMLElement) => c.querySelector<HTMLButtonElement>("button[type=submit]")!;
@@ -287,6 +287,64 @@ describe("PromptInput", () => {
       await settle();
       expect(chips(container)).toEqual(["a.txt", "b.txt"]);
       expect(onFilesRejected).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("actions", () => {
+    const byText = (c: HTMLElement, t: string) => [...c.querySelectorAll("button")].find((b) => b.textContent === t)!;
+
+    it("renders extra actions next to the submit button", () => {
+      const { container } = mount(() => <PromptInput actions={<button type="button">Later</button>} />);
+      expect(byText(container, "Later").nextElementSibling).toBe(send(container));
+    });
+
+    it("a second send action sends the draft through its own handler while streaming", async () => {
+      let resolve!: () => void;
+      const interrupt = vi.fn(() => new Promise<void>((r) => { resolve = r; }));
+      const onSubmit = vi.fn(), onStop = vi.fn();
+      const { container, user, settle } = mount(() => (
+        <PromptInput status="streaming" onSubmit={onSubmit} onStop={onStop}
+          actions={(api) => <button type="button" disabled={!api.canSend()} onClick={() => api.submit(interrupt)}>Interrupt and send</button>} />
+      ));
+      expect(byText(container, "Interrupt and send").disabled).toBe(true);
+      await user.upload(container.querySelector("input[type=file]")!, [file("a.txt")]);
+      await user.type(ta(container), "change of plan");
+      await settle();
+      expect(byText(container, "Interrupt and send").disabled).toBe(false);
+      await user.click(byText(container, "Interrupt and send"));
+      await settle();
+      expect(interrupt).toHaveBeenCalledWith({ text: "change of plan", attachments: [expect.objectContaining({ name: "a.txt" })] });
+      expect(onSubmit).not.toHaveBeenCalled();
+      expect(onStop).not.toHaveBeenCalled();
+      expect(byText(container, "Interrupt and send").disabled).toBe(true);
+      expect(ta(container).value).toBe("change of plan");
+      resolve();
+      await settle();
+      expect(ta(container).value).toBe("");
+      expect(container.querySelector(".ds-pi__file")).toBeNull();
+    });
+
+    it("submit() without a handler uses onSubmit, and returns once the send settles", async () => {
+      const onSubmit = vi.fn(() => Promise.resolve());
+      let api!: PromptInputActionsApi;
+      const { container, user, settle } = mount(() => <PromptInput onSubmit={onSubmit} actions={(a) => { api = a; return null; }} />);
+      await user.type(ta(container), "hi");
+      await settle();
+      await api.submit();
+      expect(onSubmit).toHaveBeenCalledWith({ text: "hi", attachments: [] });
+      await settle();
+      expect(ta(container).value).toBe("");
+    });
+
+    it("submit() rejects with the handler's error when there is no onSubmitError", async () => {
+      const err = new Error("nope");
+      let api!: PromptInputActionsApi;
+      const { container, user, settle } = mount(() => <PromptInput actions={(a) => { api = a; return null; }} />);
+      await user.type(ta(container), "hi");
+      await settle();
+      await expect(api.submit(() => Promise.reject(err))).rejects.toBe(err);
+      await settle();
+      expect(ta(container).value).toBe("hi");
     });
   });
 });
