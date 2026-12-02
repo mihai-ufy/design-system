@@ -18,6 +18,8 @@ All notable changes to this package are documented here. The format follows [Kee
 ### Fixed
 
 - iOS Safari no longer zooms the page when a form field gets focus: on touch screens (`pointer: coarse`) the text in text fields, textareas, native selects, input groups, comboboxes, the command menu search, the feedback comment box and the chat input is at least 16px. Desktop sizes are unchanged. The floor is the new `--ds-text-control-min` token (`0px`, `16px` on touch screens).
+- `Label` wrapping a text input, textarea or select (instead of using `for`) puts the control on its own full-width row under the label text. It used to squeeze it into one centered row next to the text. Checkboxes and radios still sit inline.
+- `Field`'s label sits 4px above its control, like `TextField`, `Textarea` and `Combobox`; it was 8px. Horizontal fields keep the 8px gap between the label column and the control.
 
 ## [0.3.0] - 2026-12-02
 

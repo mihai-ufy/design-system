@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { NativeSelect } from "../src/components/NativeSelect";
 
 const sel = (c: HTMLElement) => c.querySelector("select")!;
@@ -91,12 +90,9 @@ describe("NativeSelect initial selection", () => {
     expect(container.querySelector("select")!.value).toBe("b");
   });
   describe("fullWidth", () => {
-    // Load the real stylesheet: vitest runs with css: false, and jsdom resolves declared widths (not layout).
     const width = (ui: () => any) => {
-      const style = document.createElement("style");
-      style.textContent = readFileSync("src/components/NativeSelect.css", "utf8");
-      document.head.append(style);
-      try { return getComputedStyle(mount(ui).container.querySelector(".ds-native-select")!).width; } finally { style.remove(); }
+      useStyles("src/components/NativeSelect.css");
+      return getComputedStyle(mount(ui).container.querySelector(".ds-native-select")!).width;
     };
     it("fills its container by default, like the other form fields", () => {
       expect(width(() => <NativeSelect aria-label="x" options={opts} />)).toBe("100%");
