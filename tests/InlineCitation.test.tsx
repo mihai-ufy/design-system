@@ -1,7 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
-
-// Kobalte HoverCard calls createEventListener inside an effect (rejected by Solid 2 diagnostics); see ContextCard.test.tsx.
-vi.mock("@solid-primitives/event-listener", async (orig) => ({ ...(await orig<any>()), createEventListener: () => {} }));
+import { describe, it, expect } from "vitest";
 import { mount, settle } from "./helpers";
 import { DirectionProvider } from "../src/components/Direction";
 import { InlineCitation, InlineCitationText, InlineCitationCard, InlineCitationSource } from "../src/components/ai/InlineCitation";
@@ -64,5 +61,39 @@ describe("InlineCitation", () => {
     expect(container.querySelector(".ds-icite__desc")).toBeNull();
     expect(container.querySelector(".ds-icite__meta")).toBeNull();
     expect(container.querySelector("a")!.getAttribute("href")).toBe("https://x.y");
+  });
+  it("closes after the close delay once the pointer leaves", async () => {
+    const { container, user } = mount(() => <InlineCitationCard sources={sources} openDelay={0} />);
+    await user.hover(container.querySelector("a")!); await settle();
+    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
+    await user.pointer({ target: document.body, coords: { clientX: 500, clientY: 500 } }); await settle();
+    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
+    await new Promise((r) => setTimeout(r, 200)); await settle();
+    expect(document.querySelector(".ds-icite__card")).toBeNull();
+  });
+  it("focus waits for the open delay", async () => {
+    const { container } = mount(() => <InlineCitationCard sources={sources} openDelay={100} />);
+    container.querySelector("a")!.focus(); await settle();
+    expect(document.querySelector(".ds-icite__card")).toBeNull();
+    await new Promise((r) => setTimeout(r, 150)); await settle();
+    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
+  });
+  it("Escape from inside the card closes it and returns focus to the trigger", async () => {
+    const { container, user } = mount(() => <InlineCitationCard sources={sources} openDelay={0} />);
+    const a = container.querySelector("a")!;
+    a.focus(); await settle();
+    document.querySelector<HTMLElement>("[aria-label='Next source']")!.focus();
+    await user.keyboard("{Escape}"); await settle();
+    expect(document.querySelector(".ds-icite__card")).toBeNull();
+    expect(document.activeElement).toBe(a);
+    await new Promise((r) => setTimeout(r, 20)); await settle();
+    expect(document.querySelector(".ds-icite__card")).toBeNull(); // not reopened by the returned focus
+  });
+  it("a press outside closes it", async () => {
+    const { container, user } = mount(() => <><InlineCitationCard sources={sources} openDelay={0} /><p>outside</p></>);
+    container.querySelector("a")!.focus(); await settle();
+    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
+    await user.click(container.querySelector("p")!); await settle();
+    expect(document.querySelector(".ds-icite__card")).toBeNull();
   });
 });

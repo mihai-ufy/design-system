@@ -1,7 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, painted, settle } from "./helpers";
 import { Tooltip } from "../src/components/Tooltip";
+import { Modal } from "../src/components/Modal";
 
 const tip = () => document.querySelector('[role="tooltip"]') as HTMLElement | null;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -83,5 +84,118 @@ describe("Tooltip", () => {
     mount(() => <Tooltip content="Tip" defaultOpen><button>B</button></Tooltip>);
     await settle();
     expect(tip()!.className.trim()).toBe("ds-tooltip");
+  });
+});
+
+describe("Tooltip (in-house hover overlay)", () => {
+  const rect = (x: number, y: number, w: number, h: number) => () => new DOMRect(x, y, w, h);
+  it("describes the focusable child too, keeping its own aria-describedby ids", async () => {
+    const [o, setO] = createSignal(true);
+    mount(() => <Tooltip content="Tip" open={o()}><button aria-describedby="own">B</button></Tooltip>);
+    await settle();
+    const button = document.querySelector("button")!;
+    expect(button.getAttribute("aria-describedby")).toBe(`own ${tip()!.id}`);
+    setO(false); await settle();
+    expect(button.getAttribute("aria-describedby")).toBe("own");
+  });
+  it("is positioned fixed and exposes the side it grows from", async () => {
+    mount(() => <Tooltip content="Tip" defaultOpen placement="bottom"><button>B</button></Tooltip>);
+    await settle(); await wait(0);
+    expect(tip()!.style.position).toBe("fixed");
+    expect(tip()!.style.getPropertyValue("--ds-floating-transform-origin")).toBe("top center");
+    expect(tip()!.hasAttribute("data-expanded")).toBe(true);
+    expect(document.querySelector(".ds-tooltip-trigger")!.hasAttribute("data-expanded")).toBe(true);
+  });
+  it("a click on the trigger closes it", async () => {
+    const { container, user } = mount(() => <Tooltip content="Tip" openDelay={0}><button>B</button></Tooltip>);
+    await user.hover(container.querySelector("button")!); await settle();
+    expect(tip()).not.toBeNull();
+    await user.click(container.querySelector("button")!); await settle();
+    expect(tip()).toBeNull();
+  });
+  it("only one tooltip is open at a time", async () => {
+    const { container, user } = mount(() => <>
+      <Tooltip content="One" openDelay={0}><button>1</button></Tooltip>
+      <Tooltip content="Two" openDelay={0}><button>2</button></Tooltip>
+    </>);
+    const [a, b] = container.querySelectorAll("button");
+    await user.hover(a); await settle();
+    expect(tip()!.textContent).toBe("One");
+    await user.hover(b); await settle();
+    expect(document.querySelectorAll('[role="tooltip"]').length).toBe(1);
+    expect(tip()!.textContent).toBe("Two");
+  });
+  it("the pointer can cross from the trigger onto the tooltip; leaving both closes it", async () => {
+    const { container, user } = mount(() => <Tooltip content="Tip" openDelay={0}><button>B</button></Tooltip>);
+    await user.hover(container.querySelector("button")!); await settle();
+    const t = tip()!;
+    container.querySelector<HTMLElement>(".ds-tooltip-trigger")!.getBoundingClientRect = rect(100, 100, 40, 20);
+    t.getBoundingClientRect = rect(80, 60, 80, 30); // above the trigger, 10px gap
+    await user.pointer({ target: document.body, coords: { clientX: 120, clientY: 95 } }); await settle(); // in the gap
+    expect(tip()).not.toBeNull();
+    await user.pointer({ target: t, coords: { clientX: 120, clientY: 70 } }); await settle();
+    expect(tip()).not.toBeNull();
+    await user.pointer({ target: document.body, coords: { clientX: 400, clientY: 400 } }); await settle();
+    expect(tip()).toBeNull();
+  });
+  it("Escape is marked handled, so an enclosing dialog stays open", async () => {
+    let prevented: boolean | undefined;
+    const onKey = (e: KeyboardEvent) => { prevented = e.defaultPrevented; };
+    window.addEventListener("keydown", onKey);
+    try {
+      const { user } = mount(() => <Tooltip content="Tip" defaultOpen><button>B</button></Tooltip>);
+      await settle();
+      await user.keyboard("{Escape}"); await settle();
+      expect(tip()).toBeNull();
+      expect(prevented).toBe(true);
+      await user.keyboard("{Escape}");
+      expect(prevented).toBe(false); // only while open
+    } finally { window.removeEventListener("keydown", onKey); }
+  });
+  it("a press outside closes it", async () => {
+    const { user } = mount(() => <><Tooltip content="Tip" defaultOpen><button>B</button></Tooltip><p>outside</p></>);
+    await settle();
+    await user.click(document.querySelector("p")!); await settle();
+    expect(tip()).toBeNull();
+  });
+  it("inside a dialog, renders into the dialog instead of <body>", async () => {
+    mount(() => <div role="dialog"><Tooltip content="Tip" defaultOpen><button>B</button></Tooltip></div>);
+    await settle();
+    expect(tip()!.parentElement).toBe(document.querySelector('[role="dialog"]'));
+  });
+  it("inside a Modal (a detached subtree on first render), renders into the dialog and is positioned", async () => {
+    mount(() => <Modal title="M" open><Tooltip content="Tip" open><button>B</button></Tooltip></Modal>);
+    await settle(); await painted(); await settle();
+    expect(document.querySelectorAll('[role="tooltip"]').length).toBe(1); // no stale copy left in <body>
+    expect(tip()!.parentElement!.getAttribute("role")).toBe("dialog");
+    expect(tip()!.style.getPropertyValue("--ds-floating-transform-origin")).toBe("bottom center");
+  });
+  it("stays mounted while its closing animation runs", async () => {
+    const style = document.createElement("style");
+    style.textContent = ".ds-tooltip[data-closed] { animation-name: ds-tooltip-out; animation-duration: 100ms; }";
+    document.head.append(style);
+    try {
+      const [o, setO] = createSignal(true);
+      mount(() => <Tooltip content="Tip" open={o()}><button>B</button></Tooltip>);
+      await settle();
+      const t = tip()!;
+      setO(false); await settle();
+      expect(t.isConnected).toBe(true);
+      expect(t.hasAttribute("data-closed")).toBe(true);
+      t.dispatchEvent(Object.assign(new Event("animationend"), { animationName: "ds-tooltip-out" })); await settle();
+      expect(t.isConnected).toBe(false);
+    } finally { style.remove(); }
+  });
+  it("right after one closes, another opens without its delay", async () => {
+    const { container, user } = mount(() => <>
+      <Tooltip content="One" openDelay={0}><button>1</button></Tooltip>
+      <Tooltip content="Two" openDelay={5000}><button>2</button></Tooltip>
+    </>);
+    const [a, b] = container.querySelectorAll("button");
+    await user.hover(a); await settle();
+    await user.unhover(a); await settle();
+    expect(tip()).toBeNull();
+    await user.hover(b); await settle();
+    expect(tip()!.textContent).toBe("Two");
   });
 });

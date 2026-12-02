@@ -28,12 +28,11 @@ const installed = join(app, "node_modules", ...pkg.name.split("/"));
 const write = (file, text) => { mkdirSync(dirname(join(app, file)), { recursive: true }); writeFileSync(join(app, file), text); };
 const step = (name) => console.log(`\n> ${name}`);
 
-// Per-component entry points that need `@kobalte/core` installed (directly or through Tooltip, Menu, …).
+// Per-component entry points that need `@kobalte/core` installed (directly or through Popover, Menu, …).
 // The root entry needs it too. Keep in sync with README.md and the Installation docs page.
 const KOBALTE_ENTRIES = [
-  "ai-context", "alert-dialog", "checkpoint", "command-menu", "context-card", "context-menu", "date-picker",
-  "description", "drawer", "inline-citation", "menu", "menubar", "message", "modal", "model-selector", "popover",
-  "relative-time-card", "select", "split-button", "toast", "tooltip",
+  "ai-context", "alert-dialog", "command-menu", "context-card", "context-menu", "date-picker", "drawer", "menu",
+  "menubar", "modal", "model-selector", "popover", "select", "split-button", "toast",
 ];
 
 rmSync(app, { recursive: true, force: true });
@@ -66,22 +65,26 @@ render(() => createComponent(IconProvider, { set: tabler, get children() {
   return createComponent(Button, { variant: "primary", get children() { return [createComponent(Icon, { name: "search" }), "Smoke"]; } });
 } }), document.getElementById("root"));
 `);
-// Per-component entry points only: these builds must not load the root barrel.
+// Per-component entry points only: these builds must not load the root barrel. Tooltip is here because it needs
+// @floating-ui/dom but not Kobalte, which the no-Kobalte builds below check.
 write("src/subpath.tsx", `import { Button, type ButtonProps } from "${pkg.name}/button";
 import { Card } from "${pkg.name}/card";
+import { Tooltip } from "${pkg.name}/tooltip";
 import { Icon, IconProvider } from "${pkg.name}/icons";
 import { tabler } from "${pkg.name}/icons/tabler";
 import { render } from "@solidjs/web";
 const props: ButtonProps = { variant: "primary" };
 render(() => (
-  <IconProvider set={tabler}><Card><Button {...props}><Icon name="search" />Smoke</Button></Card></IconProvider>
+  <IconProvider set={tabler}><Card><Tooltip content="Tip"><Button {...props}><Icon name="search" />Smoke</Button></Tooltip></Card></IconProvider>
 ), document.getElementById("root")!);
 `);
 write("src/subpath.js", `import { render, createComponent } from "@solidjs/web";
 import { Button } from "${pkg.name}/button";
+import { Tooltip } from "${pkg.name}/tooltip";
 import { Icon } from "${pkg.name}/icons";
-render(() => createComponent(Button, { variant: "primary", get children() { return [createComponent(Icon, { name: "search" }), "Smoke"]; } }),
-  document.getElementById("root"));
+render(() => createComponent(Tooltip, { content: "Tip", get children() {
+  return createComponent(Button, { variant: "primary", get children() { return [createComponent(Icon, { name: "search" }), "Smoke"]; } });
+} }), document.getElementById("root"));
 `);
 const page = (src) => `<!doctype html><html><body><div id="root"></div><script type="module" src="/src/${src}"></script></body></html>`;
 write("index.html", page("main.tsx"));
@@ -122,6 +125,10 @@ function assertRendered({ root, css }, label) {
   assert.match(css, /\.ds-btn--primary/, `${label}: Button stylesheet missing`);
   console.log(`  ok: ${label} renders, ${css.length} bytes of CSS`);
 }
+function assertTooltip({ root, css }, label) {
+  assert.ok(root.querySelector(".ds-tooltip-trigger button.ds-btn"), `${label}: Tooltip did not render around the Button`);
+  assert.match(css, /\.ds-tooltip\b/, `${label}: Tooltip stylesheet missing`);
+}
 
 step("vite build without the Solid plugin (compiled output)");
 assertRendered(await client("plain", "plain.html", []), "compiled");
@@ -133,6 +140,7 @@ for (const [label, html, plugins] of [["subpath compiled", "subpath-plain.html",
   step(`vite build from per-component entry points (${label})`);
   const result = await client(label.replace(" ", "-"), html, plugins);
   assertRendered(result, label);
+  assertTooltip(result, label);
   const barrel = result.modules.filter((id) => /\/lib\/(solid\/)?index\.js$/.test(id));
   assert.deepEqual(barrel, [], `${label}: the root barrel was bundled`);
 }
@@ -177,13 +185,15 @@ const bare = mkdtempSync(join(tmpdir(), "ds-smoke-no-kobalte-"));
 try {
   for (const f of ["src", "subpath.html", "subpath-plain.html", "package.json"]) cpSync(join(app, f), join(bare, f), { recursive: true });
   cpSync(installed, join(bare, "node_modules", ...pkg.name.split("/")), { recursive: true });
-  for (const dep of Object.keys(pkg.peerDependencies).filter((d) => !d.startsWith("@kobalte/"))) {
+  // Regular dependencies (@floating-ui/dom) are installed with the package, so they are linked in too.
+  for (const dep of [...Object.keys(pkg.peerDependencies), ...Object.keys(pkg.dependencies ?? {})].filter((d) => !d.startsWith("@kobalte/"))) {
     mkdirSync(dirname(join(bare, "node_modules", dep)), { recursive: true });
     symlinkSync(join(root, "node_modules", dep), join(bare, "node_modules", dep), "dir");
   }
   for (const [label, html, plugins] of [["no-kobalte compiled", "subpath-plain.html", []], ["no-kobalte solid", "subpath.html", [solid()]]]) {
     const result = await client(label.replace(" ", "-"), html, plugins, bare);
     assertRendered(result, label);
+    assertTooltip(result, label);
   }
 } finally {
   rmSync(bare, { recursive: true, force: true });

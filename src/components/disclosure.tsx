@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { callHandler } from "./callHandler";
 import { useControllable } from "./useControllable";
 import { focusable, rovingKeydown } from "./roving";
+import { afterExitAnimation } from "./presence";
 
 /**
  * In-house disclosure (show/hide) primitive behind Collapse, Accordion and the AI panels (Tool, Reasoning, Task, ...).
@@ -129,17 +130,7 @@ export function DisclosureContent(props: DisclosureContentProps) {
     if (first) return; // open on first render: no entrance animation (cleared on the next toggle)
     el.style.animationName = "";
     if (open) return;
-    const style = getComputedStyle(el);
-    const animated = style.animationName && style.animationName !== "none" && style.animationDuration.split(",").some((d) => parseFloat(d) > 0);
-    if (!animated) { setExited(true); return; }
-    const node = el;
-    // Only the closing animation counts: closing mid-opening cancels the opening one, and that cancel event arrives
-    // after this listener is attached.
-    const closing = style.animationName;
-    const done = (e: AnimationEvent) => { if (e.target === node && closing.split(",").map((n) => n.trim()).includes(e.animationName)) setExited(true); };
-    node.addEventListener("animationend", done);
-    node.addEventListener("animationcancel", done);
-    return () => { node.removeEventListener("animationend", done); node.removeEventListener("animationcancel", done); };
+    return afterExitAnimation(el, () => setExited(true));
   });
   return (
     <Show when={present()}>

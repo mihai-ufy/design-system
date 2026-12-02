@@ -1,0 +1,275 @@
+import { autoUpdate, computePosition, flip, offset, shift, type Placement } from "@floating-ui/dom";
+import { createEffect, createSignal, omit, onCleanup, Show } from "solid-js";
+import { Portal, type JSX } from "@solidjs/web";
+import type { Direction } from "./Direction";
+import { afterExitAnimation } from "./presence";
+import { useControllable } from "./useControllable";
+
+/**
+ * In-house primitive behind Tooltip and the hover cards (InlineCitationCard): content that opens while the pointer
+ * rests on, or focus is in, a trigger. It replaces Kobalte's Tooltip and HoverCard and keeps their contract:
+ *
+ * - trigger and content get `data-expanded` / `data-closed`; the content is portaled and stays mounted until its
+ *   closing CSS animation ends;
+ * - the content is positioned with Floating UI (flip and shift inside the viewport) and exposes
+ *   `--ds-floating-transform-origin`, the side it grows from, for the scale-in keyframes;
+ * - the pointer may cross from the trigger to the content (WCAG 1.4.13): a safe area between the two keeps it open;
+ * - Escape (marked handled, so an enclosing Modal stays open) and a press outside close it.
+ *
+ * Inside a dialog (Modal, Drawer, Popover, ...) the content is portaled into that dialog instead of `<body>`, so the
+ * dialog's focus trap, outside-press dismissal and `aria-hidden` on the rest of the page leave it alone. It uses
+ * `position: fixed`, so the dialog's `overflow` does not clip it.
+ */
+export interface HoverOverlayOptions {
+  /**
+   * `tooltip`: focus opens at once; a click on the trigger, blur and scrolling close at once; one tooltip is open at
+   * a time, and hovering another while one is open (or just after) skips its open delay.
+   * `card`: focus also waits for `openDelay`, blur for `closeDelay`.
+   */
+  kind: "tooltip" | "card";
+  open?: () => boolean | undefined;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  disabled?: () => boolean | undefined;
+  openDelay: () => number;
+  closeDelay: () => number;
+}
+
+export interface HoverOverlayContentProps extends JSX.HTMLAttributes<HTMLDivElement> {
+  /** Physical placement (resolve logical `start`/`end` first); `-start`/`-end` alignments follow `dir`. */
+  placement: Placement;
+  /** Distance from the trigger, in px. */
+  gutter: number;
+  dir: Direction;
+}
+
+/** How long after a tooltip closes another one opens without its delay. */
+const SKIP_DELAY = 300;
+/** Closes the open tooltip, if any (one tooltip at a time). */
+let closeOpenTooltip: (() => void) | undefined;
+let skipDelayUntil = 0;
+
+const OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" } as const;
+type Side = keyof typeof OPPOSITE;
+
+/** The side and corner the content grows from: the one facing the trigger. */
+function transformOrigin(placement: Placement, dir: Direction) {
+  const [side, align] = placement.split("-") as [Side, "start" | "end" | undefined];
+  if (!align) return `${OPPOSITE[side]} center`;
+  if (side === "left" || side === "right") return `${OPPOSITE[side]} ${align === "start" ? "top" : "bottom"}`;
+  return `${OPPOSITE[side]} ${(align === "start") === (dir === "ltr") ? "left" : "right"}`;
+}
+
+/** The far half of the trigger, the gap and the content: where the pointer may travel without closing it. */
+function safeArea(placement: Placement, a: DOMRect, f: DOMRect): [number, number][] {
+  const side = placement.split("-")[0] as Side;
+  if (side === "top" || side === "bottom") {
+    const cy = a.top + a.height / 2;
+    const [near, far] = side === "top" ? [f.bottom, f.top] : [f.top, f.bottom];
+    return [[a.left, cy], [f.left, near], [f.left, far], [f.right, far], [f.right, near], [a.right, cy]];
+  }
+  const cx = a.left + a.width / 2;
+  const [near, far] = side === "left" ? [f.right, f.left] : [f.left, f.right];
+  return [[cx, a.top], [near, f.top], [far, f.top], [far, f.bottom], [near, f.bottom], [cx, a.bottom]];
+}
+
+function inPolygon(x: number, y: number, poly: [number, number][]) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+export function createHoverOverlay(o: HoverOverlayOptions) {
+  const tooltip = o.kind === "tooltip";
+  const [open, setOpen] = useControllable(() => o.open?.(), o.defaultOpen ?? false, (v) => o.onOpenChange?.(v));
+  const [trigger, setTrigger] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
+  const [content, setContent] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
+  let placement: Placement = "top";
+  let openTimer: ReturnType<typeof setTimeout> | undefined;
+  let closeTimer: ReturnType<typeof setTimeout> | undefined;
+  /** The pointer is over the trigger, the content or the safe area between them. */
+  let hovering = false;
+  /** Focus is in the trigger or the content, and did not arrive by a click (a click is hovering). */
+  let focused = false;
+  let pointerDown = false;
+
+  const cancelOpen = () => { clearTimeout(openTimer); openTimer = undefined; };
+  const cancelClose = () => { clearTimeout(closeTimer); closeTimer = undefined; };
+  const hide = () => {
+    cancelOpen(); cancelClose();
+    if (closeOpenTooltip === hide) { closeOpenTooltip = undefined; skipDelayUntil = Date.now() + SKIP_DELAY; }
+    if (open()) setOpen(false);
+  };
+  const show = () => {
+    cancelOpen(); cancelClose();
+    if (o.disabled?.()) return;
+    if (tooltip) { if (closeOpenTooltip !== hide) closeOpenTooltip?.(); closeOpenTooltip = hide; }
+    if (!open()) setOpen(true);
+  };
+  const scheduleOpen = (immediate: boolean) => {
+    cancelClose();
+    if (open() || openTimer || o.disabled?.()) return;
+    const warm = tooltip && (!!closeOpenTooltip || Date.now() < skipDelayUntil);
+    if (immediate || warm || o.openDelay() <= 0) show();
+    else openTimer = setTimeout(show, o.openDelay());
+  };
+  /** Pointer and focus are both gone: close, after `closeDelay` unless `immediate`. */
+  const release = (immediate = false) => {
+    if (hovering || focused) return;
+    cancelOpen();
+    if (!open()) return;
+    if (immediate || o.closeDelay() <= 0) hide();
+    else closeTimer ??= setTimeout(hide, o.closeDelay());
+  };
+
+  const within = (node: EventTarget | null) =>
+    node instanceof Node && (!!trigger()?.contains(node) || !!content()?.contains(node));
+  const inSafeArea = (e: PointerEvent) => {
+    const t = trigger(), c = content();
+    return !!t && !!c && open() && inPolygon(e.clientX, e.clientY, safeArea(placement, t.getBoundingClientRect(), c.getBoundingClientRect()));
+  };
+  const onPointerEnter = (e: PointerEvent) => {
+    if (e.pointerType === "touch") return;
+    hovering = true;
+    if (e.currentTarget === trigger()) scheduleOpen(false);
+    else cancelClose();
+  };
+  const onPointerLeave = (e: PointerEvent) => {
+    if (e.pointerType === "touch" || within(e.relatedTarget) || inSafeArea(e)) return;
+    hovering = false;
+    release();
+  };
+  const onPointerDown = () => {
+    pointerDown = true;
+    document.addEventListener("pointerup", () => { pointerDown = false; }, { once: true });
+  };
+  const onFocusIn = (e: FocusEvent) => {
+    if (focused || pointerDown) return;
+    focused = true;
+    if (e.currentTarget === trigger()) scheduleOpen(tooltip);
+  };
+  const onFocusOut = (e: FocusEvent) => {
+    if (within(e.relatedTarget)) return;
+    focused = false;
+    release(tooltip);
+  };
+
+  // Document listeners while open: leaving the safe area, Escape, a press outside and (tooltips) scrolling.
+  createEffect(open, (isOpen) => {
+    if (!isOpen) return;
+    const onMove = (e: PointerEvent) => {
+      if (!hovering || e.pointerType === "touch" || within(e.target) || inSafeArea(e)) return;
+      hovering = false;
+      release();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      e.preventDefault();
+      const refocus = within(document.activeElement) && !trigger()?.contains(document.activeElement);
+      hovering = false;
+      hide();
+      // Focus was in the closing content: give it back to the trigger, without reopening.
+      if (refocus) { focused = true; trigger()?.focus(); }
+    };
+    const onPress = (e: PointerEvent) => { if (!within(e.target)) { hovering = false; hide(); } };
+    const onScroll = (e: Event) => { const t = trigger(); if (t && e.target instanceof Node && e.target.contains(t)) hide(); };
+    document.addEventListener("pointermove", onMove, true);
+    document.addEventListener("keydown", onKey, true);
+    document.addEventListener("pointerdown", onPress, true);
+    if (tooltip) window.addEventListener("scroll", onScroll, true);
+    return () => {
+      document.removeEventListener("pointermove", onMove, true);
+      document.removeEventListener("keydown", onKey, true);
+      document.removeEventListener("pointerdown", onPress, true);
+      window.removeEventListener("scroll", onScroll, true);
+    };
+  });
+
+  onCleanup(() => {
+    cancelOpen(); cancelClose();
+    if (closeOpenTooltip === hide) closeOpenTooltip = undefined;
+  });
+
+  const dataset = () => ({ "data-expanded": open() ? "" : undefined, "data-closed": open() ? undefined : "" });
+
+  /** Spread on the trigger element, with `dataset()`. */
+  const triggerProps = {
+    ref: setTrigger,
+    onPointerEnter,
+    onPointerLeave,
+    onPointerDown,
+    onFocusIn,
+    onFocusOut,
+    // A click on a tooltip's trigger acts on it: get out of the way until the pointer comes back.
+    onClick: () => { if (tooltip) { hovering = false; focused = false; hide(); } },
+  };
+
+  function Content(props: HoverOverlayContentProps) {
+    const rest = omit(props, "placement", "gutter", "dir", "style", "children");
+    // `exited` turns true once the closing animation has finished; until then the closed content stays mounted.
+    const [exited, setExited] = createSignal(!open());
+    createEffect(open, (isOpen) => {
+      if (isOpen) { setExited(false); return; }
+      const el = content();
+      if (!el) { setExited(true); return; }
+      return afterExitAnimation(el, () => setExited(true));
+    });
+    createEffect(
+      () => ({ t: trigger(), c: content(), placement: props.placement, gutter: props.gutter, dir: props.dir }),
+      ({ t, c, ...p }) => {
+        if (!t || !c) return;
+        const update = () =>
+          computePosition(t, c, {
+            strategy: "fixed",
+            placement: p.placement,
+            middleware: [offset(p.gutter), flip({ padding: 8 }), shift({ padding: 8 })],
+          }).then((pos) => {
+            placement = pos.placement;
+            c.style.left = `${Math.round(pos.x)}px`;
+            c.style.top = `${Math.round(pos.y)}px`;
+            c.style.setProperty("--ds-floating-transform-origin", transformOrigin(pos.placement, p.dir));
+          });
+        return autoUpdate(t, c, update);
+      },
+    );
+    // Where to portal: the enclosing dialog, else <body>. Inside another portal (a Modal's content) the trigger is still
+    // in a detached subtree on first render, so wait until it is in the document; the host is then fixed, because
+    // moving a Portal to another mount leaves a stale copy of its content behind.
+    const [host, setHost] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
+    createEffect(trigger, (t) => {
+      if (!t || host()) return;
+      let frame = 0;
+      const find = () => {
+        if (t.isConnected) setHost(t.closest<HTMLElement>('[role="dialog"], [role="alertdialog"]') ?? t.ownerDocument.body);
+        else frame = requestAnimationFrame(find);
+      };
+      find();
+      return () => cancelAnimationFrame(frame);
+    });
+    return (
+      <Show when={(open() || !exited()) && host()}>
+        <Portal mount={host()}>
+          <div
+            ref={setContent}
+            dir={props.dir}
+            {...dataset()}
+            {...rest}
+            style={{ position: "fixed", left: 0, top: 0, ...(props.style as JSX.CSSProperties | undefined) }}
+            onPointerEnter={onPointerEnter}
+            onPointerLeave={onPointerLeave}
+            onPointerDown={onPointerDown}
+            onFocusIn={onFocusIn}
+            onFocusOut={onFocusOut}
+          >
+            {props.children}
+          </div>
+        </Portal>
+      </Show>
+    );
+  }
+
+  return { open, trigger, triggerProps, dataset, Content };
+}
