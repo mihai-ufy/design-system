@@ -14,7 +14,7 @@ export interface TooltipProps {
   /** Delay before opening, in ms. */
   openDelay?: number;
   closeDelay?: number;
-  /** Inverted (dark) style. */
+  /** Surface colours (dark on dark, light on light, with a border) instead of the default contrasting fill. */
   inverted?: boolean;
   disabled?: boolean;
   open?: boolean;

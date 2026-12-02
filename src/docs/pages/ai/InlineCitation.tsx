@@ -77,6 +77,7 @@ export default function InlineCitationPage() {
         <ul>
           <li>The badge is a real link with an accessible name listing the host and extra source count.</li>
           <li>The card opens on keyboard focus as well as hover and closes with Escape.</li>
+          <li>While it is open, Tab from the badge reaches the previous/next arrows and the source link, then moves on to the rest of the page.</li>
           <li>Carousel buttons are labelled and the current position is announced politely.</li>
         </ul>
       </Section>

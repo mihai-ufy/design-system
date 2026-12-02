@@ -43,7 +43,10 @@ export function useStyles(...files: string[]) {
   for (const f of readdirSync("src/tokens").filter((f) => f.endsWith(".css")))
     for (const m of readFileSync(`src/tokens/${f}`, "utf8").matchAll(/(--ds-[\w-]+)\s*:\s*([^;]+);/g)) if (!tokens.has(m[1])) tokens.set(m[1], m[2].trim());
   const style = document.createElement("style");
-  style.textContent = files.map((f) => readFileSync(f, "utf8")).join("\n").replace(/var\((--ds-[\w-]+)\)/g, (s, name) => tokens.get(name) ?? s);
+  // Tokens may point at other tokens (`--ds-surface: var(--ds-gray-0)`): substitute until nothing is left to resolve.
+  let css = files.map((f) => readFileSync(f, "utf8")).join("\n");
+  for (let i = 0, prev = ""; i < 10 && prev !== css; i++) { prev = css; css = css.replace(/var\((--ds-[\w-]+)\)/g, (s, name) => tokens.get(name) ?? s); }
+  style.textContent = css;
   document.head.append(style);
   styles.push(style);
 }

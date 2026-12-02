@@ -89,6 +89,35 @@ describe("InlineCitation", () => {
     await new Promise((r) => setTimeout(r, 20)); await settle();
     expect(document.querySelector(".ds-icite__card")).toBeNull(); // not reopened by the returned focus
   });
+  it("Tab from the trigger walks the open card, then moves on past the trigger", async () => {
+    const { container, user } = mount(() => <><InlineCitationCard sources={sources} openDelay={0} /><button>after</button></>);
+    const a = container.querySelector("a")!;
+    a.focus(); await settle();
+    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
+    await user.tab(); await settle();
+    expect(document.activeElement!.getAttribute("aria-label")).toBe("Previous source");
+    await user.tab(); await settle();
+    expect(document.activeElement!.getAttribute("aria-label")).toBe("Next source");
+    await user.keyboard("{Enter}"); await settle();
+    expect(document.querySelector(".ds-icite__card")!.textContent).toContain("2/2");
+    await user.tab(); await settle();
+    expect(document.activeElement!.className).toBe("ds-icite__url");
+    await user.tab({ shift: true }); await user.tab({ shift: true }); await settle();
+    expect(document.activeElement!.getAttribute("aria-label")).toBe("Previous source");
+    await user.tab({ shift: true }); await settle();
+    expect(document.activeElement).toBe(a);
+    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
+    await user.tab(); await user.tab(); await user.tab(); await user.tab(); await settle();
+    expect(document.activeElement).toBe(container.querySelector("button"));
+    await new Promise((r) => setTimeout(r, 200)); await settle();
+    expect(document.querySelector(".ds-icite__card")).toBeNull();
+  });
+  it("Tab while the card is closed moves on as usual", async () => {
+    const { container, user } = mount(() => <><InlineCitationCard sources={sources} openDelay={500} /><button>after</button></>);
+    container.querySelector("a")!.focus(); await settle();
+    await user.tab(); await settle();
+    expect(document.activeElement).toBe(container.querySelector("button"));
+  });
   it("a press outside closes it", async () => {
     const { container, user } = mount(() => <><InlineCitationCard sources={sources} openDelay={0} /><p>outside</p></>);
     container.querySelector("a")!.focus(); await settle();

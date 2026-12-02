@@ -74,11 +74,11 @@ import { tabler } from "@neaguio/design-system/icons/tabler";`} />
         <Code code={`import { Button } from "@neaguio/design-system/button";
 import { Tabs } from "@neaguio/design-system/tabs";`} />
         <p>
-          These entry points need Kobalte: <code>alert-dialog</code>, <code>command-menu</code>, <code>context-card</code>,{" "}
+          These entry points need Kobalte: <code>alert-dialog</code>, <code>command-menu</code>,{" "}
           <code>context-menu</code>, <code>date-picker</code>, <code>drawer</code>, <code>menu</code>, <code>menubar</code>,{" "}
           <code>modal</code>, <code>popover</code>, <code>select</code>, <code>split-button</code> and <code>toast</code>,
-          and the components built on them: <code>ai-context</code> and <code>model-selector</code>. Tooltip and
-          InlineCitationCard do not, nor do the components that use them (<code>description</code>,{" "}
+          and the components built on them: <code>ai-context</code> and <code>model-selector</code>. Tooltip, ContextCard
+          and InlineCitationCard do not, nor do the components that use them (<code>description</code>,{" "}
           <code>relative-time-card</code>, <code>message</code>, <code>checkpoint</code>).
         </p>
       </Section>
