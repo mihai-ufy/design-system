@@ -3301,6 +3301,11 @@
           "type": "string",
           "description": "Accessible name of the nav landmark.",
           "default": "Breadcrumb"
+        },
+        {
+          "name": "BreadcrumbLink",
+          "type": "a attributes | button attributes",
+          "description": "Ancestor crumb: a link with href; with onClick and no href, a <button type=\"button\"> styled the same (state-driven navigation)."
         }
       ],
       "import": "Breadcrumb",
