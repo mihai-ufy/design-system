@@ -608,6 +608,21 @@
           "name": "placement",
           "type": "string",
           "description": "e.g. bottom-start, top, right-start."
+        },
+        {
+          "name": "triggerVariant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+          "description": "Button variant of the trigger (default secondary)."
+        },
+        {
+          "name": "triggerSize",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Button size of the trigger (default md)."
+        },
+        {
+          "name": "triggerClass",
+          "type": "string",
+          "description": "Replaces the trigger classes entirely; prefer triggerVariant / triggerSize."
         }
       ],
       "import": "Menu"
@@ -644,7 +659,7 @@
         {
           "name": "trigger",
           "type": "JSX.Element",
-          "description": "Opener."
+          "description": "Opener. Pass a Button: it stays the only tab stop (its wrapper is presentational). Text is wrapped in a button."
         },
         {
           "name": "open",
@@ -670,6 +685,11 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "description": "Width."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(e: SubmitEvent) => void",
+          "description": "Wraps body and actions in one form, so a type=\"submit\" Button in actions submits the body fields. Default submission is prevented."
         }
       ],
       "import": "Modal"
@@ -1037,7 +1057,7 @@
         {
           "name": "items",
           "type": "{value,label,content?,disabled?}[]",
-          "description": "Tabs.",
+          "description": "Tabs. Without any content the component renders only the tab strip (no panels).",
           "required": true
         },
         {
@@ -1064,6 +1084,11 @@
           "name": "onChange",
           "type": "(value: string) => void",
           "description": "Change handler."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
         }
       ],
       "import": "Tabs"
@@ -5792,8 +5817,8 @@
         },
         {
           "name": "maxHeight",
-          "type": "number",
-          "description": "Max height of the scroll area in px."
+          "type": "number | string",
+          "description": "Max height of the scroll area: pixels (default 320) or any CSS length (\"50vh\", \"none\"). To fill a flex parent pass \"none\" and stretch the Terminal via class (e.g. flex: 1)."
         },
         {
           "name": "class",
