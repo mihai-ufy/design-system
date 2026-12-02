@@ -45,7 +45,7 @@ export default function MenuPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Menu, type MenuEntry } from "@mihai-ufy/design-system";
+        <Code code={`import { Menu, type MenuEntry } from "@neaguio/design-system";
 
 const items: MenuEntry[] = [
   { label: "Profile" },

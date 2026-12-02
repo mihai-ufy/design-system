@@ -42,7 +42,7 @@ export default function RadioPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Radio } from "@mihai-ufy/design-system";
+        <Code code={`import { Radio } from "@neaguio/design-system";
 
 const plans = [
   { value: "free", label: "Free" },

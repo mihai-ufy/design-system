@@ -29,7 +29,7 @@ export default function ShowMorePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { ShowMore } from "@mihai-ufy/design-system";
+        <Code code={`import { ShowMore } from "@neaguio/design-system";
 
 <ShowMore collapsedHeight={80} moreLabel="Read more">…</ShowMore>`} />
       </Section>

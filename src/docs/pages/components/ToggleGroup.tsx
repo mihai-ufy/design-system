@@ -45,7 +45,7 @@ export default function ToggleGroupPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { ToggleGroup } from "@mihai-ufy/design-system";
+        <Code code={`import { ToggleGroup } from "@neaguio/design-system";
 
 <ToggleGroup items={items} value={value()} onChange={setValue} aria-label="Alignment" />`} />
       </Section>

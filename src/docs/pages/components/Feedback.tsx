@@ -16,7 +16,7 @@ export default function FeedbackPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Feedback } from "@mihai-ufy/design-system";
+        <Code code={`import { Feedback } from "@neaguio/design-system";
 
 <Feedback label="How was checkout?" onSubmit={(rating, comment) => send(rating, comment)} />`} />
       </Section>

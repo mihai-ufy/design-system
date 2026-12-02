@@ -29,7 +29,7 @@ export default function TextareaPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Textarea } from "@mihai-ufy/design-system";
+        <Code code={`import { Textarea } from "@neaguio/design-system";
 
 <Textarea label="Message" rows={4} />`} />
       </Section>

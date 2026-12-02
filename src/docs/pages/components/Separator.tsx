@@ -29,7 +29,7 @@ export default function SeparatorPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Separator } from "@mihai-ufy/design-system";
+        <Code code={`import { Separator } from "@neaguio/design-system";
 
 <Separator />`} />
       </Section>

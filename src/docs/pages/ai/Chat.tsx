@@ -86,7 +86,7 @@ export default function ChatPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Chat, ChatMessage, ChatInput } from "@mihai-ufy/design-system";
+        <Code code={`import { Chat, ChatMessage, ChatInput } from "@neaguio/design-system";
 
 <Chat footer={<ChatInput onSend={(text) => send(text)} />}>
   <ChatMessage role="user">Hello</ChatMessage>

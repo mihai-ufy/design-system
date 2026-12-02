@@ -68,7 +68,7 @@ export default function PromptInputPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { PromptInput } from "@mihai-ufy/design-system";
+        <Code code={`import { PromptInput } from "@neaguio/design-system";
 
 <PromptInput status={status()} onSubmit={(m) => send(m.text, m.attachments)} onStop={abort} />`} />
       </Section>

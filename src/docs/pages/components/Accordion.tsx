@@ -46,7 +46,7 @@ export default function AccordionPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@mihai-ufy/design-system";
+        <Code code={`import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@neaguio/design-system";
 
 <Accordion>
   <AccordionItem value="a">

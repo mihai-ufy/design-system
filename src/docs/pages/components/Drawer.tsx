@@ -32,7 +32,7 @@ export default function DrawerPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Button, Drawer } from "@mihai-ufy/design-system";
+        <Code code={`import { Button, Drawer } from "@neaguio/design-system";
 
 <Drawer trigger={<Button>Open</Button>} title="Filters">…</Drawer>`} />
       </Section>

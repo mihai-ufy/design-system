@@ -20,7 +20,7 @@ export default function ProgressPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Progress } from "@mihai-ufy/design-system";
+        <Code code={`import { Progress } from "@neaguio/design-system";
 
 <Progress value={60} max={100} label="Upload" showValue />`} />
       </Section>

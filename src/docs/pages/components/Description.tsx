@@ -21,7 +21,7 @@ export default function DescriptionPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Description } from "@mihai-ufy/design-system";
+        <Code code={`import { Description } from "@neaguio/design-system";
 
 <Description title="Region">Frankfurt (fra1)</Description>`} />
       </Section>

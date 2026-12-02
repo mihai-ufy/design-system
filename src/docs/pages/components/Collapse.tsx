@@ -41,7 +41,7 @@ export default function CollapsePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Collapse } from "@mihai-ufy/design-system";
+        <Code code={`import { Collapse } from "@neaguio/design-system";
 
 <Collapse title="Details" defaultOpen>Hidden content</Collapse>`} />
       </Section>

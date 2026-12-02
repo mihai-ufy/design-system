@@ -42,7 +42,7 @@ export default function ResizablePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@mihai-ufy/design-system";
+        <Code code={`import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@neaguio/design-system";
 
 <ResizablePanelGroup direction="horizontal" style={{ height: "200px" }}>
   <ResizablePanel defaultSize={50}>…</ResizablePanel>

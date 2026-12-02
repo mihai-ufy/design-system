@@ -27,7 +27,7 @@ export default function PaginationPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Pagination } from "@mihai-ufy/design-system";
+        <Code code={`import { Pagination } from "@neaguio/design-system";
 
 <Pagination total={20} defaultPage={1} onChange={(page) => load(page)} />`} />
       </Section>

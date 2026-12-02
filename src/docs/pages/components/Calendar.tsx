@@ -26,7 +26,7 @@ export default function CalendarPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Calendar } from "@mihai-ufy/design-system";
+        <Code code={`import { Calendar } from "@neaguio/design-system";
 
 <Calendar defaultValue={new Date()} onChange={(d) => console.log(d)} />`} />
       </Section>

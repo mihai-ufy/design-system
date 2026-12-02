@@ -31,7 +31,7 @@ export default function NavigationMenuPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { NavigationMenu } from "@mihai-ufy/design-system";
+        <Code code={`import { NavigationMenu } from "@neaguio/design-system";
 
 <NavigationMenu
   aria-label="Main"

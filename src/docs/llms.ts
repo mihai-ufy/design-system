@@ -18,9 +18,9 @@ const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 export function generateLlmsTxt(sections: LlmsSection[], components: LlmsComponent[], siteUrl = SITE_URL): string {
   const byKey = new Map(components.map((c) => [key(c.name), c]));
   const out: string[] = [
-    "# @mihai-ufy/design-system",
+    "# @neaguio/design-system",
     "",
-    "> SolidJS 2.0 design system built on Kobalte: CSS-variable tokens (light and dark) and accessible components. Install `@mihai-ufy/design-system` and import components from it (other icon sets from `@mihai-ufy/design-system/icons/<set>`). Components with status `planned` are documented but not implemented.",
+    "> SolidJS 2.0 design system built on Kobalte: CSS-variable tokens (light and dark) and accessible components. Install `@neaguio/design-system` and import components from it (other icon sets from `@neaguio/design-system/icons/<set>`). Components with status `planned` are documented but not implemented.",
     "",
   ];
   for (const s of sections) {

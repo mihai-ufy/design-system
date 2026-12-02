@@ -1,4 +1,4 @@
-# @mihai-ufy/design-system
+# @neaguio/design-system
 
 A SolidJS 2.0 design system: CSS-variable design tokens (light and dark), over 100 accessible components built on [Kobalte](https://kobalte.dev) (forms, overlays, navigation, data display, charts and AI chat building blocks) and five swappable icon sets.
 
@@ -7,7 +7,7 @@ A SolidJS 2.0 design system: CSS-variable design tokens (light and dark), over 1
 ## Install
 
 ```bash
-npm install @mihai-ufy/design-system solid-js @solidjs/web
+npm install @neaguio/design-system solid-js @solidjs/web
 ```
 
 `solid-js` and `@solidjs/web` (Solid **2.0**) are peer dependencies; Solid 1.x is not supported. The library is built and tested with Vite 8 and `vite-plugin-solid`; if you use TypeScript, 5.7 or newer is required:
@@ -27,7 +27,7 @@ export default defineConfig({ plugins: [solid()] });
 ## Use
 
 ```tsx
-import { Button, Card, TextField } from "@mihai-ufy/design-system";
+import { Button, Card, TextField } from "@neaguio/design-system";
 
 export function Subscribe() {
   return (
@@ -50,8 +50,8 @@ export function Subscribe() {
 Components draw icons through `<Icon name="search" />`, using Lucide names. Lucide is bundled; swap the whole app to another set with a provider:
 
 ```tsx
-import { IconProvider } from "@mihai-ufy/design-system";
-import { tabler } from "@mihai-ufy/design-system/icons/tabler"; // also: phosphor, remix, hugeicons
+import { IconProvider } from "@neaguio/design-system";
+import { tabler } from "@neaguio/design-system/icons/tabler"; // also: phosphor, remix, hugeicons
 
 <IconProvider set={tabler}><App /></IconProvider>;
 ```
@@ -60,9 +60,9 @@ import { tabler } from "@mihai-ufy/design-system/icons/tabler"; // also: phospho
 
 | Import | Contents |
 | --- | --- |
-| `@mihai-ufy/design-system` | Every component, hook and type, plus the Lucide icon set |
-| `@mihai-ufy/design-system/icons` | The icon layer only (`Icon`, `IconProvider`, `ICON_NAMES`, `lucide`) |
-| `@mihai-ufy/design-system/icons/<set>` | One extra icon set: `tabler`, `phosphor`, `remix`, `hugeicons` |
+| `@neaguio/design-system` | Every component, hook and type, plus the Lucide icon set |
+| `@neaguio/design-system/icons` | The icon layer only (`Icon`, `IconProvider`, `ICON_NAMES`, `lucide`) |
+| `@neaguio/design-system/icons/<set>` | One extra icon set: `tabler`, `phosphor`, `remix`, `hugeicons` |
 
 ## The `ds` CLI (for you and your agents)
 

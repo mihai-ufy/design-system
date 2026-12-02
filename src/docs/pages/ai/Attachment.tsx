@@ -29,7 +29,7 @@ export default function AttachmentPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Attachment } from "@mihai-ufy/design-system";
+        <Code code={`import { Attachment } from "@neaguio/design-system";
 
 <Attachment name="report.pdf" mediaType="application/pdf" />`} />
       </Section>

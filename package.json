@@ -1,5 +1,5 @@
 {
-  "name": "@mihai-ufy/design-system",
+  "name": "@neaguio/design-system",
   "version": "0.3.0",
   "description": "SolidJS 2 design system: design tokens, themeable components (forms, overlays, data display, AI chat) and swappable icon sets.",
   "keywords": [

@@ -142,7 +142,7 @@ export default function TablePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "@mihai-ufy/design-system";
+        <Code code={`import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "@neaguio/design-system";
 
 <Table aria-label="Deployments">
   <TableHead>

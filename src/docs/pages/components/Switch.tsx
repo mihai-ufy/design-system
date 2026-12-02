@@ -26,7 +26,7 @@ export default function SwitchPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Switch } from "@mihai-ufy/design-system";
+        <Code code={`import { Switch } from "@neaguio/design-system";
 
 <Switch label="Notifications" defaultChecked onChange={(checked) => …} />`} />
       </Section>

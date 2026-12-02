@@ -29,7 +29,7 @@ Design language: editorial precision (indigo `#6366F1` interactive color, Genera
 
 Components draw icons through one semantic layer (`src/icons`): `<Icon name="search" />` takes a Lucide-vocabulary name (`ICON_NAMES`) and the active set decides the glyph. We render SVG data ourselves because `lucide-solid` and friends require Solid 1.x.
 
-- Sets: Lucide (default, bundled), Tabler, Phosphor, Remix, Hugeicons, each published as `@mihai-ufy/design-system/icons/<set>`.
+- Sets: Lucide (default, bundled), Tabler, Phosphor, Remix, Hugeicons, each published as `@neaguio/design-system/icons/<set>`.
 - `#/icons` is a gallery of the full catalogs (lazy chunks built from the `@iconify-json/*` dev dependencies by the `icon-catalog` plugin in `vite.config.ts`).
 - Regenerate the sets after editing `scripts/icons/map.mjs`: `npm run icons:gen` (`--check` only reports missing mappings).
 
@@ -77,4 +77,4 @@ Releases are published to npm by `.github/workflows/release.yml` when a `v*` tag
 
 The workflow checks that the tag matches `package.json`, runs the full check suite, publishes with provenance, and creates a GitHub release from the changelog section. Versions with a prerelease suffix (`1.0.0-rc.1`) are published under the `next` dist-tag.
 
-The package is published as `@mihai-ufy/design-system`. One-time setup on npmjs.com: create the `@mihai-ufy` scope, then add this repository and `release.yml` as a [trusted publisher](https://docs.npmjs.com/trusted-publishers) for the package, so the workflow needs no token. For the very first publish, before the package exists on npm, either publish once by hand (`npm publish`) or add an `NPM_TOKEN` repository secret (the workflow uses it when present).
+The package is published as `@neaguio/design-system`. One-time setup on npmjs.com: sign in as `neaguio`, the npm user that owns the `@neaguio` scope, then add this repository and `release.yml` as a [trusted publisher](https://docs.npmjs.com/trusted-publishers) for the package, so the workflow needs no token. For the very first publish, before the package exists on npm, either publish once by hand (`npm publish`) or add an `NPM_TOKEN` repository secret (the workflow uses it when present).

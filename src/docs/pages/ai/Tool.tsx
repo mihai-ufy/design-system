@@ -62,7 +62,7 @@ export default function ToolPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput } from "@mihai-ufy/design-system";
+        <Code code={`import { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput } from "@neaguio/design-system";
 
 <Tool>
   <ToolHeader name="read_file" state="output-available" />

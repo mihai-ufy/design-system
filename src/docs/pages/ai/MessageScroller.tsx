@@ -61,7 +61,7 @@ const add = () => setMsgs((m) => [...m, { user: m.length % 2 === 0, text: \`Mess
       </Example>
 
       <Section title="Usage" description="It fills its parent, so place it in a container with a fixed height.">
-        <Code code={`import { MessageScroller } from "@mihai-ufy/design-system";
+        <Code code={`import { MessageScroller } from "@neaguio/design-system";
 
 <div style={{ height: "320px" }}>
   <MessageScroller label="Conversation" busy={streaming()}>

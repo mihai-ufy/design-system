@@ -30,7 +30,7 @@ export default function ChoiceboxPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Choicebox } from "@mihai-ufy/design-system";
+        <Code code={`import { Choicebox } from "@neaguio/design-system";
 
 const opts = [
   { value: "hobby", label: "Hobby", description: "For personal projects." },

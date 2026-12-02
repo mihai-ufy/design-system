@@ -24,7 +24,7 @@ export default function ScrollerPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Scroller } from "@mihai-ufy/design-system";
+        <Code code={`import { Scroller } from "@neaguio/design-system";
 
 <Scroller label="Items" style={{ height: "160px" }}>…</Scroller>`} />
       </Section>

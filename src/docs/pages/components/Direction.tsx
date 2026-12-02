@@ -26,7 +26,7 @@ export default function DirectionPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { DirectionProvider, useDirection } from "@mihai-ufy/design-system";
+        <Code code={`import { DirectionProvider, useDirection } from "@neaguio/design-system";
 
 function Current() {
   const dir = useDirection();

@@ -25,7 +25,7 @@ export default function TogglePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Toggle } from "@mihai-ufy/design-system";
+        <Code code={`import { Toggle } from "@neaguio/design-system";
 
 <Toggle defaultPressed aria-label="Italic"><i>I</i></Toggle>`} />
       </Section>

@@ -28,7 +28,7 @@ export default function DatePickerPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { DatePicker } from "@mihai-ufy/design-system";
+        <Code code={`import { DatePicker } from "@neaguio/design-system";
 
 <DatePicker aria-label="Date" onChange={(date) => …} />`} />
       </Section>

@@ -38,7 +38,7 @@ export default function BubblePage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Bubble, BubbleContent } from "@mihai-ufy/design-system";
+        <Code code={`import { Bubble, BubbleContent } from "@neaguio/design-system";
 
 <Bubble align="end">
   <BubbleContent>Summarise this document.</BubbleContent>

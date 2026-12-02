@@ -16,6 +16,7 @@ const available = registry.components.filter((c) => c.status === "available");
 const planned = registry.components.filter((c) => c.status === "planned");
 
 test("--version prints package version", () => assert.equal(ok("-V").trim(), pkg.version));
+test("docs lookup prints imports from the published package name", () => assert.match(ok("docs", "lookup", "Button"), new RegExp(`from "${pkg.name}";`)));
 test("--help and no args print usage", () => {
   assert.match(ok("--help"), /Usage: ds/);
   assert.match(ok(), /Commands:/);
