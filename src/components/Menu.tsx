@@ -62,7 +62,9 @@ export function Menu(props: MenuProps) {
         {props.trigger}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content class="ds-menu" dir={dir()}>
+        {/* Kobalte focuses the first item (keyboard) or the menu (pointer) itself; without this, the focus
+            trap's own initial focus lands a frame later and pulls focus off the highlighted item. */}
+        <DropdownMenu.Content class="ds-menu" dir={dir()} onOpenAutoFocus={(e: Event) => e.preventDefault()}>
           <MenuEntries items={props.items} />
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
