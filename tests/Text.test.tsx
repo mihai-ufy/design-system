@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { Text } from "../src/components/Text";
 
 describe("Text", () => {
@@ -64,5 +64,26 @@ describe("Text class", () => {
     const c = container.firstElementChild!.getAttribute("class")!;
     expect(c).toBe(c.trim());
     expect(c).not.toContain("undefined");
+  });
+  it("size and weight \"inherit\" set no token class and keep the surrounding size, line height and weight", () => {
+    useStyles("src/components/Text.css");
+    const { container } = mount(() => (
+      <h2 style={{ "font-size": "22px", "line-height": "30px", "font-weight": "600" }}>
+        Title <Text as="span" size="inherit" weight="inherit" color="muted">muted</Text>
+      </h2>
+    ));
+    const el = container.querySelector(".ds-text")!;
+    expect(el.className.trim()).toBe("ds-text ds-text--size-inherit ds-text--weight-inherit ds-text--muted");
+    const cs = getComputedStyle(el);
+    expect(cs.fontSize).toBe("22px");
+    expect(cs.lineHeight).toBe("30px");
+    expect(cs.fontWeight).toBe("600");
+  });
+  it("status colors use the --ds-*-text tokens, warning included", () => {
+    useStyles("src/components/Text.css");
+    const color = (c: "danger" | "success" | "warning") => getComputedStyle(mount(() => <Text color={c}>x</Text>).container.firstElementChild!).color;
+    expect(color("danger")).toBe("rgb(220, 38, 38)");
+    expect(color("success")).toBe("rgb(4, 120, 87)");
+    expect(color("warning")).toBe("rgb(180, 83, 9)");
   });
 });

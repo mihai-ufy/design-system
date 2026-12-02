@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { mount } from "./helpers";
 import { Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemSeparator } from "../src/components/Item";
 
@@ -103,5 +103,23 @@ describe("Item inside ItemGroup", () => {
     expect(items[1].getAttribute("role")).toBeNull();
     expect(items[2].getAttribute("role")).toBeNull(); // links keep their native role
     expect(container.querySelector(".solo")!.getAttribute("role")).toBeNull();
+  });
+  it("as=button takes a type, so it can submit its form", async () => {
+    const onSubmit = vi.fn((e: Event) => e.preventDefault());
+    const { container, user } = mount(() => <form onSubmit={onSubmit}><Item as="button" type="submit">Save</Item></form>);
+    const b = el(container) as HTMLButtonElement;
+    expect(b.type).toBe("submit");
+    await user.click(b);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+  });
+  it("as=button without type does not submit its form", async () => {
+    const onSubmit = vi.fn((e: Event) => e.preventDefault());
+    const { container, user } = mount(() => <form onSubmit={onSubmit}><Item as="button">Open</Item></form>);
+    await user.click(el(container));
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+  it("type is ignored when not rendered as a button", () => {
+    const { container } = mount(() => <Item type="submit">x</Item>);
+    expect(el(container).hasAttribute("type")).toBe(false);
   });
 });

@@ -8,6 +8,7 @@ const itemProps: PropRow[] = [
   ["size", '"default" | "sm"', '"default"', "Padding and gap density."],
   ["href", "string", "-", "Renders the item as an <a> link. Also accepts target and rel."],
   ["as", '"div" | "li" | "button" | "section"', '"div"', "Element to render when no href is set. Use button for clickable rows."],
+  ["type", '"button" | "submit" | "reset"', '"button"', "Button type when rendered as a button."],
   ["disabled", "boolean", "false", "Dims the item and removes interaction; a disabled link renders as a non-link."],
 ];
 const mediaProps: PropRow[] = [

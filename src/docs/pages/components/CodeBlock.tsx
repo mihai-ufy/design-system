@@ -7,6 +7,7 @@ const props: PropRow[] = [
   ["language", "string", "-", "Label shown in the header."],
   ["filename", "string", "-", "File name shown in the header; takes precedence over language."],
   ["lineNumbers", "boolean", "false", "Show line numbers."],
+  ["maxHeight", "number | string", "-", "Caps the height of the code area, which then scrolls (px or a CSS length such as \"50vh\")."],
   ["class", "string", "-", "Extra class names."],
 ];
 
@@ -26,6 +27,12 @@ export default function CodeBlockPage() {
       <Section title="Filename and line numbers" description={<><code>filename</code> replaces the language label in the header.</>}>
         <Example align="stretch" code={`<CodeBlock filename="App.tsx" lineNumbers code={source} />`}>
           <CodeBlock filename="App.tsx" lineNumbers code={`import { Button } from "./Button";\n\nexport const App = () => <Button>Save</Button>;`} />
+        </Example>
+      </Section>
+
+      <Section title="Max height" description={<>Long output such as a log scrolls inside the block past <code>maxHeight</code>; the header stays in view.</>}>
+        <Example align="stretch" code={`<CodeBlock filename="build.log" maxHeight={160} code={log} />`}>
+          <CodeBlock filename="build.log" maxHeight={160} code={Array.from({ length: 30 }, (_, i) => `[${String(i + 1).padStart(2, "0")}] step ${i + 1} done`).join("\n")} />
         </Example>
       </Section>
 

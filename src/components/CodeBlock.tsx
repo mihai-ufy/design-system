@@ -11,10 +11,12 @@ export interface CodeBlockProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Optional file name shown in the header. */
   filename?: string;
   lineNumbers?: boolean;
+  /** Caps the height of the code area, which then scrolls (px number or CSS length such as "50vh"). Default: no cap. */
+  maxHeight?: number | string;
 }
 
 export function CodeBlock(props: CodeBlockProps) {
-  const rest = omit(props, "code", "language", "filename", "lineNumbers", "class");
+  const rest = omit(props, "code", "language", "filename", "lineNumbers", "maxHeight", "class");
   const [copied, copy] = createCopy();
   const lines = () => props.code.replace(/\n$/, "").split("\n");
   return (
@@ -25,7 +27,10 @@ export function CodeBlock(props: CodeBlockProps) {
           {copied() ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre class="ds-codeblock__pre" dir="ltr" tabindex="0"><code>
+      <pre
+        class="ds-codeblock__pre" dir="ltr" tabindex="0"
+        style={props.maxHeight === undefined ? undefined : { "max-height": typeof props.maxHeight === "number" ? `${props.maxHeight}px` : props.maxHeight }}
+      ><code>
         <For each={lines()}>{(l, i) => (
           <span class="ds-codeblock__line" data-line={props.lineNumbers ? i() + 1 : undefined}>{l}{"\n"}</span>
         )}</For>
