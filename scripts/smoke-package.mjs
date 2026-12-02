@@ -4,8 +4,9 @@
 //   1. type-checks against the shipped .d.ts with `moduleResolution: "nodenext"`,
 //   2. builds and renders with plain Vite (compiled "default" export condition),
 //   3. builds and renders with vite-plugin-solid (JSX-preserving "solid" condition),
-//   4. server-renders with vite-plugin-solid in SSR mode,
-//   5. runs the shipped `ds` CLI against its packed registry.
+//   4. builds and renders from per-component entry points (`/button`) under both conditions, without the root barrel,
+//   5. server-renders with vite-plugin-solid in SSR mode,
+//   6. runs the shipped `ds` CLI against its packed registry.
 // The app sits inside the repo so solid-js, Kobalte and Vite resolve from the repo's node_modules.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -53,14 +54,34 @@ render(() => createComponent(IconProvider, { set: tabler, get children() {
   return createComponent(Button, { variant: "primary", get children() { return [createComponent(Icon, { name: "search" }), "Smoke"]; } });
 } }), document.getElementById("root"));
 `);
-write("index.html", `<!doctype html><html><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>`);
-write("plain.html", `<!doctype html><html><body><div id="root"></div><script type="module" src="/src/plain.js"></script></body></html>`);
+// Per-component entry points only: these builds must not load the root barrel.
+write("src/subpath.tsx", `import { Button, type ButtonProps } from "${pkg.name}/button";
+import { Card } from "${pkg.name}/card";
+import { Icon, IconProvider } from "${pkg.name}/icons";
+import { tabler } from "${pkg.name}/icons/tabler";
+import { render } from "@solidjs/web";
+const props: ButtonProps = { variant: "primary" };
+render(() => (
+  <IconProvider set={tabler}><Card><Button {...props}><Icon name="search" />Smoke</Button></Card></IconProvider>
+), document.getElementById("root")!);
+`);
+write("src/subpath.js", `import { render, createComponent } from "@solidjs/web";
+import { Button } from "${pkg.name}/button";
+import { Icon } from "${pkg.name}/icons";
+render(() => createComponent(Button, { variant: "primary", get children() { return [createComponent(Icon, { name: "search" }), "Smoke"]; } }),
+  document.getElementById("root"));
+`);
+const page = (src) => `<!doctype html><html><body><div id="root"></div><script type="module" src="/src/${src}"></script></body></html>`;
+write("index.html", page("main.tsx"));
+write("plain.html", page("plain.js"));
+write("subpath.html", page("subpath.tsx"));
+write("subpath-plain.html", page("subpath.js"));
 write("tsconfig.json", JSON.stringify({
   compilerOptions: {
     target: "ES2022", module: "NodeNext", moduleResolution: "NodeNext", jsx: "preserve", jsxImportSource: "@solidjs/web",
     strict: true, noEmit: true, allowImportingTsExtensions: true, skipLibCheck: false, types: [],
   },
-  include: ["src/App.tsx", "src/main.tsx", "src/server.tsx"],
+  include: ["src/App.tsx", "src/main.tsx", "src/server.tsx", "src/subpath.tsx"],
 }));
 // Listing the dependency matters: vite-plugin-solid reads it to bundle Solid libraries for SSR.
 write("package.json", JSON.stringify({ name: "smoke", private: true, type: "module", dependencies: { [pkg.name]: pkg.version } }));
@@ -68,15 +89,16 @@ write("package.json", JSON.stringify({ name: "smoke", private: true, type: "modu
 step("tsc (nodenext) against the shipped types");
 execFileSync(join(root, "node_modules/.bin/tsc"), ["-p", join(app, "tsconfig.json")], { stdio: "inherit" });
 
-/** Builds index.html/plain.html, runs the bundle in jsdom and returns the rendered DOM + emitted CSS. */
+/** Builds an html entry, runs the bundle in jsdom and returns the rendered DOM, emitted CSS and bundled module ids. */
 async function client(name, html, plugins) {
   const outDir = join(app, "dist", name);
-  await build({ root: app, configFile: false, logLevel: "warn", plugins, build: { outDir, rollupOptions: { input: join(app, html) } } });
+  const { output } = await build({ root: app, configFile: false, logLevel: "warn", plugins, build: { outDir, rollupOptions: { input: join(app, html) } } });
   const assets = join(outDir, "assets");
   const read = (ext) => readdirSync(assets).filter((f) => f.endsWith(ext)).map((f) => readFileSync(join(assets, f), "utf8")).join("\n");
   const dom = new JSDOM(`<!doctype html><div id="root"></div>`, { runScripts: "outside-only" });
   dom.window.eval(read(".js").replace(/^import\s.*$/gm, ""));
-  return { root: dom.window.document.getElementById("root"), css: read(".css") };
+  const modules = output.flatMap((o) => Object.keys(o.modules ?? {}));
+  return { root: dom.window.document.getElementById("root"), css: read(".css"), modules };
 }
 
 function assertRendered({ root, css }, label) {
@@ -94,6 +116,14 @@ assertRendered(await client("plain", "plain.html", []), "compiled");
 
 step("vite build with vite-plugin-solid (solid condition)");
 assertRendered(await client("solid", "index.html", [solid()]), "solid");
+
+for (const [label, html, plugins] of [["subpath compiled", "subpath-plain.html", []], ["subpath solid", "subpath.html", [solid()]]]) {
+  step(`vite build from per-component entry points (${label})`);
+  const result = await client(label.replace(" ", "-"), html, plugins);
+  assertRendered(result, label);
+  const barrel = result.modules.filter((id) => /\/lib\/(solid\/)?index\.js$/.test(id));
+  assert.deepEqual(barrel, [], `${label}: the root barrel was bundled`);
+}
 
 step("vite SSR build with vite-plugin-solid");
 const ssrOut = join(app, "dist", "ssr");
