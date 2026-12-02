@@ -16,13 +16,18 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Changed
 
-- `@kobalte/core` is now an optional peer dependency instead of a dependency, so it is no longer installed with the package. Add it yourself (`npm install @kobalte/core`) if you import from the package root, or from the entry points of the overlays, menus and selects (`alert-dialog`, `command-menu`, `context-card`, `context-menu`, `date-picker`, `drawer`, `menu`, `menubar`, `modal`, `popover`, `select`, `split-button`, `toast`, `tooltip`) or of the components built on them (`ai-context`, `checkpoint`, `description`, `inline-citation`, `message`, `model-selector`, `relative-time-card`). An app that imports only other components from their own entry points (`@neaguio/design-system/button`, …) can leave it out.
+- `@kobalte/core` is now an optional peer dependency instead of a dependency, so it is no longer installed with the package. Add it yourself (`npm install @kobalte/core`) if you import from the package root, or from the entry points of the overlays, menus and selects (`alert-dialog`, `command-menu`, `context-card`, `context-menu`, `date-picker`, `drawer`, `menu`, `menubar`, `modal`, `popover`, `select`, `split-button`, `toast`) or of the components built on them (`ai-context`, `model-selector`). Tooltip and InlineCitationCard, and the components that use them, do not need it (see below). An app that imports only other components from their own entry points (`@neaguio/design-system/button`, …) can leave it out.
 - `Text` `color="danger"` and `color="success"` use `--ds-danger-text` and `--ds-success-text` (like the new `warning`, `--ds-warning-text`): lighter on dark backgrounds and darker on light ones, for readable text, instead of the base hues meant for fills and borders. `primary` keeps `--ds-primary`.
 - The `CodeBlock` code area scrolls on both axes (`overflow: auto`), so content capped by `maxHeight` or by your own CSS on `.ds-codeblock__pre` can scroll.
+- Tooltip (and Description's hint and RelativeTimeCard, which use it) and InlineCitationCard no longer use Kobalte. They share an in-house hover overlay positioned with `@floating-ui/dom`, now a regular dependency of the package (installed with it, unlike Kobalte). Browser support is unchanged. Gzipped JS for an app using just one of them, Solid included: Tooltip 40.1 → 24.5 KB, Description 40.4 → 24.7 KB, RelativeTimeCard 40.5 → 24.8 KB, InlineCitationCard 40.9 → 26.0 KB. Props, roles, `data-expanded`/`data-closed`, class names and the open/close delays are unchanged.
+- The transform origin of tooltips and hover cards is exposed as `--ds-floating-transform-origin` instead of Kobalte's `--kb-tooltip-content-transform-origin` / `--kb-hovercard-content-transform-origin`. Only relevant if your own CSS used the old variables.
 
 ### Fixed
 
 - `MessageScroller` forwards `ref` to its scrollable viewport. The component's own ref used to override it, so the viewport could not be reached.
+- Tooltip: the tooltip is also referenced from the focusable child's `aria-describedby`, not only from the wrapper span, so screen readers announce it when the child is focused (e.g. Description's `?` hint).
+- InlineCitationCard no longer halts the reactive system when it opens in a Solid 2 development build (Kobalte's HoverCard created a listener inside an effect, which Solid 2 rejects).
+- Tooltip and InlineCitationCard inside a Modal, Drawer or Popover render into that dialog, so pressing inside the card no longer counts as a press outside the dialog. Escape closes the tooltip or card first and leaves the dialog open. Escape from inside a card returns focus to its trigger.
 
 ## [0.4.0] - 2026-12-03
 

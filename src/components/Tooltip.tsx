@@ -1,7 +1,8 @@
-import { Tooltip as KTooltip } from "@kobalte/core/tooltip";
+import type { Placement } from "@floating-ui/dom";
+import { createEffect, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Tooltip.css";
-import { RtlLocale } from "./rtlLocale";
+import { createHoverOverlay } from "./hoverOverlay";
 import { resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export interface TooltipProps {
@@ -21,40 +22,58 @@ export interface TooltipProps {
   onOpenChange?: (open: boolean) => void;
 }
 
-/**
- * `focus`/`blur` don't bubble, so Kobalte's trigger handlers on this wrapper span never fire when the
- * focusable child inside it is focused. Re-dispatch them from the bubbling focusin/focusout events.
- */
-function forwardFocus(type: "focus" | "blur") {
-  return (e: FocusEvent) => {
-    const el = e.currentTarget as HTMLElement;
-    if (e.target === el) return;
-    el.dispatchEvent(new FocusEvent(type, { relatedTarget: e.relatedTarget as Element | null }));
-  };
+/** Adds or removes one id in an element's `aria-describedby` list, keeping any ids already there. */
+function toggleDescribedBy(el: Element, id: string, on: boolean) {
+  const ids = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter((x) => x && x !== id);
+  if (on) ids.push(id);
+  if (ids.length) el.setAttribute("aria-describedby", ids.join(" "));
+  else el.removeAttribute("aria-describedby");
 }
 
-/** Styled wrapper around Kobalte's Tooltip. */
+/**
+ * Text label shown on hover or keyboard focus of its child, after `openDelay`. Built on the in-house hover overlay
+ * (src/components/hoverOverlay.tsx): Escape, a click on the trigger, blur or scrolling close it; the pointer can move
+ * onto the tooltip without closing it.
+ */
 export function Tooltip(props: TooltipProps) {
   const dir = useOverlayDir();
+  const id = `ds-tooltip-${createUniqueId()}`;
+  const overlay = createHoverOverlay({
+    kind: "tooltip",
+    open: () => props.open,
+    defaultOpen: props.defaultOpen,
+    onOpenChange: (v) => props.onOpenChange?.(v),
+    disabled: () => props.disabled,
+    openDelay: () => props.openDelay ?? 300,
+    closeDelay: () => props.closeDelay ?? 0,
+  });
+  // The wrapper span is not what gets focus: describe the child too, so screen readers announce the tooltip on it.
+  createEffect(() => (overlay.open() ? overlay.trigger()?.firstElementChild : undefined), (child) => {
+    if (!child) return;
+    toggleDescribedBy(child, id, true);
+    return () => toggleDescribedBy(child, id, false);
+  });
   return (
-    <RtlLocale><KTooltip
-      placement={resolvePlacement(props.placement ?? "top", dir()) as never}
-      openDelay={props.openDelay ?? 300}
-      closeDelay={props.closeDelay ?? 0}
-      disabled={props.disabled}
-      open={props.open}
-      defaultOpen={props.defaultOpen}
-      onOpenChange={props.onOpenChange}
-      gutter={6}
-    >
-      <KTooltip.Trigger as="span" class="ds-tooltip-trigger" style={{ display: "inline-flex" }} onFocusIn={forwardFocus("focus")} onFocusOut={forwardFocus("blur")}>
+    <>
+      <span
+        {...overlay.triggerProps}
+        {...overlay.dataset()}
+        class="ds-tooltip-trigger"
+        style={{ display: "inline-flex" }}
+        aria-describedby={overlay.open() ? id : undefined}
+      >
         {props.children}
-      </KTooltip.Trigger>
-      <KTooltip.Portal>
-        <KTooltip.Content class={["ds-tooltip", props.inverted && "ds-tooltip--inverted"]} dir={dir()}>
-          {props.content}
-        </KTooltip.Content>
-      </KTooltip.Portal>
-    </KTooltip></RtlLocale>
+      </span>
+      <overlay.Content
+        id={id}
+        role="tooltip"
+        class={["ds-tooltip", props.inverted && "ds-tooltip--inverted"]}
+        placement={resolvePlacement(props.placement ?? "top", dir()) as Placement}
+        gutter={6}
+        dir={dir()}
+      >
+        {props.content}
+      </overlay.Content>
+    </>
   );
 }

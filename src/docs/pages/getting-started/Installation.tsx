@@ -76,10 +76,10 @@ import { Tabs } from "@neaguio/design-system/tabs";`} />
         <p>
           These entry points need Kobalte: <code>alert-dialog</code>, <code>command-menu</code>, <code>context-card</code>,{" "}
           <code>context-menu</code>, <code>date-picker</code>, <code>drawer</code>, <code>menu</code>, <code>menubar</code>,{" "}
-          <code>modal</code>, <code>popover</code>, <code>select</code>, <code>split-button</code>, <code>toast</code> and{" "}
-          <code>tooltip</code>, and the components built on them: <code>ai-context</code>, <code>checkpoint</code>,{" "}
-          <code>description</code>, <code>inline-citation</code>, <code>message</code>, <code>model-selector</code> and{" "}
-          <code>relative-time-card</code>.
+          <code>modal</code>, <code>popover</code>, <code>select</code>, <code>split-button</code> and <code>toast</code>,
+          and the components built on them: <code>ai-context</code> and <code>model-selector</code>. Tooltip and
+          InlineCitationCard do not, nor do the components that use them (<code>description</code>,{" "}
+          <code>relative-time-card</code>, <code>message</code>, <code>checkpoint</code>).
         </p>
       </Section>
 

@@ -100,6 +100,9 @@
       "optional": true
     }
   },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.0"
+  },
   "devDependencies": {
     "@antithesishq/bombadil": "^0.8.0",
     "@arethetypeswrong/cli": "^0.18.5",

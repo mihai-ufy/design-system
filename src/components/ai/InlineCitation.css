@@ -3,9 +3,9 @@
 .ds-icite__trigger { display: inline-block; margin-inline-start: var(--ds-space-1); vertical-align: baseline; text-decoration: none; border-radius: var(--ds-radius-full); cursor: pointer; }
 .ds-icite__trigger:hover .ds-badge { background: var(--ds-bg-alt); }
 .ds-icite__trigger:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
-.ds-icite__card { position: relative; z-index: 50; width: 320px; max-width: calc(100vw - 32px); padding: var(--ds-space-3) var(--ds-space-4);
+.ds-icite__card { z-index: 50; width: 320px; max-width: calc(100vw - 32px); padding: var(--ds-space-3) var(--ds-space-4);
   background: var(--ds-surface); color: var(--ds-text); border-radius: var(--ds-radius-lg); box-shadow: var(--ds-material-menu);
-  font-family: var(--ds-font); font-size: var(--ds-text-sm); line-height: var(--ds-leading-normal); transform-origin: var(--kb-hovercard-content-transform-origin);
+  font-family: var(--ds-font); font-size: var(--ds-text-sm); line-height: var(--ds-leading-normal); transform-origin: var(--ds-floating-transform-origin);
   animation: ds-icite-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
 .ds-icite__card[data-expanded] { animation: ds-icite-in var(--ds-duration-fast) var(--ds-ease-enter); }
 .ds-icite__nav { display: flex; align-items: center; justify-content: flex-end; gap: var(--ds-space-1); margin: calc(var(--ds-space-1) * -1) 0 var(--ds-space-2);
