@@ -9,6 +9,7 @@ const props: PropRow[] = [
   ["weight", "\"regular\" | \"medium\" | \"semibold\" | \"inherit\"", "\"regular\"", "Font weight; \"inherit\" keeps the surrounding weight."],
   ["color", "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\" | \"warning\"", "\"default\"", "Text color token. Danger, success and warning use the --ds-*-text tokens."],
   ["truncate", "boolean", "false", "Single line with ellipsis."],
+  ["lines", "number", "-", "Wraps up to this many lines, then ends the last one with an ellipsis."],
   ["mono", "boolean", "false", "Monospace font."],
   ["class", "string", "-", "Extra class names."],
 ];
@@ -66,6 +67,14 @@ export default function TextPage() {
 <Text mono size="sm">const x = 1;</Text>`}>
           <div style={{ width: "220px" }}><Text truncate title="This long sentence is cut off with an ellipsis.">This long sentence is cut off with an ellipsis.</Text></div>
           <Text mono size="sm">const x = 1;</Text>
+        </Example>
+      </Section>
+
+      <Section title="Several lines" description={<><code>lines</code> lets text wrap, up to that many lines, and ends the last one with an ellipsis: a two-line title or description in a card or list.</>}>
+        <Example layout="column" code={`<div style={{ width: "260px" }}>
+  <Text lines={2}>A longer description that wraps onto a second line and is cut off with an ellipsis after it.</Text>
+</div>`}>
+          <div style={{ width: "260px" }}><Text lines={2}>A longer description that wraps onto a second line and is cut off with an ellipsis after it.</Text></div>
         </Example>
       </Section>
 

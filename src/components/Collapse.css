@@ -1,3 +1,4 @@
+@layer ds {
 .ds-collapse { border-bottom: 1px solid var(--ds-border); color: var(--ds-text); font-family: var(--ds-font); }
 .ds-collapse--md { --ds-collapse-pad: var(--ds-space-4); --ds-collapse-font: var(--ds-text-md); }
 .ds-collapse--sm { --ds-collapse-pad: var(--ds-space-3); --ds-collapse-font: var(--ds-text-sm); --ds-collapse-body-font: var(--ds-text-sm); }
@@ -23,3 +24,4 @@
 .ds-collapse-group .ds-collapse__body { padding-inline: var(--ds-collapse-pad); }
 .ds-collapse__content--accordion[data-expanded] { animation-name: ds-accordion-down; }
 .ds-collapse__content--accordion[data-closed] { animation-name: ds-accordion-up; }
+}

@@ -19,6 +19,8 @@ export interface DataTableColumn<T> {
   cell?: (row: T) => JSX.Element;
   sortable?: boolean;
   align?: "start" | "center" | "end";
+  /** Let the text in this column wrap onto several lines (cells stay on one line by default). */
+  wrap?: boolean;
 }
 
 export type DataTableSort = { id: string; direction: "asc" | "desc" } | null;
@@ -148,7 +150,7 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
               </TableHeaderCell>
             </Show>
             <For each={props.columns}>{(c) => (
-              <TableHeaderCell align={c.align} aria-sort={ariaSort(c)}>
+              <TableHeaderCell align={c.align} wrap={c.wrap} aria-sort={ariaSort(c)}>
                 {c.sortable ? (
                   <button type="button" class="ds-datatable__sort" onClick={() => toggleSort(c.id)}>
                     {c.header}
@@ -176,7 +178,7 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
                 </TableCell>
               </Show>
               <For each={props.columns}>{(c) => (
-                <TableCell align={c.align}>{c.cell ? c.cell(item.row) : String(value(c, item.row) ?? "")}</TableCell>
+                <TableCell align={c.align} wrap={c.wrap}>{c.cell ? c.cell(item.row) : String(value(c, item.row) ?? "")}</TableCell>
               )}</For>
             </TableRow>
           )}</For>

@@ -1,7 +1,7 @@
 import { ContextMenu as KContextMenu } from "@kobalte/core/context-menu";
 import type { JSX } from "@solidjs/web";
 import { MenuEntries, type MenuEntry } from "./Menu";
-import { keepMenuAutoFocus } from "./menuFocus";
+import { keepMenuAutoFocus, keepMovedFocus } from "./menuFocus";
 import "./Menu.css";
 import "./ContextMenu.css";
 import { RtlLocale } from "./rtlLocale";
@@ -26,7 +26,7 @@ export function ContextMenu(props: ContextMenuProps) {
         {props.children}
       </KContextMenu.Trigger>
       <KContextMenu.Portal>
-        <KContextMenu.Content class="ds-menu" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus}>
+        <KContextMenu.Content class="ds-menu" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus} onCloseAutoFocus={keepMovedFocus}>
           <MenuEntries items={props.items} />
         </KContextMenu.Content>
       </KContextMenu.Portal>

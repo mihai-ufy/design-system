@@ -1,3 +1,4 @@
+@layer ds {
 .ds-avatar { --ds-avatar-size: 32px; position: relative; display: inline-flex; align-items: center; justify-content: center;
   flex: none; width: var(--ds-avatar-size); height: var(--ds-avatar-size); overflow: hidden; vertical-align: middle;
   background: var(--ds-bg-alt); color: var(--ds-text-secondary); border: 1px solid var(--ds-border);
@@ -13,3 +14,4 @@
 .ds-avatar-group { display: inline-flex; align-items: center; }
 .ds-avatar-group > .ds-avatar + .ds-avatar { margin-inline-start: calc(var(--ds-space-2) * -1); }
 .ds-avatar-group > .ds-avatar { box-shadow: 0 0 0 2px var(--ds-surface); }
+}

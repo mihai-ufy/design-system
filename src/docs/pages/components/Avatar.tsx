@@ -12,6 +12,8 @@ const props: PropRow[] = [
   ["size", '"xs" | "sm" | "md" | "lg" | "xl"', '"md"', "20, 24, 32, 40 or 64px."],
   ["shape", '"circle" | "square"', '"circle"', "Square uses the md radius."],
   ["fallback", "JSX.Element", "initials", "Custom fallback content."],
+  ["class", "string", "-", "Class for the root element."],
+  ["title", "string", "-", "Tooltip text, e.g. the full name next to the initials."],
 ];
 
 export default function AvatarPage() {

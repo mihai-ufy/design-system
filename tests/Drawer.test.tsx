@@ -94,4 +94,9 @@ describe("Drawer", () => {
     expect(focus.mock.calls[call][0]).toEqual({ preventScroll: true });
     focus.mockRestore();
   });
+  it("class goes on the drawer panel", async () => {
+    mount(() => <Drawer defaultOpen title="T" class="mine">x</Drawer>);
+    await settle();
+    expect(document.querySelector('[role="dialog"]')!.classList.contains("mine")).toBe(true);
+  });
 });

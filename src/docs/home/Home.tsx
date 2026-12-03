@@ -3,7 +3,7 @@ import { NAV } from "../nav";
 import { href } from "../router";
 import { Badge } from "../../components/Badge";
 import { Snippet } from "../../components/Snippet";
-import { Button } from "../../components/Button";
+import { Button, ButtonLink } from "../../components/Button";
 import { Switch } from "../../components/Switch";
 import { Slider } from "../../components/Slider";
 import { Avatar, AvatarGroup } from "../../components/Avatar";
@@ -56,8 +56,8 @@ export function Home(props: { onSearch?: () => void }) {
           </p>
           <div class="home-hero__actions">
             {/* Links styled as buttons: a <button> nested in <a> is invalid interactive content. */}
-            <a class="home-btn ds-btn ds-btn--primary ds-btn--lg ds-btn--square" href={href("/ai/chat")}><span class="ds-btn__label">Explore AI Elements</span></a>
-            <a class="home-btn ds-btn ds-btn--secondary ds-btn--lg ds-btn--square" href={href("/getting-started/installation")}><span class="ds-btn__label">Get started</span></a>
+            <ButtonLink variant="primary" size="lg" href={href("/ai/chat")}>Explore AI Elements</ButtonLink>
+            <ButtonLink variant="secondary" size="lg" href={href("/getting-started/installation")}>Get started</ButtonLink>
           </div>
           <Snippet class="home-hero__snippet" text="npm install @neaguio/design-system solid-js @solidjs/web" />
           <ul class="home-hero__facts">
@@ -134,9 +134,9 @@ export function Home(props: { onSearch?: () => void }) {
             tables, date pickers and overlays, all driven by one set of tokens.
           </p>
           <div class="home-split__actions">
-            <a class="home-btn ds-btn ds-btn--secondary ds-btn--md ds-btn--square" href={href("/components/button")}><span class="ds-btn__label">Browse components</span></a>
-            <a class="home-btn ds-btn ds-btn--ghost ds-btn--md ds-btn--square" href={href("/create")}><span class="ds-btn__label">Make a theme</span></a>
-            <Button variant="ghost" class="home-btn" onClick={() => props.onSearch?.()}>Search the docs</Button>
+            <ButtonLink variant="secondary" size="md" href={href("/components/button")}>Browse components</ButtonLink>
+            <ButtonLink variant="ghost" size="md" href={href("/create")}>Make a theme</ButtonLink>
+            <Button variant="ghost" onClick={() => props.onSearch?.()}>Search the docs</Button>
           </div>
         </div>
       </section>

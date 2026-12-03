@@ -30,6 +30,8 @@ export interface ModalProps {
   size?: "sm" | "md" | "lg";
   /** Show the corner close button (default true). */
   showClose?: boolean;
+  /** Class for the dialog panel. */
+  class?: string;
 }
 
 const FOCUSABLE = "button, a[href], input, select, textarea, [tabindex]";
@@ -53,7 +55,7 @@ export function Modal(props: ModalProps) {
       <Dialog.Portal>
         <Dialog.Overlay class="ds-modal__overlay" />
         <div class="ds-modal__positioner" dir={dir()}>
-          <Dialog.Content role="dialog" class={["ds-modal", `ds-modal--${props.size ?? "md"}`]}>
+          <Dialog.Content role="dialog" class={["ds-modal", `ds-modal--${props.size ?? "md"}`, props.class]}>
             <div class="ds-modal__header">
               <Dialog.Title class="ds-modal__title">{props.title}</Dialog.Title>
               {props.description && <Dialog.Description class="ds-modal__description">{props.description}</Dialog.Description>}

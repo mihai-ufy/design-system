@@ -99,4 +99,10 @@ describe("Switch form reset", () => {
     expect(input(container).checked).toBe(false);
     expect(container.querySelector(".ds-switch")!.hasAttribute("data-checked")).toBe(false);
   });
+  it("class and title go on the root", () => {
+    const { container } = mount(() => <Switch label="Wi-Fi" class="mine" title="Turns Wi-Fi on" />);
+    const root = container.querySelector(".ds-switch")!;
+    expect(root.classList.contains("mine")).toBe(true);
+    expect(root.getAttribute("title")).toBe("Turns Wi-Fi on");
+  });
 });

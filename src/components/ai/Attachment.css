@@ -1,3 +1,4 @@
+@layer ds {
 .ds-attachment { position: relative; display: inline-flex; align-items: center; gap: var(--ds-space-2);
   max-width: 100%; padding: var(--ds-space-1) var(--ds-space-2); border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius-md); background: var(--ds-surface); color: var(--ds-text);
@@ -19,3 +20,4 @@
 .ds-attachment--card .ds-attachment__remove { position: absolute; top: var(--ds-space-1); inset-inline-end: var(--ds-space-1);
   background: var(--ds-surface); border: 1px solid var(--ds-border); }
 .ds-icon.ds-attachment__remove-icon { width: 12px; height: 12px; }
+}

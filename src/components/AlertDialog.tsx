@@ -5,6 +5,7 @@ import "./Modal.css";
 import "./AlertDialog.css";
 import { RtlLocale } from "./rtlLocale";
 import { useOverlayDir } from "./overlayDir";
+import { useControllable } from "./useControllable";
 
 export interface AlertDialogProps {
   open?: boolean;
@@ -22,11 +23,14 @@ export interface AlertDialogProps {
   variant?: "default" | "danger";
   onAction?: () => void;
   onCancel?: () => void;
+  /** Class for the dialog panel. */
+  class?: string;
 }
 
 /** Modal that interrupts for confirmation. No close button; outside click does not dismiss. */
 export function AlertDialog(props: AlertDialogProps) {
   const dir = useOverlayDir();
+  const [open, setOpen] = useControllable(() => props.open, props.defaultOpen ?? false, (v) => props.onOpenChange?.(v));
   // The trigger prop is usually a Button, so the wrapper span stays out of the tab order and forwards
   // focus (e.g. when the dialog closes) to the focusable element inside it: no nested, double tab stop.
   const forwardFocus = (e: FocusEvent) => {
@@ -34,24 +38,25 @@ export function AlertDialog(props: AlertDialogProps) {
     (e.currentTarget as HTMLElement).querySelector<HTMLElement>("button, a[href], input, select, textarea, [tabindex]")?.focus({ preventScroll: true });
   };
   return (
-    <RtlLocale><Kobalte open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
+    <RtlLocale><Kobalte open={open()} onOpenChange={setOpen}>
       {props.trigger && <Kobalte.Trigger as="span" class="ds-alert-dialog__trigger" tabindex={-1} role="presentation" onFocus={forwardFocus}>{props.trigger}</Kobalte.Trigger>}
       <Kobalte.Portal>
         <Kobalte.Overlay class="ds-modal__overlay ds-alert-dialog__overlay" />
         <div class="ds-modal__positioner ds-alert-dialog__positioner" dir={dir()}>
-          <Kobalte.Content class="ds-alert-dialog" onInteractOutside={(e: Event) => e.preventDefault()}>
+          <Kobalte.Content class={["ds-alert-dialog", props.class]} onInteractOutside={(e: Event) => e.preventDefault()}>
             <div class="ds-alert-dialog__header">
               <Kobalte.Title class="ds-alert-dialog__title">{props.title}</Kobalte.Title>
               {props.description && <Kobalte.Description class="ds-alert-dialog__description">{props.description}</Kobalte.Description>}
             </div>
             {props.children && <div class="ds-alert-dialog__body">{props.children}</div>}
             <div class="ds-alert-dialog__footer">
-              <Kobalte.CloseButton as={Button} variant="secondary" class="ds-alert-dialog__cancel" data-autofocus onClick={() => props.onCancel?.()}>
+              {/* Plain Buttons, not Kobalte's CloseButton: that one sets aria-label="Dismiss", which hides the visible label. */}
+              <Button variant="secondary" class="ds-alert-dialog__cancel" data-autofocus onClick={() => { props.onCancel?.(); setOpen(false); }}>
                 {props.cancelLabel ?? "Cancel"}
-              </Kobalte.CloseButton>
-              <Kobalte.CloseButton as={Button} variant={props.variant === "danger" ? "danger" : "primary"} class="ds-alert-dialog__action" onClick={() => props.onAction?.()}>
+              </Button>
+              <Button variant={props.variant === "danger" ? "danger" : "primary"} class="ds-alert-dialog__action" onClick={() => { props.onAction?.(); setOpen(false); }}>
                 {props.actionLabel ?? "Continue"}
-              </Kobalte.CloseButton>
+              </Button>
             </div>
           </Kobalte.Content>
         </div>

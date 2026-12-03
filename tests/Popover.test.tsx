@@ -79,4 +79,9 @@ describe("Popover", () => {
     setO(false); await settle();
     expect(pop()).toBeNull();
   });
+  it("class goes on the popover panel", async () => {
+    mount(() => <Popover defaultOpen trigger="Open" class="mine">x</Popover>);
+    await settle();
+    expect(document.querySelector(".ds-popover")!.classList.contains("mine")).toBe(true);
+  });
 });

@@ -1,3 +1,4 @@
+@layer ds {
 .ds-tr { display: flex; flex-direction: column; gap: var(--ds-space-3); padding: var(--ds-space-4); border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font); }
 .ds-tr__summary { display: flex; flex-direction: column; gap: var(--ds-space-2); }
@@ -34,3 +35,4 @@
   font-family: var(--ds-font-mono, monospace); white-space: pre-wrap; overflow-x: auto; }
 .ds-tr__empty { margin: var(--ds-space-3) 0 0; color: var(--ds-text-secondary); font-size: var(--ds-text-sm); }
 @media (prefers-reduced-motion: reduce) { .ds-tr__spin { animation: none; } }
+}

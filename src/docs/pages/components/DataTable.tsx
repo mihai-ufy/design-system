@@ -25,7 +25,7 @@ const many: Payment[] = Array.from({ length: 42 }, (_, i) => ({
 }));
 
 const props: PropRow[] = [
-  ["columns", "DataTableColumn<T>[]", "-", "Column definitions: id, header, accessor, cell, sortable, align."],
+  ["columns", "DataTableColumn<T>[]", "-", "Column definitions: id, header, accessor, cell, sortable, align, wrap (let the column's text wrap onto several lines)."],
   ["data", "T[]", "-", "Row objects."],
   ["getRowId", "(row, index) => string", "index", "Stable row id used for selection."],
   ["selectable", "boolean", "false", "Adds a checkbox column with select-all."],

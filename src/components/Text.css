@@ -1,3 +1,4 @@
+@layer ds {
 .ds-text { margin: 0; line-height: 1.5; }
 .ds-text--xs { font-size: var(--ds-text-xs); }
 .ds-text--sm { font-size: var(--ds-text-sm); }
@@ -16,4 +17,6 @@
 .ds-text--success { color: var(--ds-success-text); }
 .ds-text--warning { color: var(--ds-warning-text); }
 .ds-text--truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-text--clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--ds-text-lines); line-clamp: var(--ds-text-lines); overflow: hidden; overflow-wrap: anywhere; }
 .ds-text--mono { font-family: var(--ds-font-mono); }
+}

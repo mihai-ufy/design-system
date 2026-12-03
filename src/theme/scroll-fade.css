@@ -1,3 +1,4 @@
+@layer ds {
 /* Scroll fade utility: masks the edges of a scroll container.
    Size via --ds-scroll-fade-size (default 2rem), set on the container or any ancestor.
    Scroll-driven where supported, static fallback otherwise. */
@@ -21,8 +22,6 @@
   mask-image: linear-gradient(to left, transparent 0, #000 var(--_fade-start), #000 calc(100% - var(--_fade-end)), transparent 100%);
 }
 
-@property --_fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --_fade-end { syntax: "<length>"; inherits: false; initial-value: 2rem; }
 
 @supports (animation-timeline: scroll()) {
   .ds-scroll-fade, .ds-scroll-fade-y {
@@ -43,3 +42,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ds-scroll-fade, .ds-scroll-fade-y, .ds-scroll-fade-x { animation: none; --_fade-start: 0px; --_fade-end: var(--_fade-size); }
 }
+}
+
+@property --_fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --_fade-end { syntax: "<length>"; inherits: false; initial-value: 2rem; }

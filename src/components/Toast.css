@@ -1,3 +1,4 @@
+@layer ds {
 .ds-toast-region { position: fixed; z-index: 1000; bottom: var(--ds-space-4); inset-inline-end: var(--ds-space-4); width: 380px; max-width: calc(100vw - 2 * var(--ds-space-4)); }
 .ds-toast-list { display: flex; flex-direction: column; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; outline: none; }
 
@@ -30,3 +31,4 @@
 [dir="rtl"] .ds-toast[data-swipe="end"] { animation-name: ds-toast-swipe-rtl; }
 @keyframes ds-toast-swipe-rtl { from { transform: translateX(var(--kb-toast-swipe-end-x)); } to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) { .ds-toast[data-opened], .ds-toast[data-closed], .ds-toast[data-swipe="end"] { animation-duration: 1ms; } }
+}

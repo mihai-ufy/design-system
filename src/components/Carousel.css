@@ -1,3 +1,4 @@
+@layer ds {
 .ds-carousel { position: relative; --ds-carousel-control-offset: var(--ds-space-2); }
 /* position: relative makes the viewport the containing block of absolutely positioned descendants (e.g. the
    visually hidden input of a Checkbox), so focusing them scrolls their slide into view. */
@@ -25,3 +26,4 @@
   clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (prefers-reduced-motion: reduce) { .ds-carousel__viewport { scroll-behavior: auto; } }
 .ds-carousel--horizontal .ds-carousel__btn:dir(rtl) :is(svg, .ds-icon) { transform: scaleX(-1); }
+}

@@ -1,3 +1,4 @@
+@layer ds {
 .ds-btn-group { display: inline-flex; align-items: stretch; }
 .ds-btn-group--vertical { flex-direction: column; }
 .ds-btn-group > .ds-btn:hover, .ds-btn-group > .ds-btn:focus-visible { z-index: 1; }
@@ -8,3 +9,4 @@
 .ds-btn-group__separator { flex: none; align-self: stretch; background: var(--ds-border); }
 .ds-btn-group--horizontal > .ds-btn-group__separator, .ds-btn-group__separator[aria-orientation="vertical"] { width: 1px; }
 .ds-btn-group--vertical > .ds-btn-group__separator, .ds-btn-group__separator[aria-orientation="horizontal"] { height: 1px; width: auto; }
+}

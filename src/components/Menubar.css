@@ -1,3 +1,4 @@
+@layer ds {
 .ds-menubar {
   display: inline-flex; align-items: center; gap: var(--ds-space-1);
   height: 40px; padding: var(--ds-space-1);
@@ -22,3 +23,4 @@
 .ds-menubar__chevron { margin-inline-start: auto; color: var(--ds-text-secondary); }
 .ds-menubar__content .ds-menu__group-label { text-transform: none; letter-spacing: normal; font-size: var(--ds-text-input); font-weight: var(--ds-weight-medium); color: var(--ds-text); }
 [dir="rtl"] .ds-menubar__chevron { transform: scaleX(-1); }
+}

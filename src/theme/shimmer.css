@@ -1,3 +1,4 @@
+@layer ds {
 /* Shimmer utility: a moving highlight sweep across text.
    Vars (set on the element or any ancestor): --ds-shimmer-duration (1.8s),
    --ds-shimmer-base (--ds-text-secondary), --ds-shimmer-highlight (--ds-text). */
@@ -16,4 +17,5 @@
 [dir="rtl"] .ds-shimmer { animation-direction: reverse; }
 @media (prefers-reduced-motion: reduce) {
   .ds-shimmer { animation: none; background: none; -webkit-text-fill-color: currentColor; color: var(--_shimmer-base); }
+}
 }

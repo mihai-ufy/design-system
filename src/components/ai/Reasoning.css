@@ -1,3 +1,4 @@
+@layer ds {
 .ds-reasoning { color: var(--ds-text); font-family: var(--ds-font); }
 .ds-reasoning__trigger {
   display: inline-flex; align-items: center; gap: var(--ds-space-2); max-width: 100%; padding: var(--ds-space-1) 0;
@@ -26,4 +27,5 @@
 @media (prefers-reduced-motion: reduce) {
   .ds-reasoning__label--shimmer { animation: none; color: var(--ds-text-secondary); background: none; }
   .ds-reasoning__content { animation: none !important; }
+}
 }

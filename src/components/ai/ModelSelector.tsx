@@ -7,7 +7,7 @@ import { check, chevronDown } from "../../icons/glyphs";
 import { Badge } from "../Badge";
 import { RtlLocale } from "../rtlLocale";
 import { useOverlayDir } from "../overlayDir";
-import { keepMenuAutoFocus } from "../menuFocus";
+import { keepMenuAutoFocus, keepMovedFocus } from "../menuFocus";
 import "./ModelSelector.css";
 
 export interface ModelOption {
@@ -73,7 +73,7 @@ export function ModelSelector(props: ModelSelectorProps) {
         <Icon name="chevron-down" fallback={chevronDown} size="xs" class="ds-model-selector__chevron" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content class="ds-model-selector__content" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus}>
+        <DropdownMenu.Content class="ds-model-selector__content" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus} onCloseAutoFocus={keepMovedFocus}>
           <DropdownMenu.RadioGroup value={value()} onChange={set}>
             <For each={groupByProvider(props.models)}>{(g) => (
               <DropdownMenu.Group>
@@ -115,7 +115,7 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
         <Icon name="chevron-down" fallback={chevronDown} size="xs" class="ds-model-selector__chevron" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content class="ds-model-selector__content ds-model-selector__content--narrow" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus}>
+        <DropdownMenu.Content class="ds-model-selector__content ds-model-selector__content--narrow" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus} onCloseAutoFocus={keepMovedFocus}>
           <DropdownMenu.RadioGroup value={value()} onChange={set}>
             <For each={options()}>{(e) => (
               <DropdownMenu.RadioItem class="ds-model-selector__item" value={e}>

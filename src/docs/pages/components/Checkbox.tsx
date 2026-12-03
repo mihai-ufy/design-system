@@ -15,6 +15,8 @@ const props: PropRow[] = [
   ["size", '"sm" | "md"', '"md"', "Control and label size."],
   ["name / value", "string", "-", "Form submission fields."],
   ["onChange", "(checked: boolean) => void", "-", "Called when the user toggles the checkbox."],
+  ["class", "string", "-", "Class for the root element."],
+  ["title", "string", "-", "Tooltip text for the whole control (title attribute on the root)."],
 ];
 
 export default function CheckboxPage() {

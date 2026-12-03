@@ -19,6 +19,10 @@ export interface CheckboxProps {
   name?: string;
   value?: string;
   onChange?: (checked: boolean) => void;
+  /** Class for the root element. */
+  class?: string;
+  /** Tooltip text for the whole control (the `title` attribute of the root element). */
+  title?: string;
 }
 
 /**
@@ -46,7 +50,7 @@ export function Checkbox(props: CheckboxProps) {
     "data-disabled": props.disabled ? "" : undefined,
   });
   return (
-    <div class={["ds-checkbox", `ds-checkbox--${props.size ?? "md"}`]} {...state()}>
+    <div class={["ds-checkbox", `ds-checkbox--${props.size ?? "md"}`, props.class]} title={props.title} {...state()}>
       <input
         ref={input}
         id={id}

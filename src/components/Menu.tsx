@@ -6,7 +6,7 @@ import "./Button.css";
 import "./Menu.css";
 import { RtlLocale } from "./rtlLocale";
 import { resolvePlacement, useOverlayDir } from "./overlayDir";
-import { keepMenuAutoFocus } from "./menuFocus";
+import { keepMenuAutoFocus, keepMovedFocus } from "./menuFocus";
 
 export type MenuEntry =
   | { type?: "item"; label: JSX.Element; onSelect?: () => void; disabled?: boolean; danger?: boolean; shortcut?: string; icon?: JSX.Element; href?: string }
@@ -73,7 +73,7 @@ export function Menu(props: MenuProps) {
         {props.trigger}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content class="ds-menu" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus}>
+        <DropdownMenu.Content class="ds-menu" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus} onCloseAutoFocus={keepMovedFocus}>
           <MenuEntries items={props.items} />
         </DropdownMenu.Content>
       </DropdownMenu.Portal>

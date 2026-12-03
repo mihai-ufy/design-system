@@ -183,4 +183,12 @@ describe("Collapse aria-controls", () => {
     expect(h.hasAttribute("data-expanded")).toBe(true);
     expect(container.querySelectorAll(".ds-collapse__header")[2].hasAttribute("data-disabled")).toBe(true);
   });
+  it("Collapse and CollapseGroup take a class for the root", () => {
+    const { container } = mount(() => <>
+      <Collapse title="A" class="one">a</Collapse>
+      <CollapseGroup class="two" items={[{ value: "b", title: "B", content: "b" }]} />
+    </>);
+    expect(container.querySelector(".ds-collapse")!.classList.contains("one")).toBe(true);
+    expect(container.querySelector(".ds-collapse-group")!.classList.contains("two")).toBe(true);
+  });
 });

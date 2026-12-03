@@ -1,3 +1,4 @@
+@layer ds {
 .ds-slider { display: flex; flex-direction: column; gap: var(--ds-space-2); width: 100%; font-size: var(--ds-text-sm); color: var(--ds-text); }
 .ds-slider__head { display: flex; justify-content: space-between; }
 .ds-slider__value { color: var(--ds-text-muted); font-variant-numeric: tabular-nums; }
@@ -15,3 +16,4 @@
 .ds-slider__input:disabled { opacity: .5; cursor: not-allowed; }
 .ds-slider__input:dir(rtl)::-webkit-slider-runnable-track, [dir="rtl"] .ds-slider__input::-webkit-slider-runnable-track {
   background: linear-gradient(to left, var(--ds-primary) var(--ds-slider-pct), var(--ds-border) var(--ds-slider-pct)); }
+}

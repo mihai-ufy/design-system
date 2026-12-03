@@ -13,18 +13,26 @@ export interface TextProps extends JSX.HTMLAttributes<HTMLElement> {
   color?: "default" | "muted" | "primary" | "danger" | "success" | "warning";
   /** Single line with ellipsis. */
   truncate?: boolean;
+  /** Wraps up to this many lines, then ends the last one with an ellipsis (e.g. `lines={2}` for a two-line title). */
+  lines?: number;
   mono?: boolean;
 }
 
 export function Text(props: TextProps) {
-  const rest = omit(props, "as", "size", "weight", "color", "truncate", "mono", "class", "children");
+  const rest = omit(props, "as", "size", "weight", "color", "truncate", "lines", "mono", "class", "children", "style");
   const size = () => props.size ?? "md";
   const weight = () => props.weight ?? "regular";
+  /** `lines` reaches the CSS as `--ds-text-lines`, merged into a string or object `style`. */
+  const style = () => {
+    if (!props.lines) return props.style;
+    return typeof props.style === "string" ? `${props.style};--ds-text-lines:${props.lines}` : { ...props.style, "--ds-text-lines": String(props.lines) };
+  };
   return (
     <Dynamic
       component={props.as ?? "p"}
       {...rest}
-      class={["ds-text", size() === "inherit" ? "ds-text--size-inherit" : `ds-text--${size()}`, weight() === "inherit" ? "ds-text--weight-inherit" : `ds-text--${weight()}`, `ds-text--${props.color ?? "default"}`, props.truncate && "ds-text--truncate", props.mono && "ds-text--mono", props.class]}
+      style={style()}
+      class={["ds-text", size() === "inherit" ? "ds-text--size-inherit" : `ds-text--${size()}`, weight() === "inherit" ? "ds-text--weight-inherit" : `ds-text--${weight()}`, `ds-text--${props.color ?? "default"}`, props.truncate && "ds-text--truncate", !!props.lines && "ds-text--clamp", props.mono && "ds-text--mono", props.class]}
     >
       {props.children}
     </Dynamic>

@@ -35,7 +35,7 @@ export function Item(props: ItemProps) {
       default: return { "aria-disabled": props.disabled ? "true" : undefined };
     }
   };
-  return (
+  const item = () => (
     <Dynamic
       component={tag()}
       type={tag() === "button" ? props.type ?? "button" : undefined}
@@ -51,6 +51,9 @@ export function Item(props: ItemProps) {
       {props.children}
     </Dynamic>
   );
+  // In a group (role="list") every item must be a listitem. A link or button keeps its own role, so it gets a
+  // listitem wrapper instead.
+  return inGroup && interactive() ? <div role="listitem" class="ds-item-group__item">{item()}</div> : item();
 }
 
 export function ItemGroup(props: JSX.HTMLAttributes<HTMLDivElement>) {

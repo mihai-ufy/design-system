@@ -1,3 +1,4 @@
+@layer ds {
 .ds-cot { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font); }
 .ds-cot__trigger { display: flex; align-items: center; gap: var(--ds-space-2); width: 100%; padding: var(--ds-space-3) var(--ds-space-4);
   background: none; border: 0; color: var(--ds-text-secondary); cursor: pointer; font: inherit; font-size: var(--ds-text-sm); text-align: start; border-radius: var(--ds-radius-lg); }
@@ -28,3 +29,4 @@
 .ds-cot .ds-cot__steps > .ds-cot__step, .ds-cot .ds-cot__results > li { margin: 0; }
 .ds-cot .ds-cot__results { padding: 0; }
 .ds-icon.ds-cot__check { width: 12px; height: 12px; }
+}

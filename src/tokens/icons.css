@@ -1,3 +1,4 @@
+@layer ds {
 :root {
   --ds-icon-size-xs: 14px;
   --ds-icon-size-sm: 16px;
@@ -5,4 +6,5 @@
   --ds-icon-size-lg: 24px;
   --ds-icon-size-xl: 32px;
   --ds-icon-stroke: 2;
+}
 }

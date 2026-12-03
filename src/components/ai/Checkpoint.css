@@ -1,3 +1,4 @@
+@layer ds {
 .ds-checkpoint { display: flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-text-muted);
   font-size: var(--ds-text-sm); min-width: 0; }
 .ds-checkpoint__icon { display: inline-flex; flex: none; }
@@ -5,3 +6,4 @@
 .ds-checkpoint__rule { flex: 1; height: 1px; background: var(--ds-border); }
 .ds-checkpoint--active { color: var(--ds-primary-hover); }
 .ds-checkpoint--active .ds-checkpoint__rule { background: var(--ds-primary); }
+}

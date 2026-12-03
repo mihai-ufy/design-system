@@ -1,3 +1,4 @@
+@layer ds {
 .ds-choicebox { display: flex; flex-direction: column; gap: var(--ds-space-2); font-size: var(--ds-text-sm); color: var(--ds-text); }
 .ds-choicebox__items { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--ds-space-3); }
 .ds-choicebox__item { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-3);
@@ -17,3 +18,4 @@
 .ds-choicebox__input:checked ~ .ds-choicebox__mark--square { border-width: 1px; border-color: var(--ds-primary); background: var(--ds-primary); }
 .ds-choicebox__check { visibility: hidden; }
 .ds-choicebox__input:checked ~ .ds-choicebox__mark--square .ds-choicebox__check { visibility: visible; }
+}

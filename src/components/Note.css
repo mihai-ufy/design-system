@@ -1,3 +1,4 @@
+@layer ds {
 .ds-note { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-3);
   padding: var(--ds-space-3) var(--ds-space-4); border: 1px solid var(--ds-note-color); border-radius: var(--ds-radius-md);
   background: var(--ds-note-soft); color: var(--ds-text); font-size: var(--ds-text-sm); line-height: 1.5; }
@@ -8,3 +9,4 @@
 .ds-note--danger { --ds-note-color: var(--ds-danger); --ds-note-soft: var(--ds-danger-soft); }
 .ds-note__title { display: block; font-weight: 600; }
 .ds-note__action { flex: none; }
+}
