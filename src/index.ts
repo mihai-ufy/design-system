@@ -1,11 +1,11 @@
 import "./styles";
 export * from "./icons";
-export { Button, type ButtonProps } from "./components/Button";
+export { Button, ButtonLink, type ButtonProps, type ButtonLinkProps } from "./components/Button";
 export { TextField, type TextFieldProps } from "./components/TextField";
 export { Card, type CardProps } from "./components/Card";
 export { Badge, type BadgeProps } from "./components/Badge";
 export { Switch, type SwitchProps } from "./components/Switch";
-export { Avatar, AvatarGroup, type AvatarProps } from "./components/Avatar";
+export { Avatar, AvatarGroup, type AvatarProps, type AvatarGroupProps } from "./components/Avatar";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";
 export { Collapse, CollapseGroup, type CollapseProps, type CollapseGroupProps, type CollapseSize, type CollapseGroupItem } from "./components/Collapse";
 export { Menu, type MenuProps, type MenuEntry } from "./components/Menu";

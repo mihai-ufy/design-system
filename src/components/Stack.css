@@ -1,3 +1,4 @@
+@layer ds {
 .ds-stack { display: flex; gap: var(--ds-stack-gap, var(--ds-space-3)); }
 .ds-stack--row { flex-direction: row; }
 .ds-stack--column { flex-direction: column; }
@@ -10,3 +11,4 @@
 .ds-stack--justify-center { justify-content: center; }
 .ds-stack--justify-end { justify-content: flex-end; }
 .ds-stack--justify-between { justify-content: space-between; }
+}

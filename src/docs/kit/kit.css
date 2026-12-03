@@ -2,23 +2,25 @@
    Rhythm: 56px between sections, 8px heading → description, 20px description → content. */
 
 /* ---------- Prose (applied to every page body by PageShell) ---------- */
+/* The library's CSS sits in @layer ds, so these unlayered prose rules would beat a component's own styles: the
+   element rules skip the live examples (.doc-example__preview). */
 .docs-prose { color: var(--ds-text-secondary); font-size: var(--ds-text-md); line-height: var(--ds-leading-relaxed); }
 .docs-prose > p:first-child { margin-top: 0; }
 .docs-prose :is(p, ul, ol):not(.doc-example__preview *) { margin-block: 0 var(--ds-space-4); }
 .docs-prose :is(ul, ol):not(.doc-example__preview *) { padding-inline-start: var(--ds-space-5); }
 .docs-prose li:not(.doc-example__preview *) + li { margin-top: var(--ds-space-1); }
 .docs-prose li::marker { color: var(--ds-neutral); }
-.docs-prose strong { color: var(--ds-text); font-weight: var(--ds-weight-medium); }
-.docs-prose a:not([class]) { color: var(--ds-text); text-decoration: underline; text-decoration-color: var(--ds-border); text-underline-offset: 3px; }
-.docs-prose a:not([class]):hover { text-decoration-color: currentColor; }
-.docs-prose :is(p, li, td, dd, .doc-section__desc) > code,
-.docs-prose :is(p, li, td, dd) :is(strong, em, a) > code {
+.docs-prose strong:not(.doc-example__preview *) { color: var(--ds-text); font-weight: var(--ds-weight-medium); }
+.docs-prose a:not([class]):not(.doc-example__preview *) { color: var(--ds-text); text-decoration: underline; text-decoration-color: var(--ds-border); text-underline-offset: 3px; }
+.docs-prose a:not([class]):not(.doc-example__preview *):hover { text-decoration-color: currentColor; }
+.docs-prose :is(p, li, td, dd, .doc-section__desc) > code:not(.doc-example__preview *),
+.docs-prose :is(p, li, td, dd) :is(strong, em, a) > code:not(.doc-example__preview *) {
   padding: 0.1em 0.35em; border-radius: var(--ds-radius-sm); background: var(--ds-bg-alt); color: var(--ds-text);
   font-family: var(--ds-font-mono); font-size: 0.84em; }
-.docs-prose h2, .docs-prose h3 { color: var(--ds-text); font-family: var(--ds-font-display); letter-spacing: var(--ds-tracking-tight); }
+.docs-prose :is(h2, h3):not(.doc-example__preview *) { color: var(--ds-text); font-family: var(--ds-font-display); letter-spacing: var(--ds-tracking-tight); }
 /* Bare h2 (pages that don't use <Section>) still get the section rhythm. */
-.docs-prose h2 { margin: var(--ds-space-12) 0 var(--ds-space-3); font-size: var(--ds-text-lg); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-tight); scroll-margin-top: 80px; }
-.docs-prose h3 { margin: var(--ds-space-8) 0 var(--ds-space-2); font-size: var(--ds-text-md); font-weight: var(--ds-weight-bold); scroll-margin-top: 80px; }
+.docs-prose h2:not(.doc-example__preview *) { margin: var(--ds-space-12) 0 var(--ds-space-3); font-size: var(--ds-text-lg); font-weight: var(--ds-weight-bold); line-height: var(--ds-leading-tight); scroll-margin-top: 80px; }
+.docs-prose h3:not(.doc-example__preview *) { margin: var(--ds-space-8) 0 var(--ds-space-2); font-size: var(--ds-text-md); font-weight: var(--ds-weight-bold); scroll-margin-top: 80px; }
 .docs-prose > :first-child, .docs-prose > .doc-section:first-child > h2 { margin-top: 0; }
 
 /* ---------- Section ---------- */

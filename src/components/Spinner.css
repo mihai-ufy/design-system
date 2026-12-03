@@ -1,3 +1,4 @@
+@layer ds {
 .ds-spinner { display: inline-block; flex: none; width: var(--ds-spinner-size, 20px); height: var(--ds-spinner-size, 20px);
   color: var(--ds-neutral); vertical-align: middle; }
 .ds-spinner--sm { --ds-spinner-size: 14px; }
@@ -11,4 +12,5 @@
 @keyframes ds-spinner-rotate { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .ds-spinner__svg { animation-duration: 3s; }
+}
 }

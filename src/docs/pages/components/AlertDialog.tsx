@@ -17,6 +17,7 @@ const props: PropRow[] = [
   ["open", "boolean", "-", "Controlled open state."],
   ["defaultOpen", "boolean", "false", "Initial open state (uncontrolled)."],
   ["onOpenChange", "(open: boolean) => void", "-", "Fires whenever the open state changes."],
+  ["class", "string", "-", "Class for the dialog panel."],
 ];
 
 export default function AlertDialogPage() {

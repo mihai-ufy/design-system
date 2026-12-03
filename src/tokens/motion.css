@@ -1,3 +1,4 @@
+@layer ds {
 :root {
   --ds-duration-instant: 75ms;
   --ds-duration-fast: 150ms;
@@ -17,3 +18,4 @@
 /* Same, under the names Accordion and Collapse's accordion mode use. */
 @keyframes ds-accordion-down { from { height: 0; } to { height: var(--ds-disclosure-height); } }
 @keyframes ds-accordion-up { from { height: var(--ds-disclosure-height); } to { height: 0; } }
+}

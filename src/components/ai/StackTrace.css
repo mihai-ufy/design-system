@@ -1,3 +1,4 @@
+@layer ds {
 .ds-stacktrace { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface);
   color: var(--ds-text); font-family: var(--ds-font); overflow: hidden; }
 .ds-stacktrace__header { display: flex; align-items: center; gap: var(--ds-space-2); padding-inline-end: var(--ds-space-2); }
@@ -24,3 +25,4 @@
 .ds-stacktrace__frame--internal .ds-stacktrace__fn { color: var(--ds-text-secondary); }
 .ds-stacktrace__frame--internal .ds-stacktrace__loc { opacity: 0.7; }
 [dir="rtl"] .ds-stacktrace__chev { transform: scaleX(-1); }
+}

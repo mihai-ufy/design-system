@@ -1,3 +1,4 @@
+@layer ds {
 .ds-filetree { list-style: none; font-family: var(--ds-font); font-size: var(--ds-text-sm);
   color: var(--ds-text); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 /* Doubled class beats host prose rules such as `li + li { margin-top }`. */
@@ -18,3 +19,4 @@
 .ds-filetree__count { color: var(--ds-text-secondary); font-size: var(--ds-text-xs, 12px); }
 .ds-filetree__badge { flex: none; }
 [dir="rtl"] .ds-filetree__chev:not(.ds-filetree__chev--open) { transform: rotate(180deg); }
+}

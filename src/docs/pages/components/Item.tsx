@@ -121,6 +121,7 @@ export default function ItemPage() {
         <ul>
           <li>Links and buttons are native elements, focusable with a visible focus ring; Enter activates both.</li>
           <li>ItemGroup has <code>role="list"</code>; use <code>as="li"</code> on children inside a real list.</li>
+          <li>Inside an ItemGroup, a link or button item sits in a <code>role="listitem"</code> wrapper and keeps its own role, so the list contains only list items.</li>
           <li>Disabled items set <code>aria-disabled</code> (or native disabled for buttons) and drop the href.</li>
           <li>ItemSeparator is decorative (<code>role="none"</code>).</li>
         </ul>

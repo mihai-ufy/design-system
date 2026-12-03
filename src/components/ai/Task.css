@@ -1,3 +1,4 @@
+@layer ds {
 .ds-task { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font); overflow: hidden; }
 .ds-task__trigger { display: flex; align-items: center; gap: var(--ds-space-3); width: 100%; padding: var(--ds-space-3) var(--ds-space-4);
   background: none; border: 0; color: inherit; cursor: pointer; font: inherit; font-size: var(--ds-text-md); font-weight: var(--ds-weight-medium); text-align: start; }
@@ -24,3 +25,4 @@
 @media (prefers-reduced-motion: reduce) { .ds-task__content, .ds-task__chevron { animation: none !important; transition: none; } }
 .ds-icon.ds-task__file-icon { width: 12px; height: 12px; }
 .ds-icon.ds-task__pending { width: 12px; height: 12px; margin: 2px; }
+}

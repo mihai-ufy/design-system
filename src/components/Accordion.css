@@ -1,3 +1,4 @@
+@layer ds {
 .ds-accordion { width: 100%; color: var(--ds-text); font-family: var(--ds-font); }
 .ds-accordion__item { border-bottom: 1px solid var(--ds-border); }
 .ds-accordion .ds-accordion__header { margin: 0; font: inherit; letter-spacing: inherit; color: inherit; }
@@ -16,3 +17,4 @@
 .ds-accordion__content[data-closed] { animation: ds-accordion-up var(--ds-duration-base) var(--ds-ease-exit); }
 .ds-accordion__body { padding: 0 0 var(--ds-space-4); color: var(--ds-text-secondary); font-size: var(--ds-text-md); line-height: var(--ds-leading-relaxed); }
 @media (prefers-reduced-motion: reduce) { .ds-accordion__content, .ds-accordion__icon { animation: none !important; transition: none; } }
+}

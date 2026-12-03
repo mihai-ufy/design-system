@@ -1,3 +1,4 @@
+@layer ds {
 .ds-message-scroller { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 0; }
 .ds-message-scroller__viewport { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; padding: var(--ds-space-3); }
 .ds-message-scroller__content { display: flex; flex-direction: column; gap: var(--ds-space-3); }
@@ -15,3 +16,4 @@
 @media (prefers-reduced-motion: reduce) { .ds-message-scroller__button { transition: none; } }
 [dir="rtl"] .ds-message-scroller__button { transform: translate(50%, 8px); }
 [dir="rtl"] .ds-message-scroller__button[data-active="true"] { transform: translate(50%, 0); }
+}

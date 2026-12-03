@@ -1,3 +1,4 @@
+@layer ds {
 .ds-icite { display: inline; }
 .ds-icite__text { background: var(--ds-primary-soft); border-radius: var(--ds-radius-sm, 3px); padding: 0 2px; }
 .ds-icite__trigger { display: inline-block; margin-inline-start: var(--ds-space-1); vertical-align: baseline; text-decoration: none; border-radius: var(--ds-radius-full); cursor: pointer; }
@@ -23,3 +24,4 @@
 @keyframes ds-icite-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
 @keyframes ds-icite-out { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ds-icite__card { animation: none !important; } }
+}

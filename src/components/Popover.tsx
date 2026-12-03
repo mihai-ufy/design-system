@@ -20,6 +20,8 @@ export interface PopoverProps {
   triggerClass?: string;
   /** Show a small arrow pointing at the trigger. */
   arrow?: boolean;
+  /** Class for the popover panel. */
+  class?: string;
 }
 
 /** Click-triggered floating panel with arbitrary content, built on Kobalte's Popover. */
@@ -29,7 +31,7 @@ export function Popover(props: PopoverProps) {
     <RtlLocale><KPopover open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange} placement={resolvePlacement(props.placement ?? "bottom-start", dir()) as never} gutter={6}>
       <KPopover.Trigger class={props.triggerClass ?? "ds-popover__trigger"}>{props.trigger}</KPopover.Trigger>
       <KPopover.Portal>
-        <KPopover.Content class="ds-popover" dir={dir()}>
+        <KPopover.Content class={["ds-popover", props.class]} dir={dir()}>
           {props.arrow && <KPopover.Arrow class="ds-popover__arrow" />}
           {props.title && <KPopover.Title class="ds-popover__title">{props.title}</KPopover.Title>}
           <div class="ds-popover__body">{props.children}</div>

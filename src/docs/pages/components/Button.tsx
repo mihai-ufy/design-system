@@ -1,6 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Button } from "../../../components/Button";
+import { Button, ButtonLink } from "../../../components/Button";
+import { Icon } from "../../../icons";
 
 const props: PropRow[] = [
   ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "Visual emphasis."],
@@ -12,6 +13,12 @@ const props: PropRow[] = [
   ["fullWidth", "boolean", "false", "Fills the container width."],
   ["disabled", "boolean", "false", "Disables interaction."],
   ["type", "string", '"button"', "Native button type; set to submit inside forms."],
+];
+
+const linkProps: PropRow[] = [
+  ["href", "string", "-", "Link target (required)."],
+  ["variant, size, shape, prefix, suffix, fullWidth", "-", "-", "As on Button."],
+  ["target", "string", "-", "Native target; \"_blank\" gets rel=\"noopener noreferrer\" unless rel is set."],
 ];
 
 export default function ButtonPage() {
@@ -89,10 +96,20 @@ export default function ButtonPage() {
         </Example>
       </Section>
 
+      <Section title="Links that look like buttons" description={<><code>ButtonLink</code> renders an <code>&lt;a href&gt;</code> with the same variants, sizes, shapes and affixes, for navigation styled as a button. Give icon-only links an <code>aria-label</code>.</>}>
+        <Example code={`<ButtonLink href="#/getting-started/installation">Get started</ButtonLink>
+<ButtonLink href="#/components/button" variant="secondary">Browse components</ButtonLink>
+<ButtonLink href="https://github.com" target="_blank" variant="ghost" shape="circle" aria-label="GitHub" prefix={<Icon name="external-link" />} />`}>
+          <ButtonLink href="#/getting-started/installation">Get started</ButtonLink>
+          <ButtonLink href="#/components/button" variant="secondary">Browse components</ButtonLink>
+          <ButtonLink href="https://github.com" target="_blank" variant="ghost" shape="circle" aria-label="GitHub" prefix={<Icon name="external-link" />} />
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use short, verb-led labels such as \"Save changes\".", "Use loading for async actions so the width stays stable."]}
-          dont={["Place several primary buttons side by side.", "Use a button to navigate; use a link instead."]}
+          dont={["Place several primary buttons side by side.", "Use a Button to navigate; use ButtonLink or a plain link instead."]}
         />
       </Section>
 
@@ -107,6 +124,10 @@ export default function ButtonPage() {
 
       <Section title="API reference" description="Also accepts every native button attribute.">
         <PropsTable rows={props} />
+      </Section>
+
+      <Section title="ButtonLink" description="Also accepts every native anchor attribute.">
+        <PropsTable rows={linkProps} />
       </Section>
     </PageShell>
   );

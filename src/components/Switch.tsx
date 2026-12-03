@@ -12,6 +12,10 @@ export interface SwitchProps {
   size?: "sm" | "md" | "lg";
   name?: string;
   onChange?: (checked: boolean) => void;
+  /** Class for the root element. */
+  class?: string;
+  /** Tooltip text for the whole control (the `title` attribute of the root element). */
+  title?: string;
 }
 
 /** A native `<input type="checkbox" role="switch">` (visually hidden) with a styled track and thumb. */
@@ -30,7 +34,7 @@ export function Switch(props: SwitchProps) {
     "data-disabled": props.disabled ? "" : undefined,
   });
   return (
-    <div class={["ds-switch", `ds-switch--${props.size ?? "md"}`]} {...state()}>
+    <div class={["ds-switch", `ds-switch--${props.size ?? "md"}`, props.class]} title={props.title} {...state()}>
       <input
         ref={input}
         id={id}

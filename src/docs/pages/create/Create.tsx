@@ -159,7 +159,7 @@ export default function CreatePage() {
         <section class="create-group">
           <h2 class="create-group__title">Export</h2>
           <CodeBlock class="create-code" role="group" aria-label="Generated CSS" filename="theme.css" code={css()} />
-          <Text size="xs" color="muted" class="create-hint">Paste into a stylesheet loaded after the library CSS.</Text>
+          <Text size="xs" color="muted" class="create-hint">Paste into your own stylesheet: it overrides the library's tokens wherever it loads.</Text>
           <CodeBlock class="create-code" role="group" aria-label="Icon library setup" filename="App.tsx" code={icons()} />
           <Text size="xs" color="muted" class="create-hint">
             {iconLibraryId() === DEFAULT_ICON_LIBRARY

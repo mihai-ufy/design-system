@@ -1,3 +1,4 @@
+@layer ds {
 .ds-sources { font-family: var(--ds-font); font-size: var(--ds-text-sm); color: var(--ds-text); }
 .ds-sources__trigger {
   display: inline-flex; align-items: center; gap: var(--ds-space-2); padding: var(--ds-space-1) 0;
@@ -21,3 +22,4 @@
 .ds-sources__link:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }
 .ds-sources__icon { flex: none; color: var(--ds-text-secondary); }
 .ds-sources__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

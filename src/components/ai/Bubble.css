@@ -1,3 +1,4 @@
+@layer ds {
 .ds-bubble { position: relative; display: flex; flex-direction: column; width: fit-content; max-width: 80%; font-family: var(--ds-font); font-size: var(--ds-text-md); line-height: var(--ds-leading-relaxed); }
 .ds-bubble--start { align-self: flex-start; }
 .ds-bubble--end { align-self: flex-end; }
@@ -21,3 +22,4 @@
 .ds-bubble__reactions--end { inset-inline-end: var(--ds-space-2); }
 .ds-bubble__reactions--start { inset-inline-start: var(--ds-space-2); }
 .ds-bubble-group { display: flex; flex-direction: column; gap: var(--ds-space-1); width: 100%; }
+}

@@ -45,7 +45,8 @@ export function Subscribe() {
 
 - **Styles load with the code.** Every entry point imports the tokens and global styles, and each component imports its own stylesheets, so there is no separate CSS import and your bundle only carries the CSS of the components you use. Your bundler needs to handle CSS imports (Vite does).
 - **Dark mode:** set `data-theme="dark"` on `<html>`, or render `<ThemeSwitcher />`.
-- **Customizing:** override the `--ds-*` CSS variables in a stylesheet loaded after the library. The [Create](https://design-system.sentimentbox.workers.dev/#/create) page generates a full theme.
+- **Customizing:** override the `--ds-*` CSS variables in your own stylesheet. The [Create](https://design-system.sentimentbox.workers.dev/#/create) page generates a full theme.
+- **Overriding component styles:** the library's CSS is in a cascade layer, `@layer ds`, so any rule of yours that is not in a layer wins over it, whatever its specificity or load order (`<Button class="wide">` with `.wide { padding-inline: 32px }`). Broad rules reach inside components too, so keep resets such as `* { margin: 0 }` in a layer ordered before the library's with `@layer reset, ds;`, placed before the library's CSS loads (a `<style>` in `index.html`, or the top of a stylesheet imported before the first component).
 - **Fonts:** the tokens name General Sans, DM Sans and JetBrains Mono with system fallbacks. Font files are not bundled; load them from [Fontshare](https://www.fontshare.com/fonts/general-sans) and [Google Fonts](https://fonts.google.com/specimen/DM+Sans), or self-host them.
 - **SSR:** the package has a `solid` export condition with JSX-preserving source, which `vite-plugin-solid` uses to compile it for the server (SolidStart works without extra configuration). Other tools get the compiled browser build.
 

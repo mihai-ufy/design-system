@@ -1,7 +1,6 @@
 /* Homepage: full-width landing (the sidebar is hidden on "/"). Content sits in a 1200px column. */
 .home { --home-max: 1200px; --home-pad: var(--ds-space-6); display: flex; flex-direction: column; overflow-x: clip; }
 .home > * { width: 100%; max-width: var(--home-max); margin-inline: auto; padding-inline: var(--home-pad); box-sizing: border-box; }
-.home-btn { text-decoration: none; }
 .home-arrow { flex: none; transition: transform var(--ds-duration-fast) var(--ds-ease-standard); }
 [dir="rtl"] .home-arrow { transform: scaleX(-1); }
 

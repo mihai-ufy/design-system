@@ -22,6 +22,8 @@ export interface SelectProps {
   disabled?: boolean;
   name?: string;
   onChange?: (value: string | null) => void;
+  /** Class for the root element. */
+  class?: string;
 }
 
 /** Styled single-select built on Kobalte's Select. */
@@ -29,7 +31,7 @@ export function Select(props: SelectProps) {
   const find = (v?: string) => props.options.find((o) => o.value === v);
   return (
     <KSelect<SelectOption>
-      class={["ds-select", `ds-select--${props.size ?? "md"}`]}
+      class={["ds-select", `ds-select--${props.size ?? "md"}`, props.class]}
       options={props.options}
       optionValue="value"
       optionTextValue="label"

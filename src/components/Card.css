@@ -1,3 +1,4 @@
+@layer ds {
 /* Cards rest flat: border only. Elevation appears on hover (.ds-card--interactive). */
 .ds-card { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg);
   overflow: hidden; padding: var(--ds-space-4); }
@@ -21,3 +22,4 @@
 .ds-card .ds-card__title { margin: 0 0 var(--ds-space-2); }
 /* Link cards (href): block box, the card's own text color, no underline. */
 a.ds-card { display: block; color: inherit; text-decoration: none; }
+}

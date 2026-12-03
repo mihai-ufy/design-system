@@ -1,3 +1,4 @@
+@layer ds {
 .ds-navigation-menu { position: relative; display: inline-block; max-width: 100%; font-family: var(--ds-font); font-size: var(--ds-text-sm); color: var(--ds-text); }
 .ds-navigation-menu__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1); margin: 0; padding: 0; list-style: none; }
 .ds-navigation-menu__item { position: relative; }
@@ -16,3 +17,4 @@
 .ds-navigation-menu__panel[hidden] { display: none; }
 @keyframes ds-navigation-menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ds-navigation-menu__panel, .ds-navigation-menu__chevron { animation: none; transition: none; } }
+}

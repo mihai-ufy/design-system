@@ -1,3 +1,4 @@
+@layer ds {
 .ds-icon {
   display: inline-block;
   flex-shrink: 0;
@@ -16,3 +17,4 @@
 .ds-icon--xl { width: var(--ds-icon-size-xl); height: var(--ds-icon-size-xl); }
 /* Opt-in mirroring for directional glyphs (chevrons, arrows) in right-to-left layouts. */
 [dir="rtl"] .ds-icon--mirror-rtl { transform: scaleX(-1); }
+}

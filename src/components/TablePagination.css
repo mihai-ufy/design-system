@@ -1,3 +1,4 @@
+@layer ds {
 .ds-table-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-3) var(--ds-space-6); font-family: var(--ds-font); font-size: var(--ds-text-sm); color: var(--ds-text-secondary); }
 .ds-table-pagination__summary { flex: 1 1 auto; min-width: 0; }
 .ds-table-pagination__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3) var(--ds-space-6); }
@@ -19,4 +20,5 @@
 @media (max-width: 640px) {
   .ds-table-pagination__controls { flex: 1 1 100%; justify-content: space-between; }
   .ds-table-pagination__size { flex: 1 1 100%; }
+}
 }

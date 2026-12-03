@@ -1,3 +1,4 @@
+@layer ds {
 .ds-datatable { display: flex; flex-direction: column; gap: var(--ds-space-3); font-family: var(--ds-font); }
 .ds-datatable__filter { max-width: 320px; }
 .ds-datatable__sort { display: inline-flex; align-items: center; gap: var(--ds-space-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
@@ -9,3 +10,4 @@
 .ds-datatable__check:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }
 .ds-datatable .ds-datatable__empty { text-align: center; color: var(--ds-text-secondary); height: 96px; }
 .ds-datatable__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-3); color: var(--ds-text-secondary); font-size: var(--ds-text-sm); }
+}

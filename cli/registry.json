@@ -139,7 +139,7 @@
         "low-emphasis toolbar action (ghost)"
       ],
       "avoidWhen": [
-        "navigating to another page (use a link)"
+        "navigating to another page (use ButtonLink, or a plain link)"
       ],
       "keywords": [
         "cta",
@@ -201,8 +201,84 @@
       ],
       "example": "<Button variant=\"primary\" onClick={save}>Save</Button>",
       "related": [
+        "ButtonLink",
         "Modal",
         "Menu"
+      ]
+    },
+    {
+      "name": "ButtonLink",
+      "status": "available",
+      "category": "actions",
+      "import": "ButtonLink",
+      "description": "A link (<a href>) that looks like a Button: same variants, sizes, shapes and affixes. For navigation styled as a button.",
+      "useWhen": [
+        "call to action that navigates (\"Get started\", \"View docs\")",
+        "icon-only link styled like an icon button (shape=\"circle\" + aria-label)",
+        "link next to buttons that must look the same"
+      ],
+      "avoidWhen": [
+        "running an action without navigating (use Button)",
+        "inline links in running text (use a plain <a>)"
+      ],
+      "keywords": [
+        "link",
+        "anchor",
+        "href",
+        "link-button",
+        "cta",
+        "navigate",
+        "icon link"
+      ],
+      "props": [
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Link target (required)."
+        },
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+          "default": "primary",
+          "description": "Visual emphasis, as on Button."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "md",
+          "description": "Height and padding, as on Button."
+        },
+        {
+          "name": "shape",
+          "type": "\"square\" | \"pill\" | \"circle\"",
+          "default": "square",
+          "description": "Corner style; circle for icon-only links (give them an aria-label)."
+        },
+        {
+          "name": "prefix",
+          "type": "JSX.Element",
+          "description": "Leading icon."
+        },
+        {
+          "name": "suffix",
+          "type": "JSX.Element",
+          "description": "Trailing icon."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "description": "Fill container."
+        },
+        {
+          "name": "...JSX.AnchorHTMLAttributes",
+          "type": "native",
+          "description": "target, rel (target=\"_blank\" gets rel=\"noopener noreferrer\" unless rel is set), aria-label, onClick, etc."
+        }
+      ],
+      "example": "<ButtonLink href=\"/docs\" variant=\"secondary\">Read the docs</ButtonLink>",
+      "related": [
+        "Button",
+        "Card"
       ]
     },
     {
@@ -438,6 +514,16 @@
           "name": "fallback",
           "type": "JSX.Element",
           "description": "Custom fallback content."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the root element (AvatarGroup takes class and aria-label too)."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Tooltip text, e.g. the full name next to the initials."
         }
       ],
       "import": "Avatar",
@@ -512,6 +598,16 @@
           "name": "onChange",
           "type": "(checked: boolean) => void",
           "description": "Change handler."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the root element."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Tooltip text for the whole control (title attribute on the root)."
         }
       ],
       "import": "Checkbox"
@@ -567,6 +663,11 @@
           "name": "CollapseGroup",
           "type": "items, type: single|multiple",
           "description": "Accordion built from {value,title,content} items."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the root element (CollapseGroup takes class too)."
         }
       ],
       "import": "Collapse",
@@ -699,6 +800,11 @@
           "name": "onSubmit",
           "type": "(e: SubmitEvent) => void",
           "description": "Wraps body and actions in one form, so a type=\"submit\" Button in actions submits the body fields. Default submission is prevented."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the dialog panel."
         }
       ],
       "import": "Modal"
@@ -759,6 +865,11 @@
           "name": "onChange",
           "type": "(value: string | null) => void",
           "description": "Change handler."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the root element."
         }
       ],
       "import": "Select"
@@ -895,6 +1006,16 @@
           "name": "onChange",
           "type": "(checked: boolean) => void",
           "description": "Change handler."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the root element."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Tooltip text for the whole control (title attribute on the root)."
         }
       ],
       "import": "Switch"
@@ -942,6 +1063,11 @@
           "name": "caption",
           "type": "JSX.Element",
           "description": "Caption."
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "description": "Let text in every cell wrap; cells stay on one line by default. TableCell and TableHeaderCell also take wrap for one cell."
         },
         {
           "name": "parts",
@@ -1800,6 +1926,11 @@
           "name": "onOpenAutoFocus",
           "type": "(event: Event) => void",
           "description": "Runs before focus moves in on open; preventDefault() to place focus yourself."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the drawer panel."
         }
       ],
       "useWhen": [
@@ -2345,6 +2476,11 @@
           "name": "arrow",
           "type": "boolean",
           "description": "Show arrow."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the popover panel."
         }
       ],
       "useWhen": [
@@ -2984,6 +3120,11 @@
           "description": "Ellipsis overflow."
         },
         {
+          "name": "lines",
+          "type": "number",
+          "description": "Wrap up to this many lines, then end the last one with an ellipsis (lines={2} for a two-line title)."
+        },
+        {
           "name": "mono",
           "type": "boolean",
           "description": "Monospace font."
@@ -3311,6 +3452,11 @@
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
           "description": "Open state change handler."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the dialog panel."
         }
       ]
     },
@@ -4074,6 +4220,11 @@
           "name": "columns",
           "type": "DataTableColumn<T>[]",
           "description": "Column definitions: id, header, accessor, cell, sortable, align."
+        },
+        {
+          "name": "columns[].wrap",
+          "type": "boolean",
+          "description": "Let the text in that column wrap onto several lines (one line by default)."
         },
         {
           "name": "data",

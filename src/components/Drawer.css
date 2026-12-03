@@ -1,3 +1,4 @@
+@layer ds {
 .ds-drawer { position: fixed; z-index: 51; display: flex; flex-direction: column; background: var(--ds-surface); color: var(--ds-text);
   font-family: var(--ds-font); box-shadow: var(--ds-material-modal); animation: ds-drawer-in var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-drawer--left, .ds-drawer--right { top: 0; bottom: 0; width: min(420px, 100%); }
@@ -12,3 +13,4 @@
 .ds-drawer__actions { display: flex; justify-content: flex-end; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-space-5); border-top: 1px solid var(--ds-border); }
 @keyframes ds-drawer-in { from { transform: var(--ds-drawer-from); } }
 @media (prefers-reduced-motion: reduce) { .ds-drawer { animation: none !important; } }
+}

@@ -77,7 +77,7 @@ export default function ThemingPage() {
 
       <Section
         title="Customizing tokens"
-        description="Override variables in your own stylesheet, loaded after the library CSS."
+        description="Override variables in your own stylesheet."
       >
         <p>Override a semantic token to change one role, or a primitive to change every token that references it.</p>
         <Code lang="css" code={`:root {
@@ -98,6 +98,34 @@ export default function ThemingPage() {
           If you change <code>--ds-primary</code>, update <code>--ds-primary-hover</code>, <code>--ds-primary-soft</code>,{" "}
           <code>--ds-focus</code>, <code>--ds-ring</code> and <code>--ds-glow-primary</code> too: they are separate tokens and
           are not derived automatically.
+        </p>
+      </Section>
+
+      <Section
+        title="Overriding component styles"
+        description={<>The library's CSS is in a cascade layer, <code>@layer ds</code>, so your own rules win over it.</>}
+      >
+        <p>
+          Any rule of yours that is not in a layer beats the library's, whatever its specificity and whichever stylesheet
+          loads first. A class you pass to a component is enough:
+        </p>
+        <Code code={`<Button class="wide">Save</Button>
+
+/* your CSS */
+.wide { padding-inline: 32px; }`} />
+        <p>
+          Broad rules reach inside components too. Keep resets such as <code>{"* { margin: 0 }"}</code> in a layer ordered
+          before the library's. The order statement must come before the library's CSS loads: in a <code>&lt;style&gt;</code>{" "}
+          in <code>index.html</code>, or at the top of a stylesheet imported before the first component.
+        </p>
+        <Code lang="css" code={`@layer reset, ds;
+
+@layer reset {
+  * { margin: 0; }
+}`} />
+        <p>
+          With Tailwind v4, put <code>@layer theme, base, ds, components, utilities;</code> before{" "}
+          <code>@import "tailwindcss"</code> so its preflight stays under the library and its utilities stay above it.
         </p>
       </Section>
 

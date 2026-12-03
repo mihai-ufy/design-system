@@ -1,0 +1,34 @@
+import { describe, it, expect } from "vitest";
+import { mount, useStyles } from "./helpers";
+import { Button } from "../src/components/Button";
+import { TextField } from "../src/components/TextField";
+import { NativeSelect } from "../src/components/NativeSelect";
+
+/**
+ * Buttons and single-line fields share the `--ds-control-height-*` tokens, so a Button sits level with the field
+ * beside it in a form. jsdom does no layout: this checks the declared heights, not rendered boxes.
+ */
+describe("control heights", () => {
+  const sizes = ["sm", "md", "lg"] as const;
+  const expected = { sm: "32px", md: "40px", lg: "48px" };
+  it.each(sizes)("%s: Button height = TextField and NativeSelect min-height", (size) => {
+    useStyles("src/components/Button.css", "src/components/input-base.css", "src/components/TextField.css", "src/components/NativeSelect.css");
+    const { container } = mount(() => <>
+      <Button size={size}>Save</Button>
+      <TextField label="Name" size={size} />
+      <NativeSelect aria-label="Plan" size={size} options={[{ value: "a", label: "A" }]} />
+    </>);
+    expect(getComputedStyle(container.querySelector(".ds-btn")!).height).toBe(expected[size]);
+    expect(getComputedStyle(container.querySelector(".ds-btn")!).boxSizing).toBe("border-box");
+    expect(getComputedStyle(container.querySelector(".ds-textfield__control")!).minHeight).toBe(expected[size]);
+    expect(getComputedStyle(container.querySelector(".ds-native-select__select")!).minHeight).toBe(expected[size]);
+  });
+  it("the TextField input fills the control instead of adding its own vertical padding", () => {
+    useStyles("src/components/input-base.css", "src/components/TextField.css");
+    const { container } = mount(() => <TextField label="Name" />);
+    const s = getComputedStyle(container.querySelector("input")!);
+    expect(s.paddingTop).toBe("0px");
+    expect(s.minHeight).toBe("0px");
+    expect(s.alignSelf).toBe("stretch");
+  });
+});

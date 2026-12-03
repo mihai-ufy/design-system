@@ -138,4 +138,10 @@ describe("Checkbox form reset", () => {
     await new Promise((r) => setTimeout(r, 0)); await settle();
     expect(input(container).checked).toBe(true);
   });
+  it("class and title go on the root", () => {
+    const { container } = mount(() => <Checkbox label="Terms" class="mine" title="Required" />);
+    const root = container.querySelector(".ds-checkbox")!;
+    expect(root.classList.contains("mine")).toBe(true);
+    expect(root.getAttribute("title")).toBe("Required");
+  });
 });

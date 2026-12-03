@@ -8,6 +8,7 @@ const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Heading; names the popover."],
   ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "left" | "right" | "start" | "end"', '"bottom-start"', "Preferred side; flips when out of space. start and end follow the text direction."],
   ["arrow", "boolean", "false", "Show an arrow toward the trigger."],
+  ["class", "string", "-", "Class for the popover panel."],
   ["open", "boolean", "-", "Controlled open state."],
   ["defaultOpen", "boolean", "false", "Initial open state."],
   ["onOpenChange", "(open: boolean) => void", "-", "Open state callback."],
