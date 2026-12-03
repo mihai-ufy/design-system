@@ -47,8 +47,7 @@ export function ComboboxBase(props: ComboboxBaseProps) {
   const pick = (o: ComboboxOption | undefined) => {
     if (!o || o.disabled) return;
     props.onSelect(o.value);
-    if (props.multiple) setQuery(""); else close();
-    setTyping(false);
+    if (props.multiple) { setQuery(""); setTyping(false); } else close();
   };
   const move = (d: number) => {
     const n = shown().length;

@@ -1,7 +1,7 @@
 @layer ds {
 .ds-confirmation { display: flex; flex-direction: column; gap: var(--ds-space-3); padding: var(--ds-space-4);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); box-shadow: var(--ds-shadow-sm); }
-.ds-confirmation[data-state="approval-requested"] { border-color: var(--ds-warning, var(--ds-border-strong, var(--ds-border))); }
+.ds-confirmation[data-state="approval-requested"] { border-color: var(--ds-warning, var(--ds-border)); }
 .ds-confirmation__title { font-size: var(--ds-text-sm); font-weight: 600; color: var(--ds-text); }
 .ds-confirmation__body { font-size: var(--ds-text-sm); color: var(--ds-text-muted); line-height: 1.5; }
 .ds-confirmation__accepted, .ds-confirmation__rejected { display: flex; align-items: center; gap: var(--ds-space-2); }

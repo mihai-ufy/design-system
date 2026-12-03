@@ -25,7 +25,7 @@
 .ds-tr__icon--passed { color: var(--ds-success); }
 .ds-tr__icon--failed { color: var(--ds-danger); }
 .ds-tr__icon--skipped { color: var(--ds-neutral); }
-.ds-tr__icon--running { color: var(--ds-info, var(--ds-primary)); }
+.ds-tr__icon--running { color: var(--ds-primary); }
 .ds-tr__spin { transform-origin: center; animation: ds-tr-spin 1s linear infinite; }
 @keyframes ds-tr-spin { to { transform: rotate(360deg); } }
 .ds-tr__error { margin-block: 0 var(--ds-space-2); margin-inline: calc(var(--ds-space-2) + 24px) var(--ds-space-2); padding: var(--ds-space-3);

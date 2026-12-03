@@ -100,7 +100,6 @@
 @media (max-width: 1023px) { .icons-gallery__body { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {
   .icons-gallery { padding: var(--ds-space-6) var(--ds-space-4) var(--ds-space-12); }
-  /* Library cards become one swipeable row. */
   .icons-libs { margin-inline: calc(-1 * var(--ds-space-4)); padding-inline: var(--ds-space-4); scroll-padding-inline: var(--ds-space-4); }
   .icons-lib { flex: 0 0 150px; padding: var(--ds-space-3); }
   .icons-gallery__bar { gap: var(--ds-space-2); margin-inline: calc(-1 * var(--ds-space-4)); padding-inline: var(--ds-space-4); }

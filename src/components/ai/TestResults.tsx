@@ -82,19 +82,16 @@ export function TestSummary(props: { suites: TestSuite[] }) {
 export function TestRow(props: { test: TestCase; onSelect?: () => void }) {
   const [open, setOpen] = createSignal(props.test.status === "failed");
   const expandable = () => !!(props.test.error || props.test.stack);
-  const head = (
-    <>
-      <TestStatusIcon status={props.test.status} />
-      <span class="ds-tr__name">{props.test.name}</span>
-      <Show when={props.test.duration !== undefined}>
-        <span class="ds-tr__time">{formatDuration(props.test.duration)}</span>
-      </Show>
-    </>
-  );
   return (
     <li class="ds-tr__test" data-status={props.test.status}>
       <button type="button" class="ds-tr__row" aria-expanded={expandable() ? (open() ? "true" : "false") : undefined}
-        onClick={() => { if (expandable()) setOpen(!open()); props.onSelect?.(); }}>{head}</button>
+        onClick={() => { if (expandable()) setOpen(!open()); props.onSelect?.(); }}>
+        <TestStatusIcon status={props.test.status} />
+        <span class="ds-tr__name">{props.test.name}</span>
+        <Show when={props.test.duration !== undefined}>
+          <span class="ds-tr__time">{formatDuration(props.test.duration)}</span>
+        </Show>
+      </button>
       <Show when={expandable() && open()}>
         <div class="ds-tr__error" role="group" aria-label="Failure details">
           <Show when={props.test.error}><p class="ds-tr__error-msg" dir="auto">{props.test.error}</p></Show>

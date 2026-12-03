@@ -115,14 +115,6 @@ html.docs-menu-open { overflow: hidden; }
 }
 .docs-page__md { margin: 0; padding: var(--ds-space-4); overflow: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);
   background: var(--ds-bg-alt); font-family: var(--ds-font-mono); font-size: 13px; line-height: 1.6; white-space: pre-wrap; }
-/* Up to tablet width (with the sidebar open the main column is narrowest around 800px) */
-@media (max-width: 1100px) {
-  /* Doc tables (props, tokens…) scroll inside their own box instead of widening the page.
-     Component tables (.ds-*) already ship their own scroll wrapper. */
-  .docs-page table:not([class*="ds-"], .doc-props__table) { display: block; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
-  /* Keep token / prop names on one line; the table scrolls instead of breaking them at hyphens. */
-  .docs-page table:not([class*="ds-"], .doc-props__table) td:first-child code { white-space: nowrap; }
-}
 /* Long identifiers in prose (e.g. `menuitemcheckbox`) wrap instead of widening the page. */
 .docs-page :is(p, li, dd) { overflow-wrap: break-word; }
 .docs-page :is(p, li, dd) code { overflow-wrap: anywhere; }
