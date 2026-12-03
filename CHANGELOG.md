@@ -43,6 +43,7 @@ All notable changes to this package are documented here. The format follows [Kee
 - InlineCitationCard and ContextCard: the controls inside an open card can be reached by keyboard. Tab from the trigger moves into the card (the citation card's previous/next arrows and source link). Tab from the last control moves on to whatever follows the trigger, and Shift+Tab from the first goes back to the trigger.
 - Tooltip `inverted` now looks different from the default: surface colours with a border instead of the contrasting fill. It had no style of its own, so it looked the same as the default.
 - Tooltip and InlineCitationCard inside a Modal, Drawer or Popover render into that dialog, so pressing inside the card no longer counts as a press outside the dialog. Escape closes the tooltip or card first and leaves the dialog open. Escape from inside a card returns focus to its trigger.
+- The module-level contexts (direction, icon set, disclosure, sidebar, carousel, …) are marked `/* @__PURE__ */`, so a bundler that does not read the package's `sideEffects` list can still drop them when the component is unused.
 
 ## [0.4.0] - 2026-12-03
 

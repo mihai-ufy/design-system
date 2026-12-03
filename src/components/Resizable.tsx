@@ -15,7 +15,7 @@ interface Ctx {
   /** Group length in px along its direction. */
   length: () => number;
 }
-const ResizableContext = createContext<Ctx>();
+const ResizableContext = /* @__PURE__ */ createContext<Ctx>();
 
 export interface ResizablePanelGroupProps extends JSX.HTMLAttributes<HTMLDivElement> {
   direction?: Direction;

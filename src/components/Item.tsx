@@ -3,7 +3,7 @@ import { omit, createContext, useContext } from "solid-js";
 import { Dynamic, type JSX } from "@solidjs/web";
 import { Separator } from "./Separator";
 
-const InGroup = createContext(false);
+const InGroup = /* @__PURE__ */ createContext(false);
 
 export interface ItemProps extends JSX.HTMLAttributes<HTMLElement> {
   variant?: "default" | "outline" | "muted";

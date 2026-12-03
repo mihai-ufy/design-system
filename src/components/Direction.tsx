@@ -4,7 +4,7 @@ import type { JSX } from "@solidjs/web";
 
 export type Direction = "ltr" | "rtl";
 
-const DirectionContext = createContext<() => Direction>(() => "ltr");
+const DirectionContext = /* @__PURE__ */ createContext<() => Direction>(() => "ltr");
 
 /** Returns an accessor for the current text direction ("ltr" by default). */
 export function useDirection(): () => Direction {

@@ -33,7 +33,7 @@ interface DisclosureContextValue {
   setHasContent: (v: boolean) => void;
 }
 
-const DisclosureContext = createContext<DisclosureContextValue>();
+const DisclosureContext = /* @__PURE__ */ createContext<DisclosureContextValue>();
 
 function useDisclosure() {
   const ctx = useContext(DisclosureContext);
@@ -164,7 +164,7 @@ interface DisclosureGroupContextValue {
   locked: (value: string) => boolean;
 }
 
-const DisclosureGroupContext = createContext<DisclosureGroupContextValue>();
+const DisclosureGroupContext = /* @__PURE__ */ createContext<DisclosureGroupContextValue>();
 
 export interface DisclosureGroupProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Allow several open sections. Default false: opening one closes the others. */

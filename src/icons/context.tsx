@@ -7,7 +7,7 @@ export interface ResolvedIcon { def: IconDef; set: IconSet }
 
 // The default is Lucide without its glyphs: components bring the glyphs they draw as fallbacks
 // (see ./glyphs), so nothing here pulls in the whole Lucide map.
-const IconContext = createContext<() => IconSet>(() => lucideBase);
+const IconContext = /* @__PURE__ */ createContext<() => IconSet>(() => lucideBase);
 
 /** The active set as provided: at the root that is `lucideBase`, whose glyphs come from fallbacks. */
 export function useProvidedIconSet(): () => IconSet {

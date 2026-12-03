@@ -4,7 +4,7 @@ import { Button, type ButtonProps } from "./Button";
 import { callHandler } from "./callHandler";
 import "./InputGroup.css";
 
-const GroupContext = createContext<{ disabled: () => boolean; invalid: () => boolean }>();
+const GroupContext = /* @__PURE__ */ createContext<{ disabled: () => boolean; invalid: () => boolean }>();
 const useGroup = () => useContext(GroupContext);
 
 export interface InputGroupProps extends JSX.HTMLAttributes<HTMLDivElement> {

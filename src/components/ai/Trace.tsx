@@ -54,7 +54,7 @@ export interface TraceCollapsibleProps {
   class?: string;
 }
 
-const OpenContext = createContext<() => boolean>(() => false);
+const OpenContext = /* @__PURE__ */ createContext<() => boolean>(() => false);
 
 export function TraceCollapsible(props: TraceCollapsibleProps) {
   const [isOpen, setOpen] = useControllable(() => props.open, props.defaultOpen ?? false, (o) => props.onOpenChange?.(o));

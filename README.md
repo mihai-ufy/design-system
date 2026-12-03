@@ -70,7 +70,7 @@ import { tabler } from "@neaguio/design-system/icons/tabler"; // also: phosphor,
 | `@neaguio/design-system/icons` | The icon layer only (`Icon`, `IconProvider`, `ICON_NAMES`, `lucide`) |
 | `@neaguio/design-system/icons/<set>` | One extra icon set: `tabler`, `phosphor`, `remix`, `hugeicons` |
 
-A component subpath is the component's file name in kebab-case; components that come in parts export all of them (`Table`, `TableRow`, … from `/table`; `Toaster` and `toast` from `/toast`). Production builds tree-shake the root import just as well, so use the subpaths when the dev server matters: with `vite-plugin-solid` the package is not pre-bundled, and importing `Button` from the root loads every component module and stylesheet (about 360 modules) where `@neaguio/design-system/button` loads about 20. They also help bundlers that ignore `sideEffects`. Both import styles can be mixed; they share the same modules.
+A component subpath is the component's file name in kebab-case; components that come in parts export all of them (`Table`, `TableRow`, … from `/table`; `Toaster` and `toast` from `/toast`). Production builds tree-shake the root import just as well, so use the subpaths when the dev server matters: Vite's dev server pre-bundles each import path it sees, without tree-shaking, so importing `Button` from the root loads the whole library (one pre-bundled file of about 380 KB) and all of its stylesheets (about 120), where `@neaguio/design-system/button` loads about 3 KB and a dozen stylesheets. They also help bundlers that ignore `sideEffects`. Both import styles can be mixed; they share the same modules.
 
 ```tsx
 import { Button } from "@neaguio/design-system/button";
