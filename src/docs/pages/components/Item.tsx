@@ -103,7 +103,7 @@ export default function ItemPage() {
           <ItemGroup>
             <Item href="#/components/item"><ItemContent><ItemTitle>Profile</ItemTitle><ItemDescription>Link item.</ItemDescription></ItemContent></Item>
             <ItemSeparator />
-            <Item as="button" onClick={() => {}}><ItemContent><ItemTitle>Billing</ItemTitle><ItemDescription>Button item.</ItemDescription></ItemContent></Item>
+            <Item as="button"><ItemContent><ItemTitle>Billing</ItemTitle><ItemDescription>Button item.</ItemDescription></ItemContent></Item>
             <ItemSeparator />
             <Item href="#/components/item" disabled><ItemContent><ItemTitle>Disabled</ItemTitle></ItemContent></Item>
           </ItemGroup>

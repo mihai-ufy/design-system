@@ -33,7 +33,7 @@ export default function KeyboardInputPage() {
 
       <Section title="In text" description="Keycaps sit on the text baseline, so they can be used inline in hints and tooltips.">
         <Example code={`<p>Press <KeyboardInput size="sm" keys={["⌘", "K"]} /> to open the command menu.</p>`}>
-          <p style={{ margin: 0 }}>Press <KeyboardInput size="sm" keys={["⌘", "K"]} /> to open the command menu.</p>
+          <p>Press <KeyboardInput size="sm" keys={["⌘", "K"]} /> to open the command menu.</p>
         </Example>
       </Section>
 

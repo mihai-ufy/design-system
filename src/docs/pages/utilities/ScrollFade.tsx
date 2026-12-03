@@ -46,7 +46,7 @@ export default function ScrollFadePage() {
   …
 </div>`}
         >
-          <div class="ds-scroll-fade-x sfd__x" tabindex="0" role="region" aria-label="Horizontal chips">
+          <div class="ds-scroll-fade-x" tabindex="0" role="region" aria-label="Horizontal chips">
             <div class="sfd__chips"><For each={items}>{(n) => <span class="sfd__chip">Chip {n}</span>}</For></div>
           </div>
         </Example>

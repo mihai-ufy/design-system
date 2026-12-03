@@ -36,7 +36,7 @@ export default function ModalPage() {
           trigger={<Button>Open modal</Button>}
           title="Edit profile"
           description="Changes are visible to your team."
-          actions={<Button variant="ghost" onClick={() => {}}>Cancel</Button>}
+          actions={<Button variant="ghost">Cancel</Button>}
         >
           Modal body content goes here.
         </Modal>
