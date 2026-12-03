@@ -16,7 +16,7 @@ interface CarouselCtx {
   canPrev: () => boolean;
   canNext: () => boolean;
 }
-const Ctx = createContext<CarouselCtx>();
+const Ctx = /* @__PURE__ */ createContext<CarouselCtx>();
 const useCarousel = () => {
   const c = useContext(Ctx);
   if (!c) throw new Error("Carousel parts must be used inside <Carousel>");
