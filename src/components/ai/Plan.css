@@ -19,7 +19,7 @@
 .ds-plan__step-title { font-size: var(--ds-text-md); line-height: 1.4; }
 .ds-plan__num { color: var(--ds-text-secondary); font-variant-numeric: tabular-nums; }
 .ds-plan__step--done .ds-plan__step-title, .ds-plan__step--skipped .ds-plan__step-title, .ds-plan__step--pending .ds-plan__step-title { color: var(--ds-text-secondary); }
-.ds-plan__step--done .ds-plan__step-title { text-decoration: line-through; text-decoration-color: var(--ds-border-strong, var(--ds-border)); }
+.ds-plan__step--done .ds-plan__step-title { text-decoration: line-through; text-decoration-color: var(--ds-border); }
 .ds-plan__step--active .ds-plan__step-title { font-weight: var(--ds-weight-medium); }
 .ds-plan__step-trigger { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-2); width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; border-radius: var(--ds-radius-sm); }
 .ds-plan__detail { overflow: hidden; }

@@ -1,5 +1,6 @@
 /**
- * Arrow-key focus movement shared by Tabs, ToggleGroup and the accordion triggers (Accordion, CollapseGroup).
+ * Arrow-key focus movement shared by Tabs, ToggleGroup, NavigationMenu, Suggestions and the accordion triggers
+ * (Accordion, CollapseGroup).
  * The caller owns the item list and, for roving tabindex, which item is the tab stop; this only maps a key to the
  * item to focus. Arrows wrap around; Home/End jump to the ends. In horizontal lists Left/Right follow the visual
  * order, so they swap in RTL.

@@ -4,6 +4,7 @@ import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons/Icon";
 import { chevronDown } from "../icons/glyphs";
 import { isRtl } from "./overlayDir";
+import { rovingIndex } from "./roving";
 
 export interface NavigationMenuItem {
   /** Unique key for the item. */
@@ -47,14 +48,8 @@ export function NavigationMenu(props: NavigationMenuProps) {
     // Enabled top-level triggers and links (not those inside an open panel).
     const top = Array.from(root.querySelectorAll<HTMLElement>(".ds-navigation-menu__trigger:not(:disabled), .ds-navigation-menu__link:not([aria-disabled='true'])"))
       .filter((c) => !c.closest(".ds-navigation-menu__panel"));
-    const i = top.indexOf(target);
-    let next: HTMLElement | undefined;
-    const rtl = isRtl(root);
-    if (e.key === (rtl ? "ArrowLeft" : "ArrowRight")) next = top[(i + 1) % top.length];
-    else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) next = top[(i - 1 + top.length) % top.length];
-    else if (e.key === "Home") next = top[0];
-    else if (e.key === "End") next = top[top.length - 1];
-    if (next) { e.preventDefault(); next.focus(); }
+    const i = rovingIndex(e.key, top.indexOf(target), top.length, { rtl: isRtl(root) });
+    if (i !== undefined) { e.preventDefault(); top[i].focus(); }
   };
 
   return (

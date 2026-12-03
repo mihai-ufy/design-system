@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { Button } from "./Button";
 import { Icon } from "../icons/Icon";
 import { angry, frown, laugh, meh, smile } from "../icons/glyphs";
+import { isRtlElement } from "./roving";
 import "./Feedback.css";
 
 const RATINGS = [
@@ -33,7 +34,7 @@ export function Feedback(props: FeedbackProps) {
     setSent(true);
   };
   const onRadioKey = (e: KeyboardEvent) => {
-    const rtl = (e.currentTarget as HTMLElement).closest("[dir]")?.getAttribute("dir") === "rtl";
+    const rtl = isRtlElement(e.currentTarget as HTMLElement);
     const step = e.key === "ArrowRight" ? (rtl ? -1 : 1) : e.key === "ArrowLeft" ? (rtl ? 1 : -1) : e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();

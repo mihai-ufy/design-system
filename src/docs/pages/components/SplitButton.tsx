@@ -27,7 +27,7 @@ export default function SplitButtonPage() {
       <Example minHeight={260} code={`${itemsCode}
 
 <SplitButton items={items} onClick={publish}>Publish</SplitButton>`}>
-        <SplitButton onClick={() => {}} items={items}>Publish</SplitButton>
+        <SplitButton items={items}>Publish</SplitButton>
       </Example>
 
       <Section title="Usage">

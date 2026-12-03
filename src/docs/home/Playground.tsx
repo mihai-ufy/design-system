@@ -202,7 +202,7 @@ export function Playground() {
   });
 
   return (
-    <div class="home-play" ref={root} data-xray={xray() ? "" : undefined}>
+    <div class="home-play" ref={root}>
       <div class="home-play__bar">
         <Part name="Model Selector" path="/ai/model-selector" xray={xray()}>
           <ModelSelector models={MODELS} value={model()} onChange={setModel} />
