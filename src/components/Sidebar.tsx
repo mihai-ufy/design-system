@@ -12,7 +12,7 @@ interface SidebarContextValue {
   setOpen: (v: boolean) => void;
   toggle: () => void;
 }
-const SidebarContext = createContext<SidebarContextValue>();
+const SidebarContext = /* @__PURE__ */ createContext<SidebarContextValue>();
 
 /** Access the sidebar open state. Must be used inside a SidebarProvider. */
 export function useSidebar(): SidebarContextValue {

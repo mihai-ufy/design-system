@@ -65,7 +65,7 @@ import { tabler } from "@neaguio/design-system/icons/tabler";`} />
 
       <Section
         title="Without Kobalte"
-        description={<><code>@kobalte/core</code> is an optional peer dependency. Only the overlays, menus and selects use it, so an app that does not use them can leave it out.</>}
+        description={<><code>@kobalte/core</code> is an optional peer dependency. Only the overlays, menus and selects use it, so an app that does not use them can leave it out, as long as it imports from per-component entry points rather than the root.</>}
       >
         <p>
           Import each component from its own entry point (the component's file name in kebab-case). The root entry
