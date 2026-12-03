@@ -105,11 +105,13 @@ const props: PropRow[] = [
   ["striped", "boolean", "false", "Alternate row backgrounds."],
   ["hoverable", "boolean", "false", "Highlight the row under the pointer."],
   ["caption", "JSX.Element", "-", "Visible caption rendered below the table."],
+  ["wrap", "boolean", "false", "Let text in every cell wrap onto several lines; by default cells stay on one line and the table scrolls sideways."],
   ["aria-label", "string", '"Scrollable table"', "Accessible name for the scroll region."],
 ];
 
 const cellProps: PropRow[] = [
   ["align", '"start" | "center" | "end"', '"start"', "Text alignment; use end for numbers."],
+  ["wrap", "boolean", "false", "Let this cell's text wrap onto several lines."],
 ];
 
 const tableCode = (attrs = "") => `<Table aria-label="Deployments"${attrs}>
@@ -173,6 +175,21 @@ export default function TablePage() {
       <Section title="Hoverable" description="Highlight the row under the pointer.">
         <Example {...E} code={`<Table hoverable>…</Table>`}>
           <Demo hoverable />
+        </Example>
+      </Section>
+
+      <Section title="Wrapping text" description={<>Cells stay on one line, and a wide table scrolls sideways. Set <code>wrap</code> on the table, or on one <code>TableCell</code> or <code>TableHeaderCell</code>, for longer text such as notes or descriptions.</>}>
+        <Example {...E} code={`<Table aria-label="Incidents">
+  …
+  <TableCell wrap>Requests to eu-west-1 timed out for twelve minutes after a configuration change; rolled back.</TableCell>
+</Table>`}>
+          <Table aria-label="Incidents">
+            <TableHead><TableRow><TableHeaderCell>Service</TableHeaderCell><TableHeaderCell>Summary</TableHeaderCell></TableRow></TableHead>
+            <TableBody>
+              <TableRow><TableCell>api-gateway</TableCell><TableCell wrap>Requests to eu-west-1 timed out for twelve minutes after a configuration change; rolled back.</TableCell></TableRow>
+              <TableRow><TableCell>worker</TableCell><TableCell wrap>Queue backlog grew during the nightly import and drained within the hour.</TableCell></TableRow>
+            </TableBody>
+          </Table>
         </Example>
       </Section>
 

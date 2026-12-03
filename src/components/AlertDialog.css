@@ -1,3 +1,4 @@
+@layer ds {
 /* Overlay, positioner and keyframes come from Modal.css (ds-modal__overlay, ds-modal__positioner, ds-modal-in). */
 .ds-alert-dialog { display: flex; flex-direction: column; gap: var(--ds-space-4); width: 100%; max-width: 440px; max-height: 100%; padding: var(--ds-space-5);
   background: var(--ds-surface); color: var(--ds-text); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg);
@@ -8,3 +9,4 @@
 .ds-alert-dialog__body { overflow-y: auto; font-size: var(--ds-text-md); line-height: var(--ds-leading-relaxed); }
 .ds-alert-dialog__footer { display: flex; justify-content: flex-end; gap: var(--ds-space-2); }
 @media (prefers-reduced-motion: reduce) { .ds-alert-dialog { animation: none !important; } }
+}

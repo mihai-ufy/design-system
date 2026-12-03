@@ -1,3 +1,4 @@
+@layer ds {
 /* A column, so a Terminal stretched by its parent (with maxHeight="none") gives the extra height to the scroll area. */
 .ds-terminal { position: relative; display: flex; flex-direction: column; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface);
   color: var(--ds-text); font-family: var(--ds-font); overflow: hidden; }
@@ -25,3 +26,4 @@
 /* Opaque so the jump button stays readable over output; beats .ds-btn--secondary's transparent background. */
 .ds-terminal .ds-terminal__jump { position: absolute; bottom: var(--ds-space-3); inset-inline-end: var(--ds-space-4); background: var(--ds-surface); box-shadow: var(--ds-shadow-sm); }
 .ds-terminal .ds-terminal__jump:hover:not(:disabled) { background: var(--ds-bg-alt); }
+}

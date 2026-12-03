@@ -22,6 +22,7 @@ const props: PropRow[] = [
   ["disabled", "boolean", "false", "Prevents interaction."],
   ["name", "string", "-", "Form field name (hidden native select)."],
   ["onChange", "(value: string | null) => void", "-", "Called when the selection changes."],
+  ["class", "string", "-", "Class for the root element."],
 ];
 
 const data = `const fruits = [

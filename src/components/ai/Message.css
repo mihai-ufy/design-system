@@ -1,3 +1,4 @@
+@layer ds {
 .ds-msg { display: flex; align-items: flex-start; gap: var(--ds-space-3); width: 100%; font-family: var(--ds-font); color: var(--ds-text); }
 .ds-msg--user { flex-direction: row-reverse; }
 .ds-msg__main { display: flex; flex-direction: column; gap: var(--ds-space-1); min-width: 0; max-width: 85%; }
@@ -10,3 +11,4 @@
 @media (hover: none) { .ds-msg__actions { opacity: 1; } }
 .ds-msg__branch { display: inline-flex; align-items: center; gap: var(--ds-space-1); color: var(--ds-text-secondary); font-size: var(--ds-text-sm); }
 .ds-msg__branch-count { min-width: 3ch; text-align: center; font-variant-numeric: tabular-nums; }
+}

@@ -1,6 +1,8 @@
 /* Disable double-tap-to-zoom while keeping pinch zoom. Set on every element, not only html: touch-action starts over
-   at each scroll container (sidebar, code blocks, wide tables, the chat scroller), so text inside one would still zoom. */
-* { touch-action: manipulation; }
+   at each scroll container (sidebar, code blocks, wide tables, the chat scroller), so text inside one would still zoom.
+   In the docs-reset layer, which index.html orders before the library's (`@layer docs-reset, ds;`), so a component's own
+   touch-action (Resizable's handle: none) still wins. */
+@layer docs-reset { * { touch-action: manipulation; } }
 html { -webkit-tap-highlight-color: transparent; }
 .docs { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: 56px 1fr; min-height: 100vh; }
 .docs-header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;

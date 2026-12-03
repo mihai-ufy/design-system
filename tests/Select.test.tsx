@@ -112,4 +112,8 @@ describe("Select", () => {
     expect(s.name).toBe("letter");
     expect(s.value).toBe("b");
   });
+  it("class goes on the root", () => {
+    const { container } = mount(() => <Select class="mine" label="Plan" options={[{ value: "a", label: "A" }]} />);
+    expect(container.querySelector(".ds-select")!.classList.contains("mine")).toBe(true);
+  });
 });

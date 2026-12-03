@@ -22,6 +22,8 @@ export interface DrawerProps {
   side?: "start" | "end" | "left" | "right" | "bottom";
   /** Runs before focus moves into the drawer on open; call `event.preventDefault()` to place focus yourself. */
   onOpenAutoFocus?: (event: Event) => void;
+  /** Class for the drawer panel. */
+  class?: string;
 }
 
 /** The selector Kobalte's focus trap uses to find the first focus target. */
@@ -50,7 +52,7 @@ export function Drawer(props: DrawerProps) {
       {props.trigger && <Dialog.Trigger as="span" class="ds-modal__trigger">{props.trigger}</Dialog.Trigger>}
       <Dialog.Portal>
         <Dialog.Overlay class="ds-modal__overlay" />
-        <Dialog.Content role="dialog" class={["ds-drawer", `ds-drawer--${side()}`]} dir={dir()} onOpenAutoFocus={focusFirst}>
+        <Dialog.Content role="dialog" class={["ds-drawer", `ds-drawer--${side()}`, props.class]} dir={dir()} onOpenAutoFocus={focusFirst}>
           <div class="ds-drawer__header">
             <Dialog.Title class="ds-drawer__title">{props.title}</Dialog.Title>
             {props.description && <Dialog.Description class="ds-drawer__description">{props.description}</Dialog.Description>}

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount } from "./helpers";
-import { Button } from "../src/components/Button";
+import { Button, ButtonLink } from "../src/components/Button";
 
 const btn = (c: HTMLElement) => c.querySelector("button")!;
 
@@ -77,5 +77,41 @@ describe("Button", () => {
     expect(btn(container).type).toBe("submit");
     expect(btn(container).getAttribute("data-x")).toBe("1");
     expect(btn(container).title).toBe("t");
+  });
+});
+
+describe("ButtonLink", () => {
+  const link = (c: HTMLElement) => c.querySelector("a")!;
+  it("renders an <a href> with the Button classes and parts", () => {
+    const { container } = mount(() => <ButtonLink href="/docs" variant="ghost" size="sm" prefix={<i>p</i>}>Docs</ButtonLink>);
+    const a = link(container);
+    expect(a.getAttribute("href")).toBe("/docs");
+    expect(a.className.trim()).toBe("ds-btn ds-btn--ghost ds-btn--sm ds-btn--square");
+    expect(a.querySelector(".ds-btn__label")!.textContent).toBe("Docs");
+    expect(a.querySelector(".ds-btn__affix")!.textContent).toBe("p");
+    expect(container.querySelector("button")).toBeNull();
+    expect(a.hasAttribute("rel")).toBe(false);
+  });
+  it("defaults like Button: primary, md, square", () => {
+    const { container } = mount(() => <ButtonLink href="#">Go</ButtonLink>);
+    expect(link(container).className.trim()).toBe("ds-btn ds-btn--primary ds-btn--md ds-btn--square");
+  });
+  it("icon-only circle link with aria-label, fullWidth and class", () => {
+    const { container } = mount(() => <ButtonLink href="#" shape="circle" aria-label="Settings" fullWidth class="mine" prefix={<i>i</i>} />);
+    const a = link(container);
+    expect(a.getAttribute("aria-label")).toBe("Settings");
+    expect(a.className).toContain("ds-btn--circle");
+    expect(a.className).toContain("ds-btn--full");
+    expect(a.className).toContain("mine");
+    expect(a.querySelector(".ds-btn__label")).toBeNull();
+  });
+  it("target=_blank gets rel=noopener noreferrer unless rel is given", () => {
+    const { container } = mount(() => <>
+      <ButtonLink href="https://a.example" target="_blank">A</ButtonLink>
+      <ButtonLink href="https://b.example" target="_blank" rel="me">B</ButtonLink>
+    </>);
+    const [a, b] = container.querySelectorAll("a");
+    expect(a.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(b.getAttribute("rel")).toBe("me");
   });
 });

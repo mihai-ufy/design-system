@@ -1,3 +1,4 @@
+@layer ds {
 .ds-aictx__trigger { display: inline-flex; align-items: center; padding: var(--ds-space-1) var(--ds-space-2); border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius-full); background: var(--ds-surface); color: var(--ds-text); font: inherit; font-size: var(--ds-text-xs); cursor: pointer; }
 .ds-aictx__trigger:hover { background: var(--ds-bg); }
@@ -19,3 +20,4 @@
 .ds-aictx__row--total { border-top: 1px solid var(--ds-border); padding-top: var(--ds-space-2); margin-top: var(--ds-space-1); }
 .ds-aictx__row--total dt { color: var(--ds-text); }
 .ds-aictx__model { font-size: var(--ds-text-xs); color: var(--ds-text-muted); font-family: var(--ds-font-mono, monospace); }
+}

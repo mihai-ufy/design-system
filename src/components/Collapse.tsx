@@ -15,6 +15,8 @@ export interface CollapseProps {
   disabled?: boolean;
   size?: CollapseSize;
   onOpenChange?: (open: boolean) => void;
+  /** Class for the root element. */
+  class?: string;
 }
 
 export interface CollapseGroupItem {
@@ -32,6 +34,8 @@ export interface CollapseGroupProps {
   defaultValue?: string[];
   value?: string[];
   onChange?: (value: string[]) => void;
+  /** Class for the root element. */
+  class?: string;
 }
 
 function Chevron() {
@@ -42,7 +46,7 @@ function Chevron() {
 export function Collapse(props: CollapseProps) {
   return (
     <Disclosure
-      class={["ds-collapse", `ds-collapse--${props.size ?? "md"}`]}
+      class={["ds-collapse", `ds-collapse--${props.size ?? "md"}`, props.class]}
       open={props.open}
       defaultOpen={props.defaultOpen}
       disabled={props.disabled}
@@ -63,7 +67,7 @@ export function Collapse(props: CollapseProps) {
 export function CollapseGroup(props: CollapseGroupProps) {
   return (
     <DisclosureGroup
-      class={["ds-collapse-group", `ds-collapse--${props.size ?? "md"}`]}
+      class={["ds-collapse-group", `ds-collapse--${props.size ?? "md"}`, props.class]}
       multiple={props.type === "multiple"}
       value={props.value}
       defaultValue={props.defaultValue}

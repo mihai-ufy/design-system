@@ -1,3 +1,4 @@
+@layer ds {
 .ds-gauge { position: relative; display: inline-flex; align-items: center; justify-content: center;
   width: var(--ds-gauge-size, 64px); height: var(--ds-gauge-size, 64px); vertical-align: middle; }
 .ds-gauge--sm { --ds-gauge-size: 40px; font-size: var(--ds-text-xs); }
@@ -11,3 +12,4 @@
 .ds-gauge__arc { stroke: var(--ds-gauge-color); transition: stroke-dasharray var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-gauge__value { position: relative; font-weight: 600; color: var(--ds-text); font-variant-numeric: tabular-nums; }
 [dir="rtl"] .ds-gauge__svg { transform: scaleX(-1) rotate(-90deg); }
+}

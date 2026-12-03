@@ -7,6 +7,7 @@ import { Button } from "../../../components/Button";
 const props: PropRow[] = [
   ["open / defaultOpen", "boolean", "-", "Controlled / initial open state."],
   ["onOpenChange", "(open: boolean) => void", "-", "Called when the drawer opens or closes."],
+  ["class", "string", "-", "Class for the drawer panel."],
   ["trigger", "JSX.Element", "-", "Element that opens the drawer."],
   ["title", "JSX.Element", "required", "Heading; also the accessible name."],
   ["description", "JSX.Element", "-", "Supporting text under the title."],

@@ -1,3 +1,4 @@
+@layer ds {
 .ds-pi { position: relative; display: flex; flex-direction: column; gap: var(--ds-space-2); padding: var(--ds-space-3);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); box-shadow: var(--ds-shadow-sm);
   transition: border-color .15s, box-shadow .15s; }
@@ -19,3 +20,4 @@
 .ds-pi__tools { display: flex; align-items: center; gap: var(--ds-space-1); min-width: 0; }
 .ds-pi__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ds-pi__actions { display: flex; align-items: center; gap: var(--ds-space-1); flex-shrink: 0; }
+}

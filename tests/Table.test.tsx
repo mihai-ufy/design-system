@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell } from "../src/components/Table";
 
 describe("Table", () => {
@@ -109,6 +109,22 @@ describe("Table", () => {
     const t = (s: string) => e.container.querySelector(s)!.className.trim();
     expect([t("table"), t("thead"), t("tbody"), t("tr"), t("th"), t("td")]).toEqual([
       "ds-table ds-table--md", "ds-table__head", "ds-table__body", "ds-table__row", "ds-table__th", "ds-table__td"]);
+  });
+  it("cells stay on one line unless the table, the cell or the header cell has wrap", () => {
+    useStyles("src/components/Table.css");
+    const { container } = mount(() => <>
+      <Table class="t1"><TableHead><TableRow><TableHeaderCell>h</TableHeaderCell><TableHeaderCell wrap>hw</TableHeaderCell></TableRow></TableHead>
+        <TableBody><TableRow><TableCell>a</TableCell><TableCell wrap>b</TableCell></TableRow></TableBody></Table>
+      <Table class="t2" wrap><TableBody><TableRow><TableCell>c</TableCell></TableRow></TableBody></Table>
+    </>);
+    const ws = (sel: string) => getComputedStyle(container.querySelector(sel)!).whiteSpace;
+    expect(ws(".t1 th:first-child")).toBe("nowrap");
+    expect(ws(".t1 th:last-child")).toBe("normal");
+    expect(ws(".t1 td:first-child")).toBe("nowrap");
+    expect(ws(".t1 td:last-child")).toBe("normal");
+    expect(ws(".t2 td")).toBe("normal");
+    expect(container.querySelector(".t2")!.className).toContain("ds-table--wrap");
+    for (const el of container.querySelectorAll("table, th, td")) expect(el.hasAttribute("wrap")).toBe(false);
   });
   it("footer renders tfoot with class", () => {
     const { container } = mount(() => (

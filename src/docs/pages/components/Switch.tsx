@@ -11,6 +11,8 @@ const props: PropRow[] = [
   ["disabled", "boolean", "false", "Prevents interaction and dims the control."],
   ["name", "string", "-", "Form field name for the hidden input."],
   ["onChange", "(checked: boolean) => void", "-", "Called when the user toggles the switch."],
+  ["class", "string", "-", "Class for the root element."],
+  ["title", "string", "-", "Tooltip text for the whole control (title attribute on the root)."],
 ];
 
 export default function SwitchPage() {

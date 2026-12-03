@@ -1,3 +1,4 @@
+@layer ds {
 .ds-radio { display: flex; flex-direction: column; gap: var(--ds-space-2); font-size: var(--ds-text-md); color: var(--ds-text); }
 .ds-radio--sm { font-size: var(--ds-text-sm); }
 .ds-radio__items { display: flex; flex-direction: column; gap: var(--ds-space-2); }
@@ -15,3 +16,4 @@
 .ds-radio__item:has(:disabled) { cursor: not-allowed; }
 .ds-radio__label { display: block; line-height: 1.4; }
 .ds-radio__description { display: block; font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
+}

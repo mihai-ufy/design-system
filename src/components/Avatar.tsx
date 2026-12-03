@@ -11,6 +11,18 @@ export interface AvatarProps {
   shape?: "circle" | "square";
   /** Override derived initials. */
   fallback?: JSX.Element;
+  /** Class for the root element. */
+  class?: string;
+  /** Tooltip text (e.g. the full name next to initials). */
+  title?: string;
+}
+
+export interface AvatarGroupProps {
+  children: JSX.Element;
+  /** Class for the root element. */
+  class?: string;
+  /** Accessible name of the group (e.g. "Assignees"). */
+  "aria-label"?: string;
 }
 
 function initials(name: string) {
@@ -29,7 +41,8 @@ export function Avatar(props: AvatarProps) {
   });
   return (
     <span
-      class={["ds-avatar", `ds-avatar--${props.size ?? "md"}`, props.shape === "square" && "ds-avatar--square"]}
+      class={["ds-avatar", `ds-avatar--${props.size ?? "md"}`, props.shape === "square" && "ds-avatar--square", props.class]}
+      title={props.title}
       role="img"
       aria-label={props.name}
     >
@@ -51,6 +64,6 @@ export function Avatar(props: AvatarProps) {
   );
 }
 
-export function AvatarGroup(props: { children: JSX.Element }) {
-  return <div class="ds-avatar-group" role="group">{props.children}</div>;
+export function AvatarGroup(props: AvatarGroupProps) {
+  return <div class={["ds-avatar-group", props.class]} role="group" aria-label={props["aria-label"]}>{props.children}</div>;
 }

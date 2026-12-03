@@ -182,4 +182,9 @@ describe("Modal", () => {
     const { container } = mount(() => <Modal trigger={<span>Open</span>} title="T" />);
     expect(container.querySelector(".ds-modal__trigger")!.tagName).toBe("BUTTON");
   });
+  it("Modal takes a class for the dialog panel", async () => {
+    mount(() => <Modal defaultOpen title="T" class="mine">x</Modal>);
+    await settle();
+    expect(document.querySelector('[role="dialog"]')!.classList.contains("mine")).toBe(true);
+  });
 });

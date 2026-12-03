@@ -1,3 +1,4 @@
+@layer ds {
 .ds-formfield { display: flex; font-size: var(--ds-text-sm); color: var(--ds-text); }
 /* Vertical: label 4px above the control, the same as TextField, Textarea and Combobox (.ds-field). */
 .ds-formfield--vertical { flex-direction: column; gap: var(--ds-space-1); }
@@ -10,3 +11,4 @@
 .ds-formfield__control { display: flex; flex-direction: column; }
 .ds-formfield__description { margin: 0; color: var(--ds-text-secondary); }
 .ds-formfield__error { margin: 0; color: var(--ds-danger-text); }
+}

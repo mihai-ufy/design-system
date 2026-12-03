@@ -1,3 +1,4 @@
+@layer ds {
 .ds-marker {
   display: flex; align-items: center; gap: var(--ds-space-2);
   font-size: var(--ds-text-sm); color: var(--ds-text-muted); line-height: 1.4;
@@ -21,3 +22,4 @@
   .ds-marker__content--shimmer { animation: none; color: var(--ds-text-muted); background: none; }
 }
 [dir="rtl"] .ds-marker__content--shimmer { animation-direction: reverse; }
+}

@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, settle, painted } from "./helpers";
+import { createSignal } from "solid-js";
 import { Menu } from "../src/components/Menu";
+import { Modal } from "../src/components/Modal";
 
 const menu = () => document.querySelector('[role="menu"]') as HTMLElement | null;
 const items = () => Array.from(document.querySelectorAll('[role="menuitem"]')) as HTMLElement[];
@@ -74,6 +76,23 @@ describe("Menu", () => {
     await user.keyboard("{Escape}"); await settle();
     await vi.waitFor(() => expect(menu()).toBeNull());
     await vi.waitFor(() => expect(document.activeElement).toBe(container.querySelector("button")));
+  });
+  it("an item that opens a dialog leaves focus in the dialog instead of returning it to the trigger", async () => {
+    const [open, setOpen] = createSignal(false);
+    const { container, user } = mount(() => <>
+      <Menu trigger="⋯" items={[{ label: "Rename", onSelect: () => setOpen(true) }]} />
+      <Modal open={open()} onOpenChange={setOpen} title="Rename"><input aria-label="Name" /></Modal>
+    </>);
+    const trigger = container.querySelector("button")!;
+    await user.click(trigger); await settle();
+    await user.click(items()[0]); await settle();
+    const dialog = () => document.querySelector('[role="dialog"]') as HTMLElement;
+    await vi.waitFor(() => expect(dialog().contains(document.activeElement)).toBe(true));
+    await vi.waitFor(() => expect(menu()).toBeNull());
+    await painted(); await painted();
+    expect(dialog().contains(document.activeElement)).toBe(true);
+    // The trigger's focus() is only skipped for that one restore.
+    expect(Object.prototype.hasOwnProperty.call(trigger, "focus")).toBe(false);
   });
   it("disabled item has aria-disabled and does not select", async () => {
     const fn = vi.fn();

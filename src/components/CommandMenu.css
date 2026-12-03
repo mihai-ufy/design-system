@@ -1,3 +1,4 @@
+@layer ds {
 .ds-cmd__positioner { align-items: flex-start; padding-top: 15vh; }
 .ds-cmd { display: flex; flex-direction: column; width: 100%; max-width: 560px; max-height: 70vh; background: var(--ds-surface); color: var(--ds-text);
   border-radius: var(--ds-radius-lg); box-shadow: var(--ds-material-modal); font-family: var(--ds-font); overflow: hidden;
@@ -11,3 +12,4 @@
 .ds-cmd__item[data-active] { background: var(--ds-primary-soft); }
 .ds-cmd__empty { padding: var(--ds-space-5); text-align: center; color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
 @media (prefers-reduced-motion: reduce) { .ds-cmd { animation: none !important; } }
+}

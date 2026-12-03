@@ -15,6 +15,7 @@ const collapseProps: PropRow[] = [
   ["onOpenChange", "(open: boolean) => void", "-", "Called on toggle."],
   ["disabled", "boolean", "false", "Prevents toggling."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size."],
+  ["class", "string", "-", "Class for the root element."],
 ];
 
 const groupProps: PropRow[] = [
@@ -23,6 +24,7 @@ const groupProps: PropRow[] = [
   ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size for every item."],
   ["value / defaultValue", "string[]", "-", "Open item values."],
   ["onChange", "(value: string[]) => void", "-", "Called when open items change."],
+  ["class", "string", "-", "Class for the root element."],
 ];
 
 const itemsSnippet = `const items = [

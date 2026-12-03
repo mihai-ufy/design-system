@@ -13,6 +13,12 @@ const columns = [
 const names = (c: HTMLElement) => [...c.querySelectorAll("tbody tr")].map((r) => r.querySelector("td:not(.ds-datatable__select)")!.textContent);
 
 describe("DataTable", () => {
+  it("a column with wrap lets its header and cells wrap", () => {
+    const { container } = mount(() => <DataTable aria-label="t" data={data} columns={[{ id: "name", header: "Name", wrap: true }, { id: "age", header: "Age" }]} />);
+    expect(container.querySelector("th")!.className).toContain("ds-table__th--wrap");
+    expect(container.querySelector("td")!.className).toContain("ds-table__td--wrap");
+    expect(container.querySelectorAll(".ds-table__td--wrap").length).toBe(data.length);
+  });
   it("renders headers, rows and merges class/attrs", () => {
     const { container } = mount(() => <DataTable columns={columns} data={data} class="x" data-a="1" aria-label="People" />);
     const root = container.querySelector(".ds-datatable")!;

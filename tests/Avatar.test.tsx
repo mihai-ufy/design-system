@@ -96,4 +96,12 @@ describe("Avatar src changes", () => {
     setSrc(undefined); await settle();
     expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("AL");
   });
+  it("class and title go on the root; AvatarGroup takes class and aria-label", () => {
+    const { container } = mount(() => <AvatarGroup class="grp" aria-label="Assignees"><Avatar name="Ada Lovelace" class="me" title="Ada Lovelace" /></AvatarGroup>);
+    const g = container.querySelector('[role="group"]')!, a = container.querySelector(".ds-avatar")!;
+    expect(g.className).toBe("ds-avatar-group grp");
+    expect(g.getAttribute("aria-label")).toBe("Assignees");
+    expect(a.classList.contains("me")).toBe(true);
+    expect(a.getAttribute("title")).toBe("Ada Lovelace");
+  });
 });

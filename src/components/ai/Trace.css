@@ -1,3 +1,4 @@
+@layer ds {
 .ds-trace { display: flex; flex-direction: column; gap: var(--ds-space-1); font-family: var(--ds-font); font-size: var(--ds-text-sm); color: var(--ds-text-secondary); }
 .ds-trace__line { display: flex; align-items: center; gap: var(--ds-space-2); min-width: 0; line-height: var(--ds-leading-relaxed); }
 .ds-trace__icon { display: inline-flex; flex: none; color: var(--ds-text-secondary); }
@@ -41,3 +42,4 @@
 .ds-trace__link:hover .ds-trace__arrow, .ds-trace__link:focus-visible .ds-trace__arrow { opacity: 1; }
 .ds-trace__link { width: fit-content; }
 [dir="rtl"] .ds-trace__chevron { transform: scaleX(-1); }
+}

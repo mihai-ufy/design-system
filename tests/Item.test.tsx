@@ -98,11 +98,27 @@ describe("Item inside ItemGroup", () => {
         <Item class="solo">d</Item>
       </>
     ));
-    const items = container.querySelectorAll(".ds-item-group > .ds-item");
+    const items = container.querySelectorAll(".ds-item-group .ds-item");
     expect(items[0].getAttribute("role")).toBe("listitem");
     expect(items[1].getAttribute("role")).toBeNull();
     expect(items[2].getAttribute("role")).toBeNull(); // links keep their native role
     expect(container.querySelector(".solo")!.getAttribute("role")).toBeNull();
+  });
+  it("link and button items in a group sit in a listitem wrapper, so the list has only listitems", () => {
+    const { container } = mount(() => (
+      <ItemGroup><Item href="/x">link</Item><Item as="button">button</Item><Item>div</Item></ItemGroup>
+    ));
+    const children = [...container.querySelector('[role="list"]')!.children];
+    expect(children.map((c) => c.getAttribute("role") ?? c.tagName.toLowerCase())).toEqual(["listitem", "listitem", "listitem"]);
+    expect(children[0].className).toBe("ds-item-group__item");
+    expect(children[0].firstElementChild!.tagName).toBe("A");
+    expect(children[1].firstElementChild!.tagName).toBe("BUTTON");
+    expect(children[2].classList.contains("ds-item")).toBe(true);
+  });
+  it("a standalone link item has no wrapper", () => {
+    const { container } = mount(() => <Item href="/x">link</Item>);
+    expect(container.firstElementChild!.tagName).toBe("A");
+    expect(container.querySelector(".ds-item-group__item")).toBeNull();
   });
   it("as=button takes a type, so it can submit its form", async () => {
     const onSubmit = vi.fn((e: Event) => e.preventDefault());

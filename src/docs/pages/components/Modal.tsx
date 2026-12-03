@@ -17,6 +17,7 @@ const props: PropRow[] = [
   ["onSubmit", "(e: SubmitEvent) => void", "-", "Wraps body and actions in one form: a type=\"submit\" action submits the body's fields. Default submission is prevented."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Max width: 360, 480 or 720px."],
   ["showClose", "boolean", "true", "Corner close button."],
+  ["class", "string", "-", "Class for the dialog panel."],
 ];
 
 export default function ModalPage() {

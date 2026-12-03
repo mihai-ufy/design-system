@@ -1,3 +1,4 @@
+@layer ds {
 /* Codes are read left to right in every locale, so slots keep LTR order under dir="rtl". */
 .ds-input-otp { direction: ltr; display: inline-flex; gap: var(--ds-space-2); align-items: center; max-width: 100%; }
 /* Slots shrink on narrow phones instead of overflowing, but stay well above the 24px minimum touch target. */
@@ -8,3 +9,4 @@
 .ds-input-otp__slot:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 1px; border-color: var(--ds-primary); }
 .ds-input-otp__slot:disabled { opacity: 0.5; cursor: not-allowed; }
 .ds-input-otp--invalid .ds-input-otp__slot { border-color: var(--ds-danger); }
+}

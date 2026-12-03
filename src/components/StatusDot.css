@@ -1,3 +1,4 @@
+@layer ds {
 .ds-status-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: var(--ds-radius-full); vertical-align: middle;
   background: var(--ds-dot-color); }
 .ds-status-dot--neutral { --ds-dot-color: var(--ds-text-muted); }
@@ -11,3 +12,4 @@
   100% { box-shadow: 0 0 0 8px transparent; }
 }
 @media (prefers-reduced-motion: reduce) { .ds-status-dot--pulse { animation: none; } }
+}

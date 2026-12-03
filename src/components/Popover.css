@@ -1,3 +1,4 @@
+@layer ds {
 .ds-popover__trigger { display: inline-flex; align-items: center; gap: var(--ds-space-2); height: 36px; padding: 0 var(--ds-space-3);
   font: inherit; font-size: var(--ds-text-sm); color: var(--ds-text); background: var(--ds-surface); border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius-md); cursor: pointer; }
@@ -16,3 +17,4 @@
 @keyframes ds-popover-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
 @keyframes ds-popover-out { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ds-popover { animation: none !important; } }
+}

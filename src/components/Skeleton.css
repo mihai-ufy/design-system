@@ -1,3 +1,4 @@
+@layer ds {
 .ds-skeleton {
   --ds-skeleton-base: var(--ds-border);
   --ds-skeleton-shine: color-mix(in srgb, var(--ds-text) 12%, transparent);
@@ -22,3 +23,4 @@
 }
 /* The shine gradient is symmetric, so RTL only needs the sweep reversed. */
 [dir="rtl"] .ds-skeleton { animation-direction: reverse; }
+}

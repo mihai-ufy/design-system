@@ -1,3 +1,4 @@
+@layer ds {
 .ds-calendar { display: inline-block; padding: var(--ds-space-3); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg);
   background: var(--ds-surface); color: var(--ds-text); font-size: var(--ds-text-sm); }
 .ds-calendar__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--ds-space-2); }
@@ -15,3 +16,4 @@
 .ds-calendar__day[aria-selected="true"] { background: var(--ds-primary); color: var(--ds-on-primary); opacity: 1; }
 .ds-calendar__day:disabled { opacity: 0.35; cursor: not-allowed; }
 .ds-calendar__day:focus-visible, .ds-calendar__nav:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 1px; }
+}

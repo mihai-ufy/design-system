@@ -1,3 +1,4 @@
+@layer ds {
 .ds-textarea__input { min-height: 4.5em; line-height: var(--ds-leading-normal); }
 .ds-textarea__input--none { resize: none; }
 .ds-textarea__input--vertical { resize: vertical; }
@@ -5,3 +6,4 @@
 .ds-textarea__input:disabled { background: var(--ds-bg); }
 .ds-textarea__footer { display: flex; justify-content: space-between; gap: var(--ds-space-3); }
 .ds-textarea__footer > :last-child { margin-inline-start: auto; }
+}

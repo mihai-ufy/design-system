@@ -1,3 +1,4 @@
+@layer ds {
 .ds-progress { display: flex; align-items: center; gap: var(--ds-space-3); width: 100%; }
 .ds-progress--sm { --ds-progress-h: 4px; }
 .ds-progress--md { --ds-progress-h: 8px; }
@@ -14,4 +15,5 @@
 @keyframes ds-progress-slide { from { inset-inline-start: -40%; } to { inset-inline-start: 100%; } }
 @media (prefers-reduced-motion: reduce) {
   .ds-progress__track--indeterminate .ds-progress__bar { animation-duration: 4s; }
+}
 }

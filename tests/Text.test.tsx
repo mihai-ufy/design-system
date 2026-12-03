@@ -32,6 +32,24 @@ describe("Text", () => {
     expect(c).toContain("ds-text--truncate");
     expect(c).toContain("ds-text--mono");
   });
+  it("lines clamps to that many lines and keeps the caller's style", () => {
+    useStyles("src/components/Text.css");
+    const { container } = mount(() => <>
+      <Text lines={2} style={{ color: "red" }}>a</Text>
+      <Text lines={3} style="color: blue">b</Text>
+      <Text>c</Text>
+    </>);
+    const [a, b, c] = container.children as unknown as HTMLElement[];
+    expect(a.className).toContain("ds-text--clamp");
+    expect(a.style.getPropertyValue("--ds-text-lines")).toBe("2");
+    expect(a.style.color).toBe("red");
+    expect(b.style.getPropertyValue("--ds-text-lines")).toBe("3");
+    expect(b.style.color).toBe("blue");
+    expect(getComputedStyle(a).overflow).toBe("hidden");
+    expect(c.className).not.toContain("ds-text--clamp");
+    expect(c.hasAttribute("style")).toBe(false);
+    expect(a.hasAttribute("lines")).toBe(false);
+  });
   it("merges custom class and forwards attributes without leaking props", () => {
     const { container } = mount(() => <Text class="extra" id="a" data-x="1" aria-label="L">x</Text>);
     const el = container.firstElementChild!;
