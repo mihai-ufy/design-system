@@ -6,7 +6,7 @@ import { afterExitAnimation } from "./presence";
 import { useControllable } from "./useControllable";
 
 /**
- * In-house primitive behind Tooltip and the hover cards (InlineCitationCard): content that opens while the pointer
+ * In-house primitive behind Tooltip and the hover cards (ContextCard, InlineCitationCard): content that opens while the pointer
  * rests on, or focus is in, a trigger. It replaces Kobalte's Tooltip and HoverCard and keeps their contract:
  *
  * - trigger and content get `data-expanded` / `data-closed`; the content is portaled and stays mounted until its

@@ -9,10 +9,6 @@ export function useOverlayDir(): () => Direction {
   return () => (ctx() === "rtl" || (typeof document !== "undefined" && document.documentElement.dir === "rtl") ? "rtl" : "ltr");
 }
 
-export type LogicalPlacement =
-  | "top" | "bottom" | "start" | "end" | "left" | "right"
-  | `${"top" | "bottom" | "start" | "end" | "left" | "right"}-${"start" | "end"}`;
-
 /** Maps logical `start`/`end` sides to physical left/right for the given direction. */
 export function resolvePlacement<T extends string>(p: T, dir: Direction): string {
   const [side, align] = p.split("-");
