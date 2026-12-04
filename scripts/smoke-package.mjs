@@ -30,10 +30,7 @@ const step = (name) => console.log(`\n> ${name}`);
 
 // Per-component entry points that need `@kobalte/core` installed (directly or through Popover, Menu, …).
 // The root entry needs it too. Keep in sync with README.md and the Installation docs page.
-const KOBALTE_ENTRIES = [
-  "ai-context", "alert-dialog", "command-menu", "context-menu", "date-picker", "drawer", "menu",
-  "menubar", "modal", "model-selector", "popover", "select", "split-button", "toast",
-];
+const KOBALTE_ENTRIES = ["context-menu", "menu", "menubar", "model-selector", "select", "split-button", "toast"];
 
 rmSync(app, { recursive: true, force: true });
 mkdirSync(installed, { recursive: true });

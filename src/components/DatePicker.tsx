@@ -1,9 +1,10 @@
 import "./DatePicker.css";
-import { Popover as KPopover } from "@kobalte/core/popover";
 import { createSignal, createUniqueId, omit, onCleanup, onSettled, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Calendar } from "./Calendar";
-import { RtlLocale } from "./rtlLocale";
+import { callHandler } from "./callHandler";
+import { createDialog, DialogContent, DialogPortal } from "./dialog";
+import { createFloating } from "./floating";
 import { useOverlayDir } from "./overlayDir";
 import { useControllable } from "./useControllable";
 import { Icon } from "../icons/Icon";
@@ -64,10 +65,12 @@ const CalendarIcon = () => <Icon name="calendar" fallback={calendarGlyph} size="
 export function DatePicker(props: DatePickerProps) {
   const rest = omit(props, "value", "defaultValue", "onChange", "placeholder", "disabled", "min", "max", "locale", "weekStart", "formatOptions", "clearable", "native", "name", "class", "id", "aria-labelledby");
   const [value, setValue] = useControllable<Date | null>(() => props.value, props.defaultValue ?? null, (d) => props.onChange?.(d));
-  const [open, setOpen] = createSignal(false);
+  const popup = createDialog({ open: () => undefined });
+  const [panel, setPanel] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const text = () => value() ? value()!.toLocaleDateString(props.locale, props.formatOptions ?? { dateStyle: "long" }) : (props.placeholder ?? "Pick a date");
-  const select = (d: Date) => { setValue(d); setOpen(false); };
+  const select = (d: Date) => { setValue(d); popup.setOpen(false); };
   const dir = useOverlayDir();
+  createFloating(popup.trigger, panel, () => ({ placement: "bottom-start", gutter: 6, dir: dir() }));
   const coarse = useCoarsePointer();
   const isNative = () => props.native === true || ((props.native ?? "auto") === "auto" && coarse());
 
@@ -120,24 +123,36 @@ export function DatePicker(props: DatePickerProps) {
       <Show
         when={isNative()}
         fallback={
-          <RtlLocale><KPopover open={open()} onOpenChange={setOpen} placement="bottom-start" gutter={6} modal preventScroll={false}>
-            <KPopover.Trigger
+          <>
+            <button
               {...rest}
-              ref={(el) => { control = el as HTMLButtonElement; }}
+              {...popup.triggerProps}
+              ref={(el) => { control = el; popup.triggerProps.ref(el); }}
+              onClick={(e) => { callHandler(props.onClick, e); popup.triggerProps.onClick(); }}
+              type="button"
               id={id()}
               aria-labelledby={labelledBy()}
               disabled={props.disabled}
               class="ds-datepicker__trigger"
               data-placeholder={value() ? undefined : ""}
+              {...popup.triggerState()}
             >
               <Face />
-            </KPopover.Trigger>
-            <KPopover.Portal>
-              <KPopover.Content class="ds-datepicker__content" aria-label="Choose date" dir={dir()} onOpenAutoFocus={focusDay}>
+            </button>
+            <DialogPortal dialog={popup} nested>
+              <DialogContent
+                dialog={popup}
+                lockScroll={false}
+                ref={setPanel}
+                class="ds-datepicker__content"
+                aria-label="Choose date"
+                dir={dir()}
+                onOpenAutoFocus={focusDay}
+              >
                 <Calendar value={value()} min={props.min} max={props.max} locale={props.locale} weekStart={props.weekStart} onChange={select} />
-              </KPopover.Content>
-            </KPopover.Portal>
-          </KPopover></RtlLocale>
+              </DialogContent>
+            </DialogPortal>
+          </>
         }
       >
         <span class="ds-datepicker__field">

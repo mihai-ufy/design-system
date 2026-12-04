@@ -1,7 +1,8 @@
-import { autoUpdate, computePosition, flip, offset, shift, type Placement } from "@floating-ui/dom";
+import type { Placement } from "@floating-ui/dom";
 import { createEffect, createSignal, omit, onCleanup, Show } from "solid-js";
 import { Portal, type JSX } from "@solidjs/web";
 import type { Direction } from "./Direction";
+import { createFloating } from "./floating";
 import { afterExitAnimation } from "./presence";
 import { useControllable } from "./useControllable";
 
@@ -51,16 +52,7 @@ const SKIP_DELAY = 300;
 let closeOpenTooltip: (() => void) | undefined;
 let skipDelayUntil = 0;
 
-const OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" } as const;
-type Side = keyof typeof OPPOSITE;
-
-/** The side and corner the content grows from: the one facing the trigger. */
-function transformOrigin(placement: Placement, dir: Direction) {
-  const [side, align] = placement.split("-") as [Side, "start" | "end" | undefined];
-  if (!align) return `${OPPOSITE[side]} center`;
-  if (side === "left" || side === "right") return `${OPPOSITE[side]} ${align === "start" ? "top" : "bottom"}`;
-  return `${OPPOSITE[side]} ${(align === "start") === (dir === "ltr") ? "left" : "right"}`;
-}
+type Side = "top" | "bottom" | "left" | "right";
 
 /** The far half of the trigger, the gap and the content: where the pointer may travel without closing it. */
 function safeArea(placement: Placement, a: DOMRect, f: DOMRect): [number, number][] {
@@ -259,24 +251,9 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
       if (!el) { setExited(true); return; }
       return afterExitAnimation(el, () => setExited(true));
     });
-    createEffect(
-      () => ({ t: trigger(), c: content(), placement: props.placement, gutter: props.gutter, dir: props.dir }),
-      ({ t, c, ...p }) => {
-        if (!t || !c) return;
-        const update = () =>
-          computePosition(t, c, {
-            strategy: "fixed",
-            placement: p.placement,
-            middleware: [offset(p.gutter), flip({ padding: 8 }), shift({ padding: 8 })],
-          }).then((pos) => {
-            placement = pos.placement;
-            c.style.left = `${Math.round(pos.x)}px`;
-            c.style.top = `${Math.round(pos.y)}px`;
-            c.style.setProperty("--ds-floating-transform-origin", transformOrigin(pos.placement, p.dir));
-          });
-        return autoUpdate(t, c, update);
-      },
-    );
+    createFloating(trigger, content, () => ({
+      placement: props.placement, gutter: props.gutter, dir: props.dir, onPlacement: (p) => { placement = p; },
+    }));
     // Where to portal: the enclosing dialog, else <body>. Inside another portal (a Modal's content) the trigger is still
     // in a detached subtree on first render, so wait until it is in the document; the host is then fixed, because
     // moving a Portal to another mount leaves a stale copy of its content behind.
