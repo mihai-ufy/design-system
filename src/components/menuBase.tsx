@@ -179,6 +179,8 @@ function Panel(props: { menu: MenuState; class?: Class; dir?: Direction; childre
       const had = !active || active === document.body || content.contains(active);
       if (had) queueMicrotask(() => {
         const now = document.activeElement;
+        // Another menu opened in its place (the next menubar menu) and takes focus itself.
+        if (document.querySelector('[role="menu"]')) return;
         if (!now || now === document.body || !now.isConnected) m.trigger()?.focus({ preventScroll: true });
       });
     };

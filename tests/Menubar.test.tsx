@@ -108,6 +108,13 @@ describe("Menubar", () => {
     await user.keyboard("{ArrowDown}");
     await settle();
     expect(q("[role=menu]")).not.toBeNull();
+    await vi.waitFor(() => expect(q("[role=menu]")!.contains(document.activeElement)).toBe(true));
+    await user.keyboard("{ArrowRight}");
+    await settle();
+    // The Edit menu is open, with focus on its first item.
+    await vi.waitFor(() => expect(document.activeElement?.textContent).toBe("Undo"));
+    expect(t[1].getAttribute("aria-expanded")).toBe("true");
+    expect(document.body.querySelectorAll("[role=menu]").length).toBe(1);
     await user.keyboard("{Escape}");
     await settle();
     expect(q("[role=menu]")).toBeNull();
