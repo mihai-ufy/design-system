@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-05
+
 ### Added
 
 - `Table` takes `fullWidth` and `plainHeaders`, for a table inside text such as Markdown in a chat message. `fullWidth={false}` sizes the table and its bordered wrapper to the content, up to the container's width. `plainHeaders` shows header text as written, at the cells' text size, instead of as small uppercase labels, so a `file.ts` header no longer reads `FILE.TS`. Add `wrap` for long cells. The defaults are unchanged.
@@ -138,7 +140,8 @@ First release published to npm.
 - `solid-js` and `@solidjs/web` are peer dependencies (`^2.0.0`); `@kobalte/core` remains a regular dependency.
 - The package is built with TypeScript 7 and Vite 8. Supported tooling for apps: Vite 8 and TypeScript 5.7 or newer (Solid 2's own type declarations need TypeScript 5.7).
 
-[Unreleased]: https://github.com/mihai-ufy/design-system/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/mihai-ufy/design-system/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/mihai-ufy/design-system/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/mihai-ufy/design-system/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/mihai-ufy/design-system/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/mihai-ufy/design-system/releases/tag/v0.3.0
