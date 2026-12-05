@@ -4,8 +4,16 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `Table` takes `fullWidth` and `plainHeaders`, for a table inside text such as Markdown in a chat message. `fullWidth={false}` sizes the table and its bordered wrapper to the content, up to the container's width. `plainHeaders` shows header text as written, at the cells' text size, instead of as small uppercase labels, so a `file.ts` header no longer reads `FILE.TS`. Add `wrap` for long cells. The defaults are unchanged.
+- `createCopy` reports a failed clipboard write (permission denied, a page that is not https): a third item, `failed()`, holds the key for 1.5 s, for a "Copy failed" message, and `copy()` resolves to `true` or `false`. A failure also clears a `copied()` flag left from an earlier copy. `const [copied, copy] = createCopy()` works as before.
+
 ### Fixed
 
+- A dialog (`Modal`, `Drawer`, `AlertDialog`, `CommandMenu`) opened from an item of a `Menu`, `Menubar`, `SplitButton`, `ModelSelector` or `ReasoningEffortSelector` gives focus back to the menu's trigger (e.g. the "⋯" button) when it closes. Since 0.5.0 focus dropped to the top of the page: the dialog gave it back to the item that opened it, which had gone with the menu. A dialog without a trigger now returns focus to whatever had it just before the dialog took focus.
+- Closing a dialog no longer logs a `STRICT_READ_UNTRACKED` warning in a Solid development build.
+- `Table` (and `DataTable`) `wrap`: text wraps between words. A table with `wrap` broke short words when the columns were tight, `file.ts` becoming "file.t" / "s", because a word could break anywhere. A word too long for its column now makes the table scroll sideways, like a table without `wrap`.
 - A long `Modal` title no longer runs under the close button: the header keeps clear of it (and only when `showClose` is on). `Drawer`'s header kept 8px too little room for the same button and now matches.
 
 ## [0.5.0] - 2026-12-05

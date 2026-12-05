@@ -7,7 +7,10 @@
 .ds-table--lg .ds-table__th, .ds-table--lg .ds-table__td { padding: var(--ds-space-4) var(--ds-space-5); }
 .ds-table__th { text-align: start; font-weight: var(--ds-weight-medium); font-size: var(--ds-text-overline); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ds-text-secondary); background: var(--ds-bg); white-space: nowrap; }
 .ds-table__td { white-space: nowrap; }
-.ds-table--wrap .ds-table__th, .ds-table--wrap .ds-table__td, .ds-table__th--wrap, .ds-table__td--wrap { white-space: normal; overflow-wrap: anywhere; }
+.ds-table--wrap .ds-table__th, .ds-table--wrap .ds-table__td, .ds-table__th--wrap, .ds-table__td--wrap { white-space: normal; overflow-wrap: break-word; }
+.ds-table-wrap--fit { width: fit-content; max-width: 100%; }
+.ds-table--fit { width: auto; }
+.ds-table--plain-headers .ds-table__th { font-size: inherit; letter-spacing: normal; text-transform: none; color: var(--ds-text); }
 .ds-table__row:last-child > .ds-table__td { border-bottom: 0; }
 .ds-table--hoverable .ds-table__body .ds-table__row:hover { background: var(--ds-bg-alt); }
 .ds-table--striped .ds-table__body .ds-table__row:nth-child(even) { background: var(--ds-bg); }

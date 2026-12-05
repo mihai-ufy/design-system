@@ -105,7 +105,9 @@ const props: PropRow[] = [
   ["striped", "boolean", "false", "Alternate row backgrounds."],
   ["hoverable", "boolean", "false", "Highlight the row under the pointer."],
   ["caption", "JSX.Element", "-", "Visible caption rendered below the table."],
-  ["wrap", "boolean", "false", "Let text in every cell wrap onto several lines; by default cells stay on one line and the table scrolls sideways."],
+  ["wrap", "boolean", "false", "Let text in every cell wrap onto several lines, between words; by default cells stay on one line and the table scrolls sideways."],
+  ["fullWidth", "boolean", "true", "Fill the container's width; false sizes the table to its content, up to the container's width."],
+  ["plainHeaders", "boolean", "false", "Header cells show their text as written, at the cells' text size, instead of small uppercase labels."],
   ["aria-label", "string", '"Scrollable table"', "Accessible name for the scroll region."],
 ];
 
@@ -178,7 +180,7 @@ export default function TablePage() {
         </Example>
       </Section>
 
-      <Section title="Wrapping text" description={<>Cells stay on one line, and a wide table scrolls sideways. Set <code>wrap</code> on the table, or on one <code>TableCell</code> or <code>TableHeaderCell</code>, for longer text such as notes or descriptions.</>}>
+      <Section title="Wrapping text" description={<>Cells stay on one line, and a wide table scrolls sideways. Set <code>wrap</code> on the table, or on one <code>TableCell</code> or <code>TableHeaderCell</code>, for longer text such as notes or descriptions. Text wraps between words; a word too long for its column makes the table scroll sideways.</>}>
         <Example {...E} code={`<Table aria-label="Incidents">
   …
   <TableCell wrap>Requests to eu-west-1 timed out for twelve minutes after a configuration change; rolled back.</TableCell>
@@ -190,6 +192,35 @@ export default function TablePage() {
               <TableRow><TableCell>worker</TableCell><TableCell wrap>Queue backlog grew during the nightly import and drained within the hour.</TableCell></TableRow>
             </TableBody>
           </Table>
+        </Example>
+      </Section>
+
+      <Section title="Inside text" description={<>For a short table in running text, such as Markdown in a chat message: <code>fullWidth={"{false}"}</code> sizes the table to its content, <code>plainHeaders</code> keeps header text as written (<code>file.ts</code>, not <code>FILE.TS</code>) and <code>wrap</code> lets long cells wrap.</>}>
+        <Example padding="sm" code={`<Table aria-label="Compiler options" wrap fullWidth={false} plainHeaders>
+  <TableHead>
+    <TableRow>
+      <TableHeaderCell>Option</TableHeaderCell>
+      <TableHeaderCell>tsconfig.json</TableHeaderCell>
+      <TableHeaderCell>tsconfig.build.json</TableHeaderCell>
+    </TableRow>
+  </TableHead>
+  <TableBody>
+    <TableRow><TableCell>noEmit</TableCell><TableCell>true</TableCell><TableCell>false</TableCell></TableRow>
+    …
+  </TableBody>
+</Table>`}>
+          <div class="tbl__prose">
+            <p>The two configs differ in two options:</p>
+            <Table aria-label="Compiler options" wrap fullWidth={false} plainHeaders>
+              <TableHead>
+                <TableRow><TableHeaderCell>Option</TableHeaderCell><TableHeaderCell>tsconfig.json</TableHeaderCell><TableHeaderCell>tsconfig.build.json</TableHeaderCell></TableRow>
+              </TableHead>
+              <TableBody>
+                <TableRow><TableCell>noEmit</TableCell><TableCell>true</TableCell><TableCell>false</TableCell></TableRow>
+                <TableRow><TableCell>declaration</TableCell><TableCell>false</TableCell><TableCell>true</TableCell></TableRow>
+              </TableBody>
+            </Table>
+          </div>
         </Example>
       </Section>
 

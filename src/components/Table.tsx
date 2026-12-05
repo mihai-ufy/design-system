@@ -8,17 +8,28 @@ export interface TableProps extends JSX.HTMLAttributes<HTMLTableElement> {
   hoverable?: boolean;
   /** Visible caption, also the accessible name of the table. */
   caption?: JSX.Element;
-  /** Let text in every cell wrap onto several lines. By default cells stay on one line and the table scrolls sideways. */
+  /**
+   * Let text in every cell wrap onto several lines, between words (a longer word makes the table scroll sideways). By
+   * default cells stay on one line and the table scrolls sideways.
+   */
   wrap?: boolean;
+  /** Fill the container's width (default true). `false`: as wide as the content, up to the container's width. */
+  fullWidth?: boolean;
+  /**
+   * Header cells show their text as written, at the cells' text size, instead of as small uppercase labels: for
+   * headers such as file names or code (`file.ts`, not `FILE.TS`), e.g. in a table rendered from Markdown.
+   */
+  plainHeaders?: boolean;
 }
 
 export function Table(props: TableProps) {
-  const rest = omit(props, "size", "striped", "hoverable", "caption", "wrap", "class", "children");
+  const rest = omit(props, "size", "striped", "hoverable", "caption", "wrap", "fullWidth", "plainHeaders", "class", "children");
+  const fit = () => props.fullWidth === false;
   return (
-    <div class="ds-table-wrap" tabindex="0" role="region" aria-label={props["aria-label"] ?? "Scrollable table"}>
+    <div class={["ds-table-wrap", fit() && "ds-table-wrap--fit"]} tabindex="0" role="region" aria-label={props["aria-label"] ?? "Scrollable table"}>
       <table
         {...rest}
-        class={["ds-table", `ds-table--${props.size ?? "md"}`, props.striped && "ds-table--striped", props.hoverable && "ds-table--hoverable", props.wrap && "ds-table--wrap", props.class]}
+        class={["ds-table", `ds-table--${props.size ?? "md"}`, props.striped && "ds-table--striped", props.hoverable && "ds-table--hoverable", props.wrap && "ds-table--wrap", fit() && "ds-table--fit", props.plainHeaders && "ds-table--plain-headers", props.class]}
       >
         <Show when={props.caption}><caption class="ds-table__caption">{props.caption}</caption></Show>
         {props.children}

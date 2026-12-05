@@ -123,8 +123,43 @@ describe("Table", () => {
     expect(ws(".t1 td:first-child")).toBe("nowrap");
     expect(ws(".t1 td:last-child")).toBe("normal");
     expect(ws(".t2 td")).toBe("normal");
+    // Between words only: \`anywhere\` would let the table squeeze short words such as file.ts into "file.t" / "s".
+    expect(getComputedStyle(container.querySelector(".t2 td")!).overflowWrap).toBe("break-word");
+    expect(getComputedStyle(container.querySelector(".t1 td:last-child")!).overflowWrap).toBe("break-word");
     expect(container.querySelector(".t2")!.className).toContain("ds-table--wrap");
     for (const el of container.querySelectorAll("table, th, td")) expect(el.hasAttribute("wrap")).toBe(false);
+  });
+  it("fills the container's width unless fullWidth={false}, which sizes the table and its wrapper to the content", () => {
+    useStyles("src/components/Table.css");
+    const { container } = mount(() => <>
+      <Table class="full"><TableBody><TableRow><TableCell>a</TableCell></TableRow></TableBody></Table>
+      <Table class="fit" fullWidth={false}><TableBody><TableRow><TableCell>a</TableCell></TableRow></TableBody></Table>
+    </>);
+    const style = (sel: string) => getComputedStyle(container.querySelector(sel)!);
+    expect(style("table.full").width).toBe("100%");
+    expect(container.querySelector("table.full")!.parentElement!.className).toBe("ds-table-wrap");
+    expect(style("table.fit").width).toBe("auto");
+    const wrap = container.querySelector("table.fit")!.parentElement!;
+    expect(wrap.className).toBe("ds-table-wrap ds-table-wrap--fit");
+    expect(getComputedStyle(wrap).width).toBe("fit-content");
+    expect(getComputedStyle(wrap).maxWidth).toBe("100%");
+    expect(container.querySelector("table.fit")!.hasAttribute("fullwidth")).toBe(false);
+  });
+  it("headers are small uppercase labels unless plainHeaders, which keeps their text as written at the cells' size", () => {
+    useStyles("src/components/Table.css");
+    const { container } = mount(() => <>
+      <Table class="label"><TableHead><TableRow><TableHeaderCell>file.ts</TableHeaderCell></TableRow></TableHead></Table>
+      <Table class="plain" plainHeaders><TableHead><TableRow><TableHeaderCell>file.ts</TableHeaderCell></TableRow></TableHead></Table>
+    </>);
+    const th = (sel: string) => getComputedStyle(container.querySelector(`${sel} th`)!);
+    expect(th(".label").textTransform).toBe("uppercase");
+    expect(th(".label").fontSize).toBe("11px");
+    expect(th(".plain").textTransform).toBe("none");
+    expect(th(".plain").letterSpacing).toBe("normal");
+    expect(th(".plain").fontSize).not.toBe("11px");
+    expect(th(".plain").fontSize).toBe(getComputedStyle(container.querySelector("table.plain")!).fontSize);
+    expect(container.querySelector("table.plain")!.className).toBe("ds-table ds-table--md ds-table--plain-headers plain");
+    expect(container.querySelector("table.plain")!.hasAttribute("plainheaders")).toBe(false);
   });
   it("footer renders tfoot with class", () => {
     const { container } = mount(() => (
