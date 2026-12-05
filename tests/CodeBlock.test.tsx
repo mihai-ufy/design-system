@@ -52,6 +52,20 @@ describe("CodeBlock", () => {
     expect(b.textContent).toBe("Copied");
     expect(b.getAttribute("aria-label")).toBe("Copied");
   });
+  it("says Copy failed when the clipboard refuses the write, then reverts", async () => {
+    const { container } = mount(() => <CodeBlock code="x" />);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: () => Promise.reject(new DOMException("denied", "NotAllowedError")) }, configurable: true });
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const b = container.querySelector("button")!;
+      b.click(); await settle();
+      expect(b.textContent).toBe("Copy failed");
+      expect(b.getAttribute("aria-label")).toBe("Copy failed");
+      await vi.advanceTimersByTimeAsync(1600); await settle();
+      expect(b.textContent).toBe("Copy");
+      expect(b.getAttribute("aria-label")).toBe("Copy code");
+    } finally { vi.useRealTimers(); }
+  });
   it("merges class and forwards attributes", () => {
     const { container } = mount(() => <CodeBlock code="x" class="k" id="z" />);
     const el = container.firstElementChild!;

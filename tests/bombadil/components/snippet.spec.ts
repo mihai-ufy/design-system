@@ -13,5 +13,5 @@ const snippets = extract((s: State) =>
     };
   }));
 export const copy_button_well_formed = always(() =>
-  snippets.current.every((x) => x.type === "button" && (x.text === "Copy" || x.text === "Copied") && x.label.length > 0));
+  snippets.current.every((x) => x.type === "button" && ["Copy", "Copied", "Copy failed"].includes(x.text) && x.label.length > 0));
 export const snippet_shows_text = always(() => snippets.current.every((x) => x.code > 0));
