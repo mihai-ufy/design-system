@@ -90,4 +90,14 @@ describe("Confirmation", () => {
     expect(a?.classList.contains("ds-confirmation")).toBe(true);
     expect(b).toBe(a);
   });
+  it("calls the caller's own onFocusIn and onFocusOut", async () => {
+    const onIn = vi.fn(), onOut = vi.fn();
+    const { container, user } = mount(() => (
+      <><Confirmation onFocusIn={onIn} onFocusOut={onOut}><ConfirmationActions><ConfirmationAction>Approve</ConfirmationAction></ConfirmationActions></Confirmation><button>After</button></>
+    ));
+    await user.click(container.querySelector<HTMLButtonElement>(".ds-confirmation button")!);
+    await user.click([...container.querySelectorAll("button")].find((b) => b.textContent === "After")!);
+    expect(onIn).toHaveBeenCalledTimes(1);
+    expect(onOut).toHaveBeenCalledTimes(1);
+  });
 });

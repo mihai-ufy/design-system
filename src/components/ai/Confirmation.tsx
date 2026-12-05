@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
 import { check, x } from "../../icons/glyphs";
 import { Button, type ButtonProps } from "../Button";
+import { callHandler } from "../callHandler";
 import { createLastFocus } from "../lastFocus";
 import "./Confirmation.css";
 
@@ -26,7 +27,7 @@ const SHOWN: Record<ConfirmationState, string> = {
  * request.
  */
 export function Confirmation(props: ConfirmationProps) {
-  const rest = omit(props, "state", "class", "children", "ref");
+  const rest = omit(props, "state", "class", "children", "ref", "onFocusIn", "onFocusOut");
   const state = () => props.state ?? "approval-requested";
   let root!: HTMLDivElement;
   const focus = createLastFocus();
@@ -40,7 +41,9 @@ export function Confirmation(props: ConfirmationProps) {
   return (
     <div role="group" tabindex={-1} {...rest} ref={[(el: HTMLDivElement) => { root = el; }, props.ref]}
       class={["ds-confirmation", props.class]} data-state={state()}
-      onFocusIn={focus.onFocusIn} onFocusOut={focus.onFocusOut}>
+      // The caller's own focus handlers run too, after the tracking.
+      onFocusIn={(e) => { focus.onFocusIn(e); callHandler(props.onFocusIn, e); }}
+      onFocusOut={(e) => { focus.onFocusOut(e); callHandler(props.onFocusOut, e); }}>
       {props.children}
     </div>
   );
