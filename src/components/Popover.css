@@ -9,6 +9,7 @@
   line-height: var(--ds-leading-normal); transform-origin: var(--ds-floating-transform-origin);
   animation: ds-popover-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
 .ds-popover[data-expanded] { animation: ds-popover-in var(--ds-duration-fast) var(--ds-ease-enter); }
+.ds-popover[data-closed] { pointer-events: none; } /* animating out: presses go to what is under it */
 .ds-popover__title { margin: 0 0 var(--ds-space-2); margin-inline-end: var(--ds-space-5); font-size: var(--ds-text-md); font-weight: var(--ds-weight-semibold); }
 .ds-popover__arrow { position: absolute; width: 30px; height: 30px; pointer-events: none; color: var(--ds-surface); }
 .ds-popover__arrow svg { display: block; width: 100%; height: 100%; transform: translateY(2px); }

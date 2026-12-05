@@ -29,6 +29,7 @@ export function createDialog(o: DialogOptions) {
   const [trigger, setTrigger] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   /** Overlay and content: the portal stays until both have animated out. */
   const animated = new Set<HTMLElement>();
+  let overlayEl: HTMLElement | undefined;
   const [exited, setExited] = createSignal(!untrack(open));
   createEffect(open, (isOpen) => {
     if (isOpen) { setExited(false); return; }
@@ -48,8 +49,16 @@ export function createDialog(o: DialogOptions) {
     trigger,
     ids: { content: `${id}-content`, title: `${id}-title`, description: `${id}-description` },
     dataset,
-    /** Spread on the element that opens the dialog (a `<button>`, or a wrapper that forwards focus to one), with `triggerState()`. */
-    triggerProps: { ref: setTrigger, onClick: () => setOpen(!open()) },
+    /**
+     * Spread on the element that opens the dialog (a `<button>`, or a wrapper that forwards focus to one), with
+     * `triggerState()`. Solid bubbles a click through a portal to where it was rendered, so a click on content portaled
+     * from inside the trigger (the bubble of a Tooltip around its Button) reaches it too: only a click on the trigger's
+     * own elements toggles the dialog.
+     */
+    triggerProps: {
+      ref: setTrigger,
+      onClick: (e?: MouseEvent) => { if (!e || (e.currentTarget as Node).contains(e.target as Node)) setOpen(!open()); },
+    },
     triggerState: () => ({
       "aria-haspopup": "dialog" as const,
       "aria-expanded": open() ? ("true" as const) : ("false" as const),
@@ -58,10 +67,16 @@ export function createDialog(o: DialogOptions) {
     }),
     /** Registers an element that animates out before the portal goes away. */
     animate(el: HTMLElement) { animated.add(el); },
+    /** The overlay (DialogOverlay registers it): a press on it keeps focus in the content. */
+    overlay: () => overlayEl,
+    setOverlay(el: HTMLElement) { overlayEl = el; },
   };
 }
 
 const FOCUSABLE = "button, a[href], input, select, textarea, [tabindex]";
+
+/** `node` is in a dialog that is closing (animating out, about to unmount). */
+const closing = (node: Element) => !!node.closest('[role="dialog"][data-closed], [role="alertdialog"][data-closed]');
 
 /**
  * Opens the dialog. An interactive trigger (e.g. a Button) stays the only control: its wrapper is presentational, out of
@@ -92,7 +107,7 @@ export function DialogPortal(props: { dialog: DialogState; nested?: boolean; chi
 }
 
 export function DialogOverlay(props: { dialog: DialogState; class?: string }) {
-  return <div ref={(el) => props.dialog.animate(el)} class={props.class} {...props.dialog.dataset()} />;
+  return <div ref={(el) => { props.dialog.animate(el); props.dialog.setOverlay(el); }} class={props.class} {...props.dialog.dataset()} />;
 }
 
 export interface DialogContentProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -128,6 +143,7 @@ export function DialogContent(props: DialogContentProps) {
       outsidePress: untrack(() => props.closeOnOutsidePress) !== false,
       outsideFocus: !isModal,
       modal: isModal,
+      backdrop: d.overlay,
     });
     const unhide = isModal ? hideOutside(el) : undefined;
     const unlock = untrack(() => props.lockScroll ?? isModal) ? lockScroll() : undefined;
@@ -150,11 +166,13 @@ export function DialogContent(props: DialogContentProps) {
       unlayer();
       unhide?.();
       unlock?.();
-      // Give focus back, unless it has moved on to something outside the dialog in the meantime.
+      // Give focus back, unless it has moved on to something outside the dialog in the meantime. A dialog closing in the
+      // same update (an AlertDialog whose action also closes the Modal it was opened from) is not somewhere to stay in
+      // or go back to: the Modal then gives focus to its own trigger.
       const restore = () => {
         const active = document.activeElement;
-        if (active && active !== document.body && !el.contains(active)) return;
-        const target = [untrack(d.trigger), before].find((t) => t?.isConnected && t !== document.body);
+        if (active && active !== document.body && !el.contains(active) && !closing(active)) return;
+        const target = [untrack(d.trigger), before].find((t) => t?.isConnected && t !== document.body && !closing(t));
         target?.focus({ preventScroll: true });
       };
       restore();

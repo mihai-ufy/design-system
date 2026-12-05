@@ -4,6 +4,16 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- A `Select`'s list or a `Menu` opened inside a `Modal`, `Drawer` or `AlertDialog` appeared behind the dialog's panel, out of sight and out of reach: dialog panels sat at `z-index: 51`, lists, menus and tooltips at 50. Every layer now sits at 50, so the one opened last (portaled last into `<body>`) is on top.
+- A `Drawer`, `Modal` or `AlertDialog` opened from a `Modal` now covers it. The modal under it stayed above the new dialog's overlay, undimmed and clickable, so one press on it closed the new dialog and also pressed whatever was there in the modal (its Save button, say).
+- A `Tooltip` or `ContextCard` closes when a modal dialog opens over its trigger (from the keyboard, with the pointer still resting on the trigger). It used to stay open under the overlay and take the next Escape, so the dialog did not close. Escape now goes to the newest layer: a list, menu or dialog opened after a tooltip closes before it.
+- A `Modal`, `Drawer`, `AlertDialog`, `CommandMenu`, `Popover` or `Tooltip` that is animating out takes no presses: a quick second click went to the dialog that was going away and could open a `Popover` or `Select` in it, which then vanished with it and dropped focus to the top of the page. Around an open dialog's panel, presses now reach the overlay rather than the transparent layer that centres the panel (closing the dialog as before).
+- A click on the bubble of a `Tooltip` wrapped around a dialog's trigger (`<Modal trigger={<Tooltip content="…"><Button>Edit</Button></Tooltip>}>`, likewise `Drawer`, `AlertDialog` and `Popover`) no longer opens or closes the dialog. Solid passes a click on portaled content up to where the content was rendered, here the trigger, so the bubble acted as the button.
+- A `Tooltip` or `ContextCard` dismissed with Escape stays closed until the pointer leaves its trigger or focus moves on. It reopened by itself when a dialog over its trigger finished closing under a resting mouse (the browser reports the pointer entering the trigger), so closing an `AlertDialog` and then the tooltip on the button that opened it brought the tooltip straight back.
+- When an `AlertDialog`'s action also closes the `Modal` it was opened from (confirm, then close the settings), focus goes back to the Modal's trigger. It dropped to the top of the page.
+
 ## [0.5.1] - 2026-12-05
 
 ### Added

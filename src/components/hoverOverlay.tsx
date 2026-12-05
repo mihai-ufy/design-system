@@ -2,6 +2,7 @@ import { createEffect, createSignal, omit, onCleanup, Show, untrack } from "soli
 import { Portal, type JSX } from "@solidjs/web";
 import type { Direction } from "./Direction";
 import { createFloating, type Placement } from "./floating";
+import { coveredByModal, layerMark, layerOpenedSince, onLayersChange } from "./layer";
 import { afterExitAnimation } from "./presence";
 import { useControllable } from "./useControllable";
 
@@ -14,7 +15,8 @@ import { useControllable } from "./useControllable";
  * - the content is positioned by ./floating (flip and shift inside the viewport) and exposes
  *   `--ds-floating-transform-origin`, the side it grows from, for the scale-in keyframes;
  * - the pointer may cross from the trigger to the content (WCAG 1.4.13): a safe area between the two keeps it open;
- * - Escape (marked handled, so an enclosing Modal stays open) and a press outside close it;
+ * - Escape (marked handled, so an enclosing Modal stays open) and a press outside close it; a layer opened after it (a
+ *   Select's list, a Menu, a dialog) gets Escape first, and a modal dialog opened over its trigger closes it;
  * - cards: Tab from the trigger moves into the open content, Tab past its last control moves on to what follows the
  *   trigger and Shift+Tab from its first control goes back to the trigger, as if the content sat right after it.
  *
@@ -99,6 +101,11 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
   /** Focus is in the trigger or the content, and did not arrive by a click (a click is hovering). */
   let focused = false;
   let pointerDown = false;
+  /**
+   * Escape dismissed it: it stays closed until the pointer leaves or focus moves on (WCAG 1.4.13), even when the pointer
+   * "enters" the trigger without moving (the overlay of a dialog over it went away).
+   */
+  let dismissed = false;
 
   const cancelOpen = () => { clearTimeout(openTimer); openTimer = undefined; };
   const cancelClose = () => { clearTimeout(closeTimer); closeTimer = undefined; };
@@ -109,7 +116,9 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
   };
   const show = () => {
     cancelOpen(); cancelClose();
-    if (o.disabled?.()) return;
+    const t = trigger();
+    // Its open delay ran out after a modal opened over the trigger.
+    if (o.disabled?.() || (t && coveredByModal(t))) return;
     if (tooltip) { if (closeOpenTooltip !== hide) closeOpenTooltip?.(); closeOpenTooltip = hide; }
     if (!open()) setOpen(true);
   };
@@ -138,12 +147,13 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
   const onPointerEnter = (e: PointerEvent) => {
     if (e.pointerType === "touch") return;
     hovering = true;
-    if (e.currentTarget === trigger()) scheduleOpen(false);
-    else cancelClose();
+    if (e.currentTarget !== trigger()) cancelClose();
+    else if (!dismissed) scheduleOpen(false);
   };
   const onPointerLeave = (e: PointerEvent) => {
     if (e.pointerType === "touch" || within(e.relatedTarget) || inSafeArea(e)) return;
     hovering = false;
+    dismissed = false;
     release();
   };
   const onPointerDown = () => {
@@ -158,6 +168,7 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
   const onFocusOut = (e: FocusEvent) => {
     if (within(e.relatedTarget)) return;
     focused = false;
+    dismissed = false;
     release(tooltip);
   };
   // Cards are portaled away from their trigger, so the browser's Tab order skips them: bridge it by hand.
@@ -192,27 +203,37 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
   // Document listeners while open: leaving the safe area, Escape, a press outside and (tooltips) scrolling.
   createEffect(open, (isOpen) => {
     if (!isOpen) return;
+    const mark = layerMark();
     const onMove = (e: PointerEvent) => {
       if (!hovering || e.pointerType === "touch" || within(e.target) || inSafeArea(e)) return;
       hovering = false;
       release();
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.defaultPrevented) return;
+      // A list, menu or dialog that opened after this one is on top of it: Escape is theirs.
+      if (e.key !== "Escape" || e.defaultPrevented || layerOpenedSince(mark)) return;
       e.preventDefault();
       const refocus = within(document.activeElement) && !trigger()?.contains(document.activeElement);
       hovering = false;
+      dismissed = true;
       hide();
       // Focus was in the closing content: give it back to the trigger, without reopening.
       if (refocus) { focused = true; trigger()?.focus(); }
     };
     const onPress = (e: PointerEvent) => { if (!within(e.target)) { hovering = false; hide(); } };
     const onScroll = (e: Event) => { const t = trigger(); if (t && e.target instanceof Node && e.target.contains(t)) hide(); };
+    // A modal dialog opened over the trigger (from the keyboard, with the pointer still resting on it): close, or it
+    // would sit under the dialog's overlay, hidden from screen readers.
+    const stopWatching = onLayersChange(() => {
+      const t = trigger();
+      if (t && coveredByModal(t)) { hovering = false; focused = false; hide(); }
+    });
     document.addEventListener("pointermove", onMove, true);
     document.addEventListener("keydown", onKey, true);
     document.addEventListener("pointerdown", onPress, true);
     if (tooltip) window.addEventListener("scroll", onScroll, true);
     return () => {
+      stopWatching();
       document.removeEventListener("pointermove", onMove, true);
       document.removeEventListener("keydown", onKey, true);
       document.removeEventListener("pointerdown", onPress, true);
