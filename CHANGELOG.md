@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-05
+
 ### Added
 
 - `ButtonLink`: a link (`<a href>`) that looks like a Button, with the same `variant`, `size`, `shape`, `prefix`, `suffix` and `fullWidth`. Links styled as buttons, icon-only ones included (`shape="circle"` plus `aria-label`), no longer need the internal `ds-btn` classes. `target="_blank"` gets `rel="noopener noreferrer"` unless you pass `rel`.
@@ -123,6 +125,7 @@ First release published to npm.
 - `solid-js` and `@solidjs/web` are peer dependencies (`^2.0.0`); `@kobalte/core` remains a regular dependency.
 - The package is built with TypeScript 7 and Vite 8. Supported tooling for apps: Vite 8 and TypeScript 5.7 or newer (Solid 2's own type declarations need TypeScript 5.7).
 
-[Unreleased]: https://github.com/mihai-ufy/design-system/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/mihai-ufy/design-system/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/mihai-ufy/design-system/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/mihai-ufy/design-system/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/mihai-ufy/design-system/releases/tag/v0.3.0

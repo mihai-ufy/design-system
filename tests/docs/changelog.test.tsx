@@ -45,6 +45,6 @@ describe("Changelog page", () => {
     const latest = container.querySelector(`#v${version.replace(/\./g, "\\.")}`)!;
     expect(latest.textContent).toBe(version);
     expect(latest.closest("section")!.querySelector(".ds-badge")!.textContent).toBe("Latest");
-    expect(container.querySelector("#unreleased-added + ul code")).not.toBeNull();
+    expect(latest.closest("section")!.querySelector("li code")).not.toBeNull();
   });
 });
