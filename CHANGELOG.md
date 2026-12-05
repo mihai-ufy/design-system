@@ -30,6 +30,10 @@ All notable changes to this package are documented here. The format follows [Kee
 - `TreeView`: ArrowRight on an item without children does nothing. The key reached the parent item, which moved focus to its first child.
 - Closing an off-canvas `Sidebar` that has focus (Escape on a narrow screen, Ctrl+B, a `SidebarTrigger` inside it) gives focus to a `SidebarTrigger` outside it. The sidebar turns inert, which dropped focus to the top of the page.
 - `ThemeSwitcher`'s arrow keys step from the radio that has focus. When the theme changed elsewhere while focus was on it (another switcher), they stepped from the checked radio instead, so Left on the first radio did not wrap to the last.
+- `Calendar`: clicking a day of the previous or next month moves focus to that day. The day buttons stay in place while the grid moves to the clicked day's month, so focus stayed on the button that was clicked, which now showed another day; when that day was out of range (before `min`), the button was disabled and focus dropped to the top of the page.
+- `DatePicker`'s calendar takes no presses while it animates out, like a `Popover`'s: a quick second click landed in it after it had given focus back to its trigger.
+- `Carousel` stays on the slide it rests on when its slides change size (the window or the layout around it changes width). It kept its scroll offset, which then fell between two slides whenever the browser did not snap again by itself, as after a scroll from the Previous and Next buttons or the arrow keys.
+- `Menubar`: moving the pointer to another trigger while a menu is open gives focus straight to the menu it opens. The menu that had focus went away first, and the new one took focus only on a timer, so focus was on the top of the page in between.
 
 ## [0.5.1] - 2026-12-05
 
