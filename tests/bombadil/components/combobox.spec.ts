@@ -1,8 +1,9 @@
 import { always, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
-import { noDuplicateIds, pageProperties } from "../shared.ts";
-export * from "@antithesishq/bombadil/browser/defaults";
-export const { page_never_blank } = pageProperties("/components/combobox");
+import { explore } from "../shared.ts";
+export * from "../page.ts";
+// Clicks on the demos (anywhere while a layer is open), keys anywhere, at desktop and phone widths.
+export const { page_never_blank, defaultActions, page_actions } = explore("/components/combobox", { widths: [1280, 390] });
 const boxes = extract((s: State) => [...s.document.querySelectorAll("input[role=combobox].ds-combobox__input")].map((i) => {
   const list = s.document.getElementById(i.getAttribute("aria-controls") ?? "");
   const ad = i.getAttribute("aria-activedescendant");
@@ -17,4 +18,3 @@ const boxes = extract((s: State) => [...s.document.querySelectorAll("input[role=
 export const expanded_iff_listbox_rendered = always(() => boxes.current.every((b) => b.expanded === b.listExists));
 export const activedescendant_resolves = always(() => boxes.current.every((b) => b.adOk));
 export const inputs_labelled = always(() => boxes.current.every((b) => b.labelled));
-export const no_duplicate_ids = noDuplicateIds();

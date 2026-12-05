@@ -2,7 +2,7 @@ import { actions, always, eventually, extract, registerCustomAction, type Tree }
 import type { ActionTemplate, State } from "@antithesishq/bombadil/browser";
 import { defaultActions as base } from "@antithesishq/bombadil/browser/defaults";
 import { pageProperties } from "../shared.ts";
-export { noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections, noConsoleErrors } from "@antithesishq/bombadil/browser/defaults";
+export * from "../page.ts";
 export const { page_never_blank } = pageProperties("/components/carousel");
 
 // Note: Bombadil starts Chrome with --disable-smooth-scrolling, so scrolls are instant; mid-animation

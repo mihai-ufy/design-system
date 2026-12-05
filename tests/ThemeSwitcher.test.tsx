@@ -78,6 +78,16 @@ describe("ThemeSwitcher", () => {
     expect(checked(container)).toEqual(["dark"]);
     expect(fn).toHaveBeenCalledTimes(5);
   });
+  it("arrow keys step from the focused radio when the theme changed elsewhere under it", async () => {
+    const { container, user } = mount(() => <><ThemeSwitcher defaultValue="system" /><ThemeSwitcher class="other" /></>);
+    const [a, b] = [container.querySelector<HTMLElement>(".ds-theme:not(.other)")!, container.querySelector<HTMLElement>(".ds-theme.other")!];
+    await user.click(radios(b)[0]); await settle(); // the other switcher picks Light; this one follows
+    expect(checked(a)).toEqual(["light"]);
+    radios(a)[1].focus(); // focus was on System, now unchecked
+    await user.keyboard("{ArrowRight}"); await settle();
+    expect(checked(a)).toEqual(["dark"]); // System's next, not Light's
+    expect(document.activeElement).toBe(radios(a)[2]);
+  });
   it("other keys do nothing", async () => {
     const fn = vi.fn();
     const { container, user } = mount(() => <ThemeSwitcher onChange={fn} />);

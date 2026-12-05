@@ -41,15 +41,18 @@ export function App() {
   const [searchOpen, setSearchOpen] = createSignal(false);
   let menuButton: HTMLButtonElement | undefined;
   let menuPanel: HTMLElement | undefined;
-  // Put focus on Search without scrolling, then centre the current page's link in the list.
+  // Centre the current page's link in the list when it is out of view, and put focus where the reader looks: on
+  // Search when the list starts at the top, on the current page's link when the list had to scroll to it (Search is
+  // then scrolled away, and focus on it would be invisible).
   const focusMenu = () => {
-    menuPanel?.querySelector<HTMLElement>(".docs-menu__search")?.focus({ preventScroll: true });
-    const link = menuPanel?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!link || !menuPanel) return;
-    const offset = link.getBoundingClientRect().top - menuPanel.getBoundingClientRect().top;
-    // Only scroll when the current page is out of view (wide screens often show it in the first fold).
-    if (offset >= 0 && offset + link.offsetHeight <= menuPanel.clientHeight) return;
+    if (!menuPanel) return;
+    const search = menuPanel.querySelector<HTMLElement>(".docs-menu__search");
+    const link = menuPanel.querySelector<HTMLElement>('[aria-current="page"]');
+    const offset = link ? link.getBoundingClientRect().top - menuPanel.getBoundingClientRect().top : 0;
+    // Wide screens often show the current page in the first fold.
+    if (!link || (offset >= 0 && offset + link.offsetHeight <= menuPanel.clientHeight)) return search?.focus({ preventScroll: true });
     menuPanel.scrollTop += offset - (menuPanel.clientHeight - link.offsetHeight) / 2;
+    (menuPanel.scrollTop > 0 ? link : search)?.focus({ preventScroll: true });
   };
   const setMenu = (open: boolean) => {
     if (open === menuOpen()) return;

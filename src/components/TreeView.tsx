@@ -36,6 +36,9 @@ export function TreeView(props: TreeViewProps) {
 
   const onKey = (e: KeyboardEvent, n: TreeNode) => {
     const el = e.currentTarget as HTMLElement;
+    // Only the item's own keys: one a nested item does not use (ArrowRight on a leaf) bubbles here, and must not act
+    // as if this item had focus.
+    if (e.target !== el) return;
     const list = items(), i = list.indexOf(el);
     const has = !!n.children?.length;
     const rtl = isRtl(root);

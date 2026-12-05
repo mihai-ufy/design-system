@@ -16,16 +16,25 @@ describe("Pagination", () => {
     expect(cur(container)).toBe("1");
     expect(container.querySelectorAll("[aria-current]").length).toBe(1);
   });
-  it("disables prev on first and next on last page", async () => {
-    const { container, user, settle } = mount(() => <Pagination total={3} />);
+  it("disables prev on first and next on last page (aria-disabled: they keep focus and ignore presses)", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <Pagination total={3} onChange={fn} />);
     const prev = () => container.querySelector<HTMLButtonElement>("[aria-label='Previous page']")!;
     const next = () => container.querySelector<HTMLButtonElement>("[aria-label='Next page']")!;
-    expect(prev().disabled).toBe(true);
-    expect(next().disabled).toBe(false);
-    await user.click(next()); await user.click(next()); await settle();
+    const off = (b: HTMLButtonElement) => b.getAttribute("aria-disabled") === "true";
+    expect(off(prev())).toBe(true);
+    expect(off(next())).toBe(false);
+    await user.click(prev()); await settle();
+    expect(fn).not.toHaveBeenCalled();
+    next().focus();
+    await user.keyboard("{Enter}{Enter}"); await settle();
     expect(cur(container)).toBe("3");
-    expect(next().disabled).toBe(true);
-    expect(prev().disabled).toBe(false);
+    expect(off(next())).toBe(true);
+    expect(off(prev())).toBe(false);
+    expect(document.activeElement).toBe(next()); // ran out under focus: still focused, not dropped to <body>
+    await user.keyboard("{Enter}"); await settle();
+    expect(cur(container)).toBe("3");
+    expect(next().disabled).toBe(false);
   });
   it("navigates uncontrolled and calls onChange", async () => {
     const fn = vi.fn();
@@ -61,7 +70,7 @@ describe("Pagination", () => {
     const b = mount(() => <Pagination total={3} page={-4} />);
     expect(cur(b.container)).toBe("1");
     const c = mount(() => <Pagination total={0} />);
-    expect(c.container.querySelectorAll("button:disabled").length).toBe(2);
+    expect(c.container.querySelectorAll("button[aria-disabled='true']").length).toBe(2);
   });
   it("shows ellipses for large totals and respects siblings", () => {
     const { container } = mount(() => <Pagination total={20} defaultPage={10} />);

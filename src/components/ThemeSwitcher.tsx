@@ -71,7 +71,10 @@ export function ThemeSwitcher(props: ThemeSwitcherProps) {
     const step = e.key === fwd || e.key === "ArrowDown" ? 1 : e.key === back || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
-    const next = OPTIONS[(OPTIONS.findIndex((o) => o.value === value()) + step + OPTIONS.length) % OPTIONS.length].value;
+    // From the radio that has focus (it can be an unchecked one: the theme changed elsewhere while it had focus),
+    // else from the checked one.
+    const from = (e.target as HTMLElement).closest<HTMLElement>("[data-value]")?.dataset.value ?? value();
+    const next = OPTIONS[(OPTIONS.findIndex((o) => o.value === from) + step + OPTIONS.length) % OPTIONS.length].value;
     select(next);
     e.currentTarget.querySelector<HTMLElement>(`[data-value="${next}"]`)?.focus();
   };

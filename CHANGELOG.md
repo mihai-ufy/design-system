@@ -22,6 +22,13 @@ All notable changes to this package are documented here. The format follows [Kee
   - `MessageBranch`: Previous and Next version stay focusable at the first and last version (`aria-disabled`), like `Carousel`'s.
   - `Terminal`: Clear stays focusable once the output is empty.
 - `PromptInput` and `ChatInput` fit their height to the text again when their width changes. Narrowing the window rewrapped the draft onto more lines but kept the old height, hiding the last lines.
+- `Pagination`'s Previous and Next and `TablePagination`'s First, Previous, Next and Last stay focusable at the first and last page (`aria-disabled`, like `Carousel`'s): pressing Next onto the last page disabled the button under focus and dropped focus to the top of the page. A press on one of them at its end does nothing. This changes behaviour: those buttons no longer match `:disabled` at the ends (match `[aria-disabled="true"]`).
+- Collapsing content (`Collapse`, `Accordion`, and the AI Elements built on them: `Plan`, `ChainOfThought`, `Reasoning`, `Sources`, `Task`, `Tool`, `Trace`, `Subagent`) is `inert` while it animates closed: Tab could land on a control in it that vanished a moment later, dropping focus.
+- `MessageScroller` gives focus to the log when its focused "Scroll to latest message" button hides because the log reached the end another way (scrolled there, or content shrank). Focus dropped to the top of the page.
+- `CommandMenu`'s search field has an accessible name ("Search commands"); it only had a placeholder, which screen readers do not treat as a name.
+- `TreeView`: ArrowRight on an item without children does nothing. The key reached the parent item, which moved focus to its first child.
+- Closing an off-canvas `Sidebar` that has focus (Escape on a narrow screen, Ctrl+B, a `SidebarTrigger` inside it) gives focus to a `SidebarTrigger` outside it. The sidebar turns inert, which dropped focus to the top of the page.
+- `ThemeSwitcher`'s arrow keys step from the radio that has focus. When the theme changed elsewhere while focus was on it (another switcher), they stepped from the checked radio instead, so Left on the first radio did not wrap to the last.
 
 ## [0.5.1] - 2026-12-05
 

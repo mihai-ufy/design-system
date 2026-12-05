@@ -4,6 +4,8 @@ import { mount } from "./helpers";
 import { TablePagination } from "../src/components/TablePagination";
 
 const q = (c: HTMLElement, label: string) => c.querySelector<HTMLButtonElement>(`[aria-label='${label}']`)!;
+/** Out of pages: aria-disabled (it stays focusable), not disabled. */
+const off = (b: HTMLButtonElement) => b.getAttribute("aria-disabled") === "true" && !b.disabled;
 const status = (c: HTMLElement) => c.querySelector(".ds-table-pagination__status")!.textContent;
 const summary = (c: HTMLElement) => c.querySelector(".ds-table-pagination__summary")!.textContent;
 const select = (c: HTMLElement) => c.querySelector<HTMLSelectElement>("select")!;
@@ -27,8 +29,8 @@ describe("TablePagination", () => {
   it("first/previous disabled on first page, next/last disabled on last", async () => {
     const onPage = vi.fn();
     const { container, user, settle } = mount(() => <TablePagination count={25} defaultPageSize={10} onPageChange={onPage} />);
-    expect(q(container, "First page").disabled).toBe(true);
-    expect(q(container, "Previous page").disabled).toBe(true);
+    expect(off(q(container, "First page"))).toBe(true);
+    expect(off(q(container, "Previous page"))).toBe(true);
     await user.click(q(container, "Next page")); await settle();
     expect(onPage).toHaveBeenLastCalledWith(2);
     expect(status(container)).toBe("Page 2 of 3");
@@ -36,8 +38,13 @@ describe("TablePagination", () => {
     await user.click(q(container, "Last page")); await settle();
     expect(status(container)).toBe("Page 3 of 3");
     expect(summary(container)).toBe("Showing 21–25 of 25");
-    expect(q(container, "Next page").disabled).toBe(true);
-    expect(q(container, "Last page").disabled).toBe(true);
+    expect(off(q(container, "Next page"))).toBe(true);
+    expect(off(q(container, "Last page"))).toBe(true);
+    expect(document.activeElement).toBe(q(container, "Last page")); // ran out under focus: kept it
+    onPage.mockClear();
+    await user.click(q(container, "Last page")); await user.click(q(container, "Next page")); await settle();
+    expect(onPage).not.toHaveBeenCalled();
+    expect(status(container)).toBe("Page 3 of 3");
     await user.click(q(container, "Previous page")); await settle();
     expect(status(container)).toBe("Page 2 of 3");
     await user.click(q(container, "First page")); await settle();
@@ -60,7 +67,7 @@ describe("TablePagination", () => {
     const { container, user, settle } = mount(() => <TablePagination count={30} page={page()} onPageChange={setPage} pageSize={5} pageSizeOptions={[5, 15]} />);
     expect(status(container)).toBe("Page 2 of 6");
     setPage(6); await settle();
-    expect(q(container, "Next page").disabled).toBe(true);
+    expect(off(q(container, "Next page"))).toBe(true);
     await user.click(q(container, "Previous page")); await settle();
     expect(page()).toBe(5);
   });
@@ -70,7 +77,7 @@ describe("TablePagination", () => {
     const b = mount(() => <TablePagination count={0} />);
     expect(status(b.container)).toBe("Page 1 of 1");
     expect(summary(b.container)).toBe("Showing 0–0 of 0");
-    expect(q(b.container, "Next page").disabled).toBe(true);
+    expect(off(q(b.container, "Next page"))).toBe(true);
   });
   it("custom summary, custom options including current size, hidden select", () => {
     const a = mount(() => <TablePagination count={50} defaultPageSize={25} pageSizeOptions={[10, 50]}>3 selected</TablePagination>);

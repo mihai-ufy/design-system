@@ -4,6 +4,10 @@
    touch-action (Resizable's handle: none) still wins. */
 @layer docs-reset { * { touch-action: manipulation; } }
 html { -webkit-tap-highlight-color: transparent; }
+/* The sticky header (56px) covers the top of the window: a control that Tab or a widget's arrow keys scroll into view
+   stops below it. On the focused element, not as scroll-padding on html, which made focusing anything in the sticky
+   header itself scroll the page. */
+.docs-main :focus { scroll-margin-top: calc(56px + var(--ds-space-2)); }
 .docs { display: grid; grid-template-columns: 240px 1fr; grid-template-rows: 56px 1fr; min-height: 100vh; }
 .docs-header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between;
   padding: 0 var(--ds-space-6); position: sticky; top: 0; z-index: 40; height: 56px; box-sizing: border-box;

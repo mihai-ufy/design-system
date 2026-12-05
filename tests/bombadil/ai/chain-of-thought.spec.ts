@@ -1,14 +1,9 @@
 import { always, eventually, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
-import { controlsNamed, exploreActions, focusNotDropped, idRefsResolve, layerProperties, pageProperties } from "../shared.ts";
-export { noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections, noConsoleErrors } from "@antithesishq/bombadil/browser/defaults";
-export const { page_never_blank } = pageProperties("/ai/chain-of-thought");
-export const focus_not_dropped = focusNotDropped();
-export const id_refs_resolve = idRefsResolve();
-export const controls_named = controlsNamed();
-export const { layers_inside_the_window, tooltip_next_to_its_trigger, tooltip_closes_without_its_trigger, escape_closes_tooltips, no_leftover_lock } = layerProperties();
+import { explore } from "../shared.ts";
+export * from "../page.ts";
 // Clicks on the demos (anywhere while a layer is open) and keys anywhere, at desktop and phone widths.
-export const { defaultActions, page_actions } = exploreActions("#/ai/chain-of-thought", { widths: [1280, 390] });
+export const { page_never_blank, defaultActions, page_actions } = explore("/ai/chain-of-thought", { widths: [1280, 390] });
 const cots = extract((s: State) => [...s.document.querySelectorAll(".ds-cot")].map((c) => {
   const t = c.querySelector(".ds-cot__trigger");
   const content = c.querySelector(".ds-cot__content");

@@ -73,7 +73,7 @@ export function CommandMenu(props: CommandMenuProps) {
       <div class="ds-modal__positioner ds-cmd__positioner" dir={dir()}>
         <DialogContent dialog={d} class="ds-cmd" aria-label="Command menu">
           <input
-            class="ds-cmd__input" role="combobox" aria-expanded="true" aria-controls="ds-cmd-list" aria-autocomplete="list"
+            class="ds-cmd__input" role="combobox" aria-label="Search commands" aria-expanded="true" aria-controls="ds-cmd-list" aria-autocomplete="list"
             aria-activedescendant={results()[active()] ? `ds-cmd-${results()[active()].id}` : undefined}
             placeholder={props.placeholder ?? "Type a command or search..."} value={query()}
             onInput={(e) => { setQuery(e.currentTarget.value); setActive(0); }} onKeyDown={onKeyDown}
