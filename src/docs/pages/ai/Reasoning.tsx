@@ -13,6 +13,7 @@ const props: PropRow[] = [
   ["label", "JSX.Element", "-", "Replace the trigger label."],
   ["onOpenChange", "(open: boolean) => void", "-", "Called when the panel opens or closes."],
   ["children", "JSX.Element", "-", "The reasoning text."],
+  ["class", "string", "-", "Extra class names."],
 ];
 
 const THOUGHT = "The user wants to know why the build fails only in CI.\n\nLocal Node is 22, CI pins 18. The failing import uses a top-level await, which Node 18 handles in ESM only.\n\nCheck the package type field: it is missing, so the file is treated as CommonJS in CI.\n\nBest fix: set \"type\": \"module\" and align the Node version in the workflow.";

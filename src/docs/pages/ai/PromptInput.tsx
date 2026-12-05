@@ -25,6 +25,7 @@ const props: PropRow[] = [
   ["tools", "JSX.Element", "-", "Extra footer controls (model picker, toggles) next to the attach button."],
   ["actions", "JSX.Element | ((api) => JSX.Element)", "-", "Extra actions right before the submit button. A function receives { submit(handler?), canSend() } to send the draft another way."],
   ["disabled", "boolean", "false", "Disables the whole field."],
+  ["aria-label", "string", "\"Message\"", "Accessible name of the textarea."],
 ];
 
 /** Send that can fail: shows that the draft survives a rejected onSubmit. */

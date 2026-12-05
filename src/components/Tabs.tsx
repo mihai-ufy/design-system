@@ -1,7 +1,7 @@
 import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
-import { focusable, isRtlElement, rovingKeydown } from "./roving";
+import { focusable, isRtl, rovingKeydown } from "./roving";
 import { useOverlayDir } from "./overlayDir";
 import "./Tabs.css";
 
@@ -48,7 +48,7 @@ export function Tabs(props: TabsProps) {
     const match = items.find((item) => item.value === value());
     return (match && !isDisabled(match) ? match : items.find((item) => !isDisabled(item)) ?? match ?? items[0])?.value;
   });
-  // Like Kobalte did: a value that cannot be selected (missing, or a disabled tab) is replaced and reported.
+  // A value that cannot be selected (missing, or a disabled tab) is replaced and reported through onChange.
   createEffect(() => [selected(), value()] as const, ([sel, v]) => { if (sel !== undefined && sel !== v) setValue(sel); });
   const select = (item: TabItem) => { if (!isDisabled(item) && item.value !== value()) setValue(item.value); };
 
@@ -56,7 +56,7 @@ export function Tabs(props: TabsProps) {
   let indicator!: HTMLDivElement;
   const tabs = () => focusable(list.querySelectorAll('[role="tab"]'));
   const onKeyDown = (e: KeyboardEvent) => {
-    const target = rovingKeydown(e, tabs(), { orientation: orientation(), rtl: isRtlElement(list) });
+    const target = rovingKeydown(e, tabs(), { orientation: orientation(), rtl: isRtl(list) });
     const item = target && props.items.find((i) => tabId(i.value) === target.id);
     if (item) select(item);
   };
@@ -67,7 +67,7 @@ export function Tabs(props: TabsProps) {
     if (!tab || !indicator) return;
     const vertical = orientation() === "vertical";
     const offset = vertical ? tab.offsetTop
-      : isRtlElement(list) ? -(list.offsetWidth - tab.offsetWidth - tab.offsetLeft) : tab.offsetLeft;
+      : isRtl(list) ? -(list.offsetWidth - tab.offsetWidth - tab.offsetLeft) : tab.offsetLeft;
     indicator.style.setProperty("--ds-tabs-indicator-size", `${vertical ? tab.offsetHeight : tab.offsetWidth}px`);
     indicator.style.setProperty("--ds-tabs-indicator-offset", `${offset}px`);
   };
@@ -126,7 +126,7 @@ export function Tabs(props: TabsProps) {
       <Show when={hasPanels()}>
         <div class="ds-tabs__panels">
           <For each={props.items}>{(item) => {
-            // The selected panel is a tab stop only when nothing inside it can take focus (as Kobalte did).
+            // The selected panel is a tab stop only when nothing inside it can take focus.
             const [hasTabbable, setHasTabbable] = createSignal(false);
             let panel!: HTMLDivElement;
             createEffect(() => true, () => {

@@ -4,7 +4,7 @@ import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons/Icon";
 import { chevronDown, chevronLeft, chevronRight, chevronUp } from "../icons/glyphs";
 import { callHandler } from "./callHandler";
-import { isRtl } from "./overlayDir";
+import { isRtl } from "./roving";
 
 type Orientation = "horizontal" | "vertical";
 

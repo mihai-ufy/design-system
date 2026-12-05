@@ -49,7 +49,7 @@ describe("Menu", () => {
     await user.tab();
     await user.keyboard("{ArrowDown}"); await settle();
     expect(menu()).not.toBeNull();
-    // Kobalte focuses the first item on a deferred timer; on a slow runner that lands after a fixed settle().
+    // The menu focuses its first item on a deferred timer; on a slow runner that lands after a fixed settle().
     await vi.waitFor(() => expect(document.activeElement).toBe(items()[0]));
     await user.keyboard("{ArrowDown}"); await settle();
     expect(document.activeElement).toBe(items()[2]);

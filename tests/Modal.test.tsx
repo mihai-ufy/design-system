@@ -108,7 +108,7 @@ describe("Modal", () => {
     expect(dlg()).toBeNull();
   });
   it("keeps role=dialog next to an AlertDialog (Modal and Drawer)", async () => {
-    // Kobalte's AlertDialog sets role="alertdialog" on the shared Dialog content; it used to leak into other dialogs.
+    // AlertDialog's role="alertdialog" goes on content built from the same dialog primitive; it must not leak into other dialogs.
     const { user } = mount(() => <>
       <Modal trigger={<button>Modal</button>} title="M" />
       <Drawer trigger={<button>Drawer</button>} title="D" />

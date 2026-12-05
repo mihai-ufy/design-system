@@ -32,11 +32,11 @@ export interface SelectProps {
 }
 
 /**
- * Styled single-select: a button that opens a listbox of options, with Kobalte Select's behaviour. Focus moves onto
- * the options while open (arrows, Home/End, PageUp/PageDown skip disabled ones; letters jump to a match; Enter or
- * Space picks; Escape, Tab or a press outside close it and focus goes back to the trigger). On the closed trigger, arrows
- * and Enter/Space open it, Left/Right and letters change the value directly. Picking the selected option again clears
- * it. A hidden native `<select>` carries `name` for forms (submission, reset, autofill).
+ * Styled single-select: a button that opens a listbox of options. Focus moves onto the options while open (arrows,
+ * Home/End, PageUp/PageDown skip disabled ones; letters jump to a match; Enter or Space picks; Escape, Tab or a press
+ * outside close it and focus goes back to the trigger). On the closed trigger, arrows and Enter/Space open it,
+ * Left/Right and letters change the value directly. Picking the selected option again clears it. A hidden native
+ * `<select>` carries `name` for forms (submission, reset, autofill).
  */
 export function Select(props: SelectProps) {
   const id = `ds-select-${createUniqueId()}`;

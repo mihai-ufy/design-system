@@ -6,10 +6,9 @@ import { createLayer } from "./layer";
 import { useControllable } from "./useControllable";
 
 /**
- * In-house menu primitive behind Menu, ContextMenu, Menubar, SplitButton and the AI model selectors, in place of
- * Kobalte's DropdownMenu, ContextMenu and Menubar. It keeps their contract: a portaled `role="menu"` labelled by its
- * trigger, `menuitem` / `menuitemcheckbox` / `menuitemradio` items with `data-highlighted` and `data-disabled`, and
- * `aria-expanded` / `data-expanded` on triggers.
+ * In-house menu primitive behind Menu, ContextMenu, Menubar, SplitButton and the AI model selectors: a portaled
+ * `role="menu"` labelled by its trigger, `menuitem` / `menuitemcheckbox` / `menuitemradio` items with `data-highlighted`
+ * and `data-disabled`, and `aria-expanded` / `data-expanded` on triggers.
  *
  * Keyboard: Enter, Space and ArrowDown on a trigger open with the first item focused, ArrowUp with the last; in the menu
  * the arrows move (wrapping, skipping disabled items), Home/End jump, typing a letter jumps to the next item starting

@@ -7,6 +7,7 @@ const itemProps: PropRow[] = [
   ["variant", '"default" | "outline" | "muted"', '"default"', "Visual style: transparent, bordered, or filled."],
   ["size", '"default" | "sm"', '"default"', "Padding and gap density."],
   ["href", "string", "-", "Renders the item as an <a> link. Also accepts target and rel."],
+  ["target / rel", "string", "-", "Native link attributes, used when href is set; target=\"_blank\" defaults rel to noopener noreferrer."],
   ["as", '"div" | "li" | "button" | "section"', '"div"', "Element to render when no href is set. Use button for clickable rows."],
   ["type", '"button" | "submit" | "reset"', '"button"', "Button type when rendered as a button."],
   ["disabled", "boolean", "false", "Dims the item and removes interaction; a disabled link renders as a non-link."],

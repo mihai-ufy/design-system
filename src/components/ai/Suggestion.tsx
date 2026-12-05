@@ -2,9 +2,8 @@ import { For, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "../Button";
 import { callHandler } from "../callHandler";
-import { rovingIndex } from "../roving";
+import { isRtl, rovingIndex } from "../roving";
 import "./Suggestion.css";
-import { isRtl } from "../overlayDir";
 
 export interface SuggestionsProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Accessible name for the group. */

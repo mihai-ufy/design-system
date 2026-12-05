@@ -5,7 +5,7 @@ import { chevronRight, file, folder, folderOpen } from "../../icons/glyphs";
 import { Badge } from "../Badge";
 import { useControllable } from "../useControllable";
 import "./FileTree.css";
-import { isRtl } from "../overlayDir";
+import { isRtl } from "../roving";
 
 export type FileChangeStatus = "added" | "modified" | "deleted";
 
