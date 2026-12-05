@@ -193,4 +193,9 @@ describe("CommandMenu", () => {
     expect(input().value).toBe("");
     expect(items().length).toBe(4);
   });
+  it("names its search field (a placeholder is not a name)", async () => {
+    const { settle } = mount(() => <CommandMenu items={[]} defaultOpen />);
+    await settle();
+    expect(document.querySelector(".ds-cmd__input")!.getAttribute("aria-label")).toBe("Search commands");
+  });
 });

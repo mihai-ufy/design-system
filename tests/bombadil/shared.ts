@@ -468,9 +468,19 @@ export function focusNotObscured() {
 
 /** The page never scrolls sideways (a demo, or something it opens, sticking out of the layout), within a second. */
 export function noSidewaysScroll() {
+  // How far the page sticks out, and the element sticking out furthest (outside any box that clips it), for the report.
   const wide = extract((s: State) => {
-    const e = s.document.documentElement;
-    return e.scrollWidth - e.clientWidth;
+    const d = s.document, e = d.documentElement, W = e.clientWidth, by = e.scrollWidth - W;
+    if (by <= 0) return "";
+    let worst = "", right = W;
+    for (const el of d.body.querySelectorAll("*")) {
+      const r = el.getBoundingClientRect();
+      if (r.right <= right + 0.5 || !r.width) continue;
+      let clipped = false;
+      for (let p = el.parentElement; p && p !== d.body; p = p.parentElement) if (/hidden|auto|scroll|clip/.test(getComputedStyle(p).overflowX)) { clipped = true; break; }
+      if (!clipped) { right = r.right; worst = `${el.tagName.toLowerCase()}.${String(el.getAttribute("class") ?? "").split(" ")[0]} reaches ${Math.round(r.right)}px`; }
+    }
+    return `page is ${by}px wider than the ${W}px window: ${worst || "?"}`;
   });
-  return always(eventually(() => wide.current <= 0).within(1, "seconds"));
+  return always(eventually(() => wide.current === "").within(1, "seconds"));
 }
