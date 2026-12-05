@@ -3,7 +3,7 @@
 .ds-cmd { display: flex; flex-direction: column; width: 100%; max-width: 560px; max-height: 70vh; background: var(--ds-surface); color: var(--ds-text);
   border-radius: var(--ds-radius-lg); box-shadow: var(--ds-material-modal); font-family: var(--ds-font); overflow: hidden;
   animation: ds-modal-in var(--ds-duration-base) var(--ds-ease-enter); }
-.ds-cmd[data-closed] { animation: ds-modal-in var(--ds-duration-fast) var(--ds-ease-exit) reverse; }
+.ds-cmd[data-closed] { animation: ds-modal-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
 .ds-cmd__input { flex: none; box-sizing: border-box; height: 48px; min-height: 48px; margin: 0; padding: 0 var(--ds-space-4); border: 0; border-bottom: 1px solid var(--ds-border); background: transparent;
   color: inherit; font: inherit; font-size: max(var(--ds-text-md), var(--ds-text-control-min)); outline: none; }
 .ds-cmd__input:focus-visible { box-shadow: inset 0 -2px 0 var(--ds-focus); }

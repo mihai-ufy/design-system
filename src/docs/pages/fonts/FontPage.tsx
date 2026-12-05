@@ -89,8 +89,8 @@ export function FontPage(props: { id: FontId }) {
 
         <Section title={`About ${active().name}`} id="about">
         <div class="fp__stats">
-          <For each={stats(active())}>{([label, value]) => (
-            <div class="fp__stat"><strong style={{ "font-family": family() }}>{value}</strong><span>{label}</span></div>
+          <For each={stats(active())} keyed={(s) => s[0]}>{(s) => (
+            <div class="fp__stat"><strong style={{ "font-family": family() }}>{s()[1]}</strong><span>{s()[0]}</span></div>
           )}</For>
         </div>
         </Section>

@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, For, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, For, Show, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
 import { terminal } from "../../icons/glyphs";
@@ -71,7 +71,7 @@ export function Terminal(props: TerminalProps) {
   createEffect(
     () => props.output,
     () => {
-      if (stick() && scroller) toEnd();
+      if (untrack(stick) && scroller) toEnd();
     },
   );
 

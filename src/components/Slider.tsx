@@ -1,6 +1,6 @@
 import "./field-base.css";
 import "./Slider.css";
-import { createUniqueId, omit, Show } from "solid-js";
+import { createUniqueId, omit, Show, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 
@@ -25,7 +25,7 @@ export function Slider(props: SliderProps) {
   const id = () => props.id ?? generated;
   const min = () => props.min ?? 0;
   const max = () => props.max ?? 100;
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? min(), (v) => props.onChange?.(v));
+  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? untrack(min), (v) => props.onChange?.(v));
   const text = () => props.format?.(value()) ?? String(value());
   const pct = () => (max() > min() ? `${((value() - min()) / (max() - min())) * 100}%` : "0%");
   return (

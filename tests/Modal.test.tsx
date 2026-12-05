@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { mount, settle } from "./helpers";
 import { Modal } from "../src/components/Modal";
 import { Drawer } from "../src/components/Drawer";
@@ -173,6 +173,17 @@ describe("Modal", () => {
     expect(dlg()).not.toBeNull();
     await user.keyboard("{Escape}"); await settle();
     await vi.waitFor(() => expect(document.activeElement).toBe(open));
+  });
+  it("a press on the overlay gives focus back to the trigger, even after the press's mousedown blurred it", async () => {
+    const { container } = mount(() => <Modal trigger={<Button>Open</Button>} title="T" />);
+    const open = container.querySelector("button")!;
+    open.click(); await settle();
+    document.querySelector(".ds-modal__overlay")!.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    flush(); await Promise.resolve(); // within the press: closed, focus back on the trigger
+    expect(document.activeElement).toBe(open);
+    open.blur(); // what the press's mousedown on the (non-focusable) overlay then does in a browser
+    await settle();
+    expect(document.activeElement).toBe(open);
   });
   it("a control anywhere in the trigger keeps the wrapper presentational", () => {
     const { container } = mount(() => <Modal trigger={<>Rename <span><button>Open</button></span></>} title="T" />);

@@ -1,3 +1,4 @@
+import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "../../../components/InputGroup";
@@ -17,6 +18,7 @@ const partProps: PropRow[] = [
 ];
 
 export default function InputGroupPage() {
+  const [text, setText] = createSignal("");
   return (
     <PageShell title="Input group" section="Components" description="Combines an input or textarea with text, icons and buttons in one bordered field with a shared focus ring.">
       <Example align="stretch" code={`<InputGroup aria-label="Website">
@@ -53,13 +55,15 @@ export default function InputGroupPage() {
       </Section>
 
       <Section title="Textarea" description="Works with a textarea, for example to show a character count.">
-        <Example align="stretch" code={`<InputGroup aria-label="Message">
-  <InputGroupTextarea placeholder="Write a message" aria-label="Message" />
-  <InputGroupAddon align="end"><InputGroupText>0 / 280</InputGroupText></InputGroupAddon>
+        <Example align="stretch" code={`const [text, setText] = createSignal("");
+
+<InputGroup aria-label="Message">
+  <InputGroupTextarea placeholder="Write a message" aria-label="Message" maxlength={280} onInput={(e) => setText(e.currentTarget.value)} />
+  <InputGroupAddon align="end"><InputGroupText>{text().length} / 280</InputGroupText></InputGroupAddon>
 </InputGroup>`}>
           <InputGroup aria-label="Message">
-            <InputGroupTextarea placeholder="Write a message" aria-label="Message" />
-            <InputGroupAddon align="end"><InputGroupText>0 / 280</InputGroupText></InputGroupAddon>
+            <InputGroupTextarea placeholder="Write a message" aria-label="Message" maxlength={280} onInput={(e) => setText(e.currentTarget.value)} />
+            <InputGroupAddon align="end"><InputGroupText>{text().length} / 280</InputGroupText></InputGroupAddon>
           </InputGroup>
         </Example>
       </Section>

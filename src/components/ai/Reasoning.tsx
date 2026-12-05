@@ -1,5 +1,5 @@
 import { Disclosure } from "../disclosure";
-import { createEffect, createSignal, onCleanup, Show } from "solid-js";
+import { createEffect, createSignal, onCleanup, Show, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
 import { brain, chevronDown } from "../../icons/glyphs";
@@ -29,7 +29,7 @@ const AUTO_CLOSE_MS = 1000;
 /** Collapsible panel that shows a model's thinking; opens while streaming and folds away when done. */
 export function Reasoning(props: ReasoningProps) {
   const [measured, setMeasured] = createSignal<number | undefined>();
-  const [open, set] = useControllable(() => props.open, props.defaultOpen ?? !!props.streaming, (v) => props.onOpenChange?.(v));
+  const [open, set] = useControllable(() => props.open, untrack(() => props.defaultOpen ?? !!props.streaming), (v) => props.onOpenChange?.(v));
   let start = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   onCleanup(() => clearTimeout(timer));
@@ -41,7 +41,7 @@ export function Reasoning(props: ReasoningProps) {
       if (streaming) {
         start = Date.now();
         setMeasured(undefined);
-        if (!open()) set(true);
+        if (!untrack(open)) set(true);
       } else if (prev) {
         setMeasured(Math.max(1, Math.round((Date.now() - start) / 1000)));
         if (props.autoClose !== false) timer = setTimeout(() => set(false), AUTO_CLOSE_MS);

@@ -1,4 +1,4 @@
-import { createContext, createEffect, createMemo, createSignal, createUniqueId, omit, Show, useContext } from "solid-js";
+import { createContext, createEffect, createMemo, createSignal, createUniqueId, omit, Show, untrack, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { callHandler } from "./callHandler";
 import { useControllable } from "./useControllable";
@@ -114,7 +114,7 @@ export function DisclosureContent(props: DisclosureContentProps) {
   const rest = omit(props, "ref", "children");
   // `exited` turns true once a closing animation has finished (or when there is none); until then a closed panel
   // stays mounted so the animation can play.
-  const [exited, setExited] = createSignal(!ctx.open());
+  const [exited, setExited] = createSignal(!untrack(ctx.open));
   const present = () => ctx.open() || !exited();
   let el: HTMLDivElement | undefined;
   let mounted = false;
