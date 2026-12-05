@@ -70,10 +70,12 @@ export interface LayerOptions {
   /** Dismiss when focus moves outside (non-modal layers). Default false. */
   outsideFocus?: boolean;
   /**
-   * A modal layer (a dialog with an overlay): a press outside the content (on the overlay) does not move focus out of
-   * the content, and hover overlays under it close (`coveredByModal`).
+   * A modal layer (a dialog with an overlay): a press on its backdrop (see `backdrop`) does not move focus out of the
+   * content, and hover overlays under it close (`coveredByModal`).
    */
   modal?: boolean;
+  /** The overlay, when it is portaled as its own child of `<body>` (before the content's): pressing it is the backdrop too. */
+  backdrop?: () => Element | undefined;
 }
 
 /**
@@ -104,12 +106,12 @@ export function createLayer(content: HTMLElement, o: LayerOptions): () => void {
   const onFocus = (e: FocusEvent) => {
     if (o.outsideFocus && top() && outside(e.target)) o.onDismiss(e);
   };
-  // A press on the backdrop (the overlay, beside the panel) leaves focus in the content: anything outside it but not in a
-  // later layer or a top layer (a toast).
+  // A press on the backdrop (in the content's portal beside the panel, or on the overlay) leaves focus in the content.
+  // Not on the page: a modal layer without an overlay (DatePicker's calendar) lets a press on another field focus it.
   const onMouseDown = (e: MouseEvent) => {
     const t = e.target;
-    if (!o.modal || !top() || !(t instanceof Node) || content.contains(t) || (t instanceof Element ? t : t.parentElement)?.closest(TOP)) return;
-    if (!(portalOf(content).compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) e.preventDefault();
+    if (!o.modal || !top() || !(t instanceof Node) || content.contains(t)) return;
+    if (portalOf(content).contains(t) || o.backdrop?.()?.contains(t)) e.preventDefault();
   };
   window.addEventListener("keydown", onKey);
   document.addEventListener("pointerdown", onPress, true);

@@ -29,6 +29,7 @@ export function createDialog(o: DialogOptions) {
   const [trigger, setTrigger] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   /** Overlay and content: the portal stays until both have animated out. */
   const animated = new Set<HTMLElement>();
+  let overlayEl: HTMLElement | undefined;
   const [exited, setExited] = createSignal(!untrack(open));
   createEffect(open, (isOpen) => {
     if (isOpen) { setExited(false); return; }
@@ -66,6 +67,9 @@ export function createDialog(o: DialogOptions) {
     }),
     /** Registers an element that animates out before the portal goes away. */
     animate(el: HTMLElement) { animated.add(el); },
+    /** The overlay (DialogOverlay registers it): a press on it keeps focus in the content. */
+    overlay: () => overlayEl,
+    setOverlay(el: HTMLElement) { overlayEl = el; },
   };
 }
 
@@ -103,7 +107,7 @@ export function DialogPortal(props: { dialog: DialogState; nested?: boolean; chi
 }
 
 export function DialogOverlay(props: { dialog: DialogState; class?: string }) {
-  return <div ref={(el) => props.dialog.animate(el)} class={props.class} {...props.dialog.dataset()} />;
+  return <div ref={(el) => { props.dialog.animate(el); props.dialog.setOverlay(el); }} class={props.class} {...props.dialog.dataset()} />;
 }
 
 export interface DialogContentProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -139,6 +143,7 @@ export function DialogContent(props: DialogContentProps) {
       outsidePress: untrack(() => props.closeOnOutsidePress) !== false,
       outsideFocus: !isModal,
       modal: isModal,
+      backdrop: d.overlay,
     });
     const unhide = isModal ? hideOutside(el) : undefined;
     const unlock = untrack(() => props.lockScroll ?? isModal) ? lockScroll() : undefined;

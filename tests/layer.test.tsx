@@ -3,6 +3,7 @@ import { createSignal } from "solid-js";
 import { mount, painted, settle, useStyles } from "./helpers";
 import { AlertDialog } from "../src/components/AlertDialog";
 import { Button } from "../src/components/Button";
+import { DatePicker } from "../src/components/DatePicker";
 import { Modal } from "../src/components/Modal";
 import { Select } from "../src/components/Select";
 import { Tooltip } from "../src/components/Tooltip";
@@ -51,6 +52,16 @@ describe("layers", () => {
     expect(press(document.querySelector(".ds-alert-dialog__overlay")!)).toBe(true);
     expect(press(document.querySelector(".ds-alert-dialog__positioner")!)).toBe(true);
     expect(press(document.querySelector('[role="alertdialog"] button')!)).toBe(false);
+  });
+
+  it("with a DatePicker's calendar open (a modal layer without an overlay), a click on another field focuses it", async () => {
+    const { user } = mount(() => <><input aria-label="Name" /><DatePicker /></>);
+    await user.click(document.querySelector(".ds-datepicker__trigger")!); await settle(); await painted();
+    expect(document.querySelector(".ds-calendar")).not.toBeNull();
+    const input = document.querySelector("input")!;
+    await user.click(input); await settle(); await painted();
+    expect(document.querySelector(".ds-calendar")).toBeNull();
+    expect(document.activeElement).toBe(input);
   });
 
   it("a click on the bubble of a Tooltip around a dialog's trigger does not open (or close) the dialog", async () => {
