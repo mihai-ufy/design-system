@@ -6304,42 +6304,85 @@
       "name": "Task",
       "status": "available",
       "category": "ai",
-      "description": "Collapsible group of steps an agent takes. Compose with TaskTrigger and TaskContent.",
+      "description": "Collapsible group of steps an agent takes: a trigger with a status icon, title and meta text, and a list of steps that can reference files. Compose with TaskTrigger, TaskContent, TaskItem and TaskItemFile.",
       "useWhen": [
-        "building task UI in an AI or chat interface"
+        "showing the steps of one piece of agent work as it runs (search, read, patch, test)",
+        "a step needs to name a file inline"
+      ],
+      "avoidWhen": [
+        "the agent's whole plan with progress and checkable steps (use Plan)",
+        "the model's reasoning trail (use ChainOfThought or Reasoning)",
+        "one tool call with its input and output (use Tool)",
+        "long command output (use Terminal)"
       ],
       "keywords": [
         "ai",
-        "task"
+        "task",
+        "steps",
+        "progress",
+        "agent",
+        "timeline"
       ],
-      "related": [],
+      "related": [
+        "Plan",
+        "ChainOfThought",
+        "Tool",
+        "Terminal",
+        "Queue"
+      ],
       "props": [
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "children."
+          "description": "A TaskTrigger and a TaskContent."
         },
         {
           "name": "open",
           "type": "boolean",
-          "description": "open."
+          "description": "Controlled expanded state."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "description": "default Open."
+          "description": "Initial expanded state when uncontrolled. Default true."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "description": "on Open Change."
+          "description": "Called when the user toggles the task."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "class."
+          "description": "Extra class names on the root."
+        },
+        {
+          "name": "TaskTrigger.title",
+          "type": "JSX.Element",
+          "description": "Heading of the task."
+        },
+        {
+          "name": "TaskTrigger.status",
+          "type": "TaskStatus",
+          "description": "\"pending\" | \"running\" | \"done\" | \"error\". Leading icon, labelled for screen readers; running spins. Default \"pending\"."
+        },
+        {
+          "name": "TaskTrigger.meta",
+          "type": "JSX.Element",
+          "description": "Secondary text at the end, e.g. \"2/5\"."
+        },
+        {
+          "name": "TaskItem.status",
+          "type": "TaskStatus",
+          "description": "Default \"done\". Colors the step and adds hidden status text; running sets aria-current=\"step\". Other li attributes pass through."
+        },
+        {
+          "name": "TaskItemFile.children",
+          "type": "JSX.Element",
+          "description": "File path shown as an inline mono chip inside a TaskItem."
         }
       ],
+      "example": "<Task>\n  <TaskTrigger title=\"Fix token refresh bug\" status=\"running\" meta=\"2/3\" />\n  <TaskContent>\n    <TaskItem status=\"done\">Reading <TaskItemFile>auth/session.ts</TaskItemFile></TaskItem>\n    <TaskItem status=\"running\">Patching refresh logic</TaskItem>\n    <TaskItem status=\"pending\">Running the test suite</TaskItem>\n  </TaskContent>\n</Task>",
       "import": "Task",
       "exports": [
         "Task",

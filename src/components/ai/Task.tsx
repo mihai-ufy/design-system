@@ -32,24 +32,30 @@ export function Task(props: TaskProps) {
 }
 
 export interface TaskTriggerProps {
+  /** Heading of the task. */
   title: JSX.Element;
+  /** Leading icon, labelled for screen readers; "running" spins. Default "pending". */
   status?: TaskStatus;
   /** Secondary text, e.g. "3/5 steps". */
   meta?: JSX.Element;
 }
 
+/** What each status is called, for the trigger's icon and each step's hidden status text. */
+const STATUS_LABEL: Record<TaskStatus, string> = { pending: "Pending", running: "In progress", done: "Completed", error: "Failed" };
+
 function StatusIcon(props: { status: TaskStatus }) {
+  const label = () => STATUS_LABEL[props.status];
   return (
     <span class={["ds-task__status", `ds-task__status--${props.status}`]} data-status={props.status}>
-      <Show when={props.status === "running"}><Spinner size="sm" color="current" label="In progress" /></Show>
+      <Show when={props.status === "running"}><Spinner size="sm" color="current" label={label()} /></Show>
       <Show when={props.status === "done"}>
-        <Icon name="check" fallback={check} size="sm" label="Completed" />
+        <Icon name="check" fallback={check} size="sm" label={label()} />
       </Show>
       <Show when={props.status === "error"}>
-        <Icon name="x" fallback={x} size="sm" label="Failed" />
+        <Icon name="x" fallback={x} size="sm" label={label()} />
       </Show>
       <Show when={props.status === "pending"}>
-        <Icon name="circle" fallback={circle} size="sm" label="Pending" class="ds-task__pending" />
+        <Icon name="circle" fallback={circle} size="sm" label={label()} class="ds-task__pending" />
       </Show>
     </span>
   );
@@ -75,15 +81,18 @@ export function TaskContent(props: { children?: JSX.Element }) {
 }
 
 export interface TaskItemProps extends JSX.HTMLAttributes<HTMLLIElement> {
+  /** Default "done"; "running" marks the step aria-current="step". */
   status?: TaskStatus;
 }
 
+/** One step. Its status is drawn with color and the timeline, and read out as hidden text ("(Completed)"). */
 export function TaskItem(props: TaskItemProps) {
   const rest = omit(props, "status", "class", "children");
+  const status = () => props.status ?? "done";
   return (
-    <li {...rest} class={["ds-task__item", `ds-task__item--${props.status ?? "done"}`, props.class]}
-      aria-current={props.status === "running" ? "step" : undefined}>
-      {props.children}
+    <li {...rest} class={["ds-task__item", `ds-task__item--${status()}`, props.class]}
+      aria-current={status() === "running" ? "step" : undefined}>
+      {props.children}<span class="ds-task__sr">{` (${STATUS_LABEL[status()]})`}</span>
     </li>
   );
 }
