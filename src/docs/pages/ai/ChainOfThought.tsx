@@ -50,7 +50,7 @@ export default function ChainOfThoughtPage() {
           <ChainOfThoughtStep label="Draft the answer" status={st(3)} />
         </ChainOfThought>
         <div class="cotp__actions">
-          <Button size="sm" onClick={() => setStage((s) => Math.min(4, s + 1))} disabled={stage() >= 4}>Advance step</Button>
+          <Button size="sm" onClick={() => setStage((s) => Math.min(4, s + 1))} aria-disabled={stage() >= 4 ? "true" : undefined}>Advance step</Button>
           <Button size="sm" variant="secondary" onClick={() => setStage(0)}>Reset</Button>
         </div>
       </Example>

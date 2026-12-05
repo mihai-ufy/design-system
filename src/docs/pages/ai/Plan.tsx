@@ -56,7 +56,7 @@ export default function PlanPage() {
             onStepToggle={toggle}
             actions={<>
               <Button size="sm" variant="ghost" onClick={reset}>Reset</Button>
-              <Button size="sm" disabled={approved()} onClick={approve}>{approved() ? "Approved" : "Approve plan"}</Button>
+              <Button size="sm" aria-disabled={approved() ? "true" : undefined} onClick={approve}>{approved() ? "Approved" : "Approve plan"}</Button>
             </>}
           />
         </div>

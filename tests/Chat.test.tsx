@@ -86,4 +86,26 @@ describe("ChatInput", () => {
     await user.type(ta, "{Enter}");
     expect(send).not.toHaveBeenCalled();
   });
+  // Found with Bombadil (tests/bombadil/ai/chat.spec.ts): narrowing the window rewrapped the draft but the field kept its
+  // height, hiding the last lines.
+  it("ChatInput fits its text again when its width changes", async () => {
+    const observers: ResizeObserverCallback[] = [];
+    vi.stubGlobal("ResizeObserver", class { constructor(cb: ResizeObserverCallback) { observers.push(cb); } observe() {} disconnect() {} });
+    try {
+      const { container, user, settle } = mount(() => <ChatInput onSend={() => {}} />);
+      const t = container.querySelector("textarea")!;
+      let width = 600;
+      Object.defineProperty(t, "clientWidth", { configurable: true, get: () => width });
+      Object.defineProperty(t, "scrollHeight", { configurable: true, get: () => (width < 400 ? 120 : 60) });
+      await user.type(t, "a long message");
+      await settle();
+      expect(t.style.height).toBe("60px");
+      width = 390;
+      for (const cb of observers) cb([], {} as ResizeObserver);
+      await new Promise((r) => requestAnimationFrame(r));
+      expect(t.style.height).toBe("120px");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

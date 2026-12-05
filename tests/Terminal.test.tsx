@@ -1,3 +1,4 @@
+import { createSignal } from "solid-js";
 import { describe, it, expect, vi } from "vitest";
 import { mount } from "./helpers";
 import { Terminal, parseAnsi } from "../src/components/ai/Terminal";
@@ -30,7 +31,7 @@ describe("Terminal", () => {
     const { container } = mount(() => <Terminal output="" onClear={() => {}} />);
     expect(container.textContent).toContain("No output yet.");
     expect(container.querySelector<HTMLButtonElement>("[aria-label='Copy output']")!.disabled).toBe(true);
-    expect(container.querySelector<HTMLButtonElement>("[aria-label='Clear output']")!.disabled).toBe(true);
+    expect(container.querySelector<HTMLButtonElement>("[aria-label='Clear output']")!.getAttribute("aria-disabled")).toBe("true");
   });
   it("Clear only when onClear given and calls it", async () => {
     const onClear = vi.fn();
@@ -39,6 +40,14 @@ describe("Terminal", () => {
     const b = mount(() => <Terminal output="x" onClear={onClear} />);
     await b.user.click(b.container.querySelector("[aria-label='Clear output']")!);
     expect(onClear).toHaveBeenCalled();
+    // Found by Bombadil (focusNotDropped): Clear disabled itself once the output was empty, dropping focus to <body>.
+    const [out, setOut] = createSignal("x");
+    const c = mount(() => <Terminal output={out()} onClear={() => setOut("")} />);
+    const clear = c.container.querySelector<HTMLButtonElement>("[aria-label='Clear output']")!;
+    await c.user.click(clear);
+    await c.settle();
+    expect(document.activeElement).toBe(clear);
+    expect(clear.getAttribute("aria-disabled")).toBe("true");
   });
   it("copy writes output stripped of ANSI", async () => {
     const { container, user, settle } = mount(() => <Terminal output={"\u001b[31mhi\u001b[0m"} />);

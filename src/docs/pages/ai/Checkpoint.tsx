@@ -66,7 +66,7 @@ export default function CheckpointPage() {
                 <CheckpointTrigger
                   tooltip="Restore checkpoint"
                   aria-label={`Restore checkpoint from ${m.checkpoint}`}
-                  disabled={active() === m.id}
+                  aria-disabled={active() === m.id ? "true" : undefined}
                   onClick={() => restore(m.id)}
                 >
                   {active() === m.id ? "Restored" : "Restore"}

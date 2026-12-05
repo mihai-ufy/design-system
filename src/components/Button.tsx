@@ -1,5 +1,6 @@
 import { omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { callHandler } from "./callHandler";
 import "./Button.css";
 
 export interface ButtonProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "prefix"> {
@@ -7,7 +8,10 @@ export interface ButtonProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonEle
   size?: "sm" | "md" | "lg";
   /** "square" is the default rounded rectangle; "pill" is fully rounded; "circle" is for icon-only buttons. */
   shape?: "square" | "pill" | "circle";
-  /** Shows a spinner, sets aria-busy and blocks interaction. */
+  /**
+   * Shows a spinner, sets aria-busy and blocks interaction. The button stays focusable (`aria-disabled`, not `disabled`),
+   * so pressing a button that then loads does not drop focus to the page.
+   */
   loading?: boolean;
   /** Content rendered before the label (e.g. an icon). */
   prefix?: JSX.Element;
@@ -42,15 +46,23 @@ function ButtonContent(props: ButtonStyle & { loading?: boolean }) {
   </>;
 }
 
+/**
+ * A Button. `disabled` takes it out of the tab order; `aria-disabled="true"` (and `loading`) keep it focusable but inert:
+ * use that for a button that disables itself when pressed (a pager's Next on the last page), so focus is not dropped.
+ */
 export function Button(props: ButtonProps) {
-  const rest = omit(props, ...STYLE_PROPS, "loading", "disabled");
+  const rest = omit(props, ...STYLE_PROPS, "loading", "disabled", "onClick", "aria-disabled");
+  const inert = () => !!props.loading || props["aria-disabled"] === "true";
   return (
     <button
       type="button"
       {...rest}
-      disabled={props.disabled || props.loading}
+      disabled={props.disabled}
+      aria-disabled={inert() && !props.disabled ? "true" : undefined}
       aria-busy={props.loading ? "true" : undefined}
       class={buttonClass(props, props.loading)}
+      // Inert: a click (or the Enter that submits its form) does nothing, as on a disabled button.
+      onClick={(e) => { if (inert()) { e.preventDefault(); e.stopPropagation(); } else callHandler(props.onClick, e); }}
     >
       <ButtonContent {...props} />
     </button>

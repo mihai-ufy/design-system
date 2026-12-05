@@ -89,6 +89,8 @@ describe("Questionnaire", () => {
 describe("Questionnaire locking and actions", () => {
   const one: QuestionnaireItem[] = [{ name: "dir", prompt: "Direction?", choices: [{ value: "a", label: "Alpha" }], input: { label: "Other" } }];
   const controls = (c: HTMLElement) => [...c.querySelectorAll<HTMLInputElement | HTMLButtonElement>("form input, form button")];
+  /** Locked: disabled, or (the loading Submit, which keeps focus) aria-disabled. */
+  const locked = (el: Element) => el.matches(':disabled, [aria-disabled="true"]');
 
   it("disabled locks every control and ignores Enter", async () => {
     const onSubmit = vi.fn();
@@ -107,7 +109,7 @@ describe("Questionnaire locking and actions", () => {
     const onSubmit = vi.fn();
     const { container, settle } = mount(() => <Questionnaire items={one} busy onSubmit={onSubmit} />);
     expect(container.querySelector("form")!.getAttribute("aria-busy")).toBe("true");
-    expect(controls(container).every((el) => el.matches(":disabled"))).toBe(true);
+    expect(controls(container).every(locked)).toBe(true);
     expect(btn(container, "Submit").getAttribute("aria-busy")).toBe("true");
     container.querySelector("form")!.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
     await settle();
@@ -122,14 +124,15 @@ describe("Questionnaire locking and actions", () => {
     await settle();
     expect(onSubmit).toHaveBeenCalledTimes(1);
     expect(container.querySelector("form")!.getAttribute("aria-busy")).toBe("true");
-    expect(controls(container).every((el) => el.matches(":disabled"))).toBe(true);
+    expect(controls(container).every(locked)).toBe(true);
+    expect(document.activeElement).toBe(btn(container, "Submit"));
     container.querySelector("form")!.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
     await settle();
     expect(onSubmit).toHaveBeenCalledTimes(1);
     resolve();
     await settle();
     expect(container.querySelector("form")!.hasAttribute("aria-busy")).toBe(false);
-    expect(btn(container, "Submit").disabled).toBe(false);
+    expect(locked(btn(container, "Submit"))).toBe(false);
   });
 
   it("unlocks when the Promise returned by onSubmit rejects", async () => {
@@ -138,11 +141,11 @@ describe("Questionnaire locking and actions", () => {
     const { container, user, settle } = mount(() => <Questionnaire items={one} onSubmit={() => p} />);
     await user.click(btn(container, "Submit"));
     await settle();
-    expect(btn(container, "Submit").disabled).toBe(true);
+    expect(locked(btn(container, "Submit"))).toBe(true);
     reject(new Error("offline"));
     await expect(p).rejects.toThrow("offline");
     await settle();
-    expect(btn(container, "Submit").disabled).toBe(false);
+    expect(locked(btn(container, "Submit"))).toBe(false);
   });
 
   it("renders extra actions in the action row", async () => {
@@ -195,5 +198,46 @@ describe("Questionnaire locking and actions", () => {
     await settle();
     expect(container.querySelector("form")!.hasAttribute("aria-busy")).toBe(false);
     expect(btn(container, "Submit").disabled).toBe(false);
+  });
+  // Found by Bombadil (tests/bombadil/ai/questionnaire.spec.ts): the control that had focus went away with the step.
+  it("Previous back to the first question moves focus to the question, not <body>", async () => {
+    const { container, user, settle } = mount(() => <Questionnaire items={items} />);
+    await user.click(container.querySelectorAll<HTMLInputElement>("input[type=radio]")[0]);
+    await user.click(btn(container, "Next"));
+    await settle();
+    await user.click(btn(container, "Previous"));
+    await settle();
+    expect(btn(container, "Previous").disabled).toBe(true);
+    expect(document.activeElement).toBe(container.querySelector("fieldset"));
+  });
+  it("Enter in the text field moves focus to the next question when it has no text field", async () => {
+    const { container, user, settle } = mount(() => <Questionnaire items={items} />);
+    await user.type(container.querySelector<HTMLInputElement>(".ds-questionnaire__input")!, "Gamma{Enter}");
+    await settle();
+    expect(container.querySelector("legend")!.textContent).toBe("Tags?");
+    expect(document.activeElement).toBe(container.querySelector("fieldset"));
+  });
+  it("Skip onto a required question moves focus to it; Next keeps focus on Next", async () => {
+    const three: QuestionnaireItem[] = [
+      { name: "a", prompt: "A?", choices: [{ value: "1", label: "One" }] },
+      { name: "b", prompt: "B?", choices: [{ value: "1", label: "One" }] },
+      { name: "c", prompt: "C?", required: true, choices: [{ value: "1", label: "One" }] },
+    ];
+    const { container, user, settle } = mount(() => <Questionnaire items={three} />);
+    await user.click(btn(container, "Next"));
+    await settle();
+    expect(document.activeElement).toBe(btn(container, "Next"));
+    await user.click(btn(container, "Skip"));
+    await settle();
+    expect(container.querySelector("legend")!.textContent).toBe("C?");
+    expect(document.activeElement).toBe(container.querySelector("fieldset"));
+  });
+  it("Enter in the text field of the last question, while the send is pending, leaves focus on the loading Submit", async () => {
+    const one: QuestionnaireItem[] = [{ name: "why", prompt: "Why?", input: { label: "Reason" } }];
+    const { container, user, settle } = mount(() => <Questionnaire items={one} onSubmit={() => new Promise(() => {})} />);
+    await user.type(container.querySelector<HTMLInputElement>(".ds-questionnaire__input")!, "Because{Enter}");
+    await settle();
+    expect(container.querySelector("form")!.getAttribute("aria-busy")).toBe("true");
+    expect(document.activeElement).toBe(btn(container, "Submit"));
   });
 });
