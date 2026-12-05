@@ -6,7 +6,7 @@
 .ds-drawer--right { right: 0; border-radius: var(--ds-radius-lg) 0 0 var(--ds-radius-lg); --ds-drawer-from: translateX(100%); }
 .ds-drawer--bottom { inset-inline: 0; bottom: 0; max-height: 80%; border-radius: var(--ds-radius-lg) var(--ds-radius-lg) 0 0; --ds-drawer-from: translateY(100%); }
 .ds-drawer[data-closed] { animation: ds-drawer-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
-.ds-drawer__header { padding: var(--ds-space-5) var(--ds-space-5) 0; padding-inline-end: var(--ds-space-8); }
+.ds-drawer__header { padding: var(--ds-space-5) var(--ds-space-5) 0; padding-inline-end: var(--ds-space-12); } /* clear of .ds-modal__close */
 .ds-drawer__title { margin: 0; font-size: var(--ds-text-xl); font-weight: var(--ds-weight-semibold); line-height: var(--ds-leading-tight); }
 .ds-drawer__description { margin: var(--ds-space-1) 0 0; color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
 .ds-drawer__body { flex: 1; padding: var(--ds-space-4) var(--ds-space-5); overflow-y: auto; font-size: var(--ds-text-sm); line-height: var(--ds-leading-relaxed); }

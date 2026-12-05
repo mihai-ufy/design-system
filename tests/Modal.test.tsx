@@ -83,6 +83,15 @@ describe("Modal", () => {
     await settle();
     expect(document.querySelector(".ds-modal__close")).toBeNull();
   });
+  it("reserves header room for the close button only when it is shown", async () => {
+    const [show, setShow] = createSignal(true);
+    mount(() => <Modal defaultOpen title="A title long enough to reach the corner" showClose={show()} />);
+    await settle();
+    const header = () => document.querySelector(".ds-modal__header")!;
+    expect(header().classList.contains("ds-modal__header--closable")).toBe(true);
+    setShow(false); await settle();
+    expect(header().classList.contains("ds-modal__header--closable")).toBe(false);
+  });
   it("Escape closes", async () => {
     const { user } = mount(() => <Modal defaultOpen title="x" />);
     await settle();
