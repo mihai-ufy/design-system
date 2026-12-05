@@ -3,6 +3,7 @@ import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Tooltip } from "../../../components/Tooltip";
 import { Button } from "../../../components/Button";
+import { Icon } from "../../../icons";
 
 const props: PropRow[] = [
   ["content", "JSX.Element", "required", "Content shown in the tooltip."],
@@ -12,6 +13,7 @@ const props: PropRow[] = [
   ["closeDelay", "number", "0", "Milliseconds before closing."],
   ["inverted", "boolean", "false", "Surface colours with a border instead of the default contrasting fill."],
   ["disabled", "boolean", "false", "Prevents the tooltip from opening."],
+  ["toggle", "boolean", "false", "A click or tap on the trigger opens it and keeps it open; a second one closes it (a toggletip)."],
   ["open", "boolean", "-", "Open state (controlled)."],
   ["defaultOpen", "boolean", "false", "Initial open state when uncontrolled."],
   ["onOpenChange", "(open: boolean) => void", "-", "Called when the tooltip opens or closes."],
@@ -65,17 +67,29 @@ export default function TooltipPage() {
         </Example>
       </Section>
 
+      <Section title="Toggletip" description="With toggle, a click or tap on the trigger opens the tooltip and keeps it open until Escape, a press outside, scrolling, focus moving on or another tooltip opening; a second one closes it. Use it for an info button whose tooltip is the only place its text lives, so touch screens, which have no hover, can show it too. Description's hint is one.">
+        <Example minHeight={160} code={`<Tooltip toggle content="Billed on the 1st of each month.">
+  <Button variant="ghost" size="sm" shape="circle" aria-label="About billing">
+    <Icon name="circle-help" />
+  </Button>
+</Tooltip>`}>
+          <Tooltip toggle content="Billed on the 1st of each month.">
+            <Button variant="ghost" size="sm" shape="circle" aria-label="About billing"><Icon name="circle-help" /></Button>
+          </Tooltip>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Keep text to a few words that clarify an icon or truncated label.", "Attach it to elements that can receive keyboard focus."]}
-          dont={["Put links, buttons or essential information inside; use a popover or dialog instead.", "Rely on a tooltip on touch devices, where hover is unavailable."]}
+          dont={["Put links, buttons or essential information inside; use a popover or dialog instead.", "Rely on a tooltip on touch devices, where hover is unavailable; a toggletip (toggle) works there."]}
         />
       </Section>
 
       <Section title="Accessibility">
         <ul>
           <li>The trigger references the content through <code>aria-describedby</code> while open.</li>
-          <li>Opens on focus and hover; Escape dismisses it.</li>
+          <li>Opens on focus and hover; Escape dismisses it. With <code>toggle</code>, a click, tap, Enter or Space on the trigger also opens it.</li>
           <li>Animation is disabled with <code>prefers-reduced-motion</code>.</li>
         </ul>
       </Section>
