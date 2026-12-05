@@ -18,7 +18,7 @@
 .ds-model-selector__chevron { color: var(--ds-text-secondary); }
 .ds-model-selector__trigger[data-expanded] .ds-model-selector__chevron { transform: rotate(180deg); }
 .ds-model-selector__content {
-  min-width: 300px; max-height: min(420px, var(--kb-popper-available-height, 420px)); overflow-y: auto; padding: var(--ds-space-1);
+  min-width: 300px; max-height: min(420px, var(--ds-floating-available-height, 420px)); overflow-y: auto; padding: var(--ds-space-1);
   background: var(--ds-material-base); color: var(--ds-text);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-panel); box-shadow: var(--ds-shadow-lg);
   font-family: var(--ds-font); font-size: var(--ds-text-input); z-index: 50; outline: none;

@@ -5,7 +5,7 @@ import { createEffect } from "solid-js";
  * components that mirror an input's state in a signal resync here. The handler runs a task later, once the browser
  * has restored the values.
  */
-export function onFormReset(input: () => HTMLInputElement | undefined, handler: () => void) {
+export function onFormReset(input: () => { form: HTMLFormElement | null } | undefined, handler: () => void) {
   createEffect(() => true, () => {
     const form = input()?.form;
     if (!form) return;

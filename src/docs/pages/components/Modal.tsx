@@ -128,7 +128,7 @@ export default function ModalPage() {
         </ul>
       </Section>
 
-      <Section title="API reference" description="Built on Kobalte Dialog.">
+      <Section title="API reference">
         <PropsTable rows={props} />
       </Section>
     </PageShell>

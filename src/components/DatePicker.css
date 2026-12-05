@@ -19,7 +19,7 @@
 .ds-datepicker__native:disabled { cursor: not-allowed; }
 .ds-datepicker__native:disabled + .ds-datepicker__face { opacity: 0.5; }
 .ds-datepicker__content { position: relative; z-index: 50; padding: var(--ds-space-2); background: var(--ds-surface); color: var(--ds-text);
-  border-radius: var(--ds-radius-lg); box-shadow: var(--ds-material-menu); transform-origin: var(--kb-popover-content-transform-origin);
+  border-radius: var(--ds-radius-lg); box-shadow: var(--ds-material-menu); transform-origin: var(--ds-floating-transform-origin);
   animation: ds-datepicker-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
 .ds-datepicker__content[data-expanded] { animation: ds-datepicker-in var(--ds-duration-fast) var(--ds-ease-enter); }
 .ds-datepicker__clear { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: var(--ds-radius-md);

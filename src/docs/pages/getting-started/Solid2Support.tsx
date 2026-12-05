@@ -38,13 +38,10 @@ export function Button(props: ButtonProps) {
       </Section>
 
       <Section
-        title="Kobalte compatibility"
-        description={<><code>@kobalte/core 2.0.0</code> declares Solid 2 peers and is our headless layer.</>}
+        title="Third-party libraries"
+        description={<>The components need no headless-UI library; only <code>@floating-ui/dom</code>, which has no framework dependency.</>}
       >
-        <p>
-          Switch, Checkbox, Tabs, Tooltip, Popover, Menu, Modal, Drawer, Toast and other overlay and menu components wrap
-          Kobalte primitives and run on our Solid 2 setup.
-        </p>
+        <p>If you add a headless library of your own, check that it supports Solid 2:</p>
         <DocTable
           columns={["Library", "Status"]}
           rows={[

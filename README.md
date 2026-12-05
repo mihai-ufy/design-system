@@ -1,18 +1,17 @@
 # @neaguio/design-system
 
-A SolidJS 2.0 design system: CSS-variable design tokens (light and dark), over 100 accessible components (forms, overlays, navigation, data display, charts and AI chat building blocks; overlays, menus and selects are built on [Kobalte](https://kobalte.dev)) and five swappable icon sets.
+A SolidJS 2.0 design system: CSS-variable design tokens (light and dark), over 100 accessible components (forms, overlays, navigation, data display, charts and AI chat building blocks) and five swappable icon sets.
 
 **Docs and live examples:** https://design-system.sentimentbox.workers.dev/
 
 ## Install
 
 ```bash
-npm install @neaguio/design-system solid-js @solidjs/web @kobalte/core
+npm install @neaguio/design-system solid-js @solidjs/web
 ```
 
 `solid-js` and `@solidjs/web` (Solid **2.0**) are peer dependencies; Solid 1.x is not supported.
 
-`@kobalte/core` (2.x) is an optional peer dependency. It is needed by the root entry (bundlers resolve every module it re-exports, even unused ones) and by the overlays, menus and selects: the per-component entry points `alert-dialog`, `command-menu`, `context-menu`, `date-picker`, `drawer`, `menu`, `menubar`, `modal`, `popover`, `select`, `split-button` and `toast`, and `ai-context` and `model-selector`, which use them. Tooltip, ContextCard and InlineCitationCard do not need it. If you import only other components, from their [per-component entry points](#entry-points) (`@neaguio/design-system/button`, …), you can leave it out.
 
 The library is built and tested with Vite 8 and `vite-plugin-solid`; if you use TypeScript, 5.7 or newer is required:
 

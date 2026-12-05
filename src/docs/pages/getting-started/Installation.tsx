@@ -17,7 +17,7 @@ export default function InstallationPage() {
       </Section>
 
       <Section title="Install" description="The package plus its peer dependencies, then build tooling.">
-        <Code lang="bash" code={`npm install @neaguio/design-system solid-js @solidjs/web @kobalte/core
+        <Code lang="bash" code={`npm install @neaguio/design-system solid-js @solidjs/web
 npm install -D vite vite-plugin-solid@next typescript`} />
         <DocTable
           columns={["Package", "Version", "Purpose"]}
@@ -25,7 +25,6 @@ npm install -D vite vite-plugin-solid@next typescript`} />
             [<code>@neaguio/design-system</code>, <span dir="ltr">latest</span>, "Tokens, components and icon sets"],
             [<code>solid-js</code>, <span dir="ltr">^2.0.0</span>, "Reactive core (peer dependency)"],
             [<code>@solidjs/web</code>, <span dir="ltr">^2.0.0</span>, "DOM renderer and JSX types (peer dependency)"],
-            [<code>@kobalte/core</code>, <span dir="ltr">^2.0.0</span>, "Overlays, menus and selects (optional peer)"],
             [<code>vite-plugin-solid</code>, <span dir="ltr">^3.0.0-next.27</span>, "JSX compilation for Solid 2.0"],
             [<code>vite</code>, <span dir="ltr">^8.4.0</span>, "Dev server and bundler"],
             [<code>typescript</code>, <span dir="ltr">&gt;=5.7</span>, "Type checking (optional)"],
@@ -60,26 +59,6 @@ import { tabler } from "@neaguio/design-system/icons/tabler";`} />
         <p>
           Every component has a page under Components, and <code>npx ds docs list</code> prints the full list from
           the terminal.
-        </p>
-      </Section>
-
-      <Section
-        title="Without Kobalte"
-        description={<><code>@kobalte/core</code> is an optional peer dependency. Only the overlays, menus and selects use it, so an app that does not use them can leave it out, as long as it imports from per-component entry points rather than the root.</>}
-      >
-        <p>
-          Import each component from its own entry point (the component's file name in kebab-case). The root entry
-          always needs Kobalte: bundlers resolve every module it re-exports, even the ones you do not use.
-        </p>
-        <Code code={`import { Button } from "@neaguio/design-system/button";
-import { Tabs } from "@neaguio/design-system/tabs";`} />
-        <p>
-          These entry points need Kobalte: <code>alert-dialog</code>, <code>command-menu</code>,{" "}
-          <code>context-menu</code>, <code>date-picker</code>, <code>drawer</code>, <code>menu</code>, <code>menubar</code>,{" "}
-          <code>modal</code>, <code>popover</code>, <code>select</code>, <code>split-button</code> and <code>toast</code>,
-          and the components built on them: <code>ai-context</code> and <code>model-selector</code>. Tooltip, ContextCard
-          and InlineCitationCard do not, nor do the components that use them (<code>description</code>,{" "}
-          <code>relative-time-card</code>, <code>message</code>, <code>checkpoint</code>).
         </p>
       </Section>
 

@@ -1,10 +1,9 @@
-import { ContextMenu as KContextMenu } from "@kobalte/core/context-menu";
 import type { JSX } from "@solidjs/web";
+import { onCleanup } from "solid-js";
 import { MenuEntries, type MenuEntry } from "./Menu";
-import { keepMenuAutoFocus, keepMovedFocus } from "./menuFocus";
+import { createMenu, MenuContent } from "./menuBase";
 import "./Menu.css";
 import "./ContextMenu.css";
-import { RtlLocale } from "./rtlLocale";
 import { useOverlayDir } from "./overlayDir";
 
 export interface ContextMenuProps {
@@ -17,19 +16,48 @@ export interface ContextMenuProps {
   triggerClass?: string;
 }
 
-/** Right-click menu built on Kobalte's ContextMenu; shares MenuEntry and styling with Menu. */
+/** Right-click menu on the in-house menu primitive (./menuBase); shares MenuEntry and styling with Menu. */
 export function ContextMenu(props: ContextMenuProps) {
   const dir = useOverlayDir();
+  const m = createMenu({ placement: () => (dir() === "rtl" ? "left-start" : "right-start"), dir, gutter: 0 });
+  /** Opens at a viewport point. */
+  const openAt = (x: number, y: number) => {
+    m.setPoint({ getBoundingClientRect: () => new DOMRect(x, y, 0, 0), contextElement: m.trigger() });
+    m.show("content");
+  };
+  let press: ReturnType<typeof setTimeout> | undefined;
+  const cancelPress = () => { clearTimeout(press); press = undefined; };
+  onCleanup(cancelPress);
   return (
-    <RtlLocale><KContextMenu>
-      <KContextMenu.Trigger class={props.triggerClass ?? "ds-context-menu__trigger"} disabled={props.disabled}>
+    <>
+      <div
+        ref={m.setTrigger}
+        id={m.triggerId}
+        class={props.triggerClass ?? "ds-context-menu__trigger"}
+        data-expanded={m.open() ? "" : undefined}
+        data-disabled={props.disabled ? "" : undefined}
+        onContextMenu={(e) => {
+          if (props.disabled) return;
+          e.preventDefault();
+          cancelPress();
+          openAt(e.clientX, e.clientY);
+        }}
+        // Touch: a long press opens it.
+        onPointerDown={(e) => {
+          if (props.disabled || e.pointerType === "mouse") return;
+          const { clientX, clientY } = e;
+          cancelPress();
+          press = setTimeout(() => openAt(clientX, clientY), 700);
+        }}
+        onPointerMove={cancelPress}
+        onPointerUp={cancelPress}
+        onPointerCancel={cancelPress}
+      >
         {props.children}
-      </KContextMenu.Trigger>
-      <KContextMenu.Portal>
-        <KContextMenu.Content class="ds-menu" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus} onCloseAutoFocus={keepMovedFocus}>
-          <MenuEntries items={props.items} />
-        </KContextMenu.Content>
-      </KContextMenu.Portal>
-    </KContextMenu></RtlLocale>
+      </div>
+      <MenuContent menu={m} class="ds-menu" dir={dir()}>
+        <MenuEntries items={props.items} />
+      </MenuContent>
+    </>
   );
 }

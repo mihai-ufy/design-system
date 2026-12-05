@@ -1,10 +1,9 @@
-import { Dialog } from "@kobalte/core/dialog";
 import type { JSX } from "@solidjs/web";
 import "./Modal.css";
 import "./Drawer.css";
 import { Icon } from "../icons/Icon";
 import { x } from "../icons/glyphs";
-import { RtlLocale } from "./rtlLocale";
+import { createDialog, DialogContent, DialogOverlay, DialogPortal, DialogTrigger } from "./dialog";
 import { resolvePlacement, useOverlayDir } from "./overlayDir";
 
 export interface DrawerProps {
@@ -26,42 +25,36 @@ export interface DrawerProps {
   class?: string;
 }
 
-/** The selector Kobalte's focus trap uses to find the first focus target. */
-const TABBABLE = 'a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), input:not([tabindex="-1"]), textarea:not([tabindex="-1"]), select:not([tabindex="-1"]), details:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])';
-
-/** Edge-anchored panel built on Kobalte's Dialog; shares the overlay with Modal. */
+/** Edge-anchored panel on the in-house dialog primitive (./dialog); shares the overlay with Modal. */
 export function Drawer(props: DrawerProps) {
   const dir = useOverlayDir();
+  const d = createDialog({ open: () => props.open, defaultOpen: props.defaultOpen, onOpenChange: (v) => props.onOpenChange?.(v) });
   const side = () => {
     const s = props.side ?? "end";
     return s === "bottom" ? s : resolvePlacement(s, dir());
   };
-  // Kobalte focuses the first tabbable with a plain focus() while the panel is still translated
-  // off-screen by the slide-in. Mobile Safari then scrolls the page to "reveal" it, so the fixed
-  // panel ends up offset from the viewport by an amount that depends on the page's scroll position.
-  // Move focus to the same element without scrolling.
-  const focusFirst = (e: Event) => {
-    props.onOpenAutoFocus?.(e);
-    if (e.defaultPrevented) return;
-    e.preventDefault();
-    const content = e.currentTarget as HTMLElement;
-    (content.querySelector<HTMLElement>(TABBABLE) ?? content).focus({ preventScroll: true });
-  };
   return (
-    <RtlLocale><Dialog open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
-      {props.trigger && <Dialog.Trigger as="span" class="ds-modal__trigger">{props.trigger}</Dialog.Trigger>}
-      <Dialog.Portal>
-        <Dialog.Overlay class="ds-modal__overlay" />
-        <Dialog.Content role="dialog" class={["ds-drawer", `ds-drawer--${side()}`, props.class]} dir={dir()} onOpenAutoFocus={focusFirst}>
+    <>
+      <DialogTrigger dialog={d} class="ds-modal__trigger">{props.trigger}</DialogTrigger>
+      <DialogPortal dialog={d}>
+        <DialogOverlay dialog={d} class="ds-modal__overlay" />
+        <DialogContent
+          dialog={d}
+          class={["ds-drawer", `ds-drawer--${side()}`, props.class]}
+          dir={dir()}
+          aria-labelledby={d.ids.title}
+          aria-describedby={props.description ? d.ids.description : undefined}
+          onOpenAutoFocus={(e) => props.onOpenAutoFocus?.(e)}
+        >
           <div class="ds-drawer__header">
-            <Dialog.Title class="ds-drawer__title">{props.title}</Dialog.Title>
-            {props.description && <Dialog.Description class="ds-drawer__description">{props.description}</Dialog.Description>}
+            <h2 id={d.ids.title} class="ds-drawer__title">{props.title}</h2>
+            {props.description && <p id={d.ids.description} class="ds-drawer__description">{props.description}</p>}
           </div>
           <div class="ds-drawer__body">{props.children}</div>
           {props.actions && <div class="ds-drawer__actions">{props.actions}</div>}
-          <Dialog.CloseButton class="ds-modal__close" aria-label="Close"><Icon name="x" fallback={x} size="sm" /></Dialog.CloseButton>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog></RtlLocale>
+          <button type="button" class="ds-modal__close" aria-label="Close" onClick={() => d.setOpen(false)}><Icon name="x" fallback={x} size="sm" /></button>
+        </DialogContent>
+      </DialogPortal>
+    </>
   );
 }

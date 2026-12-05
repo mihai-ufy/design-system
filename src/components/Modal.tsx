@@ -1,10 +1,8 @@
-import { Dialog } from "@kobalte/core/dialog";
-import { children } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Modal.css";
 import { Icon } from "../icons/Icon";
 import { x } from "../icons/glyphs";
-import { RtlLocale } from "./rtlLocale";
+import { createDialog, DialogContent, DialogOverlay, DialogPortal, DialogTrigger } from "./dialog";
 import { useOverlayDir } from "./overlayDir";
 
 export interface ModalProps {
@@ -34,41 +32,39 @@ export interface ModalProps {
   class?: string;
 }
 
-const FOCUSABLE = "button, a[href], input, select, textarea, [tabindex]";
-
-/** Styled wrapper around Kobalte's Dialog with title / body / actions parts. */
+/** Dialog with title / body / actions parts, on the in-house dialog primitive (./dialog). */
 export function Modal(props: ModalProps) {
   const dir = useOverlayDir();
-  const trigger = children(() => props.trigger);
-  const interactive = () => trigger.toArray().some((n) => n instanceof Element && (n.matches(FOCUSABLE) || !!n.querySelector(FOCUSABLE)));
-  // Kobalte restores focus to the trigger on close; the presentational wrapper hands it to the control inside.
-  const forwardFocus = (e: FocusEvent) => (e.currentTarget as HTMLElement).querySelector<HTMLElement>(FOCUSABLE)?.focus({ preventScroll: true });
+  const d = createDialog({ open: () => props.open, defaultOpen: props.defaultOpen, onOpenChange: (v) => props.onOpenChange?.(v) });
   const content = () => <>
     {props.children && <div class="ds-modal__body">{props.children}</div>}
     {props.actions && <div class="ds-modal__actions">{props.actions}</div>}
   </>;
   return (
-    <RtlLocale><Dialog open={props.open} defaultOpen={props.defaultOpen} onOpenChange={props.onOpenChange}>
-      {trigger.toArray().length > 0 && (interactive()
-        ? <Dialog.Trigger as="span" class="ds-modal__trigger" tabindex={-1} role="presentation" onFocus={forwardFocus}>{trigger()}</Dialog.Trigger>
-        : <Dialog.Trigger class="ds-modal__trigger">{trigger()}</Dialog.Trigger>)}
-      <Dialog.Portal>
-        <Dialog.Overlay class="ds-modal__overlay" />
+    <>
+      <DialogTrigger dialog={d} class="ds-modal__trigger">{props.trigger}</DialogTrigger>
+      <DialogPortal dialog={d}>
+        <DialogOverlay dialog={d} class="ds-modal__overlay" />
         <div class="ds-modal__positioner" dir={dir()}>
-          <Dialog.Content role="dialog" class={["ds-modal", `ds-modal--${props.size ?? "md"}`, props.class]}>
+          <DialogContent
+            dialog={d}
+            class={["ds-modal", `ds-modal--${props.size ?? "md"}`, props.class]}
+            aria-labelledby={d.ids.title}
+            aria-describedby={props.description ? d.ids.description : undefined}
+          >
             <div class="ds-modal__header">
-              <Dialog.Title class="ds-modal__title">{props.title}</Dialog.Title>
-              {props.description && <Dialog.Description class="ds-modal__description">{props.description}</Dialog.Description>}
+              <h2 id={d.ids.title} class="ds-modal__title">{props.title}</h2>
+              {props.description && <p id={d.ids.description} class="ds-modal__description">{props.description}</p>}
             </div>
             {props.onSubmit
               ? <form class="ds-modal__form" onSubmit={(e) => { e.preventDefault(); props.onSubmit!(e); }}>{content()}</form>
               : content()}
             {props.showClose !== false && (
-              <Dialog.CloseButton class="ds-modal__close" aria-label="Close"><Icon name="x" fallback={x} size="sm" /></Dialog.CloseButton>
+              <button type="button" class="ds-modal__close" aria-label="Close" onClick={() => d.setOpen(false)}><Icon name="x" fallback={x} size="sm" /></button>
             )}
-          </Dialog.Content>
+          </DialogContent>
         </div>
-      </Dialog.Portal>
-    </Dialog></RtlLocale>
+      </DialogPortal>
+    </>
   );
 }

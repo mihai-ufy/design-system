@@ -10,6 +10,6 @@ export default defineConfig({
     include: ["tests/**/*.test.{ts,tsx}"],
     setupFiles: ["tests/setup.ts"],
     css: false,
-    server: { deps: { inline: [/solid-js/, /@solidjs/, /@kobalte/, /solid-prevent-scroll/, /solid-presence/] } },
+    server: { deps: { inline: [/solid-js/, /@solidjs/] } },
   },
 });
