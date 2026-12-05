@@ -1,3 +1,4 @@
+import { createSignal } from "solid-js";
 import { describe, it, expect, vi } from "vitest";
 import { mount } from "./helpers";
 import { Button, ButtonLink } from "../src/components/Button";
@@ -36,7 +37,7 @@ describe("Button", () => {
     await user.click(a); await user.click(b); await user.click(c);
     expect(fn).toHaveBeenCalledTimes(1);
     expect(c.getAttribute("aria-busy")).toBe("true");
-    expect(c.disabled).toBe(true);
+    expect(c.getAttribute("aria-disabled")).toBe("true");
     expect(c.className).toContain("ds-btn--loading");
     expect(c.querySelector(".ds-btn__spinner")!.getAttribute("aria-hidden")).toBe("true");
   });
@@ -113,5 +114,38 @@ describe("ButtonLink", () => {
     const [a, b] = container.querySelectorAll("a");
     expect(a.getAttribute("rel")).toBe("noopener noreferrer");
     expect(b.getAttribute("rel")).toBe("me");
+  });
+  // Found by Bombadil (focusNotDropped in tests/bombadil/shared.ts): `disabled` dropped focus to <body>.
+  it("a button that starts loading when pressed keeps focus, and does not submit its form while loading", async () => {
+    const [loading, setLoading] = createSignal(false);
+    const submit = vi.fn((e: Event) => e.preventDefault());
+    const { container, user, settle } = mount(() => (
+      <form onSubmit={submit}><input aria-label="Name" /><Button type="submit" loading={loading()} onClick={() => setLoading(true)}>Save</Button></form>
+    ));
+    const b = container.querySelector("button")!;
+    await user.click(b);
+    await settle();
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(b.disabled).toBe(false);
+    expect(document.activeElement).toBe(b);
+    await user.click(b);
+    await user.type(container.querySelector("input")!, "x{Enter}");
+    expect(submit).toHaveBeenCalledTimes(1);
+  });
+  it('aria-disabled="true" keeps the button focusable but inert', async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <Button aria-disabled="true" onClick={fn}>Next</Button>);
+    const b = container.querySelector("button")!;
+    await user.click(b);
+    expect(fn).not.toHaveBeenCalled();
+    expect(b.disabled).toBe(false);
+    expect(b.getAttribute("aria-disabled")).toBe("true");
+    expect(document.activeElement).toBe(b);
+  });
+  it("disabled wins over loading", () => {
+    const { container } = mount(() => <Button disabled loading>x</Button>);
+    const b = container.querySelector("button")!;
+    expect(b.disabled).toBe(true);
+    expect(b.hasAttribute("aria-disabled")).toBe(false);
   });
 });

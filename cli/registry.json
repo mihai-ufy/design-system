@@ -176,7 +176,12 @@
         {
           "name": "loading",
           "type": "boolean",
-          "description": "Show spinner and disable."
+          "description": "Show spinner and ignore presses; stays focusable (aria-disabled)."
+        },
+        {
+          "name": "aria-disabled",
+          "type": "\"true\" | \"false\"",
+          "description": "\"true\": looks disabled and ignores presses but stays focusable, for a button that runs out when pressed."
         },
         {
           "name": "prefix",

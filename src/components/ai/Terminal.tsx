@@ -99,7 +99,8 @@ export function Terminal(props: TerminalProps) {
           {copied() ? "Copied" : "Copy"}
         </Button>
         <Show when={props.onClear}>
-          <Button size="sm" variant="ghost" onClick={() => props.onClear?.()} disabled={!props.output} aria-label="Clear output">Clear</Button>
+          {/* aria-disabled, not disabled: Clear empties the output, and a disabled button would drop focus to <body>. */}
+          <Button size="sm" variant="ghost" onClick={() => props.onClear?.()} aria-disabled={props.output ? undefined : "true"} aria-label="Clear output">Clear</Button>
         </Show>
       </div>
       <div

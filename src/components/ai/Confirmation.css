@@ -4,6 +4,8 @@
 .ds-confirmation[data-state="approval-requested"] { border-color: var(--ds-warning, var(--ds-border)); }
 .ds-confirmation__title { font-size: var(--ds-text-sm); font-weight: 600; color: var(--ds-text); }
 .ds-confirmation__body { font-size: var(--ds-text-sm); color: var(--ds-text-muted); line-height: 1.5; }
+/* Focused by script when the state changes under focus; not controls, so no ring. */
+.ds-confirmation:focus, .ds-confirmation__body:focus { outline: none; }
 .ds-confirmation__accepted, .ds-confirmation__rejected { display: flex; align-items: center; gap: var(--ds-space-2); }
 .ds-confirmation__accepted { color: var(--ds-success, var(--ds-text)); }
 .ds-confirmation__rejected { color: var(--ds-danger, var(--ds-text)); }

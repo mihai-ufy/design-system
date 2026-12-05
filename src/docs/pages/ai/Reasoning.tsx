@@ -51,7 +51,7 @@ export default function ReasoningPage() {
         class="rsn__demo"
         code={`<Reasoning streaming={streaming()}>{text()}</Reasoning>`}
       >
-        <div class="rsn__row"><Button size="sm" variant="secondary" onClick={run} disabled={streaming()}>{streaming() ? "Thinking..." : "Run again"}</Button></div>
+        <div class="rsn__row"><Button size="sm" variant="secondary" onClick={run} loading={streaming()}>{streaming() ? "Thinking..." : "Run again"}</Button></div>
         <Reasoning streaming={streaming()} duration={ran() ? undefined : 6}>{text()}</Reasoning>
         <Show when={done()}>
           <p class="rsn__answer">Add <code>"type": "module"</code> to package.json and pin Node 22 in your workflow.</p>

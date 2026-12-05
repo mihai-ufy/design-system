@@ -1,6 +1,7 @@
-import { createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, createUniqueId, flush, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Button } from "../Button";
+import { createLastFocus } from "../lastFocus";
 import "./Questionnaire.css";
 
 export interface QuestionnaireChoice { value: string; label: JSX.Element; disabled?: boolean }
@@ -60,7 +61,25 @@ export function Questionnaire(props: QuestionnaireProps) {
     if (it.multiple) { const all = text ? [...sel, text] : sel; return all.length ? all : undefined; }
     return text || sel[0] || undefined;
   };
-  const go = (n: number) => { setError(undefined); setStep(n); props.onStepChange?.(n); };
+  let fieldset!: HTMLFieldSetElement;
+  let submitButton: HTMLButtonElement | undefined;
+  const focus = createLastFocus();
+  // Locking disables the fieldset, which drops focus from a choice or the text field (Enter there sends the answers):
+  // it moves to Submit, which shows the send is pending and stays focusable.
+  createEffect(locked, (on) => {
+    const a = document.activeElement, last = focus.get();
+    if (on && last && fieldset.contains(last) && (!a || a === document.body || fieldset.contains(a))) submitButton?.focus();
+  }, { defer: true });
+  const go = (n: number) => {
+    const had = fieldset.form?.contains(document.activeElement);
+    setError(undefined); setStep(n); props.onStepChange?.(n);
+    if (!had) return;
+    // The control that had focus may have gone with the step (Previous on the first question, Skip before a required
+    // one, the text field): then focus moves to the new question, not to <body>.
+    flush();
+    const now = document.activeElement as HTMLButtonElement | null;
+    if (!now || now === document.body || !now.isConnected || now.disabled) fieldset.focus();
+  };
   const validate = () => {
     const it = item();
     if (it.required && answerOf(it) === undefined) { setError("Please answer this question to continue."); return false; }
@@ -106,6 +125,8 @@ export function Questionnaire(props: QuestionnaireProps) {
       novalidate
       aria-busy={busy() ? "true" : undefined}
       onSubmit={(e) => { e.preventDefault(); if (!locked()) isLast() ? submit() : next(); }}
+      onFocusIn={focus.onFocusIn}
+      onFocusOut={focus.onFocusOut}
     >
       <Show when={total() > 0}>
         <Show when={total() > 1}>
@@ -124,7 +145,7 @@ export function Questionnaire(props: QuestionnaireProps) {
             </span>
           </div>
         </Show>
-        <fieldset class="ds-questionnaire__item" disabled={locked()} aria-describedby={[item().description && `${uid}-d`, `${uid}-e`].filter(Boolean).join(" ")} aria-required={item().required ? "true" : undefined}>
+        <fieldset ref={fieldset} tabindex={-1} class="ds-questionnaire__item" disabled={locked()} aria-describedby={[item().description && `${uid}-d`, `${uid}-e`].filter(Boolean).join(" ")} aria-required={item().required ? "true" : undefined}>
           <legend class="ds-questionnaire__title">{item().prompt}</legend>
           <Show when={item().description}><p id={`${uid}-d`} class="ds-questionnaire__description">{item().description}</p></Show>
           <div class="ds-questionnaire__choices">
@@ -162,7 +183,7 @@ export function Questionnaire(props: QuestionnaireProps) {
           <span class="ds-questionnaire__spacer" />
           {props.actions}
           <Show when={!item().required}><Button size="sm" variant="ghost" disabled={locked()} onClick={skip}>Skip</Button></Show>
-          <Button size="sm" type="submit" disabled={!!props.disabled} loading={busy()}>{isLast() ? "Submit" : "Next"}</Button>
+          <Button ref={(el: HTMLButtonElement) => { submitButton = el; }} size="sm" type="submit" disabled={!!props.disabled} loading={busy()}>{isLast() ? "Submit" : "Next"}</Button>
         </div>
       </Show>
     </form>
