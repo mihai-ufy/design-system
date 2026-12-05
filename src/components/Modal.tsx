@@ -52,7 +52,7 @@ export function Modal(props: ModalProps) {
             aria-labelledby={d.ids.title}
             aria-describedby={props.description ? d.ids.description : undefined}
           >
-            <div class="ds-modal__header">
+            <div class={["ds-modal__header", props.showClose !== false && "ds-modal__header--closable"]}>
               <h2 id={d.ids.title} class="ds-modal__title">{props.title}</h2>
               {props.description && <p id={d.ids.description} class="ds-modal__description">{props.description}</p>}
             </div>
