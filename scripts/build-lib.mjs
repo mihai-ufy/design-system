@@ -4,7 +4,8 @@
 //   lib/**/*.js     compiled Solid output (the "default" export condition)
 //   lib/**/*.d.ts   type declarations
 //   lib/solid/**    JSX-preserving output (the "solid" condition: Solid-aware bundlers compile it
-//                   themselves, which SSR/hydration needs)
+//                   themselves, which SSR/hydration needs). Plain-TypeScript modules compile the same in both
+//                   trees (scripts/plain-modules.mjs), so lib/solid/ has a one-line `export *` of their lib/ copy
 //   lib/**/*.css    every stylesheet next to the compiled module that imports it; the solid tree's
 //                   `./X.css` imports are rewritten to point at these, so each stylesheet ships once
 //   lib/registry.json  the `ds` CLI's registry (cli/registry.json), minified
@@ -18,6 +19,7 @@ import { cpSync, existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFil
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { componentEntries, entrySource } from "./entries.mjs";
+import { plainModules } from "./plain-modules.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lib = join(root, "lib");
@@ -75,6 +77,35 @@ for (const entry of entries) {
   writeFileSync(join(lib, "entries", `${entry.name}.js`), entrySource(entry));
   writeFileSync(join(lib, "entries", `${entry.name}.d.ts`), entrySource(entry, { declaration: true }));
   writeFileSync(join(lib, "solid", "entries", `${entry.name}.js`), entrySource(entry, { ext: solidExt }));
+}
+
+// Plain modules ship once: their lib/solid/ copy becomes `export * from` the lib/ one. Rollup kept only the exports that
+// other modules use, and both trees import the same names, but check: every name a lib/solid/ module (entry points
+// included) imports from a plain module must be exported by its lib/ copy.
+/** Names a module exports, read from tsc's or Rollup's output. */
+const exportNames = (code) => [
+  ...[...code.matchAll(/^export\s+(?:async\s+)?(?:function\*?|const|let|var|class)\s+([\w$]+)/gm)].map((m) => m[1]),
+  ...[...code.matchAll(/^export\s*\{([^}]*)\}/gm)].flatMap((m) => m[1].split(",").map((s) => s.trim().split(/\s+as\s+/).pop()).filter(Boolean)),
+];
+const plain = new Map(plainModules(root).map((m) => [join(lib, "solid", `${m}.js`), new Set()]));
+for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: root }).map((f) => join(root, f))) {
+  for (const [, clause, spec] of readFileSync(file, "utf8").matchAll(/^\s*(?:import|export)\s*([^"';]*?)\s*from\s*["'](\.{1,2}\/[^"']+)["']/gm)) {
+    const names = plain.get(join(dirname(file), spec));
+    if (!names) continue;
+    const braces = clause.match(/\{([^}]*)\}/)?.[1] ?? "";
+    if (clause.includes("*")) names.add("*");
+    if (/^[\w$]+\s*(,|$)/.test(clause)) names.add("default");
+    for (const item of braces.split(",").map((s) => s.trim()).filter(Boolean)) names.add(item.split(/\s+as\s+/)[0]);
+  }
+}
+for (const [solid, names] of plain) {
+  if (!existsSync(solid)) continue; // not reachable from the build's entries, so not shipped
+  if (names.has("default")) throw new Error(`${relative(root, solid)}: \`export *\` would drop the default export lib/solid/ imports`);
+  const shared = join(lib, relative(join(lib, "solid"), solid));
+  const own = exportNames(readFileSync(solid, "utf8")), available = exportNames(readFileSync(shared, "utf8"));
+  const missing = (names.has("*") ? own : [...names]).filter((n) => !available.includes(n));
+  if (missing.length) throw new Error(`${relative(root, shared)} lacks ${missing.join(", ")}, which lib/solid/ imports`);
+  writeFileSync(solid, `export * from "${relative(dirname(solid), shared).split(sep).join("/")}";\n`);
 }
 
 console.log(`lib/ built (${css.length} stylesheets, ${entries.length} component entry points)`);

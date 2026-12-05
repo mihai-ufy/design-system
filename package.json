@@ -64,7 +64,6 @@
   "files": [
     "lib",
     "cli/ds.mjs",
-    "src/tokens/tokens.css",
     "CHANGELOG.md",
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -92,9 +91,6 @@
   "peerDependencies": {
     "@solidjs/web": "^2.0.0",
     "solid-js": "^2.0.0"
-  },
-  "dependencies": {
-    "@floating-ui/dom": "^1.8.0"
   },
   "devDependencies": {
     "@antithesishq/bombadil": "^0.8.0",

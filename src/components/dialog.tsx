@@ -12,7 +12,7 @@ import { useControllable } from "./useControllable";
  * overlay close it, and on close focus goes back to the trigger (or wherever it was before).
  *
  * Popover and DatePicker (Kobalte's Popover) float the content next to the trigger themselves (./floating, kept out of
- * here so Modal does not bundle Floating UI) and portal it into the trigger's dialog when it has one; with
+ * here so Modal does not bundle the positioning code) and portal it into the trigger's dialog when it has one; with
  * `modal={false}` it leaves the page alone and also closes when focus moves outside.
  */
 export interface DialogOptions {

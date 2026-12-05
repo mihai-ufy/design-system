@@ -1,9 +1,9 @@
-import type { Placement } from "@floating-ui/dom";
 import type { JSX } from "@solidjs/web";
 import "./Popover.css";
 import "./ContextCard.css";
 import { createHoverOverlay } from "./hoverOverlay";
 import { resolvePlacement, useOverlayDir } from "./overlayDir";
+import type { Placement } from "./floating";
 
 export interface ContextCardProps {
   /** Element that reveals the card on hover or focus (rendered as a link-like anchor). */

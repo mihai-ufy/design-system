@@ -1,8 +1,7 @@
-import type { Placement } from "@floating-ui/dom";
 import { createEffect, createSignal, omit, onCleanup, Show } from "solid-js";
 import { Portal, type JSX } from "@solidjs/web";
 import type { Direction } from "./Direction";
-import { createFloating } from "./floating";
+import { createFloating, type Placement } from "./floating";
 import { afterExitAnimation } from "./presence";
 import { useControllable } from "./useControllable";
 
@@ -12,7 +11,7 @@ import { useControllable } from "./useControllable";
  *
  * - trigger and content get `data-expanded` / `data-closed`; the content is portaled and stays mounted until its
  *   closing CSS animation ends;
- * - the content is positioned with Floating UI (flip and shift inside the viewport) and exposes
+ * - the content is positioned by ./floating (flip and shift inside the viewport) and exposes
  *   `--ds-floating-transform-origin`, the side it grows from, for the scale-in keyframes;
  * - the pointer may cross from the trigger to the content (WCAG 1.4.13): a safe area between the two keeps it open;
  * - Escape (marked handled, so an enclosing Modal stays open) and a press outside close it;

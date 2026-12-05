@@ -1,8 +1,7 @@
-import { size, type Placement, type VirtualElement } from "@floating-ui/dom";
 import { createContext, createEffect, createSignal, createUniqueId, omit, onCleanup, Show, useContext } from "solid-js";
 import { Portal, type JSX } from "@solidjs/web";
 import type { Direction } from "./Direction";
-import { createFloating } from "./floating";
+import { createFloating, type Placement, type VirtualElement } from "./floating";
 import { createLayer } from "./layer";
 import { useControllable } from "./useControllable";
 
@@ -151,7 +150,7 @@ function Panel(props: { menu: MenuState; class?: Class; dir?: Direction; childre
     gutter: m.o.gutter ?? 4,
     alignOffset: m.o.alignOffset,
     dir: m.o.dir(),
-    middleware: [size({ padding: 8, apply: ({ availableHeight, elements }) => elements.floating.style.setProperty("--ds-floating-available-height", `${Math.floor(availableHeight)}px`) })],
+    fit: true,
   }));
   createEffect(el, (content) => {
     if (!content) return;

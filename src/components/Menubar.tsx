@@ -1,4 +1,3 @@
-import type { Placement } from "@floating-ui/dom";
 import { createContext, createSignal, createUniqueId, omit, onCleanup, Show, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Menu.css";
@@ -7,6 +6,7 @@ import { Icon } from "../icons/Icon";
 import { check, chevronRight } from "../icons/glyphs";
 import { createMenu, MenuContent, MenuItem, SubMenuTrigger, useMenu, type MenuState } from "./menuBase";
 import { useOverlayDir } from "./overlayDir";
+import type { Placement } from "./floating";
 import { useControllable } from "./useControllable";
 
 export interface MenubarProps {

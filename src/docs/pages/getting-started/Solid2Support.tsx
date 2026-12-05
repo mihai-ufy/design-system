@@ -39,7 +39,7 @@ export function Button(props: ButtonProps) {
 
       <Section
         title="Third-party libraries"
-        description={<>The components need no headless-UI library; only <code>@floating-ui/dom</code>, which has no framework dependency.</>}
+        description={<>The components need no headless-UI or positioning library: the package depends only on <code>solid-js</code> and <code>@solidjs/web</code>.</>}
       >
         <p>If you add a headless library of your own, check that it supports Solid 2:</p>
         <DocTable
