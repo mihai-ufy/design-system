@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, painted, settle, useStyles } from "./helpers";
+import { mount, painted, settle, tap, useStyles } from "./helpers";
 import { Tooltip } from "../src/components/Tooltip";
 import { Modal } from "../src/components/Modal";
 
@@ -121,6 +121,123 @@ describe("Tooltip (in-house hover overlay)", () => {
     expect(tip()).not.toBeNull();
     await user.click(container.querySelector("button")!); await settle();
     expect(tip()).toBeNull();
+  });
+  describe("toggle (a toggletip)", () => {
+    it("a click opens it, the pointer leaving keeps it open, a second click closes it", async () => {
+      await wait(450); // no skip-delay window from earlier tests: the click, not a warm hover, must open it
+      const fn = vi.fn();
+      const { container, user } = mount(() => <Tooltip content="Tip" toggle onOpenChange={fn}><button>B</button></Tooltip>);
+      const b = container.querySelector("button")!;
+      await user.click(b); await settle();
+      expect(tip()!.textContent).toBe("Tip");
+      expect(fn).toHaveBeenLastCalledWith(true);
+      await user.unhover(b); await wait(20); await settle();
+      expect(tip()).not.toBeNull();
+      await user.click(b); await settle();
+      expect(tip()).toBeNull();
+      expect(fn).toHaveBeenLastCalledWith(false);
+      await user.click(b); await settle(); // and opens again
+      expect(tip()).not.toBeNull();
+    });
+    it("a click while hovering has it open keeps it open", async () => {
+      const { container, user } = mount(() => <Tooltip content="Tip" toggle openDelay={0}><button>B</button></Tooltip>);
+      const b = container.querySelector("button")!;
+      await user.hover(b); await settle();
+      expect(tip()).not.toBeNull();
+      await user.click(b); await settle();
+      expect(tip()).not.toBeNull();
+      await user.unhover(b); await settle();
+      expect(tip()).not.toBeNull();
+    });
+    it("a tap opens it (touch has no hover) and a tap outside closes it", async () => {
+      const { container } = mount(() => <><Tooltip content="Tip" toggle><button>B</button></Tooltip><p>outside</p></>);
+      await tap(container.querySelector("button")!);
+      expect(tip()!.textContent).toBe("Tip");
+      // Focus stays on the trigger (iOS): only the press outside can close it.
+      await tap(container.querySelector("p")!, { focus: false });
+      expect(tip()).toBeNull();
+    });
+    it("iOS Safari, where a tap focuses nothing: a tap opens it and a second one closes it", async () => {
+      const { container } = mount(() => <Tooltip content="Tip" toggle><button>B</button></Tooltip>);
+      const b = container.querySelector("button")!;
+      await tap(b, { focus: false });
+      expect(tip()).not.toBeNull();
+      await tap(b, { focus: false });
+      expect(tip()).toBeNull();
+    });
+    it("a tap on the bubble itself (to select its text) keeps it open, though focus leaves the trigger", async () => {
+      const { container } = mount(() => <Tooltip content="Tip" toggle><button>B</button></Tooltip>);
+      await tap(container.querySelector("button")!);
+      await tap(tip()!);
+      expect(document.activeElement).toBe(document.body);
+      expect(tip()).not.toBeNull();
+    });
+    it("scrolling closes it, and so does another tooltip opening", async () => {
+      const { container, user } = mount(() => <>
+        <Tooltip content="One" toggle><button>1</button></Tooltip>
+        <Tooltip content="Two" openDelay={0}><button>2</button></Tooltip>
+      </>);
+      const [a, b] = container.querySelectorAll("button");
+      await tap(a);
+      document.dispatchEvent(new Event("scroll")); await settle();
+      expect(tip()).toBeNull();
+      await tap(a);
+      expect(tip()!.textContent).toBe("One");
+      await user.hover(b); await settle();
+      expect(tip()!.textContent).toBe("Two");
+      await user.unhover(b); await settle();
+      expect(tip()).toBeNull(); // One was unpinned, not just hidden
+    });
+    it("controlled: closed by its parent, it is no longer pinned", async () => {
+      const [o, setO] = createSignal(false);
+      const { container, user } = mount(() => <Tooltip content="Tip" toggle openDelay={0} open={o()} onOpenChange={setO}><button>B</button></Tooltip>);
+      const b = container.querySelector("button")!;
+      await user.click(b); await settle();
+      expect(tip()).not.toBeNull();
+      setO(false); await settle();
+      expect(tip()).toBeNull();
+      await user.click(b); await settle(); // one click opens it again
+      expect(tip()).not.toBeNull();
+      setO(false); await settle();
+      await user.unhover(b); await user.hover(b); await settle(); // a hover opens it...
+      expect(tip()).not.toBeNull();
+      await user.unhover(b); await settle(); // ...and the pointer leaving closes it
+      expect(tip()).toBeNull();
+    });
+    it("without toggle, a tap shows nothing: the click closes what the tap's focus opened", async () => {
+      const { container } = mount(() => <Tooltip content="Tip"><button>B</button></Tooltip>);
+      await tap(container.querySelector("button")!);
+      expect(tip()).toBeNull();
+    });
+    it("Enter on the focused trigger toggles it; Escape and Tab away close it", async () => {
+      const { user } = mount(() => <><Tooltip content="Tip" toggle><button>B</button></Tooltip><button>Next</button></>);
+      await user.tab(); await settle();
+      expect(tip()).not.toBeNull(); // focus shows it, like any tooltip
+      await user.keyboard("{Enter}"); await settle();
+      expect(tip()).not.toBeNull(); // pinned
+      await user.keyboard("{Enter}"); await settle();
+      expect(tip()).toBeNull();
+      await user.keyboard("{Enter}"); await settle();
+      expect(tip()).not.toBeNull();
+      await user.keyboard("{Escape}"); await settle();
+      expect(tip()).toBeNull();
+      await user.keyboard("{Enter}"); await settle();
+      expect(tip()).not.toBeNull();
+      await user.tab(); await settle();
+      expect(tip()).toBeNull();
+    });
+    it("disabled: a click does not open it, and a later hover still closes on leave", async () => {
+      const [disabled, setDisabled] = createSignal(true);
+      const { container, user } = mount(() => <Tooltip content="Tip" toggle disabled={disabled()} openDelay={0}><button>B</button></Tooltip>);
+      const b = container.querySelector("button")!;
+      await user.click(b); await settle();
+      expect(tip()).toBeNull();
+      await user.unhover(b); setDisabled(false); await settle();
+      await user.hover(b); await settle();
+      expect(tip()).not.toBeNull();
+      await user.unhover(b); await settle();
+      expect(tip()).toBeNull(); // the refused click did not pin it
+    });
   });
   it("only one tooltip is open at a time", async () => {
     const { container, user } = mount(() => <>

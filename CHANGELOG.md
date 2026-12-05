@@ -4,8 +4,13 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `Tooltip` `toggle`: a click or tap on the trigger opens the tooltip and keeps it open until Escape, a press outside, scrolling, focus moving on or another tooltip opening; a second one closes it (a toggletip). Use it for an info button whose tooltip holds text found nowhere else, so touch screens, which have no hover, can show it.
+
 ### Fixed
 
+- `Description`'s hint can be read on touch screens. It was a plain tooltip, which a click closes: a tap on the "?" showed nothing, and a mouse click on it hid it. The hint is now a toggletip: hover and focus show it as before, and a click, tap, Enter or Space keeps it open. Its trigger is a `<button>` (it was a focusable `<span role="img">`) drawn with the icon set's `circle-help` icon instead of a "?" character in a CSS circle, with a 24px target around the 16px icon. It is named "More information" plus the title ("More information Build time"), so a page of hints doesn't read as identical buttons. The title text now sits in its own `<span>` inside `.ds-description__title`.
 - `Task` steps tell screen readers their status: each `TaskItem` ends with visually hidden text ("(Completed)", "(In progress)", "(Pending)", "(Failed)"), as `Plan` and `ChainOfThought` steps do. Only color and opacity showed it. Pending steps no longer fade to 60% opacity (2.4:1 contrast); they keep the secondary text color and continue the step line dashed. Failed steps use `--ds-danger-text` (4.8:1) instead of `--ds-danger` (3.8:1).
 - A `Select`'s list or a `Menu` opened inside a `Modal`, `Drawer` or `AlertDialog` appeared behind the dialog's panel, out of sight and out of reach: dialog panels sat at `z-index: 51`, lists, menus and tooltips at 50. Every layer now sits at 50, so the one opened last (portaled last into `<body>`) is on top.
 - A `Drawer`, `Modal` or `AlertDialog` opened from a `Modal` now covers it. The modal under it stayed above the new dialog's overlay, undimmed and clickable, so one press on it closed the new dialog and also pressed whatever was there in the modal (its Save button, say).

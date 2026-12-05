@@ -17,6 +17,12 @@ export interface TooltipProps {
   /** Surface colours (dark on dark, light on light, with a border) instead of the default contrasting fill. */
   inverted?: boolean;
   disabled?: boolean;
+  /**
+   * A click or tap on the trigger opens the tooltip and keeps it open until Escape, a press outside, scrolling, focus
+   * moving on or another tooltip opening; a second one closes it (a toggletip). For an info button whose tooltip holds text found nowhere else:
+   * touch screens, which have no hover, can show it too.
+   */
+  toggle?: boolean;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -32,8 +38,8 @@ function toggleDescribedBy(el: Element, id: string, on: boolean) {
 
 /**
  * Text label shown on hover or keyboard focus of its child, after `openDelay`. Built on the in-house hover overlay
- * (src/components/hoverOverlay.tsx): Escape, a click on the trigger, blur or scrolling close it; the pointer can move
- * onto the tooltip without closing it.
+ * (src/components/hoverOverlay.tsx): Escape, a click on the trigger (with `toggle`, a second one), blur or scrolling
+ * close it; the pointer can move onto the tooltip without closing it.
  */
 export function Tooltip(props: TooltipProps) {
   const dir = useOverlayDir();
@@ -44,6 +50,7 @@ export function Tooltip(props: TooltipProps) {
     defaultOpen: props.defaultOpen,
     onOpenChange: (v) => props.onOpenChange?.(v),
     disabled: () => props.disabled,
+    toggle: () => props.toggle,
     openDelay: () => props.openDelay ?? 300,
     closeDelay: () => props.closeDelay ?? 0,
   });

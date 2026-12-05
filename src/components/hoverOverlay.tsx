@@ -35,6 +35,12 @@ export interface HoverOverlayOptions {
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   disabled?: () => boolean | undefined;
+  /**
+   * Tooltip only (a toggletip): a click or tap on the trigger opens it, or keeps it open if it already is, and a second
+   * one closes it. Opened that way it stays until Escape, a press outside, scrolling, focus moving on or another tooltip
+   * opening, not just until the pointer leaves, and touch screens, which have no hover, can show it too.
+   */
+  toggle?: () => boolean | undefined;
   openDelay: () => number;
   closeDelay: () => number;
 }
@@ -106,10 +112,18 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
    * "enters" the trigger without moving (the overlay of a dialog over it went away).
    */
   let dismissed = false;
+  /** A click on a toggletip's trigger opened it (or kept it open): the pointer leaving does not close it. */
+  let pinned = false;
+  /**
+   * The last press was on the trigger or the content, with no key since. On touch the focus change of a tap comes after
+   * pointerup, so `pointerDown` is already false by then.
+   */
+  let pressedWithin = false;
 
   const cancelOpen = () => { clearTimeout(openTimer); openTimer = undefined; };
   const cancelClose = () => { clearTimeout(closeTimer); closeTimer = undefined; };
   const hide = () => {
+    pinned = false;
     cancelOpen(); cancelClose();
     if (closeOpenTooltip === hide) { closeOpenTooltip = undefined; skipDelayUntil = Date.now() + SKIP_DELAY; }
     if (open()) setOpen(false);
@@ -118,9 +132,10 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
     cancelOpen(); cancelClose();
     const t = trigger();
     // Its open delay ran out after a modal opened over the trigger.
-    if (o.disabled?.() || (t && coveredByModal(t))) return;
+    if (o.disabled?.() || (t && coveredByModal(t))) return false;
     if (tooltip) { if (closeOpenTooltip !== hide) closeOpenTooltip?.(); closeOpenTooltip = hide; }
     if (!open()) setOpen(true);
+    return true;
   };
   const scheduleOpen = (immediate: boolean) => {
     cancelClose();
@@ -131,7 +146,7 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
   };
   /** Pointer and focus are both gone: close, after `closeDelay` unless `immediate`. */
   const release = (immediate = false) => {
-    if (hovering || focused) return;
+    if (hovering || focused || (pinned && open())) return;
     cancelOpen();
     if (!open()) return;
     if (immediate || o.closeDelay() <= 0) hide();
@@ -158,6 +173,7 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
   };
   const onPointerDown = () => {
     pointerDown = true;
+    pressedWithin = true;
     document.addEventListener("pointerup", () => { pointerDown = false; }, { once: true });
   };
   const onFocusIn = (e: FocusEvent) => {
@@ -169,6 +185,8 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
     if (within(e.relatedTarget)) return;
     focused = false;
     dismissed = false;
+    // A press on the bubble itself (to select its text) takes focus from the trigger in Chrome: that keeps it pinned.
+    if (!pressedWithin) pinned = false;
     release(tooltip);
   };
   // Cards are portaled away from their trigger, so the browser's Tab order skips them: bridge it by hand.
@@ -202,7 +220,8 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
 
   // Document listeners while open: leaving the safe area, Escape, a press outside and (tooltips) scrolling.
   createEffect(open, (isOpen) => {
-    if (!isOpen) return;
+    // Closed some other way (a controlled `open` set to false): no longer pinned.
+    if (!isOpen) { pinned = false; return; }
     const mark = layerMark();
     const onMove = (e: PointerEvent) => {
       if (!hovering || e.pointerType === "touch" || within(e.target) || inSafeArea(e)) return;
@@ -210,6 +229,7 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
       release();
     };
     const onKey = (e: KeyboardEvent) => {
+      pressedWithin = false;
       // A list, menu or dialog that opened after this one is on top of it: Escape is theirs.
       if (e.key !== "Escape" || e.defaultPrevented || layerOpenedSince(mark)) return;
       e.preventDefault();
@@ -220,7 +240,7 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
       // Focus was in the closing content: give it back to the trigger, without reopening.
       if (refocus) { focused = true; trigger()?.focus(); }
     };
-    const onPress = (e: PointerEvent) => { if (!within(e.target)) { hovering = false; hide(); } };
+    const onPress = (e: PointerEvent) => { if (!within(e.target)) { pressedWithin = false; hovering = false; hide(); } };
     const onScroll = (e: Event) => { const t = trigger(); if (t && e.target instanceof Node && e.target.contains(t)) hide(); };
     // A modal dialog opened over the trigger (from the keyboard, with the pointer still resting on it): close, or it
     // would sit under the dialog's overlay, hidden from screen readers.
@@ -257,8 +277,13 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
     onFocusIn,
     onFocusOut,
     onKeyDown: onTriggerKeyDown,
-    // A click on a tooltip's trigger acts on it: get out of the way until the pointer comes back.
-    onClick: () => { if (tooltip) { hovering = false; focused = false; hide(); } },
+    // A click on a tooltip's trigger acts on it: get out of the way until the pointer comes back. A toggletip's trigger
+    // is there to show it: the click pins it open, or closes it if a click had pinned it.
+    onClick: () => {
+      if (!tooltip) return;
+      if (o.toggle?.() && !(pinned && open())) { pinned = show(); return; }
+      hovering = false; focused = false; hide();
+    },
   };
 
   function Content(props: HoverOverlayContentProps) {

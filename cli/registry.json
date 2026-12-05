@@ -1477,6 +1477,12 @@
           "description": "Prevents the tooltip from opening."
         },
         {
+          "name": "toggle",
+          "type": "boolean",
+          "default": "false",
+          "description": "A click or tap on the trigger opens the tooltip and keeps it open until Escape, a press outside, scrolling, focus moving on or another tooltip opening; a second one closes it (a toggletip). Use for an info button whose tooltip holds text found nowhere else, so touch screens can show it."
+        },
+        {
           "name": "open",
           "type": "boolean",
           "description": "Controlled open state."
@@ -2007,40 +2013,57 @@
       "name": "Description",
       "status": "available",
       "category": "data-display",
-      "description": "Title with hint and content, for labeled setting blocks.",
+      "description": "Title and content pair for labeled setting or detail blocks, with an optional hint behind a \"?\" button beside the title (a toggletip: hover or focus shows it, a click or tap keeps it open).",
       "keywords": [
         "description",
         "title",
         "hint",
         "setting",
-        "label"
+        "label",
+        "toggletip",
+        "help"
       ],
       "import": "Description",
       "props": [
         {
           "name": "title",
           "type": "JSX.Element",
-          "description": "Title."
+          "description": "Label of the field, above the content.",
+          "required": true
         },
         {
           "name": "hint",
           "type": "JSX.Element",
-          "description": "Secondary hint."
+          "description": "Extra help behind a \"?\" button beside the title, named \"More information <title>\". Hover or focus shows it; a click or tap keeps it open until Escape, a press outside, scrolling, focus moving on or another tooltip opening, so touch screens can read it."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Content."
+          "description": "The description content."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class names on the root. Other div attributes pass through."
         }
       ],
       "useWhen": [
         "settings row with title and hint",
-        "labeled content block"
+        "labeled content block",
+        "a value that needs a short explanation on demand"
       ],
       "related": [
         "Text",
-        "Card"
-      ]
+        "Card",
+        "Tooltip",
+        "Field"
+      ],
+      "avoidWhen": [
+        "labelling a form control (use Field or Label)",
+        "a whole table of name-value pairs (use Table)",
+        "the explanation is essential to use the value (show it as text, not in a hint)"
+      ],
+      "example": "<Description title=\"Region\">Frankfurt (fra1)</Description>\n<Description title=\"Build time\" hint=\"Total time spent building, excluding the queue.\">\n  42 seconds\n</Description>"
     },
     {
       "name": "Drawer",
