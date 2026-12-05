@@ -13,6 +13,7 @@ const props: PropRow[] = [
   ["actions", "JSX.Element", "-", "Extra controls in the action row, before Skip and Submit (e.g. Decline)."],
   ["onStepChange", "(index: number) => void", "-", "Called when the active question changes."],
   ["label", "string", '"Questionnaire"', "Accessible name of the form."],
+  ["class", "string", "-", "Extra class names."],
   ["item.name", "string", "-", "Key in the answers."],
   ["item.prompt / description", "JSX.Element", "-", "Legend and helper text."],
   ["item.required", "boolean", "false", "Blocks Next and Submit while empty and hides Skip."],

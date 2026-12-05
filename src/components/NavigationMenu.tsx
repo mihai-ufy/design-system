@@ -3,8 +3,7 @@ import { For, Show, createSignal, createUniqueId, onCleanup, omit } from "solid-
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons/Icon";
 import { chevronDown } from "../icons/glyphs";
-import { isRtl } from "./overlayDir";
-import { rovingIndex } from "./roving";
+import { isRtl, rovingIndex } from "./roving";
 
 export interface NavigationMenuItem {
   /** Unique key for the item. */

@@ -7,7 +7,7 @@ import { afterExitAnimation } from "./presence";
 
 /**
  * In-house disclosure (show/hide) primitive behind Collapse, Accordion and the AI panels (Tool, Reasoning, Task, ...).
- * It replaces Kobalte's Collapsible with the same three parts and the same data attributes, so stylesheets keep working:
+ * Three parts (root, trigger, content) with the data attributes the stylesheets select on:
  *
  * - root and trigger get `data-expanded` / `data-closed` (and `data-disabled`);
  * - the trigger is a `<button type="button">` with `aria-expanded` and, while open, `aria-controls`;

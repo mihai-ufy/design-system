@@ -7,7 +7,7 @@ import {
 } from "../../../components/Menubar";
 
 const props = [
-  ["Menubar", "aria-label, class, value, defaultValue, onValueChange, loop", "Root container (role=menubar)."],
+  ["Menubar", "aria-label, class, children, value, defaultValue, onValueChange, loop", "Root container (role=menubar)."],
   ["MenubarMenu", "value", "One top-level menu; wraps a trigger and its content."],
   ["MenubarTrigger", "disabled, class", "Button in the bar that opens the menu."],
   ["MenubarContent / MenubarSubContent", "class", "Floating panel (portalled)."],

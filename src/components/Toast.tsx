@@ -58,7 +58,7 @@ export function Toaster(props: { class?: string }) {
   const pause = () => setPaused(true), resume = () => setPaused(false);
   let ol!: HTMLOListElement;
   createEffect(() => true, () => {
-    // Alt+T jumps to the toasts, as with Kobalte.
+    // Alt+T jumps to the toasts.
     const onKey = (e: KeyboardEvent) => { if (e.altKey && e.code === "KeyT") ol.focus({ preventScroll: true }); };
     document.addEventListener("keydown", onKey);
     window.addEventListener("blur", pause);

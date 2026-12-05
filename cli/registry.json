@@ -312,6 +312,16 @@
           "description": "Visible label, linked to the input. Required unless you pass aria-label or aria-labelledby."
         },
         {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name when there is no visible `label`."
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "description": "Id of the element that names the input when there is no visible `label`."
+        },
+        {
           "name": "hint",
           "type": "string",
           "description": "Helper text under the input."
@@ -381,7 +391,6 @@
         {
           "name": "children",
           "type": "JSX.Element",
-          "required": true,
           "description": "Card content."
         },
         {
@@ -408,6 +417,16 @@
           "name": "href",
           "type": "string",
           "description": "Render the whole card as a link (<a class=\"ds-card\">) with hover and focus styles; target and rel pass through. No links or buttons inside."
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "description": "Link target when `href` is set."
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "description": "Link relationship when `href` is set."
         }
       ],
       "example": "<Card title=\"Profile\">...</Card>",
@@ -585,6 +604,11 @@
           "description": "Disable."
         },
         {
+          "name": "required",
+          "type": "boolean",
+          "description": "Marks the input as required for form validation."
+        },
+        {
           "name": "invalid",
           "type": "boolean",
           "description": "Invalid state."
@@ -593,6 +617,17 @@
           "name": "size",
           "type": "\"sm\" | \"md\"",
           "description": "Size."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "default": "on",
+          "description": "Value submitted when checked."
         },
         {
           "name": "onChange",
@@ -640,6 +675,11 @@
           "required": true
         },
         {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Panel content."
+        },
+        {
           "name": "open",
           "type": "boolean",
           "description": "Controlled open state."
@@ -648,6 +688,11 @@
           "name": "defaultOpen",
           "type": "boolean",
           "description": "Initial open state."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Prevents toggling the panel."
         },
         {
           "name": "size",
@@ -715,6 +760,11 @@
           "description": "e.g. bottom-start, top, right-start."
         },
         {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the trigger."
+        },
+        {
           "name": "triggerVariant",
           "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
           "description": "Button variant of the trigger (default secondary)."
@@ -777,6 +827,11 @@
           "description": "Controlled open state."
         },
         {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "Initial open state when uncontrolled."
+        },
+        {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
           "description": "Open handler."
@@ -787,6 +842,11 @@
           "description": "Subtitle."
         },
         {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Body content."
+        },
+        {
           "name": "actions",
           "type": "JSX.Element",
           "description": "Footer actions."
@@ -795,6 +855,12 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "description": "Width."
+        },
+        {
+          "name": "showClose",
+          "type": "boolean",
+          "default": "true",
+          "description": "Show the corner close button."
         },
         {
           "name": "onSubmit",
@@ -842,6 +908,11 @@
           "description": "Label."
         },
         {
+          "name": "description",
+          "type": "JSX.Element",
+          "description": "Helper text shown below the select."
+        },
+        {
           "name": "placeholder",
           "type": "string",
           "description": "Placeholder."
@@ -852,6 +923,11 @@
           "description": "Controlled value."
         },
         {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial value when uncontrolled."
+        },
+        {
           "name": "error",
           "type": "JSX.Element",
           "description": "Error message."
@@ -860,6 +936,16 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "description": "Size."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the select."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name."
         },
         {
           "name": "onChange",
@@ -912,6 +998,11 @@
           "name": "static",
           "type": "boolean",
           "description": "Disable shimmer."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the root element."
         }
       ],
       "import": "Skeleton"
@@ -1001,6 +1092,11 @@
           "type": "\"sm\" | \"md\" | \"lg\"",
           "description": "Size.",
           "default": "md"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Form field name."
         },
         {
           "name": "onChange",
@@ -1211,9 +1307,19 @@
           "description": "Layout."
         },
         {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables every tab."
+        },
+        {
           "name": "value",
           "type": "string",
           "description": "Controlled value."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initial value when uncontrolled."
         },
         {
           "name": "onChange",
@@ -1252,6 +1358,37 @@
           "name": "toast.show/success/error/info",
           "type": "(string | ToastProps) => id",
           "description": "Show a toast; toast.dismiss(id), toast.clear()."
+        },
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "Toast heading."
+        },
+        {
+          "name": "description",
+          "type": "JSX.Element",
+          "description": "Toast body text."
+        },
+        {
+          "name": "type",
+          "type": "\"default\" | \"success\" | \"error\" | \"info\" | \"warning\"",
+          "description": "Visual style of the toast."
+        },
+        {
+          "name": "action",
+          "type": "string",
+          "description": "Optional action button label."
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "description": "Called when the action button is clicked."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": "5000",
+          "description": "Auto-dismiss delay in ms."
         },
         {
           "name": "Toaster",
@@ -1298,7 +1435,7 @@
         },
         {
           "name": "placement",
-          "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | \"start\" | \"end\"",
           "description": "Placement."
         },
         {
@@ -1307,9 +1444,35 @@
           "description": "ms."
         },
         {
+          "name": "closeDelay",
+          "type": "number",
+          "default": "0",
+          "description": "Delay before closing, in ms."
+        },
+        {
           "name": "inverted",
           "type": "boolean",
           "description": "Dark style."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Prevents the tooltip from opening."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "Initial open state when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Called when the open state changes."
         }
       ],
       "import": "Tooltip"
@@ -3159,6 +3322,16 @@
           "description": "Visible label, linked to the textarea. Required unless you pass aria-label or aria-labelledby."
         },
         {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name when there is no visible `label`."
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "description": "Id of the element that names the textarea when there is no visible `label`."
+        },
+        {
           "name": "hint",
           "type": "string",
           "description": "Help text."
@@ -3414,6 +3587,11 @@
           "description": "Explains the consequence."
         },
         {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Optional extra content between the description and the buttons."
+        },
+        {
           "name": "trigger",
           "type": "JSX.Element",
           "description": "Element that opens the dialog."
@@ -3447,6 +3625,11 @@
           "name": "open",
           "type": "boolean",
           "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "Initial open state when uncontrolled."
         },
         {
           "name": "onOpenChange",
@@ -4041,6 +4224,16 @@
           "name": "onValueChange",
           "type": "(value: string[]) => void",
           "description": "Called when open items change."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "AccordionItem elements."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the root element."
         }
       ],
       "import": "Accordion",
@@ -4243,6 +4436,16 @@
           "default": "false"
         },
         {
+          "name": "selected",
+          "type": "string[]",
+          "description": "Selected row ids (controlled)."
+        },
+        {
+          "name": "defaultSelected",
+          "type": "string[]",
+          "description": "Initially selected row ids when uncontrolled."
+        },
+        {
           "name": "onSelectionChange",
           "type": "(ids: string[]) => void",
           "description": "Selection changed."
@@ -4252,6 +4455,16 @@
           "type": "boolean",
           "description": "Show text filter input.",
           "default": "false"
+        },
+        {
+          "name": "filterPlaceholder",
+          "type": "string",
+          "description": "Placeholder of the filter input."
+        },
+        {
+          "name": "filterColumn",
+          "type": "string",
+          "description": "Limit filtering to one column id; default searches all columns."
         },
         {
           "name": "pageSize",
@@ -4269,9 +4482,30 @@
           "description": "Rows per page changed."
         },
         {
+          "name": "sort",
+          "type": "{ id: string; direction: \"asc\" | \"desc\" } | null",
+          "description": "Sort state (controlled)."
+        },
+        {
           "name": "defaultSort",
           "type": "{ id: string; direction: \"asc\" | \"desc\" } | null",
           "description": "Initial sort."
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: { id: string; direction: \"asc\" | \"desc\" } | null) => void",
+          "description": "Called when the sort changes."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name of the table."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "JSX.Element",
+          "default": "No results.",
+          "description": "Shown when there are no rows."
         }
       ],
       "example": "<DataTable aria-label=\"Payments\" columns={[{ id: \"email\", header: \"Email\", sortable: true }, { id: \"amount\", header: \"Amount\", align: \"end\" }]} data={rows} selectable filterable pageSize={10} />",
@@ -4346,6 +4580,11 @@
           "name": "locale",
           "type": "string",
           "description": "Locale for formatting and calendar."
+        },
+        {
+          "name": "weekStart",
+          "type": "0 | 1",
+          "description": "First day of the week in the calendar (0 Sunday, 1 Monday)."
         },
         {
           "name": "formatOptions",
@@ -4524,6 +4763,16 @@
           "description": "Render as a link."
         },
         {
+          "name": "target",
+          "type": "string",
+          "description": "Link target when `href` is set."
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "description": "Link relationship when `href` is set."
+        },
+        {
           "name": "as",
           "type": "\"div\" | \"li\" | \"button\" | \"section\"",
           "description": "Element when no href.",
@@ -4634,14 +4883,35 @@
           "description": "Accessible name of the menubar."
         },
         {
+          "name": "loop",
+          "type": "boolean",
+          "default": "true",
+          "description": "Keyboard navigation loops from the last menu to the first."
+        },
+        {
           "name": "value",
-          "type": "string",
+          "type": "string | null",
           "description": "Controlled open menu value."
         },
         {
+          "name": "defaultValue",
+          "type": "string",
+          "description": "Initially open menu value when uncontrolled."
+        },
+        {
           "name": "onValueChange",
-          "type": "(value: string | undefined) => void",
+          "type": "(value: string | undefined | null) => void",
           "description": "Called when the open menu changes."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "MenubarMenu elements."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the root element."
         }
       ],
       "import": "Menubar",

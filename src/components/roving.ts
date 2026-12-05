@@ -3,7 +3,7 @@
  * (Accordion, CollapseGroup).
  * The caller owns the item list and, for roving tabindex, which item is the tab stop; this only maps a key to the
  * item to focus. Arrows wrap around; Home/End jump to the ends. In horizontal lists Left/Right follow the visual
- * order, so they swap in RTL.
+ * order, so they swap in RTL. `isRtl` is the right-to-left check every component uses to mirror arrow keys and drags.
  */
 export interface RovingOptions {
   orientation?: "horizontal" | "vertical";
@@ -41,9 +41,5 @@ export function rovingKeydown(e: KeyboardEvent, items: HTMLElement[], opts: Rovi
 export const focusable = (els: Iterable<Element>) =>
   [...els].filter((el): el is HTMLElement => el instanceof HTMLElement && !(el as HTMLButtonElement).disabled);
 
-/** Whether `el` lays out right-to-left: the nearest `dir` attribute, else the computed `direction`. */
-export function isRtlElement(el: Element): boolean {
-  const dir = el.closest("[dir]")?.getAttribute("dir")?.toLowerCase();
-  if (dir === "rtl" || dir === "ltr") return dir === "rtl";
-  return getComputedStyle(el).direction === "rtl";
-}
+/** Whether `el` lays out right-to-left (for mirroring arrow keys and drag deltas). */
+export const isRtl = (el: Element) => getComputedStyle(el).direction === "rtl";

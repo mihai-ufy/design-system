@@ -12,6 +12,7 @@ const chatProps: PropRow[] = [
   ["height", "string", '"28rem"', "Height of the scroll viewport."],
   ["threshold", "number", "32", "Pixels from the bottom still treated as 'at bottom'."],
   ["footer", "JSX.Element", "-", "Pinned area below the thread, usually a ChatInput."],
+  ["children", "JSX.Element", "-", "The thread: ChatMessage elements."],
   ["class", "string", "-", "Extra class names."],
 ];
 
@@ -20,6 +21,7 @@ const messageProps: PropRow[] = [
   ["name", "string", '"You" / "Assistant"', "Name used for the avatar and label."],
   ["streaming", "boolean", "false", "Shows a caret and sets aria-busy; with no children shows typing dots."],
   ["meta", "JSX.Element", "-", "Small line under the bubble, e.g. a timestamp."],
+  ["children", "JSX.Element", "-", "Message content."],
 ];
 
 const inputProps: PropRow[] = [

@@ -1,12 +1,11 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, settle } from "./helpers";
 import { SplitButton } from "../src/components/SplitButton";
+import type { MenuEntry } from "../src/components/Menu";
 
-// NOTE: items use href because Menu.tsx currently passes `as={undefined}` for plain items, which crashes Kobalte's Polymorphic.
-const mk = (extra: any = {}, onSel = vi.fn()) => ({
+const mk = (onSel = vi.fn()) => ({
   onSel,
-  items: [{ label: "Copy", href: "#copy", onSelect: onSel }, { label: "Paste", href: "#paste" }] as any,
-  extra,
+  items: [{ label: "Copy", onSelect: onSel }, { label: "Paste" }] as MenuEntry[],
 });
 const main = (c: HTMLElement) => c.querySelector<HTMLButtonElement>(".ds-split__main")!;
 const toggle = (c: HTMLElement) => c.querySelector<HTMLButtonElement>(".ds-split__toggle")!;

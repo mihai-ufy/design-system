@@ -12,7 +12,8 @@ const props: PropRow[] = [
   ["title", "JSX.Element", "required", "Heading; also the accessible name."],
   ["description", "JSX.Element", "-", "Supporting text under the title."],
   ["actions", "JSX.Element", "-", "Footer buttons."],
-  ["side", "'left' | 'right' | 'bottom'", "'right'", "Edge the drawer attaches to."],
+  ["side", '"start" | "end" | "left" | "right" | "bottom"', '"end"', "Edge the drawer attaches to; start/end follow the text direction, left/right are physical."],
+  ["onOpenAutoFocus", "(event: Event) => void", "-", "Runs before focus moves into the drawer on open; call event.preventDefault() to place focus yourself."],
   ["children", "JSX.Element", "-", "Body content."],
 ];
 

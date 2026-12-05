@@ -8,6 +8,7 @@ import "./Tool.css";
 const props: PropRow[] = [
   ["Tool: open / defaultOpen", "boolean", "false", "Controlled or initial expanded state."],
   ["Tool: onOpenChange", "(open: boolean) => void", "-", "Called when the call is expanded or collapsed."],
+  ["Tool: children / class", "JSX.Element / string", "-", "Tool content (ToolHeader, ToolContent) / extra class names."],
   ["ToolHeader: name", "string", "-", "Tool identifier shown in monospace."],
   ["ToolHeader: detail", "string", "-", "What the call does (command, file path), shown after the name in monospace and truncated; the full text is its tooltip."],
   ["ToolHeader: state", "ToolState", "-", "input-streaming, input-available, approval-requested, output-available, output-error, output-denied or interrupted (never got a result; no spinner)."],

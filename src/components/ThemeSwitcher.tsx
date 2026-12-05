@@ -5,7 +5,7 @@ import "./ThemeSwitcher.css";
 import { Icon } from "../icons/Icon";
 import type { IconName } from "../icons/types";
 import { monitor, moon, sun } from "../icons/glyphs";
-import { isRtl } from "./overlayDir";
+import { isRtl } from "./roving";
 
 export type Theme = "light" | "system" | "dark";
 

@@ -9,6 +9,7 @@ import "./Task.css";
 const props: PropRow[] = [
   ["Task: open / defaultOpen", "boolean", "true", "Controlled or initial expanded state (defaultOpen is true)."],
   ["Task: onOpenChange", "(open: boolean) => void", "-", "Called when the user toggles the task."],
+  ["Task: children / class", "JSX.Element / string", "-", "Task content (TaskTrigger and TaskContent) / extra class names."],
   ["TaskTrigger: title", "JSX.Element", "-", "Heading of the task."],
   ["TaskTrigger: status", '"pending" | "running" | "done" | "error"', '"pending"', "Leading icon; running shows a spinner."],
   ["TaskTrigger: meta", "JSX.Element", "-", "Secondary text such as a step count."],

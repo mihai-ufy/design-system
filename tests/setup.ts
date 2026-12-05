@@ -1,4 +1,4 @@
-// jsdom gaps that Kobalte / layout code touch.
+// jsdom gaps that the positioning, scrolling and pointer-capture code touches.
 class RO { observe() {} unobserve() {} disconnect() {} }
 (globalThis as any).ResizeObserver ??= RO;
 (globalThis as any).matchMedia ??= (q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });

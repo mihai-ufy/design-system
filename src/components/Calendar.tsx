@@ -4,7 +4,7 @@ import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { Icon } from "../icons/Icon";
 import { chevronLeft, chevronRight } from "../icons/glyphs";
-import { isRtl } from "./overlayDir";
+import { isRtl } from "./roving";
 
 export interface CalendarProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Selected date (controlled). */

@@ -63,6 +63,19 @@ import { tabler } from "@neaguio/design-system/icons/tabler";`} />
       </Section>
 
       <Section
+        title="Per-component entry points"
+        description={<>Each component module also has its own entry point, named after its file in kebab-case, with the same exports as the root.</>}
+      >
+        <Code code={`import { Button } from "@neaguio/design-system/button";
+import { PromptInput, type PromptInputMessage } from "@neaguio/design-system/prompt-input";`} />
+        <p>
+          Production builds tree-shake the root import just as well. The entry points help in development: Vite's dev
+          server pre-bundles each import path without tree-shaking, so the root loads the whole library and all of its
+          stylesheets, while <code>/button</code> loads about 3 KB. Both styles can be mixed; they share the same modules.
+        </p>
+      </Section>
+
+      <Section
         title="Fonts"
         description={<>The tokens name General Sans (display), DM Sans (body) and JetBrains Mono (code), with system fallbacks. The package does not bundle font files; load them in your <code>index.html</code>.</>}
       >
@@ -113,6 +126,7 @@ npx ds tokens color`} />
             [<code>npm run build</code>, <>Builds the docs site</>],
             [<code>npm run build:lib</code>, <>Builds the publishable package into <code>lib/</code></>],
             [<code>npm test</code>, <>Runs the component tests</>],
+            [<code>npm run test:cli</code>, <>Runs the <code>ds</code> CLI tests</>],
             [<code>npm run test:package</code>, <>Packs the package and builds a throwaway app against it</>],
             [<code>npm run typecheck</code>, <>Runs <code>tsc --noEmit</code></>],
             [<code>npm run ds -- validate</code>, <>Fails if the exports in <code>src/index.ts</code> and the registry drift apart</>],
