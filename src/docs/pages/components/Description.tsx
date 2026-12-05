@@ -4,7 +4,7 @@ import { Description } from "../../../components/Description";
 
 const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Label of the field."],
-  ["hint", "JSX.Element", "-", "Extra help shown in a tooltip beside the title."],
+  ["hint", "JSX.Element", "-", "Extra help behind a \"?\" button beside the title: hover or focus shows it, a click or tap keeps it open."],
   ["children", "JSX.Element", "-", "The description content."],
   ["class", "string", "-", "Extra class names."],
 ];
@@ -35,7 +35,9 @@ export default function DescriptionPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>The hint trigger is focusable and labelled "More information"; the tooltip opens on focus and hover.</li>
+          <li>The hint is a button named "More information" plus the title ("More information Build time"), so several hints on a page tell themselves apart. It references the hint text with <code>aria-describedby</code> while it shows.</li>
+          <li>Hover and focus show the hint; a click, a tap or Enter keeps it open until Escape, a press outside, scrolling, focus moving on or another tooltip opening, and a second one closes it. Touch screens have no hover, so a tap is how they show it.</li>
+          <li>The button is a 24px target around its 16px icon.</li>
         </ul>
       </Section>
 

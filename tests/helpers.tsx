@@ -63,4 +63,26 @@ export function mount(ui: () => JSX.Element) {
 export async function settle() { flush(); await new Promise((r) => setTimeout(r, 0)); flush(); }
 /** Resolves after the next few animation frames, i.e. after work scheduled for "after paint" has run. */
 export const painted = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
+/**
+ * A finger's tap as a browser delivers it: pointerdown and pointerup (touch), then the compatibility mousedown with its
+ * focus change, then the click, with Solid's updates flushed between them as a browser's microtask checkpoints would.
+ * The tap focuses `el` or its nearest focusable ancestor, or, on plain text, moves focus off whatever had it (Chrome);
+ * `focus: false` is iOS Safari, where a tap focuses nothing. `user.pointer({ keys: "[TouchA]" })` fires focus and
+ * click in one synchronous burst, which hides what a focus handler opened just before the click reacts to it.
+ */
+export async function tap(el: HTMLElement, { focus = true } = {}) {
+  for (const type of ["pointerdown", "pointerup"]) {
+    el.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, composed: true, pointerType: "touch", isPrimary: true }));
+    await settle();
+  }
+  el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+  if (focus) {
+    const target = el.closest<HTMLElement>("button, a[href], input, select, textarea, [tabindex]");
+    if (target) target.focus();
+    else (document.activeElement as HTMLElement | null)?.blur();
+  }
+  await settle();
+  el.dispatchEvent(new MouseEvent("mouseup", { bubbles: true, cancelable: true }));
+  el.click(); await settle();
+}
 export { userEvent };
