@@ -11,6 +11,8 @@
 .ds-modal--md { max-width: 480px; }
 .ds-modal--lg { max-width: 720px; }
 .ds-modal__header { padding: var(--ds-space-5) var(--ds-space-5) 0; }
+/* Keeps a long title clear of the close button (12px inset + 28px button + 8px gap). */
+.ds-modal__header--closable { padding-inline-end: var(--ds-space-12); }
 .ds-modal__title { margin: 0; font-family: var(--ds-font-display); font-size: var(--ds-text-xl); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-tight); line-height: var(--ds-leading-tight); }
 .ds-modal__description { margin: var(--ds-space-1) 0 0; color: var(--ds-text-secondary); font-size: var(--ds-text-sm); line-height: var(--ds-leading-normal); }
 .ds-modal__body { padding: var(--ds-space-4) var(--ds-space-5); overflow-y: auto; font-size: var(--ds-text-md); line-height: var(--ds-leading-relaxed); }

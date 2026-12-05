@@ -4,6 +4,10 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- A long `Modal` title no longer runs under the close button: the header keeps clear of it (and only when `showClose` is on). `Drawer`'s header kept 8px too little room for the same button and now matches.
+
 ## [0.5.0] - 2026-12-05
 
 ### Added
