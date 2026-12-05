@@ -3,7 +3,10 @@ import type { State } from "@antithesishq/bombadil/browser";
 import { pageProperties } from "../shared.ts";
 export * from "@antithesishq/bombadil/browser/defaults";
 export const { page_never_blank } = pageProperties("/components/popover");
+// Only on this page: Bombadil follows links, and other pages open `.ds-popover` content from other triggers (the
+// AI Context card on Home).
 const pop = extract((s: State) => {
+  if (s.window.location.hash !== "#/components/popover") return { trig: [], open: 0, openRoles: [], openLabelled: true, closeNamed: true, expandedCount: 0 };
   const trig = [...s.document.querySelectorAll("button.ds-popover__trigger")];
   const content = [...s.document.querySelectorAll(".ds-popover")];
   return {

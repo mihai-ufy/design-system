@@ -1,0 +1,5 @@
+.layering__stack { display: flex; flex-direction: column; gap: var(--ds-space-4); }
+.layering__row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--ds-space-2); }
+.layering__people { display: flex; flex-direction: column; gap: var(--ds-space-3); margin: 0 0 var(--ds-space-4); padding: 0; list-style: none; }
+.layering__people li { display: flex; align-items: end; gap: var(--ds-space-2); }
+.layering__people .ds-select { flex: 1; }

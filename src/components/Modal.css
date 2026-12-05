@@ -1,8 +1,15 @@
 @layer ds {
+/* Every layer (overlay, panel, drawer, list, menu, tooltip) sits at z-index 50 and is portaled to the end of <body>
+   when it opens, so the one opened last is on top: a Select or Menu in a modal, a drawer opened from it. */
 .ds-modal__overlay { position: fixed; inset: 0; z-index: 50; background: rgb(10 10 10 / 0.5); backdrop-filter: blur(4px);
   animation: ds-modal-fade var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-modal__overlay[data-closed] { animation: ds-modal-fade-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
-.ds-modal__positioner { position: fixed; inset: 0; z-index: 51; display: flex; align-items: center; justify-content: center; padding: var(--ds-space-4); }
+/* The positioner only centres the panel: a press beside the panel reaches the overlay. A closing dialog (overlay and
+   panel) takes no presses while it animates out, so a quick second click cannot act inside a dialog that is going. */
+.ds-modal__positioner { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: var(--ds-space-4);
+  pointer-events: none; }
+.ds-modal__positioner > * { pointer-events: auto; }
+.ds-modal__overlay[data-closed], .ds-modal__positioner > [data-closed] { pointer-events: none; }
 .ds-modal { position: relative; display: flex; flex-direction: column; width: 100%; max-height: 100%; background: var(--ds-surface); color: var(--ds-text);
   border-radius: var(--ds-radius-lg); border: 1px solid var(--ds-border); box-shadow: var(--ds-shadow-lg); font-family: var(--ds-font); overflow: hidden;
   animation: ds-modal-in var(--ds-duration-base) var(--ds-ease-enter); }

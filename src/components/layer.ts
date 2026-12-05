@@ -8,10 +8,43 @@
  *
  * "Outside" leaves out the layers opened later (a Select or Menu inside a dialog), which are portaled after it:
  * any element after the layer's own portal in `<body>` counts as inside.
+ *
+ * Hover overlays (tooltips, cards) are not layers, but follow the stack: `layerMark` / `layerOpenedSince` let one leave
+ * Escape to a layer opened after it, and `coveredByModal` / `onLayersChange` let it close when a modal covers it.
  */
 
+interface Layer { el: HTMLElement; modal: boolean; n: number }
+
 /** Open layers, innermost last. */
-const stack: HTMLElement[] = [];
+const stack: Layer[] = [];
+/** How many layers have opened so far: each layer's `n`. */
+let opened = 0;
+const watchers = new Set<() => void>();
+let notifying = false;
+/** Tells the watchers, once per batch of opens and closes, after the effects that made them (no writes mid-effect). */
+const changed = () => {
+  if (notifying) return;
+  notifying = true;
+  queueMicrotask(() => { notifying = false; for (const fn of [...watchers]) fn(); });
+};
+
+/** A mark of the layers open now, for `layerOpenedSince`. */
+export const layerMark = () => opened;
+
+/** A layer opened after `mark` (from `layerMark`) is still open: it, not the caller, gets Escape. */
+export const layerOpenedSince = (mark: number) => stack.some((l) => l.n > mark);
+
+/** A modal layer is open and `node` is not in it (nor in a layer above it): it is under the overlay, out of reach. */
+export function coveredByModal(node: Node): boolean {
+  for (let i = stack.length - 1; i >= 0; i--) if (stack[i].modal) return !inLayer(stack[i].el, node);
+  return false;
+}
+
+/** Calls `fn` (in a microtask) after layers open or close; returns the unsubscribe. */
+export function onLayersChange(fn: () => void): () => void {
+  watchers.add(fn);
+  return () => { watchers.delete(fn); };
+}
 
 /** The child of `<body>` that holds `el` (its portal), or `el` itself when it is not in the document body. */
 function portalOf(el: HTMLElement): Element {
@@ -36,7 +69,10 @@ export interface LayerOptions {
   outsidePress?: boolean;
   /** Dismiss when focus moves outside (non-modal layers). Default false. */
   outsideFocus?: boolean;
-  /** A press in the layer's portal but outside the content (a modal's overlay) does not move focus out of the content. */
+  /**
+   * A modal layer (a dialog with an overlay): a press outside the content (on the overlay) does not move focus out of
+   * the content, and hover overlays under it close (`coveredByModal`).
+   */
   modal?: boolean;
 }
 
@@ -46,8 +82,9 @@ export interface LayerOptions {
  * `preventDefault()`, keeps it.
  */
 export function createLayer(content: HTMLElement, o: LayerOptions): () => void {
-  stack.push(content);
-  const top = () => stack[stack.length - 1] === content;
+  const layer: Layer = { el: content, modal: !!o.modal, n: ++opened };
+  stack.push(layer);
+  const top = () => stack[stack.length - 1] === layer;
   const outside = (target: EventTarget | null) => {
     if (!(target instanceof Node) || content.contains(target)) return false;
     if (o.exclude?.().some((el) => el?.contains(target)) || (target instanceof Element ? target : target.parentElement)?.closest(TOP)) return false;
@@ -67,19 +104,25 @@ export function createLayer(content: HTMLElement, o: LayerOptions): () => void {
   const onFocus = (e: FocusEvent) => {
     if (o.outsideFocus && top() && outside(e.target)) o.onDismiss(e);
   };
+  // A press on the backdrop (the overlay, beside the panel) leaves focus in the content: anything outside it but not in a
+  // later layer or a top layer (a toast).
   const onMouseDown = (e: MouseEvent) => {
-    if (o.modal && top() && e.target instanceof Node && portalOf(content).contains(e.target) && !content.contains(e.target)) e.preventDefault();
+    const t = e.target;
+    if (!o.modal || !top() || !(t instanceof Node) || content.contains(t) || (t instanceof Element ? t : t.parentElement)?.closest(TOP)) return;
+    if (!(portalOf(content).compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING)) e.preventDefault();
   };
   window.addEventListener("keydown", onKey);
   document.addEventListener("pointerdown", onPress, true);
   document.addEventListener("mousedown", onMouseDown, true);
   document.addEventListener("focusin", onFocus);
+  changed();
   return () => {
-    stack.splice(stack.indexOf(content), 1);
+    stack.splice(stack.indexOf(layer), 1);
     window.removeEventListener("keydown", onKey);
     document.removeEventListener("pointerdown", onPress, true);
     document.removeEventListener("mousedown", onMouseDown, true);
     document.removeEventListener("focusin", onFocus);
+    changed();
   };
 }
 

@@ -27,6 +27,7 @@ export const NAV: NavSection[] = [
       { title: "Icons", path: "/foundations/icons", component: lazy(() => import("./pages/foundations/Icons")) },
       { title: "Grid", path: "/foundations/grid", component: lazy(() => import("./pages/foundations/Grid")) },
       { title: "Motion", path: "/foundations/motion", component: lazy(() => import("./pages/foundations/Motion")) },
+      { title: "Layering", path: "/foundations/layering", component: lazy(() => import("./pages/foundations/Layering")) },
     ],
   },
   {

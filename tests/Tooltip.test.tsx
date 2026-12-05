@@ -161,6 +161,24 @@ describe("Tooltip (in-house hover overlay)", () => {
       expect(prevented).toBe(false); // only while open
     } finally { window.removeEventListener("keydown", onKey); }
   });
+  it("dismissed with Escape, it stays closed until the pointer leaves the trigger or focus moves on", async () => {
+    const { container, user } = mount(() => <><Tooltip content="Tip" openDelay={0}><button>B</button></Tooltip><button>Next</button></>);
+    const trigger = container.querySelector(".ds-tooltip-trigger")!;
+    const pointer = (type: string) => trigger.dispatchEvent(new PointerEvent(type, { pointerType: "mouse" }));
+    await user.tab(); await settle();
+    expect(tip()).not.toBeNull();
+    await user.keyboard("{Escape}"); await settle();
+    expect(tip()).toBeNull();
+    // A dialog over the trigger closed under a resting mouse: the browser sends pointerenter without a move.
+    pointer("pointerenter"); await wait(20); await settle();
+    expect(tip()).toBeNull();
+    pointer("pointerleave"); pointer("pointerenter"); await wait(20); await settle();
+    expect(tip()).not.toBeNull();
+    pointer("pointerleave"); await settle();
+    await user.keyboard("{Escape}"); await settle();
+    await user.tab(); await user.tab({ shift: true }); await settle(); // focus moves on and back
+    expect(tip()).not.toBeNull();
+  });
   it("a press outside closes it", async () => {
     const { user } = mount(() => <><Tooltip content="Tip" defaultOpen><button>B</button></Tooltip><p>outside</p></>);
     await settle();
