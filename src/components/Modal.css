@@ -1,12 +1,12 @@
 @layer ds {
 .ds-modal__overlay { position: fixed; inset: 0; z-index: 50; background: rgb(10 10 10 / 0.5); backdrop-filter: blur(4px);
   animation: ds-modal-fade var(--ds-duration-base) var(--ds-ease-enter); }
-.ds-modal__overlay[data-closed] { animation: ds-modal-fade var(--ds-duration-fast) var(--ds-ease-exit) reverse; }
+.ds-modal__overlay[data-closed] { animation: ds-modal-fade-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
 .ds-modal__positioner { position: fixed; inset: 0; z-index: 51; display: flex; align-items: center; justify-content: center; padding: var(--ds-space-4); }
 .ds-modal { position: relative; display: flex; flex-direction: column; width: 100%; max-height: 100%; background: var(--ds-surface); color: var(--ds-text);
   border-radius: var(--ds-radius-lg); border: 1px solid var(--ds-border); box-shadow: var(--ds-shadow-lg); font-family: var(--ds-font); overflow: hidden;
   animation: ds-modal-in var(--ds-duration-base) var(--ds-ease-enter); }
-.ds-modal[data-closed] { animation: ds-modal-in var(--ds-duration-fast) var(--ds-ease-exit) reverse; }
+.ds-modal[data-closed] { animation: ds-modal-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
 .ds-modal--sm { max-width: 360px; }
 .ds-modal--md { max-width: 480px; }
 .ds-modal--lg { max-width: 720px; }
@@ -22,6 +22,8 @@
 .ds-modal__close:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); }
 @keyframes ds-modal-fade { from { opacity: 0; } }
 @keyframes ds-modal-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes ds-modal-fade-out { to { opacity: 0; } }
+@keyframes ds-modal-out { to { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @media (prefers-reduced-motion: reduce) { .ds-modal, .ds-modal__overlay { animation: none !important; } }
 /* Body and actions stay flex children of .ds-modal, so the body keeps scrolling inside the form. */
 .ds-modal__form { display: contents; }

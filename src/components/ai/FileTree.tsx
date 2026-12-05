@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, createSignal, For, Show, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
 import { chevronRight, file, folder, folderOpen } from "../../icons/glyphs";
@@ -78,7 +78,7 @@ const MIRRORED_KEY: Record<string, string> = { ArrowLeft: "ArrowRight", ArrowRig
 /** Folder tree of files an agent changed. Roving-tabindex tree with full keyboard support. */
 export function FileTree(props: FileTreeProps): JSX.Element {
   const tree = createMemo(() => buildFileTree(props.files));
-  const [expanded, setExpanded] = createSignal<string[]>(props.defaultExpanded ?? collectFolders(tree()));
+  const [expanded, setExpanded] = createSignal<string[]>(untrack(() => props.defaultExpanded ?? collectFolders(tree())));
   const [selected, setSelected] = useControllable<string | undefined>(() => props.selected, undefined, (p) => props.onSelect?.(p!));
   const [focusPath, setFocusPath] = createSignal<string | undefined>(undefined);
 

@@ -146,10 +146,15 @@ export function DialogContent(props: DialogContentProps) {
       unhide?.();
       unlock?.();
       // Give focus back, unless it has moved on to something outside the dialog in the meantime.
-      const active = document.activeElement;
-      if (active && active !== document.body && !el.contains(active)) return;
-      const target = [d.trigger(), before].find((t) => t?.isConnected && t !== document.body);
-      target?.focus({ preventScroll: true });
+      const restore = () => {
+        const active = document.activeElement;
+        if (active && active !== document.body && !el.contains(active)) return;
+        const target = [d.trigger(), before].find((t) => t?.isConnected && t !== document.body);
+        target?.focus({ preventScroll: true });
+      };
+      restore();
+      // A press on the overlay closes it before its own `mousedown`, which then drops that focus to <body>: once more after it.
+      setTimeout(() => { if (document.activeElement === document.body) restore(); });
     };
   });
   return (

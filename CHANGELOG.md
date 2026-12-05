@@ -40,6 +40,13 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Fixed
 
+- `Modal`, `AlertDialog`, `Drawer` and `CommandMenu` close again in Chromium: their closing animation reused the opening keyframes in reverse, which the browser does not replay, so the dialog stayed on screen (and blocked the page) after Escape, Cancel or a confirm. They now have their own exit keyframes.
+- Dialogs (`Modal`, `AlertDialog`, `Drawer`, `CommandMenu`, `Popover`, `DatePicker`) give focus back to the trigger when closed by a click on the overlay, instead of leaving it on `<body>`.
+- `Calendar` keeps focus on the clicked day instead of dropping it to `<body>`.
+- `Combobox` and `MultiSelect` reopen on the selected option rather than wherever the last search left off, and `Combobox`, `MultiSelect` and `CommandMenu` scroll the active option into view as the arrow keys move it.
+- A controlled single `ToggleGroup` cleared by its parent (`value={undefined}`) shows nothing pressed, instead of a stale earlier choice after the second clear.
+- `InputGroup` shows its focus border colour: it used `--ds-ring` (a shadow value) as a colour.
+- No `STRICT_READ_UNTRACKED` dev warnings from `Accordion`, `Collapse`, `Tooltip`, the hover cards, `Slider`, `FileTree`, `Reasoning` and `Terminal`.
 - AlertDialog: screen readers announce its buttons by their labels ("Cancel", "Delete", …). Both used to be announced as "Dismiss": they were Kobalte close buttons, which set `aria-label="Dismiss"`. They are now plain Buttons that close the dialog.
 - Menu, ContextMenu, ModelSelector and ReasoningEffortSelector: a dialog opened from a menu item keeps focus. The menu used to give focus back to its trigger (e.g. the "⋯" button) a couple of frames after closing, which pulled it out of the dialog that had just opened. Focus still returns to the trigger when nothing else took it (Escape, a plain item).
 - Switch: the track keeps its size next to a long label, which now wraps instead of squeezing it.

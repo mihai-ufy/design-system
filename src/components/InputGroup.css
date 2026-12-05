@@ -4,7 +4,7 @@
   background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font);
   transition: border-color var(--ds-duration-fast) var(--ds-ease-standard), box-shadow var(--ds-duration-fast) var(--ds-ease-standard); }
 .ds-input-group:has(textarea) { align-items: stretch; flex-wrap: wrap; }
-.ds-input-group:focus-within { border-color: var(--ds-ring); box-shadow: 0 0 0 3px var(--ds-primary-soft); }
+.ds-input-group:focus-within { border-color: var(--ds-primary); box-shadow: 0 0 0 3px var(--ds-primary-soft); }
 .ds-input-group[data-invalid] { border-color: var(--ds-danger); }
 .ds-input-group[data-invalid]:focus-within { box-shadow: 0 0 0 3px var(--ds-danger-soft); }
 .ds-input-group[data-disabled] { opacity: 0.5; cursor: not-allowed; }

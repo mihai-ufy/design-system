@@ -128,6 +128,26 @@ describe("Combobox", () => {
     await user.keyboard("a"); await settle();
     expect(document.querySelector("[data-active]")!.textContent).toBe("Apple");
   });
+  it("reopening starts on the selected option, not the last active one", async () => {
+    const { container, user, settle } = mount(() => <Combobox label="F" options={opts} />);
+    await user.click(input(container));
+    await user.keyboard("da{Enter}"); await settle();
+    expect(input(container).value).toBe("Date");
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(document.querySelector("[data-active]")!.textContent).toBe("Date");
+    await user.keyboard("{Escape}"); await settle();
+    await user.keyboard("{ArrowUp}"); await settle();
+    expect(document.querySelector("[data-active]")!.textContent).toBe("Date");
+  });
+  it("scrolls the active option into view (focus stays in the input)", async () => {
+    const spy = vi.spyOn(Element.prototype, "scrollIntoView");
+    const { container, user, settle } = mount(() => <Combobox label="F" options={opts} />);
+    await user.click(input(container)); await settle();
+    spy.mockClear();
+    await user.keyboard("{ArrowUp}"); await settle();
+    expect(spy.mock.contexts.at(-1)).toBe(options()[3]);
+    spy.mockRestore();
+  });
   it("hovering moves the active option", async () => {
     const { container, user, settle } = mount(() => <Combobox label="F" options={opts} />);
     await user.click(input(container));

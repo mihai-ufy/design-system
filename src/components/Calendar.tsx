@@ -80,17 +80,17 @@ export function Calendar(props: CalendarProps) {
         </div>
         <For each={[0, 1, 2, 3, 4, 5]}>{(r) => (
           <div role="row" class="ds-calendar__row">
-            <For each={days().slice(r * 7, r * 7 + 7)}>{(d) => (
+            <For each={days().slice(r * 7, r * 7 + 7)} keyed={false}>{(cell) => (
               <button
                 type="button" role="gridcell" class="ds-calendar__day"
-                tabindex={same(d, focus()) ? 0 : -1}
-                aria-selected={same(d, selected()) ? "true" : "false"}
-                aria-current={same(d, new Date()) ? "date" : undefined}
-                aria-label={d.toLocaleDateString(props.locale, { dateStyle: "full" })}
-                disabled={disabled(d)}
-                data-outside={d.getMonth() !== focus().getMonth() ? "" : undefined}
-                onClick={() => { setFocus(d); if (!disabled(d)) select(d); }}
-              >{d.getDate()}</button>
+                tabindex={same(cell(), focus()) ? 0 : -1}
+                aria-selected={same(cell(), selected()) ? "true" : "false"}
+                aria-current={same(cell(), new Date()) ? "date" : undefined}
+                aria-label={cell().toLocaleDateString(props.locale, { dateStyle: "full" })}
+                disabled={disabled(cell())}
+                data-outside={cell().getMonth() !== focus().getMonth() ? "" : undefined}
+                onClick={() => { setFocus(cell()); if (!disabled(cell())) select(cell()); }}
+              >{cell().getDate()}</button>
             )}</For>
           </div>
         )}</For>

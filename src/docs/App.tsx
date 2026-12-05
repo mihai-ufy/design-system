@@ -2,7 +2,7 @@ import { Errored, For, Loading, Show, createMemo, createSignal, lazy } from "sol
 import { Dynamic } from "@solidjs/web";
 import { NAV, ROUTES, TOP_NAV } from "./nav";
 import { href, path } from "./router";
-import { ThemeSwitcher, ThemeToggle } from "../components/ThemeSwitcher";
+import { ThemeSwitcher, ThemeToggle, type Theme } from "../components/ThemeSwitcher";
 import { CommandMenu } from "../components/CommandMenu";
 import { PageLoading } from "./PageLoading";
 import { Icon, IconProvider } from "../icons";
@@ -28,9 +28,12 @@ export function App() {
       </ul>
     </div>
   );
-  // ThemeSwitcher applies data-theme before onChange; persist the resolved value.
-  const persistTheme = () => {
-    try { localStorage.setItem("ds-theme", document.documentElement.dataset.theme ?? "light"); } catch {}
+  // Persist the choice, "system" included: index.html resolves it to light or dark before the first paint.
+  const persistTheme = (theme: Theme) => {
+    try { localStorage.setItem("ds-theme", theme); } catch {}
+  };
+  const storedTheme = (): Theme | undefined => {
+    try { const t = localStorage.getItem("ds-theme"); return t === "light" || t === "system" || t === "dark" ? t : undefined; } catch { return undefined; }
   };
   // Site menu: a full-screen panel under the header (shadcn-style) that the "Menu" button toggles at every width.
   // The header stays usable; the page behind is inert and doesn't scroll.
@@ -81,7 +84,7 @@ export function App() {
             {(item) => <NavLink path={item.path} title={item.title} />}
           </For>
         </nav>
-        <ThemeSwitcher class="docs-header__theme" onChange={persistTheme} />
+        <ThemeSwitcher class="docs-header__theme" defaultValue={storedTheme()} onChange={persistTheme} />
         <ThemeToggle class="docs-header__toggle" onChange={persistTheme} />
       </header>
       <nav class="docs-nav" aria-label="Documentation">

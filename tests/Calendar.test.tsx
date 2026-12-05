@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount } from "./helpers";
+import { mount, settle } from "./helpers";
 import { Calendar } from "../src/components/Calendar";
 
 const cell = (c: HTMLElement, n: number, outside = false) =>
@@ -191,5 +191,14 @@ describe("Calendar", () => {
     const stop = container.querySelector("[role=gridcell][tabindex='0']") as HTMLButtonElement;
     expect(stop.disabled).toBe(false);
     expect(title(container)).toBe("January 2030");
+  });
+
+  it("keeps the day buttons mounted when a day is clicked, so a focused day stays focused", async () => {
+    const { container } = mount(() => <Calendar defaultValue={jun} locale="en-US" />);
+    const before = cell(container, 20);
+    before.click();
+    await settle();
+    expect(cell(container, 20)).toBe(before);
+    expect(sel(container)).toEqual([before]);
   });
 });
