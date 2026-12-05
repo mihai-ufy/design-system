@@ -1,10 +1,10 @@
-import type { Placement } from "@floating-ui/dom";
 import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { ButtonProps } from "./Button";
 import "./Button.css";
 import "./Menu.css";
 import { resolvePlacement, useOverlayDir } from "./overlayDir";
+import type { Placement } from "./floating";
 import { createMenu, menuButtonProps, MenuContent, MenuGroup, MenuItem } from "./menuBase";
 
 export type MenuEntry =

@@ -6,8 +6,9 @@
 //   3. builds and renders with vite-plugin-solid (JSX-preserving "solid" condition),
 //   4. builds and renders from per-component entry points (`/button`) under both conditions, without the root barrel,
 //   5. server-renders with vite-plugin-solid in SSR mode,
-//   6. runs the shipped `ds` CLI against its packed registry,
-//   7. ships no module that imports `@kobalte/core` (it used to be an optional peer).
+//   6. runs the shipped `ds` CLI against its packed registry and token file,
+//   7. ships no module that imports a package other than its peer dependencies (no `@kobalte/core`, which used to be an
+//      optional peer, nor `@floating-ui/dom`, which used to be a dependency).
 // The app sits inside the repo so solid-js and Vite resolve from the repo's node_modules.
 import { execFileSync } from "node:child_process";
 import { globSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -55,8 +56,8 @@ render(() => createComponent(IconProvider, { set: tabler, get children() {
   return createComponent(Button, { variant: "primary", get children() { return [createComponent(Icon, { name: "search" }), "Smoke"]; } });
 } }), document.getElementById("root"));
 `);
-// Per-component entry points only: these builds must not load the root barrel. Tooltip is here because it needs
-// @floating-ui/dom, the package's one dependency.
+// Per-component entry points only: these builds must not load the root barrel. Tooltip is here for its positioning
+// (components/floating.js), one of the plain modules that lib/solid/ re-exports from lib/ instead of shipping twice.
 write("src/subpath.tsx", `import { Button, type ButtonProps } from "${pkg.name}/button";
 import { Card } from "${pkg.name}/card";
 import { Tooltip } from "${pkg.name}/tooltip";
@@ -153,11 +154,16 @@ assert.equal(ds("docs", "lookup", "Button").name, "Button", "ds docs lookup Butt
 assert.ok(ds("tokens", "primary").length > 0, "ds tokens primary");
 console.log("  ok: ds reads the packed registry and tokens");
 
-step("no @kobalte/core");
-// Kobalte used to be an optional peer; nothing may import it again (it is not installed here, so builds would fail too).
-const kobalte = globSync("lib/**/*.{js,jsx}", { cwd: installed }).filter((f) => /\b(?:from|import)\s*\(?\s*["']@kobalte\//.test(readFileSync(join(installed, f), "utf8")));
-assert.deepEqual(kobalte, [], "shipped modules import @kobalte/core");
-console.log("  ok: no shipped module imports Kobalte");
+step("only peer dependencies");
+// The package has no dependencies of its own: shipped modules import only solid-js and @solidjs/web.
+const peers = Object.keys(pkg.peerDependencies);
+assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], "package.json lists dependencies");
+const foreign = globSync("lib/**/*.{js,jsx}", { cwd: installed }).flatMap((f) =>
+  [...readFileSync(join(installed, f), "utf8").matchAll(/^\s*(?:import|export)\s[^"';]*?\bfrom\s*["']([^"']+)["']|^\s*import\s*["']([^"']+)["']|\bimport\s*\(\s*["']([^"']+)["']/gm)]
+    .map((m) => m[1] ?? m[2] ?? m[3]).filter((spec) => !spec.startsWith(".") && !peers.some((p) => spec === p || spec.startsWith(`${p}/`)))
+    .map((spec) => `${f}: ${spec}`));
+assert.deepEqual(foreign, [], "shipped modules import packages other than the peer dependencies");
+console.log(`  ok: shipped modules import only ${peers.join(" and ")}`);
 
 rmSync(app, { recursive: true, force: true });
 console.log("\npackage smoke test passed");

@@ -1,4 +1,3 @@
-import { size } from "@floating-ui/dom";
 import { createEffect, createMemo, createSignal, createUniqueId, flush, For, Show, untrack } from "solid-js";
 import { Portal, type JSX } from "@solidjs/web";
 import "./Select.css";
@@ -111,13 +110,7 @@ export function Select(props: SelectProps) {
     placement: "bottom-start",
     gutter: 8,
     dir: dir(),
-    middleware: [size({
-      padding: 8,
-      apply({ rects, availableHeight, elements: { floating: f } }) {
-        f.style.setProperty("--ds-floating-anchor-width", `${Math.round(rects.reference.width)}px`);
-        f.style.setProperty("--ds-floating-available-height", `${Math.floor(availableHeight)}px`);
-      },
-    })],
+    fit: true,
   }));
   createEffect(() => (open() ? content() : undefined), (el) => {
     if (!el) return;
