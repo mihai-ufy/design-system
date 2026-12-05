@@ -21,7 +21,7 @@ export default function Data03() {
             <TableHeaderCell>User</TableHeaderCell>
             <TableHeaderCell>Role</TableHeaderCell>
             <TableHeaderCell>Status</TableHeaderCell>
-            <TableHeaderCell align="end"><span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>Actions</span></TableHeaderCell>
+            <TableHeaderCell style={{ position: "relative" }} align="end"><span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>Actions</span></TableHeaderCell>
           </TableRow>
         </TableHead>
         <TableBody>

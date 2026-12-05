@@ -14,6 +14,7 @@ All notable changes to this package are documented here. The format follows [Kee
 - A dialog (`Modal`, `Drawer`, `AlertDialog`, `CommandMenu`) opened from an item of a `Menu`, `Menubar`, `SplitButton`, `ModelSelector` or `ReasoningEffortSelector` gives focus back to the menu's trigger (e.g. the "⋯" button) when it closes. Since 0.5.0 focus dropped to the top of the page: the dialog gave it back to the item that opened it, which had gone with the menu. A dialog without a trigger now returns focus to whatever had it just before the dialog took focus.
 - Closing a dialog no longer logs a `STRICT_READ_UNTRACKED` warning in a Solid development build.
 - `Table` (and `DataTable`) `wrap`: text wraps between words. A table with `wrap` broke short words when the columns were tight, `file.ts` becoming "file.t" / "s", because a word could break anywhere. A word too long for its column now makes the table scroll sideways, like a table without `wrap`.
+- `CodeBlock` and `Snippet` say "Copy failed" (button text and accessible name, for 1.5 s) when the browser refuses the clipboard write. The button used to stay on "Copy", so nothing told the reader the text was not copied.
 - A long `Modal` title no longer runs under the close button: the header keeps clear of it (and only when `showClose` is on). `Drawer`'s header kept 8px too little room for the same button and now matches.
 
 ## [0.5.0] - 2026-12-05

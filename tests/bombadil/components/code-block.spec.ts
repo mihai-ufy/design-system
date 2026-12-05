@@ -16,6 +16,6 @@ const blocks = extract((s: State) => [...s.document.querySelectorAll(".ds-codebl
   };
 }));
 export const line_numbers_sequential = always(() => blocks.current.every((b) => b.numsOk));
-export const copy_button_named = always(() => blocks.current.every((b) => b.btnName === "Copy code" || b.btnName === "Copied"));
+export const copy_button_named = always(() => blocks.current.every((b) => ["Copy code", "Copied", "Copy failed"].includes(b.btnName)));
 export const copy_button_not_submit = always(() => blocks.current.every((b) => b.btnType === "button"));
 export const code_is_keyboard_scrollable = always(() => blocks.current.every((b) => b.focusable && b.lines > 0));

@@ -11,7 +11,7 @@ type Viewport = keyof typeof VIEWPORTS;
 function BlockFrame(props: { block: BlockEntry }) {
   const [view, setView] = createSignal<"preview" | "code">("preview");
   const [vp, setVp] = createSignal<Viewport>("desktop");
-  const [copied, copy] = createCopy();
+  const [copied, copy, failed] = createCopy();
   // Mount a block only once it nears the viewport: 60 live blocks at once make the page heavy.
   const [seen, setSeen] = createSignal(typeof IntersectionObserver === "undefined");
   let stage: HTMLDivElement | undefined;
@@ -53,7 +53,7 @@ function BlockFrame(props: { block: BlockEntry }) {
             onChange={(v) => v && setView(v as "preview" | "code")}
             items={[{ value: "preview", label: "Preview" }, { value: "code", label: "Code" }]}
           />
-          <Button size="sm" variant="secondary" onClick={() => copy(props.block.code)}>{copied() ? "Copied" : "Copy code"}</Button>
+          <Button size="sm" variant="secondary" onClick={() => copy(props.block.code)}>{failed() ? "Copy failed" : copied() ? "Copied" : "Copy code"}</Button>
         </div>
       </header>
       <Show when={view() === "preview"} fallback={<CodeBlock class="blocks__code" code={props.block.code} language="tsx" filename={`${props.block.id}.tsx`} />}>
@@ -74,16 +74,26 @@ for (const b of BLOCKS) COUNTS.set(b.meta.category, (COUNTS.get(b.meta.category)
 export default function BlocksPage() {
   const [category, setCategory] = createSignal("All");
   const list = createMemo(() => (category() === "All" ? BLOCKS : BLOCKS.filter((b) => b.meta.category === category())));
+  let bar!: HTMLDivElement, filters!: HTMLElement, items!: HTMLDivElement;
+  // Deep in a long list, a shorter one would leave the reader past its end: when the list's start is above the
+  // sticky bar, scroll it back up to just under the bar (the bar on wide screens, the chips row on phones).
+  const pick = (c: string) => {
+    const sticky = getComputedStyle(bar).display === "contents" ? filters : bar;
+    const under = sticky.getBoundingClientRect().bottom + parseFloat(getComputedStyle(sticky).marginBottom);
+    const top = items.getBoundingClientRect().top;
+    if (top < under) window.scrollBy(0, top - under);
+    setCategory(c);
+  };
   return (
     <div class="blocks">
       <header class="blocks__hero">
         <h1>Blocks</h1>
         <Text color="muted">Ready-made sections and full pages built only from this design system's components. Preview them at any width, then copy the code.</Text>
       </header>
-      <div class="blocks__bar">
-        <nav class="blocks__filters" aria-label="Block categories">
+      <div ref={bar} class="blocks__bar">
+        <nav ref={filters} class="blocks__filters" aria-label="Block categories">
           <For each={["All", ...CATEGORIES]}>{(c) => (
-            <Toggle variant="outline" pressed={category() === c} onClick={() => setCategory(c)}>
+            <Toggle variant="outline" pressed={category() === c} onClick={() => pick(c)}>
               {c} <span class="blocks__chip-count">{COUNTS.get(c) ?? 0}</span>
             </Toggle>
           )}</For>
@@ -99,7 +109,7 @@ export default function BlocksPage() {
           />
         </div>
       </div>
-      <div class="blocks__list">
+      <div ref={items} class="blocks__list">
         <For each={list()}>{(b) => <BlockFrame block={b} />}</For>
       </div>
     </div>

@@ -17,14 +17,14 @@ export interface CodeBlockProps extends JSX.HTMLAttributes<HTMLDivElement> {
 
 export function CodeBlock(props: CodeBlockProps) {
   const rest = omit(props, "code", "language", "filename", "lineNumbers", "maxHeight", "class");
-  const [copied, copy] = createCopy();
+  const [copied, copy, failed] = createCopy();
   const lines = () => props.code.replace(/\n$/, "").split("\n");
   return (
     <div {...rest} class={["ds-codeblock", props.class]}>
       <div class="ds-codeblock__header">
         <span class="ds-codeblock__title">{props.filename ?? props.language ?? ""}</span>
-        <button type="button" class="ds-snippet__copy" aria-label={copied() ? "Copied" : "Copy code"} onClick={() => copy(props.code)}>
-          {copied() ? "Copied" : "Copy"}
+        <button type="button" class="ds-snippet__copy" aria-label={failed() ? "Copy failed" : copied() ? "Copied" : "Copy code"} onClick={() => copy(props.code)}>
+          {failed() ? "Copy failed" : copied() ? "Copied" : "Copy"}
         </button>
       </div>
       <pre

@@ -24,7 +24,7 @@ export default function Shop05() {
               <TableHeaderCell align="end">Items</TableHeaderCell>
               <TableHeaderCell>Status</TableHeaderCell>
               <TableHeaderCell align="end">Total</TableHeaderCell>
-              <TableHeaderCell><span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden" }}>Actions</span></TableHeaderCell>
+              <TableHeaderCell style={{ position: "relative" }}><span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden" }}>Actions</span></TableHeaderCell>
             </TableRow>
           </TableHead>
           <TableBody>

@@ -81,7 +81,7 @@ describe("Snippet", () => {
     expect([...container.firstElementChild!.attributes].map((a) => a.name)).toEqual(["class"]);
     expect(mount(() => <Snippet text="t" />).container.firstElementChild!.className.trim()).toBe("ds-snippet");
   });
-  it("a rejected clipboard write does not show Copied or throw unhandled", async () => {
+  it("a rejected clipboard write shows Copy failed, not Copied, and throws nothing unhandled", async () => {
     const unhandled = vi.fn();
     process.on("unhandledRejection", unhandled);
     const { container } = mount(() => <Snippet text="x" />);
@@ -92,7 +92,8 @@ describe("Snippet", () => {
     await settle();
     await new Promise((r) => setTimeout(r, 10));
     process.off("unhandledRejection", unhandled);
-    expect(b.textContent).toBe("Copy");
+    expect(b.textContent).toBe("Copy failed");
+    expect(b.getAttribute("aria-label")).toBe("Copy failed");
     expect(unhandled).not.toHaveBeenCalled();
   });
 });

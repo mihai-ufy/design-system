@@ -13,17 +13,17 @@ export interface SnippetProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "
 
 export function Snippet(props: SnippetProps) {
   const rest = omit(props, "text", "prompt", "onCopy", "class");
-  const [copied, copy] = createCopy();
+  const [copied, copy, failed] = createCopy();
   return (
     <div {...rest} class={["ds-snippet", props.class]}>
       <code class="ds-snippet__text" dir="ltr" data-prompt={props.prompt ?? "$"}>{props.text}</code>
       <button
         type="button"
         class="ds-snippet__copy"
-        aria-label={copied() ? "Copied" : "Copy to clipboard"}
+        aria-label={failed() ? "Copy failed" : copied() ? "Copied" : "Copy to clipboard"}
         onClick={() => { copy(props.text); props.onCopy?.(props.text); }}
       >
-        {copied() ? "Copied" : "Copy"}
+        {failed() ? "Copy failed" : copied() ? "Copied" : "Copy"}
       </button>
     </div>
   );
