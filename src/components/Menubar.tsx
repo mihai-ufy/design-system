@@ -1,29 +1,67 @@
-import { Menubar as KMenubar } from "@kobalte/core/menubar";
-import { omit } from "solid-js";
+import type { Placement } from "@floating-ui/dom";
+import { createContext, createSignal, createUniqueId, omit, onCleanup, Show, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Menu.css";
 import "./Menubar.css";
 import { Icon } from "../icons/Icon";
 import { check, chevronRight } from "../icons/glyphs";
-import { RtlLocale } from "./rtlLocale";
+import { createMenu, MenuContent, MenuItem, SubMenuTrigger, useMenu, type MenuState } from "./menuBase";
 import { useOverlayDir } from "./overlayDir";
+import { useControllable } from "./useControllable";
 
 export interface MenubarProps {
   children?: JSX.Element;
   class?: string;
   "aria-label"?: string;
-  /** Keyboard navigation loops from the last menu to the first. Default true (Kobalte). */
+  /** Keyboard navigation loops from the last menu to the first. Default true. */
   loop?: boolean;
   value?: string | null;
   defaultValue?: string;
   onValueChange?: (value: string | undefined | null) => void;
 }
 
-/** Horizontal desktop-style menu bar built on Kobalte's Menubar. Compose with MenubarMenu, MenubarTrigger, MenubarContent, ... */
+interface Bar {
+  value: () => string | null | undefined;
+  setValue: (v: string | null) => void;
+  /** Menus in order, by value. */
+  menus: { key: string; menu: MenuState }[];
+  /** The trigger that is the menubar's tab stop. */
+  current: () => string | undefined;
+  setCurrent: (key: string) => void;
+  move: (from: MenuState, step: 1 | -1, open: boolean) => void;
+}
+const BarContext = createContext<Bar>();
+const MenuKey = createContext<{ key: string; menu: MenuState }>();
+
+/** Horizontal desktop-style menu bar (in-house, ./menuBase). Compose with MenubarMenu, MenubarTrigger, MenubarContent, ... */
 export function Menubar(props: MenubarProps) {
-  const rest = omit(props, "class", "children");
   const dir = useOverlayDir();
-  return <RtlLocale><KMenubar {...rest} dir={dir()} class={["ds-menubar", props.class]}>{props.children}</KMenubar></RtlLocale>;
+  const [value, setValue] = useControllable<string | null | undefined>(() => props.value, props.defaultValue ?? null, (v) => props.onValueChange?.(v));
+  const [current, setCurrent] = createSignal<string | undefined>(undefined);
+  const bar: Bar = {
+    value,
+    setValue,
+    menus: [],
+    current: () => current() ?? bar.menus[0]?.key,
+    setCurrent,
+    move(from, step, open) {
+      const at = bar.menus.findIndex((x) => x.menu === from);
+      let next = at + step;
+      if (next < 0 || next >= bar.menus.length) {
+        if (props.loop === false) return;
+        next = (next + bar.menus.length) % bar.menus.length;
+      }
+      const target = bar.menus[next];
+      setCurrent(target.key);
+      if (open) { target.menu.focus = "first"; setValue(target.key); }
+      else target.menu.trigger()?.focus();
+    },
+  };
+  return (
+    <BarContext value={bar}>
+      <div role="menubar" aria-label={props["aria-label"]} dir={dir()} class={["ds-menubar", props.class]}>{props.children}</div>
+    </BarContext>
+  );
 }
 
 export interface MenubarMenuProps {
@@ -32,24 +70,67 @@ export interface MenubarMenuProps {
   children?: JSX.Element;
 }
 export function MenubarMenu(props: MenubarMenuProps) {
-  return <KMenubar.Menu value={props.value} gutter={4}>{props.children}</KMenubar.Menu>;
+  const bar = useContext(BarContext)!;
+  const dir = useOverlayDir();
+  const key = props.value ?? `menu-${createUniqueId()}`;
+  const menu = createMenu({
+    open: () => bar.value() === key,
+    onOpenChange: (v) => bar.setValue(v ? key : null),
+    placement: () => (dir() === "rtl" ? "bottom-end" : "bottom-start"),
+    dir,
+    bar: { move: (from, step) => bar.move(from, step, true) },
+  });
+  const entry = { key, menu };
+  bar.menus.push(entry);
+  onCleanup(() => bar.menus.splice(bar.menus.indexOf(entry), 1));
+  return <MenuKey value={entry}>{props.children}</MenuKey>;
 }
 
 interface ClassChildren { class?: string; children?: JSX.Element; disabled?: boolean }
 
 export function MenubarTrigger(props: ClassChildren) {
-  const rest = omit(props, "class", "children");
-  return <KMenubar.Trigger {...rest} class={["ds-menubar__trigger", props.class]}>{props.children}</KMenubar.Trigger>;
+  const bar = useContext(BarContext)!;
+  const { key, menu } = useContext(MenuKey)!;
+  const dir = useOverlayDir();
+  let pointer = "";
+  const toggle = () => { bar.setCurrent(key); menu.open() ? menu.hide() : menu.show("content"); };
+  return (
+    <button
+      type="button"
+      ref={menu.setTrigger}
+      id={menu.triggerId}
+      role="menuitem"
+      aria-haspopup="true"
+      {...menu.dataset()}
+      tabindex={bar.current() === key ? 0 : -1}
+      disabled={props.disabled}
+      data-disabled={props.disabled ? "" : undefined}
+      class={["ds-menubar__trigger", props.class]}
+      onPointerDown={(e) => { pointer = e.pointerType; if (!props.disabled && e.pointerType !== "touch" && e.button === 0 && !e.ctrlKey) toggle(); }}
+      onClick={() => { if (pointer === "touch" && !props.disabled) toggle(); pointer = ""; }}
+      // Another menu is open: hovering this trigger switches to its menu.
+      onPointerEnter={(e) => { if (e.pointerType === "mouse" && !props.disabled && bar.value() != null && !menu.open()) { bar.setCurrent(key); menu.show("content"); } }}
+      onFocus={() => bar.setCurrent(key)}
+      onKeyDown={(e) => {
+        if (props.disabled) return;
+        const next = dir() === "rtl" ? "ArrowLeft" : "ArrowRight";
+        const prev = next === "ArrowLeft" ? "ArrowRight" : "ArrowLeft";
+        if (e.key === next || e.key === prev) bar.move(menu, e.key === next ? 1 : -1, menu.open());
+        else if (e.key === "Home" || e.key === "End") { const t = bar.menus[e.key === "Home" ? 0 : bar.menus.length - 1]; bar.setCurrent(t.key); t.menu.trigger()?.focus(); }
+        else if (["Enter", " ", "ArrowDown", "ArrowUp"].includes(e.key)) menu.show(e.key === "ArrowUp" ? "last" : "first");
+        else return;
+        e.preventDefault();
+      }}
+    >
+      {props.children}
+    </button>
+  );
 }
 
 export function MenubarContent(props: ClassChildren) {
+  const { menu } = useContext(MenuKey)!;
   const dir = useOverlayDir();
-  const rest = omit(props, "class", "children");
-  return (
-    <KMenubar.Portal>
-      <KMenubar.Content {...rest} dir={dir()} class={["ds-menu ds-menubar__content", props.class]}>{props.children}</KMenubar.Content>
-    </KMenubar.Portal>
-  );
+  return <MenuContent menu={menu} dir={dir()} class={["ds-menu ds-menubar__content", props.class]}>{props.children}</MenuContent>;
 }
 
 export interface MenubarItemProps extends ClassChildren {
@@ -61,12 +142,9 @@ export interface MenubarItemProps extends ClassChildren {
 export function MenubarItem(props: MenubarItemProps) {
   const rest = omit(props, "class", "children", "inset", "danger");
   return (
-    <KMenubar.Item
-      {...rest}
-      class={["ds-menu__item", props.danger && "ds-menu__item--danger", props.inset && "ds-menubar__item--inset", props.class]}
-    >
+    <MenuItem {...rest} class={["ds-menu__item", props.danger && "ds-menu__item--danger", props.inset && "ds-menubar__item--inset", props.class]}>
       {props.children}
-    </KMenubar.Item>
+    </MenuItem>
   );
 }
 
@@ -79,14 +157,14 @@ export interface MenubarCheckboxItemProps extends ClassChildren {
   onChange?: (checked: boolean) => void;
 }
 export function MenubarCheckboxItem(props: MenubarCheckboxItemProps) {
-  const rest = omit(props, "class", "children");
+  const [checked, setChecked] = useControllable(() => props.checked, props.defaultChecked ?? false, (v) => props.onChange?.(v));
   return (
-    <KMenubar.CheckboxItem {...rest} class={["ds-menu__item ds-menubar__check-item", props.class]}>
+    <MenuItem role="menuitemcheckbox" checked={checked()} disabled={props.disabled} onSelect={() => setChecked(!checked())} class={["ds-menu__item ds-menubar__check-item", props.class]}>
       <span class="ds-menubar__indicator">
-        <KMenubar.ItemIndicator><Icon name="check" fallback={check} size="xs" /></KMenubar.ItemIndicator>
+        <Show when={checked()}><Icon name="check" fallback={check} size="xs" /></Show>
       </span>
       {props.children}
-    </KMenubar.CheckboxItem>
+    </MenuItem>
   );
 }
 
@@ -97,26 +175,32 @@ export interface MenubarRadioGroupProps {
   children?: JSX.Element;
   class?: string;
 }
+const RadioContext = createContext<{ value: () => string | undefined; set: (v: string) => void }>();
 export function MenubarRadioGroup(props: MenubarRadioGroupProps) {
-  const rest = omit(props, "class", "children");
-  return <KMenubar.RadioGroup {...rest} class={["ds-menubar__radio-group", props.class]}>{props.children}</KMenubar.RadioGroup>;
+  const [value, set] = useControllable<string | undefined>(() => props.value, props.defaultValue, (v) => props.onChange?.(v!));
+  return (
+    <RadioContext value={{ value, set }}>
+      <div role="group" class={["ds-menubar__radio-group", props.class]}>{props.children}</div>
+    </RadioContext>
+  );
 }
 
 export interface MenubarRadioItemProps extends ClassChildren { value: string }
 export function MenubarRadioItem(props: MenubarRadioItemProps) {
-  const rest = omit(props, "class", "children");
+  const group = useContext(RadioContext)!;
+  const checked = () => group.value() === props.value;
   return (
-    <KMenubar.RadioItem {...rest} class={["ds-menu__item ds-menubar__check-item", props.class]}>
+    <MenuItem role="menuitemradio" checked={checked()} disabled={props.disabled} onSelect={() => group.set(props.value)} class={["ds-menu__item ds-menubar__check-item", props.class]}>
       <span class="ds-menubar__indicator">
-        <KMenubar.ItemIndicator><Dot /></KMenubar.ItemIndicator>
+        <Show when={checked()}><Dot /></Show>
       </span>
       {props.children}
-    </KMenubar.RadioItem>
+    </MenuItem>
   );
 }
 
 export function MenubarSeparator(props: { class?: string }) {
-  return <KMenubar.Separator class={["ds-menu__separator", props.class]} />;
+  return <hr class={["ds-menu__separator", props.class]} />;
 }
 
 /** Non-interactive heading inside a menu. */
@@ -132,26 +216,35 @@ export function MenubarShortcut(props: { class?: string; children?: JSX.Element 
 }
 
 export interface MenubarSubProps { children?: JSX.Element; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }
+const SubContext = createContext<MenuState>();
 export function MenubarSub(props: MenubarSubProps) {
-  return <KMenubar.Sub {...props} gutter={4} shift={-4}>{props.children}</KMenubar.Sub>;
+  const parent = useMenu();
+  const dir = useOverlayDir();
+  const [open, setOpen] = useControllable(() => props.open, props.defaultOpen ?? false, (v) => props.onOpenChange?.(v));
+  const sub = createMenu({
+    open,
+    onOpenChange: setOpen,
+    parent,
+    placement: () => (dir() === "rtl" ? "left-start" : "right-start") as Placement,
+    dir,
+    gutter: 4,
+    alignOffset: -4,
+  });
+  return <SubContext value={sub}>{props.children}</SubContext>;
 }
 
 export function MenubarSubTrigger(props: ClassChildren & { inset?: boolean }) {
-  const rest = omit(props, "class", "children", "inset");
+  const sub = useContext(SubContext)!;
   return (
-    <KMenubar.SubTrigger {...rest} class={["ds-menu__item ds-menubar__sub-trigger", props.inset && "ds-menubar__item--inset", props.class]}>
+    <SubMenuTrigger sub={sub} disabled={props.disabled} class={["ds-menu__item ds-menubar__sub-trigger", props.inset && "ds-menubar__item--inset", props.class]}>
       <span class="ds-menu__label">{props.children}</span>
       <Icon name="chevron-right" fallback={chevronRight} size="xs" class="ds-menubar__chevron" />
-    </KMenubar.SubTrigger>
+    </SubMenuTrigger>
   );
 }
 
 export function MenubarSubContent(props: ClassChildren) {
+  const sub = useContext(SubContext)!;
   const dir = useOverlayDir();
-  const rest = omit(props, "class", "children");
-  return (
-    <KMenubar.Portal>
-      <KMenubar.SubContent {...rest} dir={dir()} class={["ds-menu ds-menubar__content", props.class]}>{props.children}</KMenubar.SubContent>
-    </KMenubar.Portal>
-  );
+  return <MenuContent menu={sub} dir={dir()} class={["ds-menu ds-menubar__content", props.class]}>{props.children}</MenuContent>;
 }

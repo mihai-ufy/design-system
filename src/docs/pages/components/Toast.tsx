@@ -65,8 +65,8 @@ toast.dismiss(id);`} />
 
       <Section title="Accessibility">
         <ul>
-          <li>The region is a labelled landmark; toasts are announced politely by screen readers.</li>
-          <li>Hovering or focusing a toast pauses its timer. Press <code>F6</code> to jump to the region.</li>
+          <li>The region is a labelled landmark; screen readers announce toasts as they appear.</li>
+          <li>Hovering or focusing a toast pauses its timer. Press <code>Alt+T</code> to jump to the toasts.</li>
           <li>Toasts can be dismissed with the close button, <code>Escape</code> or a swipe.</li>
           <li>Motion is reduced when the user prefers reduced motion.</li>
         </ul>

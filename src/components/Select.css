@@ -1,5 +1,7 @@
 @layer ds {
 .ds-select { display: flex; flex-direction: column; gap: var(--ds-space-1); font-size: var(--ds-text-sm); color: var(--ds-text); width: 100%; }
+/* The hidden native select that carries the value into forms. */
+.ds-select__native { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ds-select__label { font-weight: var(--ds-weight-medium); }
 .ds-select__hint { color: var(--ds-text-secondary); }
 .ds-select__error { color: var(--ds-danger-text); }
@@ -17,8 +19,8 @@
 .ds-select__icon { display: inline-flex; flex: none; color: var(--ds-text-secondary); transition: transform var(--ds-duration-fast) var(--ds-ease-standard); }
 .ds-select__trigger[data-expanded] .ds-select__icon { transform: rotate(180deg); }
 .ds-select__content { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-panel);
-  box-shadow: var(--ds-shadow-lg); z-index: 50; min-width: var(--kb-popper-anchor-width); font-size: var(--ds-text-input); color: var(--ds-text); }
-.ds-select__listbox { max-height: 260px; overflow-y: auto; padding: var(--ds-space-1); margin: 0; list-style: none; }
+  box-shadow: var(--ds-shadow-lg); z-index: 50; min-width: var(--ds-floating-anchor-width); font-size: var(--ds-text-input); color: var(--ds-text); }
+.ds-select__listbox { max-height: min(260px, calc(var(--ds-floating-available-height, 262px) - 2px)); overflow-y: auto; outline: none; padding: var(--ds-space-1); margin: 0; list-style: none; }
 .ds-select__item { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2);
   padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-sm); cursor: pointer; outline: none; }
 .ds-select__item[data-highlighted] { background: var(--ds-bg-alt); }

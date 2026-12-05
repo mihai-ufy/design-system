@@ -1,11 +1,9 @@
-import { Dialog } from "@kobalte/core/dialog";
 import { createMemo, createSignal, onCleanup, Show } from "solid-js";
-import { useControllable } from "./useControllable";
 import type { JSX } from "@solidjs/web";
 import "./Modal.css";
 import "./Menu.css";
 import "./CommandMenu.css";
-import { RtlLocale } from "./rtlLocale";
+import { createDialog, DialogContent, DialogOverlay, DialogPortal } from "./dialog";
 import { useOverlayDir } from "./overlayDir";
 
 export interface CommandItem {
@@ -36,8 +34,12 @@ export function CommandMenu(props: CommandMenuProps) {
   const dir = useOverlayDir();
   const [query, setQuery] = createSignal("");
   const [active, setActive] = createSignal(0);
-  const [open, setOpenState] = useControllable(() => props.open, props.defaultOpen ?? false, (v) => props.onOpenChange?.(v));
-  const setOpen = (v: boolean) => { setQuery(""); setActive(0); setOpenState(v); };
+  const d = createDialog({
+    open: () => props.open,
+    defaultOpen: props.defaultOpen,
+    onOpenChange: (v) => { setQuery(""); setActive(0); props.onOpenChange?.(v); },
+  });
+  const { open, setOpen } = d;
 
   if (props.hotkey !== false) {
     const onKey = (e: KeyboardEvent) => {
@@ -61,39 +63,37 @@ export function CommandMenu(props: CommandMenuProps) {
   };
 
   return (
-    <RtlLocale><Dialog open={open()} onOpenChange={setOpen}>
-      <Dialog.Portal>
-        <Dialog.Overlay class="ds-modal__overlay" />
-        <div class="ds-modal__positioner ds-cmd__positioner" dir={dir()}>
-          <Dialog.Content class="ds-cmd" aria-label="Command menu">
-            <input
-              class="ds-cmd__input" role="combobox" aria-expanded="true" aria-controls="ds-cmd-list" aria-autocomplete="list"
-              aria-activedescendant={results()[active()] ? `ds-cmd-${results()[active()].id}` : undefined}
-              placeholder={props.placeholder ?? "Type a command or search..."} value={query()}
-              onInput={(e) => { setQuery(e.currentTarget.value); setActive(0); }} onKeyDown={onKeyDown}
-            />
-            <div class="ds-cmd__list" id="ds-cmd-list" role="listbox">
-              {results().map((item, idx) => (
-                <>
-                  <Show when={item.group && item.group !== results()[idx - 1]?.group}>
-                    <div class="ds-menu__group-label" role="presentation">{item.group}</div>
-                  </Show>
-                  <div
-                    id={`ds-cmd-${item.id}`} role="option" aria-selected={idx === active() ? "true" : "false"} class="ds-menu__item ds-cmd__item"
-                    data-active={idx === active() ? "" : undefined}
-                    onPointerMove={() => setActive(idx)} onClick={() => run(item)}
-                  >
-                    <Show when={item.icon}><span class="ds-menu__icon" aria-hidden="true">{item.icon}</span></Show>
-                    <span class="ds-menu__label">{item.label}</span>
-                    <Show when={item.shortcut}><kbd class="ds-menu__shortcut">{item.shortcut}</kbd></Show>
-                  </div>
-                </>
-              ))}
-              <Show when={!results().length}><div class="ds-cmd__empty" role="status">{props.emptyText ?? "No results found."}</div></Show>
-            </div>
-          </Dialog.Content>
-        </div>
-      </Dialog.Portal>
-    </Dialog></RtlLocale>
+    <DialogPortal dialog={d}>
+      <DialogOverlay dialog={d} class="ds-modal__overlay" />
+      <div class="ds-modal__positioner ds-cmd__positioner" dir={dir()}>
+        <DialogContent dialog={d} class="ds-cmd" aria-label="Command menu">
+          <input
+            class="ds-cmd__input" role="combobox" aria-expanded="true" aria-controls="ds-cmd-list" aria-autocomplete="list"
+            aria-activedescendant={results()[active()] ? `ds-cmd-${results()[active()].id}` : undefined}
+            placeholder={props.placeholder ?? "Type a command or search..."} value={query()}
+            onInput={(e) => { setQuery(e.currentTarget.value); setActive(0); }} onKeyDown={onKeyDown}
+          />
+          <div class="ds-cmd__list" id="ds-cmd-list" role="listbox">
+            {results().map((item, idx) => (
+              <>
+                <Show when={item.group && item.group !== results()[idx - 1]?.group}>
+                  <div class="ds-menu__group-label" role="presentation">{item.group}</div>
+                </Show>
+                <div
+                  id={`ds-cmd-${item.id}`} role="option" aria-selected={idx === active() ? "true" : "false"} class="ds-menu__item ds-cmd__item"
+                  data-active={idx === active() ? "" : undefined}
+                  onPointerMove={() => setActive(idx)} onClick={() => run(item)}
+                >
+                  <Show when={item.icon}><span class="ds-menu__icon" aria-hidden="true">{item.icon}</span></Show>
+                  <span class="ds-menu__label">{item.label}</span>
+                  <Show when={item.shortcut}><kbd class="ds-menu__shortcut">{item.shortcut}</kbd></Show>
+                </div>
+              </>
+            ))}
+            <Show when={!results().length}><div class="ds-cmd__empty" role="status">{props.emptyText ?? "No results found."}</div></Show>
+          </div>
+        </DialogContent>
+      </div>
+    </DialogPortal>
   );
 }

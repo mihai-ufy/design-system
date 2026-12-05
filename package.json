@@ -10,7 +10,6 @@
     "components",
     "ui",
     "design-tokens",
-    "kobalte",
     "icons"
   ],
   "license": "MIT",
@@ -91,14 +90,8 @@
     "prepack": "npm run build:lib"
   },
   "peerDependencies": {
-    "@kobalte/core": "^2.0.0",
     "@solidjs/web": "^2.0.0",
     "solid-js": "^2.0.0"
-  },
-  "peerDependenciesMeta": {
-    "@kobalte/core": {
-      "optional": true
-    }
   },
   "dependencies": {
     "@floating-ui/dom": "^1.8.0"
@@ -111,7 +104,6 @@
     "@iconify-json/ph": "^1.2.2",
     "@iconify-json/ri": "^1.2.10",
     "@iconify-json/tabler": "^1.2.49",
-    "@kobalte/core": "^2.0.0",
     "@solidjs/web": "^2.0.4",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/vitest-runner": "^10.1.1",

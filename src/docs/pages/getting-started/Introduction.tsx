@@ -25,7 +25,7 @@ export default function IntroductionPage() {
           columns={["Part", "Where", "What it gives you"]}
           rows={[
             ["Tokens", <code>src/tokens/tokens.css</code>, "Color scales, semantic colors, type, spacing, radius, shadows, materials, icons, grid and motion."],
-            ["Components", <code>@neaguio/design-system</code>, "Over 100 components, from Button and TextField to DataTable and Chart; overlays and menus are built on Kobalte."],
+            ["Components", <code>@neaguio/design-system</code>, "Over 100 components, from Button and TextField to DataTable and Chart."],
             ["Docs", <code>src/docs</code>, "This site: foundations, component pages and guides."],
             [<><code>ds</code> CLI</>, <code>cli/ds.mjs</code>, "Search and lookup of components and tokens from the terminal, with no dependencies."],
           ]}

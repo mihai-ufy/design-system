@@ -2,7 +2,7 @@
 .ds-toast-region { position: fixed; z-index: 1000; bottom: var(--ds-space-4); inset-inline-end: var(--ds-space-4); width: 380px; max-width: calc(100vw - 2 * var(--ds-space-4)); }
 .ds-toast-list { display: flex; flex-direction: column; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; outline: none; }
 
-.ds-toast { --ds-toast-accent: var(--ds-border); display: flex; align-items: flex-start; gap: var(--ds-space-3);
+.ds-toast { --ds-toast-accent: var(--ds-border); display: flex; align-items: flex-start; gap: var(--ds-space-3); user-select: none; touch-action: none;
   padding: var(--ds-space-3) var(--ds-space-4); background: var(--ds-surface); color: var(--ds-text);
   border: 1px solid var(--ds-border); border-inline-start: 3px solid var(--ds-toast-accent); border-radius: var(--ds-radius-panel);
   box-shadow: var(--ds-shadow-lg); font-family: var(--ds-font); font-size: var(--ds-text-input); }
@@ -12,7 +12,7 @@
 .ds-toast--warning { --ds-toast-accent: var(--ds-warning); }
 .ds-toast[data-opened] { animation: ds-toast-in var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-toast[data-closed] { animation: ds-toast-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
-.ds-toast[data-swipe="move"] { transform: translateX(var(--kb-toast-swipe-move-x)); }
+.ds-toast[data-swipe="move"] { transform: translateX(var(--ds-toast-swipe-move-x)); }
 .ds-toast[data-swipe="cancel"] { transform: translateX(0); transition: transform var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-toast[data-swipe="end"] { animation: ds-toast-swipe var(--ds-duration-base) var(--ds-ease-exit) forwards; }
 
@@ -27,8 +27,8 @@
 
 @keyframes ds-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes ds-toast-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes ds-toast-swipe { from { transform: translateX(var(--kb-toast-swipe-end-x)); } to { transform: translateX(100%); } }
+@keyframes ds-toast-swipe { from { transform: translateX(var(--ds-toast-swipe-end-x)); } to { transform: translateX(100%); } }
 [dir="rtl"] .ds-toast[data-swipe="end"] { animation-name: ds-toast-swipe-rtl; }
-@keyframes ds-toast-swipe-rtl { from { transform: translateX(var(--kb-toast-swipe-end-x)); } to { transform: translateX(-100%); } }
+@keyframes ds-toast-swipe-rtl { from { transform: translateX(var(--ds-toast-swipe-end-x)); } to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) { .ds-toast[data-opened], .ds-toast[data-closed], .ds-toast[data-swipe="end"] { animation-duration: 1ms; } }
 }
