@@ -201,4 +201,29 @@ describe("Calendar", () => {
     expect(cell(container, 20)).toBe(before);
     expect(sel(container)).toEqual([before]);
   });
+
+  // The day buttons stay mounted by position. Clicking an outside day moves the grid to its month, so the button that
+  // was clicked (and has focus) shows another day; here the first cell becomes November 30, before min, and disabled,
+  // which dropped focus to <body> (Bombadil: components/date-picker, "Departure").
+  it("clicking an outside day keeps focus on that day when the grid moves to its month", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => (
+      <Calendar defaultValue={new Date(2027, 0, 17)} min={new Date(2026, 11, 5)} weekStart={1} locale="en-US" onChange={fn} />
+    ));
+    const dec28 = cell(container, 28, true);
+    expect(dec28.getAttribute("aria-label")).toBe("Monday, December 28, 2026");
+    await user.click(dec28); await settle();
+    expect(title(container)).toBe("December 2026");
+    expect((fn.mock.calls[0][0] as Date).toDateString()).toBe(new Date(2026, 11, 28).toDateString());
+    const a = document.activeElement as HTMLButtonElement;
+    expect(a.getAttribute("aria-label")).toBe("Monday, December 28, 2026");
+    expect(a.disabled).toBe(false);
+    expect(a.tabIndex).toBe(0);
+  });
+  it("clicking an outside day moves focus to that day, not the day now in the clicked cell", async () => {
+    const { container, user, settle } = mount(() => <Calendar defaultValue={jun} locale="en-US" />);
+    await user.click(cell(container, 30, true)); await settle();
+    expect(title(container)).toBe("May 2024");
+    expect(document.activeElement!.getAttribute("aria-label")).toBe("Thursday, May 30, 2024");
+  });
 });

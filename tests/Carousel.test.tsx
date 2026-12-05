@@ -214,6 +214,51 @@ describe("Carousel", () => {
       expect(scrollTo).toHaveBeenLastCalledWith({ left: 150, behavior: "instant" });
     } finally { vi.unstubAllGlobals(); }
   });
+  // At rest, Chrome usually re-snaps when the slides change size, but not always: Bombadil saw "Project cards" stay at
+  // 711px (slide 4 at 237px) after the docs menu removed the page's scrollbar and the slides grew to 252px.
+  describe("a resize at rest keeps the slide it rests on", () => {
+    const withRO = async (run: (resize: () => void) => Promise<void>) => {
+      const cbs: (() => void)[] = [];
+      vi.stubGlobal("ResizeObserver", class { constructor(cb: () => void) { cbs.push(cb); } observe() {} disconnect() {} });
+      try { await run(() => cbs.forEach((cb) => cb())); } finally { vi.unstubAllGlobals(); }
+    };
+    /** Slides become 150px wide; the browser keeps the scroll offset `at` (it did not re-snap) or moves it. */
+    const grow = (container: HTMLElement, scrollTo: ReturnType<typeof vi.fn>, at: number) => {
+      const { vp } = layout(container, { size: 150 });
+      vp.scrollTo = scrollTo as any;
+      vp.scrollLeft = at;
+    };
+    it("after a button scroll", () => withRO(async (resize) => {
+      const { container, user } = mount(ui());
+      const { scrollTo, land } = layout(container);
+      await user.click(btns(container)[1]);
+      land(); // at rest on slide 2 (100px)
+      grow(container, scrollTo, 100);
+      resize();
+      expect(scrollTo).toHaveBeenLastCalledWith({ left: 150, behavior: "instant" });
+    }));
+    it("after the user's own scroll", () => withRO(async (resize) => {
+      const { container } = mount(ui());
+      const { vp, scrollTo } = layout(container);
+      vp.scrollLeft = 200; // swiped to slide 3
+      vp.dispatchEvent(new Event("scroll"));
+      vp.dispatchEvent(new Event("scrollend"));
+      flush();
+      grow(container, scrollTo, 200);
+      resize();
+      expect(scrollTo).toHaveBeenLastCalledWith({ left: 300, behavior: "instant" });
+    }));
+    it("and leaves a browser that re-snapped alone", () => withRO(async (resize) => {
+      const { container, user } = mount(ui());
+      const { scrollTo, land } = layout(container);
+      await user.click(btns(container)[1]);
+      land();
+      grow(container, scrollTo, 150);
+      const calls = scrollTo.mock.calls.length;
+      resize();
+      expect(scrollTo.mock.calls.length).toBe(calls);
+    }));
+  });
   it("focusing a control in a hidden slide scrolls that slide into view", () => {
     const { container } = mount(ui({}, () => <button>Buy</button>));
     const { scrollTo } = layout(container);

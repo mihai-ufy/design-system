@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { DatePicker, fromISODate, toISODate } from "../src/components/DatePicker";
 import { DirectionProvider } from "../src/components/Direction";
 import { Field } from "../src/components/Field";
@@ -158,6 +158,32 @@ describe("DatePicker", () => {
     expect(fromISODate("2024-02-30")).toBeNull();
     expect(fromISODate("")).toBeNull();
     expect(fromISODate("15/05/2024")).toBeNull();
+  });
+  // Like Popover, Modal and Drawer: a calendar fading out has given focus back to the trigger, so a press on it must go
+  // to what is under it. A press that landed moved the grid to another month under the focused day button and dropped
+  // focus when that button became a disabled day (Bombadil: components/date-picker).
+  it("picking a day of another month gives focus back to the trigger, not to the closing calendar", async () => {
+    useStyles("src/components/DatePicker.css");
+    const { container, user } = mount(() => <DatePicker defaultValue={new Date(2027, 0, 17)} min={new Date(2026, 11, 5)} weekStart={1} locale="en-US" />);
+    await user.click(trigger(container));
+    await settle();
+    await user.click(document.body.querySelector<HTMLElement>('[aria-label="Monday, December 28, 2026"]')!);
+    await settle(); await new Promise((r) => setTimeout(r)); await settle();
+    expect(trigger(container).textContent).toContain("December 28, 2026");
+    expect(document.activeElement).toBe(trigger(container));
+  });
+  it("a calendar animating out takes no presses", async () => {
+    useStyles("src/components/DatePicker.css");
+    const { container, user } = mount(() => <DatePicker defaultValue={d} locale="en-US" />);
+    await user.click(trigger(container));
+    await settle();
+    const content = document.body.querySelector<HTMLElement>(".ds-datepicker__content")!;
+    expect(getComputedStyle(content).pointerEvents).not.toBe("none");
+    await user.click(day(20));
+    await settle();
+    expect(content.isConnected).toBe(true);
+    expect(content.hasAttribute("data-closed")).toBe(true);
+    expect(getComputedStyle(content).pointerEvents).toBe("none");
   });
 });
 

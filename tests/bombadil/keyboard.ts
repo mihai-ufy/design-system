@@ -264,13 +264,26 @@ export function keyboardModel() {
       // Not passive: Chrome would scroll before a passive wheel listener on window runs, and the check would see it.
       // A pointer moving over a list makes the option under it active, and typed text (Bombadil inserts it without key
       // events) filters or reopens a list: user actions like a press.
-      for (const type of ["pointermove", "pointerdown", "wheel", "beforeinput"]) w.addEventListener(type, flush, { capture: true, passive: false });
+      for (const type of ["wheel", "beforeinput"]) w.addEventListener(type, flush, { capture: true, passive: false });
+      // A pointer moving onto something else acts before its pointermove: pointerout and pointerover come first (a
+      // menubar switches menus on pointerenter). Those two with the pointer where it was are the page changing under
+      // it, maybe in answer to the key, so they do not count.
+      let px = NaN, py = NaN;
+      for (const type of ["pointerout", "pointerover", "pointermove", "pointerdown"]) {
+        w.addEventListener(type, (e: PointerEvent) => {
+          const still = e.clientX === px && e.clientY === py;
+          px = e.clientX; py = e.clientY;
+          if (!still || e.type === "pointermove" || e.type === "pointerdown") flush();
+        }, true);
+      }
       for (const type of ["resize", "hashchange"]) w.addEventListener(type, drop, true);
       w.addEventListener("keydown", (e: KeyboardEvent) => {
         flush();
         const t = ae() as HTMLElement | null;
-        // A widget in a layer that is animating out (or made inert) is going away: its keys are not checked.
-        if (!t || t === d.body || t.closest("[data-closed], [inert]") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing || !KEYS.includes(e.key)) return;
+        // A widget in a layer that is animating out (or made inert) is going away: its keys are not checked. A key the
+        // keyboard sends goes to what has focus; one a spec dispatches on something else (the carousel spec's bursts
+        // on a viewport that did not take focus) says nothing about the focused widget.
+        if (!t || t === d.body || e.target !== t || t.closest("[data-closed], [inert]") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing || !KEYS.includes(e.key)) return;
         const checks = rules.map((r) => { try { return r(e.key, t); } catch { return undefined; } }).filter((c) => !!c);
         if (!checks.length) return;
         pending = () => { for (const c of checks) { try { const m = c(); if (m) k.misses.push(m); } catch { /* the widget went away */ } } };

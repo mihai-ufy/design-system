@@ -37,7 +37,8 @@ export function Carousel(props: CarouselProps) {
   // Where a button/key scroll is heading. Rapid presses step on from here instead of from the
   // mid-animation position, so N fast clicks move exactly N pages and land on a slide.
   let target: number | undefined;
-  // The slide that target belongs to ("end" = the end of the range), to re-aim after a resize.
+  // The slide that target belongs to, or that the scroller rests on ("end" = the end of the range), to re-aim at
+  // after a resize.
   let targetSlide: number | "end" = 0;
   let idle: ReturnType<typeof setTimeout> | undefined;
   const observers: { disconnect(): void }[] = [];
@@ -61,8 +62,15 @@ export function Carousel(props: CarouselProps) {
   };
 
   const release = () => { clearTimeout(idle); target = undefined; };
-  // Scrolling has finished (or the user took over): drop the pending target and sync the controls.
-  const settle = () => { release(); update(); };
+  /** The slide whose start is nearest `p`. */
+  const nearest = (s: number[], p: number) => s.reduce((best, x, i) => (Math.abs(x - p) < Math.abs(s[best] - p) ? i : best), 0);
+  // Scrolling has finished (or the user took over): drop the pending target, note the slide it rests on and sync
+  // the controls.
+  const settle = () => {
+    release();
+    if (viewport) { const p = pos(viewport), m = max(viewport); targetSlide = m > 0 && p >= m - 1 ? "end" : nearest(starts(viewport), p); }
+    update();
+  };
   const scrollTo = (vp: HTMLElement, to: number, instant = false) => {
     const m = max(vp);
     target = to;
@@ -86,9 +94,7 @@ export function Carousel(props: CarouselProps) {
     });
     const s = starts(viewport);
     if (!s.length) return setStatus("");
-    let current = 0;
-    s.forEach((x, i) => { if (Math.abs(x - p) < Math.abs(s[current] - p)) current = i; });
-    setStatus(`Slide ${current + 1} of ${s.length}`);
+    setStatus(`Slide ${nearest(s, p) + 1} of ${s.length}`);
   };
 
   /** Page by one viewport: to the furthest slide start within a viewport, but at least one slide. */
@@ -158,11 +164,12 @@ export function Carousel(props: CarouselProps) {
     // The ref runs before layout; re-check once the viewport (and its slides) have a size,
     // and whenever slides are added or removed.
     if (typeof ResizeObserver !== "undefined") {
-      // A resize mid-scroll leaves the old pixel target between slides (Chrome won't re-snap after a
-      // programmatic smooth scroll), so re-aim at the same slide in the new layout.
+      // A resize leaves the old pixel offset between slides: mid-scroll (Chrome won't re-snap after a programmatic
+      // smooth scroll) and at rest (Chrome usually re-snaps, but not always). Re-aim at the same slide in the new
+      // layout, unless the browser already has.
       const ro = new ResizeObserver(() => {
-        if (target === undefined) return update();
         const to = targetSlide === "end" ? max(el) : starts(el)[targetSlide] ?? max(el);
+        if (target === undefined && Math.abs(pos(el) - to) <= 1) return update();
         scrollTo(el, to, true);
       });
       ro.observe(el);
