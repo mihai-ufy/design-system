@@ -1,4 +1,4 @@
-import { createEffect, createSignal, omit, onCleanup, Show } from "solid-js";
+import { createEffect, createSignal, omit, onCleanup, Show, untrack } from "solid-js";
 import { Portal, type JSX } from "@solidjs/web";
 import type { Direction } from "./Direction";
 import { createFloating, type Placement } from "./floating";
@@ -243,10 +243,9 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
   function Content(props: HoverOverlayContentProps) {
     const rest = omit(props, "placement", "gutter", "dir", "style", "children");
     // `exited` turns true once the closing animation has finished; until then the closed content stays mounted.
-    const [exited, setExited] = createSignal(!open());
-    createEffect(open, (isOpen) => {
+    const [exited, setExited] = createSignal(!untrack(open));
+    createEffect(() => ({ isOpen: open(), el: content() }), ({ isOpen, el }) => {
       if (isOpen) { setExited(false); return; }
-      const el = content();
       if (!el) { setExited(true); return; }
       return afterExitAnimation(el, () => setExited(true));
     });
@@ -258,7 +257,7 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
     // moving a Portal to another mount leaves a stale copy of its content behind.
     const [host, setHost] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
     createEffect(trigger, (t) => {
-      if (!t || host()) return;
+      if (!t || untrack(host)) return;
       let frame = 0;
       const find = () => {
         if (t.isConnected) setHost(t.closest<HTMLElement>('[role="dialog"], [role="alertdialog"]') ?? t.ownerDocument.body);

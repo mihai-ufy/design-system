@@ -1,6 +1,6 @@
 import "./field-base.css";
 import "./Combobox.css";
-import { createSignal, createUniqueId, For, Show } from "solid-js";
+import { createEffect, createSignal, createUniqueId, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { Icon } from "../icons/Icon";
@@ -44,11 +44,21 @@ export function ComboboxBase(props: ComboboxBaseProps) {
     !typing() || (props.filter ? props.filter(o, query()) : o.label.toLowerCase().includes(query().toLowerCase())));
   const text = () => (typing() || props.multiple ? query() : labelOf(props.selected[0] ?? ""));
   const close = () => { setOpen(false); setTyping(false); setQuery(""); };
+  // Reopening starts on the selected option (or the first), not wherever the last session left off.
+  const show = () => {
+    if (open()) return;
+    setActive(Math.max(0, shown().findIndex((o) => props.selected.includes(o.value))));
+    setOpen(true);
+  };
   const pick = (o: ComboboxOption | undefined) => {
     if (!o || o.disabled) return;
     props.onSelect(o.value);
     if (props.multiple) { setQuery(""); setTyping(false); } else close();
   };
+  // Focus stays in the input, so the browser does not scroll the list to the active option by itself.
+  createEffect(() => (open() ? shown()[active()]?.value : undefined), (v) => {
+    if (v !== undefined) document.getElementById(`${id}-opt-${v}`)?.scrollIntoView({ block: "nearest" });
+  });
   const move = (d: number) => {
     const n = shown().length;
     if (n) setActive((active() + d + n) % n);
@@ -56,7 +66,7 @@ export function ComboboxBase(props: ComboboxBaseProps) {
   const onKeyDown: JSX.EventHandler<HTMLInputElement, KeyboardEvent> = (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      if (!open()) setOpen(true); else move(e.key === "ArrowDown" ? 1 : -1);
+      if (!open()) show(); else move(e.key === "ArrowDown" ? 1 : -1);
     } else if (e.key === "Enter" && open()) {
       e.preventDefault();
       pick(shown()[active()]);
@@ -96,8 +106,8 @@ export function ComboboxBase(props: ComboboxBaseProps) {
             disabled={props.disabled}
             value={text()}
             onInput={(e) => { setQuery(e.currentTarget.value); setTyping(true); setOpen(true); setActive(0); }}
-            onFocus={() => setOpen(true)}
-            onClick={() => setOpen(true)}
+            onFocus={show}
+            onClick={show}
             onBlur={close}
             onKeyDown={onKeyDown}
           />

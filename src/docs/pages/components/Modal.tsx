@@ -22,21 +22,29 @@ const props: PropRow[] = [
 
 export default function ModalPage() {
   const [open, setOpen] = createSignal(false);
+  const [heroOpen, setHeroOpen] = createSignal(false);
+  const [formOpen, setFormOpen] = createSignal(false);
   return (
     <PageShell title="Modal" section="Components" description="Interrupts the page to request a focused decision or input; it traps focus, dims the content behind it and closes with Escape or a click outside.">
-      <Example code={`<Modal
+      <Example code={`const [open, setOpen] = createSignal(false);
+
+<Modal
+  open={open()}
+  onOpenChange={setOpen}
   trigger={<Button>Open modal</Button>}
   title="Edit profile"
   description="Changes are visible to your team."
-  actions={<Button variant="ghost">Cancel</Button>}
+  actions={<Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>}
 >
   Modal body content goes here.
 </Modal>`}>
         <Modal
+          open={heroOpen()}
+          onOpenChange={setHeroOpen}
           trigger={<Button>Open modal</Button>}
           title="Edit profile"
           description="Changes are visible to your team."
-          actions={<Button variant="ghost">Cancel</Button>}
+          actions={<Button variant="ghost" onClick={() => setHeroOpen(false)}>Cancel</Button>}
         >
           Modal body content goes here.
         </Modal>
@@ -93,18 +101,24 @@ export default function ModalPage() {
       </Section>
 
       <Section title="Form" description="With onSubmit, body and actions share one form: a submit button in actions (or Enter in a field) submits it.">
-        <Example code={`<Modal
+        <Example code={`const [open, setOpen] = createSignal(false);
+
+<Modal
+  open={open()}
+  onOpenChange={setOpen}
   trigger={<Button>Rename</Button>}
   title="Rename project"
-  onSubmit={(e) => save(new FormData(e.currentTarget as HTMLFormElement))}
+  onSubmit={(e) => { save(new FormData(e.currentTarget as HTMLFormElement)); setOpen(false); }}
   actions={<Button type="submit">Save</Button>}
 >
   <TextField name="name" label="Name" />
 </Modal>`}>
           <Modal
+            open={formOpen()}
+            onOpenChange={setFormOpen}
             trigger={<Button>Rename</Button>}
             title="Rename project"
-            onSubmit={() => {}}
+            onSubmit={() => setFormOpen(false)}
             actions={<Button type="submit">Save</Button>}
           >
             <TextField name="name" label="Name" />

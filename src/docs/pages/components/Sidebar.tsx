@@ -1,3 +1,4 @@
+import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import {
@@ -24,6 +25,7 @@ const Dot = () => <svg viewBox="0 0 16 16" width="16" height="16" fill="currentC
 
 function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right"; defaultOpen?: boolean }) {
   const side = p.side ?? "left";
+  const [active, setActive] = createSignal("Dashboard");
   return (
     <div class="sbd__box">
       <SidebarProvider defaultOpen={p.defaultOpen}>
@@ -34,16 +36,16 @@ function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right"; 
             <SidebarGroup>
               <SidebarGroupLabel>Platform</SidebarGroupLabel>
               <SidebarMenu>
-                <SidebarMenuItem><SidebarMenuButton icon={<Dot />} isActive title="Dashboard">Dashboard</SidebarMenuButton></SidebarMenuItem>
-                <SidebarMenuItem><SidebarMenuButton icon={<Dot />} title="Projects">Projects</SidebarMenuButton></SidebarMenuItem>
-                <SidebarMenuItem><SidebarMenuButton icon={<Dot />} title="Settings">Settings</SidebarMenuButton></SidebarMenuItem>
+                <For each={["Dashboard", "Projects", "Settings"]}>{(item) => (
+                  <SidebarMenuItem><SidebarMenuButton icon={<Dot />} isActive={active() === item} title={item} onClick={() => setActive(item)}>{item}</SidebarMenuButton></SidebarMenuItem>
+                )}</For>
               </SidebarMenu>
             </SidebarGroup>
           </SidebarContent>
           <SidebarFooter>Signed in</SidebarFooter>
         </Sidebar>
         <SidebarInset>
-          <div class="sbd__bar"><SidebarTrigger /><span>Dashboard</span></div>
+          <div class="sbd__bar"><SidebarTrigger /><span>{active()}</span></div>
           <div class="sbd__body">Press <KeyboardInput keys={["Ctrl", "B"]} size="sm" /> or <KeyboardInput keys={["⌘", "B"]} size="sm" />, or use the trigger.</div>
         </SidebarInset>
       </SidebarProvider>
@@ -51,7 +53,9 @@ function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right"; 
   );
 }
 
-const demoCode = (attrs: string, provider = "") => `<SidebarProvider${provider}>
+const demoCode = (attrs: string, provider = "") => `const [active, setActive] = createSignal("Dashboard");
+
+<SidebarProvider${provider}>
   <Sidebar${attrs} aria-label="Main">
     <SidebarHeader>Acme</SidebarHeader>
     <SidebarContent>
@@ -59,7 +63,9 @@ const demoCode = (attrs: string, provider = "") => `<SidebarProvider${provider}>
         <SidebarGroupLabel>Platform</SidebarGroupLabel>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton icon={<DotIcon />} isActive title="Dashboard">Dashboard</SidebarMenuButton>
+            <SidebarMenuButton icon={<DotIcon />} isActive={active() === "Dashboard"} title="Dashboard" onClick={() => setActive("Dashboard")}>
+              Dashboard
+            </SidebarMenuButton>
           </SidebarMenuItem>
           …
         </SidebarMenu>

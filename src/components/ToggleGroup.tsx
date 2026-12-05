@@ -38,11 +38,13 @@ export function ToggleGroup(props: ToggleGroupProps) {
   const multiple = () => props.type === "multiple";
   const variant = () => props.variant ?? "default";
   const orientation = () => props.orientation ?? "horizontal";
-  const asList = (v: string | string[] | undefined) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
-  const [value, setValue] = useControllable<string | string[] | undefined>(
-    () => props.value,
+  const asList = (v: string | string[] | null | undefined) => (v == null ? [] : Array.isArray(v) ? v : [v]);
+  // A cleared single group reports `undefined`, so a controlled `value={undefined}` means "nothing pressed" (null here),
+  // not "uncontrolled"; otherwise a stale internal value would show up once the parent clears it.
+  const [value, setValue] = useControllable<string | string[] | null | undefined>(
+    () => ("value" in props ? (props.value ?? null) : undefined),
     props.defaultValue,
-    (v) => props.onChange?.(v),
+    (v) => props.onChange?.(v ?? undefined),
   );
   const pressed = createMemo(() => asList(value()));
   const isDisabled = (item: ToggleGroupItem) => !!(props.disabled || item.disabled);

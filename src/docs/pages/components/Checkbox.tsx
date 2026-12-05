@@ -82,12 +82,14 @@ export default function CheckboxPage() {
 <For each={["Design", "Engineering", "Marketing"]}>{(n, i) => (
   <Checkbox label={n} checked={items()[i()]} onChange={(v) => toggle(i(), v)} />
 )}</For>`}>
-          <Checkbox label="Select all" checked={all()} indeterminate={some() && !all()} onChange={toggleAll} />
-          <For each={["Design", "Engineering", "Marketing"]}>{(n, i) => (
-            <div style={{ "padding-inline-start": "var(--ds-space-6)" }}>
-              <Checkbox label={n} checked={items()[i()]} onChange={(v) => toggle(i(), v)} />
-            </div>
-          )}</For>
+          <div style={{ display: "grid", gap: "var(--ds-space-3)", "justify-items": "start" }}>
+            <Checkbox label="Select all" checked={all()} indeterminate={some() && !all()} onChange={toggleAll} />
+            <For each={["Design", "Engineering", "Marketing"]}>{(n, i) => (
+              <div style={{ "padding-inline-start": "var(--ds-space-6)" }}>
+                <Checkbox label={n} checked={items()[i()]} onChange={(v) => toggle(i(), v)} />
+              </div>
+            )}</For>
+          </div>
         </Example>
       </Section>
 

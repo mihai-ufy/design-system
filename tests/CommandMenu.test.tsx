@@ -82,6 +82,15 @@ describe("CommandMenu", () => {
     await user.keyboard("{ArrowDown}"); await settle();
     expect(active()).toBe(0);
   });
+  it("scrolls the active item into view (focus stays in the input)", async () => {
+    const spy = vi.spyOn(Element.prototype, "scrollIntoView");
+    const { user, settle } = mount(() => <CommandMenu items={mk()} defaultOpen />);
+    await settle(); await ready();
+    spy.mockClear();
+    await user.keyboard("{ArrowUp}"); await settle();
+    expect(spy.mock.contexts.at(-1)).toBe(items()[3]);
+    spy.mockRestore();
+  });
   it("Enter runs active item, closes, and fires onOpenChange(false)", async () => {
     const o = vi.fn(); const oc = vi.fn();
     const { user, settle } = mount(() => <CommandMenu items={mk({ o })} defaultOpen onOpenChange={oc} />);

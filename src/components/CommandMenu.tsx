@@ -1,4 +1,4 @@
-import { createMemo, createSignal, onCleanup, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, onCleanup, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Modal.css";
 import "./Menu.css";
@@ -53,6 +53,11 @@ export function CommandMenu(props: CommandMenuProps) {
     const q = query().trim().toLowerCase();
     return props.items.filter((i) => !q || `${i.label} ${i.keywords ?? ""}`.toLowerCase().includes(q));
   });
+  let list: HTMLDivElement | undefined;
+  // Focus stays in the input, so the browser does not scroll the list to the active option by itself.
+  createEffect(() => (open() ? active() : -1), (i) => {
+    if (i >= 0) list?.querySelectorAll("[role=option]")[i]?.scrollIntoView({ block: "nearest" });
+  });
   const run = (i?: CommandItem) => { if (!i) return; setOpen(false); i.onSelect?.(); };
   const onKeyDown = (e: KeyboardEvent) => {
     const n = results().length;
@@ -73,7 +78,7 @@ export function CommandMenu(props: CommandMenuProps) {
             placeholder={props.placeholder ?? "Type a command or search..."} value={query()}
             onInput={(e) => { setQuery(e.currentTarget.value); setActive(0); }} onKeyDown={onKeyDown}
           />
-          <div class="ds-cmd__list" id="ds-cmd-list" role="listbox">
+          <div ref={list} class="ds-cmd__list" id="ds-cmd-list" role="listbox">
             {results().map((item, idx) => (
               <>
                 <Show when={item.group && item.group !== results()[idx - 1]?.group}>

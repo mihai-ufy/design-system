@@ -145,4 +145,16 @@ describe("ToggleGroup controlled clearing", () => {
     setV(undefined); await settle();
     expect(pressed(container)).toEqual(["false", "false", "false"]);
   });
+  it("a parent that stores onChange's undefined can select and clear again", async () => {
+    const [v, setV] = createSignal<string | undefined>("bold");
+    const { container, user } = mount(() => <ToggleGroup items={items} value={v()} onChange={(x) => setV(x as string | undefined)} />);
+    await user.click(btns(container)[0]); await settle();
+    expect(v()).toBe(undefined);
+    expect(pressed(container)).toEqual(["false", "false", "false"]);
+    await user.click(btns(container)[1]); await settle();
+    expect(v()).toBe("italic");
+    await user.click(btns(container)[1]); await settle();
+    expect(v()).toBe(undefined);
+    expect(pressed(container)).toEqual(["false", "false", "false"]);
+  });
 });
