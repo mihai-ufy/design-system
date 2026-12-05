@@ -47,4 +47,47 @@ describe("Confirmation", () => {
     await user.click(container.querySelector("button")!);
     expect(fn).toHaveBeenCalledTimes(1);
   });
+  // Found by Bombadil (focusNotDropped in tests/bombadil/shared.ts): the pressed action was hidden with focus on it.
+  it("Approve or Deny moves focus to the outcome; back to a request, focus goes to the request", async () => {
+    const [s, setS] = createSignal<"approval-requested" | "approved" | "denied">("approval-requested");
+    const { container, user } = mount(() => (
+      <Confirmation state={s()}>
+        <ConfirmationRequest>Asking</ConfirmationRequest>
+        <ConfirmationAccepted>Yes</ConfirmationAccepted>
+        <ConfirmationRejected>No</ConfirmationRejected>
+        <ConfirmationActions>
+          <ConfirmationAction onClick={() => setS("denied")}>Deny</ConfirmationAction>
+          <ConfirmationAction onClick={() => setS("approved")}>Approve</ConfirmationAction>
+        </ConfirmationActions>
+        {s() !== "approval-requested" && <button onClick={() => setS("approval-requested")}>Reset</button>}
+      </Confirmation>
+    ));
+    const button = (t: string) => [...container.querySelectorAll("button")].find((b) => b.textContent === t)!;
+    await user.click(button("Approve"));
+    await settle();
+    expect(document.activeElement).toBe(container.querySelector(".ds-confirmation__accepted"));
+    await user.click(button("Reset"));
+    await settle();
+    expect(document.activeElement).toBe(container.querySelector(".ds-confirmation__request"));
+    await user.click(button("Deny"));
+    await settle();
+    expect(document.activeElement).toBe(container.querySelector(".ds-confirmation__rejected"));
+  });
+  it("a state change from outside leaves focus alone", async () => {
+    const [s, setS] = createSignal<"approval-requested" | "approved">("approval-requested");
+    const { container } = mount(() => (
+      <><input aria-label="Elsewhere" /><Confirmation state={s()}><ConfirmationAccepted>Yes</ConfirmationAccepted></Confirmation></>
+    ));
+    const input = container.querySelector("input")!;
+    input.focus();
+    setS("approved");
+    await settle();
+    expect(document.activeElement).toBe(input);
+  });
+  it("passes ref through, also as an array", () => {
+    let a: HTMLDivElement | undefined, b: HTMLDivElement | undefined;
+    mount(() => <Confirmation ref={[(el: HTMLDivElement) => { a = el; }, (el: HTMLDivElement) => { b = el; }]} />);
+    expect(a?.classList.contains("ds-confirmation")).toBe(true);
+    expect(b).toBe(a);
+  });
 });

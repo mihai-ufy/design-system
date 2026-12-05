@@ -7,11 +7,12 @@ const props: PropRow[] = [
   ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "Visual emphasis."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Height and padding."],
   ["shape", '"square" | "pill" | "circle"', '"square"', "Corner style. Use circle for icon-only buttons."],
-  ["loading", "boolean", "false", "Shows a spinner, sets aria-busy and disables the button."],
+  ["loading", "boolean", "false", "Shows a spinner, sets aria-busy and ignores presses. It stays focusable (aria-disabled), so a button that starts loading when pressed keeps focus."],
   ["prefix", "JSX.Element", "-", "Content before the label."],
   ["suffix", "JSX.Element", "-", "Content after the label."],
   ["fullWidth", "boolean", "false", "Fills the container width."],
   ["disabled", "boolean", "false", "Disables interaction."],
+  ["aria-disabled", '"true" | "false"', "-", '"true": looks disabled and ignores presses but stays focusable. Use it for a button that runs out when pressed (a pager\'s Next on the last page), so focus is not dropped.'],
   ["type", "string", '"button"', "Native button type; set to submit inside forms."],
 ];
 

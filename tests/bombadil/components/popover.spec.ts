@@ -1,14 +1,22 @@
 import { always, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
-import { pageProperties } from "../shared.ts";
-export * from "@antithesishq/bombadil/browser/defaults";
+import { controlsNamed, exploreActions, focusNotDropped, idRefsResolve, layerProperties, pageProperties } from "../shared.ts";
+export { noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections, noConsoleErrors } from "@antithesishq/bombadil/browser/defaults";
 export const { page_never_blank } = pageProperties("/components/popover");
+export const focus_not_dropped = focusNotDropped();
+export const id_refs_resolve = idRefsResolve();
+export const controls_named = controlsNamed();
+export const { layers_inside_the_window, tooltip_next_to_its_trigger, tooltip_closes_without_its_trigger, escape_closes_tooltips, no_leftover_lock } = layerProperties();
+// Clicks on the demos (anywhere while a layer is open), keys anywhere, at desktop, tablet and phone widths.
+export const { defaultActions, page_actions } = exploreActions("#/components/popover", { widths: [1280, 600, 390] });
 // Only on this page: Bombadil follows links, and other pages open `.ds-popover` content from other triggers (the
 // AI Context card on Home).
 const pop = extract((s: State) => {
   if (s.window.location.hash !== "#/components/popover") return { trig: [], open: 0, openRoles: [], openLabelled: true, closeNamed: true, expandedCount: 0 };
-  const trig = [...s.document.querySelectorAll("button.ds-popover__trigger")];
-  const content = [...s.document.querySelectorAll(".ds-popover")];
+  // Every Popover trigger, also those with a triggerClass (the props tables' info buttons).
+  const trig = [...s.document.querySelectorAll('button[aria-haspopup="dialog"]')];
+  // Open ones: a popover animating out (data-closed) already has a collapsed trigger.
+  const content = [...s.document.querySelectorAll(".ds-popover:not([data-closed])")];
   return {
     trig: trig.map((t) => t.getAttribute("aria-expanded")),
     open: content.length,

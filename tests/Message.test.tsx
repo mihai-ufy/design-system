@@ -43,13 +43,18 @@ describe("MessageBranch", () => {
     const fn = vi.fn();
     const { container, user } = mount(() => <MessageBranch count={3} onIndexChange={fn} />);
     expect(count(container)).toBe("1 / 3");
-    expect(prev(container).disabled).toBe(true);
+    expect(prev(container).getAttribute("aria-disabled")).toBe("true");
     await user.click(next(container));
     expect(count(container)).toBe("2 / 3");
     expect(fn).toHaveBeenLastCalledWith(1);
     await user.click(next(container));
     expect(count(container)).toBe("3 / 3");
-    expect(next(container).disabled).toBe(true);
+    expect(next(container).getAttribute("aria-disabled")).toBe("true");
+    // Found by Bombadil (focusNotDropped): a disabled Next dropped focus to <body>. It stays focused and does nothing.
+    expect(document.activeElement).toBe(next(container));
+    await user.click(next(container));
+    expect(count(container)).toBe("3 / 3");
+    expect(fn).toHaveBeenCalledTimes(2);
     await user.click(prev(container));
     expect(fn).toHaveBeenLastCalledWith(1);
   });

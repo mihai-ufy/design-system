@@ -68,8 +68,8 @@ export default function TerminalPage() {
 />`}
       >
         <div class="trm__row">
-          <Button size="sm" onClick={run} disabled={running()}>Run build</Button>
-          <Button size="sm" variant="secondary" onClick={stop} disabled={!running()}>Stop</Button>
+          <Button size="sm" onClick={run} loading={running()}>Run build</Button>
+          <Button size="sm" variant="secondary" onClick={stop} aria-disabled={running() ? undefined : "true"}>Stop</Button>
         </div>
         <Terminal title="Shell" command="npm run build" output={output()} streaming={running()} onClear={() => setOutput("")} maxHeight={240} />
       </Example>

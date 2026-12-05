@@ -13,6 +13,15 @@ All notable changes to this package are documented here. The format follows [Kee
 - A click on the bubble of a `Tooltip` wrapped around a dialog's trigger (`<Modal trigger={<Tooltip content="…"><Button>Edit</Button></Tooltip>}>`, likewise `Drawer`, `AlertDialog` and `Popover`) no longer opens or closes the dialog. Solid passes a click on portaled content up to where the content was rendered, here the trigger, so the bubble acted as the button.
 - A `Tooltip` or `ContextCard` dismissed with Escape stays closed until the pointer leaves its trigger or focus moves on. It reopened by itself when a dialog over its trigger finished closing under a resting mouse (the browser reports the pointer entering the trigger), so closing an `AlertDialog` and then the tooltip on the button that opened it brought the tooltip straight back.
 - When an `AlertDialog`'s action also closes the `Modal` it was opened from (confirm, then close the settings), focus goes back to the Modal's trigger. It dropped to the top of the page.
+- `Button` with `loading` stays focusable: it is `aria-disabled` and ignores presses (and the Enter that would submit its form) instead of being `disabled`, which dropped focus to the top of the page when a pressed button started loading (a Save, `PromptInput`'s Send, `Questionnaire`'s Submit). `aria-disabled="true"` on a `Button` now does the same, for a button that runs out when pressed; it looks disabled. A `loading` button that is also `disabled` is still `disabled`.
+- Controls that went away under focus no longer drop it to the top of the page:
+  - `Queue`: a checked item keeps focus on its checkbox in the other section; removing an item moves focus to the next item's Remove (else the previous one's, else the section's toggle). This also works for items a store updates in place, and focus the user has moved elsewhere is left alone.
+  - `PromptInput`: removing an attachment moves focus to the next attachment's Remove (else the previous one's, else the text field). Send, once a send clears the draft or Stop leaves it empty, and Attach, when the files reach `maxFiles`, give focus to the text field. While a send is pending, Send shows it is loading instead of being disabled, so after a failed send it can be pressed again.
+  - `Confirmation`: Approve or Deny moves focus to the outcome it shows, and going back to the request moves it to the request.
+  - `Questionnaire`: when a step change takes the focused control (Previous on the first question, Skip before a required question, the text field), focus moves to the new question; when sending the answers locks the form under focus (Enter in the text field), focus moves to the loading Submit.
+  - `MessageBranch`: Previous and Next version stay focusable at the first and last version (`aria-disabled`), like `Carousel`'s.
+  - `Terminal`: Clear stays focusable once the output is empty.
+- `PromptInput` and `ChatInput` fit their height to the text again when their width changes. Narrowing the window rewrapped the draft onto more lines but kept the old height, hiding the last lines.
 
 ## [0.5.1] - 2026-12-05
 

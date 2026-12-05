@@ -1,10 +1,11 @@
-import { createEffect, createSignal, For, Show, omit } from "solid-js";
+import { createEffect, createSignal, For, onSettled, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
 import { arrowUp, paperclip, squareFilled, x as xGlyph } from "../../icons/glyphs";
 import { Button } from "../Button";
 import { Badge } from "../Badge";
 import { useControllable } from "../useControllable";
+import { onWidthChange } from "../onWidthChange";
 import "./PromptInput.css";
 
 export type PromptInputStatus = "ready" | "submitted" | "streaming" | "error";
@@ -98,11 +99,21 @@ export function PromptInput(props: PromptInputProps) {
   const maxFiles = () => props.maxFiles ?? 5;
   const canSend = () => !props.disabled && !pending() && (text().trim().length > 0 || files().length > 0);
 
+  // A control of the field that is disabled under focus (Send once a send clears the draft or Stop leaves it empty, Attach
+  // when the files fill it up, an `actions` button) gives focus to the text field, where the next message is typed.
+  createEffect(() => [text(), files(), pending(), status(), props.disabled], () => {
+    const a = document.activeElement;
+    if (a && a !== ta && (a as HTMLButtonElement).disabled && ta.form?.contains(a)) ta.focus();
+  }, { defer: true });
+
   // Fit the textarea to its text however it changed: typing, a controlled value, or the clear after a send.
-  createEffect(text, () => {
+  const fit = () => {
     ta.style.height = "auto";
     ta.style.height = `${Math.min(ta.scrollHeight, 200)}px`;
-  });
+  };
+  createEffect(text, fit);
+  // ...and when its width changes (a narrower window rewraps the text onto more lines).
+  onSettled(() => onWidthChange(ta, fit));
 
   const addFiles = (list: FileList | File[] | null | undefined) => {
     if (!list || props.disabled || pending()) return;
@@ -148,7 +159,13 @@ export function PromptInput(props: PromptInputProps) {
               <span class="ds-pi__file-name" title={f.name}>{f.name}</span>
               <span class="ds-pi__file-size">{formatSize(f.size)}</span>
               <button type="button" class="ds-pi__file-remove" aria-label={`Remove ${f.name}`} disabled={pending()}
-                onClick={() => setFiles(files().filter((x) => x.id !== f.id))}><Icon name="x" fallback={xGlyph} size="xs" /></button>
+                onClick={(e) => {
+                  // Focus goes to the next file's Remove, else the previous one's, else the text field: not to <body>.
+                  const li = e.currentTarget.closest("li")!;
+                  const next = (li.nextElementSibling ?? li.previousElementSibling)?.querySelector<HTMLElement>(".ds-pi__file-remove");
+                  setFiles(files().filter((x) => x.id !== f.id));
+                  (next ?? ta).focus();
+                }}><Icon name="x" fallback={xGlyph} size="xs" /></button>
             </li>
           )}</For>
         </ul>
@@ -188,7 +205,8 @@ export function PromptInput(props: PromptInputProps) {
             size="sm"
             shape="circle"
             loading={status() === "submitted" || pending()}
-            disabled={props.disabled || (!busy() && !canSend())}
+            // While a send is pending it is loading (still focused, so a failed send can be retried from it), not disabled.
+            disabled={props.disabled || (!busy() && !pending() && !canSend())}
             aria-label={busy() ? "Stop generating" : "Send message"}
           >
             {/* Filled square: a solid stop glyph reads better than an outline on the primary button. */}

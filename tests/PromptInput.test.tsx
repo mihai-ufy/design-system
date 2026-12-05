@@ -214,7 +214,8 @@ describe("PromptInput", () => {
       expect(ta(container).value).toBe("hello");
       expect(files(container)).toBe(1);
       expect(container.querySelector("form")!.getAttribute("aria-busy")).toBe("true");
-      expect(send(container).disabled).toBe(true);
+      // Loading: inert but focusable, so a failed send can be retried from it.
+      expect(send(container).getAttribute("aria-disabled")).toBe("true");
       expect(send(container).getAttribute("aria-busy")).toBe("true");
       d.resolve();
       await settle();
@@ -475,5 +476,71 @@ describe("PromptInput", () => {
       await settle();
       expect(ta(container).value).toBe("hi");
     });
+  });
+  // Found by Bombadil (focusNotDropped in tests/bombadil/shared.ts): a control that removes or disables itself under
+  // focus dropped it to <body>.
+  describe("focus when a control goes away", () => {
+    it("Remove hands focus to the next file, else the previous one, else the text field", async () => {
+      const { container, user, settle } = mount(() => <PromptInput />);
+      await user.upload(container.querySelector("input[type=file]")!, [file("a.txt"), file("b.txt"), file("c.txt")]);
+      await settle();
+      const remove = (n: string) => container.querySelector<HTMLButtonElement>(`[aria-label="Remove ${n}"]`)!;
+      await user.click(remove("b.txt"));
+      await settle();
+      expect(document.activeElement).toBe(remove("c.txt"));
+      await user.click(remove("c.txt"));
+      await settle();
+      expect(document.activeElement).toBe(remove("a.txt"));
+      await user.click(remove("a.txt"));
+      await settle();
+      expect(document.activeElement).toBe(ta(container));
+    });
+    it("the send button gives focus to the text field when a send clears the draft", async () => {
+      const { container, user, settle } = mount(() => <PromptInput onSubmit={() => {}} />);
+      await user.type(ta(container), "hi");
+      await user.click(send(container));
+      await settle();
+      expect(send(container).disabled).toBe(true);
+      expect(document.activeElement).toBe(ta(container));
+    });
+    it("Stop with an empty draft gives focus to the text field", async () => {
+      const [status, setStatus] = createSignal<"ready" | "streaming">("streaming");
+      const { container, user, settle } = mount(() => <PromptInput status={status()} onStop={() => setStatus("ready")} />);
+      await user.click(send(container));
+      await settle();
+      expect(send(container).getAttribute("aria-label")).toBe("Send message");
+      expect(document.activeElement).toBe(ta(container));
+    });
+    it("the attach button gives focus to the text field when the files fill it up", async () => {
+      const { container, user, settle } = mount(() => <PromptInput maxFiles={1} />);
+      const attach = container.querySelector<HTMLButtonElement>('[aria-label="Attach files"]')!;
+      attach.focus();
+      await user.upload(container.querySelector("input[type=file]")!, [file("a.txt")]);
+      await settle();
+      expect(attach.disabled).toBe(true);
+      expect(document.activeElement).toBe(ta(container));
+    });
+  });
+  // Found with Bombadil (prompt_textarea_fits_its_text in tests/bombadil/ai/prompt-input.spec.ts): narrowing the window
+  // rewrapped the text but the field kept its height, hiding the last lines.
+  it("fits the text again when the field's width changes", async () => {
+    const observers: ResizeObserverCallback[] = [];
+    vi.stubGlobal("ResizeObserver", class { constructor(cb: ResizeObserverCallback) { observers.push(cb); } observe() {} disconnect() {} });
+    try {
+      const { container, user, settle } = mount(() => <PromptInput />);
+      const t = ta(container);
+      let width = 600;
+      Object.defineProperty(t, "clientWidth", { configurable: true, get: () => width });
+      Object.defineProperty(t, "scrollHeight", { configurable: true, get: () => (width < 400 ? 120 : 60) });
+      await user.type(t, "a long message");
+      await settle();
+      expect(t.style.height).toBe("60px");
+      width = 390;
+      for (const cb of observers) cb([], {} as ResizeObserver);
+      await new Promise((r) => requestAnimationFrame(r));
+      expect(t.style.height).toBe("120px");
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
