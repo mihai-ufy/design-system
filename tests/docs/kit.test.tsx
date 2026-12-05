@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "../helpers";
+import { mount, useStyles } from "../helpers";
 import { Code, DoDont, DocTable, Example, PropsTable, Section } from "../../src/docs/kit";
 import { tokenize } from "../../src/docs/kit/highlight";
 import { toMarkdown } from "../../src/docs/toMarkdown";
@@ -53,6 +53,20 @@ describe("docs kit", () => {
     expect(md).toContain("| Prop | Type | Default | Description |");
     expect(md).toContain('| `size` | `"sm" \\| "md"` | `"md"` | Height and padding. |');
     expect(md).not.toContain("About size");
+  });
+
+  // The info buttons' hidden "About <prop>" labels are absolutely positioned. With no positioned box between them and
+  // the table's sideways scroller, their containing block was the page: a label in a wide first column escaped the
+  // scroller's clip and made the whole page scroll sideways on a phone (Bombadil: components/button, 28px).
+  it("PropsTable keeps its hidden labels inside its scrolling box", () => {
+    useStyles("src/docs/docs.css", "src/docs/kit/kit.css");
+    const { container } = mount(() => <PropsTable rows={[["variant, size, shape, prefix, suffix, fullWidth", "-", "-", "As on Button."]]} />);
+    const scroller = container.querySelector(".doc-props")!;
+    const label = scroller.querySelector(".doc-sr")!;
+    expect(getComputedStyle(label).position).toBe("absolute");
+    const positioned: Element[] = [];
+    for (let p = label.parentElement; p && p !== scroller.parentElement; p = p.parentElement) if (getComputedStyle(p).position !== "static") positioned.push(p);
+    expect(positioned.length).toBeGreaterThan(0);
   });
 
   it("DocTable renders rows and DoDont renders both cards", () => {

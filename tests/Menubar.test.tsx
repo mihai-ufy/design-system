@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { flush } from "solid-js";
 import { mount, settle } from "./helpers";
 import {
   Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem,
@@ -132,5 +133,21 @@ describe("Menubar", () => {
     await settle();
     expect(sub.getAttribute("aria-expanded")).toBe("true");
     expect(document.body.querySelectorAll("[role=menu]").length).toBe(2);
+  });
+  // A pointer moving onto another trigger switches menus on pointerenter, before the pointermove or press that follows
+  // it, with nothing run on a timer in between. The menu that had focus is removed; the next one used to take focus
+  // only on a timer, so focus sat on <body> in between (Bombadil: components/menubar, after End in a menu).
+  it("hovering another trigger with a menu open moves focus into its menu at once, never through <body>", async () => {
+    const { container, user } = mount(() => <Demo />);
+    const t = container.querySelectorAll<HTMLElement>(".ds-menubar__trigger");
+    t[0].focus();
+    await user.keyboard("{ArrowDown}");
+    await settle();
+    await vi.waitFor(() => expect(q("[role=menu]")!.contains(document.activeElement)).toBe(true));
+    t[1].dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
+    flush(); await Promise.resolve(); await Promise.resolve();
+    expect(t[1].getAttribute("aria-expanded")).toBe("true");
+    expect(document.activeElement).not.toBe(document.body);
+    expect(q("[role=menu]")!.contains(document.activeElement)).toBe(true);
   });
 });

@@ -52,6 +52,20 @@ export function Calendar(props: CalendarProps) {
     setFocus(d);
     queueMicrotask(() => grid.querySelector<HTMLElement>('[tabindex="0"]')?.focus());
   };
+  /**
+   * A pressed day takes focus. The day buttons stay mounted by position, so when the grid moves to the pressed day's
+   * month the button that was pressed shows another day (a disabled one drops focus): focus goes to the tab stop,
+   * unless it has moved on (a DatePicker gives it back to its trigger) or the calendar is closing.
+   */
+  const press = (from: HTMLElement, d: Date) => {
+    setFocus(d);
+    if (!disabled(d)) select(d);
+    queueMicrotask(() => {
+      const a = document.activeElement;
+      if ((a && a !== from && a !== document.body) || grid.closest("[data-closed], [inert]")) return;
+      grid.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
+    });
+  };
   const onKey = (e: KeyboardEvent) => {
     const rtl = isRtl(e.currentTarget as Element);
     const f = focus();
@@ -89,7 +103,7 @@ export function Calendar(props: CalendarProps) {
                 aria-label={cell().toLocaleDateString(props.locale, { dateStyle: "full" })}
                 disabled={disabled(cell())}
                 data-outside={cell().getMonth() !== focus().getMonth() ? "" : undefined}
-                onClick={() => { setFocus(cell()); if (!disabled(cell())) select(cell()); }}
+                onClick={(e) => press(e.currentTarget, cell())}
               >{cell().getDate()}</button>
             )}</For>
           </div>

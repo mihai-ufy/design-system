@@ -22,6 +22,7 @@
   border-radius: var(--ds-radius-lg); box-shadow: var(--ds-material-menu); transform-origin: var(--ds-floating-transform-origin);
   animation: ds-datepicker-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
 .ds-datepicker__content[data-expanded] { animation: ds-datepicker-in var(--ds-duration-fast) var(--ds-ease-enter); }
+.ds-datepicker__content[data-closed] { pointer-events: none; } /* animating out: presses go to what is under it */
 .ds-datepicker__clear { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: var(--ds-radius-md);
   background: transparent; color: var(--ds-text-muted); cursor: pointer; }
 .ds-datepicker__clear:hover { background: var(--ds-primary-soft); color: var(--ds-text); }

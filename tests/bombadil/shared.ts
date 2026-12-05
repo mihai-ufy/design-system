@@ -400,17 +400,21 @@ export function focusNotObscured() {
       const f = w.__dsSeen = { out: [] as string[], timer: 0 };
       const desc = (e: Element) => `${e.getAttribute("role") ?? e.tagName.toLowerCase()}.${String(e.getAttribute("class") ?? "").split(" ")[0]} "${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().slice(0, 24)}"`;
       let from: Element | null = null;
+      // The layers that were open when the key came.
+      let popups: Element[] = [];
+      const LAYER = "[role=dialog], [role=alertdialog], [role=menu], [role=listbox], .ds-popover";
       const check = (key: string) => {
         const a = d.activeElement as HTMLElement | null;
         if (!a || a === d.body || !a.checkVisibility({ visibilityProperty: true })) return;
         // The demos and what they open (portaled out of #root); the docs' own chrome is not under test.
         if (d.getElementById("root")?.contains(a) && !a.closest(".doc-example__preview")) return;
+        // Focus given back because where it was went away, or because the key closed a popup (which returns it to its
+        // trigger without scrolling, like a native <dialog>, also when focus was nowhere): where it lands is
+        // focusNotDropped's concern.
+        if (!from || !from.isConnected || !from.checkVisibility() || from.closest("[data-closed], [inert]")) return;
+        if (popups.some((p) => !p.isConnected || !!p.closest("[data-closed]") || !p.checkVisibility())) return;
         // Focus entering another layer is that layer opening, and inside a layer the layer places itself (fixed, following
         // its trigger: layerProperties); a control that is still sliding or fading in is not where it will be.
-        const LAYER = "[role=dialog], [role=alertdialog], [role=menu], [role=listbox], .ds-popover";
-        // Focus given back because where it was went away (a popup closing returns it to its trigger): where it lands
-        // is focusNotDropped's concern.
-        if (!from || !from.isConnected || !from.checkVisibility() || from.closest("[data-closed], [inert]")) return;
         const fixed = (e: Element) => { for (let p: Element | null = e; p && p !== d.body; p = p.parentElement) if (getComputedStyle(p).position === "fixed") return true; return false; };
         if (a.closest(LAYER) && (a.closest(LAYER) !== from?.closest(LAYER) || fixed(a.closest(LAYER)!))) return;
         if (d.getAnimations().some((an) => an.playState === "running" && (an.effect as KeyframeEffect | null)?.target?.contains(a))) return;
@@ -457,7 +461,10 @@ export function focusNotObscured() {
       // Not passive: Chrome would scroll before a passive wheel listener on window runs, and the check would see it.
       for (const type of ["pointermove", "pointerdown", "wheel"]) w.addEventListener(type, flush, { capture: true, passive: false });
       for (const type of ["resize", "hashchange"]) w.addEventListener(type, () => { w.clearTimeout(f.timer); key = null; }, true);
-      w.addEventListener("keydown", (e: KeyboardEvent) => { flush(); key = e.key; from = d.activeElement; at = w.performance.now(); f.timer = w.setTimeout(flush, 400); }, true);
+      w.addEventListener("keydown", (e: KeyboardEvent) => {
+        flush(); key = e.key; from = d.activeElement; at = w.performance.now(); f.timer = w.setTimeout(flush, 400);
+        popups = [...d.querySelectorAll(LAYER)].filter((p) => !p.closest("[data-closed]") && p.checkVisibility());
+      }, true);
     }
     const out = w.__dsSeen.out as string[];
     w.__dsSeen.out = [];
@@ -472,13 +479,28 @@ export function noSidewaysScroll() {
   const wide = extract((s: State) => {
     const d = s.document, e = d.documentElement, W = e.clientWidth, by = e.scrollWidth - W;
     if (by <= 0) return "";
+    /**
+     * A box clips the element when it is on its containing-block chain: an absolute element skips the static boxes
+     * around it up to the positioned one it is placed in (a visually hidden label in a scroller that is not positioned
+     * escapes it), and a fixed one (or one inside it) is placed in the window, which it never widens.
+     */
+    const clipped = (el: Element) => {
+      let pos = getComputedStyle(el).position;
+      for (let p = el.parentElement; p && p !== d.body; p = p.parentElement) {
+        if (pos === "fixed") return true;
+        const cs = getComputedStyle(p);
+        if (pos === "absolute" && cs.position === "static" && cs.transform === "none" && cs.contain === "none") continue;
+        if (/hidden|auto|scroll|clip/.test(cs.overflowX)) return true;
+        pos = cs.position;
+      }
+      return pos === "fixed";
+    };
     let worst = "", right = W;
     for (const el of d.body.querySelectorAll("*")) {
       const r = el.getBoundingClientRect();
-      if (r.right <= right + 0.5 || !r.width) continue;
-      let clipped = false;
-      for (let p = el.parentElement; p && p !== d.body; p = p.parentElement) if (/hidden|auto|scroll|clip/.test(getComputedStyle(p).overflowX)) { clipped = true; break; }
-      if (!clipped) { right = r.right; worst = `${el.tagName.toLowerCase()}.${String(el.getAttribute("class") ?? "").split(" ")[0]} reaches ${Math.round(r.right)}px`; }
+      if (r.right <= right + 0.5 || !r.width || clipped(el)) continue;
+      right = r.right;
+      worst = `${el.tagName.toLowerCase()}.${String(el.getAttribute("class") ?? "").split(" ")[0]} reaches ${Math.round(r.right)}px`;
     }
     return `page is ${by}px wider than the ${W}px window: ${worst || "?"}`;
   });

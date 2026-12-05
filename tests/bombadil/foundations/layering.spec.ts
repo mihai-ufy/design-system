@@ -19,7 +19,9 @@ const ROUTE = "#/foundations/layering";
 // - press: a press while a modal dialog is open that landed under it (on an older layer: the page or a dialog below),
 //   or one that landed in a dialog animating out;
 // - outside: a press outside every layer that closed something other than the newest dialog, list or menu;
-// - lost: a dialog closed and, with no press since, focus ended on <body> instead of going back to where it came from.
+// - lost: a dialog closed and focus went nowhere: still on <body> (or in the closed dialog), with nothing focused since,
+//   at the next key or press or 700ms later. Focus that went back and then moved on (Tab, a resize that hides where it
+//   went) is not the dialog's doing.
 // Each message ends with the last few things the page saw (keys, presses, layers opening and closing, at which child
 // of <body>), since a failing run rarely replays the same way.
 const since = extract((s: State) => {
@@ -28,7 +30,7 @@ const since = extract((s: State) => {
     // Layer roots (not the listbox inside the docs' Search dialog, which outlives the dialog's data-closed).
     const SEL = ".ds-modal, .ds-drawer, .ds-alert-dialog, .ds-cmd, .ds-popover, .ds-select__content, .ds-menu, .ds-tooltip";
     const MODAL = ".ds-modal, .ds-drawer, .ds-alert-dialog, .ds-cmd";
-    const lyr = w.__lyr = { esc: [] as string[], press: [] as string[], outside: [] as string[], lost: [] as string[], seq: new Map<Element, number>(), n: 0, presses: 0, log: [] as string[] };
+    const lyr = w.__lyr = { esc: [] as string[], press: [] as string[], outside: [] as string[], lost: [] as string[], seq: new Map<Element, number>(), n: 0, focused: 0, log: [] as string[] };
     const note = (m: string) => { lyr.log.push(m); if (lyr.log.length > 14) lyr.log.shift(); };
     const recent = () => ` | recent: ${lyr.log.join(", ")}`;
     w.__lyrNote = note;
@@ -42,16 +44,26 @@ const since = extract((s: State) => {
     w.__lyrIn = (layer: Element, t: Node) => { const p = startOf(layer); return p === t || !!(p.compareDocumentPosition(t) & (Node.DOCUMENT_POSITION_FOLLOWING | Node.DOCUMENT_POSITION_CONTAINED_BY)); };
     const slot = (e: Node) => [...d.body.children].indexOf(portalOf(e as Element));
     const desc = (e: Element | null) => (e ? `${e.tagName.toLowerCase()}.${String(e.className).split(" ")[0]}${e.textContent?.trim() ? `"${e.textContent.trim().slice(0, 12)}"` : ""}@${slot(e)}` : "none");
+    // Dialogs that closed with focus still to go somewhere: confirmed lost if nothing took focus since by the next key
+    // or press (before it acts) or 700ms later.
+    const pending = new Set<{ e: Element; focused: number }>();
+    const confirm = (p: { e: Element; focused: number }) => {
+      if (!pending.delete(p)) return;
+      if (p.focused === lyr.focused && w.location.hash === ROUTE && d.activeElement === d.body) lyr.lost.push(`${name(p.e)} closed and focus went to <body>${recent()}`);
+    };
+    d.addEventListener("focusin", () => { lyr.focused++; }, true);
+    for (const type of ["keydown", "pointerdown"]) w.addEventListener(type, () => [...pending].forEach(confirm), true);
     const scan = () => {
       const open = new Set([...d.querySelectorAll(SEL)].filter(isOpen));
       for (const [e] of lyr.seq) if (!open.has(e)) {
         lyr.seq.delete(e);
         note(`-${name(e)}`);
         if (!e.matches(MODAL) || w.location.hash !== ROUTE) continue;
-        const presses = lyr.presses;
-        setTimeout(() => {
-          if (presses === lyr.presses && w.location.hash === ROUTE && d.activeElement === d.body) lyr.lost.push(`${name(e)} closed and focus went to <body>${recent()}`);
-        }, 700);
+        // Focus already went back somewhere.
+        if (d.activeElement !== d.body && !e.contains(d.activeElement)) continue;
+        const p = { e, focused: lyr.focused };
+        pending.add(p);
+        setTimeout(() => confirm(p), 700);
       }
       for (const e of open) if (!lyr.seq.has(e)) { lyr.seq.set(e, ++lyr.n); note(`+${name(e)}@${slot(e)}`); }
     };
@@ -82,7 +94,6 @@ const since = extract((s: State) => {
       }); // the next task: after this key's updates, before Bombadil's next key (20-50ms later)
     }, true);
     w.addEventListener("pointerdown", (e: PointerEvent) => {
-      lyr.presses++;
       const t = e.target as Element;
       note(`press ${desc(t)}`);
       const m = topModal();

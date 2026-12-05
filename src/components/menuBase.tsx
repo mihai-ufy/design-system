@@ -103,14 +103,18 @@ export const useMenu = () => useContext(MenuContext)!;
 const itemsOf = (content: HTMLElement) => [...content.querySelectorAll<HTMLElement>("[data-menu-item]:not([data-disabled])")];
 
 function focusIn(m: MenuState) {
-  // After the event that opened it: a mouse press on the trigger would otherwise move focus back to the trigger.
-  setTimeout(() => {
+  const go = () => {
     const el = m.content();
     if (!el || m.focus === "none") return;
     const items = itemsOf(el);
     const target = m.focus === "first" ? items[0] : m.focus === "last" ? items[items.length - 1] : undefined;
     (target ?? el).focus({ preventScroll: true });
-  });
+  };
+  // Focus that was in the menu this one replaced (a menubar switching menus on hover) is nowhere: take it at once, as
+  // the pointer's next event may come before any timer.
+  queueMicrotask(() => { const a = document.activeElement; if (!a || a === document.body) go(); });
+  // After the event that opened it: a mouse press on the trigger would otherwise move focus back to the trigger.
+  setTimeout(go);
 }
 
 /** Trigger handlers for a menu button (Menu, SplitButton, the model selectors). Spread with `m.dataset()`. */
