@@ -27,8 +27,8 @@ export function noDuplicateIds() {
 }
 
 /**
- * `focused` holds within a second, every time. Kobalte moves focus into a dialog after the first paint and back
- * to the trigger while the content is still animating out, so focus gets a moment to settle; a dialog that never
- * gets (or loses) focus still fails after 1s.
+ * `focused` holds within a second, every time. Dialogs move focus in after the first paint (menus on a deferred timer)
+ * and back to the trigger while the content is still animating out, so focus gets a moment to settle; a dialog that
+ * never gets (or loses) focus still fails after 1s.
  */
 export const focusSettles = (focused: () => boolean) => always(eventually(focused).within(1, "seconds"));

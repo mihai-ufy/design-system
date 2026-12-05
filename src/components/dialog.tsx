@@ -5,13 +5,13 @@ import { afterExitAnimation } from "./presence";
 import { useControllable } from "./useControllable";
 
 /**
- * In-house modal dialog behind Modal, Drawer, AlertDialog and CommandMenu. It replaces Kobalte's Dialog and keeps its
- * contract: the content is portaled with `role="dialog"`, labelled by its title and described by its description; it and
- * the overlay get `data-expanded` / `data-closed` and stay mounted until their closing CSS animations end. While open,
- * the rest of the page is `aria-hidden` and does not scroll, Tab wraps inside the content, Escape and a press on the
- * overlay close it, and on close focus goes back to the trigger (or wherever it was before).
+ * In-house modal dialog behind Modal, Drawer, AlertDialog and CommandMenu. The content is portaled with
+ * `role="dialog"`, labelled by its title and described by its description; it and the overlay get `data-expanded` /
+ * `data-closed` and stay mounted until their closing CSS animations end. While open, the rest of the page is
+ * `aria-hidden` and does not scroll, Tab wraps inside the content, Escape and a press on the overlay close it, and on
+ * close focus goes back to the trigger (or wherever it was before).
  *
- * Popover and DatePicker (Kobalte's Popover) float the content next to the trigger themselves (./floating, kept out of
+ * Popover and DatePicker use it too: they float the content next to the trigger themselves (./floating, kept out of
  * here so Modal does not bundle the positioning code) and portal it into the trigger's dialog when it has one; with
  * `modal={false}` it leaves the page alone and also closes when focus moves outside.
  */
@@ -130,7 +130,7 @@ export function DialogContent(props: DialogContentProps) {
     });
     const unhide = isModal ? hideOutside(el) : undefined;
     const unlock = untrack(() => props.lockScroll ?? isModal) ? lockScroll() : undefined;
-    // After a paint, like Kobalte: the content is laid out, so focusing it does not jump the page.
+    // After a paint: the content is laid out, so focusing it does not jump the page.
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
         const event = new CustomEvent("ds-open-autofocus", { cancelable: true });

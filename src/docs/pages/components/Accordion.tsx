@@ -10,16 +10,19 @@ const accordionProps: PropRow[] = [
   ["defaultValue", "string[]", "-", "Initially open item values (uncontrolled)."],
   ["onValueChange", "(value: string[]) => void", "-", "Called when open items change."],
   ["class", "string", "-", "Extra class names."],
+  ["children", "JSX.Element", "-", "Content."],
 ];
 
 const itemProps: PropRow[] = [
   ["value", "string", "required", "Unique identifier of the item."],
   ["disabled", "boolean", "false", "Disable a single item."],
   ["class", "string", "-", "Extra class names."],
+  ["children", "JSX.Element", "-", "Content."],
 ];
 
 const partProps: PropRow[] = [
   ["class", "string", "-", "Extra class names."],
+  ["children", "JSX.Element", "-", "Content."],
 ];
 
 const Items = () => (

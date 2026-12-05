@@ -15,6 +15,3 @@ export function resolvePlacement<T extends string>(p: T, dir: Direction): string
   const s = side === "start" ? (dir === "rtl" ? "right" : "left") : side === "end" ? (dir === "rtl" ? "left" : "right") : side;
   return align ? `${s}-${align}` : s;
 }
-
-/** Whether `el` lays out right-to-left (for mirroring arrow keys and drag deltas). */
-export const isRtl = (el: Element) => getComputedStyle(el).direction === "rtl";

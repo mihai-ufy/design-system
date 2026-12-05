@@ -1,7 +1,7 @@
 import "./Resizable.css";
 import { createContext, createSignal, omit, onSettled, Show, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { isRtl } from "./overlayDir";
+import { isRtl } from "./roving";
 
 type Direction = "horizontal" | "vertical";
 interface PanelCfg { min: () => number; max: () => number; def: () => number | undefined }

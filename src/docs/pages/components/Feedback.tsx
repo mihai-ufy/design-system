@@ -12,7 +12,7 @@ export default function FeedbackPage() {
   return (
     <PageShell title="Feedback" section="Components" description="Collects a quick 1-5 rating and an optional comment.">
       <Example code={`<Feedback onSubmit={(rating, comment) => send(rating, comment)} />`}>
-        <Feedback onSubmit={(r, c) => console.log(r, c)} />
+        <Feedback />
       </Example>
 
       <Section title="Usage">

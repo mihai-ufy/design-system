@@ -15,6 +15,7 @@ const itemsCode = `const items: MenuEntry[] = [
 const props: PropRow[] = [
   ["items", "MenuEntry[]", "-", "Required. Dropdown entries, same shape as Menu items."],
   ["menuLabel", "string", '"More actions"', "Accessible name of the dropdown toggle."],
+  ["children", "JSX.Element", "-", "Label of the main button."],
   ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "Button style, shared by both halves."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Button size, shared by both halves."],
   ["disabled", "boolean", "false", "Disables the main button and the toggle."],

@@ -4,7 +4,7 @@ import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons/Icon";
 import { chevronRight } from "../icons/glyphs";
 import { useControllable } from "./useControllable";
-import { isRtl } from "./overlayDir";
+import { isRtl } from "./roving";
 
 export interface TreeNode {
   id: string;

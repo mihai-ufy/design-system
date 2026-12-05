@@ -14,6 +14,7 @@ const props: PropRow[] = [
   ["open / defaultOpen", "boolean", "true", "Controlled or initial expanded state."],
   ["onOpenChange", "(open) => void", "-", "Called when the plan is expanded or collapsed."],
   ["streaming", "boolean", "false", "Shows a spinner while the agent is still drafting."],
+  ["class", "string", "-", "Extra class names."],
 ];
 
 const initial: PlanStep[] = [

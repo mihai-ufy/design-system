@@ -1,6 +1,5 @@
 /**
- * In-house plumbing for overlays that sit above the page (dialogs, popovers): what Kobalte's DismissableLayer,
- * focus trap, hide-outside and prevent-scroll did for them.
+ * In-house plumbing for overlays that sit above the page (dialogs, popovers, menus, Select's list):
  *
  * - `createLayer`: while open, Escape and (optionally) a press or focus outside dismiss the innermost layer only;
  * - `trapFocus`: Tab and Shift+Tab wrap inside the content;
@@ -84,7 +83,7 @@ export function createLayer(content: HTMLElement, o: LayerOptions): () => void {
   };
 }
 
-/** What Tab stops on, the selector Kobalte's focus trap used. */
+/** What Tab stops on. */
 const TABBABLE = 'a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), input:not([tabindex="-1"]), textarea:not([tabindex="-1"]), select:not([tabindex="-1"]), details:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])';
 
 /** Tab stops inside `root`, in tab order: positive `tabindex` first, then document order. */

@@ -12,6 +12,7 @@ const props: PropRow[] = [
   ["interactive", "boolean", "false", "Adds hover elevation and focus ring."],
   ["footer", "JSX.Element", "-", "Footer area separated by a divider."],
   ["href", "string", "-", "Renders the whole card as a link (<a>) with hover and focus styles. target and rel pass through."],
+  ["target / rel", "string", "-", "Native link attributes, used when href is set."],
   ["children", "JSX.Element", "-", "Card body."],
   ["class", "string", "-", "Extra class names. Other HTML attributes pass through."],
 ];

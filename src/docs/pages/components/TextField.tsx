@@ -6,6 +6,7 @@ import "./TextField.css";
 
 const props: PropRow[] = [
   ["label", "string", "-", "Visible label, linked to the input. Required unless you pass aria-label or aria-labelledby."],
+  ["aria-label / aria-labelledby", "string", "-", "Accessible name when there is no visible label; one of label, aria-label or aria-labelledby is required."],
   ["hint", "string", "-", "Helper text shown below the field."],
   ["error", "string", "-", "Error message; marks the field invalid and replaces the hint."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Control height and font size."],

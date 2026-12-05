@@ -26,7 +26,7 @@ describe("Tooltip", () => {
     expect(fn).toHaveBeenLastCalledWith(false);
   });
   it("hover opens after default 300ms delay, not immediately", async () => {
-    await wait(450); // let Kobalte's global skip-delay window from earlier tests expire
+    await wait(450); // let the skip-delay window left by earlier tests (300ms after a tooltip closes) expire
     const { container, user } = mount(() => <Tooltip content="Tip"><button>B</button></Tooltip>);
     await user.hover(container.querySelector("button")!);
     await settle();

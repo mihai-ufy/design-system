@@ -16,6 +16,7 @@ const props: PropRow[] = [
   ["open / defaultOpen", "boolean", "false", "Controlled / initial open state."],
   ["onOpenChange", "(open: boolean) => void", "-", "Called when toggled."],
   ["children", "JSX.Element", "-", "Extra content rendered between tools and result."],
+  ["class", "string", "-", "Extra class names."],
 ];
 
 const allTools: SubagentToolCall[] = [

@@ -22,6 +22,7 @@ const props: PropRow[] = [
   ["disabled", "boolean", "false", "Disables the whole group."],
   ["required", "boolean", "false", "Marks the group required."],
   ["name", "string", "generated", "Form field name."],
+  ["class", "string", "-", "Extra class names."],
   ["onChange", "(value: string) => void", "-", "Called when the selection changes."],
 ];
 

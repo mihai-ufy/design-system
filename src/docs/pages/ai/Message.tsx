@@ -16,6 +16,7 @@ const messageProps: PropRow[] = [
   ["name", "string", "-", "Author name for the avatar and the article's aria-label."],
   ["avatar", "string", "-", "Avatar image URL."],
   ["showAvatar", "boolean", "false", "Render an avatar beside the turn."],
+  ["children", "JSX.Element", "-", "Message content."],
   ["class", "string", "-", "Extra class names."],
 ];
 
@@ -25,6 +26,7 @@ const actionsProps: PropRow[] = [
 
 const actionProps: PropRow[] = [
   ["label", "string", "-", "Accessible name and tooltip."],
+  ["children", "JSX.Element", "required", "Icon or content."],
   ["pressed", "boolean", "-", "Toggle state; sets aria-pressed."],
   ["disabled", "boolean", "false", "Disables the button."],
   ["onClick", "() => void", "-", "Click handler."],

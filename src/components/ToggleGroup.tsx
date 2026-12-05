@@ -4,7 +4,7 @@ import { createMemo, createSignal, For, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { callHandler } from "./callHandler";
-import { focusable, isRtlElement, rovingKeydown } from "./roving";
+import { focusable, isRtl, rovingKeydown } from "./roving";
 
 export interface ToggleGroupItem {
   value: string;
@@ -62,7 +62,7 @@ export function ToggleGroup(props: ToggleGroupProps) {
   let group!: HTMLDivElement;
   const onKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {
     callHandler(props.onKeyDown, e);
-    if (!e.defaultPrevented) rovingKeydown(e, focusable(group.querySelectorAll(":scope > button")), { orientation: orientation(), rtl: isRtlElement(group) });
+    if (!e.defaultPrevented) rovingKeydown(e, focusable(group.querySelectorAll(":scope > button")), { orientation: orientation(), rtl: isRtl(group) });
   };
   return (
     <div

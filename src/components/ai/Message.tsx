@@ -7,7 +7,7 @@ import { Avatar } from "../Avatar";
 import { Button } from "../Button";
 import { Tooltip } from "../Tooltip";
 import "./Message.css";
-import { isRtl } from "../overlayDir";
+import { isRtl } from "../roving";
 
 export interface MessageProps {
   /** Who authored the turn; user messages align right in a filled bubble. */

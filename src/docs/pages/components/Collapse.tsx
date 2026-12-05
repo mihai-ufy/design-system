@@ -11,6 +11,7 @@ const items = [
 
 const collapseProps: PropRow[] = [
   ["title", "JSX.Element", "required", "Trigger label."],
+  ["children", "JSX.Element", "-", "Section content."],
   ["open / defaultOpen", "boolean", "-", "Controlled / initial state."],
   ["onOpenChange", "(open: boolean) => void", "-", "Called on toggle."],
   ["disabled", "boolean", "false", "Prevents toggling."],
