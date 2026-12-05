@@ -8,6 +8,8 @@ import { parseArgs } from "node:util";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 // The repo reads the source; the published package ships only the minified copy build:lib writes to lib/.
 const registryFile = [join(root, "cli", "registry.json"), join(root, "lib", "registry.json")].find(existsSync);
+// The package ships the built copy (lib/tokens), not src/.
+const tokensFile = [join(root, "src", "tokens", "tokens.css"), join(root, "lib", "tokens", "tokens.css")].find(existsSync);
 const registry = JSON.parse(readFileSync(registryFile, "utf8"));
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 
@@ -95,7 +97,7 @@ function line(c) {
 }
 
 function tokens() {
-  const css = readFileSync(join(root, "src/tokens/tokens.css"), "utf8");
+  const css = readFileSync(tokensFile, "utf8");
   const out = [];
   for (const block of css.matchAll(/([^{}]+)\{([^}]*)\}/g)) {
     if (!block[2].includes("--ds-")) continue;

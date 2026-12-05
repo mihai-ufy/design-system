@@ -1,9 +1,9 @@
-import type { Placement } from "@floating-ui/dom";
 import { createEffect, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Tooltip.css";
 import { createHoverOverlay } from "./hoverOverlay";
 import { resolvePlacement, useOverlayDir } from "./overlayDir";
+import type { Placement } from "./floating";
 
 export interface TooltipProps {
   /** Tooltip content. */
