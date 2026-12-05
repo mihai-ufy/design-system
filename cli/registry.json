@@ -1124,14 +1124,16 @@
       "useWhen": [
         "lists of records",
         "comparing attributes",
-        "admin/data pages"
+        "admin/data pages",
+        "a table inside text or a chat message (rendered Markdown): fullWidth={false} plainHeaders wrap"
       ],
       "keywords": [
         "grid",
         "rows",
         "columns",
         "data",
-        "list"
+        "list",
+        "markdown"
       ],
       "related": [
         "Badge",
@@ -1164,6 +1166,16 @@
           "name": "wrap",
           "type": "boolean",
           "description": "Let text in every cell wrap; cells stay on one line by default. TableCell and TableHeaderCell also take wrap for one cell."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "description": "Fill the container's width (default true); false sizes the table to its content, up to the container's width."
+        },
+        {
+          "name": "plainHeaders",
+          "type": "boolean",
+          "description": "Header cells show their text as written (file.ts, not FILE.TS), at the cells' text size, instead of small uppercase labels."
         },
         {
           "name": "parts",
@@ -3064,11 +3076,12 @@
       "name": "createCopy",
       "status": "available",
       "category": "actions",
-      "description": "Clipboard helper for custom copy buttons: copy(text, key?) writes to the clipboard and copied() returns the key (true by default) for 1.5 s, else false. Nothing is flagged when the write fails. Call it inside a component.",
+      "description": "Clipboard helper for custom copy buttons: copy(text, key?) writes to the clipboard and resolves to whether it worked; copied() returns the key (true by default) for 1.5 s after a successful copy, else false, and failed() the key for 1.5 s after a failed one (permission denied, a page that is not https). Call it inside a component.",
       "useWhen": [
         "a custom copy-to-clipboard button",
         "show \"Copied\" feedback after copying",
-        "several copy buttons sharing one copied state"
+        "several copy buttons sharing one copied state",
+        "show \"Copy failed\" when the clipboard write fails"
       ],
       "avoidWhen": [
         "copying a shell command or a code sample (Snippet and CodeBlock have a copy button)"
@@ -3094,11 +3107,16 @@
         },
         {
           "name": "copy",
-          "type": "(text: string, key?: K) => Promise<void>",
-          "description": "Second item returned: writes text to the clipboard and flags key (default true). K is the type parameter, e.g. createCopy<\"svg\" | \"jsx\">()."
+          "type": "(text: string, key?: K) => Promise<boolean>",
+          "description": "Second item returned: writes text to the clipboard, flags key (default true) in copied() or failed(), and resolves to whether it was copied. K is the type parameter, e.g. createCopy<\"svg\" | \"jsx\">()."
+        },
+        {
+          "name": "failed",
+          "type": "() => K | false",
+          "description": "Third item returned: the key of the last copy for 1.5 s when the clipboard write failed, else false."
         }
       ],
-      "example": "const [copied, copy] = createCopy();\n<Button onClick={() => copy(url)}>{copied() ? \"Copied\" : \"Copy link\"}</Button>",
+      "example": "const [copied, copy, failed] = createCopy();\n<Button onClick={() => copy(path)}>{copied() ? \"Copied\" : failed() ? \"Copy failed\" : \"Copy path\"}</Button>",
       "import": "createCopy"
     },
     {
