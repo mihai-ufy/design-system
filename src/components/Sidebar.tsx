@@ -35,7 +35,17 @@ const NARROW_PX = 640;
 export function SidebarProvider(props: SidebarProviderProps) {
   const rest = omit(props, "open", "defaultOpen", "onOpenChange", "shortcut", "class", "children");
   const [open, setOpen] = useControllable(() => props.open, props.defaultOpen ?? true, (v) => props.onOpenChange?.(v));
-  const toggle = () => setOpen(!open());
+  let root: HTMLDivElement | undefined;
+  /**
+   * Opens or closes; closing an off-canvas sidebar that has focus (Escape, Ctrl+B, a toggle inside it) gives focus to
+   * a toggle outside it, as the sidebar turns inert and would drop focus to the top of the page.
+   */
+  const set = (v: boolean) => {
+    const panel = v ? null : document.activeElement?.closest(".ds-sidebar[data-collapsible=offcanvas]");
+    setOpen(v);
+    if (panel && root?.contains(panel)) [...root.querySelectorAll<HTMLElement>(".ds-sidebar__trigger")].find((t) => !panel.contains(t))?.focus();
+  };
+  const toggle = () => set(!open());
   // Below this provider width the sidebar becomes an overlay (see Sidebar.css): start it closed, add a scrim.
   const [narrow, setNarrow] = createSignal(false);
   const measure = (el: HTMLElement) => {
@@ -46,7 +56,7 @@ export function SidebarProvider(props: SidebarProviderProps) {
   };
   let ro: ResizeObserver | undefined;
   onCleanup(() => ro?.disconnect());
-  const onEscape = (e: KeyboardEvent) => { if (e.key === "Escape" && narrow() && open()) setOpen(false); };
+  const onEscape = (e: KeyboardEvent) => { if (e.key === "Escape" && narrow() && open()) set(false); };
   document.addEventListener("keydown", onEscape);
   onCleanup(() => document.removeEventListener("keydown", onEscape));
 
@@ -64,7 +74,7 @@ export function SidebarProvider(props: SidebarProviderProps) {
   return (
     <SidebarContext value={{ open, setOpen, toggle }}>
       <div {...rest} class={["ds-sidebar-provider", props.class]} data-state={open() ? "expanded" : "collapsed"} data-narrow={narrow() ? "" : undefined}
-        ref={(el: HTMLDivElement) => { if (typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(() => measure(el)); ro.observe(el); } }}>
+        ref={(el: HTMLDivElement) => { root = el; if (typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(() => measure(el)); ro.observe(el); } }}>
         {props.children}
         {narrow() && open() && <div class="ds-sidebar-provider__scrim" aria-hidden="true" onClick={() => setOpen(false)} />}
       </div>

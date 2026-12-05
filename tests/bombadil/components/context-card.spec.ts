@@ -1,8 +1,9 @@
 import { always, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
-import { pageProperties } from "../shared.ts";
-export * from "@antithesishq/bombadil/browser/defaults";
-export const { page_never_blank } = pageProperties("/components/context-card");
+import { explore } from "../shared.ts";
+export * from "../page.ts";
+// Clicks on the demos (anywhere while a layer is open), keys anywhere, at desktop and phone widths.
+export const { page_never_blank, defaultActions, page_actions } = explore("/components/context-card", { widths: [1280, 390] });
 const cards = extract((s: State) => ({
   triggers: [...s.document.querySelectorAll(".ds-contextcard__trigger")].map((t) => ({
     named: (t.textContent ?? "").trim().length > 0,

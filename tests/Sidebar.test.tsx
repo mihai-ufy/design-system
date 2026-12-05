@@ -129,6 +129,14 @@ describe("Sidebar narrow provider", () => {
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
       await Promise.resolve();
       expect(nav().getAttribute("data-state")).toBe("collapsed");
+      // Escape with focus in the open sidebar: it turns inert, so focus goes to the toggle rather than the top of the page.
+      (container.querySelector(".ds-sidebar__trigger") as HTMLElement).click();
+      await Promise.resolve();
+      nav().querySelector<HTMLElement>("a, button")!.focus();
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+      await Promise.resolve();
+      expect(nav().getAttribute("data-state")).toBe("collapsed");
+      expect(document.activeElement).toBe(container.querySelector(".ds-sidebar__trigger"));
     } finally {
       (globalThis as any).ResizeObserver = RO;
       HTMLElement.prototype.getBoundingClientRect = rect;

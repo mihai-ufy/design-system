@@ -89,7 +89,7 @@ const rows = () => users.slice((page() - 1) * size(), page() * size());
 
       <Section title="Accessibility">
         <ul>
-          <li>The buttons sit in a <code>nav</code> labelled "Pagination" and are named "First page", "Previous page", "Next page" and "Last page"; they are disabled at the ends.</li>
+          <li>The buttons sit in a <code>nav</code> labelled "Pagination" and are named "First page", "Previous page", "Next page" and "Last page". At the ends they are <code>aria-disabled</code> rather than disabled, so a button that runs out under focus (Last page) keeps it.</li>
           <li>The select has a visible "Rows per page" label.</li>
           <li>The summary is an <code>aria-live</code> region, so changes in the visible range are announced.</li>
           <li>Below 640px wide the first/last buttons are hidden to save room; previous/next remain.</li>

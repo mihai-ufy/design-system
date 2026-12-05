@@ -61,7 +61,7 @@ export default function PaginationPage() {
         <ul>
           <li>Rendered as a <code>nav</code> landmark labelled "Pagination".</li>
           <li>The current page has <code>aria-current="page"</code>; every button has an explicit label.</li>
-          <li>Previous and next are disabled at the bounds; all controls are native buttons.</li>
+          <li>Previous and next are <code>aria-disabled</code> at the bounds rather than disabled, so the one that runs out under focus keeps it; all controls are native buttons.</li>
         </ul>
       </Section>
 

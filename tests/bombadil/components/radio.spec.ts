@@ -1,8 +1,9 @@
 import { always, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
-import { pageProperties } from "../shared.ts";
-export * from "@antithesishq/bombadil/browser/defaults";
-export const { page_never_blank } = pageProperties("/components/radio");
+import { explore } from "../shared.ts";
+export * from "../page.ts";
+// Clicks on the demos (anywhere while a layer is open), keys anywhere, at desktop and phone widths.
+export const { page_never_blank, defaultActions, page_actions } = explore("/components/radio", { widths: [1280, 390] });
 const groups = extract((s: State) => [...s.document.querySelectorAll('.ds-radio[role="radiogroup"]')].map((g) => {
   const inputs = [...g.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
   return { checked: inputs.filter((i) => i.checked).length, names: [...new Set(inputs.map((i) => i.name))].length, labelled: !!g.getAttribute("aria-labelledby") || !!g.getAttribute("aria-label") };

@@ -139,6 +139,8 @@ export function DisclosureContent(props: DisclosureContentProps) {
         id={ctx.contentId()}
         role={ctx.grouped ? "region" : undefined}
         aria-labelledby={ctx.grouped ? ctx.triggerId() : undefined}
+        // Closing (still on screen while it animates out): Tab skips it and presses miss it, like a closing dialog.
+        inert={!ctx.open() || undefined}
         {...ctx.dataset()}
         {...rest}
       >

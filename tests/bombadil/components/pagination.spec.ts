@@ -1,8 +1,9 @@
 import { always, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
-import { pageProperties } from "../shared.ts";
-export * from "@antithesishq/bombadil/browser/defaults";
-export const { page_never_blank } = pageProperties("/components/pagination");
+import { explore } from "../shared.ts";
+export * from "../page.ts";
+// Clicks on the demos (anywhere while a layer is open), keys anywhere, at desktop and phone widths.
+export const { page_never_blank, defaultActions, page_actions } = explore("/components/pagination", { widths: [1280, 390] });
 
 const navs = extract((s: State) => [...s.document.querySelectorAll("nav.ds-pagination")].map((n) => {
   const cur = [...n.querySelectorAll("[aria-current='page']")];
@@ -12,8 +13,9 @@ const navs = extract((s: State) => [...s.document.querySelectorAll("nav.ds-pagin
   return {
     curCount: cur.length, curN, nums,
     last: nums.length ? nums[nums.length - 1] : 0,
-    prevDisabled: btn("Previous page")?.disabled ?? null,
-    nextDisabled: btn("Next page")?.disabled ?? null,
+    // aria-disabled at the ends (they stay focusable), never `disabled`
+    prevDisabled: btn("Previous page")?.disabled ? "disabled" : btn("Previous page")?.getAttribute("aria-disabled") === "true",
+    nextDisabled: btn("Next page")?.disabled ? "disabled" : btn("Next page")?.getAttribute("aria-disabled") === "true",
   };
 }));
 export const one_current_page = always(() => navs.current.every((n) => n.curCount === 1));

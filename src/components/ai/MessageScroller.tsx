@@ -34,6 +34,7 @@ export function MessageScroller(props: MessageScrollerProps) {
   const [atEnd, setAtEnd] = createSignal(true);
   let el!: HTMLDivElement;
   let inner!: HTMLDivElement;
+  let button!: HTMLButtonElement;
   let following = true;
   const threshold = () => props.threshold ?? 24;
   const distance = () => el.scrollHeight - el.scrollTop - el.clientHeight;
@@ -41,7 +42,12 @@ export function MessageScroller(props: MessageScrollerProps) {
   const sync = () => {
     const end = distance() <= threshold();
     following = end;
-    if (end !== atEnd()) { setAtEnd(end); props.onAtEndChange?.(end); }
+    if (end !== atEnd()) {
+      // At the end the button hides (inert); if it had focus (the log was scrolled to the end some other way), focus
+      // goes to the log rather than to the top of the page.
+      if (end && document.activeElement === button) el.focus({ preventScroll: true });
+      setAtEnd(end); props.onAtEndChange?.(end);
+    }
   };
   const content = () => { if (following && props.autoScroll !== false) toEnd(); };
   const jump = () => { following = true; toEnd(); sync(); el.focus({ preventScroll: true }); };
@@ -73,7 +79,7 @@ export function MessageScroller(props: MessageScrollerProps) {
         <div ref={inner} class="ds-message-scroller__content">{props.children}</div>
       </div>
       <button
-        type="button" class="ds-message-scroller__button"
+        ref={button} type="button" class="ds-message-scroller__button"
         data-active={atEnd() ? "false" : "true"}
         tabindex={atEnd() ? "-1" : undefined}
         inert={atEnd()}

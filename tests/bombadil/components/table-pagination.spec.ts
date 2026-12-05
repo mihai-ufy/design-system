@@ -1,8 +1,9 @@
 import { always, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
-import { pageProperties } from "../shared.ts";
-export * from "@antithesishq/bombadil/browser/defaults";
-export const { page_never_blank } = pageProperties("/components/table-pagination");
+import { explore } from "../shared.ts";
+export * from "../page.ts";
+// Clicks on the demos (anywhere while a layer is open), keys anywhere, at desktop and phone widths.
+export const { page_never_blank, defaultActions, page_actions } = explore("/components/table-pagination", { widths: [1280, 390] });
 
 const bars = extract((s: State) => [...s.document.querySelectorAll(".ds-table-pagination")].map((root) => {
   const m = (root.querySelector(".ds-table-pagination__status")?.textContent ?? "").match(/^Page (\d+) of (\d+)$/);
@@ -10,10 +11,11 @@ const bars = extract((s: State) => [...s.document.querySelectorAll(".ds-table-pa
   return {
     page: m ? Number(m[1]) : NaN,
     pages: m ? Number(m[2]) : NaN,
-    prevOff: btn("Previous page")?.disabled ?? false,
-    firstOff: btn("First page")?.disabled ?? false,
-    nextOff: btn("Next page")?.disabled ?? false,
-    lastOff: btn("Last page")?.disabled ?? false,
+    // aria-disabled at the ends: the buttons stay focusable
+    prevOff: btn("Previous page")?.getAttribute("aria-disabled") === "true",
+    firstOff: btn("First page")?.getAttribute("aria-disabled") === "true",
+    nextOff: btn("Next page")?.getAttribute("aria-disabled") === "true",
+    lastOff: btn("Last page")?.getAttribute("aria-disabled") === "true",
   };
 }));
 export const page_within_range = always(() => bars.current.every((b) => b.page >= 1 && b.page <= b.pages));
