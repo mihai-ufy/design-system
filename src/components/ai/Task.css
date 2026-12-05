@@ -5,12 +5,12 @@
 .ds-task__trigger:hover { background: var(--ds-bg-alt); }
 .ds-task__trigger:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: -1px; box-shadow: var(--ds-ring); }
 .ds-task__title { flex: 1; min-width: 0; }
-.ds-task__meta { color: var(--ds-text-secondary); font-size: var(--ds-text-sm); font-weight: var(--ds-weight-regular, 400); }
+.ds-task__meta { color: var(--ds-text-secondary); font-size: var(--ds-text-sm); font-weight: var(--ds-weight-regular); }
 .ds-task__chevron { flex: none; color: var(--ds-text-secondary); transition: transform var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-task__trigger[data-expanded] .ds-task__chevron { transform: rotate(180deg); }
 .ds-task__status { display: inline-flex; flex: none; color: var(--ds-text-secondary); }
-.ds-task__status--done { color: var(--ds-success, var(--ds-text)); }
-.ds-task__status--error { color: var(--ds-danger, var(--ds-text)); }
+.ds-task__status--done { color: var(--ds-success); }
+.ds-task__status--error { color: var(--ds-danger); }
 .ds-task__status--running { color: var(--ds-text); }
 .ds-task__content { overflow: hidden; }
 .ds-task__content[data-expanded] { animation: ds-collapse-down var(--ds-duration-base) var(--ds-ease-enter); }
@@ -19,8 +19,10 @@
 .ds-task__item { position: relative; margin-inline-start: var(--ds-space-2); padding: var(--ds-space-1) 0; padding-inline: var(--ds-space-5) 0;
   border-inline-start: 1px solid var(--ds-border); font-size: var(--ds-text-sm); line-height: var(--ds-leading-relaxed); color: var(--ds-text-secondary); }
 .ds-task__item--running { color: var(--ds-text); }
-.ds-task__item--pending { opacity: 0.6; }
-.ds-task__item--error { color: var(--ds-danger, var(--ds-text)); }
+/* Steps not reached yet continue the timeline dashed; their text stays at the secondary color, which is readable. */
+.ds-task__item--pending { border-inline-start-style: dashed; }
+.ds-task__item--error { color: var(--ds-danger-text); }
+.ds-task__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .ds-task__file { margin: 0 var(--ds-space-1); }
 @media (prefers-reduced-motion: reduce) { .ds-task__content, .ds-task__chevron { animation: none !important; transition: none; } }
 .ds-icon.ds-task__file-icon { width: 12px; height: 12px; }

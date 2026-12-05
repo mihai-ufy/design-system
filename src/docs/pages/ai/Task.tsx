@@ -14,7 +14,8 @@ const props: PropRow[] = [
   ["TaskTrigger: status", '"pending" | "running" | "done" | "error"', '"pending"', "Leading icon; running shows a spinner."],
   ["TaskTrigger: meta", "JSX.Element", "-", "Secondary text such as a step count."],
   ["TaskContent", "children", "-", "List of TaskItem steps; collapses with animation."],
-  ["TaskItem: status", '"pending" | "running" | "done" | "error"', '"done"', "Styles the step; running sets aria-current=\"step\"."],
+  ["TaskItem: status", '"pending" | "running" | "done" | "error"', '"done"', "Colors the step (pending steps continue the line dashed) and adds hidden status text; running sets aria-current=\"step\"."],
+  ["TaskItem: class / …", "string / li attributes", "-", "Extra class names; other attributes go on the <li>."],
   ["TaskItemFile", "children", "-", "Inline file chip for use inside a step."],
 ];
 
@@ -138,7 +139,9 @@ export default function TaskPage() {
       <Section title="Accessibility">
         <ul>
           <li>The trigger is a button with <code>aria-expanded</code>, toggled with Enter or Space.</li>
-          <li>Status icons carry text labels; the running step has <code>aria-current="step"</code>.</li>
+          <li>The trigger's status icon carries a text label, so the button reads "Completed Install dependencies 2 steps".</li>
+          <li>Each step ends with visually hidden status text ("(Completed)", "(In progress)", "(Pending)", "(Failed)"), so screen readers announce each step's status, which is otherwise shown only by color and the line; the running step also has <code>aria-current="step"</code>.</li>
+          <li>Step text keeps 4.5:1 contrast in every status: pending steps are marked by the dashed line, not by fading, and failed steps use <code>--ds-danger-text</code>.</li>
           <li>Steps are an unordered list. Animation is disabled under reduced motion.</li>
         </ul>
       </Section>
