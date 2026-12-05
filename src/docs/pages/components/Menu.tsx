@@ -42,7 +42,7 @@ const itemProps: PropRow[] = [
 
 export default function MenuPage() {
   return (
-    <PageShell title="Menu" section="Components" description="A floating list of actions opened from a button, built on Kobalte's DropdownMenu so keyboard and screen reader behavior is handled for you.">
+    <PageShell title="Menu" section="Components" description="A floating list of actions opened from a button, with keyboard and screen reader support built in.">
       <Example minHeight={300} code={`<Menu trigger="Account" items={items} />`}>
         <Menu trigger="Account" items={basic} />
       </Example>

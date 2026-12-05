@@ -29,8 +29,8 @@ export function inLayer(el: HTMLElement, target: EventTarget | null): boolean {
 }
 
 export interface LayerOptions {
-  /** Closes the layer. */
-  onDismiss: () => void;
+  /** Closes the layer; gets the Escape `keydown`, outside `pointerdown` or outside `focusin`. */
+  onDismiss: (e: Event) => void;
   /** Elements whose presses are not outside (the trigger, which toggles the layer itself). */
   exclude?: () => (Element | undefined)[];
   /** Dismiss on a press outside the content (in its own portal, e.g. on a modal's overlay, counts). Default true. */
@@ -51,7 +51,7 @@ export function createLayer(content: HTMLElement, o: LayerOptions): () => void {
   const top = () => stack[stack.length - 1] === content;
   const outside = (target: EventTarget | null) => {
     if (!(target instanceof Node) || content.contains(target)) return false;
-    if (o.exclude?.().some((el) => el?.contains(target))) return false;
+    if (o.exclude?.().some((el) => el?.contains(target)) || (target instanceof Element ? target : target.parentElement)?.closest(TOP)) return false;
     // In the layer's own portal but outside the content (a modal's overlay) is outside; a later portal is not.
     const portal = portalOf(content);
     return portal.contains(target) || !inLayer(content, target);
@@ -59,14 +59,14 @@ export function createLayer(content: HTMLElement, o: LayerOptions): () => void {
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== "Escape" || e.defaultPrevented || !top()) return;
     e.preventDefault();
-    o.onDismiss();
+    o.onDismiss(e);
   };
   const onPress = (e: PointerEvent) => {
     if (o.outsidePress === false || !top() || !outside(e.target)) return;
-    o.onDismiss();
+    o.onDismiss(e);
   };
   const onFocus = (e: FocusEvent) => {
-    if (o.outsideFocus && top() && outside(e.target)) o.onDismiss();
+    if (o.outsideFocus && top() && outside(e.target)) o.onDismiss(e);
   };
   const onMouseDown = (e: MouseEvent) => {
     if (o.modal && top() && e.target instanceof Node && portalOf(content).contains(e.target) && !content.contains(e.target)) e.preventDefault();
@@ -107,15 +107,25 @@ export function trapFocus(e: KeyboardEvent, content: HTMLElement) {
   else if (!e.shiftKey && active === items[items.length - 1]) { e.preventDefault(); items[0].focus(); }
 }
 
+/** Parts that stay above every layer (the toasts): never hidden by a modal, and pressing them is not "outside". */
+const TOP = "[data-top-layer]";
+
 /** Elements hidden by `hideOutside`, with how many open layers hide each. */
 const hidden = new Map<Element, number>();
 
 /** Sets `aria-hidden` on every child of `<body>` except `keep`'s portal, live regions and later portals. Returns the undo. */
 export function hideOutside(keep: HTMLElement): () => void {
   const portal = portalOf(keep);
-  const els = [...keep.ownerDocument.body.children].filter((el) =>
-    el !== portal && !el.contains(portal) && !inLayer(keep, el) && !el.matches("script, style, [aria-live], [data-live-announcer]") &&
-    (hidden.has(el) || el.getAttribute("aria-hidden") !== "true"));
+  const els: Element[] = [];
+  // An element holding a top layer (the app root with its Toaster) is not hidden whole: its other children are.
+  const walk = (parent: Element) => {
+    for (const el of parent.children) {
+      if (el === portal || el.contains(portal) || inLayer(keep, el) || el.matches(`script, style, [aria-live], [data-live-announcer], ${TOP}`)) continue;
+      if (el.querySelector(TOP)) walk(el);
+      else if (hidden.has(el) || el.getAttribute("aria-hidden") !== "true") els.push(el);
+    }
+  };
+  walk(keep.ownerDocument.body);
   for (const el of els) { hidden.set(el, (hidden.get(el) ?? 0) + 1); el.setAttribute("aria-hidden", "true"); }
   return () => {
     for (const el of els) {

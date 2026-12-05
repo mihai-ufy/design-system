@@ -1,4 +1,4 @@
-import { autoUpdate, computePosition, flip, offset, shift, type Middleware, type Placement } from "@floating-ui/dom";
+import { autoUpdate, computePosition, flip, offset, shift, type Middleware, type Placement, type VirtualElement } from "@floating-ui/dom";
 import { createEffect } from "solid-js";
 import type { Direction } from "./Direction";
 
@@ -14,6 +14,8 @@ export interface FloatOptions {
   placement: Placement;
   /** Distance from the anchor, in px. */
   gutter: number;
+  /** Offset along the anchor's edge, in px (a submenu lines its first item up with its trigger). */
+  alignOffset?: number;
   dir: Direction;
   /** An arrow element inside the floating one (see `FloatingArrow`); pass Floating UI's `arrow` middleware for it too. */
   arrow?: HTMLElement;
@@ -35,7 +37,7 @@ function transformOrigin(placement: Placement, dir: Direction) {
 }
 
 /** Keeps `el` next to `anchor` until the returned cleanup runs. */
-export function float(anchor: Element, el: HTMLElement, o: FloatOptions): () => void {
+export function float(anchor: Element | VirtualElement, el: HTMLElement, o: FloatOptions): () => void {
   el.style.position = "fixed";
   const update = () => {
     const tip = o.arrow?.clientHeight ? o.arrow.clientHeight / 2 : 0;
@@ -43,7 +45,7 @@ export function float(anchor: Element, el: HTMLElement, o: FloatOptions): () => 
       strategy: "fixed",
       placement: o.placement,
       middleware: [
-        offset(o.gutter + tip),
+        offset({ mainAxis: o.gutter + tip, alignmentAxis: o.alignOffset }),
         flip({ padding: 8 }),
         shift({ padding: 8 }),
         ...(o.middleware ?? []),
@@ -65,7 +67,7 @@ export function float(anchor: Element, el: HTMLElement, o: FloatOptions): () => 
 }
 
 /** Keeps `el()` next to `anchor()` while both exist; the options are tracked. */
-export function createFloating(anchor: () => Element | undefined, el: () => HTMLElement | undefined, options: () => FloatOptions) {
+export function createFloating(anchor: () => Element | VirtualElement | undefined, el: () => HTMLElement | undefined, options: () => FloatOptions) {
   createEffect(
     () => ({ a: anchor(), el: el(), o: options() }),
     ({ a, el, o }) => (a && el ? float(a, el, o) : undefined),

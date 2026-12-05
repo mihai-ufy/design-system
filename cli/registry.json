@@ -5379,7 +5379,7 @@
       "name": "ModelSelector",
       "status": "available",
       "category": "ai",
-      "description": "Menu for choosing a model, grouped by provider. Built on Kobalte DropdownMenu radio items.",
+      "description": "Menu for choosing a model, grouped by provider, with radio items.",
       "useWhen": [
         "building model selector UI in an AI or chat interface"
       ],

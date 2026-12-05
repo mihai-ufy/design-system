@@ -102,7 +102,7 @@ ${data}
         </ul>
       </Section>
 
-      <Section title="API reference" description="Built on Kobalte.">
+      <Section title="API reference">
         <PropsTable rows={props} />
       </Section>
     </PageShell>

@@ -1,13 +1,11 @@
-import { DropdownMenu } from "@kobalte/core/dropdown-menu";
 import { For, Show } from "solid-js";
 import { useControllable } from "../useControllable";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
 import { check, chevronDown } from "../../icons/glyphs";
 import { Badge } from "../Badge";
-import { RtlLocale } from "../rtlLocale";
 import { useOverlayDir } from "../overlayDir";
-import { keepMenuAutoFocus, keepMovedFocus } from "../menuFocus";
+import { createMenu, menuButtonProps, MenuContent, MenuGroup, MenuItem } from "../menuBase";
 import "./ModelSelector.css";
 
 export interface ModelOption {
@@ -60,43 +58,39 @@ function groupByProvider(models: ModelOption[]) {
   return [...map.entries()];
 }
 
-/** Menu for choosing a model, grouped by provider. Built on Kobalte DropdownMenu radio items; RtlLocale mirrors the bottom-start alignment in RTL. */
+/** Menu for choosing a model, grouped by provider, with radio items (./menuBase); bottom-start follows the text direction. */
 export function ModelSelector(props: ModelSelectorProps) {
   const [value, set] = useControllable<string | undefined>(() => props.value, props.defaultValue ?? props.models[0]?.id, (id) => props.onChange?.(id!));
   const current = () => props.models.find((m) => m.id === value());
   const dir = useOverlayDir();
+  const m = createMenu({ placement: () => "bottom-start", dir });
   return (
-    <RtlLocale><DropdownMenu placement="bottom-start" gutter={4}>
-      <DropdownMenu.Trigger class="ds-model-selector__trigger" disabled={props.disabled} aria-label={props["aria-label"] ?? "Select model"}>
+    <>
+      <button type="button" {...menuButtonProps(m, () => props.disabled)} {...m.dataset()} class="ds-model-selector__trigger" disabled={props.disabled} aria-label={props["aria-label"] ?? "Select model"}>
         <span class="ds-model-selector__provider-dot" aria-hidden="true">{current()?.provider[0]}</span>
         <span class="ds-model-selector__name">{current()?.name ?? "Select model"}</span>
         <Icon name="chevron-down" fallback={chevronDown} size="xs" class="ds-model-selector__chevron" />
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content class="ds-model-selector__content" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus} onCloseAutoFocus={keepMovedFocus}>
-          <DropdownMenu.RadioGroup value={value()} onChange={set}>
-            <For each={groupByProvider(props.models)}>{(g) => (
-              <DropdownMenu.Group>
-                <DropdownMenu.GroupLabel class="ds-model-selector__group">{g[0]}</DropdownMenu.GroupLabel>
-                <For each={g[1]}>{(m) => (
-                  <DropdownMenu.RadioItem class="ds-model-selector__item" value={m.id} disabled={m.disabled}>
-                    <span class="ds-model-selector__text">
-                      <span class="ds-model-selector__title">
-                        {m.name}
-                        <Show when={m.badge}><Badge>{m.badge}</Badge></Show>
-                      </span>
-                      <Show when={m.description}><span class="ds-model-selector__desc">{m.description}</span></Show>
-                    </span>
-                    <Show when={m.context}><span class="ds-model-selector__meta">{m.context}</span></Show>
-                    <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Icon name="check" fallback={check} size="xs" /></DropdownMenu.ItemIndicator>
-                  </DropdownMenu.RadioItem>
-                )}</For>
-              </DropdownMenu.Group>
+      </button>
+      <MenuContent menu={m} class="ds-model-selector__content" dir={dir()}>
+        <For each={groupByProvider(props.models)}>{(g) => (
+          <MenuGroup label={g[0]} labelClass="ds-model-selector__group">
+            <For each={g[1]}>{(item) => (
+              <MenuItem role="menuitemradio" class="ds-model-selector__item" checked={value() === item.id} disabled={item.disabled} onSelect={() => set(item.id)}>
+                <span class="ds-model-selector__text">
+                  <span class="ds-model-selector__title">
+                    {item.name}
+                    <Show when={item.badge}><Badge>{item.badge}</Badge></Show>
+                  </span>
+                  <Show when={item.description}><span class="ds-model-selector__desc">{item.description}</span></Show>
+                </span>
+                <Show when={item.context}><span class="ds-model-selector__meta">{item.context}</span></Show>
+                <Show when={value() === item.id}><span class="ds-model-selector__check"><Icon name="check" fallback={check} size="xs" /></span></Show>
+              </MenuItem>
             )}</For>
-          </DropdownMenu.RadioGroup>
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
-    </DropdownMenu></RtlLocale>
+          </MenuGroup>
+        )}</For>
+      </MenuContent>
+    </>
   );
 }
 
@@ -106,30 +100,30 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
   const [value, setValue] = useControllable<ReasoningEffort>(() => props.value, props.defaultValue ?? "medium", (v) => props.onChange?.(v));
   const set = (v: string) => setValue(v as ReasoningEffort);
   const dir = useOverlayDir();
+  const disabled = () => props.disabled || options().length === 0;
+  const m = createMenu({ placement: () => "bottom-start", dir });
   return (
-    <RtlLocale><DropdownMenu placement="bottom-start" gutter={4}>
-      <DropdownMenu.Trigger class="ds-model-selector__trigger" disabled={props.disabled || options().length === 0}
+    <>
+      <button type="button" {...menuButtonProps(m, disabled)} {...m.dataset()} class="ds-model-selector__trigger" disabled={disabled()}
         aria-label={props["aria-label"] ?? "Reasoning effort"}>
         <span class="ds-model-selector__label">Effort</span>
         <span class="ds-model-selector__name">{cap(value())}</span>
         <Icon name="chevron-down" fallback={chevronDown} size="xs" class="ds-model-selector__chevron" />
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content class="ds-model-selector__content ds-model-selector__content--narrow" dir={dir()} onOpenAutoFocus={keepMenuAutoFocus} onCloseAutoFocus={keepMovedFocus}>
-          <DropdownMenu.RadioGroup value={value()} onChange={set}>
-            <For each={options()}>{(e) => (
-              <DropdownMenu.RadioItem class="ds-model-selector__item" value={e}>
-                <span class="ds-model-selector__text">
-                  <span class="ds-model-selector__title">{cap(e)}</span>
-                  <span class="ds-model-selector__desc">{EFFORT_HINT[e]}</span>
-                </span>
-                <DropdownMenu.ItemIndicator class="ds-model-selector__check"><Icon name="check" fallback={check} size="xs" /></DropdownMenu.ItemIndicator>
-              </DropdownMenu.RadioItem>
-            )}</For>
-          </DropdownMenu.RadioGroup>
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
-    </DropdownMenu></RtlLocale>
+      </button>
+      <MenuContent menu={m} class="ds-model-selector__content ds-model-selector__content--narrow" dir={dir()}>
+        <div role="group">
+          <For each={options()}>{(e) => (
+            <MenuItem role="menuitemradio" class="ds-model-selector__item" checked={value() === e} onSelect={() => set(e)}>
+              <span class="ds-model-selector__text">
+                <span class="ds-model-selector__title">{cap(e)}</span>
+                <span class="ds-model-selector__desc">{EFFORT_HINT[e]}</span>
+              </span>
+              <Show when={value() === e}><span class="ds-model-selector__check"><Icon name="check" fallback={check} size="xs" /></span></Show>
+            </MenuItem>
+          )}</For>
+        </div>
+      </MenuContent>
+    </>
   );
 }
 

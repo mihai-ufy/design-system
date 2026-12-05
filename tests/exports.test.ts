@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 describe("src/index.ts re-exports component types", () => {
   const index = readFileSync("src/index.ts", "utf8");
   const exported = new Set([...index.matchAll(/\btype\s+(\w+)/g)].map((m) => m[1]));
-  const internal = new Set(["overlayDir.tsx", "disclosure.tsx", "hoverOverlay.tsx", "dialog.tsx", "floating.tsx"]); // shared helpers, not components
+  const internal = new Set(["overlayDir.tsx", "disclosure.tsx", "hoverOverlay.tsx", "dialog.tsx", "floating.tsx", "menuBase.tsx"]); // shared helpers, not components
   const dir = "src/components";
   for (const f of readdirSync(dir, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx") && !internal.has(f))) {
     const types = [...readFileSync(join(dir, f), "utf8").matchAll(/^export (?:interface|type) (\w+)/gm)].map((m) => m[1]);

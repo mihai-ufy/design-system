@@ -7,14 +7,11 @@
 //   4. builds and renders from per-component entry points (`/button`) under both conditions, without the root barrel,
 //   5. server-renders with vite-plugin-solid in SSR mode,
 //   6. runs the shipped `ds` CLI against its packed registry,
-//   7. builds and renders from per-component entry points with no `@kobalte/core` installed (it is an optional
-//      peer), and only the entry points in KOBALTE_ENTRIES import it.
-// The app sits inside the repo so solid-js, Kobalte and Vite resolve from the repo's node_modules; step 7
-// copies it to the OS temp dir, where Kobalte cannot be found.
+//   7. ships no module that imports `@kobalte/core` (it used to be an optional peer).
+// The app sits inside the repo so solid-js and Vite resolve from the repo's node_modules.
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { globSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 import { build } from "vite";
@@ -27,10 +24,6 @@ const app = join(root, ".smoke");
 const installed = join(app, "node_modules", ...pkg.name.split("/"));
 const write = (file, text) => { mkdirSync(dirname(join(app, file)), { recursive: true }); writeFileSync(join(app, file), text); };
 const step = (name) => console.log(`\n> ${name}`);
-
-// Per-component entry points that need `@kobalte/core` installed (directly or through Popover, Menu, …).
-// The root entry needs it too. Keep in sync with README.md and the Installation docs page.
-const KOBALTE_ENTRIES = ["context-menu", "menu", "menubar", "model-selector", "select", "split-button", "toast"];
 
 rmSync(app, { recursive: true, force: true });
 mkdirSync(installed, { recursive: true });
@@ -63,7 +56,7 @@ render(() => createComponent(IconProvider, { set: tabler, get children() {
 } }), document.getElementById("root"));
 `);
 // Per-component entry points only: these builds must not load the root barrel. Tooltip is here because it needs
-// @floating-ui/dom but not Kobalte, which the no-Kobalte builds below check.
+// @floating-ui/dom, the package's one dependency.
 write("src/subpath.tsx", `import { Button, type ButtonProps } from "${pkg.name}/button";
 import { Card } from "${pkg.name}/card";
 import { Tooltip } from "${pkg.name}/tooltip";
@@ -160,41 +153,11 @@ assert.equal(ds("docs", "lookup", "Button").name, "Button", "ds docs lookup Butt
 assert.ok(ds("tokens", "primary").length > 0, "ds tokens primary");
 console.log("  ok: ds reads the packed registry and tokens");
 
-step("@kobalte/core is an optional peer");
-/** Whether a compiled module imports `@kobalte/*`, directly or through its relative imports. */
-const kobalteMemo = new Map();
-function importsKobalte(file) {
-  if (kobalteMemo.has(file)) return kobalteMemo.get(file);
-  kobalteMemo.set(file, false); // import cycles
-  const specs = [...readFileSync(file, "utf8").matchAll(/^\s*(?:import|export)\b[^"'`]*["']([^"']+)["']/gm)].map((m) => m[1]);
-  const result = specs.some((s) => s.startsWith("@kobalte/") || (s.startsWith(".") && s.endsWith(".js") && importsKobalte(resolve(dirname(file), s))));
-  kobalteMemo.set(file, result);
-  return result;
-}
-const entriesDir = join(installed, "lib", "entries");
-const kobalteEntries = readdirSync(entriesDir).filter((f) => f.endsWith(".js") && importsKobalte(join(entriesDir, f))).map((f) => f.slice(0, -3)).sort();
-assert.deepEqual(kobalteEntries, KOBALTE_ENTRIES, "entry points importing @kobalte/core changed: update KOBALTE_ENTRIES, README.md and the Installation docs page");
-assert.ok(importsKobalte(join(installed, "lib", "index.js")), "the root entry no longer needs @kobalte/core: update README.md and the Installation docs page");
-console.log(`  ok: ${kobalteEntries.length} entry points and the root entry import Kobalte`);
-
-// The same app outside the repo, with Solid linked in but no Kobalte anywhere up the tree.
-const bare = mkdtempSync(join(tmpdir(), "ds-smoke-no-kobalte-"));
-try {
-  for (const f of ["src", "subpath.html", "subpath-plain.html", "package.json"]) cpSync(join(app, f), join(bare, f), { recursive: true });
-  cpSync(installed, join(bare, "node_modules", ...pkg.name.split("/")), { recursive: true });
-  // Regular dependencies (@floating-ui/dom) are installed with the package, so they are linked in too.
-  for (const dep of [...Object.keys(pkg.peerDependencies), ...Object.keys(pkg.dependencies ?? {})].filter((d) => !d.startsWith("@kobalte/"))) {
-    mkdirSync(dirname(join(bare, "node_modules", dep)), { recursive: true });
-    symlinkSync(join(root, "node_modules", dep), join(bare, "node_modules", dep), "dir");
-  }
-  for (const [label, html, plugins] of [["no-kobalte compiled", "subpath-plain.html", []], ["no-kobalte solid", "subpath.html", [solid()]]]) {
-    const result = await client(label.replace(" ", "-"), html, plugins, bare);
-    assertRendered(result, label);
-    assertTooltip(result, label);
-  }
-} finally {
-  rmSync(bare, { recursive: true, force: true });
-}
+step("no @kobalte/core");
+// Kobalte used to be an optional peer; nothing may import it again (it is not installed here, so builds would fail too).
+const kobalte = globSync("lib/**/*.{js,jsx}", { cwd: installed }).filter((f) => /\b(?:from|import)\s*\(?\s*["']@kobalte\//.test(readFileSync(join(installed, f), "utf8")));
+assert.deepEqual(kobalte, [], "shipped modules import @kobalte/core");
+console.log("  ok: no shipped module imports Kobalte");
 
 rmSync(app, { recursive: true, force: true });
 console.log("\npackage smoke test passed");

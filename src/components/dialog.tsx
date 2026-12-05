@@ -29,7 +29,7 @@ export function createDialog(o: DialogOptions) {
   const [trigger, setTrigger] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   /** Overlay and content: the portal stays until both have animated out. */
   const animated = new Set<HTMLElement>();
-  const [exited, setExited] = createSignal(!open());
+  const [exited, setExited] = createSignal(!untrack(open));
   createEffect(open, (isOpen) => {
     if (isOpen) { setExited(false); return; }
     for (const el of animated) if (!el.isConnected) animated.delete(el);

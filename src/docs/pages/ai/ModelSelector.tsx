@@ -87,7 +87,7 @@ const models = [
 
       <Section title="Accessibility">
         <ul>
-          <li>Built on Kobalte DropdownMenu radio items: arrow keys move, Enter or Space selects, Escape closes.</li>
+          <li>A menu of radio items: arrow keys move, Enter or Space selects, Escape closes.</li>
           <li>Typeahead jumps to matching names; focus returns to the trigger on close.</li>
           <li>The selected item is exposed with <code>aria-checked</code>; disabled models are skipped.</li>
         </ul>
