@@ -1,8 +1,9 @@
 import { always, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
-import { pageProperties } from "../shared.ts";
-export * from "@antithesishq/bombadil/browser/defaults";
-export const { page_never_blank } = pageProperties("/components/checkbox");
+import { explore } from "../shared.ts";
+export * from "../page.ts";
+// Clicks on the demos (anywhere while a layer is open), keys anywhere, at desktop and phone widths.
+export const { page_never_blank, defaultActions, page_actions } = explore("/components/checkbox", { widths: [1280, 390] });
 const boxes = extract((s: State) => [...s.document.querySelectorAll(".ds-checkbox input")].map((i) => ({ checked: (i as HTMLInputElement).checked, aria: i.getAttribute("aria-checked"), ind: (i as HTMLInputElement).indeterminate })));
 export const checkbox_aria_matches_state = always(() => boxes.current.every((b) => b.aria === null || b.aria === String(b.checked) || (b.aria === "mixed" && b.ind)));
 const names = extract((s: State) => [...s.document.querySelectorAll(".ds-checkbox")].map((c) => (c.querySelector(".ds-checkbox__label")?.textContent ?? "").trim().length > 0));

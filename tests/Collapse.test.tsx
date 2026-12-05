@@ -143,6 +143,19 @@ describe("Collapse content presence", () => {
       expect(container.querySelector(".ds-collapse__content")).toBeNull();
     } finally { cleanup(); }
   });
+  it("is inert while its closing animation runs: Tab skips it and presses miss it", async () => {
+    const cleanup = animate();
+    try {
+      const { container, user } = mount(() => <Collapse title="T" defaultOpen><button>Inside</button></Collapse>);
+      const content = container.querySelector<HTMLElement>(".ds-collapse__content")!;
+      expect(content.hasAttribute("inert")).toBe(false);
+      await user.click(trig(container)[0]); await settle();
+      expect(content.isConnected).toBe(true);
+      expect(content.hasAttribute("inert")).toBe(true);
+      await user.click(trig(container)[0]); await settle(); // reopened mid-animation: usable again
+      expect(content.hasAttribute("inert")).toBe(false);
+    } finally { cleanup(); }
+  });
   it("reopening during the closing animation keeps the same content", async () => {
     const cleanup = animate();
     try {

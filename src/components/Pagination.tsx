@@ -40,14 +40,16 @@ export function Pagination(props: PaginationProps) {
   const [raw, setPage] = useControllable(() => props.page, props.defaultPage ?? 1, (p) => props.onChange?.(p));
   const page = () => Math.min(Math.max(raw(), 1), Math.max(props.total, 1));
   const go = (p: number) => { if (p < 1 || p > props.total || p === page()) return; setPage(p); };
+  // aria-disabled rather than disabled at the ends: a focused Previous or Next keeps focus when it runs out (going to
+  // the first or last page), where `disabled` dropped it to the top of the page; `go` ignores the press.
   return (
     <nav aria-label="Pagination" {...rest} class={["ds-pagination", props.class]}>
-      <button type="button" class="ds-pagination__item" aria-label="Previous page" disabled={page() <= 1} onClick={() => go(page() - 1)}><Chevron name="chevron-left" />{props.showLabels && <span class="ds-pagination__label">Previous</span>}</button>
+      <button type="button" class="ds-pagination__item" aria-label="Previous page" aria-disabled={page() <= 1 ? "true" : undefined} onClick={() => go(page() - 1)}><Chevron name="chevron-left" />{props.showLabels && <span class="ds-pagination__label">Previous</span>}</button>
       <For each={range(page(), props.total, props.siblings ?? 1)}>{(n) => n === ELLIPSIS
         ? <span class="ds-pagination__ellipsis" aria-hidden="true"><Icon name="ellipsis" fallback={ellipsis} size="sm" /></span>
         : <button type="button" class="ds-pagination__item" aria-label={`Page ${n}`} aria-current={n === page() ? "page" : undefined} onClick={() => go(n)}>{n}</button>}
       </For>
-      <button type="button" class="ds-pagination__item" aria-label="Next page" disabled={page() >= props.total} onClick={() => go(page() + 1)}>{props.showLabels && <span class="ds-pagination__label">Next</span>}<Chevron name="chevron-right" /></button>
+      <button type="button" class="ds-pagination__item" aria-label="Next page" aria-disabled={page() >= props.total ? "true" : undefined} onClick={() => go(page() + 1)}>{props.showLabels && <span class="ds-pagination__label">Next</span>}<Chevron name="chevron-right" /></button>
     </nav>
   );
 }

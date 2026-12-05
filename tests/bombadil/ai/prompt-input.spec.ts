@@ -1,14 +1,10 @@
 import { always, eventually, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
-import { controlsNamed, exploreActions, focusNotDropped, idRefsResolve, pageProperties } from "../shared.ts";
-export { noHttpErrorCodes, noUncaughtExceptions, noUnhandledPromiseRejections, noConsoleErrors } from "@antithesishq/bombadil/browser/defaults";
-export const { page_never_blank } = pageProperties("/ai/prompt-input");
-export const focus_not_dropped = focusNotDropped();
-export const id_refs_resolve = idRefsResolve();
-export const controls_named = controlsNamed();
+import { explore } from "../shared.ts";
+export * from "../page.ts";
 // Clicks, typing (paragraphs too) and keys, plus files from the picker, dropped on the field and pasted into it, at desktop
 // and phone widths.
-export const { defaultActions, page_actions } = exploreActions("#/ai/prompt-input", { files: { drop: "form.ds-pi", paste: ".ds-pi__textarea" }, paragraphs: true, widths: [1280, 600, 390] });
+export const { page_never_blank, defaultActions, page_actions } = explore("/ai/prompt-input", { files: { drop: "form.ds-pi", paste: ".ds-pi__textarea" }, paragraphs: true, widths: [1280, 600, 390] });
 
 const forms = extract((s: State) => [...s.document.querySelectorAll("form.ds-pi")].map((f) => {
   const ta = f.querySelector("textarea") as HTMLTextAreaElement;

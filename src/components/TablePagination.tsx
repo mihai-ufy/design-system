@@ -69,10 +69,12 @@ export function TablePagination(props: TablePaginationProps) {
         </Show>
         <span class="ds-table-pagination__status">Page {page()} of {pages()}</span>
         <nav class="ds-table-pagination__nav" aria-label="Pagination">
-          <button type="button" class="ds-table-pagination__btn ds-table-pagination__btn--edge" aria-label="First page" disabled={page() <= 1} onClick={() => go(1)}><NavIcon name="chevrons-left" /></button>
-          <button type="button" class="ds-table-pagination__btn" aria-label="Previous page" disabled={page() <= 1} onClick={() => go(page() - 1)}><NavIcon name="chevron-left" /></button>
-          <button type="button" class="ds-table-pagination__btn" aria-label="Next page" disabled={page() >= pages()} onClick={() => go(page() + 1)}><NavIcon name="chevron-right" /></button>
-          <button type="button" class="ds-table-pagination__btn ds-table-pagination__btn--edge" aria-label="Last page" disabled={page() >= pages()} onClick={() => go(pages())}><NavIcon name="chevrons-right" /></button>
+          {/* aria-disabled rather than disabled at the ends: a focused button keeps focus when it runs out (Last page
+              takes you to the last page); `go` ignores the press. */}
+          <button type="button" class="ds-table-pagination__btn ds-table-pagination__btn--edge" aria-label="First page" aria-disabled={page() <= 1 ? "true" : undefined} onClick={() => go(1)}><NavIcon name="chevrons-left" /></button>
+          <button type="button" class="ds-table-pagination__btn" aria-label="Previous page" aria-disabled={page() <= 1 ? "true" : undefined} onClick={() => go(page() - 1)}><NavIcon name="chevron-left" /></button>
+          <button type="button" class="ds-table-pagination__btn" aria-label="Next page" aria-disabled={page() >= pages() ? "true" : undefined} onClick={() => go(page() + 1)}><NavIcon name="chevron-right" /></button>
+          <button type="button" class="ds-table-pagination__btn ds-table-pagination__btn--edge" aria-label="Last page" aria-disabled={page() >= pages() ? "true" : undefined} onClick={() => go(pages())}><NavIcon name="chevrons-right" /></button>
         </nav>
       </div>
     </div>

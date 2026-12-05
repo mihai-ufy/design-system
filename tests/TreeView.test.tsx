@@ -57,6 +57,13 @@ describe("TreeView", () => {
     setS("a"); await settle();
     expect(item(container, "Alpha").getAttribute("aria-selected")).toBe("true");
   });
+  it("a key an item does not use stays with it: ArrowRight on a leaf does nothing (it did reach the parent item)", async () => {
+    const { container, user } = mount(() => <TreeView nodes={nodes} defaultExpanded={["a"]} />);
+    item(container, "Alpha 2").focus();
+    await user.keyboard("{ArrowRight}"); await settle();
+    expect(document.activeElement).toBe(item(container, "Alpha 2"));
+    expect(item(container, "Alpha").getAttribute("aria-expanded")).toBe("true");
+  });
   it("roving tabindex: only first root item tabbable", () => {
     const { container } = mount(() => <TreeView nodes={nodes} defaultExpanded={["a"]} />);
     const all = [...container.querySelectorAll('[role="treeitem"]')];

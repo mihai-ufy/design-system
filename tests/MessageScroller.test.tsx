@@ -56,6 +56,16 @@ describe("MessageScroller", () => {
     expect(btn(container).getAttribute("data-active")).toBe("false");
     expect(onAtEndChange).toHaveBeenLastCalledWith(true);
   });
+  it("gives focus to the log when the focused button hides because the log reached its end another way", async () => {
+    const { container, settle } = mount(() => <MessageScroller />);
+    const v = vp(container);
+    metrics(v, { scrollHeight: 1000, clientHeight: 200 });
+    scrollTo(v, 100); await settle();
+    btn(container).focus();
+    scrollTo(v, 800); await settle(); // scrolled to the end with the wheel, the button still focused
+    expect(btn(container).hasAttribute("inert")).toBe(true);
+    expect(document.activeElement).toBe(v);
+  });
   it("clicking the button scrolls to the end", async () => {
     const { container, user, settle } = mount(() => <MessageScroller />);
     const v = vp(container);

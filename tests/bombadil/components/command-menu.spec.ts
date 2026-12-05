@@ -1,8 +1,9 @@
 import { always, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
-import { pageProperties } from "../shared.ts";
-export * from "@antithesishq/bombadil/browser/defaults";
-export const { page_never_blank } = pageProperties("/components/command-menu");
+import { explore } from "../shared.ts";
+export * from "../page.ts";
+// Clicks on the demos (anywhere while a layer is open), keys anywhere, at desktop and phone widths.
+export const { page_never_blank, defaultActions, page_actions } = explore("/components/command-menu", { widths: [1280, 390] });
 const menu = extract((s: State) => {
   const input = s.document.querySelector("input.ds-cmd__input") as HTMLInputElement | null;
   const dlg = s.document.querySelector("[role=dialog].ds-cmd");

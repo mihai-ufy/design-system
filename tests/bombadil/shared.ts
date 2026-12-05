@@ -278,6 +278,14 @@ export function exploreActions(route: string, o: ExploreOptions = {}) {
 }
 
 /**
+ * A page spec's route-bound exports: `page_never_blank` and the actions to explore the page (`exploreActions`).
+ * `route` is the hash path without "#", e.g. "/components/select".
+ */
+export function explore(route: string, o: ExploreOptions = {}) {
+  return { ...pageProperties(route), ...exploreActions(`#${route}`, o) };
+}
+
+/**
  * Properties of floating layers (dialogs, drawers, popovers, menus, lists, tooltips) on any page, each holding within a
  * second (they animate in and out):
  * - an open layer is inside the window: not cut off at a side, and either fits the height or scrolls;
@@ -334,4 +342,135 @@ export function layerProperties() {
     escape_closes_tooltips: always(() => layers.current.missed.length === 0),
     no_leftover_lock: settles(() => !layers.current.leftover),
   };
+}
+
+/**
+ * ARIA states hold values that mean something, everywhere on the page, within a second of any change:
+ * - aria-expanded, -selected, -pressed, -checked, -current, -haspopup, -orientation, -sort, -invalid... use their tokens;
+ * - a slider, spinbutton, scrollbar or meter has a numeric aria-valuenow within aria-valuemin..aria-valuemax (a
+ *   progressbar may leave it out while indeterminate); custom checkboxes, radios and switches say aria-checked;
+ * - no control that takes Tab focus sits inside `aria-hidden="true"` content (screen readers would land on nothing).
+ *   The children of <body> that a modal layer hides are left out: the layer keeps focus inside itself.
+ */
+export function ariaStates() {
+  const bad = extract((s: State) => {
+    const d = s.document, out: string[] = [];
+    const desc = (e: Element) => `${e.getAttribute("role") ?? e.tagName.toLowerCase()}.${String(e.getAttribute("class") ?? "").split(" ")[0]} "${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().slice(0, 24)}"`;
+    const B = ["true", "false"];
+    const TOKENS: Record<string, string[]> = {
+      "aria-expanded": B, "aria-selected": B, "aria-pressed": [...B, "mixed"], "aria-checked": [...B, "mixed"], "aria-disabled": B,
+      "aria-hidden": B, "aria-modal": B, "aria-busy": B, "aria-required": B, "aria-readonly": B, "aria-multiselectable": B, "aria-atomic": B,
+      "aria-current": [...B, "page", "step", "location", "date", "time"], "aria-haspopup": [...B, "menu", "listbox", "tree", "grid", "dialog"],
+      "aria-orientation": ["horizontal", "vertical", "undefined"], "aria-sort": ["ascending", "descending", "none", "other"],
+      "aria-invalid": [...B, "grammar", "spelling"], "aria-live": ["off", "polite", "assertive"], "aria-autocomplete": ["inline", "list", "both", "none"],
+    };
+    for (const [a, ok] of Object.entries(TOKENS)) for (const e of d.querySelectorAll(`[${a}]`)) if (!ok.includes(e.getAttribute(a)!)) out.push(`${desc(e)} ${a}="${e.getAttribute(a)}"`);
+    for (const e of d.querySelectorAll("[role=slider], [role=spinbutton], [role=scrollbar], [role=meter], [role=progressbar]")) {
+      const now = e.getAttribute("aria-valuenow");
+      if (now === null) { if (e.getAttribute("role") !== "progressbar") out.push(`${desc(e)} has no aria-valuenow`); continue; }
+      const v = Number(now), min = Number(e.getAttribute("aria-valuemin") ?? 0), max = Number(e.getAttribute("aria-valuemax") ?? 100);
+      if (!Number.isFinite(v) || v < min || v > max) out.push(`${desc(e)} aria-valuenow="${now}" outside ${min}..${max}`);
+    }
+    for (const e of d.querySelectorAll("[role=checkbox]:not(input), [role=radio]:not(input), [role=switch]:not(input), [role=menuitemcheckbox], [role=menuitemradio]")) {
+      if (!e.hasAttribute("aria-checked")) out.push(`${desc(e)} has no aria-checked`);
+    }
+    for (const h of d.querySelectorAll("[aria-hidden=true]")) {
+      if (h.parentElement === d.body || !h.checkVisibility({ visibilityProperty: true })) continue;
+      const own = h.matches("a[href], button, input, select, textarea, [tabindex]") ? [h] : [];
+      for (const f of [...own, ...h.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea, [tabindex]")] as HTMLElement[]) {
+        if (f.tabIndex < 0 || (f as HTMLButtonElement).disabled || f.closest("[inert]") || !f.checkVisibility({ visibilityProperty: true })) continue;
+        if (f instanceof HTMLInputElement && f.type === "hidden") continue;
+        out.push(`${desc(f)} takes Tab focus inside aria-hidden ${desc(h)}`);
+      }
+    }
+    return out.slice(0, 5);
+  });
+  return always(eventually(() => bad.current.length === 0).within(1, "seconds"));
+}
+
+/**
+ * Focus is never hidden (WCAG 2.4.11): after a key that moves focus to a control in a demo or in a layer it opened
+ * (checked just before the next action, or 400ms later), the control is on screen, inside every scrolling box around it, and not under something fixed or sticky (the docs header, a sticky
+ * table head, a toolbar).
+ */
+export function focusNotObscured() {
+  const hidden = extract((s: State) => {
+    const w = s.window as any, d = s.document;
+    if (!w.__dsSeen) {
+      const f = w.__dsSeen = { out: [] as string[], timer: 0 };
+      const desc = (e: Element) => `${e.getAttribute("role") ?? e.tagName.toLowerCase()}.${String(e.getAttribute("class") ?? "").split(" ")[0]} "${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().slice(0, 24)}"`;
+      let from: Element | null = null;
+      const check = (key: string) => {
+        const a = d.activeElement as HTMLElement | null;
+        if (!a || a === d.body || !a.checkVisibility({ visibilityProperty: true })) return;
+        // The demos and what they open (portaled out of #root); the docs' own chrome is not under test.
+        if (d.getElementById("root")?.contains(a) && !a.closest(".doc-example__preview")) return;
+        // Focus entering another layer is that layer opening, and inside a layer the layer places itself (fixed, following
+        // its trigger: layerProperties); a control that is still sliding or fading in is not where it will be.
+        const LAYER = "[role=dialog], [role=alertdialog], [role=menu], [role=listbox], .ds-popover";
+        // Focus given back because where it was went away (a popup closing returns it to its trigger): where it lands
+        // is focusNotDropped's concern.
+        if (!from || !from.isConnected || !from.checkVisibility() || from.closest("[data-closed], [inert]")) return;
+        const fixed = (e: Element) => { for (let p: Element | null = e; p && p !== d.body; p = p.parentElement) if (getComputedStyle(p).position === "fixed") return true; return false; };
+        if (a.closest(LAYER) && (a.closest(LAYER) !== from?.closest(LAYER) || fixed(a.closest(LAYER)!))) return;
+        if (d.getAnimations().some((an) => an.playState === "running" && (an.effect as KeyframeEffect | null)?.target?.contains(a))) return;
+        const r = a.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) return;
+        // What of it is visible: the window, clipped by every box around it that clips or scrolls.
+        const where = `at ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} in a ${w.innerWidth}x${w.innerHeight} window scrolled to ${Math.round(w.scrollY)}`;
+        let top = Math.max(r.top, 0), bottom = Math.min(r.bottom, w.innerHeight), left = Math.max(r.left, 0), right = Math.min(r.right, w.innerWidth);
+        const k = key === " " ? "Space" : key;
+        if (bottom - top < 1 || right - left < 1) { f.out.push(`after ${k}, focused ${desc(a)} is off screen (${where})`); return; }
+        let clipper: Element | null = null;
+        for (let p = a.parentElement; p && p !== d.body && p !== d.documentElement; p = p.parentElement) {
+          const cs = getComputedStyle(p);
+          if (cs.position === "fixed") break;
+          if (!/auto|scroll|hidden|clip/.test(cs.overflowX + cs.overflowY)) continue;
+          const q = p.getBoundingClientRect();
+          if (/auto|scroll|hidden|clip/.test(cs.overflowY)) { top = Math.max(top, q.top); bottom = Math.min(bottom, q.bottom); }
+          if (/auto|scroll|hidden|clip/.test(cs.overflowX)) { left = Math.max(left, q.left); right = Math.min(right, q.right); }
+          if (bottom - top < 1 || right - left < 1) { clipper = p; break; }
+        }
+        if (clipper) { f.out.push(`after ${k}, focused ${desc(a)} is clipped away by ${desc(clipper)} (${where})`); return; }
+        // Covered: every part of what is visible (its middle and four corners) is under a fixed or sticky element that
+        // is not part of the control. Partly covered is allowed (WCAG 2.4.11 asks that it is not entirely hidden).
+        const coverOf = (x: number, y: number) => {
+          const top_ = d.elementFromPoint(x, y);
+          if (!top_ || a.contains(top_) || top_.contains(a)) return null;
+          for (let p: Element | null = top_; p && p !== d.body; p = p.parentElement) {
+            const pos = getComputedStyle(p).position;
+            if ((pos === "fixed" || pos === "sticky") && !p.contains(a)) return p;
+          }
+          return null;
+        };
+        const covers = [[(left + right) / 2, (top + bottom) / 2], [left + 1, top + 1], [right - 1, top + 1], [left + 1, bottom - 1], [right - 1, bottom - 1]].map(([x, y]) => coverOf(x, y));
+        if (covers.every((c) => !!c)) f.out.push(`after ${k}, focused ${desc(a)} is under ${getComputedStyle(covers[0]!).position} ${desc(covers[0]!)}`);
+      };
+      // Checked just before the next key, press or scroll (which may move focus or the page on purpose), or after 400ms.
+      // A resize or a new route drops the check: the layout changed under it.
+      // Only a key that moved focus counts, at once or within a timer tick (a menu focuses its item on one): one that
+      // left focus where it was says nothing about where it lands, and a dialog that focuses itself two frames after
+      // the click that opened it is not the next key's doing.
+      let key: string | null = null, at = 0, moved = 0;
+      d.addEventListener("focusin", () => { moved = w.performance.now(); }, true);
+      const flush = () => { w.clearTimeout(f.timer); const k = key; key = null; if (k && d.activeElement !== from && moved - at < 12) check(k); };
+      // Not passive: Chrome would scroll before a passive wheel listener on window runs, and the check would see it.
+      for (const type of ["pointermove", "pointerdown", "wheel"]) w.addEventListener(type, flush, { capture: true, passive: false });
+      for (const type of ["resize", "hashchange"]) w.addEventListener(type, () => { w.clearTimeout(f.timer); key = null; }, true);
+      w.addEventListener("keydown", (e: KeyboardEvent) => { flush(); key = e.key; from = d.activeElement; at = w.performance.now(); f.timer = w.setTimeout(flush, 400); }, true);
+    }
+    const out = w.__dsSeen.out as string[];
+    w.__dsSeen.out = [];
+    return out;
+  });
+  return always(() => hidden.current.length === 0);
+}
+
+/** The page never scrolls sideways (a demo, or something it opens, sticking out of the layout), within a second. */
+export function noSidewaysScroll() {
+  const wide = extract((s: State) => {
+    const e = s.document.documentElement;
+    return e.scrollWidth - e.clientWidth;
+  });
+  return always(eventually(() => wide.current <= 0).within(1, "seconds"));
 }
