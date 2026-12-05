@@ -94,6 +94,45 @@ describe("Menu", () => {
     // The trigger's focus() is only skipped for that one restore.
     expect(Object.prototype.hasOwnProperty.call(trigger, "focus")).toBe(false);
   });
+  describe("a dialog opened from an item gives focus back to the menu trigger when it closes", () => {
+    const setup = () => {
+      const [open, setOpen] = createSignal(false);
+      const m = mount(() => <>
+        <button>before</button>
+        <Menu trigger="⋯" aria-label="Row actions" items={[{ label: "Rename", onSelect: () => setOpen(true) }]} />
+        <Modal open={open()} onOpenChange={setOpen} title="Rename"><input aria-label="Name" /></Modal>
+      </>);
+      const trigger = m.container.querySelector('[aria-label="Row actions"]') as HTMLElement;
+      const dialog = () => document.querySelector('[role="dialog"]') as HTMLElement | null;
+      return { ...m, trigger, dialog };
+    };
+    it("opened with the mouse, closed with Escape", async () => {
+      const warn = vi.spyOn(console, "warn");
+      const { user, trigger, dialog } = setup();
+      await user.click(trigger); await settle();
+      await user.click(items()[0]); await settle();
+      await vi.waitFor(() => expect(dialog()?.contains(document.activeElement)).toBe(true));
+      await user.keyboard("{Escape}"); await settle();
+      await vi.waitFor(() => expect(dialog()).toBeNull());
+      expect(document.activeElement).toBe(trigger);
+      await painted();
+      expect(document.activeElement).toBe(trigger);
+      // Closing reads the dialog's trigger outside tracking, so Solid's dev build has nothing to warn about.
+      expect(warn.mock.calls.flat().join("\n")).not.toContain("STRICT_READ_UNTRACKED");
+      warn.mockRestore();
+    });
+    it("opened with the keyboard, closed with the close button", async () => {
+      const { user, trigger, dialog } = setup();
+      trigger.focus();
+      await user.keyboard("{Enter}"); await settle();
+      await vi.waitFor(() => expect(document.activeElement).toBe(items()[0]));
+      await user.keyboard("{Enter}"); await settle();
+      await vi.waitFor(() => expect(dialog()?.contains(document.activeElement)).toBe(true));
+      await user.click(dialog()!.querySelector(".ds-modal__close")!); await settle();
+      await vi.waitFor(() => expect(dialog()).toBeNull());
+      expect(document.activeElement).toBe(trigger);
+    });
+  });
   it("disabled item has aria-disabled and does not select", async () => {
     const fn = vi.fn();
     const { container, user } = mount(() => <Menu trigger="A" items={[{ label: "One", disabled: true, onSelect: fn }]} />);

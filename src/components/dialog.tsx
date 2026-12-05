@@ -119,7 +119,8 @@ export function DialogContent(props: DialogContentProps) {
   const [el, setEl] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   createEffect(() => ({ open: d.open(), el: el() }), ({ open, el }) => {
     if (!open || !el) return;
-    const before = document.activeElement as HTMLElement | null;
+    /** Where focus goes back to on close when there is no trigger: what had it before the dialog took it. */
+    let before = document.activeElement as HTMLElement | null;
     const isModal = untrack(modal);
     const unlayer = createLayer(el, {
       onDismiss: () => d.setOpen(false),
@@ -133,6 +134,10 @@ export function DialogContent(props: DialogContentProps) {
     // After a paint: the content is laid out, so focusing it does not jump the page.
     let frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
+        // Focus may have moved since the dialog opened: a menu whose item opened it has closed and given focus back
+        // to its trigger (the "⋯" button), and the item that had focus is gone.
+        const now = document.activeElement as HTMLElement | null;
+        if (now && now !== document.body && !el.contains(now)) before = now;
         const event = new CustomEvent("ds-open-autofocus", { cancelable: true });
         const handler = untrack(() => props.onOpenAutoFocus);
         if (handler) { el.addEventListener("ds-open-autofocus", handler); el.dispatchEvent(event); el.removeEventListener("ds-open-autofocus", handler); }
@@ -149,7 +154,7 @@ export function DialogContent(props: DialogContentProps) {
       const restore = () => {
         const active = document.activeElement;
         if (active && active !== document.body && !el.contains(active)) return;
-        const target = [d.trigger(), before].find((t) => t?.isConnected && t !== document.body);
+        const target = [untrack(d.trigger), before].find((t) => t?.isConnected && t !== document.body);
         target?.focus({ preventScroll: true });
       };
       restore();
