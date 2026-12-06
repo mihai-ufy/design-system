@@ -5,15 +5,16 @@ import { Icon } from "../../../icons";
 
 const props: PropRow[] = [
   ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "Visual emphasis."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "Height and padding."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Height (the shared control heights, so it lines up with fields), padding and, for lg, font size."],
   ["shape", '"square" | "pill" | "circle"', '"square"', "Corner style. Use circle for icon-only buttons."],
-  ["loading", "boolean", "false", "Shows a spinner, sets aria-busy and ignores presses. It stays focusable (aria-disabled), so a button that starts loading when pressed keeps focus."],
+  ["loading", "boolean", "false", "Shows a spinner before the label, sets aria-busy and ignores presses. It stays focusable (aria-disabled), so a button that starts loading when pressed keeps focus."],
   ["prefix", "JSX.Element", "-", "Content before the label."],
   ["suffix", "JSX.Element", "-", "Content after the label."],
   ["fullWidth", "boolean", "false", "Fills the container width."],
-  ["disabled", "boolean", "false", "Disables interaction."],
-  ["aria-disabled", '"true" | "false"', "-", '"true": looks disabled and ignores presses but stays focusable. Use it for a button that runs out when pressed (a pager\'s Next on the last page), so focus is not dropped.'],
-  ["type", "string", '"button"', "Native button type; set to submit inside forms."],
+  ["disabled", "boolean", "false", "Native disabled: ignores presses and leaves the tab order. Wins over loading and aria-disabled."],
+  ["aria-disabled", '"true" | "false"', "-", '"true": looks disabled and ignores presses (no onClick, no parent click handler, no form submit) but stays focusable. Use it for a button that runs out when pressed (a pager\'s Next on the last page), so focus is not dropped.'],
+  ["type", '"button" | "submit" | "reset"', '"button"', "Native button type; set to submit inside forms."],
+  ["class", "string", "-", "Added to the button's own classes."],
 ];
 
 const linkProps: PropRow[] = [
@@ -31,6 +32,8 @@ export default function ButtonPage() {
 
       <Section title="Usage">
         <Code code={`import { Button } from "@neaguio/design-system";
+
+const save = () => console.log("Saved");
 
 <Button variant="secondary" onClick={save}>Save</Button>`} />
       </Section>
@@ -68,14 +71,14 @@ export default function ButtonPage() {
       </Section>
 
       <Section title="Prefix and suffix" description="Place an icon before or after the label.">
-        <Example code={`<Button prefix={<PlusIcon />}>New project</Button>
-<Button variant="secondary" suffix={<ArrowIcon />}>Continue</Button>`}>
-          <Button prefix={<span aria-hidden="true">+</span>}>New project</Button>
-          <Button variant="secondary" suffix={<span aria-hidden="true">→</span>}>Continue</Button>
+        <Example code={`<Button prefix={<Icon name="plus" />}>New project</Button>
+<Button variant="secondary" suffix={<Icon name="arrow-right" />}>Continue</Button>`}>
+          <Button prefix={<Icon name="plus" />}>New project</Button>
+          <Button variant="secondary" suffix={<Icon name="arrow-right" />}>Continue</Button>
         </Example>
       </Section>
 
-      <Section title="Loading" description={<><code>loading</code> shows a spinner and keeps the width stable while an action runs.</>}>
+      <Section title="Loading" description={<><code>loading</code> adds a spinner before the label and ignores presses while an action runs; the button keeps focus. The label stays, so the button gets wider.</>}>
         <Example code={`<Button loading>Saving</Button>
 <Button variant="secondary" loading>Loading</Button>`}>
           <Button loading>Saving</Button>
@@ -109,7 +112,7 @@ export default function ButtonPage() {
 
       <Section title="Guidelines">
         <DoDont
-          do={["Use short, verb-led labels such as \"Save changes\".", "Use loading for async actions so the width stays stable."]}
+          do={["Use short, verb-led labels such as \"Save changes\".", "Use loading for async actions so they can't be started twice."]}
           dont={["Place several primary buttons side by side.", "Use a Button to navigate; use ButtonLink or a plain link instead."]}
         />
       </Section>
@@ -119,7 +122,8 @@ export default function ButtonPage() {
           <li>Renders a native <code>button</code>, so Enter and Space activate it.</li>
           <li>A visible focus ring appears on keyboard focus.</li>
           <li>Icon-only buttons need an <code>aria-label</code>.</li>
-          <li>Loading sets <code>aria-busy</code> and disables the button to prevent double submits.</li>
+          <li>Loading sets <code>aria-busy</code> and <code>aria-disabled</code> and ignores presses, so an action can't be submitted twice; unlike <code>disabled</code>, the button stays focusable, so pressing a button that starts loading keeps focus.</li>
+          <li><code>disabled</code> takes the button out of the tab order. <code>aria-disabled="true"</code> keeps it focusable and ignores presses, for a button that disables itself when pressed.</li>
         </ul>
       </Section>
 

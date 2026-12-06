@@ -7,18 +7,21 @@ const props: PropRow[] = [
   ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Direction of the line. Vertical fills the height of a flex row."],
   ["decorative", "boolean", "true", "When true renders role=\"none\". Set false for role=\"separator\" (with aria-orientation when vertical)."],
   ["class", "string", "-", "Extra class names."],
+  ["...rest", "div attributes", "-", "Forwarded to the div: aria-label, id, style, data-* and so on. Children are not rendered."],
 ];
 
 export default function SeparatorPage() {
   return (
     <PageShell title="Separator" section="Components" description="Visually or semantically divides content, horizontally or vertically.">
-      <Example code={`<strong>Design System</strong>
-<span>Accessible, themeable components.</span>
-<Separator />
-<div style={{ display: "flex", "align-items": "center", gap: "16px", height: "20px" }}>
-  <span>Blog</span><Separator orientation="vertical" />
-  <span>Docs</span><Separator orientation="vertical" />
-  <span>Source</span>
+      <Example code={`<div style={{ display: "flex", "flex-direction": "column", gap: "12px" }}>
+  <strong>Design System</strong>
+  <span>Accessible, themeable components.</span>
+  <Separator />
+  <div style={{ display: "flex", "align-items": "center", gap: "16px", height: "24px" }}>
+    <span>Blog</span><Separator orientation="vertical" />
+    <span>Docs</span><Separator orientation="vertical" />
+    <span>Source</span>
+  </div>
 </div>`}>
         <div class="sep__card">
           <strong>Design System</strong>

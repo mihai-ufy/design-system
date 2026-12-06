@@ -7,15 +7,16 @@ import { Badge } from "../../../components/Badge";
 import "./Task.css";
 
 const props: PropRow[] = [
-  ["Task: open / defaultOpen", "boolean", "true", "Controlled or initial expanded state (defaultOpen is true)."],
-  ["Task: onOpenChange", "(open: boolean) => void", "-", "Called when the user toggles the task."],
-  ["Task: children / class", "JSX.Element / string", "-", "Task content (TaskTrigger and TaskContent) / extra class names."],
-  ["TaskTrigger: title", "JSX.Element", "-", "Heading of the task."],
-  ["TaskTrigger: status", '"pending" | "running" | "done" | "error"', '"pending"', "Leading icon; running shows a spinner."],
+  ["Task: open", "boolean", "-", "Controlled expanded state: a press then only calls onOpenChange."],
+  ["Task: defaultOpen", "boolean", "true", "Initial expanded state when uncontrolled."],
+  ["Task: onOpenChange", "(open: boolean) => void", "-", "Called with the new state when the trigger is pressed, also when controlled."],
+  ["Task: children / class", "JSX.Element / string", "-", "Task content (TaskTrigger and TaskContent) / extra class names on the root. Task takes no other attributes."],
+  ["TaskTrigger: title", "JSX.Element", "-", "Task title, in the trigger button after the status icon."],
+  ["TaskTrigger: status", '"pending" | "running" | "done" | "error"', '"pending"', "Leading icon, labelled Pending, In progress, Completed or Failed for screen readers; running shows a spinner."],
   ["TaskTrigger: meta", "JSX.Element", "-", "Secondary text such as a step count."],
-  ["TaskContent", "children", "-", "List of TaskItem steps; collapses with animation."],
+  ["TaskContent", "children", "-", "List (<ul>) of TaskItem steps; collapses with animation."],
   ["TaskItem: status", '"pending" | "running" | "done" | "error"', '"done"', "Colors the step (pending steps continue the line dashed) and adds hidden status text; running sets aria-current=\"step\"."],
-  ["TaskItem: class / …", "string / li attributes", "-", "Extra class names; other attributes go on the <li>."],
+  ["TaskItem: class / …", "string / li attributes", "-", "Extra class names; other attributes go on the <li> (aria-current is set from status)."],
   ["TaskItemFile", "children", "-", "Inline file chip for use inside a step."],
 ];
 
@@ -80,7 +81,9 @@ export default function TaskPage() {
   <TaskTrigger title="Fix token refresh bug" status="running" meta="2/5" />
   <TaskContent>
     <TaskItem status="done">Searching the codebase for <TaskItemFile>auth/session.ts</TaskItemFile></TaskItem>
+    <TaskItem status="done">Reading <TaskItemFile>middleware/token.ts</TaskItemFile></TaskItem>
     <TaskItem status="running">Patching refresh logic to rotate tokens</TaskItem>
+    <TaskItem status="pending">Updating tests in <TaskItemFile>auth/session.test.ts</TaskItemFile></TaskItem>
     <TaskItem status="pending">Running the test suite</TaskItem>
   </TaskContent>
 </Task>`}
@@ -104,7 +107,10 @@ export default function TaskPage() {
           class="tsk__demo"
           code={`<Task defaultOpen={false}>
   <TaskTrigger title="Install dependencies" status="done" meta="2 steps" />
-  <TaskContent>…</TaskContent>
+  <TaskContent>
+    <TaskItem>Resolved 214 packages</TaskItem>
+    <TaskItem>Wrote <TaskItemFile>pnpm-lock.yaml</TaskItemFile></TaskItem>
+  </TaskContent>
 </Task>
 <Task>
   <TaskTrigger title="Build project" status="error" meta="failed" />
@@ -115,7 +121,9 @@ export default function TaskPage() {
 </Task>
 <Task defaultOpen={false}>
   <TaskTrigger title="Deploy preview" status="pending" />
-  <TaskContent>…</TaskContent>
+  <TaskContent>
+    <TaskItem status="pending">Waiting for build</TaskItem>
+  </TaskContent>
 </Task>`}
         >
           <Task defaultOpen={false}><TaskTrigger title="Install dependencies" status="done" meta="2 steps" />

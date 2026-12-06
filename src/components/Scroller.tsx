@@ -4,12 +4,20 @@ import type { JSX } from "@solidjs/web";
 import { callHandler } from "./callHandler";
 
 export interface ScrollerProps extends JSX.HTMLAttributes<HTMLDivElement> {
+  /** Scroll axis. Default "vertical". */
   orientation?: "vertical" | "horizontal";
-  /** Accessible name; the region is keyboard-focusable so it can be scrolled. */
+  /**
+   * Accessible name (`aria-label`) of the region, which is keyboard-focusable so it can be scrolled. An `aria-label`
+   * of your own is dropped; `aria-labelledby` is passed on.
+   */
   label?: string;
 }
 
-/** Scroll container with edge fade shadows that appear when more content is available. */
+/**
+ * Scroll container whose start and end edges fade out (a CSS mask) while content is hidden past them: `data-start`
+ * and `data-end` are set on mount, on scroll and on resize. Other attributes go on the root `<div>`, except `role` and
+ * `tabindex`, which stay "region" and 0.
+ */
 export function Scroller(props: ScrollerProps) {
   const rest = omit(props, "orientation", "label", "class", "children", "onScroll");
   const [edge, setEdge] = createSignal({ start: false, end: false });

@@ -11,5 +11,5 @@ const sc = extract((s: State) => [...s.document.querySelectorAll(".ds-scroller")
   return { start: e.hasAttribute("data-start"), end: e.hasAttribute("data-end"), pos, size, view, tab: e.getAttribute("tabindex"), role: e.getAttribute("role") };
 }));
 export const scroller_focusable_region = always(() => sc.current.every((e) => e.tab === "0" && e.role === "region"));
-// Allow a small tolerance: data attrs update on scroll events, which can lag the measured position by a frame.
+// A box that doesn't overflow shows no fade: the flags follow resizes too (ResizeObserver), not only scroll events.
 export const scroller_no_edge_when_not_overflowing = always(() => sc.current.every((e) => e.size > e.view || (!e.start && !e.end)));

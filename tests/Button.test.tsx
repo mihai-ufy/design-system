@@ -1,120 +1,79 @@
 import { createSignal } from "solid-js";
 import { describe, it, expect, vi } from "vitest";
+import type { JSX } from "@solidjs/web";
 import { mount } from "./helpers";
 import { Button, ButtonLink } from "../src/components/Button";
 
-const btn = (c: HTMLElement) => c.querySelector("button")!;
+/** Every attribute of the rendered element (so nothing leaks unseen) and its parts in order. */
+const look = (c: HTMLElement) => {
+  const el = c.firstElementChild!;
+  return { tag: el.tagName, attrs: Object.fromEntries([...el.attributes].map((a) => [a.name, a.value])), parts: [...el.children].map((k) => k.outerHTML) };
+};
+const label = (text: string) => `<span class="ds-btn__label">${text}</span>`;
+const affix = (html: string) => `<span class="ds-btn__affix">${html}</span>`;
+const SPINNER = '<span class="ds-btn__spinner" aria-hidden="true"></span>';
 
 describe("Button", () => {
-  it("renders label and defaults", () => {
-    const { container } = mount(() => <Button>Save</Button>);
-    const b = btn(container);
-    expect(b.textContent).toBe("Save");
-    expect(b.type).toBe("button");
-    expect(b.className).toContain("ds-btn--primary");
-    expect(b.className).toContain("ds-btn--md");
-    expect(b.className).toContain("ds-btn--square");
-    expect(b.className.trim()).toBe("ds-btn ds-btn--primary ds-btn--md ds-btn--square");
-    expect(b.className).not.toContain("ds-btn--loading");
-    expect(b.className).not.toContain("ds-btn--full");
-    expect(b.disabled).toBe(false);
-    expect(b.hasAttribute("aria-busy")).toBe(false);
-    expect(b.querySelector(".ds-btn__spinner")).toBeNull();
-    expect(b.querySelector(".ds-btn__affix")).toBeNull();
+  it.each<[string, () => JSX.Element, Record<string, string>, string[]]>([
+    ["defaults: type=button, primary, md, square, only a label", () => <Button>Save</Button>,
+      { type: "button", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("Save")]],
+    ["variant, size, shape, fullWidth and class", () => <Button variant="danger" size="lg" shape="pill" fullWidth class="extra">x</Button>,
+      { type: "button", class: "ds-btn ds-btn--danger ds-btn--lg ds-btn--pill ds-btn--full extra" }, [label("x")]],
+    ["ghost, sm, circle", () => <Button variant="ghost" size="sm" shape="circle">x</Button>,
+      { type: "button", class: "ds-btn ds-btn--ghost ds-btn--sm ds-btn--circle" }, [label("x")]],
+    ["component props don't leak to the DOM; loading adds the spinner, aria-busy and aria-disabled",
+      () => <Button variant="danger" size="lg" shape="pill" loading fullWidth prefix="p" suffix="s">x</Button>,
+      { type: "button", "aria-disabled": "true", "aria-busy": "true", class: "ds-btn ds-btn--danger ds-btn--lg ds-btn--pill ds-btn--loading ds-btn--full" },
+      [SPINNER, affix("p"), label("x"), affix("s")]],
+    ["prefix and suffix around the label, in order", () => <Button prefix={<i data-t="p" />} suffix={<i data-t="s" />}>Go</Button>,
+      { type: "button", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [affix('<i data-t="p"></i>'), label("Go"), affix('<i data-t="s"></i>')]],
+    ["icon-only: aria-label passes through, no label span", () => <Button aria-label="Add" prefix={<i />} shape="circle" />,
+      { type: "button", "aria-label": "Add", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--circle" }, [affix("<i></i>")]],
+    ["native attributes pass through and type can be overridden", () => <Button type="submit" data-x="1" title="t">s</Button>,
+      { type: "submit", "data-x": "1", title: "t", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("s")]],
+    ['aria-disabled="true" stays focusable (not disabled)', () => <Button aria-disabled="true">Next</Button>,
+      { type: "button", "aria-disabled": "true", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("Next")]],
+    ['aria-disabled="false" is dropped', () => <Button aria-disabled="false">Next</Button>,
+      { type: "button", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("Next")]],
+    ["disabled wins over loading: disabled, no aria-disabled", () => <Button disabled loading>x</Button>,
+      { type: "button", disabled: "", "aria-busy": "true", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-btn--loading" }, [SPINNER, label("x")]],
+  ])("%s", (_, ui, attrs, parts) => {
+    const { container } = mount(ui);
+    expect(look(container)).toEqual({ tag: "BUTTON", attrs, parts });
   });
-  it("applies variant, size, shape, fullWidth and custom class", () => {
-    const { container } = mount(() => <Button variant="danger" size="lg" shape="pill" fullWidth class="extra">x</Button>);
-    const c = btn(container).className;
-    for (const k of ["ds-btn--danger", "ds-btn--lg", "ds-btn--pill", "ds-btn--full", "extra"]) expect(c).toContain(k);
-    const m = mount(() => <Button variant="ghost" size="sm" shape="circle">x</Button>);
-    const c2 = m.container.querySelector("button")!.className;
-    for (const k of ["ds-btn--ghost", "ds-btn--sm", "ds-btn--circle"]) expect(c2).toContain(k);
-  });
-  it("clicks and respects disabled/loading", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <><Button onClick={fn}>a</Button><Button disabled onClick={fn}>b</Button><Button loading onClick={fn}>c</Button></>);
-    const [a, b, c] = Array.from(container.querySelectorAll("button"));
-    await user.click(a); await user.click(b); await user.click(c);
-    expect(fn).toHaveBeenCalledTimes(1);
-    expect(c.getAttribute("aria-busy")).toBe("true");
-    expect(c.getAttribute("aria-disabled")).toBe("true");
-    expect(c.className).toContain("ds-btn--loading");
-    expect(c.querySelector(".ds-btn__spinner")!.getAttribute("aria-hidden")).toBe("true");
-  });
-  it("activates with keyboard Enter and Space", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Button onClick={fn}>k</Button>);
+
+  it('onClick runs on click, Enter and Space; disabled, loading and aria-disabled="true" ignore presses, and only disabled leaves the tab order', async () => {
+    const [fa, fb, fc, fd, parent] = [vi.fn(), vi.fn(), vi.fn(), vi.fn(), vi.fn()];
+    const { container, user } = mount(() => (
+      <div onClick={parent}>
+        <Button onClick={fa}>a</Button><Button disabled onClick={fb}>b</Button><Button loading onClick={fc}>c</Button><Button aria-disabled="true" onClick={fd}>d</Button>
+      </div>
+    ));
+    const [a, b, c, d] = Array.from(container.querySelectorAll("button"));
+    for (const el of [a, b, c, d]) await user.click(el);
+    expect([fa, fb, fc, fd].map((f) => f.mock.calls.length)).toEqual([1, 0, 0, 0]);
+    // An inert press doesn't bubble either: the parent only saw a's click.
+    expect(parent).toHaveBeenCalledTimes(1);
+    expect(parent.mock.calls[0][0].target).toBe(a);
+    expect(document.activeElement).toBe(d);
+    d.blur();
     await user.tab();
-    expect(document.activeElement).toBe(btn(container));
+    expect(document.activeElement).toBe(a);
     await user.keyboard("{Enter}");
     await user.keyboard(" ");
-    expect(fn).toHaveBeenCalledTimes(2);
-  });
-  it("disabled button is not focusable", async () => {
-    const { container, user } = mount(() => <Button disabled>d</Button>);
+    expect(fa).toHaveBeenCalledTimes(3);
     await user.tab();
-    expect(document.activeElement).not.toBe(btn(container));
+    expect(document.activeElement).toBe(c);
+    await user.keyboard("{Enter}");
+    await user.keyboard(" ");
+    await user.tab();
+    expect(document.activeElement).toBe(d);
+    await user.keyboard("{Enter}");
+    await user.keyboard(" ");
+    expect([fa, fb, fc, fd].map((f) => f.mock.calls.length)).toEqual([3, 0, 0, 0]);
+    expect(parent).toHaveBeenCalledTimes(3);
   });
-  it("renders prefix and suffix around the label in order", () => {
-    const { container } = mount(() => <Button prefix={<i data-t="p" />} suffix={<i data-t="s" />}>Go</Button>);
-    const kids = Array.from(btn(container).children);
-    expect(kids.map((k) => k.className)).toEqual(["ds-btn__affix", "ds-btn__label", "ds-btn__affix"]);
-    expect(kids[0].querySelector("[data-t=p]")).not.toBeNull();
-    expect(kids[2].querySelector("[data-t=s]")).not.toBeNull();
-  });
-  it("icon-only button has no label span", () => {
-    const { container } = mount(() => <Button aria-label="Add" prefix={<i />} shape="circle" />);
-    expect(container.querySelector(".ds-btn__label")).toBeNull();
-    expect(btn(container).getAttribute("aria-label")).toBe("Add");
-  });
-  it("does not leak component props to the DOM", () => {
-    const { container } = mount(() => <Button variant="danger" size="lg" shape="pill" loading fullWidth prefix="p" suffix="s">x</Button>);
-    const b = btn(container);
-    for (const a of ["variant", "size", "shape", "loading", "prefix", "suffix", "fullwidth", "fullWidth", "children"]) expect(b.hasAttribute(a)).toBe(false);
-    expect(b.className.trim()).toBe("ds-btn ds-btn--danger ds-btn--lg ds-btn--pill ds-btn--loading ds-btn--full");
-  });
-  it("passes through attributes and allows type override", () => {
-    const { container } = mount(() => <Button type="submit" data-x="1" title="t">s</Button>);
-    expect(btn(container).type).toBe("submit");
-    expect(btn(container).getAttribute("data-x")).toBe("1");
-    expect(btn(container).title).toBe("t");
-  });
-});
 
-describe("ButtonLink", () => {
-  const link = (c: HTMLElement) => c.querySelector("a")!;
-  it("renders an <a href> with the Button classes and parts", () => {
-    const { container } = mount(() => <ButtonLink href="/docs" variant="ghost" size="sm" prefix={<i>p</i>}>Docs</ButtonLink>);
-    const a = link(container);
-    expect(a.getAttribute("href")).toBe("/docs");
-    expect(a.className.trim()).toBe("ds-btn ds-btn--ghost ds-btn--sm ds-btn--square");
-    expect(a.querySelector(".ds-btn__label")!.textContent).toBe("Docs");
-    expect(a.querySelector(".ds-btn__affix")!.textContent).toBe("p");
-    expect(container.querySelector("button")).toBeNull();
-    expect(a.hasAttribute("rel")).toBe(false);
-  });
-  it("defaults like Button: primary, md, square", () => {
-    const { container } = mount(() => <ButtonLink href="#">Go</ButtonLink>);
-    expect(link(container).className.trim()).toBe("ds-btn ds-btn--primary ds-btn--md ds-btn--square");
-  });
-  it("icon-only circle link with aria-label, fullWidth and class", () => {
-    const { container } = mount(() => <ButtonLink href="#" shape="circle" aria-label="Settings" fullWidth class="mine" prefix={<i>i</i>} />);
-    const a = link(container);
-    expect(a.getAttribute("aria-label")).toBe("Settings");
-    expect(a.className).toContain("ds-btn--circle");
-    expect(a.className).toContain("ds-btn--full");
-    expect(a.className).toContain("mine");
-    expect(a.querySelector(".ds-btn__label")).toBeNull();
-  });
-  it("target=_blank gets rel=noopener noreferrer unless rel is given", () => {
-    const { container } = mount(() => <>
-      <ButtonLink href="https://a.example" target="_blank">A</ButtonLink>
-      <ButtonLink href="https://b.example" target="_blank" rel="me">B</ButtonLink>
-    </>);
-    const [a, b] = container.querySelectorAll("a");
-    expect(a.getAttribute("rel")).toBe("noopener noreferrer");
-    expect(b.getAttribute("rel")).toBe("me");
-  });
   // Found by Bombadil (focusNotDropped in tests/bombadil/shared.ts): `disabled` dropped focus to <body>.
   it("a button that starts loading when pressed keeps focus, and does not submit its form while loading", async () => {
     const [loading, setLoading] = createSignal(false);
@@ -132,20 +91,23 @@ describe("ButtonLink", () => {
     await user.type(container.querySelector("input")!, "x{Enter}");
     expect(submit).toHaveBeenCalledTimes(1);
   });
-  it('aria-disabled="true" keeps the button focusable but inert', async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Button aria-disabled="true" onClick={fn}>Next</Button>);
-    const b = container.querySelector("button")!;
-    await user.click(b);
-    expect(fn).not.toHaveBeenCalled();
-    expect(b.disabled).toBe(false);
-    expect(b.getAttribute("aria-disabled")).toBe("true");
-    expect(document.activeElement).toBe(b);
-  });
-  it("disabled wins over loading", () => {
-    const { container } = mount(() => <Button disabled loading>x</Button>);
-    const b = container.querySelector("button")!;
-    expect(b.disabled).toBe(true);
-    expect(b.hasAttribute("aria-disabled")).toBe(false);
+});
+
+describe("ButtonLink", () => {
+  it.each<[string, () => JSX.Element, Record<string, string>, string[]]>([
+    ["an <a href> with the Button classes and parts, no rel without target", () => <ButtonLink href="/docs" variant="ghost" size="sm" prefix={<i>p</i>}>Docs</ButtonLink>,
+      { href: "/docs", class: "ds-btn ds-btn--ghost ds-btn--sm ds-btn--square" }, [affix("<i>p</i>"), label("Docs")]],
+    ["defaults like Button: primary, md, square", () => <ButtonLink href="#">Go</ButtonLink>,
+      { href: "#", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("Go")]],
+    ["icon-only circle link with aria-label, fullWidth and class; style props don't leak",
+      () => <ButtonLink href="#" shape="circle" aria-label="Settings" fullWidth class="mine" prefix={<i>i</i>} suffix="s" />,
+      { href: "#", "aria-label": "Settings", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--circle ds-btn--full mine" }, [affix("<i>i</i>"), affix("s")]],
+    ['target=_blank gets rel="noopener noreferrer"', () => <ButtonLink href="https://a.example" target="_blank">A</ButtonLink>,
+      { href: "https://a.example", target: "_blank", rel: "noopener noreferrer", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("A")]],
+    ["target=_blank keeps a given rel", () => <ButtonLink href="https://b.example" target="_blank" rel="me">B</ButtonLink>,
+      { href: "https://b.example", target: "_blank", rel: "me", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("B")]],
+  ])("%s", (_, ui, attrs, parts) => {
+    const { container } = mount(ui);
+    expect(look(container)).toEqual({ tag: "A", attrs, parts });
   });
 });

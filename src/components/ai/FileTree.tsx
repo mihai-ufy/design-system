@@ -10,19 +10,26 @@ import { isRtl } from "../roving";
 export type FileChangeStatus = "added" | "modified" | "deleted";
 
 export interface FileChange {
+  /** Slash-separated path; empty segments (a leading or doubled slash) are ignored. */
   path: string;
+  /** Shown as a badge: A (added), M (modified), D (deleted, also struck through). Without it, no badge. */
   status?: FileChangeStatus;
 }
 
 export interface FileTreeProps {
-  /** Changed files, as slash-separated paths. */
+  /** Changed files, as slash-separated paths. Folders are built from the paths and listed first, then by name. */
   files: FileChange[];
-  /** Controlled selected path. */
+  /** Selected file path; setting it makes the selection controlled. Uncontrolled, nothing is selected at first. */
   selected?: string;
+  /** Called with the file's path on a click, Enter or Space on a file, also when it is already selected and when
+   * controlled. Folders open or close instead; arrow keys only move focus. */
   onSelect?: (path: string) => void;
-  /** Folder paths expanded initially. Defaults to all folders. */
+  /** Folder paths open at first. Default: every folder. Read once at mount, so a folder that only appears in a later
+   * `files` starts closed. */
   defaultExpanded?: string[];
+  /** Accessible name of the tree. Default "Changed files". */
   "aria-label"?: string;
+  /** Extra class on the root list (role=tree). No other attributes are forwarded. */
   class?: string;
 }
 
@@ -75,7 +82,11 @@ const LETTER = { added: "A", modified: "M", deleted: "D" } as const;
 /** Left/right arrows swap meaning in RTL. */
 const MIRRORED_KEY: Record<string, string> = { ArrowLeft: "ArrowRight", ArrowRight: "ArrowLeft" };
 
-/** Folder tree of files an agent changed. Roving-tabindex tree with full keyboard support. */
+/**
+ * Folder tree of the files an agent changed: a status badge (A, M, D) per file, a file count per folder. A WAI-ARIA
+ * tree with one tab stop (the last focused row; before that the selected file, else the first row): arrow keys
+ * (mirrored in RTL), Home and End move focus; a click, Enter or Space selects a file or opens or closes a folder.
+ */
 export function FileTree(props: FileTreeProps): JSX.Element {
   const tree = createMemo(() => buildFileTree(props.files));
   const [expanded, setExpanded] = createSignal<string[]>(untrack(() => props.defaultExpanded ?? collectFolders(tree())));

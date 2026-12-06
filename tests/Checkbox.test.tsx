@@ -1,147 +1,113 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
-import { Checkbox } from "../src/components/Checkbox";
+import { Checkbox, type CheckboxProps } from "../src/components/Checkbox";
 
 const input = (c: HTMLElement) => c.querySelector("input")!;
+const inputs = (c: HTMLElement) => Array.from(c.querySelectorAll("input"));
+const controls = (c: HTMLElement) => Array.from(c.querySelectorAll<HTMLElement>(".ds-checkbox__control"));
+const labels = (c: HTMLElement) => Array.from(c.querySelectorAll<HTMLElement>(".ds-checkbox__label"));
+
+/** Every attribute of the root, the input and the drawn box (the generated id reads "ID"), plus the icon, label and description. */
+const look = (c: HTMLElement) => {
+  const root = c.querySelector(".ds-checkbox")!, el = input(c), control = controls(c)[0];
+  const icon = control.querySelector(".ds-checkbox__icon"), desc = root.querySelector(".ds-checkbox__description");
+  const attrs = (e: Element) => Object.fromEntries([...e.attributes].map((a) => [a.name, a.value.replace(el.id, "ID")]));
+  return {
+    root: attrs(root),
+    input: attrs(el),
+    checked: el.checked,
+    indeterminate: el.indeterminate,
+    control: attrs(control),
+    icon: icon && [icon.getAttribute("data-icon"), icon.getAttribute("aria-hidden")],
+    labels: [...el.labels!].map((l) => l.textContent),
+    description: desc && [desc.id.replace(el.id, "ID"), desc.textContent],
+  };
+};
+const base = {
+  root: { class: "ds-checkbox ds-checkbox--md" } as Record<string, string>,
+  input: { type: "checkbox", class: "ds-checkbox__input", id: "ID", value: "on" } as Record<string, string>,
+  checked: false,
+  indeterminate: false,
+  control: { class: "ds-checkbox__control", "aria-hidden": "true" } as Record<string, string>,
+  icon: null as string[] | null,
+  labels: ["x"],
+  description: null as string[] | null,
+};
+const on = (...names: string[]) => Object.fromEntries(names.map((n) => [`data-${n}`, ""]));
 
 describe("Checkbox", () => {
-  it("renders label, default size, role checkbox, no description", () => {
-    const { container } = mount(() => <Checkbox label="Accept" />);
-    expect(input(container).type).toBe("checkbox");
-    expect(container.querySelector(".ds-checkbox__label")!.textContent).toBe("Accept");
-    expect(container.querySelector(".ds-checkbox")!.className).toContain("ds-checkbox--md");
-    expect(container.querySelector(".ds-checkbox__description")).toBeNull();
-    expect(input(container).checked).toBe(false);
-  });
-  it("size sm", () => {
-    const { container } = mount(() => <Checkbox label="x" size="sm" />);
-    expect(container.querySelector(".ds-checkbox")!.className).toContain("ds-checkbox--sm");
-  });
-  it("uncontrolled toggle via control click, fires onChange", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Checkbox label="x" onChange={fn} />);
-    await user.click(container.querySelector(".ds-checkbox__control")!); await settle();
-    expect(fn).toHaveBeenLastCalledWith(true);
-    expect(input(container).checked).toBe(true);
-    await user.click(container.querySelector(".ds-checkbox__control")!); await settle();
-    expect(fn).toHaveBeenLastCalledWith(false);
-  });
-  it("label click toggles; space toggles when focused", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Checkbox label="Lbl" onChange={fn} />);
-    await user.click(container.querySelector(".ds-checkbox__label")!); await settle();
-    expect(fn).toHaveBeenLastCalledWith(true);
-    const m = mount(() => <Checkbox label="K" onChange={fn} />);
-    await m.user.tab();
-    expect(document.activeElement).toBe(m.container.querySelector("input"));
-    await m.user.keyboard(" "); await settle();
-    expect(fn).toHaveBeenLastCalledWith(true);
-    expect(m.container.querySelector("input")!.checked).toBe(true);
-  });
-  it("defaultChecked shows indicator", async () => {
-    const { container } = mount(() => <Checkbox label="x" defaultChecked />);
-    expect(input(container).checked).toBe(true);
-    expect(container.querySelector(".ds-checkbox__icon")).not.toBeNull();
-    expect(container.querySelector(".ds-checkbox__icon")!.getAttribute("aria-hidden")).toBe("true");
-  });
-  it("controlled follows prop", async () => {
-    const [c, setC] = createSignal(false);
-    const { container } = mount(() => <Checkbox label="x" checked={c()} />);
-    expect(input(container).checked).toBe(false);
-    expect(container.querySelector(".ds-checkbox__icon")).toBeNull();
-    setC(true); await settle();
-    expect(input(container).checked).toBe(true);
-    expect(container.querySelector(".ds-checkbox__icon")).not.toBeNull();
-  });
-  it("indeterminate renders dash icon and indeterminate state", async () => {
-    const { container } = mount(() => <Checkbox label="x" indeterminate />);
+  it.each<[Partial<CheckboxProps>, Partial<typeof base>]>([
+    [{}, {}],
+    [{ size: "sm" }, { root: { class: "ds-checkbox ds-checkbox--sm" } }],
+    [{ defaultChecked: true }, { checked: true, root: { ...base.root, ...on("checked") }, control: { ...base.control, ...on("checked") }, icon: ["check", "true"] }],
+    [{ indeterminate: true }, { indeterminate: true, root: { ...base.root, ...on("indeterminate") }, control: { ...base.control, ...on("indeterminate") }, icon: ["minus", "true"] }],
+    // The dash takes visual precedence over the check.
+    [{ defaultChecked: true, indeterminate: true }, {
+      checked: true, indeterminate: true, root: { ...base.root, ...on("checked", "indeterminate") }, control: { ...base.control, ...on("checked", "indeterminate") }, icon: ["minus", "true"],
+    }],
+    [{ description: "More info" }, { input: { ...base.input, "aria-describedby": "ID-description" }, description: ["ID-description", "More info"] }],
+    [{ required: true, invalid: true }, { input: { ...base.input, required: "", "aria-invalid": "true" }, root: { ...base.root, ...on("invalid") }, control: { ...base.control, ...on("invalid") } }],
+    [{ disabled: true }, { input: { ...base.input, disabled: "" }, root: { ...base.root, ...on("disabled") }, control: { ...base.control, ...on("disabled") } }],
+    [{ name: "n", value: "v" }, { input: { ...base.input, name: "n", value: "v" } }],
+    [{ label: "Accept terms", class: "mine", title: "Required" }, { root: { class: "ds-checkbox ds-checkbox--md mine", title: "Required" }, labels: ["Accept terms"] }],
+  ])("renders %j", async (props, expected) => {
+    const { container } = mount(() => <Checkbox label="x" {...props} />);
     await settle();
-    expect(input(container).indeterminate).toBe(true);
-    expect(container.querySelector(".ds-checkbox__icon")!.getAttribute("data-icon")).toBe("minus");
+    expect(look(container)).toEqual({ ...base, ...expected });
   });
-  it("check icon path when checked and not indeterminate", () => {
-    const { container } = mount(() => <Checkbox label="x" defaultChecked />);
-    expect(container.querySelector(".ds-checkbox__icon")!.getAttribute("data-icon")).toBe("check");
-  });
-  it("renders description", () => {
-    const { container } = mount(() => <Checkbox label="x" description="More info" />);
-    expect(container.querySelector(".ds-checkbox__description")!.textContent).toBe("More info");
-    expect(input(container).getAttribute("aria-describedby")).toContain(container.querySelector(".ds-checkbox__description")!.id);
-  });
-  it("disabled blocks interaction", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Checkbox label="x" disabled onChange={fn} />);
-    await user.click(container.querySelector(".ds-checkbox__control")!); await settle();
-    expect(fn).not.toHaveBeenCalled();
-    expect(input(container).disabled).toBe(true);
-  });
-  it("required and invalid map to aria", () => {
-    const { container } = mount(() => <Checkbox label="x" required invalid />);
-    expect(input(container).required).toBe(true);
-    expect(input(container).getAttribute("aria-invalid")).toBe("true");
-    const m = mount(() => <Checkbox label="x" />);
-    expect(m.container.querySelector("input")!.hasAttribute("aria-invalid")).toBe(false);
-    expect(m.container.querySelector("input")!.required).toBe(false);
-    expect(m.container.querySelector(".ds-checkbox")!.hasAttribute("data-invalid")).toBe(false);
-    expect(container.querySelector(".ds-checkbox")!.hasAttribute("data-invalid")).toBe(true);
-  });
-  it("forwards name and value", () => {
-    const { container } = mount(() => <Checkbox label="x" name="n" value="v" />);
-    expect(input(container).name).toBe("n");
-    expect(input(container).value).toBe("v");
-  });
-});
 
-describe("Checkbox (native input)", () => {
-  it("controlled without a parent update keeps the input unchecked", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Checkbox label="x" checked={false} onChange={fn} />);
-    await user.click(container.querySelector(".ds-checkbox__label")!); await settle();
-    expect(fn).toHaveBeenCalledWith(true);
-    expect(input(container).checked).toBe(false);
-    expect(container.querySelector(".ds-checkbox__control")!.hasAttribute("data-checked")).toBe(false);
+  it("uncontrolled: a click on the box, the label or the input, or Space, toggles it and reports onChange; disabled ignores clicks, indeterminate stays set", async () => {
+    const [fn, fnMixed, fnDisabled] = [vi.fn(), vi.fn(), vi.fn()];
+    const { container, user } = mount(() => <>
+      <Checkbox label="A" onChange={fn} /><Checkbox label="B" /><Checkbox label="C" indeterminate onChange={fnMixed} /><Checkbox label="D" disabled onChange={fnDisabled} />
+    </>);
+    const [a, b, c, d] = inputs(container);
+    const roots = container.querySelectorAll(".ds-checkbox");
+    await user.click(controls(container)[0]); await settle();
+    expect([fn.mock.calls, a.checked]).toEqual([[[true]], true]);
+    expect(document.activeElement).toBe(a);
+    await user.click(controls(container)[0]); await settle();
+    expect([fn.mock.calls, a.checked]).toEqual([[[true], [false]], false]);
+    a.blur();
+    await user.tab();
+    expect(document.activeElement).toBe(a);
+    await user.keyboard(" "); await settle();
+    expect([fn.mock.calls.at(-1), a.checked]).toEqual([[true], true]);
+    await user.click(labels(container)[0]); await settle();
+    expect([fn.mock.calls.at(-1), a.checked]).toEqual([[false], false]);
+    // Without onChange
+    await user.click(labels(container)[1]); await settle();
+    expect([b.checked, roots[1].hasAttribute("data-checked")]).toEqual([true, true]);
+    await user.click(c); await settle();
+    expect([fnMixed.mock.calls, c.checked, c.indeterminate]).toEqual([[[true]], true, true]);
+    await user.click(controls(container)[3]); await settle();
+    expect([fnDisabled.mock.calls, d.checked]).toEqual([[], false]);
   });
-  it("indeterminate stays set after a click while the prop says so", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Checkbox label="x" indeterminate onChange={fn} />);
-    await user.click(input(container)); await settle();
-    expect(fn).toHaveBeenCalledWith(true);
-    expect(input(container).indeterminate).toBe(true);
-  });
-  it("label is associated with the input, the control is hidden from AT", () => {
-    const { container } = mount(() => <Checkbox label="Accept terms" />);
-    expect(input(container).labels![0].textContent).toBe("Accept terms");
-    expect(container.querySelector(".ds-checkbox__control")!.getAttribute("aria-hidden")).toBe("true");
-  });
-  it("posts with its form", () => {
-    const { container } = mount(() => <form><Checkbox label="x" name="terms" defaultChecked /></form>);
-    expect(new FormData(container.querySelector("form")!).get("terms")).toBe("on");
-  });
-});
 
-describe("Checkbox form reset", () => {
-  it("returns to defaultChecked and reports it", async () => {
+  it("controlled: a press only reports onChange, and the input follows the prop", async () => {
+    const [checked, setChecked] = createSignal(false);
     const fn = vi.fn();
-    const { container, user } = mount(() => <form><Checkbox label="x" name="c" defaultChecked onChange={fn} /></form>);
-    await user.click(input(container)); await settle();
-    expect(input(container).checked).toBe(false);
-    container.querySelector("form")!.reset();
-    await new Promise((r) => setTimeout(r, 0)); await settle();
-    expect(input(container).checked).toBe(true);
-    expect(fn).toHaveBeenLastCalledWith(true);
-    expect(container.querySelector(".ds-checkbox__control")!.hasAttribute("data-checked")).toBe(true);
+    const { container, user } = mount(() => <Checkbox label="x" checked={checked()} onChange={fn} />);
+    const control = controls(container)[0];
+    await user.click(labels(container)[0]); await settle();
+    expect([fn.mock.calls, input(container).checked, control.hasAttribute("data-checked"), container.querySelector(".ds-checkbox__icon")]).toEqual([[[true]], false, false, null]);
+    setChecked(true); await settle();
+    expect([input(container).checked, control.hasAttribute("data-checked"), container.querySelector(".ds-checkbox__icon")?.getAttribute("data-icon")]).toEqual([true, true, "check"]);
+    await user.click(control); await settle();
+    expect([fn.mock.calls.at(-1), input(container).checked]).toEqual([[false], true]);
   });
-  it("a controlled checkbox keeps its prop after a reset", async () => {
-    const { container } = mount(() => <form><Checkbox label="x" checked /></form>);
-    container.querySelector("form")!.reset();
+
+  it("posts with its form; a reset returns an uncontrolled one to defaultChecked (reported through onChange) and a controlled one keeps its prop", async () => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => <form><Checkbox label="x" name="terms" defaultChecked onChange={fn} /><Checkbox label="y" name="ctl" checked /></form>);
+    const form = container.querySelector("form")!;
+    const [a, b] = inputs(container);
+    expect([...new FormData(form)]).toEqual([["terms", "on"], ["ctl", "on"]]);
+    await user.click(a); await settle();
+    expect(a.checked).toBe(false);
+    form.reset();
     await new Promise((r) => setTimeout(r, 0)); await settle();
-    expect(input(container).checked).toBe(true);
-  });
-  it("class and title go on the root", () => {
-    const { container } = mount(() => <Checkbox label="Terms" class="mine" title="Required" />);
-    const root = container.querySelector(".ds-checkbox")!;
-    expect(root.classList.contains("mine")).toBe(true);
-    expect(root.getAttribute("title")).toBe("Required");
+    expect([a.checked, fn.mock.calls, controls(container)[0].hasAttribute("data-checked"), b.checked]).toEqual([true, [[false], [true]], true, true]);
   });
 });

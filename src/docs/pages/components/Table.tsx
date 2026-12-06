@@ -104,16 +104,18 @@ const props: PropRow[] = [
   ["size", '"sm" | "md" | "lg"', '"md"', "Cell padding density."],
   ["striped", "boolean", "false", "Alternate row backgrounds."],
   ["hoverable", "boolean", "false", "Highlight the row under the pointer."],
-  ["caption", "JSX.Element", "-", "Visible caption rendered below the table."],
+  ["caption", "JSX.Element", "-", "Visible caption below the table. It names the table only when there is no aria-label, and never the scroll region."],
   ["wrap", "boolean", "false", "Let text in every cell wrap onto several lines, between words; by default cells stay on one line and the table scrolls sideways."],
   ["fullWidth", "boolean", "true", "Fill the container's width; false sizes the table to its content, up to the container's width."],
   ["plainHeaders", "boolean", "false", "Header cells show their text as written, at the cells' text size, instead of small uppercase labels."],
-  ["aria-label", "string", '"Scrollable table"', "Accessible name for the scroll region."],
+  ["aria-label", "string", '"Scrollable table"', "Accessible name of the scroll region; also set on the table (the default only names the region)."],
+  ["class", "string", "-", "Extra class names on the table, not the scroll region."],
 ];
 
 const cellProps: PropRow[] = [
   ["align", '"start" | "center" | "end"', '"start"', "Text alignment; use end for numbers."],
   ["wrap", "boolean", "false", "Let this cell's text wrap onto several lines."],
+  ["scope", '"col" | "row" | "colgroup" | "rowgroup"', '"col"', 'TableHeaderCell only: pass "row" for a header at the start of a body row.'],
 ];
 
 const tableCode = (attrs = "") => `<Table aria-label="Deployments"${attrs}>
@@ -159,9 +161,9 @@ export default function TablePage() {
       </Section>
 
       <Section title="Sizes" description="Pick the padding density that matches the surrounding UI.">
-        <Example {...E} layout="column" code={`<Table size="sm">…</Table>
-<Table size="md">…</Table>
-<Table size="lg">…</Table>`}>
+        <Example {...E} layout="column" code={`<Table aria-label="Deployments" size="sm">…</Table>
+<Table aria-label="Deployments" size="md">…</Table>
+<Table aria-label="Deployments" size="lg">…</Table>`}>
           <Demo size="sm" />
           <Demo size="md" />
           <Demo size="lg" />
@@ -169,21 +171,29 @@ export default function TablePage() {
       </Section>
 
       <Section title="Striped" description="Alternate row backgrounds to help scanning wide rows.">
-        <Example {...E} code={`<Table striped>…</Table>`}>
+        <Example {...E} code={`<Table aria-label="Deployments" striped>…</Table>`}>
           <Demo striped />
         </Example>
       </Section>
 
       <Section title="Hoverable" description="Highlight the row under the pointer.">
-        <Example {...E} code={`<Table hoverable>…</Table>`}>
+        <Example {...E} code={`<Table aria-label="Deployments" hoverable>…</Table>`}>
           <Demo hoverable />
         </Example>
       </Section>
 
       <Section title="Wrapping text" description={<>Cells stay on one line, and a wide table scrolls sideways. Set <code>wrap</code> on the table, or on one <code>TableCell</code> or <code>TableHeaderCell</code>, for longer text such as notes or descriptions. Text wraps between words; a word too long for its column makes the table scroll sideways.</>}>
         <Example {...E} code={`<Table aria-label="Incidents">
-  …
-  <TableCell wrap>Requests to eu-west-1 timed out for twelve minutes after a configuration change; rolled back.</TableCell>
+  <TableHead>
+    <TableRow><TableHeaderCell>Service</TableHeaderCell><TableHeaderCell>Summary</TableHeaderCell></TableRow>
+  </TableHead>
+  <TableBody>
+    <TableRow>
+      <TableCell>api-gateway</TableCell>
+      <TableCell wrap>Requests to eu-west-1 timed out for twelve minutes after a configuration change; rolled back.</TableCell>
+    </TableRow>
+    …
+  </TableBody>
 </Table>`}>
           <Table aria-label="Incidents">
             <TableHead><TableRow><TableHeaderCell>Service</TableHeaderCell><TableHeaderCell>Summary</TableHeaderCell></TableRow></TableHead>
@@ -225,7 +235,7 @@ export default function TablePage() {
       </Section>
 
       <Section title="With caption">
-        <Example {...E} code={`<Table caption="Deployments in the last 24 hours">…</Table>`}>
+        <Example {...E} code={`<Table aria-label="Deployments" caption="Deployments in the last 24 hours">…</Table>`}>
           <Demo caption="Deployments in the last 24 hours" />
         </Example>
       </Section>
@@ -250,7 +260,12 @@ export default function TablePage() {
 const [size, setSize] = createSignal(5);
 const rows = () => items.slice((page() - 1) * size(), page() * size());
 
-<Table aria-label="Deployments">…</Table>
+<Table aria-label="Deployments">
+  <TableHead>…</TableHead>
+  <TableBody>
+    <For each={rows()}>{(r) => <TableRow>…</TableRow>}</For>
+  </TableBody>
+</Table>
 <TablePagination count={items.length} page={page()} onPageChange={setPage}
   pageSize={size()} onPageSizeChange={setSize} pageSizeOptions={[5, 10, 20]} />`}>
           <PaginatedDemo />
@@ -266,14 +281,14 @@ const rows = () => items.slice((page() - 1) * size(), page() * size());
 
       <Section title="Accessibility">
         <ul>
-          <li>Header cells render <code>th</code> with <code>scope="col"</code>; use <code>TableHeaderCell</code> for headers only.</li>
-          <li>The wrapper is a focusable region so keyboard users can scroll wide tables; give it an <code>aria-label</code>.</li>
-          <li>Provide a caption or label so screen readers announce what the table contains.</li>
+          <li>Header cells render <code>th</code> with <code>scope="col"</code> (pass <code>scope="row"</code> for a row header); use <code>TableHeaderCell</code> for headers only.</li>
+          <li>The wrapper is a focusable region so keyboard users can scroll wide tables. Give the table an <code>aria-label</code>: it names the region and the table. Without one the region is called "Scrollable table", even with a caption.</li>
+          <li>A caption names the table when there is no <code>aria-label</code>; use it, the label or both so screen readers announce what the table contains.</li>
         </ul>
       </Section>
 
-      <Section title="API reference" description={<>Parts: <code>TableHead</code>, <code>TableBody</code>, <code>TableFooter</code>, <code>TableRow</code>, <code>TableCell</code>, <code>TableHeaderCell</code>.</>}>
-        <SubSection title="Table" description="Also accepts every native table attribute.">
+      <Section title="API reference" description={<>Parts: <code>TableHead</code> (<code>thead</code>), <code>TableBody</code> (<code>tbody</code>), <code>TableFooter</code> (<code>tfoot</code>), <code>TableRow</code> (<code>tr</code>), <code>TableCell</code> (<code>td</code>), <code>TableHeaderCell</code> (<code>th</code>). Each takes <code>class</code> and its element's native attributes.</>}>
+        <SubSection title="Table" description="Also accepts every native table attribute, set on the table; the scroll region around it takes only aria-label.">
           <PropsTable rows={props} />
         </SubSection>
         <SubSection title="TableCell, TableHeaderCell" description="Also accept every native td / th attribute.">
