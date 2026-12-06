@@ -9,7 +9,7 @@ const props: PropRow[] = [
   ["onRemove", "(id) => void", "-", "Shows a remove button on each item when provided."],
   ["pendingLabel", "string", "\"Queued\"", "Heading of the pending section."],
   ["completedLabel", "string", "\"Completed\"", "Heading of the completed section."],
-  ["empty", "JSX.Element", "-", "Shown when there are no items."],
+  ["empty", "JSX.Element", "\"Queue is empty.\"", "Shown when there are no items."],
   ["class", "string", "-", "Extra class names."],
 ];
 
@@ -70,6 +70,7 @@ export default function QueuePage() {
           <li>Section headers are disclosure buttons, operable with Enter and Space.</li>
           <li>Each item indicator is a <code>role="checkbox"</code> button with <code>aria-checked</code> and a descriptive label.</li>
           <li>Lists are labelled with their section name and counts are shown visually.</li>
+          <li>Focus follows a toggled item's checkbox into the other section; removing an item moves focus to the next item's Remove button, else the previous one's, else the section header, or the empty message once nothing is left.</li>
         </ul>
       </Section>
 

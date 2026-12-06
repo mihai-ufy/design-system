@@ -10,7 +10,7 @@ import "./Confirmation.css";
 export type ConfirmationState = "approval-requested" | "approved" | "denied";
 
 export interface ConfirmationProps extends JSX.HTMLAttributes<HTMLDivElement> {
-  /** Current approval state; parts show or hide themselves accordingly. */
+  /** Current approval state; parts show or hide themselves accordingly. Defaults to "approval-requested". */
   state?: ConfirmationState;
 }
 
@@ -41,7 +41,6 @@ export function Confirmation(props: ConfirmationProps) {
   return (
     <div role="group" tabindex={-1} {...rest} ref={[(el: HTMLDivElement) => { root = el; }, props.ref]}
       class={["ds-confirmation", props.class]} data-state={state()}
-      // The caller's own focus handlers run too, after the tracking.
       onFocusIn={(e) => { focus.onFocusIn(e); callHandler(props.onFocusIn, e); }}
       onFocusOut={(e) => { focus.onFocusOut(e); callHandler(props.onFocusOut, e); }}>
       {props.children}

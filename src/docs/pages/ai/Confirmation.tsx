@@ -101,6 +101,7 @@ export default function ConfirmationPage() {
           <li>The root has <code>role="group"</code>; give it an <code>aria-label</code>.</li>
           <li>Outcome messages use <code>role="status"</code> so the result is announced.</li>
           <li>Actions are real buttons, reachable by Tab and activated with Enter or Space.</li>
+          <li>Approve or Deny hides the pressed button, so focus moves to the outcome; when going back to the request removes the focused control (a Reset button), focus moves to the request. A state change made elsewhere leaves focus where it is.</li>
         </ul>
       </Section>
 

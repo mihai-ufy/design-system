@@ -42,7 +42,7 @@ export default function SpinnerPage() {
 
       <Section title="With text" description={<>Pair a small spinner with a status line. For buttons, use Button's <code>loading</code> prop instead.</>}>
         <Example code={`<Spinner size="sm" label="Loading results" />
-<span>Loading results…</span>
+<span aria-hidden="true">Loading results…</span>
 
 <Button loading>Saving</Button>`}>
           <span class="spn__text"><Spinner size="sm" label="Loading results" /><span aria-hidden="true">Loading results…</span></span>

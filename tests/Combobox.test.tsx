@@ -44,10 +44,6 @@ describe("Combobox", () => {
     expect(options()[1].querySelector(".ds-combobox__check")).toBeTruthy();
     expect(options()[0].querySelector(".ds-combobox__check")).toBeNull();
   });
-  it("shows the selected label in the input (uncontrolled default)", () => {
-    const { container } = mount(() => <Combobox label="F" options={opts} defaultValue="apple" />);
-    expect(input(container).value).toBe("Apple");
-  });
   it("filters case-insensitively as you type, shows empty state", async () => {
     const { container, user, settle } = mount(() => <Combobox label="F" options={opts} />);
     await user.click(input(container));
@@ -73,10 +69,12 @@ describe("Combobox", () => {
     expect(input(container).getAttribute("aria-expanded")).toBe("false");
     expect(document.querySelector("[role=listbox]")).toBeNull();
   });
-  it("does not select disabled options", async () => {
+  it("does not select disabled options by click or Enter", async () => {
     const fn = vi.fn();
     const { container, user, settle } = mount(() => <Combobox label="F" options={opts} onChange={fn} />);
     await user.click(input(container));
+    await user.keyboard("{ArrowDown}{ArrowDown}{Enter}"); await settle();
+    expect(fn).not.toHaveBeenCalled();
     await user.click(options()[2]); await settle();
     expect(fn).not.toHaveBeenCalled();
     expect(input(container).getAttribute("aria-expanded")).toBe("true");
@@ -102,16 +100,10 @@ describe("Combobox", () => {
     expect(fn).toHaveBeenCalledWith("banana");
     expect(input(container).value).toBe("Banana");
   });
-  it("Enter on a disabled active option does nothing", async () => {
-    const fn = vi.fn();
-    const { container, user, settle } = mount(() => <Combobox label="F" options={opts} onChange={fn} />);
-    await user.click(input(container));
-    await user.keyboard("{ArrowDown}{ArrowDown}{Enter}"); await settle();
-    expect(fn).not.toHaveBeenCalled();
-  });
   it("Enter when closed does nothing; Escape closes and discards the query", async () => {
     const fn = vi.fn();
     const { container, user, settle } = mount(() => <Combobox label="F" options={opts} defaultValue="apple" onChange={fn} />);
+    expect(input(container).value).toBe("Apple");
     await user.click(input(container));
     await user.type(input(container), "x"); await settle();
     expect(input(container).value).toBe("Applex");
@@ -161,26 +153,18 @@ describe("Combobox", () => {
     await user.click(container.querySelector("button")!); await settle();
     expect(input(container).getAttribute("aria-expanded")).toBe("false");
   });
-  it("is controlled by value", async () => {
+  it("is controlled by value; setting it back to null clears the input", async () => {
     const fn = vi.fn();
-    const [v, setV] = createSignal<string | null>("apple");
+    const [v, setV] = createSignal<string | null>(null);
     const { container, user, settle } = mount(() => <Combobox label="F" options={opts} value={v()} onChange={(x) => { fn(x); setV(x); }} />);
-    expect(input(container).value).toBe("Apple");
-    setV("date"); await settle();
-    expect(input(container).value).toBe("Date");
     await user.click(input(container));
     await user.click(options()[1]); await settle();
     expect(fn).toHaveBeenCalledWith("banana");
     expect(input(container).value).toBe("Banana");
-  });
-  it("controlled value set back to null clears the input", async () => {
-    const [v, setV] = createSignal<string | null>(null);
-    const { container, user, settle } = mount(() => <Combobox label="F" options={opts} value={v()} onChange={setV} />);
-    await user.click(input(container));
-    await user.click(options()[0]); await settle();
-    expect(input(container).value).toBe("Apple");
     setV(null); await settle();
     expect(input(container).value).toBe("");
+    setV("date"); await settle();
+    expect(input(container).value).toBe("Date");
   });
   it("disabled blocks interaction", async () => {
     const { container, user, settle } = mount(() => <Combobox label="F" options={opts} disabled />);
