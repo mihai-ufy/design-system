@@ -4,20 +4,25 @@ import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 
 export interface InputOtpProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
-  /** Number of slots. */
+  /** Number of slots (default 6). */
   length?: number;
+  /** The code; setting it makes the component controlled. */
   value?: string;
+  /** Initial value when uncontrolled (default ""). */
   defaultValue?: string;
+  /** Called with the new value on every edit, also when controlled. */
   onChange?: (value: string) => void;
-  /** Fires once when every slot is filled. */
+  /** Fires each time the code becomes complete (every slot filled), so again after a cleared slot is refilled. */
   onComplete?: (value: string) => void;
-  /** "number" accepts digits only; "text" accepts letters and digits. */
+  /** "number" (default) accepts digits only; "text" accepts ASCII letters and digits. Other characters are dropped. */
   type?: "number" | "text";
+  /** Disables every slot. */
   disabled?: boolean;
+  /** Sets aria-invalid on every slot and a danger border. */
   invalid?: boolean;
   /** Name of a hidden input carrying the value for form submission. */
   name?: string;
-  /** Accessible name of the group. */
+  /** Accessible name of the group (default "One-time code"); an `aria-label` attribute is replaced by it. */
   label?: string;
 }
 
@@ -46,7 +51,7 @@ export function InputOtp(props: InputOtpProps) {
     setValue(v);
     if (v.length === len() && before.length !== len() && !arr.includes("")) props.onComplete?.(v);
   };
-  /** Write `text` starting at slot i; returns index to focus next. */
+  /** Write the accepted characters of `text` from slot i on, then focus the slot after the last one written. */
   const fill = (i: number, text: string) => {
     const t = clean(text).slice(0, len() - i);
     if (!t) return;

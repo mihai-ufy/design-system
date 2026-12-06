@@ -6,68 +6,69 @@ import {
 } from "../src/components/ai/Trace";
 
 describe("Trace", () => {
-  it("renders a line as a non-interactive span with status", () => {
+  it("lines are non-interactive spans: running sets data-status and aria-busy, done sets neither; attributes pass through", () => {
     const { container } = mount(() => (
-      <Trace><TraceLine status="running"><TraceIcon>i</TraceIcon><TraceTitle>Running</TraceTitle><TraceDescription>1s</TraceDescription></TraceLine></Trace>
+      <Trace class="t" id="list">
+        <TraceLine status="running" class="l" data-a="1"><TraceIcon>i</TraceIcon><TraceTitle>Running</TraceTitle><TraceDescription>1s</TraceDescription></TraceLine>
+        <TraceLine><TraceTitle>Done</TraceTitle></TraceLine>
+      </Trace>
     ));
-    const line = container.querySelector(".ds-trace__line")!;
-    expect(line.tagName).toBe("SPAN");
-    expect(line.getAttribute("data-status")).toBe("running");
-    expect(line.getAttribute("aria-busy")).toBe("true");
+    const root = container.firstElementChild!;
+    expect(root.className).toBe("ds-trace t");
+    expect(root.id).toBe("list");
+    const [running, done] = container.querySelectorAll(".ds-trace__line");
+    expect(running.tagName).toBe("SPAN");
+    expect(running.className).toBe("ds-trace__line l");
+    expect(running.getAttribute("data-a")).toBe("1");
+    expect(running.getAttribute("data-status")).toBe("running");
+    expect(running.getAttribute("aria-busy")).toBe("true");
     expect(container.querySelector(".ds-trace__icon")!.getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector("button")).toBeNull();
+    expect(done.hasAttribute("data-status")).toBe(false);
+    expect(done.hasAttribute("aria-busy")).toBe(false);
   });
-  it("done line has no status or aria-busy", () => {
-    const { container } = mount(() => <Trace><TraceLine><TraceTitle>Done</TraceTitle></TraceLine></Trace>);
-    const line = container.querySelector(".ds-trace__line")!;
-    expect(line.hasAttribute("data-status")).toBe(false);
-    expect(line.hasAttribute("aria-busy")).toBe(false);
-  });
-  it("collapsible toggles and reports changes", async () => {
+  it("collapsibles: closed by default and toggled by the trigger, defaultOpen starts expanded, keepMounted hides instead of unmounting", async () => {
     const fn = vi.fn();
     const { container, user } = mount(() => (
-      <Trace><TraceCollapsible onOpenChange={fn}>
-        <TraceCollapsibleTrigger><TraceLine><TraceTitle>Ran</TraceTitle></TraceLine></TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>Output</TraceCollapsibleContent>
-      </TraceCollapsible></Trace>
+      <Trace>
+        <TraceCollapsible onOpenChange={fn}>
+          <TraceCollapsibleTrigger><TraceLine><TraceTitle>Ran</TraceTitle></TraceLine></TraceCollapsibleTrigger>
+          <TraceCollapsibleContent>Output</TraceCollapsibleContent>
+        </TraceCollapsible>
+        <TraceCollapsible defaultOpen>
+          <TraceCollapsibleTrigger><TraceLine><TraceTitle>Ran</TraceTitle></TraceLine></TraceCollapsibleTrigger>
+          <TraceCollapsibleContent>Opened</TraceCollapsibleContent>
+        </TraceCollapsible>
+        <TraceCollapsible>
+          <TraceCollapsibleTrigger><TraceLine><TraceTitle>Ran</TraceTitle></TraceLine></TraceCollapsibleTrigger>
+          <TraceCollapsibleContent keepMounted>Kept</TraceCollapsibleContent>
+        </TraceCollapsible>
+      </Trace>
     ));
-    const t = container.querySelector<HTMLElement>(".ds-trace__trigger")!;
+    const [t, , kt] = container.querySelectorAll<HTMLElement>(".ds-trace__trigger");
     expect(t.getAttribute("aria-expanded")).toBe("false");
     expect(container.textContent).not.toContain("Output");
+    expect(container.textContent).toContain("Opened");
+    const kept = [...container.querySelectorAll<HTMLElement>(".ds-trace__content")].find((c) => c.textContent === "Kept")!;
+    expect(kept.hidden).toBe(true);
     await user.click(t); await settle();
     expect(fn).toHaveBeenCalledWith(true);
     expect(container.textContent).toContain("Output");
+    // No onOpenChange on this one: the press must still open it.
+    await user.click(kt); await settle();
+    expect(kept.hidden).toBe(false);
   });
-  it("defaultOpen starts expanded", () => {
+  it("links: target=_blank replaces rel with noopener noreferrer and announces the new tab; other links keep rel and add no text", () => {
     const { container } = mount(() => (
-      <Trace><TraceCollapsible defaultOpen>
-        <TraceCollapsibleTrigger><TraceLine><TraceTitle>Ran</TraceTitle></TraceLine></TraceCollapsibleTrigger>
-        <TraceCollapsibleContent>Output</TraceCollapsibleContent>
-      </TraceCollapsible></Trace>
+      <Trace>
+        <TraceLink href="https://x.dev" target="_blank" rel="external"><TraceLine><TraceTitle>Docs</TraceTitle></TraceLine></TraceLink>
+        <TraceLink href="/a" rel="help"><TraceLine><TraceTitle>Help</TraceTitle></TraceLine></TraceLink>
+      </Trace>
     ));
-    expect(container.textContent).toContain("Output");
-  });
-  it("keepMounted keeps content in the DOM while closed", () => {
-    const { container } = mount(() => (
-      <Trace><TraceCollapsible>
-        <TraceCollapsibleTrigger><TraceLine><TraceTitle>Ran</TraceTitle></TraceLine></TraceCollapsibleTrigger>
-        <TraceCollapsibleContent keepMounted>Output</TraceCollapsibleContent>
-      </TraceCollapsible></Trace>
-    ));
-    const c = container.querySelector<HTMLElement>(".ds-trace__content")!;
-    expect(c.textContent).toBe("Output");
-    expect(c.hidden).toBe(true);
-  });
-  it("external link announces new tab and is safe", () => {
-    const { container } = mount(() => (
-      <Trace><TraceLink href="https://x.dev" target="_blank"><TraceLine><TraceTitle>Docs</TraceTitle></TraceLine></TraceLink></Trace>
-    ));
-    const a = container.querySelector("a")!;
-    expect(a.getAttribute("rel")).toBe("noopener noreferrer");
-    expect(a.textContent).toContain("(opens in a new tab)");
-  });
-  it("internal link has no new-tab text", () => {
-    const { container } = mount(() => <Trace><TraceLink href="/a"><TraceLine><TraceTitle>Docs</TraceTitle></TraceLine></TraceLink></Trace>);
-    expect(container.textContent).not.toContain("new tab");
+    const [external, internal] = container.querySelectorAll("a");
+    expect(external.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(external.textContent).toContain("(opens in a new tab)");
+    expect(internal.getAttribute("rel")).toBe("help");
+    expect(internal.textContent).not.toContain("new tab");
   });
 });

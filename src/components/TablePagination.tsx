@@ -9,16 +9,20 @@ import { chevronLeft, chevronRight, chevronsLeft, chevronsRight } from "../icons
 export interface TablePaginationProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Total number of rows across all pages. */
   count: number;
-  /** Current page, 1-based (controlled). */
+  /** Current page, 1-based (controlled). Shown clamped to 1…page count. */
   page?: number;
+  /** Initial page when uncontrolled. Default 1. */
   defaultPage?: number;
+  /** Called with the new page when a button or a page-size change moves it, also when controlled. */
   onPageChange?: (page: number) => void;
   /** Rows per page (controlled). */
   pageSize?: number;
-  /** Initial rows per page. Defaults to the first `pageSizeOptions` entry. */
+  /** Initial rows per page. Defaults to the first `pageSizeOptions` entry, or 10 when there is none. */
   defaultPageSize?: number;
+  /** Called with the new size when the select changes, also when controlled. */
   onPageSizeChange?: (size: number) => void;
-  /** Choices for the "Rows per page" select. Pass `[]` to hide the select. */
+  /** Choices for the "Rows per page" select, shown sorted with the current size added if missing. Pass `[]` to hide
+   * the select. Default [10, 20, 30, 40, 50]. */
   pageSizeOptions?: number[];
   /** Content on the start side (e.g. a selection summary). Defaults to "Showing 1–10 of 57". */
   children?: JSX.Element;
@@ -26,7 +30,7 @@ export interface TablePaginationProps extends Omit<JSX.HTMLAttributes<HTMLDivEle
 
 const DEFAULT_SIZES = [10, 20, 30, 40, 50];
 
-/** Icon chevrons (not glyphs: those are bidi-mirrored, so the CSS RTL flip would double-mirror them). */
+/** SVG chevrons, not text ones (‹ ›): text is bidi-mirrored, so the CSS RTL flip would double-mirror it. */
 const NAV_GLYPHS = { "chevrons-left": chevronsLeft, "chevron-left": chevronLeft, "chevron-right": chevronRight, "chevrons-right": chevronsRight };
 const NavIcon = (p: { name: keyof typeof NAV_GLYPHS }) => <Icon name={p.name} fallback={NAV_GLYPHS[p.name]} size="sm" class="ds-table-pagination__icon" />;
 

@@ -11,16 +11,18 @@ import { Button } from "../../../components/Button";
 import "./Trace.css";
 
 const props: PropRow[] = [
-  ["Trace: class", "string", "-", "The list. Also styles any trigger or link wrapping a TraceLine."],
-  ["TraceLine: status", '"running" | "error" | "pending"', "-", "No status means done. Running shimmers the title."],
+  ["Trace: class / …", "string / div attributes", "-", "The list; other attributes go on the <div>. Also styles any trigger or link wrapping a TraceLine."],
+  ["TraceLine: status", '"running" | "error" | "pending"', "-", "No status means done. Running sets aria-busy and shimmers the title; error turns the row red and pending dims it."],
+  ["TraceLine: class / …", "string / span attributes", "-", "Extra class names; other attributes go on the <span>."],
   ["TraceIcon", "children", "-", "Decorative, hidden from assistive tech. Before the title it names the action; after it, it is an indicator."],
   ["TraceTitle", "children", "-", "One line; truncates."],
   ["TraceDescription", "children", "-", "Secondary text such as a count or duration. Does not truncate."],
-  ["TraceLink: href / target", "string", "-", 'Anchor wrapping a TraceLine. target="_blank" adds an arrow and "(opens in a new tab)" for screen readers.'],
+  ["TraceLink: href / target / …", "string / a attributes", "-", 'Anchor wrapping a TraceLine. target="_blank" sets rel="noopener noreferrer" (replacing any rel) and adds an arrow and "(opens in a new tab)" for screen readers.'],
   ["TraceCollapsible: open / defaultOpen", "boolean", "false", "Controlled or initial expanded state."],
   ["TraceCollapsible: onOpenChange", "(open: boolean) => void", "-", "Called when the user toggles the row."],
   ["TraceCollapsibleTrigger", "children", "-", "Toggle button wrapping a TraceLine; adds a chevron."],
-  ["TraceCollapsibleContent: keepMounted", "boolean", "false", "Keep detail mounted while closed to preserve nested state."],
+  ["TraceCollapsibleContent: keepMounted", "boolean", "false", "Keep detail mounted (hidden) while closed to preserve nested state; it then opens without animation."],
+  ["class", "string", "-", "Every part takes extra class names."],
 ];
 
 function Live() {
@@ -248,11 +250,11 @@ export default function TracePage() {
       <Section title="Accessibility">
         <ul>
           <li>A standalone <code>TraceLine</code> is a span and is read as text.</li>
-          <li>Inside <code>TraceCollapsibleTrigger</code> it becomes a button with <code>aria-expanded</code>.</li>
-          <li>Icons are hidden from assistive tech, so write titles as full sentences, and state status in the title (e.g. "Failed to run pnpm build").</li>
-          <li>Running rows set <code>aria-busy</code>; status is never conveyed by color alone.</li>
-          <li>External links announce "(opens in a new tab)".</li>
-          <li>The shimmer stops under reduced motion.</li>
+          <li>Inside <code>TraceCollapsibleTrigger</code> it is the label of a button with <code>aria-expanded</code>.</li>
+          <li>Icons are hidden from assistive tech, so write titles as full sentences.</li>
+          <li>Running rows set <code>aria-busy</code>; error and pending only change the row's look, so state status in the title (e.g. "Failed to run pnpm build").</li>
+          <li>Links with <code>target="_blank"</code> announce "(opens in a new tab)".</li>
+          <li>The shimmer and the expand animation stop under reduced motion.</li>
         </ul>
       </Section>
 

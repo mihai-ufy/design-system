@@ -3,8 +3,11 @@ import type { JSX } from "@solidjs/web";
 import "./Badge.css";
 
 export interface BadgeProps extends JSX.HTMLAttributes<HTMLSpanElement> {
+  /** Color treatment. Default "neutral". */
   tone?: "neutral" | "info" | "success" | "warning" | "danger" | "solid" | "outline";
+  /** Padding and font size. Default "md". */
   size?: "sm" | "md" | "lg";
+  /** Monospace font, for versions and counts. Default false. */
   mono?: boolean;
 }
 

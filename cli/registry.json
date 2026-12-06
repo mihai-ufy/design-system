@@ -470,9 +470,9 @@
       "props": [
         {
           "name": "tone",
-          "type": "\"neutral\" | \"info\" | \"success\" | \"danger\"",
+          "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\" | \"solid\" | \"outline\"",
           "default": "neutral",
-          "description": "Semantic colour."
+          "description": "Color treatment; pick it by meaning and use it consistently."
         },
         {
           "name": "children",
@@ -483,12 +483,24 @@
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Size."
+          "default": "md",
+          "description": "Padding and font size."
         },
         {
           "name": "mono",
           "type": "boolean",
-          "description": "Monospace."
+          "default": "false",
+          "description": "Monospace font, for versions, counts and branch names."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the span."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the span: id, title, role, aria-live, aria-label, data-*, etc."
         }
       ],
       "example": "<Badge tone=\"success\">Paid</Badge>",
@@ -904,34 +916,37 @@
       ],
       "related": [
         "TextField",
-        "Menu"
+        "Menu",
+        "NativeSelect",
+        "Combobox"
       ],
       "props": [
         {
           "name": "options",
           "type": "{value,label,disabled?}[]",
-          "description": "Options.",
+          "description": "Options in list order; disabled ones can't be picked and keyboard navigation skips them.",
           "required": true
         },
         {
           "name": "label",
           "type": "JSX.Element",
-          "description": "Label."
+          "description": "Visible label above the trigger; also names the trigger and the list. Select takes no aria-label."
         },
         {
           "name": "description",
           "type": "JSX.Element",
-          "description": "Helper text shown below the select."
+          "description": "Helper text shown below the select, linked with aria-describedby."
         },
         {
           "name": "placeholder",
           "type": "string",
-          "description": "Placeholder."
+          "description": "Trigger text while nothing is selected.",
+          "default": "Select..."
         },
         {
           "name": "value",
           "type": "string",
-          "description": "Controlled value."
+          "description": "Selected value; setting it makes the component controlled."
         },
         {
           "name": "defaultValue",
@@ -941,27 +956,29 @@
         {
           "name": "error",
           "type": "JSX.Element",
-          "description": "Error message."
+          "description": "Error message below the trigger, linked with aria-describedby; also gives the field its invalid style."
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Size."
+          "description": "Trigger height and font size.",
+          "default": "md"
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "Disables the select."
+          "description": "Disables the select; its value is not submitted with the form.",
+          "default": "false"
         },
         {
           "name": "name",
           "type": "string",
-          "description": "Form field name."
+          "description": "Form field name, carried by a hidden native select (submission, reset, autofill)."
         },
         {
           "name": "onChange",
           "type": "(value: string | null) => void",
-          "description": "Change handler."
+          "description": "Called with the picked value, or null when the selected option is picked again (which clears it); also on autofill and form reset, and also when controlled."
         },
         {
           "name": "class",
@@ -1240,23 +1257,24 @@
         {
           "name": "count",
           "type": "number",
+          "required": true,
           "description": "Total rows across all pages."
         },
         {
           "name": "page",
           "type": "number",
-          "description": "Controlled page (1-based)."
+          "description": "Controlled page (1-based), shown clamped to 1…page count."
         },
         {
           "name": "defaultPage",
           "type": "number",
-          "description": "Initial page.",
+          "description": "Initial page when uncontrolled.",
           "default": "1"
         },
         {
           "name": "onPageChange",
           "type": "(page: number) => void",
-          "description": "Page change handler."
+          "description": "Called with the new page when a button or a page-size change moves it, also when controlled."
         },
         {
           "name": "pageSize",
@@ -1266,24 +1284,34 @@
         {
           "name": "defaultPageSize",
           "type": "number",
-          "description": "Initial rows per page.",
-          "default": "first option"
+          "description": "Initial rows per page when uncontrolled.",
+          "default": "pageSizeOptions[0], or 10 when empty"
         },
         {
           "name": "onPageSizeChange",
           "type": "(size: number) => void",
-          "description": "Rows per page changed; page moves to keep the first visible row."
+          "description": "Called with the new size when the select changes, also when controlled; the page then moves to keep the first visible row on screen."
         },
         {
           "name": "pageSizeOptions",
           "type": "number[]",
-          "description": "Rows-per-page choices; [] hides the select.",
+          "description": "Rows-per-page choices, shown sorted with the current size added if missing; [] hides the select.",
           "default": "[10, 20, 30, 40, 50]"
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Start-side summary (default \"Showing a–b of n\")."
+          "description": "Start-side summary, an aria-live region (default \"Showing a–b of n\")."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root element."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, style, aria-*, data-*, etc."
         }
       ],
       "example": "<TablePagination count={rows.length} page={page()} onPageChange={setPage} pageSize={size()} onPageSizeChange={setSize} />",
@@ -1786,28 +1814,39 @@
         {
           "name": "code",
           "type": "string",
-          "description": "Code text."
+          "required": true,
+          "description": "Code to display and copy. One trailing newline is not shown as an empty line; the copy keeps it."
         },
         {
           "name": "language",
           "type": "string",
-          "description": "Language label.",
-          "default": ""
+          "description": "Label shown in the header when there is no filename; no syntax highlighting is applied."
         },
         {
           "name": "filename",
           "type": "string",
-          "description": "Header filename."
+          "description": "File name shown in the header, in place of language."
         },
         {
           "name": "lineNumbers",
           "type": "boolean",
-          "description": "Show line numbers."
+          "description": "Numbers each line; the numbers are CSS-generated, so they are not selected or copied.",
+          "default": "false"
         },
         {
           "name": "maxHeight",
           "type": "number | string",
           "description": "Caps the code area height (px or CSS length, e.g. \"50vh\"); it scrolls past that. Default: no cap."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root div."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, style, role, aria-*, data-*, etc."
         }
       ],
       "useWhen": [
@@ -1926,23 +1965,24 @@
         {
           "name": "items",
           "type": "CommandItem[]",
-          "description": "Items {id,label,group?,shortcut?,icon?,keywords?,onSelect?}."
+          "required": true,
+          "description": "Commands { id, label, group?, shortcut?, icon?, keywords?, onSelect? } in display order; typing filters them by label and keywords (case-insensitive). id must be unique (the option's element id is ds-cmd-<id>); a group heading shows above each run of consecutive items with that group, items are not reordered; shortcut is a display-only hint; icon is hidden from screen readers; onSelect runs on Enter or a click, after the menu has closed."
         },
         {
           "name": "open",
           "type": "boolean",
-          "description": "Controlled open."
+          "description": "Open state; setting it makes the menu controlled."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "description": "Initially open.",
+          "description": "Initial open state when uncontrolled.",
           "default": "false"
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "description": "Open change handler."
+          "description": "Called with the new state on Cmd/Ctrl+K, Escape, a press outside or running a command, also when controlled."
         },
         {
           "name": "placeholder",
@@ -1953,12 +1993,13 @@
         {
           "name": "hotkey",
           "type": "boolean",
-          "description": "Toggle with Cmd/Ctrl+K."
+          "description": "Toggle with Cmd/Ctrl+K anywhere on the page; read once, when the menu is created. Keep it on for one CommandMenu per page.",
+          "default": "true"
         },
         {
           "name": "emptyText",
           "type": "string",
-          "description": "Text when no matches.",
+          "description": "Text when nothing matches.",
           "default": "No results found."
         }
       ],
@@ -2462,14 +2503,24 @@
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Size.",
+          "description": "Dot size: 3px, 4px or 6px.",
           "default": "md"
         },
         {
           "name": "label",
           "type": "string",
-          "description": "Accessible label.",
+          "description": "Accessible name of the role=\"status\" span; an aria-label attribute can't override it.",
           "default": "Loading"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root span."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root span: id, style, data-*, etc. role is always status; children are ignored."
         }
       ],
       "useWhen": [
@@ -4060,32 +4111,29 @@
         {
           "name": "value",
           "type": "string",
-          "default": "",
-          "description": "Controlled value."
+          "description": "The code; setting it makes the component controlled."
         },
         {
           "name": "defaultValue",
           "type": "string",
-          "default": "",
+          "default": "\"\"",
           "description": "Initial value when uncontrolled."
         },
         {
           "name": "onChange",
           "type": "(value: string) => void",
-          "default": "",
-          "description": "Called on every change."
+          "description": "Called with the new value on every edit, also when controlled."
         },
         {
           "name": "onComplete",
           "type": "(value: string) => void",
-          "default": "",
-          "description": "Called once when all slots are filled."
+          "description": "Called each time the code becomes complete (every slot filled), so again after a cleared slot is refilled."
         },
         {
           "name": "type",
           "type": "\"number\" | \"text\"",
           "default": "number",
-          "description": "Digits only or alphanumeric."
+          "description": "\"number\" accepts digits only; \"text\" accepts ASCII letters and digits. Other typed or pasted characters are dropped."
         },
         {
           "name": "disabled",
@@ -4097,19 +4145,28 @@
           "name": "invalid",
           "type": "boolean",
           "default": "false",
-          "description": "Marks slots invalid."
+          "description": "Sets aria-invalid on every slot and shows a danger border."
         },
         {
           "name": "name",
           "type": "string",
-          "default": "",
-          "description": "Hidden input name for form submission."
+          "description": "Name of a hidden input carrying the value, so it is submitted with a form."
         },
         {
           "name": "label",
           "type": "string",
           "default": "One-time code",
-          "description": "Accessible group name."
+          "description": "Accessible name of the group; an aria-label attribute is replaced by it."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the group's root div."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the group's root div: id, style, data-*, etc."
         }
       ],
       "example": "<InputOtp length={6} onComplete={(code) => verify(code)} />",
@@ -4424,8 +4481,33 @@
         {
           "name": "orientation",
           "type": "\"horizontal\" | \"vertical\"",
-          "description": "Scroll axis.",
+          "description": "Scroll axis; also picks the arrow keys (Left/Right, swapped in RTL, or Up/Down).",
           "default": "horizontal"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root region."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div (role=region): aria-label (give every carousel one), id, style (e.g. --ds-carousel-control-offset: -44px moves the buttons outside the slides; default var(--ds-space-2)), data-*, etc. Your onKeyDown runs first; preventDefault() skips the built-in keys."
+        },
+        {
+          "name": "CarouselContent",
+          "type": "div attributes",
+          "description": "The scroll-snap viewport, focusable (tabindex 0) so arrow keys, Home and End work; ref is forwarded. A vertical carousel needs a height on it."
+        },
+        {
+          "name": "CarouselItem",
+          "type": "div attributes",
+          "description": "One slide: role=group, aria-roledescription=slide, labelled \"n of m\" unless given an aria-label. Full width by default; set flex-basis (e.g. 50%) for several per view."
+        },
+        {
+          "name": "CarouselPrevious / CarouselNext",
+          "type": "button attributes",
+          "description": "Page by one viewport and land on a slide; rapid clicks add up. Labelled \"Previous slide\" / \"Next slide\" and aria-disabled (still focusable) at the ends. Children replace the arrow icon; your onClick runs first, and preventDefault() skips the scroll."
         }
       ],
       "example": "<Carousel aria-label=\"Photos\"><CarouselContent><CarouselItem>One</CarouselItem><CarouselItem>Two</CarouselItem></CarouselContent><CarouselPrevious /><CarouselNext /></Carousel>",
@@ -6321,22 +6403,46 @@
         {
           "name": "trace",
           "type": "string",
-          "description": "Raw stack trace text (V8 format)."
+          "required": true,
+          "description": "Raw stack trace text (V8 format), e.g. error.stack."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "description": "Whether the frames list starts expanded."
+          "description": "Whether the frames list starts expanded.",
+          "default": "true"
         },
         {
           "name": "defaultShowInternal",
           "type": "boolean",
-          "description": "Whether internal (node_modules / node:) frames start visible."
+          "description": "Whether internal frames (node_modules, node:, internal/ and frames without a file location) start visible; a checkbox toggles them.",
+          "default": "false"
         },
         {
           "name": "onFrameClick",
           "type": "(frame: StackFrame) => void",
-          "description": "Called when a frame with a file location is clicked."
+          "description": "Called with the frame when a frame with a file location is pressed. Without it those frames are disabled buttons."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name of the root group.",
+          "default": "Stack trace"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root element."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, style, data-*, etc."
+        },
+        {
+          "name": "parseStackTrace",
+          "type": "(trace: string) => ParsedStackTrace",
+          "description": "Also exported: splits a V8 stack into { type, message, frames }; type is \"Error\" when the first line has no type prefix."
         }
       ],
       "import": "StackTrace",
@@ -6771,7 +6877,69 @@
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Content."
+          "description": "Rows: TraceLine, TraceCollapsible, TraceLink, or another trigger wrapping a TraceLine (give a Popover triggerClass=\"ds-trace__trigger\")."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the list. Every part takes class."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, style, aria-*, data-*, etc."
+        },
+        {
+          "name": "TraceLine.status",
+          "type": "\"running\" | \"error\" | \"pending\"",
+          "description": "No status means done. running sets aria-busy and shimmers the title; error (red) and pending (dimmed) only change the row's look, so state them in the title. Other span attributes pass through."
+        },
+        {
+          "name": "TraceIcon.children",
+          "type": "JSX.Element",
+          "description": "Decorative icon, hidden from screen readers. Before the title it names the action; after it, it is an indicator."
+        },
+        {
+          "name": "TraceTitle.children",
+          "type": "JSX.Element",
+          "description": "One line of text; truncates."
+        },
+        {
+          "name": "TraceDescription.children",
+          "type": "JSX.Element",
+          "description": "Secondary text such as a count or duration; does not truncate."
+        },
+        {
+          "name": "TraceCollapsible.open",
+          "type": "boolean",
+          "description": "Controlled expanded state."
+        },
+        {
+          "name": "TraceCollapsible.defaultOpen",
+          "type": "boolean",
+          "description": "Initial expanded state when uncontrolled.",
+          "default": "false"
+        },
+        {
+          "name": "TraceCollapsible.onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Called with the new state when the trigger is pressed, also when controlled."
+        },
+        {
+          "name": "TraceCollapsibleTrigger.children",
+          "type": "JSX.Element",
+          "description": "A TraceLine; rendered in a button with aria-expanded and a chevron."
+        },
+        {
+          "name": "TraceCollapsibleContent.keepMounted",
+          "type": "boolean",
+          "description": "Keep the content mounted (hidden) while closed, preserving nested state; it then opens without the height animation.",
+          "default": "false"
+        },
+        {
+          "name": "TraceLink.target",
+          "type": "string",
+          "description": "With \"_blank\", rel becomes \"noopener noreferrer\" (replacing any rel) and the link gets an arrow and \"(opens in a new tab)\" for screen readers. href and other anchor attributes pass through."
         }
       ],
       "import": "Trace",

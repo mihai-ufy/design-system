@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, painted } from "./helpers";
-import { Select } from "../src/components/Select";
+import { Select, type SelectProps } from "../src/components/Select";
 import { Modal } from "../src/components/Modal";
 import { Popover } from "../src/components/Popover";
 
@@ -13,133 +13,150 @@ const opts = [
 const trigger = (c: HTMLElement) => c.querySelector<HTMLElement>(".ds-select__trigger")!;
 const options = () => Array.from(document.querySelectorAll<HTMLElement>("[role=option]"));
 
+const listbox = () => document.querySelector<HTMLElement>("[role=listbox]");
+const valueOf = (c: HTMLElement) => c.querySelector<HTMLElement>(".ds-select__value")!;
+
 describe("Select", () => {
-  it("renders trigger, label, placeholder and size class", () => {
-    const { container } = mount(() => <Select options={opts} label="Letter" />);
-    expect(container.querySelector(".ds-select")!.classList.contains("ds-select--md")).toBe(true);
-    expect(container.querySelector(".ds-select__label")!.textContent).toBe("Letter");
-    expect(trigger(container).textContent).toContain("Select...");
-    expect(trigger(container).getAttribute("aria-haspopup")).toBe("listbox");
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
-  });
-  it("custom placeholder and sizes", () => {
-    const a = mount(() => <Select options={opts} placeholder="Choose" size="sm" />);
-    expect(a.container.textContent).toContain("Choose");
-    expect(a.container.querySelector(".ds-select--sm")).toBeTruthy();
-    const b = mount(() => <Select options={opts} size="lg" />);
-    expect(b.container.querySelector(".ds-select--lg")).toBeTruthy();
-  });
-  it("shows the default value label", () => {
-    const { container } = mount(() => <Select options={opts} defaultValue="b" />);
-    expect(container.querySelector(".ds-select__value")!.textContent).toBe("Beta");
-  });
-  it("opens on click, lists options with disabled state", async () => {
-    const { container, user, settle } = mount(() => <Select options={opts} />);
-    await user.click(trigger(container)); await settle();
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("true");
-    expect(document.querySelector("[role=listbox]")).toBeTruthy();
-    expect(options().map((o) => o.textContent!)).toEqual(["Alpha", "Beta", "Gamma"]);
-    expect(options()[2].getAttribute("aria-disabled")).toBe("true");
-  });
-  it("selecting fires onChange with value, closes and updates display", async () => {
-    const fn = vi.fn();
-    const { container, user, settle } = mount(() => <Select options={opts} onChange={fn} />);
-    await user.click(trigger(container)); await settle();
-    await user.click(options()[1]); await settle();
-    expect(fn).toHaveBeenCalledWith("b");
-    expect(container.querySelector(".ds-select__value")!.textContent).toBe("Beta");
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
-  });
-  it("does not select disabled options", async () => {
-    const fn = vi.fn();
-    const { container, user, settle } = mount(() => <Select options={opts} onChange={fn} />);
-    await user.click(trigger(container)); await settle();
-    await user.click(options()[2]); await settle();
-    expect(fn).not.toHaveBeenCalled();
-  });
-  it("keyboard: Enter opens, arrows + Enter select, Escape closes", async () => {
-    const fn = vi.fn();
-    const { container, user, settle } = mount(() => <Select options={opts} onChange={fn} />);
-    trigger(container).focus();
-    await user.keyboard("{Enter}"); await settle();
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("true");
-    await user.keyboard("{Escape}"); await settle();
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
-    await user.keyboard("{ArrowDown}"); await settle();
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("true");
-    await user.keyboard("{ArrowDown}{Enter}"); await settle();
-    expect(fn).toHaveBeenCalled();
-  });
-  it("marks the selected option with aria-selected", async () => {
-    const { container, user, settle } = mount(() => <Select options={opts} defaultValue="a" />);
-    await user.click(trigger(container)); await settle();
-    expect(options()[0].getAttribute("aria-selected")).toBe("true");
-    expect(options()[1].getAttribute("aria-selected")).not.toBe("true");
-  });
-  it("is controlled by value", async () => {
-    const [v, setV] = createSignal("a");
-    const fn = vi.fn();
-    const { container, user, settle } = mount(() => <Select options={opts} value={v()} onChange={fn} />);
-    expect(container.querySelector(".ds-select__value")!.textContent).toBe("Alpha");
-    setV("b"); await settle();
-    expect(container.querySelector(".ds-select__value")!.textContent).toBe("Beta");
-    await user.click(trigger(container)); await settle();
-    await user.click(options()[0]); await settle();
-    expect(fn).toHaveBeenCalledWith("a");
-  });
-  it("disabled trigger cannot open", async () => {
-    const { container, user, settle } = mount(() => <Select options={opts} disabled />);
-    expect(trigger(container).hasAttribute("disabled") || trigger(container).getAttribute("aria-disabled") === "true" || trigger(container).hasAttribute("data-disabled")).toBe(true);
-    await user.click(trigger(container)); await settle();
-    expect(document.querySelector("[role=listbox]")).toBeNull();
-  });
-  it("renders description and error with invalid state", () => {
-    const { container } = mount(() => <Select options={opts} description="Pick one" error="Required" />);
-    expect(container.querySelector(".ds-select__hint")!.textContent).toBe("Pick one");
-    expect(container.querySelector(".ds-select__error")!.textContent).toBe("Required");
-    expect(trigger(container).hasAttribute("data-invalid")).toBe(true);
-    expect(container.querySelector(".ds-select")!.hasAttribute("data-invalid")).toBe(true);
-    expect(trigger(container).getAttribute("aria-describedby")).toContain(container.querySelector(".ds-select__error")!.id);
-  });
-  it("no error element and valid state without error", () => {
-    const { container } = mount(() => <Select options={opts} />);
-    expect(container.querySelector(".ds-select__error")).toBeNull();
-    expect(container.querySelector(".ds-select__hint")).toBeNull();
+  it.each([
+    [{}, "md", "Select..."],
+    [{ size: "sm", placeholder: "Choose" }, "sm", "Choose"],
+    [{ size: "lg" }, "lg", "Select..."],
+  ] as [Partial<SelectProps>, string, string][])("nothing selected, %o: size %s, placeholder %s; no label, hint or error; submits an empty value", (p, size, placeholder) => {
+    const { container } = mount(() => <form><Select options={opts} name="letter" {...p} /></form>);
+    const root = container.querySelector(".ds-select")!, t = trigger(container);
+    expect(root.classList.contains(`ds-select--${size}`)).toBe(true);
+    expect(valueOf(container).textContent).toBe(placeholder);
+    expect(valueOf(container).hasAttribute("data-placeholder-shown")).toBe(true);
+    expect(t.getAttribute("aria-haspopup")).toBe("listbox");
+    expect(t.getAttribute("aria-expanded")).toBe("false");
+    expect(t.getAttribute("aria-labelledby")).toBe(valueOf(container).id);
+    expect(t.hasAttribute("aria-describedby")).toBe(false);
     expect(container.querySelector(".ds-select__label")).toBeNull();
-    expect(trigger(container).hasAttribute("data-invalid")).toBe(false);
+    expect(container.querySelector(".ds-select__hint")).toBeNull();
+    expect(container.querySelector(".ds-select__error")).toBeNull();
+    expect(t.hasAttribute("data-invalid")).toBe(false);
+    expect(root.hasAttribute("data-invalid")).toBe(false);
+    expect(new FormData(container.querySelector("form")!).get("letter")).toBe("");
   });
-  it("renders a hidden native select with name and value", () => {
-    const { container } = mount(() => <Select options={opts} name="letter" defaultValue="b" />);
+  it("label, description, error, default value, name and class; opening lists the options and focuses the selected one", async () => {
+    const { container, user, settle } = mount(() => (
+      <Select options={opts} label="Letter" description="Pick one" error="Required" defaultValue="b" name="letter" class="mine" />
+    ));
+    const root = container.querySelector(".ds-select")!, t = trigger(container), value = valueOf(container);
+    const label = container.querySelector<HTMLElement>(".ds-select__label")!;
+    const hint = container.querySelector(".ds-select__hint")!, error = container.querySelector(".ds-select__error")!;
+    expect(root.classList.contains("mine")).toBe(true);
+    expect(label.textContent).toBe("Letter");
+    expect(hint.textContent).toBe("Pick one");
+    expect(error.textContent).toBe("Required");
+    expect(t.hasAttribute("data-invalid")).toBe(true);
+    expect(root.hasAttribute("data-invalid")).toBe(true);
+    expect(t.getAttribute("aria-describedby")).toBe(`${hint.id} ${error.id}`);
+    expect(t.getAttribute("aria-labelledby")).toBe(`${label.id} ${value.id}`);
+    expect(value.textContent).toBe("Beta");
+    expect(value.hasAttribute("data-placeholder-shown")).toBe(false);
     const s = container.querySelector<HTMLSelectElement>("select")!;
     expect(s.name).toBe("letter");
     expect(s.value).toBe("b");
-  });
-  it("class goes on the root", () => {
-    const { container } = mount(() => <Select class="mine" label="Plan" options={[{ value: "a", label: "A" }]} />);
-    expect(container.querySelector(".ds-select")!.classList.contains("mine")).toBe(true);
-  });
-
-  it("wires label, value and listbox ids; shows the check on the selected option only", async () => {
-    const { container, user, settle } = mount(() => <Select options={opts} label="Letter" defaultValue="b" />);
-    const t = trigger(container);
-    const label = container.querySelector(".ds-select__label")!, value = container.querySelector(".ds-select__value")!;
-    expect(t.getAttribute("aria-labelledby")).toBe(`${label.id} ${value.id}`);
-    expect(value.hasAttribute("data-placeholder-shown")).toBe(false);
     expect(t.hasAttribute("aria-controls")).toBe(false);
-    await user.click(t); await settle();
-    const list = document.querySelector("[role=listbox]")!;
+    // Clicking the label focuses the trigger.
+    await user.click(label);
+    expect(document.activeElement).toBe(t);
+    await user.click(t); await settle(); await settle();
+    const list = listbox()!;
+    expect(t.getAttribute("aria-expanded")).toBe("true");
     expect(t.getAttribute("aria-controls")).toBe(list.id);
     expect(list.getAttribute("aria-labelledby")).toBe(label.id);
     expect(t.hasAttribute("data-expanded")).toBe(true);
+    expect(options().map((o) => o.textContent)).toEqual(["Alpha", "Beta", "Gamma"]);
+    expect(options().map((o) => o.getAttribute("aria-selected"))).toEqual(["false", "true", "false"]);
+    expect(options().map((o) => o.getAttribute("aria-disabled"))).toEqual(["false", "false", "true"]);
     expect(options()[1].hasAttribute("data-selected")).toBe(true);
     expect(options().map((o) => !!o.querySelector(".ds-select__check"))).toEqual([false, true, false]);
     // Opening focuses and highlights the selected option.
     expect(document.activeElement).toBe(options()[1]);
     expect(options()[1].hasAttribute("data-highlighted")).toBe(true);
+    // The anchor width variable is set on the content (jsdom lays nothing out).
+    expect(document.querySelector<HTMLElement>(".ds-select__content")!.style.getPropertyValue("--ds-floating-anchor-width")).toBe("0px");
   });
-  it("shows the placeholder attribute when nothing is selected", () => {
-    const { container } = mount(() => <Select options={opts} />);
-    expect(container.querySelector(".ds-select__value")!.hasAttribute("data-placeholder-shown")).toBe(true);
+  it("pointer: hover highlights enabled options, a click picks (not a disabled option), picking the selected one clears it; the trigger and a press outside close", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <><Select options={opts} onChange={fn} /><p>outside</p></>);
+    const t = trigger(container);
+    await user.click(t); await settle();
+    expect(t.getAttribute("aria-expanded")).toBe("true");
+    await user.hover(options()[1]); await settle();
+    expect(options()[1].hasAttribute("data-highlighted")).toBe(true);
+    expect(document.activeElement).toBe(options()[1]);
+    await user.hover(options()[2]); await settle();
+    expect(options()[2].hasAttribute("data-highlighted")).toBe(false);
+    expect(options()[1].hasAttribute("data-highlighted")).toBe(true);
+    await user.click(options()[2]); await settle();
+    expect(fn).not.toHaveBeenCalled();
+    expect(listbox()).toBeTruthy();
+    await user.click(options()[1]); await settle();
+    expect(fn).toHaveBeenCalledWith("b");
+    expect(valueOf(container).textContent).toBe("Beta");
+    expect(t.getAttribute("aria-expanded")).toBe("false");
+    await user.click(t); await settle();
+    await user.click(options()[1]); await settle();
+    expect(fn).toHaveBeenLastCalledWith(null);
+    expect(valueOf(container).hasAttribute("data-placeholder-shown")).toBe(true);
+    await user.click(t); await settle();
+    await user.click(t); await settle();
+    expect(listbox()).toBeNull();
+    await user.click(t); await settle();
+    await user.click(container.querySelector("p")!); await settle();
+    expect(listbox()).toBeNull();
+    expect(t.getAttribute("aria-expanded")).toBe("false");
+  });
+  it("keyboard: Enter, Space and Up/Down open, Enter or Space picks, Escape and Tab close without picking; on the closed trigger letters and Left/Right change the value", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <><Select options={opts} onChange={fn} /><button>next</button></>);
+    const t = trigger(container);
+    const closedOnTrigger = () => {
+      expect(listbox()).toBeNull();
+      expect(t.getAttribute("aria-expanded")).toBe("false");
+      expect(document.activeElement).toBe(t);
+    };
+    t.focus();
+    await user.keyboard("{Enter}"); await settle();
+    expect(t.getAttribute("aria-expanded")).toBe("true");
+    expect(document.activeElement).toBe(options()[0]);
+    await user.keyboard("{Escape}"); await settle();
+    closedOnTrigger();
+    await user.click(t); await settle();
+    await user.keyboard("{ArrowDown}{Escape}"); await settle();
+    closedOnTrigger();
+    // Tab leaves focus on the trigger, not on the next button.
+    await user.click(t); await settle();
+    await user.keyboard("{ArrowDown}"); await settle();
+    await user.tab(); await settle();
+    closedOnTrigger();
+    expect(fn).not.toHaveBeenCalled();
+    // Space opens on the first option when nothing is selected, and picks.
+    await user.keyboard(" "); await settle();
+    expect(t.getAttribute("aria-expanded")).toBe("true");
+    expect(document.activeElement).toBe(options()[0]);
+    await user.keyboard("{ArrowDown} "); await settle();
+    expect(fn).toHaveBeenLastCalledWith("b");
+    closedOnTrigger();
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(t.getAttribute("aria-expanded")).toBe("true");
+    await user.keyboard("{ArrowUp}{Enter}"); await settle();
+    expect(fn).toHaveBeenLastCalledWith("a");
+    closedOnTrigger();
+    // Closed trigger: letters and Left/Right change the value without opening.
+    fn.mockClear();
+    await user.keyboard("b"); await settle();
+    expect(fn).toHaveBeenLastCalledWith("b");
+    expect(t.getAttribute("aria-expanded")).toBe("false");
+    await user.keyboard("{ArrowLeft}"); await settle();
+    expect(fn).toHaveBeenLastCalledWith("a");
+    await user.keyboard("{ArrowRight}{ArrowRight}"); await settle();
+    expect(fn).toHaveBeenLastCalledWith("b"); // Gamma is disabled
+    expect(fn).toHaveBeenCalledTimes(3);
+    expect(valueOf(container).textContent).toBe("Beta");
   });
   it("keyboard: arrows skip disabled options and stop at the ends, Home/End, ArrowUp opens on the last", async () => {
     const opts2 = [{ value: "x", label: "X", disabled: true }, ...opts, { value: "d", label: "Delta" }];
@@ -163,105 +180,41 @@ describe("Select", () => {
     expect(hl()).toBe(4);
     expect(document.activeElement).toBe(options()[4]);
   });
-  it("keyboard: Space opens and selects; focus goes back to the trigger", async () => {
-    const fn = vi.fn();
-    const { container, user, settle } = mount(() => <Select options={opts} onChange={fn} />);
-    trigger(container).focus();
-    await user.keyboard(" "); await settle();
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("true");
-    expect(document.activeElement).toBe(options()[0]);
-    await user.keyboard("{ArrowDown} "); await settle();
-    expect(fn).toHaveBeenLastCalledWith("b");
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
-    expect(document.activeElement).toBe(trigger(container));
-  });
-  it("Escape closes without selecting and returns focus to the trigger", async () => {
-    const fn = vi.fn();
-    const { container, user, settle } = mount(() => <Select options={opts} onChange={fn} />);
-    await user.click(trigger(container)); await settle();
-    await user.keyboard("{ArrowDown}{Escape}"); await settle();
-    expect(document.querySelector("[role=listbox]")).toBeNull();
-    expect(document.activeElement).toBe(trigger(container));
-    expect(fn).not.toHaveBeenCalled();
-  });
-  it("Tab closes without selecting and leaves focus on the trigger", async () => {
-    const fn = vi.fn();
-    const { container, user, settle } = mount(() => <><Select options={opts} onChange={fn} /><button>next</button></>);
-    await user.click(trigger(container)); await settle();
-    await user.keyboard("{ArrowDown}"); await settle();
-    await user.tab(); await settle();
-    expect(document.querySelector("[role=listbox]")).toBeNull();
-    expect(document.activeElement).toBe(trigger(container));
-    expect(fn).not.toHaveBeenCalled();
-  });
-  it("a press outside closes", async () => {
-    const { container, user, settle } = mount(() => <><Select options={opts} /><p>outside</p></>);
-    await user.click(trigger(container)); await settle();
-    await user.click(container.querySelector("p")!); await settle();
-    expect(document.querySelector("[role=listbox]")).toBeNull();
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
-  });
-  it("clicking the trigger again closes", async () => {
-    const { container, user, settle } = mount(() => <Select options={opts} />);
-    await user.click(trigger(container)); await settle();
-    await user.click(trigger(container)); await settle();
-    expect(document.querySelector("[role=listbox]")).toBeNull();
-  });
-  it("hovering highlights an enabled option", async () => {
-    const { container, user, settle } = mount(() => <Select options={opts} />);
-    await user.click(trigger(container)); await settle();
-    await user.hover(options()[1]); await settle();
-    expect(options()[1].hasAttribute("data-highlighted")).toBe(true);
-    expect(document.activeElement).toBe(options()[1]);
-    await user.hover(options()[2]); await settle();
-    expect(options()[2].hasAttribute("data-highlighted")).toBe(false);
-    expect(options()[1].hasAttribute("data-highlighted")).toBe(true);
-  });
-  it("picking the selected option again clears the value", async () => {
-    const fn = vi.fn();
-    const { container, user, settle } = mount(() => <Select options={opts} defaultValue="a" onChange={fn} />);
-    await user.click(trigger(container)); await settle();
-    await user.click(options()[0]); await settle();
-    expect(fn).toHaveBeenCalledWith(null);
-    expect(container.querySelector(".ds-select__value")!.hasAttribute("data-placeholder-shown")).toBe(true);
-  });
   const fruits = [{ value: "ap", label: "Apple" }, { value: "ba", label: "Banana" }, { value: "bl", label: "Blueberry" }, { value: "bo", label: "Boysenberry", disabled: true }, { value: "ch", label: "Cherry" }];
-  it("typeahead in the open list: a repeated letter cycles through matches, skipping disabled ones", async () => {
-    const { container, user, settle } = mount(() => <Select options={fruits} />);
+  it("typeahead in the open list: a repeated letter cycles through matches, skipping disabled ones; several letters match a prefix, ignoring case, and Enter picks", async () => {
     const hl = () => options().findIndex((o) => o.hasAttribute("data-highlighted"));
-    await user.click(trigger(container)); await settle();
-    await user.keyboard("b"); await settle();
+    const a = mount(() => <Select options={fruits} />);
+    await a.user.click(trigger(a.container)); await a.settle();
+    await a.user.keyboard("b"); await a.settle();
     expect(hl()).toBe(1);
-    await user.keyboard("b"); await settle();
+    await a.user.keyboard("b"); await a.settle();
     expect(hl()).toBe(2);
-    await user.keyboard("b"); await settle();
+    await a.user.keyboard("b"); await a.settle();
     expect(hl()).toBe(1); // wraps, Boysenberry is disabled
     expect(document.activeElement).toBe(options()[1]);
-  });
-  it("typeahead in the open list: several letters match a prefix, ignoring case; Enter picks", async () => {
+    await a.user.keyboard("{Escape}"); await a.settle();
+    // A second Select: the first one's search is kept for 500ms.
     const fn = vi.fn();
-    const { container, user, settle } = mount(() => <Select options={fruits} onChange={fn} />);
-    await user.click(trigger(container)); await settle();
-    await user.keyboard("bL"); await settle();
+    const b = mount(() => <Select options={fruits} onChange={fn} />);
+    await b.user.click(trigger(b.container)); await b.settle();
+    await b.user.keyboard("bL"); await b.settle();
     expect(options()[2].hasAttribute("data-highlighted")).toBe(true);
-    await user.keyboard("{Enter}"); await settle();
+    await b.user.keyboard("{Enter}"); await b.settle();
     expect(fn).toHaveBeenCalledWith("bl");
   });
-  it("closed trigger: letters and Left/Right change the value without opening", async () => {
+  it("is controlled by value", async () => {
+    const [v, setV] = createSignal("a");
     const fn = vi.fn();
-    const { container, user, settle } = mount(() => <Select options={opts} onChange={fn} />);
-    trigger(container).focus();
-    await user.keyboard("b"); await settle();
-    expect(fn).toHaveBeenLastCalledWith("b");
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
-    await user.keyboard("{ArrowLeft}"); await settle();
-    expect(fn).toHaveBeenLastCalledWith("a");
-    await user.keyboard("{ArrowRight}{ArrowRight}"); await settle();
-    expect(fn).toHaveBeenLastCalledWith("b"); // Gamma is disabled
-    expect(fn).toHaveBeenCalledTimes(3);
-    expect(container.querySelector(".ds-select__value")!.textContent).toBe("Beta");
+    const { container, user, settle } = mount(() => <Select options={opts} value={v()} onChange={fn} />);
+    expect(valueOf(container).textContent).toBe("Alpha");
+    setV("b"); await settle();
+    expect(valueOf(container).textContent).toBe("Beta");
+    await user.click(trigger(container)); await settle();
+    await user.click(options()[0]); await settle();
+    expect(fn).toHaveBeenCalledWith("a");
+    expect(valueOf(container).textContent).toBe("Beta"); // until the owner updates value
   });
-  it("submits the value with its form, tells form listeners about changes and follows form reset", async () => {
+  it("submits the value with its form, tells form listeners about changes, follows form reset and autofill", async () => {
     const fn = vi.fn();
     const onFormChange = vi.fn();
     const { container, user, settle } = mount(() => (
@@ -276,38 +229,27 @@ describe("Select", () => {
     form.reset();
     await new Promise((r) => setTimeout(r, 0)); await settle();
     expect(fn).toHaveBeenLastCalledWith("a");
-    expect(container.querySelector(".ds-select__value")!.textContent).toBe("Alpha");
+    expect(valueOf(container).textContent).toBe("Alpha");
     expect(new FormData(form).get("letter")).toBe("a");
-  });
-  it("submits nothing when nothing is selected or when disabled", () => {
-    const a = mount(() => <form><Select options={opts} name="letter" /></form>);
-    expect(new FormData(a.container.querySelector("form")!).get("letter")).toBe("");
-    const b = mount(() => <form><Select options={opts} name="letter" defaultValue="a" disabled /></form>);
-    expect(new FormData(b.container.querySelector("form")!).has("letter")).toBe(false);
-  });
-  it("autofill of the hidden select updates the value", async () => {
-    const fn = vi.fn();
-    const { container, settle } = mount(() => <Select options={opts} name="letter" onChange={fn} />);
+    // Autofill sets the hidden select.
     const s = container.querySelector<HTMLSelectElement>("select")!;
     s.value = "b";
     s.dispatchEvent(new Event("change", { bubbles: true })); await settle();
-    expect(fn).toHaveBeenCalledWith("b");
-    expect(container.querySelector(".ds-select__value")!.textContent).toBe("Beta");
+    expect(fn).toHaveBeenLastCalledWith("b");
+    expect(valueOf(container).textContent).toBe("Beta");
   });
-  it("clicking the label focuses the trigger", async () => {
-    const { container, user } = mount(() => <Select options={opts} label="Letter" />);
-    await user.click(container.querySelector(".ds-select__label")!);
-    expect(document.activeElement).toBe(trigger(container));
-  });
-  it("sets the anchor width variable on the content", async () => {
-    const { container, user, settle } = mount(() => <Select options={opts} />);
-    await user.click(trigger(container)); await settle(); await settle();
-    expect(document.querySelector<HTMLElement>(".ds-select__content")!.style.getPropertyValue("--ds-floating-anchor-width")).toBe("0px");
-  });
-  it("does not open without options", async () => {
-    const { container, user, settle } = mount(() => <Select options={[]} />);
-    await user.click(trigger(container)); await settle();
-    expect(document.querySelector("[role=listbox]")).toBeNull();
+  it("does not open when disabled (and is left out of its form) or without options", async () => {
+    const a = mount(() => <form><Select options={opts} name="letter" defaultValue="a" disabled /></form>);
+    const t = trigger(a.container);
+    expect(t.hasAttribute("disabled")).toBe(true);
+    expect(t.hasAttribute("data-disabled")).toBe(true);
+    expect(a.container.querySelector(".ds-select")!.hasAttribute("data-disabled")).toBe(true);
+    await a.user.click(t); await a.settle();
+    expect(listbox()).toBeNull();
+    expect(new FormData(a.container.querySelector("form")!).has("letter")).toBe(false);
+    const b = mount(() => <Select options={[]} />);
+    await b.user.click(trigger(b.container)); await b.settle();
+    expect(listbox()).toBeNull();
   });
   it("inside a modal: Escape and an outside press close the select only", async () => {
     const { user, settle } = mount(() => <Modal defaultOpen title="Pick"><Select options={opts} /></Modal>);

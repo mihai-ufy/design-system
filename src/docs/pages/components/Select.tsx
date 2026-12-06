@@ -12,16 +12,16 @@ const fruits = [
 ];
 
 const props: PropRow[] = [
-  ["options", "SelectOption[]", "required", "Items as { value, label, disabled? }."],
-  ["label", "JSX.Element", "-", "Visible label above the trigger."],
+  ["options", "SelectOption[]", "required", "Items as { value, label, disabled? }; disabled ones can't be picked."],
+  ["label", "JSX.Element", "-", "Visible label above the trigger; also names the trigger and the list."],
   ["description", "JSX.Element", "-", "Helper text below the trigger."],
-  ["error", "JSX.Element", "-", "Error message; also marks the field invalid."],
+  ["error", "JSX.Element", "-", "Error message below the trigger; also gives the field its invalid style."],
   ["placeholder", "string", "\"Select...\"", "Shown when nothing is selected."],
   ["value / defaultValue", "string", "-", "Controlled / initial selected value."],
   ["size", "\"sm\" | \"md\" | \"lg\"", "\"md\"", "Trigger size."],
-  ["disabled", "boolean", "false", "Prevents interaction."],
+  ["disabled", "boolean", "false", "Prevents interaction; the value is not submitted with the form."],
   ["name", "string", "-", "Form field name (hidden native select)."],
-  ["onChange", "(value: string | null) => void", "-", "Called when the selection changes."],
+  ["onChange", "(value: string | null) => void", "-", "Called with the picked value, or null when the selected option is picked again; also on autofill and form reset."],
   ["class", "string", "-", "Class for the root element."],
 ];
 
@@ -68,7 +68,7 @@ ${data}
         </Example>
       </Section>
 
-      <Section title="Controlled" description={<>Read the selection through <code>onChange</code>.</>}>
+      <Section title="Reading the value" description={<><code>onChange</code> gets the picked value, or <code>null</code> when the selected option is picked again, which clears it.</>}>
         <Example class="sel__row" code={`const [value, setValue] = createSignal<string | null>(null);
 
 <Select label="Fruit" options={fruits} onChange={setValue} />
@@ -88,17 +88,18 @@ ${data}
           dont={[
             "Use for 2 to 4 options that fit as radios or tabs.",
             "Hide critical actions inside a select.",
-            "Use long labels that truncate.",
+            "Use long option labels.",
           ]}
         />
       </Section>
 
       <Section title="Accessibility">
         <ul>
-          <li>Trigger exposes a listbox popup; the label is associated automatically.</li>
-          <li>Arrow keys move, Enter or Space selects, Escape closes, letters jump to a match.</li>
+          <li>Trigger exposes a listbox popup; the label names both, and the trigger also reads the current value.</li>
+          <li>On the closed trigger, Up/Down, Enter or Space open the list; Left/Right and letters change the value without opening it.</li>
+          <li>In the list, arrows, Home/End and PageUp/PageDown move, letters jump to a match, Enter or Space selects; Escape or Tab closes it and focus returns to the trigger.</li>
           <li>Error and description text are linked via <code>aria-describedby</code>.</li>
-          <li>Focus is shown with a visible ring; disabled items are skipped.</li>
+          <li>The trigger shows a focus ring and the focused option is highlighted; disabled options are skipped.</li>
         </ul>
       </Section>
 

@@ -1,100 +1,65 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { mount, settle, useStyles } from "./helpers";
 import { CodeBlock } from "../src/components/CodeBlock";
 
-let write: ReturnType<typeof vi.fn>;
-function stub() {
-  write = vi.fn().mockResolvedValue(undefined);
-  Object.defineProperty(navigator, "clipboard", { value: { writeText: write }, configurable: true });
-}
 const lines = (c: HTMLElement) => [...c.querySelectorAll(".ds-codeblock__line")] as HTMLElement[];
 
 describe("CodeBlock", () => {
-  it("renders one span per line", () => {
-    const { container } = mount(() => <CodeBlock code={"a\nb\nc"} />);
-    expect(lines(container).map((l) => l.textContent!.replace("\n", ""))).toEqual(["a", "b", "c"]);
+  it.each([
+    ["a\nb\nc", ["a", "b", "c"]],
+    ["a\nb", ["a", "b"]],
+    ["a\nb\n", ["a", "b"]],
+    ["a\n", ["a"]],
+    ["a\n\n", ["a", ""]],
+  ])("%j renders one span per line, each ending in a newline (one trailing newline dropped), numbered only with lineNumbers", (code, expected) => {
+    const plain = mount(() => <CodeBlock code={code} />).container;
+    expect(lines(plain).map((l) => l.textContent)).toEqual(expected.map((l) => `${l}\n`));
+    expect(plain.querySelector("code")!.textContent).toBe(expected.map((l) => `${l}\n`).join(""));
+    expect(lines(plain).every((l) => !l.hasAttribute("data-line"))).toBe(true);
+    const numbered = mount(() => <CodeBlock code={code} lineNumbers />).container;
+    expect(lines(numbered).map((l) => l.getAttribute("data-line"))).toEqual(expected.map((_, i) => String(i + 1)));
   });
-  it("drops a single trailing newline only", () => {
-    const a = mount(() => <CodeBlock code={"a\nb\n"} />);
-    expect(lines(a.container).length).toBe(2);
-    const b = mount(() => <CodeBlock code={"a\n\n"} />);
-    expect(lines(b.container).length).toBe(2);
+  it("header label, an ltr focusable code area capped by maxHeight, class and attributes: with every prop, language only, and none", () => {
+    useStyles("src/components/CodeBlock.css");
+    const pre = (c: HTMLElement) => c.querySelector(".ds-codeblock__pre") as HTMLElement;
+    const title = (c: HTMLElement) => c.querySelector(".ds-codeblock__title")!.textContent;
+    const full = mount(() => <CodeBlock code="x" filename="a.ts" language="ts" lineNumbers maxHeight={240} class="k" id="z" />).container;
+    const el = full.firstElementChild!;
+    expect(el.className).toContain("ds-codeblock");
+    expect(el.className).toContain("k");
+    expect(el.id).toBe("z");
+    expect([...el.attributes].map((a) => a.name).sort()).toEqual(["class", "id"]);
+    expect(title(full)).toBe("a.ts");
+    expect(pre(full).getAttribute("dir")).toBe("ltr");
+    expect(pre(full).getAttribute("tabindex")).toBe("0");
+    expect(full.querySelector(".ds-codeblock__header")!.hasAttribute("dir")).toBe(false);
+    expect(pre(full).style.maxHeight).toBe("240px");
+    const lang = mount(() => <CodeBlock code="x" language="tsx" maxHeight="50vh" />).container;
+    expect(title(lang)).toBe("tsx");
+    expect(pre(lang).style.maxHeight).toBe("50vh");
+    const none = mount(() => <CodeBlock code="x" />).container;
+    expect(title(none)).toBe("");
+    expect(none.firstElementChild!.className.trim()).toBe("ds-codeblock");
+    expect(pre(none).style.maxHeight).toBe("");
+    expect(pre(none).hasAttribute("maxheight")).toBe(false);
+    expect(getComputedStyle(pre(none)).overflowY).toBe("auto");
   });
-  it("header prefers filename, then language, else empty", () => {
-    const t = (c: HTMLElement) => c.querySelector(".ds-codeblock__title")!.textContent;
-    expect(t(mount(() => <CodeBlock code="x" filename="a.ts" language="ts" />).container)).toBe("a.ts");
-    expect(t(mount(() => <CodeBlock code="x" language="tsx" />).container)).toBe("tsx");
-    expect(t(mount(() => <CodeBlock code="x" />).container)).toBe("");
-  });
-  it("line numbers via data-line only when enabled", () => {
-    const a = mount(() => <CodeBlock code={"a\nb"} lineNumbers />);
-    expect(lines(a.container).map((l) => l.getAttribute("data-line"))).toEqual(["1", "2"]);
-    const b = mount(() => <CodeBlock code={"a\nb"} />);
-    expect(lines(b.container).every((l) => !l.hasAttribute("data-line"))).toBe(true);
-  });
-  it("code is always left to right; the header follows the page direction", () => {
-    const { container } = mount(() => <CodeBlock code="x" filename="a.ts" />);
-    expect(container.querySelector("pre")!.getAttribute("dir")).toBe("ltr");
-    expect(container.querySelector(".ds-codeblock__header")!.hasAttribute("dir")).toBe(false);
-  });
-  it("pre is focusable for keyboard scrolling", () => {
-    const { container } = mount(() => <CodeBlock code="x" />);
-    expect(container.querySelector("pre")!.getAttribute("tabindex")).toBe("0");
-  });
-  it("copy button copies full code and toggles label", async () => {
-    const { container, user } = mount(() => <CodeBlock code={"a\nb"} />); stub();
+  // The flags reverting after 1.5 s is createCopy's (tests/createCopy.test.tsx).
+  it("the labelled non-submit button copies the full code, trailing newline included, and says Copied or Copy failed", async () => {
+    const { container, user } = mount(() => <CodeBlock code={"a\nb\n"} />);
+    const write = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: write }, configurable: true });
     const b = container.querySelector("button")!;
     expect(b.type).toBe("button");
     expect(b.getAttribute("aria-label")).toBe("Copy code");
     expect(b.textContent).toBe("Copy");
     await user.click(b); await settle();
-    expect(write).toHaveBeenCalledWith("a\nb");
+    expect(write).toHaveBeenCalledWith("a\nb\n");
     expect(b.textContent).toBe("Copied");
     expect(b.getAttribute("aria-label")).toBe("Copied");
-  });
-  it("says Copy failed when the clipboard refuses the write, then reverts", async () => {
-    const { container } = mount(() => <CodeBlock code="x" />);
     Object.defineProperty(navigator, "clipboard", { value: { writeText: () => Promise.reject(new DOMException("denied", "NotAllowedError")) }, configurable: true });
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-    try {
-      const b = container.querySelector("button")!;
-      b.click(); await settle();
-      expect(b.textContent).toBe("Copy failed");
-      expect(b.getAttribute("aria-label")).toBe("Copy failed");
-      await vi.advanceTimersByTimeAsync(1600); await settle();
-      expect(b.textContent).toBe("Copy");
-      expect(b.getAttribute("aria-label")).toBe("Copy code");
-    } finally { vi.useRealTimers(); }
-  });
-  it("merges class and forwards attributes", () => {
-    const { container } = mount(() => <CodeBlock code="x" class="k" id="z" />);
-    const el = container.firstElementChild!;
-    expect(el.className).toContain("ds-codeblock");
-    expect(el.className).toContain("k");
-    expect(el.id).toBe("z");
-    expect(el.hasAttribute("code")).toBe(false);
-  });
-  it("does not leak own props as attributes; class has no stray text", () => {
-    const { container } = mount(() => <CodeBlock code="x" language="a" filename="b" lineNumbers class="k" />);
-    expect([...container.firstElementChild!.attributes].map((a) => a.name)).toEqual(["class"]);
-    expect(mount(() => <CodeBlock code="x" />).container.firstElementChild!.className.trim()).toBe("ds-codeblock");
-  });
-  it("lines keep newline text so copy/select preserves breaks", () => {
-    const { container } = mount(() => <CodeBlock code={"a\nb"} />);
-    expect(container.querySelector("code")!.textContent).toBe("a\nb\n");
-  });
-  it("single trailing newline is stripped (no extra blank line)", () => {
-    const { container } = mount(() => <CodeBlock code={"a\n"} />);
-    expect(container.querySelector("code")!.textContent).toBe("a\n");
-  });
-  it("maxHeight caps the code area (px number or CSS length), which scrolls", () => {
-    useStyles("src/components/CodeBlock.css");
-    const pre = (c: HTMLElement) => c.querySelector(".ds-codeblock__pre") as HTMLElement;
-    expect(pre(mount(() => <CodeBlock code="x" maxHeight={240} />).container).style.maxHeight).toBe("240px");
-    expect(pre(mount(() => <CodeBlock code="x" maxHeight="50vh" />).container).style.maxHeight).toBe("50vh");
-    const none = pre(mount(() => <CodeBlock code="x" />).container);
-    expect(none.style.maxHeight).toBe("");
-    expect(none.hasAttribute("maxheight")).toBe(false);
-    expect(getComputedStyle(none).overflowY).toBe("auto");
+    b.click(); await settle();
+    expect(b.textContent).toBe("Copy failed");
+    expect(b.getAttribute("aria-label")).toBe("Copy failed");
   });
 });
