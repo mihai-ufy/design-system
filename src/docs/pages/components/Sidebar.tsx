@@ -9,8 +9,8 @@ import { KeyboardInput } from "../../../components/KeyboardInput";
 import "./Sidebar.css";
 
 const props: PropRow[] = [
-  ["SidebarProvider open / defaultOpen", "boolean", "true", "Controlled / initial open state."],
-  ["SidebarProvider onOpenChange", "(open: boolean) => void", "-", "Called when the sidebar is toggled."],
+  ["SidebarProvider open / defaultOpen", "boolean", "true", "Controlled / initial open state. A provider 640px wide or narrower closes the sidebar, and opens it again when it widens."],
+  ["SidebarProvider onOpenChange", "(open: boolean) => void", "-", "Called with the new state whenever the sidebar opens or closes, including when the provider crosses 640px."],
   ["SidebarProvider shortcut", "boolean", "true", "Ctrl/Cmd+B toggles the sidebar. Set false to disable."],
   ["Sidebar side", '"left" | "right"', '"left"', "Which edge the sidebar sits on."],
   ["Sidebar collapsible", '"offcanvas" | "icon" | "none"', '"offcanvas"', "Collapse to nothing, to an icon rail, or never."],
@@ -18,6 +18,8 @@ const props: PropRow[] = [
   ["SidebarMenuButton isActive", "boolean", "false", "Marks the current page: aria-current=\"page\" and active style."],
   ["SidebarMenuButton icon", "JSX.Element", "-", "Leading icon, kept visible in icon mode."],
   ["SidebarMenuButton href", "string", "-", "Renders an anchor instead of a button."],
+  ["SidebarTrigger children / aria-label", "JSX.Element / string", 'panel-left icon / "Toggle sidebar"', "Content and accessible name of the toggle button. An onClick that calls preventDefault() stops the toggle."],
+  ["class / style (every part)", "string / JSX.CSSProperties | string", "-", "class is added to the part's own classes; style and other HTML attributes pass through to its root element."],
   ["useSidebar()", "{ open, setOpen, toggle }", "-", "Read or change state from any descendant of the provider."],
 ];
 
@@ -56,8 +58,9 @@ function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right"; 
 const demoCode = (attrs: string, provider = "") => `const [active, setActive] = createSignal("Dashboard");
 
 <SidebarProvider${provider}>
-  <Sidebar${attrs} aria-label="Main">
+  <Sidebar${attrs} aria-label="Example sidebar">
     <SidebarHeader>Acme</SidebarHeader>
+    <SidebarSeparator />
     <SidebarContent>
       <SidebarGroup>
         <SidebarGroupLabel>Platform</SidebarGroupLabel>
@@ -131,9 +134,10 @@ export default function SidebarPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Renders a <code>nav</code> landmark with an accessible name.</li>
+          <li>Sidebar renders a <code>nav</code> landmark with an accessible name, SidebarInset a <code>main</code> landmark (so use one per page).</li>
           <li>The active item has <code>aria-current="page"</code>; the trigger has <code>aria-expanded</code>.</li>
-          <li>A collapsed off-canvas sidebar is <code>inert</code>, so it leaves the tab order.</li>
+          <li>A collapsed off-canvas sidebar is <code>inert</code>, so it leaves the tab order. Closing it with a trigger, Ctrl/Cmd+B or Escape while it has focus moves focus to a SidebarTrigger outside it.</li>
+          <li>In a provider 640px wide or narrower the open sidebar floats over the content behind a scrim; Escape or a press on the scrim closes it.</li>
           <li>Ctrl/Cmd+B toggles from anywhere; focus rings use the shared focus token.</li>
         </ul>
       </Section>

@@ -24,6 +24,7 @@ export function useSidebar(): SidebarContextValue {
 export interface SidebarProviderProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Controlled open state. */
   open?: boolean;
+  /** Initial state when uncontrolled. Default true (a provider 640px wide or narrower closes it). */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
   /** Ctrl/Cmd+B toggles the sidebar. Set false to disable. */
@@ -46,7 +47,8 @@ export function SidebarProvider(props: SidebarProviderProps) {
     if (panel && root?.contains(panel)) [...root.querySelectorAll<HTMLElement>(".ds-sidebar__trigger")].find((t) => !panel.contains(t))?.focus();
   };
   const toggle = () => set(!open());
-  // Below this provider width the sidebar becomes an overlay (see Sidebar.css): start it closed, add a scrim.
+  // At or below NARROW_PX the sidebar becomes an overlay (see Sidebar.css) with a scrim while open: crossing it closes
+  // the sidebar on the way down and opens it on the way up.
   const [narrow, setNarrow] = createSignal(false);
   const measure = (el: HTMLElement) => {
     const w = el.getBoundingClientRect().width;
@@ -84,7 +86,7 @@ export function SidebarProvider(props: SidebarProviderProps) {
 
 export interface SidebarProps extends JSX.HTMLAttributes<HTMLElement> {
   side?: "left" | "right";
-  /** "offcanvas" slides away, "icon" shrinks to icons, "none" is always expanded. */
+  /** "offcanvas" slides away, "icon" shrinks to icons, "none" is always expanded. Default "offcanvas". */
   collapsible?: "offcanvas" | "icon" | "none";
 }
 

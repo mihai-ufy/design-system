@@ -5,10 +5,10 @@ import { ContextCard } from "../../../components/ContextCard";
 const props: PropRow[] = [
   ["children", "JSX.Element", "required", "Trigger content."],
   ["content", "JSX.Element", "required", "Card content."],
-  ["href", "string", "-", "Link target of the trigger."],
+  ["href", "string", "-", "Link target of the trigger. Without it the trigger takes no keyboard focus, so only hover opens the card."],
   ["placement", "'bottom-start' | 'bottom' | 'bottom-end' | 'top-start' | 'top' | 'top-end' | 'right' | 'left' | 'start' | 'end'", "'bottom-start'", "Preferred side; start and end follow the text direction."],
-  ["openDelay", "number", "300", "Milliseconds before opening."],
-  ["closeDelay", "number", "200", "Milliseconds before closing."],
+  ["openDelay", "number", "300", "Milliseconds before opening, on hover or focus."],
+  ["closeDelay", "number", "200", "Milliseconds before closing once the pointer and focus have left the trigger and card."],
 ];
 
 export default function ContextCardPage() {
@@ -38,10 +38,10 @@ export default function ContextCardPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Opens on keyboard focus as well as hover, and closes on Escape.</li>
+          <li>Opens on keyboard focus (the trigger needs an <code>href</code> to take it) as well as hover, and closes on Escape or a press outside.</li>
           <li>While it is open, Tab from the trigger moves to the links in the card, then on to the rest of the page.</li>
-          <li>Content is supplementary: the trigger link must work on its own.</li>
-          <li>Not available on touch; the link navigates instead.</li>
+          <li>Content is supplementary and not announced with the trigger (unlike a Tooltip, it sets no <code>aria-describedby</code>): the trigger link must work on its own.</li>
+          <li>Touch has no hover: a tap follows the link. Browsers that focus a link on tap (Chrome) also open the card from that focus, after <code>openDelay</code>, if the page stays.</li>
         </ul>
       </Section>
 

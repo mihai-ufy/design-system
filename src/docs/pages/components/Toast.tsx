@@ -1,5 +1,5 @@
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { Button } from "../../../components/Button";
 import { Toaster, toast } from "../../../components/Toast";
 
@@ -9,7 +9,11 @@ const props: PropRow[] = [
   ["type", '"default" | "success" | "error" | "info" | "warning"', '"default"', "Sets the accent color."],
   ["action", "string", "-", "Label of an optional action button."],
   ["onAction", "() => void", "-", "Called when the action is clicked; the toast then dismisses."],
-  ["duration", "number", "5000", "Milliseconds before auto-dismiss."],
+  ["duration", "number", "5000", <>Milliseconds before auto-dismiss; <code>Infinity</code> keeps the toast until it is dismissed.</>],
+];
+
+const toasterProps: PropRow[] = [
+  ["class", "string", "-", "Extra class on the fixed region."],
 ];
 
 export default function ToastPage() {
@@ -66,14 +70,19 @@ toast.dismiss(id);`} />
       <Section title="Accessibility">
         <ul>
           <li>The region is a labelled landmark; screen readers announce toasts as they appear.</li>
-          <li>Hovering or focusing a toast pauses its timer. Press <code>Alt+T</code> to jump to the toasts.</li>
-          <li>Toasts can be dismissed with the close button, <code>Escape</code> or a swipe.</li>
+          <li>While the pointer is over the toasts, focus is in them or the window is in the background, every timer pauses, then resumes with the time it had left. Press <code>Alt+T</code> to jump to the toasts.</li>
+          <li>Toasts can be dismissed with the close button, <code>Escape</code> while focus is in one, or a swipe in the reading direction.</li>
           <li>Motion is reduced when the user prefers reduced motion.</li>
         </ul>
       </Section>
 
-      <Section title="API reference" description={<>Options passed to <code>toast.show</code>, <code>toast.success</code>, <code>toast.error</code>, <code>toast.warning</code> and <code>toast.info</code>.</>}>
-        <PropsTable rows={props} />
+      <Section title="API reference">
+        <SubSection title="toast" description={<>Options passed to <code>toast.show</code>, <code>toast.success</code>, <code>toast.error</code>, <code>toast.warning</code> and <code>toast.info</code> (a string is the title); each returns an id for <code>toast.dismiss(id)</code>, and <code>toast.clear()</code> removes every toast. Five show at once; the rest wait in order.</>}>
+          <PropsTable rows={props} />
+        </SubSection>
+        <SubSection title="Toaster">
+          <PropsTable rows={toasterProps} />
+        </SubSection>
       </Section>
     </PageShell>
   );

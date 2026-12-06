@@ -9,7 +9,7 @@ const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Plan heading."],
   ["description", "JSX.Element", "-", "Short summary under the title."],
   ["steps", "PlanStep[]", "-", "Ordered steps: { id, title, detail?, status } where status is pending, active, done, error or skipped."],
-  ["onStepToggle", "(id, done) => void", "-", "Makes steps checkable (done / pending). Omit for a read-only plan."],
+  ["onStepToggle", "(id, done) => void", "-", "Makes every step but the active one checkable (done / pending). Omit for a read-only plan."],
   ["actions", "JSX.Element", "-", "Footer content such as Approve and Reject buttons."],
   ["open / defaultOpen", "boolean", "true", "Controlled or initial expanded state."],
   ["onOpenChange", "(open) => void", "-", "Called when the plan is expanded or collapsed."],
@@ -45,7 +45,7 @@ export default function PlanPage() {
   onStepToggle={toggle}
   actions={<>
     <Button size="sm" variant="ghost" onClick={reset}>Reset</Button>
-    <Button size="sm" onClick={approve}>Approve plan</Button>
+    <Button size="sm" aria-disabled={approved() ? "true" : undefined} onClick={approve}>{approved() ? "Approved" : "Approve plan"}</Button>
   </>}
 />`}>
         <div class="plp__stage">

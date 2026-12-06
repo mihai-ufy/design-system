@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, afterEach } from "vitest";
 import { mount, settle } from "./helpers";
 import { Snippet } from "../src/components/Snippet";
 
@@ -10,35 +10,41 @@ function stub() {
 afterEach(() => { vi.useRealTimers(); });
 
 describe("Snippet", () => {
-  it("shows text with default $ prompt", () => {
-    const { container } = mount(() => <Snippet text="npm i foo" />);
+  it.each([
+    [undefined, "$"],
+    [">", ">"],
+    ["", ""],
+  ])("prompt %j shows as data-prompt %j before the text, which is always left to right", (prompt, expected) => {
+    const { container } = mount(() => <Snippet text="npm i foo" prompt={prompt} />);
     const code = container.querySelector(".ds-snippet__text")!;
     expect(code.textContent).toBe("npm i foo");
-    expect(code.getAttribute("data-prompt")).toBe("$");
+    expect(code.getAttribute("data-prompt")).toBe(expected);
+    expect(code.getAttribute("dir")).toBe("ltr");
   });
-  it("command text is always left to right", () => {
-    const { container } = mount(() => <Snippet text="npm i foo" />);
-    expect(container.querySelector(".ds-snippet__text")!.getAttribute("dir")).toBe("ltr");
+  it("merges class, forwards attributes and does not leak its own props; class has no stray text; copies without onCopy", async () => {
+    const { container } = mount(() => <Snippet text="t" prompt=">" onCopy={() => {}} class="c" id="i" />);
+    const el = container.firstElementChild!;
+    expect(el.className).toContain("ds-snippet");
+    expect(el.className).toContain("c");
+    expect(el.id).toBe("i");
+    expect([...el.attributes].map((a) => a.name).sort()).toEqual(["class", "id"]);
+    const bare = mount(() => <Snippet text="t" />).container; stub();
+    expect(bare.firstElementChild!.className.trim()).toBe("ds-snippet");
+    bare.querySelector("button")!.click(); await settle();
+    expect(write).toHaveBeenCalledWith("t");
   });
-  it("custom and empty prompt", () => {
-    const a = mount(() => <Snippet text="x" prompt=">" />);
-    expect(a.container.querySelector(".ds-snippet__text")!.getAttribute("data-prompt")).toBe(">");
-    const b = mount(() => <Snippet text="x" prompt="" />);
-    expect(b.container.querySelector(".ds-snippet__text")!.getAttribute("data-prompt")).toBe("");
-  });
-  it("copy button is a labelled non-submit button", () => {
-    const { container } = mount(() => <Snippet text="x" />);
-    const b = container.querySelector("button")!;
-    expect(b.type).toBe("button");
-    expect(b.getAttribute("aria-label")).toBe("Copy to clipboard");
-    expect(b.textContent).toBe("Copy");
-  });
-  it("click copies, calls onCopy, shows Copied then reverts", async () => {
+  // The timer restarting on a second copy is createCopy's ("each copy replaces the last outcome" in createCopy.test.tsx).
+  it("the labelled non-submit button copies on Enter or a click, calls onCopy, shows Copied then reverts", async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     const fn = vi.fn();
     const { container, user } = mount(() => <Snippet text="hello" onCopy={fn} />); stub();
     const b = container.querySelector("button")!;
-    await user.click(b); await settle();
+    expect(b.type).toBe("button");
+    expect(b.getAttribute("aria-label")).toBe("Copy to clipboard");
+    expect(b.textContent).toBe("Copy");
+    await user.tab();
+    expect(document.activeElement).toBe(b);
+    await user.keyboard("{Enter}"); await settle();
     expect(write).toHaveBeenCalledWith("hello");
     expect(fn).toHaveBeenCalledWith("hello");
     expect(b.textContent).toBe("Copied");
@@ -48,43 +54,17 @@ describe("Snippet", () => {
     await vi.advanceTimersByTimeAsync(200); await settle();
     expect(b.textContent).toBe("Copy");
     expect(b.getAttribute("aria-label")).toBe("Copy to clipboard");
-  });
-  it("second click resets the timer", async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-    const { container, user } = mount(() => <Snippet text="hello" />); stub();
-    const b = container.querySelector("button")!;
     await user.click(b); await settle();
-    await vi.advanceTimersByTimeAsync(1000);
-    await user.click(b); await settle();
-    await vi.advanceTimersByTimeAsync(1000); await settle();
+    expect(write.mock.calls).toEqual([["hello"], ["hello"]]);
+    expect(fn.mock.calls).toEqual([["hello"], ["hello"]]);
     expect(b.textContent).toBe("Copied");
-    await vi.advanceTimersByTimeAsync(700); await settle();
-    expect(b.textContent).toBe("Copy");
+    expect(b.getAttribute("aria-label")).toBe("Copied");
   });
-  it("keyboard activation works", async () => {
-    const { container, user } = mount(() => <Snippet text="k" />); stub();
-    await user.tab();
-    expect(document.activeElement).toBe(container.querySelector("button"));
-    await user.keyboard("{Enter}"); await settle();
-    expect(write).toHaveBeenCalledWith("k");
-  });
-  it("merges class and forwards attributes", () => {
-    const { container } = mount(() => <Snippet text="x" class="c" id="i" />);
-    const el = container.firstElementChild!;
-    expect(el.className).toContain("ds-snippet");
-    expect(el.className).toContain("c");
-    expect(el.id).toBe("i");
-    expect(el.hasAttribute("text")).toBe(false);
-  });
-  it("does not leak own props as attributes; class has no stray text", () => {
-    const { container } = mount(() => <Snippet text="t" prompt=">" onCopy={() => {}} class="k" />);
-    expect([...container.firstElementChild!.attributes].map((a) => a.name)).toEqual(["class"]);
-    expect(mount(() => <Snippet text="t" />).container.firstElementChild!.className.trim()).toBe("ds-snippet");
-  });
-  it("a rejected clipboard write shows Copy failed, not Copied, and throws nothing unhandled", async () => {
+  it("a rejected clipboard write shows Copy failed, not Copied, still calls onCopy, and throws nothing unhandled", async () => {
     const unhandled = vi.fn();
     process.on("unhandledRejection", unhandled);
-    const { container } = mount(() => <Snippet text="x" />);
+    const fn = vi.fn();
+    const { container } = mount(() => <Snippet text="x" onCopy={fn} />);
     write = vi.fn().mockRejectedValue(new Error("denied"));
     Object.defineProperty(navigator, "clipboard", { value: { writeText: write }, configurable: true });
     const b = container.querySelector("button")!;
@@ -92,6 +72,7 @@ describe("Snippet", () => {
     await settle();
     await new Promise((r) => setTimeout(r, 10));
     process.off("unhandledRejection", unhandled);
+    expect(fn).toHaveBeenCalledWith("x");
     expect(b.textContent).toBe("Copy failed");
     expect(b.getAttribute("aria-label")).toBe("Copy failed");
     expect(unhandled).not.toHaveBeenCalled();

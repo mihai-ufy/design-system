@@ -6,8 +6,9 @@ import { createCopy } from "./createCopy";
 export interface SnippetProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onCopy"> {
   /** Command or text to show and copy. */
   text: string;
-  /** Prompt glyph shown before the text; empty string hides it. */
+  /** Prompt glyph shown before the text (default "$"); an empty string hides it. */
   prompt?: string;
+  /** Called with `text` on each click, before the clipboard write settles, so also when it fails. */
   onCopy?: (text: string) => void;
 }
 
