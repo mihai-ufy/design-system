@@ -23,14 +23,18 @@ export interface PlanProps {
   title: JSX.Element;
   description?: JSX.Element;
   steps: PlanStep[];
-  /** Called when a step's checkbox is toggled (done <-> pending). Omit for a read-only plan. */
+  /**
+   * Called when a step's check button is pressed, with `done` true unless the step was already done (done <-> pending).
+   * Every step but the active one gets the button. Omit for a read-only plan.
+   */
   onStepToggle?: (id: string, done: boolean) => void;
   /** Actions rendered in the footer (e.g. Approve / Reject buttons). */
   actions?: JSX.Element;
   open?: boolean;
+  /** Initial expanded state when uncontrolled. Default true. */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
-  /** Show the shimmer/spinner while the agent is still drafting the plan. */
+  /** Shows a spinner next to the title while the agent is still drafting the plan. */
   streaming?: boolean;
   class?: string;
 }

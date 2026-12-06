@@ -1380,9 +1380,9 @@
       ],
       "props": [
         {
-          "name": "toast.show/success/error/info",
-          "type": "(string | ToastProps) => id",
-          "description": "Show a toast; toast.dismiss(id), toast.clear()."
+          "name": "toast.show/success/error/info/warning",
+          "type": "(options: ToastProps | string) => number",
+          "description": "Show a toast (a string is the title) and return its id; toast.dismiss(id) closes one, toast.clear() removes all. Five show at once; the rest wait in order."
         },
         {
           "name": "title",
@@ -1397,7 +1397,8 @@
         {
           "name": "type",
           "type": "\"default\" | \"success\" | \"error\" | \"info\" | \"warning\"",
-          "description": "Visual style of the toast."
+          "description": "Visual style of the toast.",
+          "default": "default"
         },
         {
           "name": "action",
@@ -1407,18 +1408,23 @@
         {
           "name": "onAction",
           "type": "() => void",
-          "description": "Called when the action button is clicked."
+          "description": "Called when the action button is clicked; the toast then dismisses."
         },
         {
           "name": "duration",
           "type": "number",
           "default": "5000",
-          "description": "Auto-dismiss delay in ms."
+          "description": "Auto-dismiss delay in ms; Infinity keeps the toast until it is dismissed. Timers pause while the pointer or focus is in the toasts or the window is in the background."
         },
         {
           "name": "Toaster",
           "type": "component",
           "description": "Mount once at app root."
+        },
+        {
+          "name": "Toaster.class",
+          "type": "string",
+          "description": "Extra class on the fixed region."
         }
       ],
       "import": "Toaster, toast",
@@ -1982,34 +1988,36 @@
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Trigger element."
+          "required": true,
+          "description": "Trigger content, rendered inside the link."
         },
         {
           "name": "content",
           "type": "JSX.Element",
+          "required": true,
           "description": "Card content."
         },
         {
           "name": "href",
           "type": "string",
-          "description": "Link href for trigger."
+          "description": "Link target of the trigger. Without it the trigger takes no keyboard focus, so only hover opens the card."
         },
         {
           "name": "placement",
-          "type": "\"bottom-start\" | \"bottom\" | \"bottom-end\" | \"top-start\" | \"top\" | \"top-end\" | \"right\" | \"left\"",
-          "description": "Card placement.",
+          "type": "\"bottom-start\" | \"bottom\" | \"bottom-end\" | \"top-start\" | \"top\" | \"top-end\" | \"right\" | \"left\" | \"start\" | \"end\"",
+          "description": "Preferred side, flipped or shifted to stay in the viewport; start and end follow the text direction.",
           "default": "bottom-start"
         },
         {
           "name": "openDelay",
           "type": "number",
-          "description": "Open delay ms.",
+          "description": "Milliseconds before opening, on hover or focus.",
           "default": "300"
         },
         {
           "name": "closeDelay",
           "type": "number",
-          "description": "Close delay ms.",
+          "description": "Milliseconds before closing once the pointer and focus have left the trigger and card; Escape and a press outside close it at once.",
           "default": "200"
         }
       ],
@@ -2174,22 +2182,38 @@
         {
           "name": "title",
           "type": "JSX.Element",
-          "description": "Title."
+          "required": true,
+          "description": "Heading, rendered as an <h3>."
         },
         {
           "name": "description",
           "type": "JSX.Element",
-          "description": "Explanation."
+          "description": "Supporting text under the title."
         },
         {
           "name": "icon",
           "type": "JSX.Element",
-          "description": "Icon."
+          "description": "Decorative icon or illustration above the title; hidden from screen readers."
         },
         {
           "name": "action",
           "type": "JSX.Element",
-          "description": "Call-to-action."
+          "description": "Call to action, usually a Button, shown last."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Extra content between the description and the action."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root element."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, style, aria-*, data-*, etc."
         }
       ],
       "useWhen": [
@@ -2963,18 +2987,18 @@
         {
           "name": "expanded",
           "type": "boolean",
-          "description": "Controlled expanded."
+          "description": "Expanded state; setting it makes the component controlled."
         },
         {
           "name": "defaultExpanded",
           "type": "boolean",
-          "description": "Initially expanded.",
+          "description": "Initial state when uncontrolled.",
           "default": "false"
         },
         {
           "name": "onChange",
           "type": "(expanded: boolean) => void",
-          "description": "Change handler."
+          "description": "Called with the new state when the toggle is pressed, also when controlled."
         },
         {
           "name": "moreLabel",
@@ -2992,6 +3016,21 @@
           "name": "children",
           "type": "JSX.Element",
           "description": "Content."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root element."
+        },
+        {
+          "name": "style",
+          "type": "JSX.CSSProperties | string",
+          "description": "Inline style on the root element, e.g. --ds-showmore-fade."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, data-*, aria-*, etc."
         }
       ],
       "useWhen": [
@@ -3091,18 +3130,29 @@
         {
           "name": "text",
           "type": "string",
+          "required": true,
           "description": "Text to display and copy."
         },
         {
           "name": "prompt",
           "type": "string",
-          "description": "Prompt prefix (e.g. $).",
+          "description": "Prompt glyph shown before the text; an empty string hides it.",
           "default": "$"
         },
         {
           "name": "onCopy",
           "type": "(text: string) => void",
-          "description": "Called after copy."
+          "description": "Called with the text on each click, before the clipboard write settles, so also when it fails."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root div."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, style, aria-*, data-*, etc."
         }
       ],
       "useWhen": [
@@ -3178,23 +3228,47 @@
         {
           "name": "items",
           "type": "MenuEntry[]",
-          "description": "Menu entries."
+          "description": "Dropdown entries (items, separators, groups), same shape as Menu items.",
+          "required": true
         },
         {
           "name": "menuLabel",
           "type": "string",
-          "description": "Accessible label for menu trigger.",
+          "description": "Accessible name of the dropdown toggle, which also names the menu it opens.",
           "default": "More actions"
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Button label."
+          "description": "Label of the main button."
+        },
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+          "description": "Button variant, shared by both halves.",
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Button size, shared by both halves.",
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the main button and the toggle.",
+          "default": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the wrapper around both halves, not the main button."
         },
         {
           "name": "...ButtonProps",
           "type": "ButtonProps",
-          "description": "Button props except shape and suffix."
+          "description": "Other Button props except shape and suffix (onClick, loading, prefix, style, aria-*...) go to the main button only."
         }
       ],
       "useWhen": [
@@ -4055,7 +4129,7 @@
         "native form submission and autofill"
       ],
       "avoidWhen": [
-        "options need icons, rich content or search (use Select or Combobox)",
+        "the open list must be styled (use Select) or searchable (use Combobox)",
         "multiple selection (use MultiSelect)"
       ],
       "keywords": [
@@ -4077,12 +4151,12 @@
         {
           "name": "options",
           "type": "(NativeSelectOption | NativeSelectGroup)[]",
-          "description": "Options { value, label, disabled? } or groups { label, options }; omit to pass <option> children."
+          "description": "Options { value, label, disabled? } or groups { label, options, disabled? }; omit to pass <option> children."
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Size.",
+          "description": "Control height and font size.",
           "default": "md"
         },
         {
@@ -4093,7 +4167,7 @@
         {
           "name": "placeholder",
           "type": "string",
-          "description": "Disabled empty first option."
+          "description": "Adds a disabled, empty first option, selected until a value is chosen."
         },
         {
           "name": "defaultValue",
@@ -4110,6 +4184,16 @@
           "type": "boolean",
           "default": "true",
           "description": "Fill the container's width; false sizes the select to its options."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the wrapper, not the select."
+        },
+        {
+          "name": "...JSX.SelectHTMLAttributes",
+          "type": "native",
+          "description": "name, value, onChange, aria-label, id, style, etc. go to the native select."
         }
       ]
     },
@@ -4171,18 +4255,19 @@
         {
           "name": "items",
           "type": "{ value: string; label: JSX.Element; disabled?: boolean; \"aria-label\"?: string }[]",
-          "description": "Toggle buttons."
+          "required": true,
+          "description": "The toggle buttons; give icon-only items an aria-label."
         },
         {
           "name": "type",
           "type": "\"single\" | \"multiple\"",
-          "description": "Selection mode.",
+          "description": "single: at most one pressed item; multiple: any number.",
           "default": "single"
         },
         {
           "name": "value",
           "type": "string | string[]",
-          "description": "Controlled pressed value (array when multiple)."
+          "description": "Controlled pressed value (array when multiple). Passing it, even as undefined (nothing pressed), makes the group controlled."
         },
         {
           "name": "defaultValue",
@@ -4191,19 +4276,19 @@
         },
         {
           "name": "onChange",
-          "type": "(value) => void",
+          "type": "(value: string | string[] | undefined) => void",
           "description": "string (undefined when cleared) for single, string[] for multiple."
         },
         {
           "name": "variant",
           "type": "\"default\" | \"outline\"",
-          "description": "Style variant.",
+          "description": "outline adds borders to the items.",
           "default": "default"
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Size.",
+          "description": "Item height, padding and font size.",
           "default": "md"
         },
         {
@@ -4217,6 +4302,11 @@
           "type": "boolean",
           "description": "Disable all items.",
           "default": "false"
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the group div (role=group): aria-label or aria-labelledby to name it, class, style, id, etc."
         }
       ],
       "useWhen": [
@@ -5144,8 +5234,14 @@
         {
           "name": "collapsible",
           "type": "\"offcanvas\" | \"icon\" | \"none\"",
-          "description": "Collapse behavior.",
+          "description": "Sidebar: \"offcanvas\" hides it when closed, \"icon\" shrinks it to an icon rail, \"none\" never collapses.",
           "default": "offcanvas"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Sidebar: accessible name of its nav landmark.",
+          "default": "Sidebar"
         },
         {
           "name": "open",
@@ -5155,13 +5251,40 @@
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "description": "SidebarProvider initial state.",
+          "description": "SidebarProvider initial state. A provider 640px wide or narrower closes the sidebar (an overlay there) and opens it again when it widens.",
+          "default": "true"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "SidebarProvider: called with the new state whenever the sidebar opens or closes, including when the provider crosses 640px."
+        },
+        {
+          "name": "shortcut",
+          "type": "boolean",
+          "description": "SidebarProvider: Ctrl/Cmd+B toggles the sidebar; false disables it.",
           "default": "true"
         },
         {
           "name": "isActive",
           "type": "boolean",
-          "description": "SidebarMenuButton: marks current page (aria-current)."
+          "description": "SidebarMenuButton: marks current page (aria-current).",
+          "default": "false"
+        },
+        {
+          "name": "icon",
+          "type": "JSX.Element",
+          "description": "SidebarMenuButton: leading icon, still shown in the icon rail."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "SidebarMenuButton: renders an anchor instead of a button when set."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Every part: merged onto its root element; other HTML attributes pass through."
         }
       ],
       "example": "<SidebarProvider><Sidebar><SidebarContent><SidebarGroup><SidebarGroupLabel>App</SidebarGroupLabel><SidebarMenu><SidebarMenuItem><SidebarMenuButton isActive>Home</SidebarMenuButton></SidebarMenuItem></SidebarMenu></SidebarGroup></SidebarContent></Sidebar><SidebarInset><SidebarTrigger /></SidebarInset></SidebarProvider>",
@@ -5771,22 +5894,24 @@
         {
           "name": "title",
           "type": "JSX.Element",
-          "description": "title."
+          "required": true,
+          "description": "Plan heading."
         },
         {
           "name": "description",
           "type": "JSX.Element",
-          "description": "description."
+          "description": "Short summary under the title."
         },
         {
           "name": "steps",
           "type": "PlanStep[]",
-          "description": "steps."
+          "required": true,
+          "description": "Ordered steps: { id: string, title: JSX.Element, detail?: JSX.Element, status } where status is \"pending\" | \"active\" | \"done\" | \"error\" | \"skipped\". A step with detail expands to show it."
         },
         {
           "name": "onStepToggle",
           "type": "(id: string, done: boolean) => void",
-          "description": "Called when a step's checkbox is toggled (done <-> pending). Omit for a read-only plan."
+          "description": "Called when a step's check button is pressed, with done true unless the step was already done (done <-> pending). Every step but the active one gets the button. Omit for a read-only plan."
         },
         {
           "name": "actions",
@@ -5796,27 +5921,29 @@
         {
           "name": "open",
           "type": "boolean",
-          "description": "open."
+          "description": "Controlled expanded state."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "description": "default Open."
+          "default": "true",
+          "description": "Initial expanded state when uncontrolled."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "description": "on Open Change."
+          "description": "Called when the plan is expanded or collapsed."
         },
         {
           "name": "streaming",
           "type": "boolean",
-          "description": "Show the shimmer/spinner while the agent is still drafting the plan."
+          "default": "false",
+          "description": "Shows a spinner next to the title while the agent is still drafting the plan."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "class."
+          "description": "Extra class names on the root."
         }
       ],
       "import": "Plan",

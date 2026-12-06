@@ -9,12 +9,15 @@ import "./SplitButton.css";
 export interface SplitButtonProps extends Omit<ButtonProps, "shape" | "suffix"> {
   /** Secondary actions shown in the dropdown. */
   items: MenuEntry[];
-  /** Accessible name of the dropdown toggle. */
+  /** Accessible name of the dropdown toggle, which also names the menu it opens (default "More actions"). */
   menuLabel?: string;
   children?: JSX.Element;
 }
 
-/** Primary action button joined to a dropdown of related actions. */
+/**
+ * Primary action button joined to a dropdown of related actions. `variant`, `size` and `disabled` apply to both halves
+ * and `class` to the wrapper; every other Button prop (`onClick`, `loading`, `style`…) goes to the main button.
+ */
 export function SplitButton(props: SplitButtonProps) {
   const rest = omit(props, "items", "menuLabel", "class");
   const variant = () => props.variant ?? "primary";

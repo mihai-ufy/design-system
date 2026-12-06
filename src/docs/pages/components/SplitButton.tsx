@@ -14,12 +14,17 @@ const itemsCode = `const items: MenuEntry[] = [
 
 const props: PropRow[] = [
   ["items", "MenuEntry[]", "-", "Required. Dropdown entries, same shape as Menu items."],
-  ["menuLabel", "string", '"More actions"', "Accessible name of the dropdown toggle."],
+  ["menuLabel", "string", '"More actions"', "Accessible name of the dropdown toggle, which also names the menu it opens."],
   ["children", "JSX.Element", "-", "Label of the main button."],
   ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "Button style, shared by both halves."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Button size, shared by both halves."],
   ["disabled", "boolean", "false", "Disables the main button and the toggle."],
-  ["...ButtonProps", "ButtonProps", "-", "Other Button props (onClick, loading, prefix…) apply to the main button."],
+  ["loading", "boolean", "false", "Shows a spinner and aria-busy on the main button, which ignores presses."],
+  ["prefix", "JSX.Element", "-", "Content before the main button's label."],
+  ["fullWidth", "boolean", "false", "Passed to the main button only; the wrapper does not stretch."],
+  ["class", "string", "-", "Extra class on the wrapper around both halves."],
+  ["style", "JSX.CSSProperties | string", "-", "Inline style on the main button, not the wrapper."],
+  ["...ButtonProps", "ButtonProps", "-", "Other Button props except shape and suffix (onClick, type, aria-*…) go to the main button."],
 ];
 
 export default function SplitButtonPage() {
@@ -27,14 +32,14 @@ export default function SplitButtonPage() {
     <PageShell title="Split button" section="Components" description="Pairs a primary action with a dropdown of related alternatives.">
       <Example minHeight={260} code={`${itemsCode}
 
-<SplitButton items={items} onClick={publish}>Publish</SplitButton>`}>
+<SplitButton items={items}>Publish</SplitButton>`}>
         <SplitButton items={items}>Publish</SplitButton>
       </Example>
 
       <Section title="Usage">
         <Code code={`import { SplitButton } from "@neaguio/design-system";
 
-<SplitButton items={[{ label: "Save as draft" }]} onClick={publish}>Publish</SplitButton>`} />
+<SplitButton items={[{ label: "Save as draft" }, { label: "Schedule…" }]} onClick={publish}>Publish</SplitButton>`} />
       </Section>
 
       <Section title="Variants" description="Both halves share the Button variant.">
@@ -70,8 +75,8 @@ export default function SplitButtonPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Two separate buttons: the main action and a menu toggle labelled by <code>menuLabel</code>.</li>
-          <li>The menu supports arrow keys, Enter and Escape and returns focus to the toggle.</li>
+          <li>Two separate buttons: the main action and a menu toggle labelled by <code>menuLabel</code> (default "More actions"), which also names the menu.</li>
+          <li>Enter, Space or ArrowDown on the toggle opens the menu on its first item, ArrowUp on its last. In the menu, the arrow keys, Home and End move between items, Enter or Space selects, and Escape closes it; focus returns to the toggle.</li>
         </ul>
       </Section>
 

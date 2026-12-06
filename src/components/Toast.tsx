@@ -15,8 +15,9 @@ export interface ToastProps {
   type?: ToastType;
   /** Optional action button label. */
   action?: string;
+  /** Called when the action button is pressed; the toast then dismisses. */
   onAction?: () => void;
-  /** Auto-dismiss delay in ms (default 5000). */
+  /** Auto-dismiss delay in ms (default 5000); `Infinity` keeps the toast until it is dismissed. */
   duration?: number;
 }
 
@@ -58,7 +59,6 @@ export function Toaster(props: { class?: string }) {
   const pause = () => setPaused(true), resume = () => setPaused(false);
   let ol!: HTMLOListElement;
   createEffect(() => true, () => {
-    // Alt+T jumps to the toasts.
     const onKey = (e: KeyboardEvent) => { if (e.altKey && e.code === "KeyT") ol.focus({ preventScroll: true }); };
     document.addEventListener("keydown", onKey);
     window.addEventListener("blur", pause);

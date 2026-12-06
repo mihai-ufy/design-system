@@ -17,13 +17,16 @@ export interface ToggleGroupProps extends Omit<JSX.HTMLAttributes<HTMLDivElement
   items: ToggleGroupItem[];
   /** "single" allows one pressed item (default), "multiple" allows any number. */
   type?: "single" | "multiple";
-  /** Pressed value: a string for single, a string[] for multiple. */
+  /** Pressed value: a string for single, a string[] for multiple. Passing it, even as undefined (nothing pressed), makes the group controlled. */
   value?: string | string[];
   defaultValue?: string | string[];
   /** Receives a string (or undefined when cleared) for single, a string[] for multiple. */
   onChange?: (value: string | string[] | undefined) => void;
+  /** Default "default"; "outline" adds borders. */
   variant?: "default" | "outline";
+  /** Item height, padding and font size. Default "md". */
   size?: "sm" | "md" | "lg";
+  /** Layout and arrow-key axis. Default "horizontal". */
   orientation?: "horizontal" | "vertical";
   disabled?: boolean;
 }

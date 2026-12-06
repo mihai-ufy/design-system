@@ -3,7 +3,7 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { NativeSelect } from "../../../components/NativeSelect";
 
 const props: PropRow[] = [
-  ["options", "(Option | Group)[]", "-", "Options as { value, label, disabled? } or groups as { label, options, disabled? }. Omit to pass <option> children."],
+  ["options", "(NativeSelectOption | NativeSelectGroup)[]", "-", "Options as { value, label, disabled? } or groups as { label, options, disabled? }. Omit to pass <option> children."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Control height and text size."],
   ["invalid", "boolean", "false", "Danger border and aria-invalid."],
   ["placeholder", "string", "-", "Disabled empty first option shown until a value is chosen."],
@@ -11,7 +11,7 @@ const props: PropRow[] = [
   ["disabled", "boolean", "false", "Disables the control."],
   ["fullWidth", "boolean", "true", "Fills the container's width; false sizes the select to its options (e.g. in a toolbar)."],
   ["class", "string", "-", "Extra class on the wrapper."],
-  ["...rest", "select attributes", "-", "name, value, onChange, aria-label, etc. go to the native select."],
+  ["...rest", "select attributes", "-", "name, value, onChange, aria-label, style, etc. go to the native select."],
 ];
 
 const fruit = [
@@ -90,7 +90,7 @@ const fruit = [{ value: "apple", label: "Apple" }, …];
       <Section title="Guidelines">
         <DoDont
           do={["Use it for simple choices, mobile-first forms and long lists such as countries.", "Use groups to organize many options."]}
-          dont={["Use it when options need icons, rich content or search; use Select or Combobox."]}
+          dont={["Use it when the open list must be styled (use Select) or searchable (use Combobox)."]}
         />
       </Section>
 
