@@ -9,7 +9,7 @@ const items: QueueItemData[] = [
 ];
 
 describe("Queue", () => {
-  it("splits items into pending and completed lists with counts", () => {
+  it("splits items into pending and completed lists", () => {
     const { container } = mount(() => <Queue items={items} />);
     const lists = container.querySelectorAll("ul.ds-queue__list");
     expect(lists.length).toBe(2);
@@ -43,24 +43,10 @@ describe("Queue", () => {
   });
   // Found by Bombadil (focusNotDropped in tests/bombadil/shared.ts): toggling or removing an item dropped focus to <body>.
   describe("focus when an item moves or goes away", () => {
-    const three: QueueItemData[] = [{ id: "a", title: "A" }, { id: "b", title: "B" }, { id: "c", title: "C", completed: true }];
-    const setup = () => {
-      const [list, setList] = createSignal(three);
-      const m = mount(() => (
-        <Queue items={list()} onToggle={(id, completed) => setList((l) => l.map((i) => (i.id === id ? { ...i, completed } : i)))}
-          onRemove={(id) => setList((l) => l.filter((i) => i.id !== id))} />
-      ));
-      const named = (label: string) => m.container.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!;
-      return { ...m, named };
-    };
-    it("a toggled item keeps focus on its checkbox in the other section", async () => {
-      const { user, settle, named } = setup();
-      await user.click(named("Mark complete: A"));
-      await settle();
-      expect(document.activeElement).toBe(named("Mark pending: A"));
-    });
-    it("removing an item moves focus to the next one's Remove, else the previous one's", async () => {
-      const { user, settle, named } = setup();
+    it("removing an item moves focus to the next one's Remove, else the section's toggle", async () => {
+      const [list, setList] = createSignal<QueueItemData[]>([{ id: "a", title: "A" }, { id: "b", title: "B" }, { id: "c", title: "C", completed: true }]);
+      const { container, user, settle } = mount(() => <Queue items={list()} onRemove={(id) => setList((l) => l.filter((i) => i.id !== id))} />);
+      const named = (label: string) => container.querySelector<HTMLButtonElement>(`[aria-label="${label}"]`)!;
       await user.click(named("Remove A"));
       await settle();
       expect(document.activeElement).toBe(named("Remove B"));

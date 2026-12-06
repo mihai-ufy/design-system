@@ -9,5 +9,6 @@
   "reporters": ["clear-text", "json"],
   "jsonReporter": { "fileName": "reports/mutation/mutation.json" },
   "tempDirName": ".stryker-tmp",
+  "tsconfigFile": "tsconfig.stryker-none.json",
   "thresholds": { "high": 80, "low": 60, "break": null }
 }

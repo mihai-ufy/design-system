@@ -15,6 +15,7 @@ const props: PropRow[] = [
   ["filter", "(option, query) => boolean", "substring", "Custom matching."],
   ["disabled / name", "boolean / string", "-", "Disable; hidden input name for forms."],
   ["onChange", "(value: string | null) => void", "-", "Called when an option is chosen."],
+  ["class / style", "string / JSX.CSSProperties | string", "-", "Class and inline style on the root wrapper."],
 ];
 
 const optionsSnippet = `const fruits = [

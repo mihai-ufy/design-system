@@ -4,7 +4,7 @@ import { Entity } from "../../../components/Entity";
 import { Button } from "../../../components/Button";
 
 const props: PropRow[] = [
-  ["title", "string", "-", "Primary text; also the avatar name."],
+  ["title", "string", "required", "Primary text; also the avatar name."],
   ["subtitle", "JSX.Element", "-", "Secondary text below the title."],
   ["src", "string", "-", "Avatar image URL; initials are the fallback."],
   ["media", "JSX.Element", "-", "Replaces the avatar."],

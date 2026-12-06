@@ -6,7 +6,7 @@
 .ds-spinner--lg { --ds-spinner-size: 32px; }
 .ds-spinner--primary { color: var(--ds-primary); }
 .ds-spinner--current { color: currentColor; }
-.ds-spinner__svg { display: block; width: 100%; height: 100%; animation: ds-spinner-rotate 800ms linear infinite; }
+.ds-spinner__svg { display: block; width: 100%; height: 100%; animation: ds-spinner-rotate 800ms var(--ds-ease-linear) infinite; }
 .ds-spinner__track { opacity: 0.2; }
 .ds-spinner__arc { stroke-dasharray: 15 45; }
 @keyframes ds-spinner-rotate { to { transform: rotate(360deg); } }

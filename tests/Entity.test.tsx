@@ -3,15 +3,12 @@ import { mount } from "./helpers";
 import { Entity } from "../src/components/Entity";
 
 describe("Entity", () => {
-  it("renders title and avatar with initials", () => {
+  it("renders title and avatar with initials; omits subtitle and action when absent", () => {
     const { container } = mount(() => <Entity title="Ada Lovelace" />);
     expect(container.querySelector(".ds-entity__title")!.textContent).toBe("Ada Lovelace");
     const av = container.querySelector(".ds-avatar")!;
     expect(av.getAttribute("aria-label")).toBe("Ada Lovelace");
     expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("AL");
-  });
-  it("omits subtitle and action when absent", () => {
-    const { container } = mount(() => <Entity title="x" />);
     expect(container.querySelector(".ds-entity__subtitle")).toBeNull();
     expect(container.querySelector(".ds-entity__action")).toBeNull();
   });
@@ -25,17 +22,12 @@ describe("Entity", () => {
     expect(container.querySelector(".m")).not.toBeNull();
     expect(container.querySelector(".ds-avatar")).toBeNull();
   });
-  it("merges class, forwards attrs, does not leak props", () => {
-    const { container } = mount(() => <Entity title="x" class="c" id="e" />);
+  it("merges class, forwards attrs, does not leak own props; class has no stray text", () => {
+    const { container } = mount(() => <Entity title="T" subtitle="S" src="a.png" media={<i />} action={<b />} class="k" id="e" />);
     const el = container.firstElementChild!;
-    expect(el.className).toContain("ds-entity");
-    expect(el.className).toContain("c");
+    expect(el.className).toBe("ds-entity k");
     expect(el.id).toBe("e");
-    expect(el.hasAttribute("title")).toBe(false);
-  });
-  it("does not leak own props as attributes; class has no stray text", () => {
-    const { container } = mount(() => <Entity title="T" subtitle="S" src="a.png" media={<i />} action={<b />} class="k" />);
-    expect([...container.firstElementChild!.attributes].map((a) => a.name)).toEqual(["class"]);
+    expect([...el.attributes].map((a) => a.name).sort()).toEqual(["class", "id"]);
     expect(mount(() => <Entity title="T" />).container.firstElementChild!.className.trim()).toBe("ds-entity");
   });
 });

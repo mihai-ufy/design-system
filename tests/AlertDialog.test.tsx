@@ -6,11 +6,12 @@ const dlg = () => document.querySelector('[role="alertdialog"]') as HTMLElement 
 const btn = (cls: string) => document.querySelector(cls) as HTMLElement;
 
 describe("AlertDialog", () => {
-  it("is closed by default and opens via trigger", async () => {
+  it("is closed by default; the trigger opens it and focuses Cancel (the safe choice)", async () => {
     const { user } = mount(() => <AlertDialog trigger={<button>Delete</button>} title="Sure?" />);
     expect(dlg()).toBeNull();
     await user.click(document.querySelector("button")!); await settle();
     expect(dlg()).not.toBeNull();
+    await vi.waitFor(() => expect(document.activeElement).toBe(btn(".ds-alert-dialog__cancel")));
   });
   it("labels the dialog by title and description", async () => {
     mount(() => <AlertDialog defaultOpen title="Sure?" description="Cannot undo" />);
@@ -25,12 +26,6 @@ describe("AlertDialog", () => {
     expect(btn(".ds-alert-dialog__cancel").textContent).toContain("Cancel");
     expect(btn(".ds-alert-dialog__action").textContent).toContain("Continue");
     expect(document.querySelector(".ds-alert-dialog__close")).toBeNull();
-  });
-  it("buttons are named by their labels (no aria-label overriding them)", async () => {
-    mount(() => <AlertDialog defaultOpen title="x" actionLabel="Delete" />);
-    await settle();
-    for (const b of [btn(".ds-alert-dialog__cancel"), btn(".ds-alert-dialog__action")]) expect(b.hasAttribute("aria-label")).toBe(false);
-    expect(btn(".ds-alert-dialog__action").textContent).toBe("Delete");
   });
   it("controlled: the buttons report onOpenChange(false) and the dialog follows the prop", async () => {
     const fn = vi.fn();
@@ -53,49 +48,36 @@ describe("AlertDialog", () => {
     await settle();
     expect(dlg()!.classList.contains("mine")).toBe(true);
   });
-  it("custom labels and danger variant", async () => {
+  it("custom labels name the buttons (no aria-label overriding them); danger variant", async () => {
     mount(() => <AlertDialog defaultOpen title="x" cancelLabel="Keep" actionLabel="Delete" variant="danger" />);
     await settle();
     expect(btn(".ds-alert-dialog__cancel").textContent).toContain("Keep");
-    expect(btn(".ds-alert-dialog__action").textContent).toContain("Delete");
+    expect(btn(".ds-alert-dialog__action").textContent).toBe("Delete");
+    for (const b of [btn(".ds-alert-dialog__cancel"), btn(".ds-alert-dialog__action")]) expect(b.hasAttribute("aria-label")).toBe(false);
     expect(btn(".ds-alert-dialog__action").className).toContain("ds-btn--danger");
   });
-  it("action calls onAction and closes", async () => {
-    const onAction = vi.fn(), onCancel = vi.fn();
-    const { user } = mount(() => <AlertDialog defaultOpen title="x" onAction={onAction} onCancel={onCancel} />);
+  it.each([
+    { button: "action", called: "onAction", notCalled: "onCancel" },
+    { button: "cancel", called: "onCancel", notCalled: "onAction" },
+  ] as const)("$button calls $called and closes", async ({ button, called, notCalled }) => {
+    const fns = { onAction: vi.fn(), onCancel: vi.fn() };
+    const { user } = mount(() => <AlertDialog defaultOpen title="x" onAction={fns.onAction} onCancel={fns.onCancel} />);
     await settle();
-    await user.click(btn(".ds-alert-dialog__action")); await settle();
-    expect(onAction).toHaveBeenCalledTimes(1);
-    expect(onCancel).not.toHaveBeenCalled();
+    await user.click(btn(`.ds-alert-dialog__${button}`)); await settle();
+    expect(fns[called]).toHaveBeenCalledTimes(1);
+    expect(fns[notCalled]).not.toHaveBeenCalled();
     expect(dlg()).toBeNull();
   });
-  it("cancel calls onCancel and closes", async () => {
-    const onAction = vi.fn(), onCancel = vi.fn();
-    const { user } = mount(() => <AlertDialog defaultOpen title="x" onAction={onAction} onCancel={onCancel} />);
-    await settle();
-    await user.click(btn(".ds-alert-dialog__cancel")); await settle();
-    expect(onCancel).toHaveBeenCalledTimes(1);
-    expect(onAction).not.toHaveBeenCalled();
-    expect(dlg()).toBeNull();
-  });
-  it("does not dismiss on outside click", async () => {
-    const { user } = mount(() => <AlertDialog defaultOpen title="x" />);
-    await settle();
-    await user.click(btn(".ds-alert-dialog__overlay")); await settle();
-    expect(dlg()).not.toBeNull();
-  });
-  it("Escape closes and reports onOpenChange(false)", async () => {
+  it("does not dismiss on outside click; Escape closes and reports onOpenChange(false)", async () => {
     const fn = vi.fn();
     const { user } = mount(() => <AlertDialog defaultOpen title="x" onOpenChange={fn} />);
     await settle();
+    await user.click(btn(".ds-alert-dialog__overlay")); await settle();
+    expect(dlg()).not.toBeNull();
+    expect(fn).not.toHaveBeenCalled();
     await user.keyboard("{Escape}"); await settle();
     expect(fn).toHaveBeenCalledWith(false);
     expect(dlg()).toBeNull();
-  });
-  it("focuses cancel (safe choice) on open", async () => {
-    mount(() => <AlertDialog defaultOpen title="x" />);
-    await settle();
-    await vi.waitFor(() => expect(document.activeElement).toBe(btn(".ds-alert-dialog__cancel")));
   });
   it("renders children as body", async () => {
     mount(() => <AlertDialog defaultOpen title="x"><p>Extra</p></AlertDialog>);

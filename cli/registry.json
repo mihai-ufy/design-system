@@ -339,7 +339,8 @@
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Size."
+          "description": "Control height and font size.",
+          "default": "md"
         },
         {
           "name": "prefix",
@@ -350,6 +351,11 @@
           "name": "suffix",
           "type": "JSX.Element",
           "description": "Trailing content."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root wrapper, not the input."
         },
         {
           "name": "...JSX.InputHTMLAttributes",
@@ -1036,12 +1042,14 @@
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Size."
+          "description": "Size.",
+          "default": "md"
         },
         {
           "name": "color",
           "type": "\"muted\" | \"primary\" | \"current\"",
-          "description": "Color."
+          "description": "Color.",
+          "default": "muted"
         },
         {
           "name": "label",
@@ -1861,9 +1869,14 @@
           "default": ""
         },
         {
+          "name": "style",
+          "type": "JSX.CSSProperties | string",
+          "description": "Inline style on the root wrapper."
+        },
+        {
           "name": "filter",
           "type": "(option, query) => boolean",
-          "description": "Custom filter."
+          "description": "Custom filter; defaults to a case-insensitive substring match on the label."
         },
         {
           "name": "value",
@@ -2205,6 +2218,7 @@
         {
           "name": "title",
           "type": "string",
+          "required": true,
           "description": "Title."
         },
         {
@@ -5459,6 +5473,7 @@
         {
           "name": "state",
           "type": "ConfirmationState",
+          "default": "approval-requested",
           "description": "Current approval state; parts show or hide themselves accordingly."
         }
       ],
@@ -6009,32 +6024,35 @@
         {
           "name": "onToggle",
           "type": "(id: string, completed: boolean) => void",
-          "description": "on Toggle."
+          "description": "Called when an item's checkbox is toggled."
         },
         {
           "name": "onRemove",
           "type": "(id: string) => void",
-          "description": "on Remove."
+          "description": "Shows a remove button on each item when provided."
         },
         {
           "name": "pendingLabel",
           "type": "string",
-          "description": "pending Label."
+          "default": "\"Queued\"",
+          "description": "Heading of the pending section."
         },
         {
           "name": "completedLabel",
           "type": "string",
-          "description": "completed Label."
+          "default": "\"Completed\"",
+          "description": "Heading of the completed section."
         },
         {
           "name": "empty",
           "type": "JSX.Element",
+          "default": "\"Queue is empty.\"",
           "description": "Message when there are no items at all."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "class."
+          "description": "Extra class names."
         }
       ],
       "import": "Queue",
@@ -6076,7 +6094,7 @@
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "description": "default Open."
+          "description": "Initial open state when uncontrolled. Defaults to open when `streaming` is true on mount."
         },
         {
           "name": "autoClose",
@@ -6091,17 +6109,17 @@
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "description": "on Open Change."
+          "description": "Called when the panel opens or closes."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "class."
+          "description": "Extra class names."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "children."
+          "description": "The reasoning text."
         }
       ],
       "import": "Reasoning",
