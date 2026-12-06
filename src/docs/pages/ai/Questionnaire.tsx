@@ -6,20 +6,20 @@ import { Questionnaire, type QuestionnaireItem, type QuestionnaireAnswers } from
 import "./Questionnaire.css";
 
 const props: PropRow[] = [
-  ["items", "QuestionnaireItem[]", "-", "Questions, shown one at a time."],
-  ["onSubmit", "(answers) => void | Promise", "-", "Called with { [name]: string | string[] } after the last step. Skipped questions are omitted. A returned Promise keeps the form busy until it settles."],
-  ["busy", "boolean", "false", "Locks the controls, sets aria-busy and shows Submit loading, e.g. while the answers are sent."],
-  ["disabled", "boolean", "false", "Locks every control."],
-  ["actions", "JSX.Element", "-", "Extra controls in the action row, before Skip and Submit (e.g. Decline)."],
-  ["onStepChange", "(index: number) => void", "-", "Called when the active question changes."],
+  ["items", "QuestionnaireItem[]", "-", "Required. Questions, shown one at a time."],
+  ["onSubmit", "(answers) => void | Promise", "-", "Called with { [name]: string | string[] } on Submit (or Skip) on the last question. Unanswered questions are omitted; Skip doesn't clear an answer already given. A returned Promise keeps the form busy until it settles."],
+  ["busy", "boolean", "false", "Locks the questions and buttons, sets aria-busy and shows Submit loading (it stays focusable), e.g. while the answers are sent."],
+  ["disabled", "boolean", "false", "Disables the questions and the Previous, Skip and Submit buttons."],
+  ["actions", "JSX.Element", "-", "Extra controls in the action row, before Skip and Submit (e.g. Decline). disabled and busy don't lock them."],
+  ["onStepChange", "(index: number) => void", "-", "Called with the new index when Next, Skip or Previous changes the question."],
   ["label", "string", '"Questionnaire"', "Accessible name of the form."],
-  ["class", "string", "-", "Extra class names."],
-  ["item.name", "string", "-", "Key in the answers."],
-  ["item.prompt / description", "JSX.Element", "-", "Legend and helper text."],
-  ["item.required", "boolean", "false", "Blocks Next and Submit while empty and hides Skip."],
-  ["item.multiple", "boolean", "false", "Checkboxes; the answer is a string[]. Free text is added to the list."],
-  ["item.choices", "{ value, label, disabled? }[]", "-", "Fixed options."],
-  ["item.input", "{ label, placeholder? }", "-", "Free-text answer. In single mode it replaces the chosen option."],
+  ["class", "string", "-", "Extra class names on the form. Questionnaire takes no other HTML attributes."],
+  ["item.name", "string", "-", "Required. Key in the answers."],
+  ["item.prompt / description", "JSX.Element", "-", "The question (required, rendered as the legend) and helper text under it."],
+  ["item.required", "boolean", "false", "Next and Submit show an error while it has no answer (spaces alone don't count); hides Skip."],
+  ["item.multiple", "boolean", "false", "Checkboxes; the answer is a string[]. Free text is added at the end of the list."],
+  ["item.choices", "{ value, label, disabled? }[]", "-", "Fixed options; value goes in the answers, label is shown."],
+  ["item.input", "{ label, placeholder? }", "-", "Free-text field named by label; the answer is the trimmed text. In single mode typing clears the chosen option and choosing one clears the text."],
 ];
 
 const items: QuestionnaireItem[] = [
@@ -43,16 +43,18 @@ export default function QuestionnairePage() {
         layout="column"
         align="stretch"
         class="qst__demo"
-        code={`<Questionnaire
-  items={[
-    { name: "direction", required: true, prompt: "What should we prototype next?",
-      choices: [{ value: "delegation", label: "Delegation" }, …],
-      input: { label: "Another answer" } },
-    { name: "platforms", prompt: "Which platforms matter?", multiple: true, choices: […] },
-    …
-  ]}
-  onSubmit={(answers) => console.log(answers)}
-/>`}
+        code={`const items: QuestionnaireItem[] = [
+  { name: "direction", required: true, prompt: "What should we prototype next?", description: "Choose a direction or write your own.",
+    choices: [{ value: "delegation", label: "Delegation" }, { value: "questions", label: "Question prompts" }],
+    input: { label: "Another answer", placeholder: "Type another answer..." } },
+  { name: "platforms", prompt: "Which platforms matter?", description: "Select all that apply.", multiple: true,
+    choices: [{ value: "web", label: "Web" }, { value: "ios", label: "iOS" }, { value: "android", label: "Android" }] },
+  { name: "notes", prompt: "Anything else we should know?", input: { label: "Notes", placeholder: "Optional" } },
+];
+const [result, setResult] = createSignal<QuestionnaireAnswers>();
+
+<Questionnaire items={items} onSubmit={setResult} />
+<Show when={result()}><pre>{JSON.stringify(result(), null, 2)}</pre></Show>`}
       >
         <Questionnaire items={items} onSubmit={setResult} />
         <Show when={result()}><pre class="qst__out" dir="ltr">{JSON.stringify(result(), null, 2)}</pre></Show>
@@ -73,8 +75,8 @@ export default function QuestionnairePage() {
       <Section title="Sending and declining" description="Return a Promise from onSubmit to lock the form until it settles; add other actions with actions.">
         <Example align="stretch" class="qst__demo" code={`<Questionnaire
   items={[items[0]]}
-  onSubmit={(answers) => sendAnswers(answers)} // a Promise: busy until it settles
-  actions={<Button size="sm" variant="ghost" onClick={decline}>Decline</Button>}
+  onSubmit={() => new Promise((r) => setTimeout(r, 1500))} // stands in for sending the answers: busy until it settles
+  actions={<Button size="sm" variant="ghost">Decline</Button>}
 />`}>
           <Questionnaire
             items={[items[0]]}
@@ -104,7 +106,8 @@ export default function QuestionnairePage() {
           <li>Progress is a <code>progressbar</code> with text such as "Question 2 of 3".</li>
           <li>Validation errors are announced through <code>role="alert"</code>; the free-text field gets <code>aria-invalid</code>.</li>
           <li>Enter in the text field moves to the next question or submits on the last one.</li>
-          <li>While busy the form has <code>aria-busy</code> and the Submit button shows a spinner; locked controls are disabled, so a second submit is impossible.</li>
+          <li>While busy the form has <code>aria-busy</code> and the Submit button shows a spinner; the other controls are disabled and Submit is <code>aria-disabled</code> (it stays focusable), so a second submit is impossible. Controls in <code>actions</code> are not locked.</li>
+          <li>When a step change takes the focused control away (Previous on the first question, Skip onto a required one, the text field), focus moves to the new question; when sending locks the field you were in, focus moves to Submit.</li>
         </ul>
       </Section>
 

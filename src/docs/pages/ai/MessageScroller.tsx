@@ -10,12 +10,12 @@ const props: PropRow[] = [
   ["autoScroll", "boolean", "true", "Follow new content while the reader is at the bottom, including content that grows in place (an image finishing loading). Scrolling away releases follow mode; the button re-engages it."],
   ["defaultScrollPosition", '"start" | "end"', '"end"', "Where the transcript opens."],
   ["threshold", "number", "24", "Pixels from the bottom still counted as at the end."],
-  ["label", "string", '"Messages"', "Accessible name of the log region."],
+  ["label", "string", '"Messages"', "Accessible name of the log region. An aria-label attribute is used when label is unset."],
   ["buttonLabel", "string", '"Scroll to latest message"', "Accessible name of the jump button."],
   ["busy", "boolean", "false", "Sets aria-busy while a reply streams so announcements wait for the finished row."],
-  ["onAtEndChange", "(atEnd: boolean) => void", "-", "Called when the reader leaves or returns to the bottom."],
-  ["class", "string", "-", "Extra class names on the frame. Other div attributes, including ref, go to the scrollable viewport."],
-  ["children", "JSX.Element", "-", "The transcript rows."],
+  ["onAtEndChange", "(atEnd: boolean) => void", "-", "Called with false when the log leaves the end (scrolled up, content grew with autoScroll off, or it opened at the start of a long transcript) and with true when it is back. The viewport carries data-at-end while at the end."],
+  ["class", "string", "-", "Extra class names on the frame. Other div attributes, including ref, go to the scrollable viewport; its role, tabindex and live-region attributes are fixed."],
+  ["children", "JSX.Element", "-", "The transcript rows, stacked in a flex column with a 12px gap."],
 ];
 
 const seed = Array.from({ length: 12 }, (_, i) => ({ user: i % 2 === 0, text: i % 2 === 0 ? `Question ${i / 2 + 1}` : `Answer ${(i + 1) / 2}: here is a reply with some detail.` }));
@@ -89,15 +89,16 @@ const add = () => setMsgs((m) => [...m, { user: m.length % 2 === 0, text: \`Mess
       <Section title="Guidelines">
         <DoDont
           do={["Give it a parent with a definite height; it fills it.", <>Set <code>busy</code> while a reply streams.</>]}
-          dont={["Nest it inside another scrolling container.", "Hide the jump button; it is the only way back for pointer users after scrolling away."]}
+          dont={["Nest it inside another scrolling container.", "Hide the jump button; it is the one-press way back to the latest message and to follow mode."]}
         />
       </Section>
 
       <Section title="Accessibility">
         <ul>
           <li>The viewport is a focusable <code>role="log"</code> with <code>aria-live="polite"</code> and <code>aria-relevant="additions"</code>, so new rows are announced and it can be scrolled with arrow, Page Up/Down, Home and End.</li>
-          <li>The jump button is a native button; when there is nothing to scroll to it is <code>inert</code> and out of the tab order.</li>
-          <li>Button fade and movement are disabled under reduced motion.</li>
+          <li>The jump button is a native button; while the log is at the end it is <code>inert</code> and out of the tab order.</li>
+          <li>Pressing the jump button moves focus to the log. If the button has focus when the log reaches the end another way, focus moves to the log too instead of being lost.</li>
+          <li>Under reduced motion the button shows and hides without its fade and slide.</li>
         </ul>
       </Section>
 

@@ -4,10 +4,10 @@ import { ContextMenu } from "../../../components/ContextMenu";
 import type { MenuEntry } from "../../../components/Menu";
 
 const props: PropRow[] = [
-  ["children", "JSX.Element", "-", "The trigger area that responds to right-click."],
-  ["items", "MenuEntry[]", "-", "Items, separators and groups; same shape as Menu."],
-  ["disabled", "boolean", "false", "Lets the native browser menu show instead."],
-  ["triggerClass", "string", "-", "Replaces the default dashed trigger-area styling."],
+  ["children", "JSX.Element", "required", "Content of the trigger area; a right-click on it, or a touch or pen press held for 700 ms, opens the menu at that point."],
+  ["items", "MenuEntry[]", "required", "Items, separators and groups; same shape as Menu (label, onSelect, disabled, danger, shortcut, icon, href)."],
+  ["disabled", "boolean", "false", "Lets the native browser menu show instead; a long press does nothing."],
+  ["triggerClass", "string", "-", "Replaces the default dashed trigger-area class and its styles. The area keeps data-expanded while open and data-disabled."],
 ];
 
 const items: MenuEntry[] = [
@@ -48,9 +48,9 @@ const items: MenuEntry[] = [
 
       <Section title="Accessibility">
         <ul>
-          <li>The menu uses <code>role="menu"</code> with <code>menuitem</code> children.</li>
-          <li>Arrow keys move focus, Enter or Space selects, Escape closes and restores focus.</li>
-          <li>Disabled items are skipped by keyboard navigation.</li>
+          <li>The menu uses <code>role="menu"</code> with <code>menuitem</code> children and is named by the trigger area's text.</li>
+          <li>Opening focuses the menu: ArrowDown and ArrowUp reach the first and last item and wrap, Home and End jump, typing jumps to a matching item, Enter or Space selects, Escape closes.</li>
+          <li>Disabled items are skipped by keyboard navigation and can't be selected.</li>
           <li>Keyboard users cannot right-click; provide an equivalent such as a Menu trigger.</li>
         </ul>
       </Section>

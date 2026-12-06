@@ -3,82 +3,122 @@ import { mount } from "./helpers";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "../src/components/InputGroup";
 
 describe("InputGroup", () => {
-  it("renders a labelled group with merged class and attrs", () => {
-    const { container } = mount(() => <InputGroup class="x" aria-label="Search" data-a="1"><InputGroupInput /></InputGroup>);
-    const g = container.querySelector(".ds-input-group")!;
+  it("renders a role=group div (or the role passed) and its parts with merged classes and forwarded attributes; addons default to start, InputGroupButton to ghost/sm; the input is typeable", async () => {
+    const { container, user } = mount(() => (
+      <>
+        <InputGroup class="x" aria-label="Search" data-a="1">
+          <InputGroupAddon class="a" id="s"><InputGroupText class="t" id="tx">kg</InputGroupText></InputGroupAddon>
+          <InputGroupInput class="y" placeholder="Search" type="email" />
+          <InputGroupAddon align="end">
+            <InputGroupButton>Go</InputGroupButton>
+            <InputGroupButton variant="primary" size="md" class="z">Copy</InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+        <InputGroup role="search"><InputGroupTextarea class="w" rows={3} /></InputGroup>
+      </>
+    ));
+    const [g, search] = container.querySelectorAll(".ds-input-group");
     expect(g.getAttribute("role")).toBe("group");
     expect(g.getAttribute("aria-label")).toBe("Search");
-    expect(g.classList.contains("x")).toBe(true);
+    expect(g.className).toBe("ds-input-group x");
     expect(g.getAttribute("data-a")).toBe("1");
-    expect(g.hasAttribute("disabled")).toBe(false);
     expect(g.hasAttribute("data-disabled")).toBe(false);
-  });
-  it("disabled propagates to input, textarea and button", () => {
-    const { container } = mount(() => (
-      <InputGroup disabled>
-        <InputGroupInput /><InputGroupTextarea /><InputGroupButton>Go</InputGroupButton>
-      </InputGroup>
-    ));
-    expect(container.querySelector(".ds-input-group")!.hasAttribute("data-disabled")).toBe(true);
-    expect(container.querySelector("input")!.disabled).toBe(true);
-    expect(container.querySelector("textarea")!.disabled).toBe(true);
-    expect(container.querySelector("button")!.disabled).toBe(true);
-  });
-  it("invalid sets data-invalid and aria-invalid on controls", () => {
-    const { container } = mount(() => <InputGroup invalid><InputGroupInput /><InputGroupTextarea /></InputGroup>);
-    expect(container.querySelector(".ds-input-group")!.hasAttribute("data-invalid")).toBe(true);
-    expect(container.querySelector("input")!.getAttribute("aria-invalid")).toBe("true");
-    expect(container.querySelector("textarea")!.getAttribute("aria-invalid")).toBe("true");
-  });
-  it("not invalid leaves aria-invalid unset", () => {
-    const { container } = mount(() => <InputGroup><InputGroupInput /></InputGroup>);
-    expect(container.querySelector("input")!.hasAttribute("aria-invalid")).toBe(false);
-  });
-  it("input passes attributes and merges class", () => {
-    const { container } = mount(() => <InputGroup><InputGroupInput class="y" placeholder="Search" type="email" /></InputGroup>);
+    expect(g.hasAttribute("data-invalid")).toBe(false);
+    expect(search.getAttribute("role")).toBe("search");
+    const [s, e] = container.querySelectorAll(".ds-input-group__addon");
+    expect(s.className).toBe("ds-input-group__addon ds-input-group__addon--start a");
+    expect(s.getAttribute("data-align")).toBe("start");
+    expect(s.id).toBe("s");
+    expect(e.className).toBe("ds-input-group__addon ds-input-group__addon--end");
+    expect(e.getAttribute("data-align")).toBe("end");
+    expect(e.hasAttribute("align")).toBe(false);
+    const text = container.querySelector(".ds-input-group__text")!;
+    expect(text.className).toBe("ds-input-group__text t");
+    expect(text.id).toBe("tx");
+    expect(text.textContent).toBe("kg");
     const i = container.querySelector("input")!;
     expect(i.className).toBe("ds-input-group__control y");
     expect(i.placeholder).toBe("Search");
     expect(i.type).toBe("email");
+    expect(i.disabled).toBe(false);
+    expect(i.hasAttribute("aria-invalid")).toBe(false);
+    const t = container.querySelector("textarea")!;
+    expect(t.className).toBe("ds-input-group__control ds-input-group__textarea w");
+    expect(t.rows).toBe(3);
+    expect(t.hasAttribute("aria-invalid")).toBe(false);
+    const [go, copy] = container.querySelectorAll("button");
+    expect(go.className).toBe("ds-btn ds-btn--ghost ds-btn--sm ds-btn--square ds-input-group__button");
+    expect(go.type).toBe("button");
+    expect(go.disabled).toBe(false);
+    expect(copy.className).toBe("ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-input-group__button z");
+    await user.type(i, "hi");
+    expect(i.value).toBe("hi");
   });
-  it("addon alignment classes and data-align", () => {
+
+  it("disabled and invalid reach the group's InputGroupInput, InputGroupTextarea and InputGroupButton (not other controls) and don't leak onto the div; a control's own disabled and aria-invalid still apply", () => {
     const { container } = mount(() => (
-      <InputGroup>
-        <InputGroupAddon>S</InputGroupAddon><InputGroupInput /><InputGroupAddon align="end">E</InputGroupAddon>
-      </InputGroup>
+      <>
+        <InputGroup disabled>
+          <InputGroupInput /><InputGroupTextarea /><InputGroupButton>Go</InputGroupButton><button type="button">Plain</button>
+        </InputGroup>
+        <InputGroup invalid>
+          <InputGroupInput aria-invalid="false" /><InputGroupTextarea /><InputGroupButton>Go</InputGroupButton>
+        </InputGroup>
+        <InputGroup>
+          <InputGroupInput disabled aria-invalid="true" /><InputGroupTextarea aria-invalid="grammar" /><InputGroupButton disabled>Go</InputGroupButton>
+        </InputGroup>
+      </>
     ));
-    const [s, e] = Array.from(container.querySelectorAll(".ds-input-group__addon"));
-    expect(s.classList.contains("ds-input-group__addon--start")).toBe(true);
-    expect(s.getAttribute("data-align")).toBe("start");
-    expect(e.classList.contains("ds-input-group__addon--end")).toBe(true);
-    expect(e.hasAttribute("align")).toBe(false);
+    const [dis, inv, own] = container.querySelectorAll(".ds-input-group");
+    const parts = (g: Element) => ({
+      input: g.querySelector("input")!, textarea: g.querySelector("textarea")!, buttons: [...g.querySelectorAll("button")],
+    });
+    expect(dis.getAttribute("data-disabled")).toBe("");
+    expect(dis.hasAttribute("disabled")).toBe(false);
+    expect(dis.hasAttribute("data-invalid")).toBe(false);
+    const d = parts(dis);
+    expect([d.input.disabled, d.textarea.disabled, ...d.buttons.map((b) => b.disabled)]).toEqual([true, true, true, false]);
+    expect(d.input.hasAttribute("aria-invalid")).toBe(false);
+
+    expect(inv.getAttribute("data-invalid")).toBe("");
+    expect(inv.hasAttribute("invalid")).toBe(false);
+    expect(inv.hasAttribute("data-disabled")).toBe(false);
+    const v = parts(inv);
+    expect([v.input.getAttribute("aria-invalid"), v.textarea.getAttribute("aria-invalid")]).toEqual(["true", "true"]);
+    expect([v.input.disabled, v.textarea.disabled, v.buttons[0].disabled]).toEqual([false, false, false]);
+
+    const o = parts(own);
+    expect([o.input.disabled, o.textarea.disabled, o.buttons[0].disabled]).toEqual([true, false, true]);
+    expect([o.input.getAttribute("aria-invalid"), o.textarea.getAttribute("aria-invalid")]).toEqual(["true", "grammar"]);
   });
-  it("clicking an addon focuses the input", async () => {
-    const { container, user } = mount(() => <InputGroup><InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon><InputGroupInput /></InputGroup>);
+
+  it("a click on an addon focuses its group's input or textarea unless it lands on a button inside; onClick of the addon runs after the button's", async () => {
+    const clicks: string[] = [];
+    const { container, user } = mount(() => (
+      <>
+        <InputGroup>
+          <InputGroupAddon onClick={() => clicks.push("start")}><InputGroupText>https://</InputGroupText></InputGroupAddon>
+          <InputGroupInput />
+          <InputGroupAddon align="end" onClick={() => clicks.push("end")}>
+            <InputGroupButton onClick={() => clicks.push("button")}>Copy</InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+        <InputGroup>
+          <InputGroupTextarea />
+          <InputGroupAddon align="end" onClick={() => clicks.push("textarea addon")}>x</InputGroupAddon>
+        </InputGroup>
+      </>
+    ));
+    const input = container.querySelector("input")!;
+    const button = container.querySelector("button")!;
     await user.click(container.querySelector(".ds-input-group__text")!);
-    expect(document.activeElement).toBe(container.querySelector("input"));
-  });
-  it("addon button click works and calls handler", async () => {
-    let n = 0;
-    const { container, user } = mount(() => <InputGroup><InputGroupInput /><InputGroupAddon align="end"><InputGroupButton onClick={() => n++}>Copy</InputGroupButton></InputGroupAddon></InputGroup>);
-    await user.click(container.querySelector("button")!);
-    expect(n).toBe(1);
-    expect(container.querySelector("button")!.className).toContain("ds-input-group__button");
-  });
-  it("addon onClick is forwarded", async () => {
-    let n = 0;
-    const { container, user } = mount(() => <InputGroup><InputGroupAddon onClick={() => n++}>x</InputGroupAddon><InputGroupInput /></InputGroup>);
-    await user.click(container.querySelector(".ds-input-group__addon")!);
-    expect(n).toBe(1);
-  });
-  it("text and textarea render with classes", () => {
-    const { container } = mount(() => <InputGroup><InputGroupText class="t">kg</InputGroupText><InputGroupTextarea rows={3} /></InputGroup>);
-    expect(container.querySelector(".ds-input-group__text.t")!.textContent).toBe("kg");
-    expect(container.querySelector("textarea")!.classList.contains("ds-input-group__textarea")).toBe(true);
-  });
-  it("input is typeable", async () => {
-    const { container, user } = mount(() => <InputGroup><InputGroupInput /></InputGroup>);
-    await user.type(container.querySelector("input")!, "hi");
-    expect(container.querySelector("input")!.value).toBe("hi");
+    expect(document.activeElement).toBe(input);
+    expect(clicks).toEqual(["start"]);
+    await user.click(button);
+    expect(clicks).toEqual(["start", "button", "end"]);
+    expect(document.activeElement).toBe(button);
+    await user.click(container.querySelectorAll(".ds-input-group__addon")[2]);
+    expect(document.activeElement).toBe(container.querySelector("textarea"));
+    expect(clicks).toEqual(["start", "button", "end", "textarea addon"]);
   });
 });

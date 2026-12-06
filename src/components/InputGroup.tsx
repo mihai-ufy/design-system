@@ -8,12 +8,22 @@ const GroupContext = /* @__PURE__ */ createContext<{ disabled: () => boolean; in
 const useGroup = () => useContext(GroupContext);
 
 export interface InputGroupProps extends JSX.HTMLAttributes<HTMLDivElement> {
-  /** Disables the contained input/textarea/buttons and dims the group. */
+  /**
+   * Disables the InputGroupInput, InputGroupTextarea and InputGroupButton inside (not other controls) and dims the
+   * group. Default false.
+   */
   disabled?: boolean;
-  /** Marks the group (and its input) as invalid; shows the danger border and ring. */
+  /**
+   * Danger border and focus ring; sets aria-invalid="true" on the InputGroupInput and InputGroupTextarea inside, in
+   * place of their own. Default false.
+   */
   invalid?: boolean;
 }
 
+/**
+ * One bordered field holding an InputGroupInput or InputGroupTextarea and its addons, with one focus ring for all of
+ * them. A div with role="group" unless you pass another role; other attributes (aria-label…) go on it.
+ */
 export function InputGroup(props: InputGroupProps) {
   const rest = omit(props, "disabled", "invalid", "class", "children");
   return (
@@ -32,14 +42,21 @@ export function InputGroup(props: InputGroupProps) {
 }
 
 export interface InputGroupAddonProps extends JSX.HTMLAttributes<HTMLDivElement> {
-  /** Which side of the input the addon sits on. */
+  /**
+   * Side of the control the addon sits on. With a textarea, addons are full-width rows instead: start above it, end
+   * below. Default "start".
+   */
   align?: "start" | "end";
 }
 
+/**
+ * Text, icons or InputGroupButtons beside the control; place it directly inside InputGroup. A click on it focuses the
+ * group's first input or textarea, as in a text field, unless it lands on a button, link, input or textarea inside;
+ * onClick runs after, on every click. Other attributes go on the div.
+ */
 export function InputGroupAddon(props: InputGroupAddonProps) {
   const rest = omit(props, "align", "class", "children", "onClick");
   const align = () => props.align ?? "start";
-  // Clicking the addon's empty space focuses the group's input, like clicking inside a text field.
   const onClick: JSX.EventHandler<HTMLDivElement, MouseEvent> = (e) => {
     if (!e.target.closest("button, a, input, textarea")) e.currentTarget.parentElement?.querySelector<HTMLElement>("input, textarea")?.focus();
     callHandler(props.onClick, e);
@@ -58,6 +75,10 @@ export function InputGroupAddon(props: InputGroupAddonProps) {
 
 export interface InputGroupInputProps extends JSX.InputHTMLAttributes<HTMLInputElement> {}
 
+/**
+ * The group's borderless input; input attributes go on it. Disabled when it or the group is; aria-invalid="true" when
+ * the group is invalid, otherwise its own aria-invalid.
+ */
 export function InputGroupInput(props: InputGroupInputProps) {
   const rest = omit(props, "class", "disabled");
   const g = useGroup();
@@ -73,6 +94,10 @@ export function InputGroupInput(props: InputGroupInputProps) {
 
 export interface InputGroupTextareaProps extends JSX.TextareaHTMLAttributes<HTMLTextAreaElement> {}
 
+/**
+ * The group's borderless textarea (at least 64px tall, resizes vertically); textarea attributes go on it. Disabled
+ * and aria-invalid as InputGroupInput.
+ */
 export function InputGroupTextarea(props: InputGroupTextareaProps) {
   const rest = omit(props, "class", "disabled");
   const g = useGroup();
@@ -88,6 +113,7 @@ export function InputGroupTextarea(props: InputGroupTextareaProps) {
 
 export interface InputGroupTextProps extends JSX.HTMLAttributes<HTMLSpanElement> {}
 
+/** Muted text that doesn't wrap, for an addon: a prefix, unit or character count. Other attributes go on the span. */
 export function InputGroupText(props: InputGroupTextProps) {
   const rest = omit(props, "class");
   return <span {...rest} class={["ds-input-group__text", props.class]} />;
@@ -95,6 +121,7 @@ export function InputGroupText(props: InputGroupTextProps) {
 
 export type InputGroupButtonProps = ButtonProps;
 
+/** A Button for an addon: variant "ghost" and size "sm" unless you pass others; disabled when it or the group is. */
 export function InputGroupButton(props: InputGroupButtonProps) {
   const rest = omit(props, "variant", "size", "class", "disabled");
   const g = useGroup();

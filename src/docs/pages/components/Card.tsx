@@ -6,15 +6,16 @@ import { Button } from "../../../components/Button";
 import "./Card.css";
 
 const props: PropRow[] = [
-  ["title", "string", "-", "Optional heading rendered at the top."],
-  ["variant", '"default" | "muted" | "flat"', '"default"', "Surface treatment. Muted uses the page background; flat removes the shadow."],
-  ["padding", '"none" | "sm" | "md" | "lg"', '"md"', "Inner padding. Use none for edge-to-edge media."],
-  ["interactive", "boolean", "false", "Adds hover elevation and focus ring."],
-  ["footer", "JSX.Element", "-", "Footer area separated by a divider."],
-  ["href", "string", "-", "Renders the whole card as a link (<a>) with hover and focus styles. target and rel pass through."],
-  ["target / rel", "string", "-", "Native link attributes, used when href is set."],
-  ["children", "JSX.Element", "-", "Card body."],
-  ["class", "string", "-", "Extra class names. Other HTML attributes pass through."],
+  ["title", "string", "-", "Heading at the top, an h3; not set as the title attribute."],
+  ["variant", '"default" | "muted" | "flat"', '"default"', "Background: muted is --ds-bg-alt, flat is transparent. Every variant keeps the border and has no shadow."],
+  ["padding", '"none" | "sm" | "md" | "lg"', '"md"', "Inner padding: 0, 12, 16 or 24px. Use none for edge-to-edge media."],
+  ["interactive", "boolean", "false", "Adds a pointer cursor, a lift on hover and a focus ring while the card or anything in it has focus."],
+  ["footer", "JSX.Element", "-", "Footer under a divider; its children sit in a row, spaced apart."],
+  ["href", "string", "-", "Renders the whole card as a link (<a>) with the interactive styles."],
+  ["target / rel", "string", "-", "Link attributes, for use with href."],
+  ["children", "JSX.Element", "-", "Card body, between the title and the footer."],
+  ["class", "string", "-", "Extra class names."],
+  ["...rest", "section or a attributes", "-", "Forwarded to the root: id, tabindex, aria-*, event handlers and so on."],
 ];
 
 export default function CardPage() {
@@ -34,10 +35,10 @@ export default function CardPage() {
 </Card>`} />
       </Section>
 
-      <Section title="Variants" description="Default, muted (page background) and flat (no shadow).">
-        <Example class="cardp__row" code={`<Card variant="default" title="default">…</Card>
-<Card variant="muted" title="muted">…</Card>
-<Card variant="flat" title="flat">…</Card>`}>
+      <Section title="Variants" description="Default is the surface color, muted is --ds-bg-alt and flat is transparent; all three keep the border.">
+        <Example class="cardp__row" code={`<Card variant="default" title="default"><p>A default card.</p></Card>
+<Card variant="muted" title="muted"><p>A muted card.</p></Card>
+<Card variant="flat" title="flat"><p>A flat card.</p></Card>`}>
           <For each={["default", "muted", "flat"] as const}>{(v) => (
             <Card variant={v} title={v}><p>A {v} card.</p></Card>
           )}</For>
@@ -45,10 +46,10 @@ export default function CardPage() {
       </Section>
 
       <Section title="Padding" description={<>Use <code>none</code> for edge-to-edge media.</>}>
-        <Example class="cardp__row" code={`<Card padding="none">…</Card>
-<Card padding="sm">…</Card>
-<Card padding="md">…</Card>
-<Card padding="lg">…</Card>`}>
+        <Example class="cardp__row" code={`<Card padding="none"><p>No padding</p></Card>
+<Card padding="sm"><p>Padding sm</p></Card>
+<Card padding="md"><p>Padding md</p></Card>
+<Card padding="lg"><p>Padding lg</p></Card>`}>
           <For each={["none", "sm", "md", "lg"] as const}>{(p) => (
             <Card padding={p}><p>{p === "none" ? "No padding" : `Padding ${p}`}</p></Card>
           )}</For>
@@ -68,17 +69,17 @@ export default function CardPage() {
         </Example>
       </Section>
 
-      <Section title="Interactive" description="Adds hover elevation and a focus ring.">
+      <Section title="Interactive" description="Adds a pointer cursor, a lift on hover and a focus ring.">
         <Example class="cardp__demo" code={`<Card interactive tabindex={0} title="Open dashboard">
-  Hover or focus to see elevation.
+  <p>Hover to lift it; focus shows a ring.</p>
 </Card>`}>
-          <Card interactive tabindex={0} title="Open dashboard"><p>Hover or focus to see elevation.</p></Card>
+          <Card interactive tabindex={0} title="Open dashboard"><p>Hover to lift it; focus shows a ring.</p></Card>
         </Example>
       </Section>
 
       <Section title="Link card" description={<>With <code>href</code> the whole card is one link, with the interactive hover and focus styles. Don't put buttons or other links inside it.</>}>
         <Example class="cardp__demo" code={`<Card href="#/components/card" title="Read the card guide" footer="2 min read">
-  Variants, padding and footers.
+  <p>Variants, padding and footers.</p>
 </Card>`}>
           <Card href="#/components/card" title="Read the card guide" footer="2 min read"><p>Variants, padding and footers.</p></Card>
         </Example>
@@ -95,7 +96,7 @@ export default function CardPage() {
         <ul>
           <li>The card renders a <code>section</code> (an <code>a</code> with <code>href</code>, named by its whole text); the title is an <code>h3</code>, so keep heading levels in order.</li>
           <li>An interactive card should contain a real link or button, or be given a role and <code>tabindex</code> with key handling.</li>
-          <li>Focus is shown with a visible ring using the focus token in light and dark themes.</li>
+          <li>Interactive and link cards show a ring in the focus color while they or anything in them has focus.</li>
         </ul>
       </Section>
 

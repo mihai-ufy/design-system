@@ -6,25 +6,33 @@ import { arrowDown } from "../../icons/glyphs";
 import { callHandler } from "../callHandler";
 
 export interface MessageScrollerProps extends JSX.HTMLAttributes<HTMLDivElement> {
-  /** Follow new content while the reader is at the bottom. Scrolling away releases follow mode. Default true. */
+  /**
+   * Follow new content while the reader is at the bottom: added rows, streamed text and content growing in place (an
+   * image loading). Scrolling away releases follow mode; the jump button re-engages it. Default true.
+   */
   autoScroll?: boolean;
-  /** Where the transcript opens. Default "end". */
+  /** Where the transcript opens. With "start", also set autoScroll={false}, or new rows pull a log that still fits to the end. Default "end". */
   defaultScrollPosition?: "start" | "end";
   /** Pixels from the bottom still counted as "at the end". Default 24. */
   threshold?: number;
-  /** Accessible name of the scrollable log. Default "Messages". */
+  /** Accessible name of the scrollable log; an aria-label attribute is used when label is unset. Default "Messages". */
   label?: string;
   /** Accessible name of the jump button. Default "Scroll to latest message". */
   buttonLabel?: string;
-  /** Set while a reply streams so screen readers wait for the completed row. */
+  /** Sets aria-busy on the log while a reply streams, so screen readers wait for the completed row. Default false. */
   busy?: boolean;
-  /** Called when the reader moves away from / back to the end. */
+  /**
+   * Called with false when the log leaves the end (scrolled up, content grew with autoScroll off, or it opened at the
+   * start of a long transcript) and with true when it is back. The viewport carries `data-at-end` while at the end.
+   */
   onAtEndChange?: (atEnd: boolean) => void;
 }
 
 /**
  * Chat transcript container: sticks to the bottom as messages arrive and offers a "scroll to latest" button when scrolled away.
- * `ref` and the other HTML attributes go to the scrollable viewport (`role="log"`), not the outer wrapper.
+ * It fills its parent's height. `class` goes on the outer wrapper; `ref` and the other HTML attributes go to the
+ * scrollable viewport (`role="log"`), whose role, tabindex and live-region attributes are fixed. The rows sit in a flex
+ * column with a gap. The jump button moves focus to the log.
  */
 export function MessageScroller(props: MessageScrollerProps) {
   const rest = omit(

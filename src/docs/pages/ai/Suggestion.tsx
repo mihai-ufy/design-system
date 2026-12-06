@@ -16,21 +16,26 @@ const sample = [
 ];
 
 const suggestionsProps: PropRow[] = [
-  ["label", "string", '"Suggestions"', "Accessible name of the group."],
+  ["label", "string", '"Suggestions"', "Accessible name of the group; an aria-label attribute is ignored."],
   ["children", "JSX.Element", "-", "Suggestion buttons."],
+  ["onKeyDown", "keydown handler", "-", "Runs before the arrow-key handling; preventDefault() in it skips the move."],
+  ["class", "string", "-", "Extra class names."],
+  ["...rest", "div attributes", "-", 'Forwarded to the div (id, style, data-* and so on); role is always "group".'],
 ];
 
 const suggestionProps: PropRow[] = [
-  ["suggestion", "string", "-", "Prompt text; shown as the label when no children are given."],
-  ["onSuggestionClick", "(suggestion: string) => void", "-", "Called with the prompt on click."],
+  ["suggestion", "string", "-", "Required. Prompt text; shown as the label when no children are given."],
+  ["onSuggestionClick", "(suggestion: string) => void", "-", "Called with suggestion (not the children) on click, Enter or Space."],
   ["variant", '"secondary" | "primary" | "ghost"', '"secondary"', "Button style."],
-  ["size", '"sm" | "md"', '"sm"', "Button size."],
-  ["disabled", "boolean", "false", "Disables the button. Other button attributes are passed through."],
+  ["size", '"sm" | "md"', '"sm"', "Button height and padding."],
+  ["disabled", "boolean", "false", "Disables the button; arrow keys skip it."],
   ["children", "JSX.Element", "suggestion", "Custom label."],
+  ["class", "string", "-", "Extra class names."],
+  ["...rest", "button attributes", "-", 'Forwarded to the button (aria-label, title and so on); type defaults to "button".'],
 ];
 
 const listProps: PropRow[] = [
-  ["items", "string[]", "-", "Prompts to render."],
+  ["items", "string[]", "-", "Required. Prompts to render, one default Suggestion each."],
   ["onSelect", "(suggestion: string) => void", "-", "Called with the clicked prompt."],
   ["label", "string", '"Suggestions"', "Accessible name of the group."],
 ];
@@ -105,8 +110,8 @@ export default function SuggestionPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>The row is a labelled <code>group</code> of native buttons.</li>
-          <li>Left/Right arrows, Home and End move focus between suggestions; Enter or Space sends.</li>
+          <li>The row is a labelled <code>group</code> of native buttons; every suggestion is a Tab stop.</li>
+          <li>Left/Right arrows (swapped in RTL) move focus between enabled suggestions, wrapping at the ends; Home and End jump to the first and last. Enter or Space sends.</li>
           <li>Focus rings use the design system focus token.</li>
         </ul>
       </Section>
@@ -118,7 +123,7 @@ export default function SuggestionPage() {
         <SubSection title="Suggestion" description="One pill button.">
           <PropsTable rows={suggestionProps} />
         </SubSection>
-        <SubSection title="SuggestionList" description="Shortcut that renders a row from strings.">
+        <SubSection title="SuggestionList" description="Shortcut that renders a row from strings; takes no class or other attributes.">
           <PropsTable rows={listProps} />
         </SubSection>
       </Section>

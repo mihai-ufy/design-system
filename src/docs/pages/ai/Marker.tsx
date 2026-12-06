@@ -5,17 +5,19 @@ import { Icon } from "../../../icons";
 
 const markerProps: PropRow[] = [
   ["variant", '"default" | "border" | "separator"', '"default"', "Inline note, note with bottom rule, or centred label between rules."],
-  ["role", "string", "-", 'Forwarded. Use role="status" for live progress markers.'],
-  ["class", "string", "-", "Extra class names. Other div attributes are forwarded."],
+  ["role", "string", "-", 'None by default. Use role="status" for live progress markers.'],
+  ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the <div>."],
 ];
 
 const iconProps: PropRow[] = [
-  ["children", "JSX.Element", "-", "Decorative icon (aria-hidden), sized to 14px."],
+  ["children", "JSX.Element", "-", "Decorative icon, always aria-hidden; an svg is drawn at 14px."],
+  ["class / …", "string / span attributes", "-", "Extra class names; other attributes go on the <span>."],
 ];
 
 const contentProps: PropRow[] = [
-  ["shimmer", "boolean", "false", "Animates the text for streaming/in-progress (static under reduced motion)."],
+  ["shimmer", "boolean", "false", "Sweeps a highlight across the text for work in progress (plain muted text under reduced motion)."],
   ["children", "JSX.Element", "-", "The marker text."],
+  ["class / …", "string / span attributes", "-", "Extra class names; other attributes go on the <span>."],
 ];
 
 export default function MarkerPage() {
@@ -83,8 +85,8 @@ export default function MarkerPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Labeled dividers do not use <code>role="separator"</code>, so the text is announced; the rules are CSS only.</li>
-          <li>Icons are <code>aria-hidden</code>.</li>
+          <li>Markers have no role unless you pass one: labeled dividers do not use <code>role="separator"</code>, so the text is announced; the rules are CSS only.</li>
+          <li>Icons are always <code>aria-hidden</code>.</li>
           <li>Shimmer stops under <code>prefers-reduced-motion</code>.</li>
         </ul>
       </Section>

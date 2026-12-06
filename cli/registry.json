@@ -375,7 +375,7 @@
       "status": "available",
       "category": "layout",
       "import": "Card",
-      "description": "Surface container with optional title that groups related content.",
+      "description": "Bordered surface that groups related content, with an optional h3 title and footer; with href the whole card is a link.",
       "useWhen": [
         "group related content or settings",
         "dashboard tiles",
@@ -397,50 +397,63 @@
         {
           "name": "title",
           "type": "string",
-          "description": "Optional heading rendered as <h3>."
+          "description": "Heading at the top, rendered as <h3 class=\"ds-card__title\">; not set as the title attribute."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Card content."
+          "description": "Card body, between the title and the footer."
         },
         {
           "name": "variant",
           "type": "\"default\" | \"muted\" | \"flat\"",
-          "description": "Style."
+          "description": "Background: muted is --ds-bg-alt, flat is transparent; every variant keeps the border and has no shadow.",
+          "default": "default"
         },
         {
           "name": "padding",
           "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
-          "description": "Padding."
+          "description": "Inner padding: 0, 12, 16 or 24px (--ds-space-3, -4, -6). Use none for edge-to-edge media.",
+          "default": "md"
         },
         {
           "name": "interactive",
           "type": "boolean",
-          "description": "Hover affordance."
+          "description": "Pointer cursor, a lift on hover and a focus ring while the card or anything in it has focus; use with a link or button inside, or tabindex.",
+          "default": "false"
         },
         {
           "name": "footer",
           "type": "JSX.Element",
-          "description": "Footer."
+          "description": "Actions or metadata in a <footer> under a divider, laid out in a row spaced apart."
         },
         {
           "name": "href",
           "type": "string",
-          "description": "Render the whole card as a link (<a class=\"ds-card\">) with hover and focus styles; target and rel pass through. No links or buttons inside."
+          "description": "Render the whole card as a link (<a class=\"ds-card\">) with the interactive styles. No links or buttons inside."
         },
         {
           "name": "target",
           "type": "string",
-          "description": "Link target when `href` is set."
+          "description": "Link target, for use with href."
         },
         {
           "name": "rel",
           "type": "string",
-          "description": "Link relationship when `href` is set."
+          "description": "Link rel, for use with href."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root <section> (<a> with href): id, tabindex, aria-*, event handlers, etc."
         }
       ],
-      "example": "<Card title=\"Profile\">...</Card>",
+      "example": "<Card title=\"Deployment\" footer={<Button size=\"sm\">Redeploy</Button>}>Production is live and healthy.</Card>",
       "related": [
         "Table",
         "Collapse"
@@ -1591,7 +1604,7 @@
       "name": "Browser",
       "status": "available",
       "category": "layout",
-      "description": "Browser window frame wrapping content.",
+      "description": "Browser window frame (toolbar with three dots and an optional address) around a padded body of content. The toolbar is decorative and aria-hidden.",
       "keywords": [
         "browser",
         "window",
@@ -1604,17 +1617,31 @@
         {
           "name": "url",
           "type": "string",
-          "description": "Address bar text."
+          "description": "Address shown in the toolbar; without it the toolbar shows only the dots. Hidden from assistive tech like the rest of the toolbar."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Content inside the frame."
+          "description": "Content inside the frame, in a padded body."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, style, data-*, etc. To name the frame, pass a role such as \"figure\" with an aria-label."
         }
       ],
+      "example": "<Browser url=\"example.com/dashboard\">Hello from inside the browser frame.</Browser>",
       "useWhen": [
         "mockup of a page",
         "preview a site or screenshot"
+      ],
+      "avoidWhen": [
+        "mobile mockups (use Phone)"
       ],
       "related": [
         "Phone",
@@ -2383,7 +2410,7 @@
       "name": "Feedback",
       "status": "available",
       "category": "feedback",
-      "description": "Rating and comment form.",
+      "description": "Form with a 1-5 rating (five face icons in a radiogroup) and an optional comment; \"Send feedback\" is disabled until a rating is picked, and once sent \"Thanks for your feedback!\" (role=status) replaces the form until it remounts.",
       "keywords": [
         "feedback",
         "rating",
@@ -2395,28 +2422,44 @@
         {
           "name": "onSubmit",
           "type": "(rating: number, comment: string) => void",
-          "description": "Submit handler."
+          "description": "Called on send with the rating (1 \"Very unhappy\" to 5 \"Very happy\") and the comment (\"\" if empty)."
         },
         {
           "name": "label",
           "type": "string",
-          "description": "Form label.",
+          "description": "Title above the ratings; also the radiogroup's accessible name.",
           "default": "How was your experience?"
         },
         {
           "name": "placeholder",
           "type": "string",
-          "description": "Comment placeholder.",
+          "description": "Placeholder of the comment field (named \"Comment\").",
           "default": "Tell us more (optional)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root form."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <form>: id, aria-*, data-*, etc. Children are ignored."
         }
       ],
+      "example": "<Feedback label=\"How was checkout?\" onSubmit={(rating, comment) => send(rating, comment)} />",
       "useWhen": [
         "collect rating and comment",
         "page feedback widget"
       ],
+      "avoidWhen": [
+        "more than one question (compose Radio, Choicebox and Textarea in a form)"
+      ],
       "related": [
         "Textarea",
-        "Popover"
+        "Popover",
+        "Radio",
+        "Choicebox"
       ]
     },
     {
@@ -4087,26 +4130,28 @@
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Trigger area that responds to right-click.",
+          "description": "Content of the trigger area (a div); a right-click on it, or a touch or pen press held for 700 ms, opens the menu at that point.",
           "required": true
         },
         {
           "name": "items",
           "type": "MenuEntry[]",
-          "description": "Items, separators and groups (same as Menu).",
+          "description": "Items, separators and groups, same shape as Menu (label, onSelect, disabled, danger, shortcut, icon, href).",
           "required": true
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "Show the native browser menu instead."
+          "description": "Show the native browser menu instead; a long press does nothing.",
+          "default": "false"
         },
         {
           "name": "triggerClass",
           "type": "string",
-          "description": "Replaces the default trigger area class."
+          "description": "Replaces the default trigger area class (ds-context-menu__trigger, a dashed box at least 120px tall) and its styles."
         }
       ],
+      "example": "<ContextMenu items={[{ label: \"Copy\", shortcut: \"Ctrl+C\", onSelect: copy }, { type: \"separator\" }, { label: \"Delete\", danger: true, onSelect: remove }]}>Right click here</ContextMenu>",
       "import": "ContextMenu"
     },
     {
@@ -4985,7 +5030,7 @@
       "name": "Direction",
       "status": "available",
       "category": "layout",
-      "description": "Context provider that sets text direction (ltr/rtl) for a subtree via a dir wrapper and a useDirection() hook.",
+      "description": "Context provider that sets text direction (ltr/rtl) for a subtree via a dir wrapper (display: contents) and a useDirection() hook; portaled overlays read it to mirror themselves.",
       "useWhen": [
         "supporting right-to-left languages",
         "components need to read the current direction",
@@ -5005,20 +5050,38 @@
         "locale"
       ],
       "related": [
-        "Separator"
+        "Tooltip",
+        "Popover",
+        "Menu"
       ],
       "props": [
         {
           "name": "direction",
           "type": "\"ltr\" | \"rtl\"",
-          "description": "Text direction for the subtree; inherits parent, else ltr."
+          "description": "Text direction for the subtree: the wrapper's dir and what useDirection() returns inside. Default: a parent provider's direction (an ancestor's dir attribute isn't read), else \"ltr\"."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "Extra class names on the wrapper."
+          "description": "Extra class names on the wrapper (display: contents, so it draws no box)."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Content rendered inside the wrapper."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the wrapper div: lang, id, data-*, etc. dir always comes from direction."
+        },
+        {
+          "name": "useDirection()",
+          "type": "() => \"ltr\" | \"rtl\"",
+          "description": "Hook: accessor for the nearest DirectionProvider's direction, \"ltr\" outside any provider. It doesn't read dir attributes, so <html dir=\"rtl\"> alone still gives \"ltr\"."
         }
       ],
+      "example": "<DirectionProvider direction=\"rtl\" lang=\"ar\"><App /></DirectionProvider>",
       "import": "DirectionProvider",
       "exports": [
         "DirectionProvider",
@@ -5057,20 +5120,62 @@
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "InputGroup: disables contained controls.",
+          "description": "Disables the InputGroupInput, InputGroupTextarea and InputGroupButton inside (not other controls) and dims the group.",
           "default": "false"
         },
         {
           "name": "invalid",
           "type": "boolean",
-          "description": "InputGroup: danger styling and aria-invalid on controls.",
+          "description": "Danger border and focus ring; sets aria-invalid=\"true\" on the InputGroupInput and InputGroupTextarea inside, in place of their own.",
           "default": "false"
         },
         {
-          "name": "align",
+          "name": "role",
+          "type": "string",
+          "default": "group",
+          "description": "Replaces the group role of the root div; name the group with aria-label."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root div. Every part takes class."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Every part forwards its element's attributes (div, input, textarea, span, button): aria-label, id, placeholder, value, data-*, etc."
+        },
+        {
+          "name": "InputGroupAddon.align",
           "type": "\"start\" | \"end\"",
-          "description": "InputGroupAddon: side of the control.",
+          "description": "Side of the control the addon sits on; with a textarea, addons are full-width rows instead (start above, end below). Place addons directly inside InputGroup.",
           "default": "start"
+        },
+        {
+          "name": "InputGroupAddon.onClick",
+          "type": "(e: MouseEvent) => void",
+          "description": "Runs on every click in the addon. A click that isn't on a button, link, input or textarea inside first focuses the group's first input or textarea."
+        },
+        {
+          "name": "InputGroupInput",
+          "type": "input attributes",
+          "description": "The group's borderless input. Disabled when it or the group is; aria-invalid=\"true\" when the group is invalid, otherwise its own."
+        },
+        {
+          "name": "InputGroupTextarea",
+          "type": "textarea attributes",
+          "description": "Borderless textarea, at least 64px tall, resizing vertically; disabled and aria-invalid as InputGroupInput."
+        },
+        {
+          "name": "InputGroupText",
+          "type": "span attributes",
+          "description": "Muted text that doesn't wrap, for an addon: a prefix, unit or character count."
+        },
+        {
+          "name": "InputGroupButton",
+          "type": "ButtonProps",
+          "default": "variant \"ghost\", size \"sm\"",
+          "description": "Compact Button for an addon; disabled when it or the group is. An icon-only one needs aria-label."
         }
       ],
       "example": "<InputGroup><InputGroupAddon><InputGroupText>https://</InputGroupText></InputGroupAddon><InputGroupInput aria-label=\"Domain\" /><InputGroupAddon align=\"end\"><InputGroupButton>Go</InputGroupButton></InputGroupAddon></InputGroup>",
@@ -6004,22 +6109,66 @@
       "name": "Marker",
       "status": "available",
       "category": "ai",
-      "description": "Inline status/note/divider in a conversation timeline. Pass role=\"status\" for live progress markers.",
+      "description": "Inline status, note or labeled divider in a conversation timeline, in small muted text. Compose with MarkerIcon and MarkerContent; pass role=\"status\" for live progress markers.",
       "useWhen": [
-        "building marker UI in an AI or chat interface"
+        "date or unread boundary in a conversation (separator variant)",
+        "system note in a timeline, e.g. conversation resumed or model switched",
+        "live progress line while an agent works (role=\"status\" with a shimmering MarkerContent)"
+      ],
+      "avoidWhen": [
+        "a point the user can act on, such as restoring (use Checkpoint)",
+        "a divider without a label (use Separator)"
       ],
       "keywords": [
         "ai",
-        "marker"
+        "marker",
+        "divider",
+        "separator",
+        "status",
+        "system message",
+        "timeline",
+        "shimmer"
       ],
-      "related": [],
+      "related": [
+        "Checkpoint",
+        "Separator",
+        "Chat"
+      ],
       "props": [
         {
           "name": "variant",
           "type": "\"default\" | \"border\" | \"separator\"",
-          "description": "default: inline note. border: adds a bottom rule. separator: centered label between rules."
+          "default": "default",
+          "description": "default: inline note. border: adds a bottom rule. separator: label centered between rules."
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "description": "None by default, so a separator's label is read as text. Pass role=\"status\" for live progress markers."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root div. Every part takes class."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Every part forwards its element's attributes (div, span): id, aria-live, data-*, etc."
+        },
+        {
+          "name": "MarkerIcon",
+          "type": "span attributes",
+          "description": "Decorative icon slot, always aria-hidden; an svg inside is drawn at 14px."
+        },
+        {
+          "name": "MarkerContent.shimmer",
+          "type": "boolean",
+          "default": "false",
+          "description": "Sweeps a highlight across the text for work in progress; plain muted text under prefers-reduced-motion."
         }
       ],
+      "example": "<Marker role=\"status\">\n  <MarkerIcon><Icon name=\"clock\" size=\"xs\" /></MarkerIcon>\n  <MarkerContent shimmer>Searching the web</MarkerContent>\n</Marker>",
       "import": "Marker",
       "exports": [
         "Marker",
@@ -6085,58 +6234,90 @@
       "name": "MessageScroller",
       "status": "available",
       "category": "ai",
-      "description": "Chat transcript container: sticks to the bottom as messages arrive and offers a \"scroll to latest\" button when scrolled away.",
+      "description": "Chat transcript container (a focusable role=log live region): sticks to the bottom as messages arrive and offers a \"scroll to latest\" button when scrolled away. Fills its parent's height.",
       "useWhen": [
-        "building message scroller UI in an AI or chat interface"
+        "a chat or agent transcript built from your own rows (Bubble, Message)",
+        "a log that should follow new and streamed content until the reader scrolls up"
+      ],
+      "avoidWhen": [
+        "a complete chat with message layout and composer (use Chat)",
+        "a plain scroll area (use Scroller)"
       ],
       "keywords": [
         "ai",
         "message",
-        "scroller"
+        "scroller",
+        "transcript",
+        "chat",
+        "log",
+        "autoscroll",
+        "scroll to bottom"
       ],
-      "related": [],
+      "related": [
+        "Chat",
+        "Bubble",
+        "Message",
+        "Scroller"
+      ],
       "props": [
         {
           "name": "autoScroll",
           "type": "boolean",
-          "description": "Follow new content while the reader is at the bottom, including content that grows without a DOM change (an image finishing loading). Scrolling away releases follow mode. Default true."
+          "default": "true",
+          "description": "Follow new content while the reader is at the bottom: added rows, streamed text and content that grows without a DOM change (an image finishing loading). Scrolling away releases follow mode; the jump button re-engages it."
         },
         {
           "name": "defaultScrollPosition",
           "type": "\"start\" | \"end\"",
-          "description": "Where the transcript opens. Default \"end\"."
+          "default": "end",
+          "description": "Where the transcript opens. With \"start\", also set autoScroll={false} or new rows pull a log that still fits to the end."
         },
         {
           "name": "threshold",
           "type": "number",
-          "description": "Pixels from the bottom still counted as \"at the end\". Default 24."
+          "default": "24",
+          "description": "Pixels from the bottom still counted as \"at the end\"."
         },
         {
           "name": "label",
           "type": "string",
-          "description": "Accessible name of the scrollable log. Default \"Messages\"."
+          "default": "Messages",
+          "description": "Accessible name of the scrollable log; an aria-label attribute is used when label is unset."
         },
         {
           "name": "buttonLabel",
           "type": "string",
-          "description": "Accessible name of the jump button. Default \"Scroll to latest message\"."
+          "default": "Scroll to latest message",
+          "description": "Accessible name of the jump button, which scrolls to the end and moves focus to the log."
         },
         {
           "name": "busy",
           "type": "boolean",
-          "description": "Set while a reply streams so screen readers wait for the completed row."
+          "default": "false",
+          "description": "Sets aria-busy on the log while a reply streams, so screen readers wait for the completed row."
         },
         {
           "name": "onAtEndChange",
           "type": "(atEnd: boolean) => void",
-          "description": "Called when the reader moves away from / back to the end."
+          "description": "Called with false when the log leaves the end (scrolled up, content grew with autoScroll off, or it opened at the start of a long transcript) and with true when it is back. The viewport carries data-at-end while at the end."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the outer wrapper (the frame holding the viewport and the jump button)."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "The transcript rows, stacked in a flex column with a gap."
         },
         {
           "name": "...JSX.HTMLAttributes",
           "type": "native",
-          "description": "Forwarded to the scrollable viewport: ref, id, data-*, onScroll, etc."
+          "description": "Forwarded to the scrollable viewport: ref, id, data-*, onScroll, etc. Its role, tabindex, aria-live and aria-relevant are fixed."
         }
       ],
+      "example": "<div style={{ height: \"320px\" }}><MessageScroller label=\"Conversation\" busy={streaming()}>{rows}</MessageScroller></div>",
       "import": "MessageScroller",
       "exports": [
         "MessageScroller"
@@ -6386,57 +6567,113 @@
       "name": "Questionnaire",
       "status": "available",
       "category": "ai",
-      "description": "Step-by-step question flow: one fieldset at a time, with progress, validation and Previous / Skip / Next / Submit.",
+      "description": "Step-by-step question flow: one fieldset at a time, with validation and Skip / Next / Submit; a progress bar and Previous when there is more than one question.",
       "useWhen": [
-        "building questionnaire UI in an AI or chat interface"
+        "an AI needs a few answers from the user before it continues",
+        "multiple-choice or free-text questions asked one at a time in a chat"
+      ],
+      "avoidWhen": [
+        "long forms (use Field components in a regular form)"
       ],
       "keywords": [
         "ai",
-        "questionnaire"
+        "questionnaire",
+        "questions",
+        "survey",
+        "multiple choice",
+        "clarifying questions"
       ],
-      "related": [],
+      "related": [
+        "Confirmation",
+        "Suggestion",
+        "Field"
+      ],
       "props": [
         {
           "name": "items",
           "type": "QuestionnaireItem[]",
+          "required": true,
           "description": "Questions, shown one at a time: { name, prompt, description?, required?, multiple?, choices?, input? }."
+        },
+        {
+          "name": "items[].name",
+          "type": "string",
+          "required": true,
+          "description": "Key of the question's answer in onSubmit's answers."
+        },
+        {
+          "name": "items[].prompt",
+          "type": "JSX.Element",
+          "required": true,
+          "description": "The question, rendered as the fieldset's legend."
+        },
+        {
+          "name": "items[].description",
+          "type": "JSX.Element",
+          "description": "Helper text under the prompt, linked with aria-describedby."
+        },
+        {
+          "name": "items[].required",
+          "type": "boolean",
+          "default": "false",
+          "description": "Next and Submit show an error until it has an answer (spaces alone don't count), and Skip is hidden."
+        },
+        {
+          "name": "items[].multiple",
+          "type": "boolean",
+          "default": "false",
+          "description": "Checkboxes (answer string[]) instead of radios (answer string)."
+        },
+        {
+          "name": "items[].choices",
+          "type": "{ value: string; label: JSX.Element; disabled?: boolean }[]",
+          "description": "Fixed options: value goes in the answers, label is shown, a disabled one can't be picked."
+        },
+        {
+          "name": "items[].input",
+          "type": "{ label: string; placeholder?: string }",
+          "description": "Free-text field named by label; the answer is the trimmed text. With multiple it is added after the picked values; otherwise typing clears the picked choice and picking one clears the text."
         },
         {
           "name": "onSubmit",
           "type": "(answers: QuestionnaireAnswers) => void | Promise<unknown>",
-          "description": "Called with the answers once the last question is submitted. Skipped questions are omitted. Return a Promise to keep the form busy (locked, Submit loading) until it settles."
+          "description": "Called with { [name]: string | string[] } on Submit (or Skip) on the last question. Unanswered questions are omitted; Skip doesn't clear an answer already given. Return a Promise to keep the form busy (locked, Submit loading) until it settles."
         },
         {
           "name": "onStepChange",
           "type": "(index: number) => void",
-          "description": "Called whenever the active step changes."
+          "description": "Called with the new index when Next, Skip or Previous changes the question."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "Locks every control."
+          "default": "false",
+          "description": "Disables the questions and the Previous, Skip and Submit buttons (not actions)."
         },
         {
           "name": "busy",
           "type": "boolean",
-          "description": "Locks every control, sets aria-busy and shows Submit loading, e.g. while the answers are being sent."
+          "default": "false",
+          "description": "Locks the questions and buttons like disabled (not actions), sets aria-busy and shows Submit loading (it stays focusable), e.g. while the answers are being sent."
         },
         {
           "name": "actions",
           "type": "JSX.Element",
-          "description": "Extra controls for the action row, e.g. a \"Decline\" button."
+          "description": "Extra controls for the action row, before Skip and Submit, e.g. a \"Decline\" button. disabled and busy don't lock them."
         },
         {
           "name": "label",
           "type": "string",
+          "default": "Questionnaire",
           "description": "Accessible name of the form."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "class."
+          "description": "Extra class on the form. Questionnaire takes no other HTML attributes."
         }
       ],
+      "example": "<Questionnaire items={[{ name: \"scope\", required: true, prompt: \"Where should the session live?\", choices: [{ value: \"cookie\", label: \"HTTP-only cookie\" }, { value: \"memory\", label: \"In memory\" }] }]} onSubmit={(answers) => reply(answers)} />",
       "import": "Questionnaire",
       "exports": [
         "Questionnaire"
@@ -6767,37 +7004,99 @@
       "name": "Suggestion",
       "status": "available",
       "category": "ai",
-      "description": "A single pill button that sends a short prompt.",
+      "description": "A pill button that sends a short prompt with one click. Suggestions groups them in a horizontally scrollable row with arrow-key focus; SuggestionList renders that row from strings.",
       "useWhen": [
-        "building suggestion UI in an AI or chat interface"
+        "starter prompts above a prompt input or in an empty conversation",
+        "one-click follow-up questions after an answer"
+      ],
+      "avoidWhen": [
+        "actions that don't send a prompt (use Button or ToggleGroup)"
       ],
       "keywords": [
         "ai",
-        "suggestion"
+        "suggestion",
+        "prompt",
+        "chip"
       ],
-      "related": [],
+      "related": [
+        "PromptInput",
+        "Chat",
+        "Button"
+      ],
       "props": [
         {
           "name": "suggestion",
           "type": "string",
+          "required": true,
           "description": "The prompt text sent on click. Also used as the label if no children."
         },
         {
           "name": "onSuggestionClick",
           "type": "(suggestion: string) => void",
-          "description": "on Suggestion Click."
+          "description": "Called with suggestion (not the children) on click, Enter or Space."
         },
         {
           "name": "variant",
           "type": "\"secondary\" | \"primary\" | \"ghost\"",
-          "description": "variant."
+          "default": "secondary",
+          "description": "Button style."
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\"",
-          "description": "size."
+          "default": "sm",
+          "description": "Button height and padding."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Custom label; the suggestion text when absent."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the button. Suggestions takes class too; SuggestionList takes no class or other attributes."
+        },
+        {
+          "name": "...JSX.ButtonHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <button>: disabled (arrow keys skip it), aria-label, title, etc. type defaults to \"button\"."
+        },
+        {
+          "name": "Suggestions",
+          "type": "div attributes",
+          "description": "The row around Suggestion buttons (its children): a group that scrolls sideways. Left/Right arrows (swapped in RTL) move focus between its enabled buttons, wrapping; Home and End jump to the ends; each button stays a Tab stop. Forwards id, style, data-*, etc.; role is always group."
+        },
+        {
+          "name": "Suggestions.label",
+          "type": "string",
+          "default": "Suggestions",
+          "description": "Accessible name of the group; an aria-label attribute is ignored."
+        },
+        {
+          "name": "Suggestions.onKeyDown",
+          "type": "JSX.EventHandlerUnion<HTMLDivElement, KeyboardEvent>",
+          "description": "Runs before the arrow-key handling; preventDefault() in it skips the move."
+        },
+        {
+          "name": "SuggestionList.items",
+          "type": "string[]",
+          "required": true,
+          "description": "Prompts to render, one default Suggestion each."
+        },
+        {
+          "name": "SuggestionList.onSelect",
+          "type": "(suggestion: string) => void",
+          "description": "Called with the clicked prompt."
+        },
+        {
+          "name": "SuggestionList.label",
+          "type": "string",
+          "default": "Suggestions",
+          "description": "Accessible name of the group."
         }
       ],
+      "example": "<Suggestions label=\"Try a prompt\"><For each={prompts}>{(s) => <Suggestion suggestion={s} onSuggestionClick={send} />}</For></Suggestions>",
       "import": "Suggestion",
       "exports": [
         "Suggestions",
