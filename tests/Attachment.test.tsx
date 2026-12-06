@@ -1,64 +1,62 @@
 import { describe, it, expect, vi } from "vitest";
-import { mount } from "./helpers";
-import { Attachment } from "../src/components/ai/Attachment";
+import { mount, useStyles } from "./helpers";
+import { Attachment, type AttachmentProps } from "../src/components/ai/Attachment";
 
-const el = (c: HTMLElement) => c.querySelector(".ds-attachment")!;
+const el = (c: HTMLElement) => c.querySelector<HTMLElement>(".ds-attachment")!;
+const attrs = (e: Element) => Object.fromEntries([...e.attributes].map((a) => [a.name, a.value]));
+
 describe("Attachment", () => {
-  it("renders name, group role and label", () => {
-    const { container } = mount(() => <Attachment name="a.pdf" />);
-    expect(el(container).getAttribute("role")).toBe("group");
-    expect(el(container).getAttribute("aria-label")).toBe("a.pdf");
-    expect(container.querySelector(".ds-attachment__name")!.textContent).toBe("a.pdf");
-  });
-  it("shows description only when given", () => {
-    expect(mount(() => <Attachment name="a" />).container.querySelector(".ds-attachment__desc")).toBeNull();
-    const { container } = mount(() => <Attachment name="a" description="2 KB" />);
-    expect(container.querySelector(".ds-attachment__desc")!.textContent).toBe("2 KB");
-  });
-  it("renders an image thumbnail for image media types with url", () => {
-    const { container } = mount(() => <Attachment name="p.png" mediaType="image/png" url="/p.png" />);
-    const img = container.querySelector("img")!;
-    expect(img.getAttribute("src")).toBe("/p.png");
-    expect(img.getAttribute("alt")).toBe("");
-  });
-  it("falls back to an icon for non-images", () => {
-    const { container } = mount(() => <Attachment name="a.pdf" mediaType="application/pdf" url="/a.pdf" />);
-    expect(container.querySelector("img")).toBeNull();
-    expect(container.querySelector(".ds-attachment__preview svg")).not.toBeNull();
-  });
-  it("has no remove button without onRemove", () => {
-    const { container } = mount(() => <Attachment name="a" />);
+  it.each<[string, AttachmentProps, Record<string, string>, string | null, string | null]>([
+    ["a chip with a file icon", { name: "a.pdf" }, { role: "group", "aria-label": "a.pdf", "data-variant": "chip", class: "ds-attachment ds-attachment--chip" }, null, null],
+    [
+      "a card with a thumbnail, a description, children, a class and forwarded attributes",
+      { name: "p.png", mediaType: "image/png", url: "/p.png", description: "2 KB", variant: "card", class: "x", id: "i", "data-a": "1", children: <span class="extra">50%</span> },
+      { id: "i", "data-a": "1", role: "group", "aria-label": "p.png", "data-variant": "card", class: "ds-attachment ds-attachment--card x" }, "/p.png", "2 KB",
+    ],
+    ["a file icon for a url that isn't an image", { name: "a.pdf", mediaType: "application/pdf", url: "/a.pdf", variant: "chip" }, { role: "group", "aria-label": "a.pdf", "data-variant": "chip", class: "ds-attachment ds-attachment--chip" }, null, null],
+    ["a file icon for an image without a url", { name: "p.png", mediaType: "image/png" }, { role: "group", "aria-label": "p.png", "data-variant": "chip", class: "ds-attachment ds-attachment--chip" }, null, null],
+    ["a file icon for a url without a media type", { name: "p.png", url: "/p.png" }, { role: "group", "aria-label": "p.png", "data-variant": "chip", class: "ds-attachment ds-attachment--chip" }, null, null],
+    ["role and aria-label passed in", { name: "a.pdf", role: "listitem", "aria-label": "Attached: a.pdf" }, { role: "listitem", "aria-label": "Attached: a.pdf", "data-variant": "chip", class: "ds-attachment ds-attachment--chip" }, null, null],
+  ])("%s", (_, props, root, src, description) => {
+    useStyles("src/components/ai/Attachment.css");
+    const { container } = mount(() => <Attachment {...props} />);
+    const e = el(container), preview = e.querySelector(".ds-attachment__preview")!, img = preview.querySelector("img");
+    // Only the root's own attributes: name, mediaType, url, description and variant don't leak.
+    expect(attrs(e)).toEqual(root);
+    const r = getComputedStyle(e);
+    // A chip is an inline row; a card is a 120px column.
+    expect([r.display, r.flexDirection, r.width]).toEqual(props.variant === "card" ? ["inline-flex", "column", "120px"] : ["inline-flex", "row", "auto"]);
+    // The thumbnail (or icon) is decorative; the name carries the meaning, on one line with an ellipsis.
+    expect(preview.getAttribute("aria-hidden")).toBe("true");
+    expect(img && [img.className, img.getAttribute("src"), img.getAttribute("alt")]).toEqual(src && ["ds-attachment__img", src, ""]);
+    expect(!!preview.querySelector('svg[data-icon="file"]')).toBe(!src);
+    const name = e.querySelector<HTMLElement>(".ds-attachment__name")!, s = getComputedStyle(name);
+    expect([name.textContent, s.whiteSpace, s.overflow, s.textOverflow]).toEqual([props.name, "nowrap", "hidden", "ellipsis"]);
+    expect(e.querySelector(".ds-attachment__desc")?.textContent ?? null).toBe(description);
+    // Children come after the text; no remove button without onRemove.
+    expect([...e.children].map((c) => c.className)).toEqual(["ds-attachment__preview", "ds-attachment__body", ...(props.children ? ["extra"] : [])]);
     expect(container.querySelector("button")).toBeNull();
   });
-  it("remove button has default label and fires onRemove on click", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Attachment name="a.pdf" onRemove={fn} />);
+
+  it.each([
+    ["clicked, with the default label, on a chip", {}, "Remove a.pdf", "static"],
+    ["from the keyboard, with removeLabel, in the corner of a card", { removeLabel: "Delete", variant: "card" }, "Delete", "absolute"],
+  ] as const)("the remove button calls onRemove when %s", async (how, props, label, position) => {
+    useStyles("src/components/ai/Attachment.css");
+    const fn = vi.fn(), keys = vi.fn();
+    const { container, user } = mount(() => <Attachment name="a.pdf" onRemove={fn} onKeyDown={keys} {...props}><span class="extra">50%</span></Attachment>);
     const b = container.querySelector("button")!;
-    expect(b.getAttribute("aria-label")).toBe("Remove a.pdf");
-    expect(b.getAttribute("type")).toBe("button");
-    await user.click(b);
-    expect(fn).toHaveBeenCalledTimes(1);
-  });
-  it("remove is keyboard operable and label can be customised", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Attachment name="a" onRemove={fn} removeLabel="Delete" />);
-    await user.tab();
-    expect(document.activeElement).toBe(container.querySelector("button"));
-    expect(document.activeElement!.getAttribute("aria-label")).toBe("Delete");
-    await user.keyboard("{Enter}");
-    expect(fn).toHaveBeenCalledTimes(1);
-  });
-  it("variant class and data attribute", () => {
-    expect(el(mount(() => <Attachment name="a" />).container).className.trim()).toBe("ds-attachment ds-attachment--chip");
-    const c = el(mount(() => <Attachment name="a" variant="card" />).container);
-    expect(c.classList.contains("ds-attachment--card")).toBe(true);
-    expect(c.getAttribute("data-variant")).toBe("card");
-  });
-  it("merges class/attrs and does not leak props", () => {
-    const { container } = mount(() => <Attachment name="a" class="x" data-a="1" mediaType="image/png" url="/u" description="d" />);
-    const e = el(container);
-    expect(e.classList.contains("x")).toBe(true);
-    expect(e.getAttribute("data-a")).toBe("1");
-    for (const a of ["name", "mediatype", "url", "description", "variant"]) expect(e.hasAttribute(a)).toBe(false);
+    expect([b.className, b.getAttribute("type"), b.getAttribute("aria-label"), el(container).lastElementChild]).toEqual(["ds-attachment__remove", "button", label, b]);
+    expect(getComputedStyle(b).position).toBe(position);
+    expect(Object.keys(attrs(el(container)))).toEqual(["role", "aria-label", "data-variant", "class"]);
+    if (how.startsWith("clicked")) await user.click(b);
+    else {
+      await user.tab();
+      expect(document.activeElement).toBe(b);
+      await user.keyboard("{Enter}");
+    }
+    expect(fn.mock.calls).toEqual([[]]);
+    // Handlers passed in land on the root: the Enter on the button bubbles to it.
+    expect(keys).toHaveBeenCalledTimes(how.startsWith("clicked") ? 0 : 1);
   });
 });

@@ -1,128 +1,163 @@
 import { describe, it, expect } from "vitest";
 import { mount, settle } from "./helpers";
 import { DirectionProvider } from "../src/components/Direction";
-import { InlineCitation, InlineCitationText, InlineCitationCard, InlineCitationSource } from "../src/components/ai/InlineCitation";
+import { InlineCitation, InlineCitationText, InlineCitationCard, InlineCitationSource, type CitationSource } from "../src/components/ai/InlineCitation";
 
-const sources = [
+const sources: CitationSource[] = [
   { title: "One", url: "https://www.example.com/a", description: "desc one" },
   { title: "Two", url: "https://other.org/b", meta: "Author" },
 ];
+const third: CitationSource = { title: "Three", url: "https://third.net/c" };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const card = () => document.querySelector<HTMLElement>(".ds-icite__card");
+const attrs = (el: Element) => [...el.attributes].map((a) => a.name).sort();
 
 describe("InlineCitation", () => {
-  it("wraps text and card; classes are clean", () => {
-    const { container } = mount(() => (
-      <InlineCitation><InlineCitationText>claim</InlineCitationText><InlineCitationCard sources={sources} /></InlineCitation>
-    ));
-    expect(container.querySelector(".ds-icite")!.getAttribute("class")).toBe("ds-icite");
-    expect(container.querySelector(".ds-icite__text")!.getAttribute("class")).toBe("ds-icite__text");
-  });
-  it("trigger links to the first source with host, +N and an accessible name", () => {
-    const { container } = mount(() => <InlineCitationCard sources={sources} />);
+  it.each<[string, string, CitationSource[]]>([
+    ["example.com", "Source: example.com", [sources[0]]],
+    ["example.com +1", "Source: example.com and 1 more", sources],
+    ["example.com +2", "Source: example.com and 2 more", [...sources, third]],
+    ["/docs/fetch", "Source: /docs/fetch", [{ title: "Docs", url: "/docs/fetch" }]],
+  ])("badge %s (%s) links to the first source in a new tab", (text, label, list) => {
+    const { container } = mount(() => <InlineCitationCard sources={list} />);
     const a = container.querySelector("a")!;
-    expect(a.getAttribute("href")).toBe("https://www.example.com/a");
+    expect(a.className).toBe("ds-icite__trigger");
+    expect(a.getAttribute("href")).toBe(list[0].url);
+    expect(a.getAttribute("target")).toBe("_blank");
     expect(a.getAttribute("rel")).toBe("noopener noreferrer");
-    expect(a.textContent!.trim()).toBe("example.com +1");
-    expect(a.getAttribute("aria-label")).toBe("Source: example.com and 1 more");
+    expect(a.textContent!.trim()).toBe(text);
+    expect(a.getAttribute("aria-label")).toBe(label);
+    // No aria-describedby or aria-expanded: the card isn't referenced from the badge.
+    expect(attrs(a)).toEqual(["aria-label", "class", "data-closed", "href", "rel", "target"]);
+    expect(a.querySelector(".ds-badge")!.className).toBe("ds-badge ds-badge--neutral ds-badge--sm ds-badge--mono");
+    expect(card()).toBeNull();
   });
-  it("single source has no +N", () => {
-    const { container } = mount(() => <InlineCitationCard sources={[sources[0]]} />);
-    expect(container.querySelector("a")!.textContent!.trim()).toBe("example.com");
-    expect(container.querySelector("a")!.getAttribute("aria-label")).toBe("Source: example.com");
-  });
-  it("hover/focus opens card; arrows page through sources with wraparound", async () => {
-    const { container, user } = mount(() => <InlineCitationCard sources={sources} openDelay={0} />);
-    container.querySelector("a")!.focus();
-    await new Promise((r) => setTimeout(r, 50)); await settle();
-    const card = document.querySelector(".ds-icite__card")!;
-    expect(card).not.toBeNull();
-    expect(card.textContent).toContain("1/2");
-    expect(card.textContent).toContain("One");
-    // SVG chevrons (bidi-mirrored ‹ › glyphs would double-flip under the RTL scaleX rule)
-    expect(card.querySelectorAll(".ds-icite__arrow svg").length).toBe(2);
-    expect(card.querySelector(".ds-icite__nav")!.textContent).not.toMatch(/[‹›]/);
-    await user.click(card.querySelector<HTMLElement>("[aria-label='Next source']")!); await settle();
-    expect(card.textContent).toContain("2/2");
-    expect(card.textContent).toContain("Author");
-    await user.click(card.querySelector<HTMLElement>("[aria-label='Next source']")!); await settle();
-    expect(card.textContent).toContain("1/2");
-    await user.click(card.querySelector<HTMLElement>("[aria-label='Previous source']")!); await settle();
-    expect(card.textContent).toContain("2/2");
-  });
-  it("the portaled card follows a DirectionProvider's rtl", async () => {
-    const { container } = mount(() => (
-      <DirectionProvider direction="rtl"><InlineCitationCard sources={sources} openDelay={0} /></DirectionProvider>
+
+  it("parts merge class and forward attributes; focus opens the card in a DirectionProvider's rtl, and its arrows page through the sources with wraparound", async () => {
+    const bare = mount(() => <InlineCitation><InlineCitationText>claim</InlineCitationText></InlineCitation>).container;
+    expect(bare.querySelector(".ds-icite")!.getAttribute("class")).toBe("ds-icite");
+    expect(bare.querySelector(".ds-icite__text")!.getAttribute("class")).toBe("ds-icite__text");
+    const lone = mount(() => <InlineCitationSource title="T" url="https://x.y" />).container;
+    expect(lone.querySelector(".ds-icite__title")!.textContent).toBe("T");
+    expect(lone.querySelector("a")!.getAttribute("href")).toBe("https://x.y");
+    expect(lone.querySelector(".ds-icite__desc")).toBeNull();
+    expect(lone.querySelector(".ds-icite__meta")).toBeNull();
+
+    const { container, user } = mount(() => (
+      <DirectionProvider direction="rtl">
+        <InlineCitation class="c" id="ic" data-x="1">
+          <InlineCitationText class="t" title="claimed">claim</InlineCitationText>
+          <InlineCitationCard sources={sources} openDelay={0} />
+        </InlineCitation>
+      </DirectionProvider>
     ));
-    container.querySelector("a")!.focus();
-    await new Promise((r) => setTimeout(r, 50)); await settle();
-    expect(document.querySelector(".ds-icite__card")!.getAttribute("dir")).toBe("rtl");
+    const wrap = container.querySelector("#ic")!;
+    expect(wrap.className).toBe("ds-icite c");
+    expect(wrap.getAttribute("data-x")).toBe("1");
+    const text = wrap.querySelector(".ds-icite__text")!;
+    expect(text.className).toBe("ds-icite__text t");
+    expect(text.getAttribute("title")).toBe("claimed");
+    const a = container.querySelector("a")!;
+    a.focus();
+    await wait(50); await settle();
+    const c = card()!;
+    expect(c.className).toBe("ds-icite__card");
+    expect(c.getAttribute("dir")).toBe("rtl");
+    expect(c.hasAttribute("role")).toBe(false);
+    expect(attrs(a)).toEqual(["aria-label", "class", "data-expanded", "href", "rel", "target"]);
+    const count = c.querySelector(".ds-icite__count")!;
+    expect(count.getAttribute("aria-live")).toBe("polite");
+    expect(count.textContent).toBe("1/2");
+    const shows = (title: string, url: string, desc: string | null, meta: string | null) => {
+      expect(c.querySelector(".ds-icite__title")!.textContent).toBe(title);
+      const link = c.querySelector<HTMLAnchorElement>(".ds-icite__url")!;
+      expect([link.textContent, link.getAttribute("href"), link.getAttribute("target"), link.getAttribute("rel")]).toEqual([url, url, "_blank", "noopener noreferrer"]);
+      expect(c.querySelector(".ds-icite__desc")?.textContent ?? null).toBe(desc);
+      expect(c.querySelector(".ds-icite__meta")?.textContent ?? null).toBe(meta);
+    };
+    shows("One", "https://www.example.com/a", "desc one", null);
+    // SVG chevrons (bidi-mirrored ‹ › glyphs would double-flip under the RTL scaleX rule)
+    expect(c.querySelectorAll(".ds-icite__arrow svg.ds-icon--mirror-rtl").length).toBe(2);
+    expect(c.querySelector(".ds-icite__nav")!.textContent).not.toMatch(/[‹›]/);
+    const next = c.querySelector<HTMLElement>("[aria-label='Next source']")!;
+    await user.click(next); await settle();
+    expect(count.textContent).toBe("2/2");
+    shows("Two", "https://other.org/b", null, "Author");
+    await user.click(next); await settle();
+    expect(count.textContent).toBe("1/2");
+    await user.click(c.querySelector<HTMLElement>("[aria-label='Previous source']")!); await settle();
+    expect(count.textContent).toBe("2/2");
   });
-  it("source block renders optional parts only when given", () => {
-    const { container } = mount(() => <InlineCitationSource title="T" url="https://x.y" />);
-    expect(container.querySelector(".ds-icite__desc")).toBeNull();
-    expect(container.querySelector(".ds-icite__meta")).toBeNull();
-    expect(container.querySelector("a")!.getAttribute("href")).toBe("https://x.y");
+
+  it.each([
+    { how: "hover", list: [sources[0]], openDelay: undefined, closedAt: 0, openAt: 250,
+      open: (a: HTMLElement, user: ReturnType<typeof mount>["user"]) => user.hover(a),
+      leave: (_: HTMLElement, user: ReturnType<typeof mount>["user"]) => user.pointer({ target: document.body, coords: { clientX: 500, clientY: 500 } }) },
+    { how: "focus", list: sources, openDelay: 400, closedAt: 200, openAt: 300,
+      open: (a: HTMLElement) => a.focus(), leave: (a: HTMLElement) => a.blur() },
+  ])("$how opens it after openDelay (default 150), and it closes 150 ms after the $how leaves", async ({ list, openDelay, closedAt, openAt, open, leave }) => {
+    const { container, user } = mount(() => <InlineCitationCard sources={list} openDelay={openDelay} />);
+    const a = container.querySelector("a")!;
+    await open(a, user); await settle(); await wait(closedAt); await settle();
+    expect(card()).toBeNull();
+    await wait(openAt); await settle();
+    expect(card()!.querySelector(".ds-icite__title")!.textContent).toBe("One");
+    // One source: no arrows or counter.
+    expect(!!card()!.querySelector(".ds-icite__nav")).toBe(list.length > 1);
+    await leave(a, user); await settle();
+    expect(card()).not.toBeNull();
+    await wait(250); await settle();
+    expect(card()).toBeNull();
   });
-  it("closes after the close delay once the pointer leaves", async () => {
-    const { container, user } = mount(() => <InlineCitationCard sources={sources} openDelay={0} />);
-    await user.hover(container.querySelector("a")!); await settle();
-    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
-    await user.pointer({ target: document.body, coords: { clientX: 500, clientY: 500 } }); await settle();
-    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
-    await new Promise((r) => setTimeout(r, 200)); await settle();
-    expect(document.querySelector(".ds-icite__card")).toBeNull();
-  });
-  it("focus waits for the open delay", async () => {
-    const { container } = mount(() => <InlineCitationCard sources={sources} openDelay={100} />);
-    container.querySelector("a")!.focus(); await settle();
-    expect(document.querySelector(".ds-icite__card")).toBeNull();
-    await new Promise((r) => setTimeout(r, 150)); await settle();
-    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
-  });
-  it("Escape from inside the card closes it and returns focus to the trigger", async () => {
-    const { container, user } = mount(() => <InlineCitationCard sources={sources} openDelay={0} />);
+
+  it("custom children replace the carousel; Escape from inside closes it and returns focus to the trigger without reopening, and a press outside closes it", async () => {
+    const { container, user } = mount(() => (
+      <><InlineCitationCard sources={sources} openDelay={0}><button>Custom</button></InlineCitationCard><p>outside</p></>
+    ));
     const a = container.querySelector("a")!;
     a.focus(); await settle();
-    document.querySelector<HTMLElement>("[aria-label='Next source']")!.focus();
+    expect(card()!.innerHTML).toBe("<button>Custom</button>");
+    expect(card()!.getAttribute("dir")).toBe("ltr");
+    card()!.querySelector("button")!.focus();
     await user.keyboard("{Escape}"); await settle();
-    expect(document.querySelector(".ds-icite__card")).toBeNull();
+    expect(card()).toBeNull();
     expect(document.activeElement).toBe(a);
-    await new Promise((r) => setTimeout(r, 20)); await settle();
-    expect(document.querySelector(".ds-icite__card")).toBeNull(); // not reopened by the returned focus
+    await wait(20); await settle();
+    expect(card()).toBeNull(); // not reopened by the returned focus
+    a.blur(); a.focus(); await settle();
+    expect(card()).not.toBeNull();
+    await user.click(container.querySelector("p")!); await settle();
+    expect(card()).toBeNull();
   });
-  it("Tab from the trigger walks the open card, then moves on past the trigger", async () => {
-    const { container, user } = mount(() => <><InlineCitationCard sources={sources} openDelay={0} /><button>after</button></>);
+
+  it("Tab before the card opens moves on as usual; Tab from the trigger walks the open card, then moves on past the trigger", async () => {
+    const { container, user } = mount(() => <><InlineCitationCard sources={sources} openDelay={100} /><button>after</button></>);
     const a = container.querySelector("a")!;
+    const after = container.querySelector("button")!;
     a.focus(); await settle();
-    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
+    await user.tab(); await settle();
+    expect(document.activeElement).toBe(after);
+    await wait(150); await settle();
+    expect(card()).toBeNull(); // focus left before openDelay
+    await user.tab({ shift: true }); await wait(150); await settle();
+    expect(document.activeElement).toBe(a);
+    expect(card()).not.toBeNull();
     await user.tab(); await settle();
     expect(document.activeElement!.getAttribute("aria-label")).toBe("Previous source");
     await user.tab(); await settle();
     expect(document.activeElement!.getAttribute("aria-label")).toBe("Next source");
     await user.keyboard("{Enter}"); await settle();
-    expect(document.querySelector(".ds-icite__card")!.textContent).toContain("2/2");
+    expect(card()!.querySelector(".ds-icite__count")!.textContent).toBe("2/2");
     await user.tab(); await settle();
     expect(document.activeElement!.className).toBe("ds-icite__url");
     await user.tab({ shift: true }); await user.tab({ shift: true }); await settle();
     expect(document.activeElement!.getAttribute("aria-label")).toBe("Previous source");
     await user.tab({ shift: true }); await settle();
     expect(document.activeElement).toBe(a);
-    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
+    expect(card()).not.toBeNull();
     await user.tab(); await user.tab(); await user.tab(); await user.tab(); await settle();
-    expect(document.activeElement).toBe(container.querySelector("button"));
-    await new Promise((r) => setTimeout(r, 200)); await settle();
-    expect(document.querySelector(".ds-icite__card")).toBeNull();
-  });
-  it("Tab while the card is closed moves on as usual", async () => {
-    const { container, user } = mount(() => <><InlineCitationCard sources={sources} openDelay={500} /><button>after</button></>);
-    container.querySelector("a")!.focus(); await settle();
-    await user.tab(); await settle();
-    expect(document.activeElement).toBe(container.querySelector("button"));
-  });
-  it("a press outside closes it", async () => {
-    const { container, user } = mount(() => <><InlineCitationCard sources={sources} openDelay={0} /><p>outside</p></>);
-    container.querySelector("a")!.focus(); await settle();
-    expect(document.querySelector(".ds-icite__card")).not.toBeNull();
-    await user.click(container.querySelector("p")!); await settle();
-    expect(document.querySelector(".ds-icite__card")).toBeNull();
+    expect(document.activeElement).toBe(after);
+    await wait(200); await settle();
+    expect(card()).toBeNull();
   });
 });

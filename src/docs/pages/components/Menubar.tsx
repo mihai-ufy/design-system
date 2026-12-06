@@ -7,15 +7,15 @@ import {
 } from "../../../components/Menubar";
 
 const props = [
-  ["Menubar", "aria-label, class, children, value, defaultValue, onValueChange, loop", "Root container (role=menubar)."],
-  ["MenubarMenu", "value", "One top-level menu; wraps a trigger and its content."],
-  ["MenubarTrigger", "disabled, class", "Button in the bar that opens the menu."],
-  ["MenubarContent / MenubarSubContent", "class", "Floating panel (portalled)."],
-  ["MenubarItem", "onSelect, disabled, danger, inset, class", "Action item."],
-  ["MenubarCheckboxItem", "checked, defaultChecked, onChange, disabled", "Toggleable item with a check indicator."],
-  ["MenubarRadioGroup / MenubarRadioItem", "value, defaultValue, onChange / value, disabled", "Single-choice group."],
-  ["MenubarSub / MenubarSubTrigger / MenubarSubContent", "open, defaultOpen, onOpenChange / inset", "Nested menu."],
-  ["MenubarSeparator, MenubarLabel, MenubarShortcut", "class, inset (label)", "Dividers, headings and shortcut hints."],
+  ["Menubar", "aria-label, class, children, value (string | null), defaultValue, onValueChange, loop (default true)", "The role=\"menubar\" div, with one tab stop. value is the open menu's (null: none); defaultValue opens one at mount, focused; onValueChange gets the value or null; loop={false} stops the arrows at the ends."],
+  ["MenubarMenu", "value (auto-generated), children", "One top-level menu: a trigger and its content, which opens below the trigger."],
+  ["MenubarTrigger", "disabled, class, children", "The menu's button in the bar (role=\"menuitem\"). A press toggles the menu, focusing the menu itself."],
+  ["MenubarContent / MenubarSubContent", "class, children", "The portaled role=\"menu\" panel, named by its trigger."],
+  ["MenubarItem", "onSelect, disabled, danger, inset, class", "Action item; selecting it closes every menu. inset lines it up with checkbox and radio items."],
+  ["MenubarCheckboxItem", "checked, defaultChecked (false), onChange, disabled, class", "menuitemcheckbox with a check indicator; selecting toggles it and the menu stays open."],
+  ["MenubarRadioGroup / MenubarRadioItem", "value, defaultValue, onChange, class / value (required), disabled, class", "A role=\"group\" of menuitemradio items with a dot indicator; onChange gets the chosen value, also when already checked; the menu stays open."],
+  ["MenubarSub / MenubarSubTrigger", "open, defaultOpen (false), onOpenChange / inset, disabled, class", "Nested menu, opening to the side (left in RTL) on hover after 100 ms, click, Enter, Space or the arrow toward it."],
+  ["MenubarSeparator, MenubarLabel, MenubarShortcut", "class, inset (label)", "An <hr>; a heading that doesn't name the items after it; a <kbd> hint at the item's end (it binds no key)."],
 ];
 
 export default function MenubarPage() {
@@ -23,25 +23,42 @@ export default function MenubarPage() {
   const [view, setView] = createSignal("comfortable");
   return (
     <PageShell title="Menubar" section="Components" description="A visually persistent menu common in desktop applications, giving quick access to a consistent set of commands.">
-      <Example layout="column" align="stretch" minHeight={300} code={`<Menubar aria-label="Application">
+      <Example layout="column" align="stretch" minHeight={300} code={`const [bookmarks, setBookmarks] = createSignal(true);
+const [view, setView] = createSignal("comfortable");
+
+<Menubar aria-label="Application">
   <MenubarMenu>
     <MenubarTrigger>File</MenubarTrigger>
     <MenubarContent>
       <MenubarItem>New tab <MenubarShortcut>Ctrl+T</MenubarShortcut></MenubarItem>
+      <MenubarItem>New window <MenubarShortcut>Ctrl+N</MenubarShortcut></MenubarItem>
       <MenubarItem disabled>New incognito window</MenubarItem>
       <MenubarSeparator />
       <MenubarSub>
         <MenubarSubTrigger>Share</MenubarSubTrigger>
         <MenubarSubContent>
           <MenubarItem>Email link</MenubarItem>
+          <MenubarItem>Messages</MenubarItem>
         </MenubarSubContent>
       </MenubarSub>
+      <MenubarSeparator />
+      <MenubarItem>Print <MenubarShortcut>Ctrl+P</MenubarShortcut></MenubarItem>
+    </MenubarContent>
+  </MenubarMenu>
+  <MenubarMenu>
+    <MenubarTrigger>Edit</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>Undo <MenubarShortcut>Ctrl+Z</MenubarShortcut></MenubarItem>
+      <MenubarItem>Redo <MenubarShortcut>Ctrl+Y</MenubarShortcut></MenubarItem>
+      <MenubarSeparator />
+      <MenubarItem danger>Clear history</MenubarItem>
     </MenubarContent>
   </MenubarMenu>
   <MenubarMenu>
     <MenubarTrigger>View</MenubarTrigger>
     <MenubarContent>
       <MenubarCheckboxItem checked={bookmarks()} onChange={setBookmarks}>Always show bookmarks</MenubarCheckboxItem>
+      <MenubarSeparator />
       <MenubarLabel>Density</MenubarLabel>
       <MenubarRadioGroup value={view()} onChange={setView}>
         <MenubarRadioItem value="comfortable">Comfortable</MenubarRadioItem>
@@ -49,7 +66,8 @@ export default function MenubarPage() {
       </MenubarRadioGroup>
     </MenubarContent>
   </MenubarMenu>
-</Menubar>`}>
+</Menubar>
+<span>Bookmarks: {bookmarks() ? "shown" : "hidden"}, density: {view()}</span>`}>
         <Menubar aria-label="Application">
           <MenubarMenu>
             <MenubarTrigger>File</MenubarTrigger>
@@ -118,9 +136,11 @@ export default function MenubarPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Root has <code>role="menubar"</code>; provide <code>aria-label</code>. Triggers expose <code>aria-haspopup</code> and <code>aria-expanded</code>.</li>
-          <li>Arrow Left/Right moves between triggers; Arrow Down opens; Up/Down moves between items; Right/Left opens and closes sub-menus; Escape closes; typeahead is supported.</li>
-          <li>Checkbox and radio items use <code>menuitemcheckbox</code>/<code>menuitemradio</code> with <code>aria-checked</code>. Disabled items set <code>aria-disabled</code>.</li>
+          <li>Root has <code>role="menubar"</code>; provide <code>aria-label</code>. Triggers are <code>menuitem</code> buttons with <code>aria-haspopup</code> and <code>aria-expanded</code>; only one is in the Tab order (the last focused, the first at mount).</li>
+          <li>On a trigger, Left/Right move to the previous/next trigger (wrapping unless <code>loop={"{false}"}</code>), Home/End to the first/last; Enter, Space or Down open its menu on the first item, Up on the last.</li>
+          <li>In a menu, Up/Down move (wrapping, skipping disabled items), Home/End jump, typing jumps to a matching item, Enter or Space selects; Left/Right open the previous/next menu; on a submenu trigger the arrow toward it opens the submenu, and in a submenu the arrow back closes it. Escape closes every menu and focus returns to the trigger.</li>
+          <li>With a menu open, hovering another trigger opens its menu.</li>
+          <li>Checkbox and radio items use <code>menuitemcheckbox</code>/<code>menuitemradio</code> with <code>aria-checked</code> and keep the menu open. Disabled items set <code>aria-disabled</code> and can't be selected.</li>
         </ul>
       </Section>
 

@@ -4,11 +4,11 @@ import { Skeleton } from "../../../components/Skeleton";
 import "./Skeleton.css";
 
 const props: PropRow[] = [
-  ["shape", '"text" | "rect" | "circle"', '"text"', "Placeholder form."],
+  ["shape", '"text" | "rect" | "circle"', '"text"', "text: a line, 1em tall with small block margins; rect: a block with panel corners; circle: round."],
   ["width", "string | number", "100% (circle: 40)", "CSS width; numbers are px."],
-  ["height", "string | number", "1em (rect: 80)", "CSS height; numbers are px."],
-  ["static", "boolean", "false", "Turns off the shimmer."],
-  ["class", "string", "-", "Extra class name."],
+  ["height", "string | number", "1em (rect: 80; circle: the width)", "CSS height; numbers are px."],
+  ["static", "boolean", "false", "Turns off the shimmer, leaving a flat placeholder."],
+  ["class", "string", "-", "Extra class names on the <span>. No other attributes are passed on: wrap it to add an id or data-*."],
 ];
 
 export default function SkeletonPage() {
@@ -63,7 +63,7 @@ export default function SkeletonPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Skeletons are <code>aria-hidden</code>. Mark the loading region with <code>aria-busy="true"</code> and announce completion where it matters.</li>
+          <li>Skeletons are empty <code>aria-hidden</code> spans. Mark the loading region with <code>aria-busy="true"</code> and announce completion where it matters.</li>
           <li>The shimmer is disabled under <code>prefers-reduced-motion: reduce</code>, leaving a flat placeholder.</li>
           <li>Placeholder contrast is intentionally low; never convey information with it.</li>
         </ul>

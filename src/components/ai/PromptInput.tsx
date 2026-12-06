@@ -10,6 +10,7 @@ import "./PromptInput.css";
 
 export type PromptInputStatus = "ready" | "submitted" | "streaming" | "error";
 
+/** One attachment. Files the user adds get a generated id and their File; pass your own ids for files you add. */
 export interface PromptInputAttachment {
   id: string;
   name: string;
@@ -18,6 +19,7 @@ export interface PromptInputAttachment {
   file?: File;
 }
 
+/** What onSubmit receives: the trimmed text and the attachments. */
 export interface PromptInputMessage {
   text: string;
   attachments: PromptInputAttachment[];
@@ -27,24 +29,25 @@ export interface PromptInputMessage {
 export interface PromptInputActionsApi {
   /**
    * Sends the current draft through `handler` (default: onSubmit) with the same rules as the send button: busy while
-   * pending, cleared on success, kept on failure. Works while streaming, e.g. for "Interrupt and send". Resolves when
-   * the send settles; rejects with the handler's error when there is no onSubmitError.
+   * pending, cleared on success, kept on failure (the error goes to onSubmitError). Works while streaming, e.g. for
+   * "Interrupt and send"; does nothing while canSend() is false. Resolves when the send settles; rejects with the
+   * handler's error when there is no onSubmitError.
    */
   submit: (handler?: (message: PromptInputMessage) => unknown) => Promise<void>;
-  /** True when there is text or an attachment, the field is enabled and no send is pending. */
+  /** True when there is text (not only whitespace) or an attachment, the field is not disabled and no send is pending. */
   canSend: () => boolean;
 }
 
 export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElement>, "onSubmit"> {
   /** The text (controlled). Pair with onValueChange. */
   value?: string;
-  /** Initial text when uncontrolled. */
+  /** Initial text when uncontrolled. Default "". */
   defaultValue?: string;
   /** Called with the new text on every edit, and with "" when a send succeeds. */
   onValueChange?: (value: string) => void;
   /** The attachments (controlled). Pair with onFilesChange; also the way to add files from outside, e.g. a page-wide drop. */
   files?: PromptInputAttachment[];
-  /** Initial attachments when uncontrolled. */
+  /** Initial attachments when uncontrolled. Default []. */
   defaultFiles?: PromptInputAttachment[];
   /** Called with the new list when the user attaches or removes files, and with [] when a send succeeds. */
   onFilesChange?: (files: PromptInputAttachment[]) => void;
@@ -53,23 +56,31 @@ export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElemen
    * field is busy (read-only, no second send); the draft is cleared once it resolves and kept if it rejects.
    */
   onSubmit?: (message: PromptInputMessage) => unknown;
-  /** Called when onSubmit throws or rejects (the draft is kept). Without it the error is re-thrown, so it is never swallowed. */
+  /** Called when onSubmit (or a submit(handler) handler) throws or rejects (the draft is kept). Without it the error is re-thrown, so it is never swallowed. */
   onSubmitError?: (error: unknown, message: PromptInputMessage) => void;
-  /** Called when the submit button is pressed while streaming. */
+  /** Called when the Stop button is pressed while status is "streaming". Enter never stops. */
   onStop?: () => void;
+  /**
+   * "submitted": the button, named "Stop generating", shows a spinner and ignores presses; "streaming": it is a Stop
+   * button; "error" leaves Send. While submitted or streaming Enter does not send. Each status but "ready" is announced
+   * in a polite live region ("Sending", "Responding", "Something went wrong"). Default "ready".
+   */
   status?: PromptInputStatus;
+  /** Textarea placeholder. Default "Send a message...". */
   placeholder?: string;
+  /** Disables the text field and the Attach and Send buttons, and ignores dropped and pasted files. Default false. */
   disabled?: boolean;
   /** Most attachments the user can add (default 5). Files beyond it are not attached and go to onFilesRejected. */
   maxFiles?: number;
   /** Called with the files that were picked, dropped or pasted but not attached because maxFiles was reached. */
   onFilesRejected?: (files: File[], reason: "max-files") => void;
-  /** Value for the file input's accept attribute. */
+  /** Value for the file input's accept attribute: it filters the picker only, not dropped or pasted files. */
   accept?: string;
-  /** Extra controls rendered in the footer, left of the submit button. */
+  /** Extra controls at the start of the footer, after the attach button (a model picker, toggles). */
   tools?: JSX.Element;
   /** Extra actions rendered right before the submit button, e.g. a second send action. A function receives submit() and canSend(). */
   actions?: JSX.Element | ((api: PromptInputActionsApi) => JSX.Element);
+  /** Accessible name of the form. Default "Message"; the textarea is always named "Message". */
   "aria-label"?: string;
 }
 
@@ -84,7 +95,10 @@ function formatSize(n: number) {
 /** Screen-reader announcement per status. */
 const STATUS_TEXT: Record<PromptInputStatus, string> = { ready: "", submitted: "Sending", streaming: "Responding", error: "Something went wrong" };
 
-/** Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. */
+/**
+ * Message composer: a textarea that grows with its text up to 200px (then scrolls), file attachments (picker, drop, paste)
+ * and a send/stop button. Enter sends, Shift+Enter inserts a newline. Other attributes go on the <form>.
+ */
 export function PromptInput(props: PromptInputProps) {
   const rest = omit(props, "value", "defaultValue", "onValueChange", "files", "defaultFiles", "onFilesChange", "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "onFilesRejected", "accept", "tools", "actions", "class", "aria-label");
   const [text, setText] = useControllable(() => props.value, props.defaultValue ?? "", (v) => props.onValueChange?.(v));

@@ -1005,10 +1005,10 @@
       "name": "Skeleton",
       "status": "available",
       "category": "feedback",
-      "description": "Placeholder shaped like content while it loads.",
+      "description": "Decorative placeholder shaped like content while it loads: a text line, a block or a circle with a shimmer. An empty aria-hidden span.",
       "useWhen": [
         "initial page or card load",
-        "layout-stable loading"
+        "layout-stable loading: mirror the size and position of the real content"
       ],
       "keywords": [
         "loading",
@@ -1016,37 +1016,47 @@
         "shimmer"
       ],
       "related": [
-        "Spinner"
+        "Spinner",
+        "LoadingDots",
+        "Progress"
       ],
       "props": [
         {
           "name": "shape",
           "type": "\"text\" | \"rect\" | \"circle\"",
-          "description": "Shape.",
-          "default": "text"
+          "default": "text",
+          "description": "text: a line, 1em tall with small block margins; rect: a block with panel corners; circle: round."
         },
         {
           "name": "width",
           "type": "string | number",
-          "description": "Width."
+          "default": "100% (circle: 40px)",
+          "description": "CSS width; numbers are px."
         },
         {
           "name": "height",
           "type": "string | number",
-          "description": "Height."
+          "default": "1em (rect: 80px; circle: the width)",
+          "description": "CSS height; numbers are px."
         },
         {
           "name": "static",
           "type": "boolean",
-          "description": "Disable shimmer."
+          "default": "false",
+          "description": "Turns off the shimmer, leaving a flat placeholder. The shimmer also stops under prefers-reduced-motion."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "Class for the root element."
+          "description": "Extra class on the <span>. No other attributes are passed on (wrap it to add an id or data-*)."
         }
       ],
-      "import": "Skeleton"
+      "import": "Skeleton",
+      "avoidWhen": [
+        "waits under a few hundred milliseconds or an action in progress (use Spinner)",
+        "progress you can measure (use Progress)"
+      ],
+      "example": "<div style={{ display: \"flex\", gap: \"12px\", \"align-items\": \"center\" }}>\n  <Skeleton shape=\"circle\" width={44} />\n  <div style={{ flex: 1 }}>\n    <Skeleton width=\"60%\" />\n    <Skeleton width=\"90%\" />\n  </div>\n</div>"
     },
     {
       "name": "Spinner",
@@ -2785,77 +2795,89 @@
       "name": "Popover",
       "status": "available",
       "category": "overlay",
-      "description": "Click-triggered floating panel.",
+      "description": "A button that opens a non-modal dialog (role=\"dialog\") anchored next to it, for rich content and small forms: optional h2 title that names it, a close button, an optional arrow. Focus moves into the panel; Escape, a press outside, focus moving out, the close button or the trigger close it, and focus goes back to the trigger. Tab is not kept inside and the page is neither hidden nor scroll-locked.",
+      "useWhen": [
+        "a small form, filter or share panel opened from a button",
+        "extra detail with links or controls that a tooltip cannot hold"
+      ],
+      "avoidWhen": [
+        "plain hints (use Tooltip)",
+        "a list of actions (use Menu)",
+        "a decision that must block the page (use Modal)"
+      ],
       "keywords": [
         "popover",
         "popup",
         "floating",
         "overlay",
-        "dropdown"
+        "dropdown",
+        "dialog",
+        "panel"
       ],
       "import": "Popover",
       "props": [
         {
-          "name": "open",
-          "type": "boolean",
-          "description": "Controlled open."
-        },
-        {
-          "name": "defaultOpen",
-          "type": "boolean",
-          "description": "Initially open."
-        },
-        {
-          "name": "onOpenChange",
-          "type": "(open: boolean) => void",
-          "description": "Open change handler."
-        },
-        {
           "name": "trigger",
           "type": "JSX.Element",
-          "description": "Trigger element."
+          "required": true,
+          "description": "Content of the trigger <button>: text or an icon, not a Button or other control (it would be nested in a button)."
         },
         {
           "name": "title",
           "type": "JSX.Element",
-          "description": "Title."
+          "description": "Heading at the top (an <h2>) and the popover's accessible name (aria-labelledby). Without it the dialog has no name, so give every popover one."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Content."
+          "description": "Panel content, before the close button. Focus moves to its first control on open, else to the close button."
         },
         {
           "name": "placement",
-          "type": "\"bottom-start\" | \"bottom\" | \"bottom-end\" | \"top-start\" | \"top\" | \"top-end\" | \"right\" | \"left\"",
-          "description": "Placement.",
-          "default": "bottom-start"
-        },
-        {
-          "name": "triggerClass",
-          "type": "string",
-          "description": "Class for trigger wrapper.",
-          "default": "ds-popover__trigger"
+          "type": "\"bottom-start\" | \"bottom\" | \"bottom-end\" | \"top-start\" | \"top\" | \"top-end\" | \"right\" | \"left\" | \"start\" | \"end\"",
+          "default": "bottom-start",
+          "description": "Preferred side and alignment, 6px from the trigger; flips to the other side, then shifts, to stay in the viewport. start and end follow the text direction (right and left in rtl)."
         },
         {
           "name": "arrow",
           "type": "boolean",
-          "description": "Show arrow."
+          "default": "false",
+          "description": "Show a small arrow pointing at the trigger."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Controlled open state; the popover then only follows it. Pair with onOpenChange."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": "Initial open state when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Called with the new state when the trigger opens or closes it, or the close button, Escape, a press outside or focus moving out closes it."
+        },
+        {
+          "name": "triggerClass",
+          "type": "string",
+          "default": "ds-popover__trigger",
+          "description": "Class for the trigger button; replaces the default trigger styling (it is not added to it)."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "Class for the popover panel."
+          "description": "Extra class for the popover panel (.ds-popover). No other attributes are forwarded."
         }
       ],
-      "useWhen": [
-        "extra content or controls on click",
-        "anchored menu-like panel"
-      ],
+      "example": "<Popover trigger=\"Share\" title=\"Share link\">\n  <p>Anyone with the link can view this page.</p>\n  <TextField aria-label=\"Link\" value=\"https://example.com/d/42\" readonly />\n</Popover>",
       "related": [
         "Tooltip",
         "Menu",
-        "Drawer"
+        "Modal",
+        "ContextCard"
       ]
     },
     {
@@ -2919,11 +2941,13 @@
       "name": "Radio",
       "status": "available",
       "category": "forms",
-      "description": "Single-choice radio group.",
+      "description": "Single-choice group of native radio inputs (role=radiogroup) with a group label, optional per-option descriptions and a hint or error; the choice posts with forms and arrow keys move it, skipping disabled options.",
       "keywords": [
         "radio",
+        "radiogroup",
         "group",
         "choice",
+        "single choice",
         "option",
         "form"
       ],
@@ -2932,88 +2956,98 @@
         {
           "name": "options",
           "type": "RadioOption[]",
-          "description": "Options {value,label,description?,disabled?}."
+          "description": "The choices in order, {value, label, description?, disabled?}: value is posted and passed to onChange, description is smaller text under the label, disabled turns off that option only (arrow keys skip it).",
+          "required": true
         },
         {
           "name": "label",
           "type": "JSX.Element",
-          "description": "Group label."
+          "description": "Group label and the radiogroup's accessible name (aria-labelledby). There is no aria-label prop, so give every group a label."
         },
         {
           "name": "hint",
           "type": "JSX.Element",
-          "description": "Help text."
+          "description": "Helper text under the options, linked with aria-describedby."
         },
         {
           "name": "error",
           "type": "JSX.Element",
-          "description": "Error message."
+          "description": "Shown in place of the hint; sets aria-invalid on the group and a danger border on the unchecked circles."
         },
         {
           "name": "value",
           "type": "string",
-          "description": "Controlled value."
+          "description": "Selected option's value (controlled)."
         },
         {
           "name": "defaultValue",
           "type": "string",
-          "description": "Initial value.",
-          "default": ""
+          "description": "Selected option's value when uncontrolled; \"\" selects nothing.",
+          "default": "\"\""
         },
         {
           "name": "orientation",
           "type": "\"vertical\" | \"horizontal\"",
-          "description": "Layout.",
+          "description": "Stack the options, or put them in a wrapping row.",
           "default": "vertical"
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\"",
-          "description": "Size.",
+          "description": "Text and circle size.",
           "default": "md"
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "Disable all."
+          "description": "Disables every option.",
+          "default": "false"
         },
         {
           "name": "required",
           "type": "boolean",
-          "description": "Mark required."
+          "description": "Sets aria-required on the group and required on every input.",
+          "default": "false"
         },
         {
           "name": "name",
           "type": "string",
-          "description": "Form field name."
+          "description": "Form name shared by the inputs; also prefixes the label and hint/error ids, so keep it unique on the page.",
+          "default": "generated"
         },
         {
           "name": "class",
           "type": "string",
-          "description": "Extra class.",
-          "default": ""
+          "description": "Extra class on the root radiogroup. No other attributes are forwarded."
         },
         {
           "name": "onChange",
           "type": "(value: string) => void",
-          "description": "Called on change."
+          "description": "Called with the option's value when the user picks a different option (click or arrow keys); not when value changes."
         }
       ],
+      "example": "<Radio label=\"Plan\" defaultValue=\"free\" onChange={setPlan} options={[{ value: \"free\", label: \"Free\" }, { value: \"pro\", label: \"Pro\", description: \"Unlimited projects\" }]} />",
       "useWhen": [
-        "one choice from few options",
-        "options with descriptions"
+        "one choice from two to six options",
+        "options that need a short description each"
+      ],
+      "avoidWhen": [
+        "on/off settings (use Switch or Checkbox)",
+        "several choices at once (use Checkbox)",
+        "long lists (use Select or Combobox)"
       ],
       "related": [
         "Select",
         "Choicebox",
-        "Checkbox"
+        "Checkbox",
+        "Switch"
       ]
     },
     {
       "name": "RelativeTimeCard",
       "status": "available",
       "category": "overlay",
-      "description": "Relative time text with hover card of absolute time.",
+      "description": "Relative time (\"3 hours ago\", \"yesterday\") in a focusable <time datetime>, with the full date and time in a Tooltip on hover or focus.",
       "keywords": [
         "time",
         "relative",
@@ -3026,26 +3060,43 @@
         {
           "name": "date",
           "type": "Date | string | number",
-          "description": "Timestamp."
+          "required": true,
+          "description": "The moment to show: a Date, an ISO string or a timestamp in ms (anything new Date() accepts). Also the <time>'s datetime, in ISO form (UTC)."
         },
         {
           "name": "locale",
           "type": "string",
-          "description": "Locale."
+          "description": "BCP 47 locale for the relative text and the tooltip's date (dateStyle full, timeStyle short, in the reader's time zone). Default: the runtime's default locale."
         },
         {
           "name": "now",
           "type": "Date | number",
-          "description": "Reference time."
+          "default": "Date.now()",
+          "description": "Reference time for the relative text. The default is read whenever the text is computed (at render and when date or locale change), so the text doesn't tick; pass a now you update to keep it current."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the <time>."
+        },
+        {
+          "name": "...JSX.TimeHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <time>: id, title, aria-*, dir (default \"auto\"), etc. tabindex (0) and datetime can't be overridden, and children are ignored."
         }
       ],
+      "example": "<RelativeTimeCard date={comment.createdAt} />",
       "useWhen": [
-        "show 'x minutes ago'",
-        "timestamps in feeds"
+        "show 'x minutes ago' with the exact date on hover or focus",
+        "timestamps in feeds, comments and activity logs"
+      ],
+      "avoidWhen": [
+        "the exact time must be visible at a glance (format the date as text)",
+        "a time that must keep updating on its own (it doesn't tick; pass a now you update)"
       ],
       "related": [
         "Tooltip",
-        "ContextCard"
+        "Calendar"
       ]
     },
     {
@@ -3564,13 +3615,16 @@
       "name": "Textarea",
       "status": "available",
       "category": "forms",
-      "description": "Multi-line text input.",
+      "description": "Labelled multi-line text input with a hint or error (aria-describedby, aria-invalid), an optional live character counter (maxLength) and optional auto-growing height (autoResize).",
       "keywords": [
         "textarea",
         "multiline",
         "input",
         "text",
-        "form"
+        "form",
+        "comment",
+        "message",
+        "counter"
       ],
       "import": "Textarea",
       "props": [
@@ -3592,53 +3646,85 @@
         {
           "name": "hint",
           "type": "string",
-          "description": "Help text."
+          "description": "Helper text under the field, linked with aria-describedby."
         },
         {
           "name": "error",
           "type": "string",
-          "description": "Error message."
+          "description": "Error message in place of the hint; sets aria-invalid=\"true\"."
         },
         {
           "name": "value",
           "type": "string",
-          "description": "Controlled value."
+          "description": "Text (controlled)."
         },
         {
           "name": "defaultValue",
           "type": "string",
-          "description": "Initial value.",
-          "default": ""
+          "description": "Initial text when uncontrolled.",
+          "default": "\"\""
         },
         {
           "name": "resize",
           "type": "\"none\" | \"vertical\" | \"both\"",
-          "description": "Resize handle.",
+          "description": "Resize handle; ignored with autoResize.",
           "default": "vertical"
         },
         {
           "name": "autoResize",
           "type": "boolean",
-          "description": "Grow with content."
+          "description": "Fit the height to the text as the user types instead of scrolling; turns the resize handle off.",
+          "default": "false"
         },
         {
           "name": "maxLength",
           "type": "number",
-          "description": "Max characters."
+          "description": "Native character limit, plus a live \"length/maxLength\" counter under the field (a polite live region)."
         },
         {
           "name": "onChange",
           "type": "(value: string) => void",
-          "description": "Change handler."
+          "description": "Called with the new text on every input event, before onInput; not on blur, not when value changes."
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "description": "Initial height in lines; the field is never shorter than three lines (min-height 4.5em).",
+          "default": "3"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Id of the textarea; the label points at it and the hint or error gets `${id}-desc`.",
+          "default": "generated"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the wrapper div, not the textarea."
+        },
+        {
+          "name": "...JSX.TextareaHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <textarea>: placeholder, disabled, name, onInput, etc. aria-invalid and aria-describedby come from error and hint; your own are dropped."
         }
       ],
+      "example": "<Textarea label=\"Message\" rows={4} maxLength={500} hint=\"Keep it short.\" value={text()} onChange={setText} />",
       "useWhen": [
-        "long-form text",
-        "auto-growing comment box"
+        "long-form text such as comments, messages or descriptions",
+        "auto-growing comment box",
+        "text with a character limit"
+      ],
+      "avoidWhen": [
+        "single-line input (use TextField)",
+        "buttons or text inside the field's border (use InputGroup with InputGroupTextarea)",
+        "chat composer with attachments and send (use PromptInput)"
       ],
       "related": [
         "TextField",
-        "Feedback"
+        "Field",
+        "InputGroup",
+        "PromptInput"
       ]
     },
     {
@@ -5327,7 +5413,7 @@
       "name": "Menubar",
       "status": "available",
       "category": "navigation",
-      "description": "Persistent horizontal desktop-style menu bar with dropdown menus, checkbox/radio items, sub-menus and shortcuts. Compose with MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, etc.",
+      "description": "Persistent horizontal desktop-style menu bar (role=\"menubar\", one tab stop) with dropdown menus, checkbox and radio items, submenus and shortcut hints. Compose with MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, etc.",
       "useWhen": [
         "app-level command sets such as File / Edit / View",
         "menus with shortcuts, checkable options or sub-menus that stay visible"
@@ -5353,28 +5439,28 @@
         {
           "name": "aria-label",
           "type": "string",
-          "description": "Accessible name of the menubar."
+          "description": "Names the menubar; give one."
         },
         {
           "name": "loop",
           "type": "boolean",
-          "default": "true",
-          "description": "Keyboard navigation loops from the last menu to the first."
+          "description": "The arrow keys wrap from the last menu to the first and back; false stops them at the ends.",
+          "default": "true"
         },
         {
           "name": "value",
           "type": "string | null",
-          "description": "Controlled open menu value."
+          "description": "Value of the open menu (controlled); null closes every menu."
         },
         {
           "name": "defaultValue",
           "type": "string",
-          "description": "Initially open menu value when uncontrolled."
+          "description": "Menu open at mount when uncontrolled; it takes focus."
         },
         {
           "name": "onValueChange",
           "type": "(value: string | undefined | null) => void",
-          "description": "Called when the open menu changes."
+          "description": "Called with a menu's value when it opens and with null when every menu closes."
         },
         {
           "name": "children",
@@ -5384,11 +5470,68 @@
         {
           "name": "class",
           "type": "string",
-          "description": "Class for the root element."
+          "description": "Extra class on the root div. Every part except MenubarMenu and MenubarSub takes class; no part forwards other attributes."
+        },
+        {
+          "name": "MenubarMenu.value",
+          "type": "string",
+          "description": "Identifies the menu for Menubar's value; unique within the menubar.",
+          "default": "auto-generated"
+        },
+        {
+          "name": "MenubarTrigger.disabled",
+          "type": "boolean",
+          "description": "Disables the trigger button.",
+          "default": "false"
+        },
+        {
+          "name": "MenubarItem.onSelect",
+          "type": "() => void",
+          "description": "Called on click, Enter or Space; then every menu closes."
+        },
+        {
+          "name": "MenubarItem.disabled / danger / inset",
+          "type": "boolean",
+          "description": "aria-disabled, skipped and not selectable; danger text color; start padding that lines it up with checkbox and radio items.",
+          "default": "false"
+        },
+        {
+          "name": "MenubarCheckboxItem.checked / defaultChecked / onChange",
+          "type": "boolean / boolean / (checked: boolean) => void",
+          "description": "menuitemcheckbox; selecting toggles it and keeps the menu open. Also takes disabled.",
+          "default": "defaultChecked false"
+        },
+        {
+          "name": "MenubarRadioGroup.value / defaultValue / onChange",
+          "type": "string / string / (value: string) => void",
+          "description": "role=\"group\" of radio items; onChange gets the chosen value, also when already checked; the menu stays open."
+        },
+        {
+          "name": "MenubarRadioItem.value",
+          "type": "string",
+          "description": "menuitemradio checked when the group's value matches. Also takes disabled.",
+          "required": true
+        },
+        {
+          "name": "MenubarSub.open / defaultOpen / onOpenChange",
+          "type": "boolean / boolean / (open: boolean) => void",
+          "description": "Nested menu state; MenubarSubTrigger (inset, disabled) opens it on hover after 100 ms, click, Enter, Space or the arrow toward it, MenubarSubContent holds its items.",
+          "default": "defaultOpen false"
+        },
+        {
+          "name": "MenubarLabel.inset",
+          "type": "boolean",
+          "description": "Non-interactive heading; it doesn't name the items after it.",
+          "default": "false"
+        },
+        {
+          "name": "MenubarSeparator / MenubarShortcut",
+          "type": "class",
+          "description": "An <hr>; a <kbd> hint at the item's end (it binds no key)."
         }
       ],
       "import": "Menubar",
-      "example": "<Menubar aria-label=\"App\"><MenubarMenu><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem>New <MenubarShortcut>Ctrl+N</MenubarShortcut></MenubarItem><MenubarSeparator /><MenubarCheckboxItem>Bookmarks</MenubarCheckboxItem></MenubarContent></MenubarMenu></Menubar>",
+      "example": "<Menubar aria-label=\"App\"><MenubarMenu><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem onSelect={newFile}>New <MenubarShortcut>Ctrl+N</MenubarShortcut></MenubarItem><MenubarSeparator /><MenubarCheckboxItem checked={bookmarks()} onChange={setBookmarks}>Bookmarks</MenubarCheckboxItem></MenubarContent></MenubarMenu></Menubar>",
       "exports": [
         "Menubar",
         "MenubarMenu",
@@ -5684,52 +5827,84 @@
       "name": "Attachment",
       "status": "available",
       "category": "ai",
-      "description": "File or image attachment with an optional remove action.",
+      "description": "A file or image attached to a message: an image thumbnail (image/* with a url) or a file icon, the file name and an optional description, then children and an optional remove button. A <div role=\"group\"> labelled by the name; chip (inline) or card (120px tile) variant.",
       "useWhen": [
-        "building attachment UI in an AI or chat interface"
+        "files attached to a draft above the prompt input, each with a remove button",
+        "files or images inside a sent message (card variant for a gallery)"
+      ],
+      "avoidWhen": [
+        "links or citations (use Sources or InlineCitation)"
       ],
       "keywords": [
         "ai",
-        "attachment"
+        "attachment",
+        "file",
+        "upload",
+        "image",
+        "thumbnail",
+        "chip"
       ],
-      "related": [],
+      "related": [
+        "PromptInput",
+        "Message",
+        "Sources"
+      ],
       "props": [
         {
           "name": "name",
           "type": "string",
-          "description": "File name shown in the chip."
+          "required": true,
+          "description": "File name, on one line with an ellipsis. Also the root aria-label (unless one is passed) and part of the default remove label."
         },
         {
           "name": "mediaType",
           "type": "string",
-          "description": "Media type, e.g. \"image/png\". Used to choose the preview/icon."
+          "description": "Media type, e.g. \"image/png\": an image/* type with a url shows a thumbnail; anything else shows a generic file icon."
         },
         {
           "name": "url",
           "type": "string",
-          "description": "Image URL; rendered as a thumbnail when the media type is an image."
+          "description": "Image URL for the thumbnail; used only when mediaType is image/*. Not a link."
         },
         {
           "name": "description",
           "type": "string",
-          "description": "Secondary text such as a file size."
+          "description": "Secondary text under the name, such as a file size."
         },
         {
           "name": "variant",
           "type": "\"chip\" | \"card\"",
-          "description": "\"chip\" is compact inline; \"card\" is a larger tile."
+          "default": "chip",
+          "description": "chip: compact inline row. card: 120px tile with a larger preview and the remove button in its top corner."
         },
         {
           "name": "onRemove",
           "type": "() => void",
-          "description": "Shows a remove button when provided."
+          "description": "When set, renders a remove button (type=\"button\") that calls it with no arguments."
         },
         {
           "name": "removeLabel",
           "type": "string",
-          "description": "Accessible label for the remove button. Defaults to \"Remove <name>\"."
+          "default": "Remove <name>",
+          "description": "Accessible label of the remove button."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Extra content after the name and description, before the remove button."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root div."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root <div>: id, data-*, event handlers (onClick is left out of the type); role and aria-label replace the defaults (group, the name)."
         }
       ],
+      "example": "<Attachment name=\"report.pdf\" mediaType=\"application/pdf\" description=\"1.2 MB\" onRemove={() => remove(\"report.pdf\")} />",
       "import": "Attachment",
       "exports": [
         "Attachment"
@@ -6080,23 +6255,78 @@
       "name": "InlineCitation",
       "status": "available",
       "category": "ai",
-      "description": "Wrapper for a cited phrase and its source badge.",
+      "description": "Inline citation for a phrase in AI-written text: InlineCitationText highlights the claim and InlineCitationCard adds a badge with the first source's host (+N) that links to it and, on hover or focus, opens a card with the sources, paged with arrows.",
       "useWhen": [
-        "building inline citation UI in an AI or chat interface"
+        "attributing a claim in a model's answer to its sources, inline",
+        "source details on hover or focus next to the cited phrase"
+      ],
+      "avoidWhen": [
+        "listing every source a reply used, under it (use Sources)",
+        "a hover preview of a link or mention that isn't a citation (use ContextCard)"
       ],
       "keywords": [
         "ai",
         "inline",
-        "citation"
+        "citation",
+        "source",
+        "reference",
+        "attribution"
       ],
-      "related": [],
+      "related": [
+        "Sources",
+        "ContextCard",
+        "Message"
+      ],
       "props": [
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Content."
+          "description": "The cited phrase (InlineCitationText) followed by its InlineCitationCard."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the wrapper <span>. InlineCitationText takes class too."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the wrapper <span> (InlineCitationText: its own <span>): id, title, aria-*, data-*, etc."
+        },
+        {
+          "name": "InlineCitationText",
+          "type": "span attributes",
+          "description": "The cited phrase, on a soft primary background."
+        },
+        {
+          "name": "InlineCitationCard.sources",
+          "type": "CitationSource[]",
+          "required": true,
+          "description": "At least one. The badge shows the first source's host without www. (a URL that doesn't parse, such as a relative one, as is) plus +N for the others; it is a link to that URL in a new tab, named \"Source: host and N more\". With several sources the card has Previous/Next arrows that wrap around and an N/total counter (a polite live region)."
+        },
+        {
+          "name": "InlineCitationCard.openDelay",
+          "type": "number",
+          "default": "150",
+          "description": "Milliseconds the pointer or focus rests on the badge before the card opens. It closes 150 ms after both have left; Escape (from inside the card it gives focus back to the badge) and a press outside close it at once. Tab from the badge moves into the open card."
+        },
+        {
+          "name": "InlineCitationCard.children",
+          "type": "JSX.Element",
+          "description": "Card content in place of the default arrows, counter and current source. InlineCitationCard takes no class or other attributes."
+        },
+        {
+          "name": "InlineCitationSource",
+          "type": "CitationSource",
+          "description": "Source block: the title, the URL as a link (new tab), then description and meta when given; for custom card children. Takes no class or other attributes."
+        },
+        {
+          "name": "CitationSource",
+          "type": "{ title: string; url: string; description?: string; meta?: string }",
+          "description": "title is the bold first line, url is linked under it, description is clamped to three lines, meta is a small muted line at the end (e.g. author or publication)."
         }
       ],
+      "example": "<InlineCitation>\n  <InlineCitationText>Requests can be cancelled with an AbortSignal</InlineCitationText>\n  <InlineCitationCard sources={[{ title: \"Cancelling in-flight requests\", url: \"https://web.dev/articles/cancel-fetch\", meta: \"web.dev\" }]} />\n</InlineCitation>",
       "import": "InlineCitation",
       "exports": [
         "InlineCitation",
@@ -6327,43 +6557,134 @@
       "name": "ModelSelector",
       "status": "available",
       "category": "ai",
-      "description": "Menu for choosing a model, grouped by provider, with radio items.",
+      "description": "Menu buttons for an AI composer: ModelSelector picks a model from radio items grouped by provider, ReasoningEffortSelector picks low/medium/high/max effort (limited to what the model supports), ModelSelectorBar lays them out as a named group. Choosing an item keeps the menu open.",
       "useWhen": [
-        "building model selector UI in an AI or chat interface"
+        "let the user choose which AI model answers",
+        "choose reasoning effort for the selected model",
+        "model and effort controls in a chat composer toolbar"
+      ],
+      "avoidWhen": [
+        "long model lists that need search (use Combobox)",
+        "picking a value inside a form (use Select)"
       ],
       "keywords": [
         "ai",
         "model",
-        "selector"
+        "selector",
+        "model picker",
+        "llm",
+        "provider",
+        "reasoning effort",
+        "thinking"
       ],
-      "related": [],
+      "related": [
+        "PromptInput",
+        "Select",
+        "Combobox",
+        "Menu"
+      ],
       "props": [
         {
           "name": "models",
           "type": "ModelOption[]",
-          "description": "models."
+          "description": "Models to list ({ id, name, provider, description?, context?, efforts?, disabled?, badge? }), grouped by provider in first-seen order.",
+          "required": true
         },
         {
           "name": "value",
           "type": "string",
-          "description": "value."
+          "description": "Selected model id (controlled). An id that matches no model leaves the trigger reading \"Select model\"."
         },
         {
           "name": "defaultValue",
           "type": "string",
-          "description": "default Value."
+          "description": "Initial model id when uncontrolled; taken at mount, even from a disabled model.",
+          "default": "first model's id"
         },
         {
           "name": "onChange",
           "type": "(id: string) => void",
-          "description": "on Change."
+          "description": "Called with the chosen id, also when it is already selected."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "disabled."
+          "description": "Disables the trigger.",
+          "default": "false"
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Names the trigger, in place of its text (so the selected model isn't part of the name), and the menu.",
+          "default": "\"Select model\""
+        },
+        {
+          "name": "ModelOption.provider",
+          "type": "string",
+          "description": "Required. Group heading; its first character fills the trigger's round badge."
+        },
+        {
+          "name": "ModelOption.description / context / badge",
+          "type": "string",
+          "description": "Second line of the item; a label at its end such as \"200K\"; a Badge after the name."
+        },
+        {
+          "name": "ModelOption.disabled",
+          "type": "boolean",
+          "description": "Dimmed, skipped by the arrow keys and can't be chosen.",
+          "default": "false"
+        },
+        {
+          "name": "ModelOption.efforts",
+          "type": "ReasoningEffort[]",
+          "description": "Not read by ModelSelector: pass it to ReasoningEffortSelector's efforts ([] disables that menu)."
+        },
+        {
+          "name": "ReasoningEffortSelector.efforts",
+          "type": "ReasoningEffort[]",
+          "description": "Efforts offered, in this order, each with a fixed hint; an empty array disables the trigger.",
+          "default": "all four"
+        },
+        {
+          "name": "ReasoningEffortSelector.value",
+          "type": "\"low\" | \"medium\" | \"high\" | \"max\"",
+          "description": "Selected effort (controlled); stays on the trigger when efforts no longer include it, with no item checked."
+        },
+        {
+          "name": "ReasoningEffortSelector.defaultValue",
+          "type": "ReasoningEffort",
+          "description": "Initial effort when uncontrolled.",
+          "default": "\"medium\""
+        },
+        {
+          "name": "ReasoningEffortSelector.onChange",
+          "type": "(effort: ReasoningEffort) => void",
+          "description": "Called with the chosen effort, also when it is already selected."
+        },
+        {
+          "name": "ReasoningEffortSelector.disabled",
+          "type": "boolean",
+          "description": "Disables the trigger.",
+          "default": "false"
+        },
+        {
+          "name": "ReasoningEffortSelector.aria-label",
+          "type": "string",
+          "description": "Names the trigger, in place of its text, and the menu.",
+          "default": "\"Reasoning effort\""
+        },
+        {
+          "name": "ModelSelectorBar.children",
+          "type": "JSX.Element",
+          "description": "The two menus, in a wrapping row: a role=\"group\" div named \"Model settings\". Takes no other props."
+        },
+        {
+          "name": "class / other attributes",
+          "type": "-",
+          "description": "Not accepted: none of the three takes class or forwards attributes."
         }
       ],
+      "example": "<ModelSelectorBar><ModelSelector models={models} value={model()} onChange={setModel} /><ReasoningEffortSelector value={effort()} onChange={setEffort} efforts={models.find((m) => m.id === model())?.efforts ?? []} /></ModelSelectorBar>",
       "import": "ModelSelector",
       "exports": [
         "ModelSelector",
@@ -6449,10 +6770,11 @@
       "name": "PromptInput",
       "status": "available",
       "category": "ai",
-      "description": "Message composer with auto-growing textarea, file attachments (button, drop, paste) and a send/stop button. Text and attachments can be controlled; onSubmit may return a Promise, and the draft is cleared only when it resolves.",
+      "description": "Message composer: a textarea that grows with its text up to 200px, file attachments (picker, drop, paste) and a send button that becomes Stop while a response streams. Text and attachments can be controlled; onSubmit may return a Promise, and the draft is cleared only when it resolves.",
       "useWhen": [
-        "building prompt input UI in an AI or chat interface",
-        "a chat composer that sends over the network and must keep the message if the send fails"
+        "the message composer of a chat or assistant, with attachments and a send/stop button",
+        "a chat composer that sends over the network and must keep the message if the send fails",
+        "a second send action next to Send, e.g. \"Interrupt and send\" while a response streams (actions)"
       ],
       "keywords": [
         "ai",
@@ -6463,7 +6785,13 @@
         "send",
         "attachments"
       ],
-      "related": [],
+      "related": [
+        "Chat",
+        "Suggestion",
+        "ModelSelector",
+        "Attachment",
+        "Textarea"
+      ],
       "props": [
         {
           "name": "onSubmit",
@@ -6473,7 +6801,7 @@
         {
           "name": "onSubmitError",
           "type": "(error: unknown, message: PromptInputMessage) => void",
-          "description": "Called when a send throws or rejects; the draft is kept. Without it the error is re-thrown (unhandled rejection), so failures are never swallowed."
+          "description": "Called when a send (onSubmit or a submit(handler) handler) throws or rejects; the draft is kept. Without it the error is re-thrown (unhandled rejection for the form's own send; submit() rejects), so failures are never swallowed."
         },
         {
           "name": "value",
@@ -6521,23 +6849,23 @@
         {
           "name": "onStop",
           "type": "() => void",
-          "description": "Called when the submit button is pressed while status is submitted or streaming."
+          "description": "Called when the Stop button is pressed while status is \"streaming\". While \"submitted\" the button shows a spinner and ignores presses; Enter never stops."
         },
         {
           "name": "status",
           "type": "PromptInputStatus",
           "default": "\"ready\"",
-          "description": "\"ready\" | \"submitted\" | \"streaming\" | \"error\": spinner while submitted, stop button while streaming, announced in a live region."
+          "description": "\"ready\" | \"submitted\" | \"streaming\" | \"error\". Submitted: spinner on the button (named \"Stop generating\", ignores presses). Streaming: Stop button calling onStop. Error leaves Send. While submitted or streaming Enter does not send. Each status but ready is announced in a polite live region (\"Sending\", \"Responding\", \"Something went wrong\")."
         },
         {
           "name": "actions",
           "type": "JSX.Element | ((api: PromptInputActionsApi) => JSX.Element)",
-          "description": "Extra actions right before the submit button. A function receives { submit(handler?), canSend() }: submit sends the draft through handler (default onSubmit) with the same pending/clear/keep rules, also while streaming (\"Interrupt and send\")."
+          "description": "Extra actions right before the submit button. A function receives { submit(handler?), canSend() }: submit sends the draft through handler (default onSubmit) with the same pending/clear/keep rules, also while streaming (\"Interrupt and send\"), and does nothing while canSend() is false; canSend() is true when there is non-blank text or an attachment, the field is not disabled and no send is pending."
         },
         {
           "name": "tools",
           "type": "JSX.Element",
-          "description": "Extra controls in the footer next to the attach button (model picker, toggles)."
+          "description": "Extra controls at the start of the footer, after the attach button (model picker, toggles)."
         },
         {
           "name": "placeholder",
@@ -6548,19 +6876,39 @@
         {
           "name": "accept",
           "type": "string",
-          "description": "Value for the file input's accept attribute."
+          "description": "Value for the file input's accept attribute: filters the picker only; dropped and pasted files are not filtered."
         },
         {
           "name": "disabled",
           "type": "boolean",
           "default": "false",
-          "description": "Disables typing, attaching and sending."
+          "description": "Disables the text field and the Attach and Send buttons, and ignores dropped and pasted files."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "default": "\"Message\"",
+          "description": "Accessible name of the form; the textarea is always named \"Message\"."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root <form>."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <form>: id, data-*, etc. (not onSubmit, which is the send handler)."
         }
       ],
       "example": "const [text, setText] = createSignal(\"\");\nconst [files, setFiles] = createSignal<PromptInputAttachment[]>([]);\n\n<PromptInput\n  value={text()} onValueChange={setText}\n  files={files()} onFilesChange={setFiles}\n  status={status()}\n  onSubmit={(msg) => api.send(msg)}            // Promise: cleared on success, kept on failure\n  onSubmitError={(e) => toast.error(String(e))}\n  onFilesRejected={(fs) => toast(`${fs.length} file(s) over the limit`)}\n  onStop={abort}\n  actions={(a) => <Button size=\"sm\" variant=\"ghost\" disabled={!a.canSend()} onClick={() => a.submit(api.interruptAndSend)}>Interrupt and send</Button>}\n/>",
       "import": "PromptInput",
       "exports": [
         "PromptInput"
+      ],
+      "avoidWhen": [
+        "a text-only composer pinned under a Chat thread (ChatInput is lighter)",
+        "a general multi-line form field (use Textarea)"
       ]
     },
     {

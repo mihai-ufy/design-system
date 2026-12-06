@@ -5,26 +5,40 @@ import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 
 export interface RadioOption {
+  /** Posted with the form and passed to onChange. */
   value: string;
   label: JSX.Element;
+  /** Smaller muted text under the label. */
   description?: JSX.Element;
+  /** Disables this option only; arrow keys skip it. */
   disabled?: boolean;
 }
 
 export interface RadioProps {
   options: RadioOption[];
-  /** Group label, also the accessible name. */
+  /** Group label, the radiogroup's accessible name (aria-labelledby). There is no aria-label prop, so give every group one. */
   label?: JSX.Element;
+  /** Helper text under the options, linked with aria-describedby; error replaces it. */
   hint?: JSX.Element;
+  /** Shown in place of the hint; sets aria-invalid on the group and a danger border on the unchecked circles. */
   error?: JSX.Element;
+  /** Selected option's value (controlled). */
   value?: string;
+  /** Selected option's value when uncontrolled. Default "" (none). */
   defaultValue?: string;
+  /** "horizontal" puts the options in a wrapping row. Default "vertical". */
   orientation?: "vertical" | "horizontal";
+  /** Text and circle size. Default "md". */
   size?: "sm" | "md";
+  /** Disables every option. Default false. */
   disabled?: boolean;
+  /** Sets aria-required on the group and required on every input. Default false. */
   required?: boolean;
+  /** Form name shared by the inputs, also the prefix of the label and hint/error ids: keep it unique on the page. Default generated. */
   name?: string;
+  /** Extra class on the root radiogroup. */
   class?: string;
+  /** Called with the option's value when the user picks a different option; not when value changes. */
   onChange?: (value: string) => void;
 }
 

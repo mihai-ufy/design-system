@@ -1,137 +1,126 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, onTestFinished } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
 import { getByRole } from "@testing-library/dom";
-import { Textarea } from "../src/components/Textarea";
+import { mount, settle, useStyles } from "./helpers";
+import { Textarea, type TextareaProps } from "../src/components/Textarea";
 
 const ta = (c: HTMLElement) => c.querySelector("textarea")!;
 
-describe("Textarea", () => {
-  it("label associated; defaults", () => {
-    const { container } = mount(() => <Textarea label="Bio" />);
-    const t = ta(container);
-    expect(container.querySelector("label")!.htmlFor).toBe(t.id);
-    expect(t.rows).toBe(3);
-    expect(t.className).toContain("ds-textarea__input--vertical");
-    expect(t.hasAttribute("aria-invalid")).toBe(false);
-    expect(t.hasAttribute("aria-describedby")).toBe(false);
-    expect(container.querySelector(".ds-textarea__footer")).toBeNull();
-    expect(t.value).toBe("");
-  });
-  it("its own props don't become textarea attributes", () => {
-    const { container } = mount(() => <Textarea label="Bio" hint="h" error="e" resize="both" autoResize defaultValue="d" />);
-    for (const a of ["label", "hint", "error", "resize", "autoresize", "defaultvalue"]) expect(ta(container).hasAttribute(a)).toBe(false);
-  });
-  it("can be named with aria-label instead of a visible label", () => {
-    const { container } = mount(() => <Textarea aria-label="Notes" />);
-    expect(getByRole(container, "textbox", { name: "Notes" })).toBe(ta(container));
-    expect(container.querySelector("label")).toBeNull();
-  });
-  it("can be named with aria-labelledby instead of a visible label", () => {
-    const { container } = mount(() => <><h2 id="t">Release notes</h2><Textarea aria-labelledby="t" /></>);
-    expect(getByRole(container, "textbox", { name: "Release notes" })).toBe(ta(container));
-    expect(container.querySelector("label")).toBeNull();
-  });
-  it("custom id/class/rows/placeholder", () => {
-    const { container } = mount(() => <Textarea label="x" id="my" class="zz" rows={6} placeholder="p" />);
-    expect(ta(container).id).toBe("my");
-    expect(container.querySelector(".ds-textarea")!.className).toContain("zz");
-    expect(ta(container).rows).toBe(6);
-    expect(ta(container).placeholder).toBe("p");
-  });
-  it("resize variants", () => {
-    for (const r of ["none", "both", "vertical"] as const) {
-      const { container } = mount(() => <Textarea label="x" resize={r} />);
-      expect(ta(container).className).toContain(`ds-textarea__input--${r}`);
-    }
-  });
-  it("uncontrolled typing fires onChange with string", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Textarea label="x" onChange={fn} />);
-    await user.type(ta(container), "hey");
-    await settle();
-    expect(ta(container).value).toBe("hey");
-    expect(fn).toHaveBeenLastCalledWith("hey");
-    expect(fn).toHaveBeenCalledTimes(3);
-    await user.tab(); // the native change event on blur must not reach onChange
-    expect(fn).toHaveBeenCalledTimes(3);
-  });
-  it("calls through multi-line input", async () => {
-    const { container, user } = mount(() => <Textarea label="x" />);
-    await user.type(ta(container), "a{Enter}b");
-    expect(ta(container).value).toBe("a\nb");
-  });
-  it("defaultValue", () => {
-    const { container } = mount(() => <Textarea label="x" defaultValue="hello" />);
-    expect(ta(container).value).toBe("hello");
-  });
-  it("controlled value follows prop", async () => {
-    const [v, setV] = createSignal("one");
-    const { container } = mount(() => <Textarea label="x" value={v()} />);
-    expect(ta(container).value).toBe("one");
-    setV("two"); await settle();
-    expect(ta(container).value).toBe("two");
-  });
-  it("hint and error linkage", () => {
-    const { container } = mount(() => <Textarea label="x" hint="Hint" id="t" />);
-    const h = container.querySelector(".ds-field__hint")!;
-    expect(h.textContent).toBe("Hint");
-    expect(h.id).toBe("t-desc");
-    expect(ta(container).getAttribute("aria-describedby")).toBe("t-desc");
-    const m = mount(() => <Textarea label="x" hint="Hint" error="Bad" id="u" />);
-    const e = m.container.querySelector(".ds-field__error")!;
-    expect(e.textContent).toBe("Bad");
-    expect(m.container.querySelector(".ds-field__hint")).toBeNull();
-    const t2 = m.container.querySelector("textarea")!;
-    expect(t2.getAttribute("aria-invalid")).toBe("true");
-    expect(t2.getAttribute("aria-describedby")).toBe("u-desc");
-  });
-  it("maxLength shows live counter and limits input", async () => {
-    const { container, user } = mount(() => <Textarea label="x" maxLength={5} />);
-    const counter = container.querySelector("[aria-live=polite]")!;
-    expect(counter.textContent).toBe("0/5");
-    expect(ta(container).maxLength).toBe(5);
-    await user.type(ta(container), "abcdefgh");
-    await settle();
-    expect(ta(container).value).toBe("abcde");
-    expect(counter.textContent).toBe("5/5");
-  });
-  it("counter reflects defaultValue length", () => {
-    const { container } = mount(() => <Textarea label="x" maxLength={10} defaultValue="abc" />);
-    expect(container.querySelector("[aria-live=polite]")!.textContent).toBe("3/10");
-  });
-  it("disabled and required passthrough", async () => {
-    const { container, user } = mount(() => <Textarea label="x" disabled required />);
-    expect(ta(container).disabled).toBe(true);
-    expect(ta(container).required).toBe(true);
-    await user.type(ta(container), "a");
-    expect(ta(container).value).toBe("");
-  });
-  it("autoResize forces none resize and sets height from scrollHeight", async () => {
-    const sh = vi.spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get").mockReturnValue(120);
-    const { container, user } = mount(() => <Textarea label="x" autoResize resize="both" />);
-    const t = ta(container);
-    expect(t.className).toContain("ds-textarea__input--none");
-    expect(t.style.height).toBe("120px");
-    sh.mockReturnValue(200);
-    await user.type(t, "a");
-    expect(t.style.height).toBe("200px");
-    sh.mockRestore();
-  });
-  it("without autoResize does not set height", async () => {
-    const { container, user } = mount(() => <Textarea label="x" />);
-    await user.type(ta(container), "a");
-    expect(ta(container).style.height).toBe("");
-  });
-});
+/** What a field shows; aria-describedby resolves to [id, class, text] of the element it names. */
+const look = (c: HTMLElement) => {
+  const t = ta(c), s = getComputedStyle(t), label = c.querySelector("label"), d = t.getAttribute("aria-describedby");
+  const desc = d ? document.getElementById(d) : null;
+  return {
+    wrapper: c.querySelector(".ds-textarea")!.className,
+    attrs: [...t.attributes].map((a) => a.name).sort(),
+    class: t.className,
+    resize: s.resize,
+    minLines: parseFloat(s.minHeight) / parseFloat(s.lineHeight),
+    id: t.id,
+    rows: t.rows,
+    placeholder: t.placeholder,
+    label: label && [label.htmlFor === t.id, label.textContent],
+    describedby: d && [d, desc?.className, desc?.textContent],
+    invalid: t.getAttribute("aria-invalid"),
+    footer: !!c.querySelector(".ds-textarea__footer"),
+    counter: c.querySelector("[aria-live=polite]")?.textContent ?? null,
+    value: t.value,
+    height: t.style.height,
+  };
+};
+const base = {
+  wrapper: "ds-field ds-textarea",
+  attrs: ["class", "id", "rows"],
+  class: "ds-input ds-textarea__input ds-textarea__input--vertical",
+  resize: "vertical",
+  minLines: 3,
+  id: expect.stringMatching(/./),
+  rows: 3,
+  placeholder: "",
+  label: [true, "Bio"],
+  describedby: null,
+  invalid: null,
+  footer: false,
+  counter: null,
+  value: "",
+  height: "",
+};
+type Look = Partial<typeof base>;
 
-describe("Textarea onInput passthrough", () => {
-  it("calls a user-supplied onInput", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Textarea label="x" onInput={fn} />);
-    await user.type(ta(container), "ab");
-    await settle();
-    expect(fn).toHaveBeenCalledTimes(2);
-    expect(ta(container).value).toBe("ab");
+describe("Textarea", () => {
+  // Each field is mounted after a heading with id "t", which names it in the aria-labelledby case.
+  it.each<[TextareaProps, string, Look, Look]>([
+    [{ label: "Bio" }, "Bio", {}, { value: "z" }],
+    [{ "aria-label": "Notes" }, "Notes", { attrs: ["aria-label", "class", "id", "rows"], label: null }, { value: "z" }],
+    [{ "aria-labelledby": "t" }, "Release notes", { attrs: ["aria-labelledby", "class", "id", "rows"], label: null }, { value: "z" }],
+    [
+      { label: "Bio", id: "my", class: "zz", rows: 6, placeholder: "p", resize: "none" }, "Bio",
+      { wrapper: "ds-field ds-textarea zz", attrs: ["class", "id", "placeholder", "rows"], class: "ds-input ds-textarea__input ds-textarea__input--none", resize: "none", id: "my", rows: 6, placeholder: "p" },
+      { value: "z" },
+    ],
+    [
+      { label: "Bio", hint: "Hint", id: "h", resize: "both" }, "Bio",
+      { attrs: ["aria-describedby", "class", "id", "rows"], class: "ds-input ds-textarea__input ds-textarea__input--both", resize: "both", id: "h", describedby: ["h-desc", "ds-field__hint", "Hint"], footer: true },
+      { value: "z" },
+    ],
+    // autoResize wins over resize; own props (and your aria-describedby/aria-invalid) don't reach the textarea.
+    [
+      { label: "Bio", hint: "h", error: "Bad", id: "u", resize: "both", autoResize: true, defaultValue: "d", "aria-describedby": "t", "aria-invalid": "false" }, "Bio",
+      {
+        attrs: ["aria-describedby", "aria-invalid", "class", "id", "rows", "style"], class: "ds-input ds-textarea__input ds-textarea__input--none", resize: "none",
+        id: "u", describedby: ["u-desc", "ds-field__error", "Bad"], invalid: "true", footer: true, value: "d", height: "120px",
+      },
+      { value: "dz", height: "200px" },
+    ],
+    [
+      { label: "Bio", maxLength: 10, defaultValue: "abc", resize: "vertical" }, "Bio",
+      { attrs: ["class", "id", "maxlength", "rows"], footer: true, counter: "3/10", value: "abc" },
+      { value: "abcz", counter: "4/10" },
+    ],
+    [
+      { label: "Bio", disabled: true, required: true, "aria-describedby": "t" }, "Bio",
+      { attrs: ["class", "disabled", "id", "required", "rows"] },
+      { value: "" },
+    ],
+  ])("%o is named %s; typing z", async (props, name, expected, typed) => {
+    useStyles("src/components/input-base.css", "src/components/Textarea.css");
+    const sh = vi.spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get").mockReturnValue(120);
+    onTestFinished(() => sh.mockRestore());
+    const { container, user } = mount(() => <><h2 id="t">Release notes</h2><Textarea {...props} /></>);
+    expect(getByRole(container, "textbox", { name })).toBe(ta(container));
+    expect(look(container)).toEqual({ ...base, ...expected });
+    sh.mockReturnValue(200);
+    await user.type(ta(container), "z"); await settle();
+    expect(look(container)).toEqual({ ...base, ...expected, ...typed });
+  });
+
+  it("typing calls onChange with the text, then onInput, on every input event but not on blur; maxLength stops it and the counter follows", async () => {
+    const log: string[][] = [];
+    const { container, user } = mount(() => (
+      <Textarea label="x" maxLength={5} onChange={(v) => log.push(["change", v])} onInput={(e) => log.push(["input", e.currentTarget.value])} />
+    ));
+    const t = ta(container), counter = container.querySelector("[aria-live=polite]")!;
+    expect(counter.textContent).toBe("0/5");
+    expect(t.maxLength).toBe(5);
+    await user.type(t, "a{Enter}bcdefgh"); await settle();
+    expect(t.value).toBe("a\nbcd");
+    expect(counter.textContent).toBe("5/5");
+    expect(log).toEqual(["a", "a\n", "a\nb", "a\nbc", "a\nbcd"].flatMap((v) => [["change", v], ["input", v]]));
+    await user.tab(); // the native change event on blur must not reach onChange
+    expect(log.length).toBe(10);
+  });
+
+  it("controlled: shows value and follows it without calling onChange; typing goes to onChange and the counter follows value", async () => {
+    const [v, setV] = createSignal("one");
+    const fn = vi.fn((x: string) => setV(x));
+    const { container, user } = mount(() => <Textarea label="x" value={v()} onChange={fn} maxLength={10} />);
+    const counter = container.querySelector("[aria-live=polite]")!;
+    expect([ta(container).value, counter.textContent]).toEqual(["one", "3/10"]);
+    setV("three"); await settle();
+    expect([ta(container).value, counter.textContent]).toEqual(["three", "5/10"]);
+    expect(fn).not.toHaveBeenCalled();
+    await user.type(ta(container), "!"); await settle();
+    expect(fn.mock.calls).toEqual([["three!"]]);
+    expect([ta(container).value, counter.textContent]).toEqual(["three!", "6/10"]);
   });
 });

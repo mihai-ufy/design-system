@@ -10,13 +10,19 @@ import type { Placement } from "./floating";
 import { useControllable } from "./useControllable";
 
 export interface MenubarProps {
+  /** MenubarMenu elements. */
   children?: JSX.Element;
+  /** Extra class on the root div. */
   class?: string;
+  /** Names the menubar. */
   "aria-label"?: string;
-  /** Keyboard navigation loops from the last menu to the first. Default true. */
+  /** The arrow keys wrap from the last menu to the first and back; false stops them at the ends. Default true. */
   loop?: boolean;
+  /** Value of the open menu (controlled); null closes every menu. */
   value?: string | null;
+  /** Menu open at mount when uncontrolled; it takes focus. */
   defaultValue?: string;
+  /** Called with a menu's value when it opens and with null when every menu closes. */
   onValueChange?: (value: string | undefined | null) => void;
 }
 
@@ -33,7 +39,10 @@ interface Bar {
 const BarContext = createContext<Bar>();
 const MenuKey = createContext<{ key: string; menu: MenuState }>();
 
-/** Horizontal desktop-style menu bar (in-house, ./menuBase). Compose with MenubarMenu, MenubarTrigger, MenubarContent, ... */
+/**
+ * Horizontal desktop-style menu bar (in-house, ./menuBase): a `role="menubar"` div of MenubarMenu triggers with one
+ * tab stop (the trigger last focused, the first at mount). Compose with MenubarMenu, MenubarTrigger, MenubarContent, ...
+ */
 export function Menubar(props: MenubarProps) {
   const dir = useOverlayDir();
   const [value, setValue] = useControllable<string | null | undefined>(() => props.value, props.defaultValue ?? null, (v) => props.onValueChange?.(v));
@@ -65,10 +74,12 @@ export function Menubar(props: MenubarProps) {
 }
 
 export interface MenubarMenuProps {
-  /** Unique value within the menubar (auto-generated when omitted). */
+  /** Unique value within the menubar, for Menubar's value (auto-generated when omitted). */
   value?: string;
+  /** A MenubarTrigger and its MenubarContent. */
   children?: JSX.Element;
 }
+/** One top-level menu; its content opens below the trigger. */
 export function MenubarMenu(props: MenubarMenuProps) {
   const bar = useContext(BarContext)!;
   const dir = useOverlayDir();
@@ -88,6 +99,11 @@ export function MenubarMenu(props: MenubarMenuProps) {
 
 interface ClassChildren { class?: string; children?: JSX.Element; disabled?: boolean }
 
+/**
+ * The menu's button in the bar (`role="menuitem"`, `aria-haspopup`, `aria-expanded`). A press toggles the menu with
+ * focus on the menu itself; Enter, Space and ArrowDown open it on the first item, ArrowUp on the last; Left/Right move
+ * to the previous/next trigger, Home/End to the first/last. While another menu is open, hovering it opens its menu.
+ */
 export function MenubarTrigger(props: ClassChildren) {
   const bar = useContext(BarContext)!;
   const { key, menu } = useContext(MenuKey)!;
@@ -127,6 +143,7 @@ export function MenubarTrigger(props: ClassChildren) {
   );
 }
 
+/** The portaled `role="menu"` panel, named by its trigger. */
 export function MenubarContent(props: ClassChildren) {
   const { menu } = useContext(MenuKey)!;
   const dir = useOverlayDir();
@@ -134,9 +151,11 @@ export function MenubarContent(props: ClassChildren) {
 }
 
 export interface MenubarItemProps extends ClassChildren {
+  /** Called on click, Enter or Space; then every menu closes. */
   onSelect?: () => void;
-  /** Start padding to align with items that have indicators. */
+  /** Start padding that lines the text up with checkbox and radio items. Default false. */
   inset?: boolean;
+  /** Danger text color. Default false. */
   danger?: boolean;
 }
 export function MenubarItem(props: MenubarItemProps) {
@@ -152,8 +171,11 @@ export function MenubarItem(props: MenubarItemProps) {
 const Dot = () => <svg viewBox="0 0 16 16" width="8" height="8" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="6" /></svg>;
 
 export interface MenubarCheckboxItemProps extends ClassChildren {
+  /** Checked state (controlled). */
   checked?: boolean;
+  /** Initial state when uncontrolled. Default false. */
   defaultChecked?: boolean;
+  /** Called with the new state; selecting the item toggles it and leaves the menu open. */
   onChange?: (checked: boolean) => void;
 }
 export function MenubarCheckboxItem(props: MenubarCheckboxItemProps) {
@@ -169,10 +191,15 @@ export function MenubarCheckboxItem(props: MenubarCheckboxItemProps) {
 }
 
 export interface MenubarRadioGroupProps {
+  /** Value of the checked item (controlled). */
   value?: string;
+  /** Initially checked value when uncontrolled; none when omitted. */
   defaultValue?: string;
+  /** Called with the chosen item's value, also when it is already checked; the menu stays open. */
   onChange?: (value: string) => void;
+  /** MenubarRadioItem elements. */
   children?: JSX.Element;
+  /** Extra class on the `role="group"` div. */
   class?: string;
 }
 const RadioContext = createContext<{ value: () => string | undefined; set: (v: string) => void }>();
@@ -203,19 +230,27 @@ export function MenubarSeparator(props: { class?: string }) {
   return <hr class={["ds-menu__separator", props.class]} />;
 }
 
-/** Non-interactive heading inside a menu. */
+/** Non-interactive heading inside a menu; it doesn't name the items or group after it. */
 export function MenubarLabel(props: { class?: string; inset?: boolean; children?: JSX.Element }) {
   return (
     <div class={["ds-menu__group-label", props.inset && "ds-menubar__item--inset", props.class]}>{props.children}</div>
   );
 }
 
-/** Keyboard shortcut hint, right-aligned inside an item. */
+/** Keyboard shortcut hint (a `<kbd>`, not a key binding), pushed to the item's end. */
 export function MenubarShortcut(props: { class?: string; children?: JSX.Element }) {
   return <kbd class={["ds-menu__shortcut ds-menubar__shortcut", props.class]}>{props.children}</kbd>;
 }
 
-export interface MenubarSubProps { children?: JSX.Element; open?: boolean; defaultOpen?: boolean; onOpenChange?: (open: boolean) => void }
+export interface MenubarSubProps {
+  /** A MenubarSubTrigger and its MenubarSubContent. */
+  children?: JSX.Element;
+  /** Open state (controlled). */
+  open?: boolean;
+  /** Initial state when uncontrolled. Default false. */
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
 const SubContext = createContext<MenuState>();
 export function MenubarSub(props: MenubarSubProps) {
   const parent = useMenu();
@@ -233,6 +268,10 @@ export function MenubarSub(props: MenubarSubProps) {
   return <SubContext value={sub}>{props.children}</SubContext>;
 }
 
+/**
+ * Item that opens the submenu, to its right (left in RTL): on hover after 100 ms, or on click, Enter, Space or the
+ * arrow toward it with focus on the first item. The arrow back closes the submenu and refocuses this item.
+ */
 export function MenubarSubTrigger(props: ClassChildren & { inset?: boolean }) {
   const sub = useContext(SubContext)!;
   return (
