@@ -6,9 +6,9 @@ import { createLayer } from "./layer";
 import { useControllable } from "./useControllable";
 
 /**
- * In-house menu primitive behind Menu, ContextMenu, Menubar, SplitButton and the AI model selectors: a portaled
- * `role="menu"` labelled by its trigger, `menuitem` / `menuitemcheckbox` / `menuitemradio` items with `data-highlighted`
- * and `data-disabled`, and `aria-expanded` / `data-expanded` on triggers.
+ * In-house menu primitive behind Menu (and SplitButton, which renders a Menu), ContextMenu, Menubar and the AI model
+ * selectors: a portaled `role="menu"` labelled by its trigger, `menuitem` / `menuitemcheckbox` / `menuitemradio` items
+ * with `data-highlighted` and `data-disabled`, and `aria-expanded` / `data-expanded` on triggers.
  *
  * Keyboard: Enter, Space and ArrowDown on a trigger open with the first item focused, ArrowUp with the last; in the menu
  * the arrows move (wrapping, skipping disabled items), Home/End jump, typing a letter jumps to the next item starting
@@ -117,7 +117,7 @@ function focusIn(m: MenuState) {
   setTimeout(go);
 }
 
-/** Trigger handlers for a menu button (Menu, SplitButton, the model selectors). Spread with `m.dataset()`. */
+/** Trigger handlers for a menu button (Menu, and so SplitButton; the model selectors). Spread with `m.dataset()`. */
 export function menuButtonProps(m: MenuState, disabled: () => boolean | undefined) {
   let pointer = "";
   return {

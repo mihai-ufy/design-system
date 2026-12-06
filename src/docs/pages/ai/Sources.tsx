@@ -12,26 +12,27 @@ const mock = [
 ];
 
 const api: { name: string; desc: string; rows: PropRow[] }[] = [
-  { name: "Sources", desc: "Collapsible root wrapping the trigger and content.", rows: [
-    ["open", "boolean", "-", "Controlled open state."],
+  { name: "Sources", desc: "Collapsible root (a <div>) wrapping the trigger and content; closed by default. Takes no attributes besides class.", rows: [
+    ["children", "JSX.Element", "-", "A SourcesTrigger and a SourcesContent."],
+    ["open", "boolean", "-", "Controlled open state: a press on the trigger then only calls onOpenChange."],
     ["defaultOpen", "boolean", "false", "Initial open state when uncontrolled."],
-    ["onOpenChange", "(open: boolean) => void", "-", "Called when the list opens or closes."],
-    ["class", "string", "-", "Extra class names."],
+    ["onOpenChange", "(open: boolean) => void", "-", "Called with the new state when the trigger is pressed, also when controlled."],
+    ["class", "string", "-", "Extra class names on the root <div>."],
   ] },
-  { name: "SourcesTrigger", desc: "Toggle button.", rows: [
-    ["count", "number", "-", "Number of sources, used for the default label."],
-    ["children", "JSX.Element", '"Used N sources"', "Replaces the default label."],
+  { name: "SourcesTrigger", desc: "The toggle button: the label and a chevron that turns while open. Takes no class or other attributes.", rows: [
+    ["count", "number", "-", "Required. Number of sources, for the default label (\"Used 1 source\", \"Used 3 sources\"); required even with children."],
+    ["children", "JSX.Element", '"Used N sources"', "Replaces the default label; the chevron stays."],
   ] },
-  { name: "SourcesContent", desc: "Animated list container.", rows: [
+  { name: "SourcesContent", desc: "The list (<ul>) under the trigger; unmounted while closed, once its closing animation ends.", rows: [
     ["children", "JSX.Element", "-", "Source items."],
   ] },
-  { name: "Source", desc: "Link row that opens in a new tab.", rows: [
-    ["href", "string", "-", "Link target."],
-    ["title", "string", "href", "Link text."],
-    ["children", "JSX.Element", "-", "Replaces the default icon and title."],
+  { name: "Source", desc: "A list item with a link that opens in a new tab.", rows: [
+    ["href", "string", "-", "Required. Link target."],
+    ["title", "string", "href", "Link text, after a book icon."],
+    ["children", "JSX.Element", "-", "Replaces the icon and the title inside the link."],
   ] },
-  { name: "SourcesList", desc: "Shortcut that renders everything from data.", rows: [
-    ["sources", "{ href, title }[]", "-", "Links to list."],
+  { name: "SourcesList", desc: "Shortcut: a Sources with a counting SourcesTrigger and one Source per item. Takes no open, onOpenChange or class.", rows: [
+    ["sources", "SourceItem[]", "-", "Required. Links to list, each { href, title }."],
     ["defaultOpen", "boolean", "false", "Initial open state."],
   ] },
 ];
@@ -48,8 +49,14 @@ export default function SourcesPage() {
         align="stretch"
         minHeight={260}
         class="src__demo"
-        code={`<Sources defaultOpen>
-  <SourcesTrigger count={3} />
+        code={`const sources = [
+  { href: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API", title: "Fetch API - MDN Web Docs" },
+  { href: "https://docs.solidjs.com/", title: "SolidJS Documentation" },
+  { href: "https://kobalte.dev/docs/core/overview/introduction", title: "Kobalte - Introduction" },
+];
+
+<Sources defaultOpen>
+  <SourcesTrigger count={sources.length} />
   <SourcesContent>
     <For each={sources}>{(s) => <Source href={s.href} title={s.title} />}</For>
   </SourcesContent>
@@ -78,11 +85,12 @@ export default function SourcesPage() {
           code={`const [open, setOpen] = createSignal(false);
 
 <Button size="sm" variant="secondary" onClick={() => setOpen(!open())}>{open() ? "Collapse" : "Expand"}</Button>
+<span>State: {open() ? "open" : "closed"}</span>
 <Sources open={open()} onOpenChange={setOpen}>
   <SourcesTrigger count={2} />
   <SourcesContent>
-    <Source href="…" title="…" />
-    <Source href="…" title="…" />
+    <Source href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" title="Fetch API - MDN Web Docs" />
+    <Source href="https://docs.solidjs.com/" title="SolidJS Documentation" />
   </SourcesContent>
 </Sources>`}
         >
@@ -112,7 +120,7 @@ export default function SourcesPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>The trigger is a button with <code>aria-expanded</code>, toggled by Enter or Space.</li>
+          <li>The trigger is a button with <code>aria-expanded</code> (and <code>aria-controls</code> while open), toggled by Enter or Space; its chevron is hidden from assistive technology.</li>
           <li>Links are real anchors in a list and open in a new tab with <code>rel="noreferrer noopener"</code>.</li>
           <li>Focus rings use the design system focus token.</li>
         </ul>

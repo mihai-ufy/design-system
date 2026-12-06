@@ -4,13 +4,13 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Switch } from "../../../components/Switch";
 
 const props: PropRow[] = [
-  ["label", "JSX.Element", "-", "Required. Visible label, also the accessible name."],
-  ["checked", "boolean", "-", "Controlled state."],
-  ["defaultChecked", "boolean", "false", "Initial state when uncontrolled."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "Track and thumb size."],
-  ["disabled", "boolean", "false", "Prevents interaction and dims the control."],
-  ["name", "string", "-", "Form field name for the hidden input."],
-  ["onChange", "(checked: boolean) => void", "-", "Called when the user toggles the switch."],
+  ["label", "JSX.Element", "-", "Required. Visible label in a <label for>, also the accessible name; clicking it toggles the switch."],
+  ["checked", "boolean", "-", "Controlled state: a press only calls onChange, and the input keeps this value until you update it."],
+  ["defaultChecked", "boolean", "false", "Initial state when uncontrolled, and the state a form reset returns to."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Track, thumb and label text size."],
+  ["disabled", "boolean", "false", "Disables the input (it leaves the tab order) and dims the whole control."],
+  ["name", "string", "-", "Form field name: the form posts name=on while the switch is on, nothing while it is off."],
+  ["onChange", "(checked: boolean) => void", "-", "Called with the new state when the user toggles the switch, and when a form reset changes an uncontrolled one."],
   ["class", "string", "-", "Class for the root element."],
   ["title", "string", "-", "Tooltip text for the whole control (title attribute on the root)."],
 ];
@@ -22,7 +22,7 @@ export default function SwitchPage() {
       <Example layout="column" code={`const [on, setOn] = createSignal(false);
 
 <Switch label="Notifications" checked={on()} onChange={setOn} />
-<span>State: {on() ? "on" : "off"}</span>`}>
+<span>State: <code>{on() ? "on" : "off"}</code></span>`}>
         <Switch label="Notifications" checked={on()} onChange={setOn} />
         <span>State: <code>{on() ? "on" : "off"}</code></span>
       </Example>
@@ -30,7 +30,7 @@ export default function SwitchPage() {
       <Section title="Usage">
         <Code code={`import { Switch } from "@neaguio/design-system";
 
-<Switch label="Notifications" defaultChecked onChange={(checked) => …} />`} />
+<Switch label="Notifications" name="notifications" defaultChecked onChange={(checked) => console.log(checked)} />`} />
       </Section>
 
       <Section title="Sizes">
@@ -65,7 +65,7 @@ export default function SwitchPage() {
           <li>Renders a native checkbox input with <code>role="switch"</code>; Space toggles it.</li>
           <li>The label is associated with the input, and clicking it toggles the switch.</li>
           <li>A visible focus ring appears on keyboard focus only.</li>
-          <li>State is conveyed by position and color, and exposed to assistive tech via <code>aria-checked</code>.</li>
+          <li>State is conveyed by position and color, and exposed to assistive tech through the input's native checked state (no <code>aria-checked</code> needed).</li>
           <li>Disabled switches are removed from the tab order.</li>
         </ul>
       </Section>

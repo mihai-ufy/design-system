@@ -20,30 +20,38 @@ const rich: MenuEntry[] = [
 ];
 
 const props: PropRow[] = [
-  ["trigger", "JSX.Element", "-", "Content of the trigger button."],
-  ["items", "MenuEntry[]", "-", "Items, separators and groups."],
-  ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | …', '"bottom-start"', "Panel placement; also right-start, left-start and the logical start-start / end-start."],
-  ["disabled", "boolean", "false", "Disables the trigger."],
+  ["trigger", "JSX.Element", "-", "Required. Content of the trigger button: text or an icon, not a Button or another control (it would end up inside a button)."],
+  ["items", "MenuEntry[]", "-", "Required. Items, separators and groups (see below)."],
+  ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | …', '"bottom-start"', "Panel placement; also right-start, left-start and the logical start-start / end-start. Start and end follow the text direction."],
+  ["disabled", "boolean", "false", "Disables the trigger button (native disabled, out of the Tab order), so the menu can't open."],
   ["triggerVariant", '"primary" | "secondary" | "ghost" | "danger"', '"secondary"', "Button variant of the trigger."],
   ["triggerSize", '"sm" | "md" | "lg"', '"md"', "Button size of the trigger."],
   ["triggerShape", '"square" | "pill" | "circle"', '"square"', "Button shape of the trigger; circle for an icon-only trigger."],
-  ["triggerClass", "string", "-", "Replaces the trigger classes entirely (overrides triggerVariant / triggerSize / triggerShape)."],
-  ["aria-label", "string", "-", "Accessible name for icon-only triggers."],
+  ["triggerClass", "string", "-", "Replaces the trigger classes entirely, ds-menu__trigger included (overrides triggerVariant / triggerSize / triggerShape). There is no class prop."],
+  ["aria-label", "string", "-", "Names the trigger, and so the menu, which is labelled by its trigger. Give one to an icon-only trigger."],
 ];
 const itemProps: PropRow[] = [
-  ["label", "JSX.Element", "-", "Item text."],
-  ["onSelect", "() => void", "-", "Called on click or Enter."],
-  ["disabled", "boolean", "false", "Not focusable or selectable."],
-  ["danger", "boolean", "false", "Destructive styling."],
-  ["shortcut", "string", "-", "Hint shown on the right."],
-  ["icon", "JSX.Element", "-", "Leading icon."],
-  ["href", "string", "-", "Renders the item as a link."],
+  ["label", "JSX.Element", "-", "Required. Item text; typing its first letters jumps to it."],
+  ["onSelect", "() => void", "-", "Called on click, Enter or Space; then the menu closes and focus returns to the trigger, unless onSelect moved it (into a dialog it opened, say)."],
+  ["disabled", "boolean", "false", "Dimmed and aria-disabled: the arrow keys and typeahead skip it and it can't be selected."],
+  ["danger", "boolean", "false", "Danger text color, for destructive actions."],
+  ["shortcut", "string", "-", "Hint in a <kbd> at the item's end; it binds no key."],
+  ["icon", "JSX.Element", "-", "Shown before the label, hidden from screen readers."],
+  ["href", "string", "-", "Renders the item as a link (<a href>)."],
 ];
 
 export default function MenuPage() {
   return (
     <PageShell title="Menu" section="Components" description="A floating list of actions opened from a button, with keyboard and screen reader support built in.">
-      <Example minHeight={300} code={`<Menu trigger="Account" items={items} />`}>
+      <Example minHeight={300} code={`const items: MenuEntry[] = [
+  { label: "Profile" },
+  { label: "Settings", shortcut: "Ctrl+," },
+  { label: "Billing" },
+  { type: "separator" },
+  { label: "Sign out" },
+];
+
+<Menu trigger="Account" items={items} />`}>
         <Menu trigger="Account" items={basic} />
       </Example>
 
@@ -107,10 +115,10 @@ const items: MenuEntry[] = [
 
       <Section title="Accessibility">
         <ul>
-          <li>The trigger exposes <code>aria-haspopup</code> and <code>aria-expanded</code>; the panel has role <code>menu</code>.</li>
-          <li>Arrow keys move focus, Enter or Space selects, Escape closes and returns focus to the trigger; typing jumps to a matching item.</li>
+          <li>The trigger exposes <code>aria-haspopup</code> and <code>aria-expanded</code>; the panel has role <code>menu</code> and is labelled by the trigger.</li>
+          <li>Enter, Space or ArrowDown on the trigger open the menu at the first item, ArrowUp at the last. In the menu the arrow keys move focus and wrap, Home and End jump to the ends, typing jumps to a matching item and Tab stays put. Enter or Space selects; selecting or Escape closes the menu and returns focus to the trigger, and a press outside closes it.</li>
           <li>Icon-only triggers need an <code>aria-label</code>.</li>
-          <li>Disabled items are skipped by selection and dimmed; the open animation respects reduced motion.</li>
+          <li>Disabled items are dimmed and <code>aria-disabled</code>, skipped by the arrow keys and typeahead, and can't be selected; the open animation respects reduced motion.</li>
         </ul>
       </Section>
 
@@ -118,7 +126,7 @@ const items: MenuEntry[] = [
         <SubSection title="Menu">
           <PropsTable rows={props} />
         </SubSection>
-        <SubSection title="MenuEntry item" description="Fields of a regular entry in items.">
+        <SubSection title="MenuEntry item" description={<>Fields of a regular entry in items; a separator is <code>{`{ type: "separator" }`}</code> and a group, named by its visible label, <code>{`{ type: "group", label, items }`}</code>.</>}>
           <PropsTable rows={itemProps} label="Item props" />
         </SubSection>
       </Section>

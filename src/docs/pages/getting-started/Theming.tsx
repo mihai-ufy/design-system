@@ -67,7 +67,7 @@ export default function ThemingPage() {
 };`} />
         <p>
           Without the attribute you get the light defaults. <code>ThemeSwitcher</code> offers light, system and dark, and
-          its system option follows <code>prefers-color-scheme</code>. Neither persists the choice; the docs header stores
+          its system option reads <code>prefers-color-scheme</code> when picked. Neither persists the choice; the docs header stores
           it in <code>localStorage</code> (see <code>src/docs/App.tsx</code>).
         </p>
         <Code code={`import { ThemeSwitcher } from "@neaguio/design-system";

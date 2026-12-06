@@ -10,8 +10,12 @@ import { isRtl } from "./roving";
 export type Theme = "light" | "system" | "dark";
 
 export interface ThemeSwitcherProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
-  /** Initial theme (uncontrolled). Defaults to the current `data-theme` on <html>, else "system". */
+  /**
+   * Option checked at mount (uncontrolled). Defaults to the current `data-theme` on <html> when it is "light" or "dark",
+   * else "system". Mounting doesn't apply it: `data-theme` only changes when an option is picked.
+   */
   defaultValue?: Theme;
+  /** Called with the theme on each pick, also of the option already checked, and when another mounted switcher or toggle changes it. */
   onChange?: (theme: Theme) => void;
 }
 
@@ -22,7 +26,7 @@ const OPTIONS: { value: Theme; label: string; icon: IconName; glyph: string }[] 
 ];
 
 /**
- * Applies the theme to <html data-theme>. "system" follows prefers-color-scheme.
+ * Applies the theme to <html data-theme>. "system" reads prefers-color-scheme once, now; later OS changes are not followed.
  * Transitions are paused for one frame so every surface flips at once instead of fading at
  * different speeds, and `<meta name="theme-color">` (if the page has one) follows the surface
  * colour so the phone's browser bar matches the page.
@@ -61,7 +65,7 @@ const htmlTheme = () => {
   return t === "dark" || t === "light" ? t : undefined;
 };
 
-/** Three-way theme picker (light / system / dark) that sets `data-theme` on the document. */
+/** Three-way theme picker (light / system / dark) that sets `data-theme` ("light" or "dark") on <html> when an option is picked. */
 export function ThemeSwitcher(props: ThemeSwitcherProps) {
   const rest = omit(props, "defaultValue", "onChange", "class");
   const [value, select] = useTheme(props.defaultValue ?? htmlTheme() ?? "system", (v) => props.onChange?.(v));
@@ -91,7 +95,10 @@ export function ThemeSwitcher(props: ThemeSwitcherProps) {
 }
 
 export interface ThemeToggleProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "onClick"> {
-  /** Called with the new theme ("light" or "dark") after each toggle, also when another mounted switcher changes it. */
+  /**
+   * Called with the new theme ("light" or "dark") after each tap, and with another mounted switcher's pick (which can be
+   * "system") when it changes the theme.
+   */
   onChange?: (theme: Theme) => void;
 }
 

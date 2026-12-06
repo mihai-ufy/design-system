@@ -13,9 +13,9 @@ export type TestStatus = "passed" | "failed" | "skipped" | "running";
 export interface TestCase {
   name: string;
   status: TestStatus;
-  /** Duration in ms. */
+  /** Duration in ms, shown after the name: whole ms below 1000 (5ms), else seconds with two decimals (1.50s). Default none. */
   duration?: number;
-  /** Failure message. */
+  /** Failure message. With it or a stack the row toggles its details on press (open at first for a failed test). */
   error?: string;
   /** Stack trace or diff shown under the message. */
   stack?: string;
@@ -27,12 +27,18 @@ export interface TestSuite {
 }
 
 export interface TestResultsProps {
+  /** Suites in order; a suite with a failing test starts open. */
   suites: TestSuite[];
-  /** Accessible label for the region. */
+  /** Accessible name (aria-label) of the region. Default "Test results". */
   label?: string;
-  /** Initial status filter. */
+  /**
+   * Initial status filter. Default "all". Only statuses that have tests get a filter button; while the chosen one has
+   * none, All is used, and the filter applies again when such tests come back.
+   */
   defaultFilter?: TestStatus | "all";
+  /** Called with the row's suite and test whenever a test row is pressed. */
   onTestSelect?: (suite: TestSuite, test: TestCase) => void;
+  /** Extra class names on the root <section>. */
   class?: string;
 }
 
@@ -58,7 +64,7 @@ export function countStatuses(suites: TestSuite[]) {
   return c;
 }
 
-/** Summary header: counts, pass-rate bar, duration. */
+/** Summary header: a badge per status (passed always, the others when non-zero), total and duration, pass-rate bar. */
 export function TestSummary(props: { suites: TestSuite[] }) {
   const c = createMemo(() => countStatuses(props.suites));
   const rate = () => (c().total ? Math.round((c().passed / c().total) * 100) : 0);
@@ -78,7 +84,10 @@ export function TestSummary(props: { suites: TestSuite[] }) {
   );
 }
 
-/** One test row; failed tests with details expand on click. */
+/**
+ * One test row, an <li>. A test with an error or stack toggles its details on press (a failed test's start open);
+ * onSelect is called on every press.
+ */
 export function TestRow(props: { test: TestCase; onSelect?: () => void }) {
   const [open, setOpen] = createSignal(props.test.status === "failed");
   const expandable = () => !!(props.test.error || props.test.stack);
@@ -102,14 +111,14 @@ export function TestRow(props: { test: TestCase; onSelect?: () => void }) {
   );
 }
 
-/** Full test run view with status filter, collapsible suites and failure details. */
+/** Full test run view with status filter, collapsible suites and failure details. Takes no attributes besides class. */
 export function TestResults(props: TestResultsProps): JSX.Element {
   const [filter, setFilter] = createSignal<TestStatus | "all">(props.defaultFilter ?? "all");
   const counts = createMemo(() => countStatuses(props.suites));
   const filters = () => (["all", "passed", "failed", "skipped", "running"] as const).filter(
     (f) => f === "all" || counts()[f] > 0,
   );
-  // A filter whose status has disappeared (e.g. the last failure was fixed) falls back to "all".
+  // A filter whose status has disappeared (e.g. the last failure was fixed) falls back to "all" until it comes back.
   const active = () => (filters().includes(filter()) ? filter() : "all");
   const visible = createMemo(() =>
     props.suites

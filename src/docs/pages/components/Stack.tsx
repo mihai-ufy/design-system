@@ -6,11 +6,12 @@ import "./Stack.css";
 
 const props: PropRow[] = [
   ["direction", "\"row\" | \"column\"", "\"column\"", "Main axis."],
-  ["gap", "1 | 2 | 3 | 4 | 5 | 6", "3", "Spacing using the --ds-space-* scale."],
-  ["align", "\"start\" | \"center\" | \"end\" | \"stretch\"", "\"stretch\"", "Cross-axis alignment."],
-  ["justify", "\"start\" | \"center\" | \"end\" | \"between\"", "\"start\"", "Main-axis distribution."],
-  ["wrap", "boolean", "false", "Allow children to wrap."],
+  ["gap", "1 | 2 | 3 | 4 | 5 | 6", "3", "Space between children, a step of the --ds-space-* scale."],
+  ["align", "\"start\" | \"center\" | \"end\" | \"stretch\"", "\"stretch\"", "Cross-axis alignment (align-items)."],
+  ["justify", "\"start\" | \"center\" | \"end\" | \"between\"", "\"start\"", "Main-axis distribution (justify-content; between is space-between)."],
+  ["wrap", "boolean", "false", "Let children wrap onto new lines."],
   ["class", "string", "-", "Extra class names."],
+  ["...rest", "div attributes", "-", "Forwarded to the div: id, role, aria-*, data-*, handlers. An object style is merged with the gap; a string style is dropped."],
 ];
 
 export default function StackPage() {
@@ -41,7 +42,7 @@ export default function StackPage() {
 
       <Section title="Wrap" description={<>Add <code>wrap</code> to let a row flow onto new lines.</>}>
         <Example code={`<Stack direction="row" wrap gap={2} style={{ "max-width": "360px" }}>
-  <For each={items}>{(n) => <div>Item {n}</div>}</For>
+  <For each={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}>{(n) => <div>Item {n}</div>}</For>
 </Stack>`}>
           <Stack direction="row" wrap gap={2} style={{ "max-width": "360px" }}><For each={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}>{(n) => <div class="stk__box">Item {n}</div>}</For></Stack>
         </Example>
@@ -56,7 +57,7 @@ export default function StackPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Purely presentational; visual order matches DOM order, so reading order is preserved.</li>
+          <li>A plain div with no role, so it adds nothing for screen readers. There is no reverse direction: children are laid out in DOM order, so reading order matches what is shown.</li>
           <li>Avoid reordering content with CSS in ways that diverge from the DOM.</li>
         </ul>
       </Section>

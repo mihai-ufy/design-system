@@ -14,19 +14,31 @@ export interface FieldControlProps {
 }
 
 export interface FieldProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> {
+  /** Visible text in a `<label for>` pointing at the control's id. */
   label: JSX.Element;
+  /** Muted text under the control; its id goes in the control's aria-describedby. */
   description?: JSX.Element;
-  /** Error message; marks the control invalid. */
+  /**
+   * Error message under the control, with role="alert" so it is announced when it appears. Sets aria-invalid on the
+   * control and adds its id to aria-describedby, after the description's.
+   */
   error?: JSX.Element;
+  /** Label above the control, or in a column beside it (`--ds-formfield-label-width`, 10rem when unset). Default "vertical". */
   orientation?: "vertical" | "horizontal";
+  /** Shows an asterisk (hidden from assistive tech) after the label and passes required to the control. Default false. */
   required?: boolean;
+  /** Passes disabled to the control and dims the label. Default false. */
   disabled?: boolean;
-  /** Control id; generated when omitted. */
+  /** Control id (the label's `for`); the description and error ids are built from it. Generated when omitted. */
   id?: string;
-  /** Render function receiving the props to spread on the control, or plain nodes. */
+  /**
+   * Render function receiving the props to spread on the control, or plain nodes. Plain nodes are not wired: give your
+   * control the Field's `id` so the label points at it.
+   */
   children?: JSX.Element | ((control: FieldControlProps) => JSX.Element);
 }
 
+/** Lays out a label, a control, a description and an error in a `<div role="group">`; class and any other attribute but role go on that div. */
 export function Field(props: FieldProps) {
   const rest = omit(props, "label", "description", "error", "orientation", "required", "disabled", "id", "class", "children");
   const generated = createUniqueId();

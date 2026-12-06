@@ -3,12 +3,14 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Gauge } from "../../../components/Gauge";
 
 const props: PropRow[] = [
-  ["value", "number", "required", "Value from 0 to max."],
-  ["max", "number", "100", "Upper bound."],
+  ["value", "number", "required", "Value from 0 to max; values outside are clamped (also in aria-valuenow)."],
+  ["max", "number", "100", "Upper bound (aria-valuemax). The lower bound is always 0."],
   ["tone", '"primary" | "success" | "danger"', '"primary"', "Arc color."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "40px, 64px or 96px."],
-  ["label", "string", '"Gauge"', "Accessible name."],
-  ["showValue", "boolean", "true", "Show the percentage of max in the center."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "40px, 64px or 96px; the number's font size follows."],
+  ["label", "string", '"Gauge"', "Accessible name (aria-label); not shown. An aria-label you pass is ignored."],
+  ["showValue", "boolean", "true", "Show the percentage of max, rounded and without a % sign, in the center."],
+  ["class", "string", "-", "Added to the root's classes."],
+  ["...rest", "div attributes", "-", "Forwarded to the meter div (id, title, data-* and so on). Children are not rendered."],
 ];
 
 export default function GaugePage() {
@@ -49,8 +51,8 @@ export default function GaugePage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Renders <code>role="meter"</code> with aria-valuemin, aria-valuemax and aria-valuenow.</li>
-          <li>Provide a label describing what is measured.</li>
+          <li>Renders <code>role="meter"</code> with aria-valuemin 0, aria-valuemax <code>max</code> and aria-valuenow the value clamped into that range.</li>
+          <li>Provide a label describing what is measured; without one the meter is named "Gauge".</li>
           <li>The SVG is hidden from assistive tech.</li>
         </ul>
       </Section>

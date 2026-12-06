@@ -15,5 +15,5 @@ const stacks = extract((s: State) =>
     };
   }));
 export const stack_is_flex_with_matching_direction = always(() =>
-  stacks.current.every((x) => x.display === "flex" && (x.row ? x.dir.startsWith("row") : x.col ? x.dir === "column" : false)));
+  stacks.current.every((x) => x.display === "flex" && x.row !== x.col && x.dir === (x.row ? "row" : "column")));
 export const stack_class_clean = always(() => stacks.current.every((x) => !/undefined|\s{2,}|\s$/.test(x.cls)));

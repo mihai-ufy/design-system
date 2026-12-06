@@ -7,16 +7,28 @@ import { resolvePlacement, useOverlayDir } from "./overlayDir";
 import type { Placement } from "./floating";
 import { createMenu, menuButtonProps, MenuContent, MenuGroup, MenuItem } from "./menuBase";
 
+/**
+ * An entry in `items`: an item (a menuitem with an optional icon before the label, a `<kbd>` shortcut hint at its end
+ * that binds no key, danger text, or an `href` that makes it a link); `{ type: "separator" }`, an `<hr>`; or
+ * `{ type: "group", label, items }`, a `role="group"` named by its visible label. An item's `onSelect` runs on click,
+ * Enter or Space, then the menu closes; a disabled one is skipped by the arrow keys and typeahead and can't be selected.
+ */
 export type MenuEntry =
   | { type?: "item"; label: JSX.Element; onSelect?: () => void; disabled?: boolean; danger?: boolean; shortcut?: string; icon?: JSX.Element; href?: string }
   | { type: "separator" }
   | { type: "group"; label: string; items: MenuEntry[] };
 
 export interface MenuProps {
-  /** Content of the trigger button (restyle it with `triggerVariant` / `triggerSize` / `triggerShape`). */
+  /**
+   * Content of the trigger button: text or an icon, not a control (it ends up inside the `<button>`). Restyle the
+   * button with `triggerVariant` / `triggerSize` / `triggerShape`.
+   */
   trigger: JSX.Element;
+  /** Items, separators and groups. */
   items: MenuEntry[];
+  /** Where the menu opens (default "bottom-start"); start and end follow the text direction; it flips when there is no room. */
   placement?: "bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "right-start" | "left-start" | "start-start" | "end-start";
+  /** Disables the trigger button (native disabled), so the menu can't open (default false). */
   disabled?: boolean;
   /** Button variant of the trigger (default "secondary"). */
   triggerVariant?: ButtonProps["variant"];
@@ -24,8 +36,9 @@ export interface MenuProps {
   triggerSize?: ButtonProps["size"];
   /** Button shape of the trigger (default "square"); "circle" for an icon-only trigger such as "⋯". */
   triggerShape?: ButtonProps["shape"];
-  /** Replaces the trigger's classes entirely (overrides `triggerVariant` / `triggerSize` / `triggerShape`). */
+  /** Replaces the trigger's classes entirely, `ds-menu__trigger` included (overrides `triggerVariant` / `triggerSize` / `triggerShape`). */
   triggerClass?: string;
+  /** Names the trigger and so the menu, which is labelled by its trigger; give one to an icon-only trigger. */
   "aria-label"?: string;
 }
 
@@ -47,7 +60,10 @@ function Entry(props: { entry: MenuEntry }) {
   );
 }
 
-/** Dropdown menu on the in-house menu primitive (./menuBase). */
+/**
+ * A button that opens a dropdown menu of `items`, on the in-house menu primitive (./menuBase). There is no `class` prop
+ * and no other attribute is forwarded.
+ */
 export function Menu(props: MenuProps) {
   const dir = useOverlayDir();
   const m = createMenu({ placement: () => resolvePlacement(props.placement ?? "bottom-start", dir()) as Placement, dir });

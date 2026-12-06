@@ -1,93 +1,96 @@
 import { describe, it, expect } from "vitest";
-import { mount, useStyles } from "./helpers";
+import { createSignal } from "solid-js";
+import { mount, settle, useStyles } from "./helpers";
 import { TextField } from "../src/components/TextField";
-import { Field } from "../src/components/Field";
+import { Field, type FieldProps } from "../src/components/Field";
 
-const root = (c: HTMLElement) => c.querySelector(".ds-formfield")!;
+const attrs = (e: Element | null, id?: string) => e && Object.fromEntries([...e.attributes].map((a) => [a.name, id ? a.value.replaceAll(id, "ID") : a.value]));
+/** Every attribute of the root, the label, its required marker, the control, the description and the error, plus the texts (a generated id reads "ID"). */
+const look = (c: HTMLElement, generatedId = true) => {
+  const input = c.querySelector("input")!, id = generatedId ? input.id : undefined;
+  const at = (sel: string) => attrs(c.querySelector(sel), id);
+  return {
+    root: at(".ds-formfield"),
+    label: at("label"),
+    labelText: c.querySelector("label")!.textContent,
+    marker: at(".ds-label__required"),
+    input: attrs(input, id),
+    description: at(".ds-formfield__description"),
+    error: at(".ds-formfield__error"),
+    texts: [...c.querySelectorAll(".ds-formfield__body p")].map((p) => p.textContent),
+  };
+};
+const base = {
+  root: { role: "group", class: "ds-formfield ds-formfield--vertical" } as Record<string, string>,
+  label: { for: "ID", class: "ds-label ds-formfield__label" } as Record<string, string>,
+  labelText: "X",
+  marker: null as Record<string, string> | null,
+  input: { id: "ID" } as Record<string, string>,
+  description: null as Record<string, string> | null,
+  error: null as Record<string, string> | null,
+  texts: [] as string[],
+};
+const marker = { class: "ds-label__required", "aria-hidden": "true" };
+const description = (id: string) => ({ id: `${id}-description`, class: "ds-formfield__description" });
+const error = (id: string) => ({ id: `${id}-error`, class: "ds-formfield__error", role: "alert" });
+
 describe("Field", () => {
-  it("links label to the control via generated id", () => {
-    const { container } = mount(() => <Field label="Email">{(a) => <input {...a} />}</Field>);
-    const input = container.querySelector("input")!;
-    const label = container.querySelector("label")!;
-    expect(input.id).toBeTruthy();
-    expect(label.getAttribute("for")).toBe(input.id);
-    expect(label.textContent).toContain("Email");
+  it.each<[Partial<FieldProps> & { "data-a"?: string }, Partial<typeof base>]>([
+    [{}, {}],
+    [{ orientation: "horizontal" }, { root: { ...base.root, class: "ds-formfield ds-formfield--horizontal" } }],
+    [{ description: "Help" }, { input: { id: "ID", "aria-describedby": "ID-description" }, description: description("ID"), texts: ["Help"] }],
+    [{ error: "Bad" }, {
+      root: { ...base.root, class: "ds-formfield ds-formfield--vertical ds-formfield--invalid" },
+      input: { id: "ID", "aria-describedby": "ID-error", "aria-invalid": "true" }, error: error("ID"), texts: ["Bad"],
+    }],
+    [{ required: true }, { labelText: "X*", marker, input: { id: "ID", required: "" } }],
+    [{ disabled: true }, {
+      root: { ...base.root, class: "ds-formfield ds-formfield--vertical ds-formfield--disabled" },
+      label: { ...base.label, "data-disabled": "" }, input: { id: "ID", disabled: "" },
+    }],
+    // Every prop at once: none of Field's own props leaks onto the root; class and other attributes go there.
+    [{ id: "mine", description: "Help", error: "Bad", orientation: "horizontal", required: true, disabled: true, class: "x", title: "t", "aria-label": "Contact", "data-a": "1" }, {
+      root: { role: "group", class: "ds-formfield ds-formfield--horizontal ds-formfield--invalid ds-formfield--disabled x", title: "t", "aria-label": "Contact", "data-a": "1" },
+      label: { for: "mine", class: "ds-label ds-formfield__label", "data-disabled": "" }, labelText: "X*", marker,
+      input: { id: "mine", "aria-describedby": "mine-description mine-error", "aria-invalid": "true", required: "", disabled: "" },
+      description: description("mine"), error: error("mine"), texts: ["Help", "Bad"],
+    }],
+  ])("renders %j", (props, expected) => {
+    const { container } = mount(() => <Field label="X" {...props}>{(a) => <input {...a} />}</Field>);
+    expect(look(container, !props.id)).toEqual({ ...base, ...expected });
   });
-  it("uses a provided id", () => {
-    const { container } = mount(() => <Field label="X" id="mine">{(a) => <input {...a} />}</Field>);
-    expect(container.querySelector("input")!.id).toBe("mine");
-    expect(container.querySelector("label")!.getAttribute("for")).toBe("mine");
-  });
-  it("describes control by description", () => {
-    const { container } = mount(() => <Field label="X" description="Help">{(a) => <input {...a} />}</Field>);
-    const input = container.querySelector("input")!;
-    const d = container.querySelector(".ds-formfield__description")!;
-    expect(d.textContent).toBe("Help");
-    expect(input.getAttribute("aria-describedby")).toBe(d.id);
-    expect(input.hasAttribute("aria-invalid")).toBe(false);
-  });
-  it("error sets aria-invalid, role alert, and is described", () => {
-    const { container } = mount(() => <Field label="X" description="Help" error="Bad">{(a) => <input {...a} />}</Field>);
-    const input = container.querySelector("input")!;
-    const e = container.querySelector(".ds-formfield__error")!;
-    expect(input.getAttribute("aria-invalid")).toBe("true");
-    expect(e.getAttribute("role")).toBe("alert");
-    expect(input.getAttribute("aria-describedby")!.split(" ")).toContain(e.id);
-    expect(input.getAttribute("aria-describedby")!.split(" ")).toContain(container.querySelector(".ds-formfield__description")!.id);
-    expect(root(container).classList.contains("ds-formfield--invalid")).toBe(true);
-  });
-  it("no description or error means no aria-describedby", () => {
-    const { container } = mount(() => <Field label="X">{(a) => <input {...a} />}</Field>);
-    expect(container.querySelector("input")!.hasAttribute("aria-describedby")).toBe(false);
-  });
-  it("required shows marker and passes required", () => {
-    const { container } = mount(() => <Field label="X" required>{(a) => <input {...a} />}</Field>);
-    expect(container.querySelector(".ds-formfield__label .ds-label__required")).not.toBeNull();
-    expect(container.querySelector("input")!.required).toBe(true);
-  });
-  it("disabled is passed to the control", () => {
-    const { container } = mount(() => <Field label="X" disabled>{(a) => <input {...a} />}</Field>);
-    expect(container.querySelector("input")!.disabled).toBe(true);
-  });
-  it("orientation defaults to vertical; horizontal adds modifier", () => {
-    expect(root(mount(() => <Field label="X">{(a) => <input {...a} />}</Field>).container).className).toContain("ds-formfield--vertical");
-    expect(root(mount(() => <Field label="X" orientation="horizontal">{(a) => <input {...a} />}</Field>).container).className).toContain("ds-formfield--horizontal");
-  });
-  it("plain children render", () => {
-    const { container } = mount(() => <Field label="X"><span class="kid">hi</span></Field>);
-    expect(container.querySelector(".kid")).not.toBeNull();
-  });
-  it("merges class and attributes; omitted props not leaked", () => {
-    const { container } = mount(() => <Field label="L" error="E" class="x" data-a="1">{(a) => <input {...a} />}</Field>);
-    expect(root(container).classList.contains("x")).toBe(true);
-    expect(root(container).getAttribute("data-a")).toBe("1");
-    for (const a of ["label", "error", "description", "orientation"]) expect(root(container).hasAttribute(a)).toBe(false);
-  });
-  it("updates when error changes", async () => {
-    const { createSignal } = await import("solid-js");
-    const [err, setErr] = createSignal<string | undefined>(undefined);
-    const { container, settle } = mount(() => <Field label="X" error={err()}>{(a) => <input {...a} />}</Field>);
-    const input = container.querySelector("input")!;
-    expect(input.hasAttribute("aria-invalid")).toBe(false);
+
+  it("the wiring follows description and error as they change; plain children are rendered as given and never wired", async () => {
+    const [desc, setDesc] = createSignal<string>();
+    const [err, setErr] = createSignal<string>();
+    const wired = mount(() => <Field label="X" description={desc()} error={err()}>{(a) => <input {...a} />}</Field>).container;
+    const plain = mount(() => <Field label="Y" id="mine" description={desc()} error={err()} required disabled><input id="mine" class="kid" /></Field>).container;
+    const invalid = { ...base.root, class: "ds-formfield ds-formfield--vertical ds-formfield--invalid" };
+    expect(look(wired)).toEqual(base);
     setErr("Nope"); await settle();
-    expect(input.getAttribute("aria-invalid")).toBe("true");
-    expect(container.querySelector(".ds-formfield__error")!.textContent).toBe("Nope");
+    expect(look(wired)).toEqual({ ...base, root: invalid, input: { id: "ID", "aria-describedby": "ID-error", "aria-invalid": "true" }, error: error("ID"), texts: ["Nope"] });
+    setDesc("Help"); await settle();
+    expect(look(wired)).toEqual({
+      ...base, root: invalid, input: { id: "ID", "aria-describedby": "ID-description ID-error", "aria-invalid": "true" }, description: description("ID"), error: error("ID"), texts: ["Help", "Nope"],
+    });
+    const kid = plain.querySelector("input")!;
+    expect([attrs(kid), plain.querySelector("label")!.control === kid, look(plain, false).texts]).toEqual([{ id: "mine", class: "kid" }, true, ["Help", "Nope"]]);
+    setErr(undefined); await settle();
+    expect(look(wired)).toEqual({ ...base, input: { id: "ID", "aria-describedby": "ID-description" }, description: description("ID"), texts: ["Help"] });
   });
-  it("vertical: the label sits as close to its control as TextField's does", () => {
+
+  it("layout: vertical puts the label as close above the control as TextField's; horizontal puts it beside the control with a wider gap", () => {
     useStyles("src/components/field-base.css", "src/components/input-base.css", "src/components/Field.css", "src/components/TextField.css", "src/components/Label.css");
     const { container } = mount(() => <>
       <Field label="Email">{(a) => <input {...a} class="ds-input" />}</Field>
       <TextField label="Email" />
+      <Field label="Email" orientation="horizontal">{(a) => <input {...a} />}</Field>
     </>);
-    const field = getComputedStyle(root(container)), textField = getComputedStyle(container.querySelector(".ds-textfield")!);
-    expect(field.flexDirection).toBe("column");
-    expect(field.rowGap).toBe(textField.rowGap);
+    const [vertical, horizontal] = [...container.querySelectorAll(".ds-formfield")].map((f) => getComputedStyle(f));
+    const textField = getComputedStyle(container.querySelector(".ds-textfield")!);
+    expect([vertical.flexDirection, vertical.rowGap, textField.rowGap]).toEqual(["column", "4px", "4px"]);
     const lineHeight = (sel: string) => getComputedStyle(container.querySelector(sel)!).lineHeight;
     expect(lineHeight(".ds-formfield__label")).toBe(lineHeight(".ds-textfield .ds-field__label"));
-  });
-  it("horizontal: keeps a wider gap between the label column and the control", () => {
-    useStyles("src/components/Field.css");
-    const { container } = mount(() => <Field label="Email" orientation="horizontal">{(a) => <input {...a} />}</Field>);
-    expect(getComputedStyle(root(container)).columnGap).toBe("8px");
+    expect([horizontal.flexDirection, horizontal.columnGap]).toEqual(["row", "8px"]);
   });
 });
