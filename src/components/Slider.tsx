@@ -4,17 +4,28 @@ import { createUniqueId, omit, Show, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 
+/**
+ * `class` goes on the wrapper div; `id` (default generated, the label and the readout point at it), a `style` object
+ * (merged with the `--ds-slider-pct` fill variable) and other input attributes (name, disabled, aria-*) go on the input.
+ */
 export interface SliderProps extends Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "size" | "type" | "min" | "max" | "step"> {
+  /** Visible label, bound to the input (its accessible name). */
   label: string;
+  /** Current value (controlled): user input only calls onChange; the readout and fill keep this value until you change it. */
   value?: number;
+  /** Initial value when uncontrolled. Default min. */
   defaultValue?: number;
+  /** Default 0. */
   min?: number;
+  /** Default 100. */
   max?: number;
+  /** Default 1. */
   step?: number;
-  /** Show the current value next to the label. */
+  /** Show the current value next to the label, in an <output> tied to the input. Default false. */
   showValue?: boolean;
-  /** Formats the value for display and for assistive tech. */
+  /** Formats the shown value and sets aria-valuetext (absent without it). Default String(value). */
   format?: (value: number) => string;
+  /** Called with the new number on every input event (while dragging, on each key press), not on change. */
   onChange?: (value: number) => void;
 }
 

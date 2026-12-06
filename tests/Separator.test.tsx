@@ -1,41 +1,32 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
-import { Separator } from "../src/components/Separator";
+import { mount, useStyles } from "./helpers";
+import { Separator, type SeparatorProps } from "../src/components/Separator";
 
-const el = (c: HTMLElement) => c.querySelector(".ds-separator")!;
+const H = { role: "none", "data-orientation": "horizontal", class: "ds-separator ds-separator--horizontal" };
+const V = { role: "none", "data-orientation": "vertical", class: "ds-separator ds-separator--vertical" };
+
 describe("Separator", () => {
-  it("is decorative by default: role=none, no aria-orientation", () => {
-    const { container } = mount(() => <Separator />);
-    expect(el(container).getAttribute("role")).toBe("none");
-    expect(el(container).hasAttribute("aria-orientation")).toBe(false);
-  });
-  it("semantic horizontal: role=separator without aria-orientation (implicit)", () => {
-    const { container } = mount(() => <Separator decorative={false} />);
-    expect(el(container).getAttribute("role")).toBe("separator");
-    expect(el(container).hasAttribute("aria-orientation")).toBe(false);
-  });
-  it("semantic vertical sets aria-orientation", () => {
-    const { container } = mount(() => <Separator decorative={false} orientation="vertical" />);
-    expect(el(container).getAttribute("role")).toBe("separator");
-    expect(el(container).getAttribute("aria-orientation")).toBe("vertical");
-  });
-  it("orientation modifier class and data attribute", () => {
-    const h = el(mount(() => <Separator />).container);
-    expect(h.classList.contains("ds-separator--horizontal")).toBe(true);
-    expect(h.getAttribute("data-orientation")).toBe("horizontal");
-    const v = el(mount(() => <Separator orientation="vertical" />).container);
-    expect(v.classList.contains("ds-separator--vertical")).toBe(true);
-    expect(v.getAttribute("data-orientation")).toBe("vertical");
-  });
-  it("merges class and attributes; does not leak props", () => {
-    const { container } = mount(() => <Separator class="x" data-a="1" decorative={false} orientation="vertical" />);
-    expect(el(container).classList.contains("x")).toBe(true);
-    expect(el(container).getAttribute("data-a")).toBe("1");
-    expect(el(container).hasAttribute("decorative")).toBe(false);
-    expect(el(container).hasAttribute("orientation")).toBe(false);
-  });
-  it("exact class", () => {
-    const { container } = mount(() => <Separator />);
-    expect(el(container).className.trim()).toBe("ds-separator ds-separator--horizontal");
+  it.each<[string, SeparatorProps, Record<string, string>]>([
+    ["decorative horizontal by default: role=none, no aria-orientation", {}, H],
+    ["decorative vertical: still no aria-orientation", { orientation: "vertical" }, V],
+    ["decorative={true} renders no children", { decorative: true, children: "text" }, H],
+    ["semantic horizontal: role=separator without aria-orientation (implicit)", { decorative: false }, { ...H, role: "separator" }],
+    ["semantic vertical sets aria-orientation", { decorative: false, orientation: "vertical" }, { ...V, role: "separator", "aria-orientation": "vertical" }],
+    [
+      "merges class, forwards attributes, leaks no component props",
+      { class: "x", "data-a": "1", decorative: false, orientation: "vertical" },
+      { ...V, class: "ds-separator ds-separator--vertical x", "data-a": "1", role: "separator", "aria-orientation": "vertical" },
+    ],
+  ])("%s", (_, props, attrs) => {
+    const { container } = mount(() => <Separator {...props} />);
+    expect(container.children.length).toBe(1);
+    const el = container.firstElementChild!;
+    expect(el.tagName).toBe("DIV");
+    expect(Object.fromEntries([...el.attributes].map((a) => [a.name, a.value]))).toEqual(attrs);
+    expect(el.childNodes.length).toBe(0);
+    // Horizontal: a full-width 1px line; vertical: 1px wide, stretched to the height of a flex row.
+    useStyles("src/components/Separator.css");
+    const cs = getComputedStyle(el);
+    expect([cs.width, cs.height, cs.alignSelf]).toEqual(attrs["data-orientation"] === "vertical" ? ["1px", "auto", "stretch"] : ["100%", "1px", "auto"]);
   });
 });

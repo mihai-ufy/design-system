@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
-import { FileTree, buildFileTree } from "../src/components/ai/FileTree";
+import { FileTree, buildFileTree, type FileChange } from "../src/components/ai/FileTree";
 
 const files = [
   { path: "src/b.ts", status: "modified" as const },
@@ -9,106 +9,174 @@ const files = [
   { path: "src/lib/x.ts", status: "deleted" as const },
   { path: "README.md" },
 ];
+const ALL = ["src", "src/lib", "src/lib/x.ts", "src/a.ts", "src/b.ts", "README.md"];
 const items = (c: HTMLElement) => [...c.querySelectorAll<HTMLElement>("[role=treeitem]")];
 const names = (c: HTMLElement) => items(c).map((i) => i.dataset.path);
+const item = (c: HTMLElement, path: string) => c.querySelector<HTMLElement>(`[role=treeitem][data-path="${path}"]`)!;
+const selectedPaths = (c: HTMLElement) => items(c).filter((i) => i.getAttribute("aria-selected") === "true").map((i) => i.dataset.path);
+const tabStops = (c: HTMLElement) => items(c).filter((i) => i.tabIndex === 0).map((i) => i.dataset.path);
+const active = () => document.activeElement!.getAttribute("data-path");
+const keydown = (el: HTMLElement, key: string) => {
+  const ev = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+  el.dispatchEvent(ev);
+  return ev;
+};
 
-describe("buildFileTree", () => {
-  it("nests paths, folders first then alphabetical", () => {
+describe("FileTree", () => {
+  it("builds the tree folders first, then by name, and renders it labelled, every folder open, with aria metadata, file counts and status badges", async () => {
     const t = buildFileTree(files);
     expect(t.map((n) => n.name)).toEqual(["src", "README.md"]);
     expect(t[0].children.map((n) => n.name)).toEqual(["lib", "a.ts", "b.ts"]);
-  });
-});
+    expect(buildFileTree([{ path: "/docs//a.md" }]).map((n) => [n.path, n.children.map((c) => c.path)])).toEqual([["docs", ["docs/a.md"]]]);
 
-describe("FileTree", () => {
-  it("renders a labelled tree with all folders expanded by default and aria metadata", () => {
-    const { container } = mount(() => <FileTree files={files} aria-label="Changes" />);
-    expect(container.querySelector("[role=tree]")!.getAttribute("aria-label")).toBe("Changes");
-    expect(names(container)).toEqual(["src", "src/lib", "src/lib/x.ts", "src/a.ts", "src/b.ts", "README.md"]);
-    const src = items(container)[0];
+    const [list, setList] = createSignal<FileChange[]>(files);
+    const { container } = mount(() => <FileTree files={list()} aria-label="Changes" class="k" />);
+    const tree = container.querySelector<HTMLElement>("[role=tree]")!;
+    expect(tree.getAttribute("aria-label")).toBe("Changes");
+    expect(tree.className).toBe("ds-filetree k");
+    expect(names(container)).toEqual(ALL);
+    const src = item(container, "src"), x = item(container, "src/lib/x.ts");
     expect(src.getAttribute("aria-expanded")).toBe("true");
     expect(src.getAttribute("aria-level")).toBe("1");
     expect(src.getAttribute("aria-setsize")).toBe("2");
     expect(src.getAttribute("aria-posinset")).toBe("1");
+    expect(src.hasAttribute("aria-selected")).toBe(false);
     expect(src.querySelector(".ds-filetree__count")!.textContent).toBe("3");
-    expect(items(container)[2].getAttribute("aria-level")).toBe("3");
-    expect(items(container)[2].getAttribute("aria-selected")).toBe("false");
+    expect(x.getAttribute("aria-level")).toBe("3");
+    expect(x.getAttribute("aria-selected")).toBe("false");
+    expect(x.hasAttribute("aria-expanded")).toBe(false);
+    expect(x.querySelector(".ds-filetree__count")).toBeNull();
+    // Status: a letter, the status name as the badge's label and a tone; only deleted files are struck.
+    const badge = (path: string) => {
+      const b = item(container, path).querySelector(".ds-filetree__badge");
+      return b && [b.textContent, b.getAttribute("aria-label"), [...b.classList].find((c) => /^ds-badge--(success|warning|danger)$/.test(c))];
+    };
+    expect(["src/a.ts", "src/b.ts", "src/lib/x.ts", "README.md"].map(badge)).toEqual([
+      ["A", "added", "ds-badge--success"], ["M", "modified", "ds-badge--warning"], ["D", "deleted", "ds-badge--danger"], null,
+    ]);
+    expect([...container.querySelectorAll(".ds-filetree__name--deleted")].map((n) => n.textContent)).toEqual(["x.ts"]);
+
+    // Every folder open is decided at mount: a folder that only appears in a later `files` starts closed.
+    setList([...files, { path: "docs/guide.md" }]); await settle();
+    expect(names(container)).toEqual(["docs", ...ALL]);
+    expect(item(container, "docs").getAttribute("aria-expanded")).toBe("false");
+
+    // Without aria-label and class.
+    const bare = mount(() => <FileTree files={files} />).container.querySelector("[role=tree]")!;
+    expect(bare.getAttribute("aria-label")).toBe("Changed files");
+    expect(bare.className).toBe("ds-filetree");
   });
-  it("defaultExpanded limits what is shown; clicking a folder toggles it", async () => {
-    const { container, user } = mount(() => <FileTree files={files} defaultExpanded={[]} />);
-    expect(names(container)).toEqual(["src", "README.md"]);
-    await user.click(items(container)[0]); await settle();
-    expect(names(container)).toContain("src/a.ts");
-    expect(items(container)[0].getAttribute("aria-expanded")).toBe("true");
-    await user.click(items(container)[0]); await settle();
-    expect(names(container)).toEqual(["src", "README.md"]);
-  });
-  it("selecting a file calls onSelect and marks it selected (uncontrolled)", async () => {
+
+  it.each([{ onSelect: true }, { onSelect: false }])(
+    "uncontrolled (onSelect: $onSelect): defaultExpanded sets the open folders once, at mount; a click opens or closes a folder, or selects a file and reports its path",
+    async ({ onSelect }) => {
+      const fn = vi.fn();
+      const [open, setOpen] = createSignal<string[]>([]);
+      const { container, user } = mount(() => <FileTree files={files} defaultExpanded={open()} onSelect={onSelect ? fn : undefined} />);
+      expect(names(container)).toEqual(["src", "README.md"]);
+      expect(item(container, "src").getAttribute("aria-expanded")).toBe("false");
+      await user.click(item(container, "src")); await settle();
+      expect(names(container)).toEqual(["src", "src/lib", "src/a.ts", "src/b.ts", "README.md"]);
+      expect(item(container, "src").getAttribute("aria-expanded")).toBe("true");
+      expect(selectedPaths(container)).toEqual([]);
+      await user.click(item(container, "src/a.ts")); await settle();
+      expect(fn.mock.calls).toEqual(onSelect ? [["src/a.ts"]] : []);
+      expect(selectedPaths(container)).toEqual(["src/a.ts"]);
+      expect(item(container, "src/a.ts").classList.contains("ds-filetree__item--selected")).toBe(true);
+      expect(container.querySelectorAll(".ds-filetree__item--selected").length).toBe(1);
+      await user.click(item(container, "src")); await settle();
+      expect(names(container)).toEqual(["src", "README.md"]);
+      setOpen(["src"]); await settle();
+      expect(names(container)).toEqual(["src", "README.md"]);
+      expect(fn).toHaveBeenCalledTimes(onSelect ? 1 : 0);
+    },
+  );
+
+  it.each([{ onSelect: true }, { onSelect: false }])(
+    "controlled (onSelect: $onSelect): the selected prop decides the selection and the first tab stop; a click on a file only reports it",
+    async ({ onSelect }) => {
+      const fn = vi.fn();
+      const [sel, setSel] = createSignal("README.md");
+      const { container, user } = mount(() => <FileTree files={files} selected={sel()} onSelect={onSelect ? fn : undefined} />);
+      expect(selectedPaths(container)).toEqual(["README.md"]);
+      expect(tabStops(container)).toEqual(["README.md"]);
+      await user.click(item(container, "src/a.ts")); await settle();
+      expect(fn.mock.calls).toEqual(onSelect ? [["src/a.ts"]] : []);
+      expect(selectedPaths(container)).toEqual(["README.md"]);
+      expect(tabStops(container)).toEqual(["src/a.ts"]);
+      setSel("src/b.ts"); await settle();
+      expect(selectedPaths(container)).toEqual(["src/b.ts"]);
+      expect(item(container, "src/b.ts").classList.contains("ds-filetree__item--selected")).toBe(true);
+    },
+  );
+
+  it.each([
+    { dir: "ltr", fwd: "ArrowRight", back: "ArrowLeft" },
+    { dir: "rtl", fwd: "ArrowLeft", back: "ArrowRight" },
+  ])(
+    "keys ($dir): one tab stop that follows focus; Up/Down/Home/End move, $fwd opens or enters a folder, $back closes it or goes to the parent; arrows don't select",
+    async ({ dir, fwd, back }) => {
+      document.documentElement.dir = dir;
+      try {
+        const { container, user } = mount(() => <FileTree files={files} />);
+        expect(tabStops(container)).toEqual(["src"]);
+        const src = item(container, "src");
+        src.focus();
+        await user.keyboard("{ArrowDown}"); await settle();
+        expect(document.activeElement).toBe(items(container)[1]);
+        expect(tabStops(container)).toEqual(["src/lib"]);
+        // Up, then Up on the first row stays; Down on the last row stays.
+        await user.keyboard("{ArrowUp}{ArrowUp}"); await settle();
+        expect(active()).toBe("src");
+        await user.keyboard("{End}{ArrowDown}"); await settle();
+        expect(active()).toBe("README.md");
+        await user.keyboard("{Home}"); await settle();
+        expect(active()).toBe("src");
+
+        // Closing or opening a folder keeps focus on the same row element.
+        await user.keyboard(`{${back}}`); await settle();
+        expect(names(container)).toEqual(["src", "README.md"]);
+        expect(document.activeElement).toBe(src);
+        expect(src.isConnected).toBe(true);
+        await user.keyboard(`{${fwd}}`); await settle();
+        expect(src.getAttribute("aria-expanded")).toBe("true");
+        expect(document.activeElement).toBe(src);
+        await user.keyboard(`{${fwd}}`); await settle();
+        expect(active()).toBe("src/lib");
+        // Into the open src/lib, then forward on a file does nothing.
+        await user.keyboard(`{${fwd}}{${fwd}}`); await settle();
+        expect(active()).toBe("src/lib/x.ts");
+        await user.keyboard(`{${back}}`); await settle();
+        expect(active()).toBe("src/lib");
+        // Back on an open folder closes it, on a closed one goes to the parent.
+        await user.keyboard(`{${back}}`); await settle();
+        expect(names(container)).toEqual(["src", "src/lib", "src/a.ts", "src/b.ts", "README.md"]);
+        expect(active()).toBe("src/lib");
+        await user.keyboard(`{${back}}`); await settle();
+        expect(active()).toBe("src");
+        expect(selectedPaths(container)).toEqual([]);
+        expect(keydown(src, "x").defaultPrevented).toBe(false);
+        expect(keydown(src, "ArrowDown").defaultPrevented).toBe(true);
+      } finally { document.documentElement.dir = ""; }
+    },
+  );
+
+  it("Enter and Space select a file, also when it is already selected, and open or close a folder; a focused row becomes the tab stop", async () => {
     const fn = vi.fn();
     const { container, user } = mount(() => <FileTree files={files} onSelect={fn} />);
-    await user.click(items(container).find((i) => i.dataset.path === "src/a.ts")!); await settle();
-    expect(fn).toHaveBeenCalledExactlyOnceWith("src/a.ts");
-    const a = items(container).find((i) => i.dataset.path === "src/a.ts")!;
-    expect(a.getAttribute("aria-selected")).toBe("true");
-    expect(a.classList.contains("ds-filetree__item--selected")).toBe(true);
-  });
-  it("controlled selected wins over internal state", async () => {
-    const [sel, setSel] = createSignal("README.md");
-    const { container, user } = mount(() => <FileTree files={files} selected={sel()} />);
-    expect(items(container).find((i) => i.dataset.path === "README.md")!.getAttribute("aria-selected")).toBe("true");
-    await user.click(items(container).find((i) => i.dataset.path === "src/a.ts")!); await settle();
-    expect(items(container).find((i) => i.dataset.path === "README.md")!.getAttribute("aria-selected")).toBe("true");
-    setSel("src/b.ts"); await settle();
-    expect(items(container).find((i) => i.dataset.path === "src/b.ts")!.getAttribute("aria-selected")).toBe("true");
-  });
-  it("roving tabindex: exactly one tabbable row, arrows move focus", async () => {
-    const { container, user } = mount(() => <FileTree files={files} />);
-    const tabbable = () => items(container).filter((i) => i.tabIndex === 0).map((i) => i.dataset.path);
-    expect(tabbable()).toEqual(["src"]);
-    items(container)[0].focus();
-    await user.keyboard("{ArrowDown}"); await settle();
-    expect(document.activeElement).toBe(items(container)[1]);
-    expect(tabbable()).toEqual(["src/lib"]);
-    await user.keyboard("{End}"); await settle();
-    expect(document.activeElement!.getAttribute("data-path")).toBe("README.md");
-    await user.keyboard("{Home}"); await settle();
-    expect(document.activeElement!.getAttribute("data-path")).toBe("src");
-  });
-  it("keeps focus on the same row when toggling a folder from the keyboard", async () => {
-    const { container, user } = mount(() => <FileTree files={files} />);
-    const src = items(container)[0];
-    src.focus();
-    await user.keyboard("{ArrowLeft}"); await settle();
-    expect(document.activeElement).toBe(src);
-    expect(src.isConnected).toBe(true);
-  });
-  it("ArrowLeft collapses an open folder, ArrowRight expands and then enters it", async () => {
-    const { container, user } = mount(() => <FileTree files={files} />);
-    items(container)[0].focus();
-    await user.keyboard("{ArrowLeft}"); await settle();
+    item(container, "README.md").focus(); await settle();
+    expect(tabStops(container)).toEqual(["README.md"]);
+    await user.keyboard("{Enter}"); await settle();
+    expect(fn.mock.calls).toEqual([["README.md"]]);
+    expect(selectedPaths(container)).toEqual(["README.md"]);
+    await user.keyboard(" "); await settle();
+    expect(fn.mock.calls).toEqual([["README.md"], ["README.md"]]);
+    item(container, "src").focus();
+    await user.keyboard("{Enter}"); await settle();
     expect(names(container)).toEqual(["src", "README.md"]);
-    await user.keyboard("{ArrowRight}"); await settle();
-    expect(items(container)[0].getAttribute("aria-expanded")).toBe("true");
-    await user.keyboard("{ArrowRight}"); await settle();
-    expect(document.activeElement!.getAttribute("data-path")).toBe("src/lib");
-    await user.keyboard("{ArrowRight}{ArrowRight}"); await settle();
-    expect(document.activeElement!.getAttribute("data-path")).toBe("src/lib/x.ts");
-    await user.keyboard("{ArrowLeft}"); await settle();
-    expect(document.activeElement!.getAttribute("data-path")).toBe("src/lib");
-  });
-  it("Enter and Space select a file", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <FileTree files={files} onSelect={fn} />);
-    items(container).find((i) => i.dataset.path === "README.md")!.focus();
-    await user.keyboard("{Enter}");
-    await user.keyboard(" ");
+    await user.keyboard(" "); await settle();
+    expect(names(container)).toEqual(ALL);
     expect(fn).toHaveBeenCalledTimes(2);
-  });
-  it("status badges expose the status name and deleted files are struck", () => {
-    const { container } = mount(() => <FileTree files={files} />);
-    const x = items(container).find((i) => i.dataset.path === "src/lib/x.ts")!;
-    expect(x.textContent).toContain("D");
-    expect(x.querySelector(".ds-filetree__name--deleted")).not.toBeNull();
-    expect(x.querySelector(".ds-filetree__badge")!.getAttribute("aria-label")).toBe("deleted");
+    expect(selectedPaths(container)).toEqual(["README.md"]);
   });
 });

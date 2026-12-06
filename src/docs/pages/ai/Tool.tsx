@@ -6,17 +6,20 @@ import { Button } from "../../../components/Button";
 import "./Tool.css";
 
 const props: PropRow[] = [
-  ["Tool: open / defaultOpen", "boolean", "false", "Controlled or initial expanded state."],
-  ["Tool: onOpenChange", "(open: boolean) => void", "-", "Called when the call is expanded or collapsed."],
-  ["Tool: children / class", "JSX.Element / string", "-", "Tool content (ToolHeader, ToolContent) / extra class names."],
+  ["Tool: open", "boolean", "-", "Controlled expanded state: a press then only calls onOpenChange."],
+  ["Tool: defaultOpen", "boolean", "false", "Initial expanded state when uncontrolled."],
+  ["Tool: onOpenChange", "(open: boolean) => void", "-", "Called with the new state when the header is pressed, also when controlled."],
+  ["Tool: children / class", "JSX.Element / string", "-", "Tool content (ToolHeader, ToolContent) / extra class names on the root. Tool takes no other attributes."],
   ["ToolHeader: name", "string", "-", "Tool identifier shown in monospace."],
   ["ToolHeader: detail", "string", "-", "What the call does (command, file path), shown after the name in monospace and truncated; the full text is its tooltip."],
-  ["ToolHeader: state", "ToolState", "-", "input-streaming, input-available, approval-requested, output-available, output-error, output-denied or interrupted (never got a result; no spinner)."],
+  ["ToolHeader: state", "ToolState", "-", "Status badge: input-streaming \"Pending\", input-available \"Running\" (the only one with a spinner), approval-requested \"Awaiting approval\", output-available \"Completed\", output-error \"Error\", output-denied \"Denied\", interrupted \"Interrupted\" (never got a result)."],
   ["ToolHeader: duration", "string", "-", "Optional elapsed time label."],
-  ["ToolInput: input", "unknown", "-", "Parameters, pretty-printed as JSON."],
-  ["ToolOutput: output", "unknown", "-", "Result; strings are shown as-is, other values pretty-printed as JSON."],
-  ["ToolOutput: language", "string", "json / text", "Label above the result. Defaults to text for strings and json for other values."],
-  ["ToolOutput: errorText", "string", "-", "Error message, announced with role=alert. Takes precedence over output."],
+  ["ToolStatus: state", "ToolState", "-", "The header's status badge on its own, e.g. for a custom header."],
+  ["ToolContent", "children", "-", "ToolInput and ToolOutput; collapses with animation."],
+  ["ToolInput: input", "unknown", "-", "Parameters, pretty-printed as JSON under a \"Parameters\" heading."],
+  ["ToolOutput: output", "unknown", "-", "Result under a \"Result\" heading; strings are shown as-is, other values pretty-printed as JSON. Without output or errorText, ToolOutput renders nothing."],
+  ["ToolOutput: language", "string", "json / text", "Label above the result (no syntax highlighting). Defaults to text for strings and json for other values."],
+  ["ToolOutput: errorText", "string", "-", "Error message under an \"Error\" heading, announced with role=alert. Takes precedence over output."],
 ];
 
 const input = { query: "solidjs 2.0 release notes", max_results: 3 };
@@ -43,7 +46,10 @@ export default function ToolPage() {
   <ToolHeader name="web_search" state="output-available" duration="1.2s" />
   <ToolContent>
     <ToolInput input={{ query: "solidjs 2.0 release notes", max_results: 3 }} />
-    <ToolOutput output={{ results: [{ title: "Solid 2.0 announcement", url: "…" }, …] }} />
+    <ToolOutput output={{ results: [
+      { title: "Solid 2.0 announcement", url: "https://solidjs.com/blog/2-0" },
+      { title: "Migrating to Solid 2.0", url: "https://docs.solidjs.com/migrate" },
+    ] }} />
   </ToolContent>
 </Tool>`}
       >
