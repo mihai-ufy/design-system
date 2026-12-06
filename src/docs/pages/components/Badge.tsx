@@ -12,6 +12,7 @@ const props: PropRow[] = [
   ["mono", "boolean", "false", "Use the monospace font, good for versions and counts."],
   ["class", "string", "-", "Extra class names."],
   ["children", "JSX.Element", "-", "Badge label."],
+  ["...rest", "span attributes", "-", "id, title, role, aria-*, data-* and so on go to the <span>."],
 ];
 
 export default function BadgePage() {

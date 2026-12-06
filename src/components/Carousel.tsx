@@ -24,6 +24,7 @@ const useCarousel = () => {
 };
 
 export interface CarouselProps extends JSX.HTMLAttributes<HTMLDivElement> {
+  /** Scroll axis; also picks the arrow keys (Left/Right, mirrored in RTL, or Up/Down). Default "horizontal". */
   orientation?: Orientation;
 }
 
@@ -152,7 +153,7 @@ export function Carousel(props: CarouselProps) {
     // The user grabbed the scroller (wheel, touch, scrollbar): their position wins over ours.
     // Update too: if the pointer cancels the scroll before it starts, no scroll event will.
     for (const type of ["wheel", "touchstart", "pointerdown"]) el.addEventListener(type, settle, { passive: true });
-    // Keyboard focus moving into a slide that is cut off: bring that whole slide into view.
+    // Focus (Tab or a click) moving into a slide that is cut off: bring that whole slide into view.
     el.addEventListener("focusin", (e) => {
       const slide = (e.target as Element).closest(".ds-carousel__item");
       if (!slide || slide.parentElement !== el) return;

@@ -7,14 +7,15 @@ const props: PropRow[] = [
   ["length", "number", "6", "Number of slots."],
   ["value", "string", "-", "Controlled value."],
   ["defaultValue", "string", '""', "Initial value when uncontrolled."],
-  ["onChange", "(value: string) => void", "-", "Called on every change."],
-  ["onComplete", "(value: string) => void", "-", "Called once when all slots are filled."],
-  ["type", '"number" | "text"', '"number"', "number accepts digits only; text accepts letters and digits."],
+  ["onChange", "(value: string) => void", "-", "Called with the new value on every edit, also when controlled."],
+  ["onComplete", "(value: string) => void", "-", "Called each time the code becomes complete (every slot filled), so again after a cleared slot is refilled."],
+  ["type", '"number" | "text"', '"number"', "number accepts digits only; text accepts ASCII letters and digits. Other typed or pasted characters are dropped."],
   ["disabled", "boolean", "false", "Disables all slots."],
-  ["invalid", "boolean", "false", "Marks the slots as invalid."],
+  ["invalid", "boolean", "false", "Sets aria-invalid on every slot and shows a danger border."],
   ["name", "string", "-", "Adds a hidden input so the value is submitted with a form."],
-  ["label", "string", '"One-time code"', "Accessible name of the group."],
+  ["label", "string", '"One-time code"', "Accessible name of the group; an aria-label attribute is replaced by it."],
   ["class", "string", "-", "Extra class names."],
+  ["...rest", "div attributes", "-", "id, style, data-* and so on go to the group's root div."],
 ];
 
 export default function InputOtpPage() {
@@ -32,16 +33,18 @@ export default function InputOtpPage() {
 <InputOtp length={6} onComplete={(code) => verify(code)} />`} />
       </Section>
 
-      <Section title="Controlled with onComplete" description="onChange fires on every edit; onComplete fires once when all slots are filled.">
+      <Section title="Controlled with onComplete" description="onChange fires on every edit; onComplete fires each time the code becomes complete.">
         <Example layout="column" code={`const [code, setCode] = createSignal("");
+const [done, setDone] = createSignal("");
 
 <InputOtp
   length={4}
   value={code()}
   onChange={setCode}
-  onComplete={(code) => verify(code)}
+  onComplete={setDone}
   label="Verification code"
-/>`}>
+/>
+<span>Value: <code>{code() || "-"}</code> Completed: <code>{done() || "-"}</code></span>`}>
           <InputOtp length={4} value={code()} onChange={setCode} onComplete={setDone} label="Verification code" />
           <span>Value: <code>{code() || "-"}</code> Completed: <code>{done() || "-"}</code></span>
         </Example>
@@ -69,9 +72,9 @@ export default function InputOtpPage() {
           <li>Slots are wrapped in <code>role="group"</code> with an <code>aria-label</code>; each slot is labelled "Digit n of N" ("Character n of N" for <code>type="text"</code>).</li>
           <li>The group is a single Tab stop: only the slot where the next character goes is in the tab order.</li>
           <li>Tapping or clicking a slot past the first empty one moves focus to the first empty one, so the code never has gaps.</li>
-          <li>The first slot has <code>autocomplete="one-time-code"</code> and <code>inputmode="numeric"</code> (<code>"text"</code> for <code>type="text"</code>) for OS code suggestions; the whole code can be autofilled into it.</li>
+          <li>Every slot has <code>inputmode="numeric"</code> (<code>"text"</code> for <code>type="text"</code>); the first also has <code>autocomplete="one-time-code"</code> for OS code suggestions, and the whole code can be autofilled into it.</li>
           <li>Autocorrect, autocapitalize and spellcheck are off so phone keyboards do not alter the code.</li>
-          <li>Arrow keys move between filled slots; Backspace clears and steps back, including on Android keyboards.</li>
+          <li>Arrow keys move between the filled slots and the first empty one. Backspace clears the focused slot, or, on an empty slot, clears the one before and moves there; keyboards that report Backspace only as an input (some Android ones) clear a filled slot but don't step back.</li>
           <li>Slots shrink on narrow screens but stay at least 28px wide and 48px tall, above the 24px minimum target size.</li>
           <li><code>invalid</code> sets <code>aria-invalid</code> on every slot.</li>
         </ul>

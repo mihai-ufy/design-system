@@ -16,16 +16,30 @@ export interface SelectOption {
 }
 
 export interface SelectProps {
+  /** Disabled options can't be picked; keyboard navigation and typeahead skip them. */
   options: SelectOption[];
+  /** Visible label above the trigger; also names the trigger and the list. */
   label?: JSX.Element;
+  /** Helper text below the trigger, linked with `aria-describedby`. */
   description?: JSX.Element;
+  /** Error message below the trigger, linked with `aria-describedby`; also gives the field its invalid style. */
   error?: JSX.Element;
+  /** Trigger text while nothing is selected. Default "Select...". */
   placeholder?: string;
+  /** Selected value; setting it makes the component controlled. */
   value?: string;
+  /** Initial value when uncontrolled. */
   defaultValue?: string;
+  /** Trigger height and font size. Default "md". */
   size?: "sm" | "md" | "lg";
+  /** Default false. A disabled Select's value is not submitted with its form. */
   disabled?: boolean;
+  /** Form field name, carried by the hidden native select. */
   name?: string;
+  /**
+   * Called with the picked value, or `null` when the selected option is picked again (which clears it); also on
+   * autofill and form reset, and also when controlled.
+   */
   onChange?: (value: string | null) => void;
   /** Class for the root element. */
   class?: string;
@@ -33,10 +47,10 @@ export interface SelectProps {
 
 /**
  * Styled single-select: a button that opens a listbox of options. Focus moves onto the options while open (arrows,
- * Home/End, PageUp/PageDown skip disabled ones; letters jump to a match; Enter or Space picks; Escape, Tab or a press
- * outside close it and focus goes back to the trigger). On the closed trigger, arrows and Enter/Space open it,
- * Left/Right and letters change the value directly. Picking the selected option again clears it. A hidden native
- * `<select>` carries `name` for forms (submission, reset, autofill).
+ * Home/End, PageUp/PageDown skip disabled ones; letters jump to a match; Enter or Space picks; Escape or Tab close it
+ * and focus goes back to the trigger; a press outside closes it too). On the closed trigger, Up/Down and Enter/Space
+ * open it, Left/Right and letters change the value directly. Picking the selected option again clears it. A hidden
+ * native `<select>` carries `name` for forms (submission, reset, autofill).
  */
 export function Select(props: SelectProps) {
   const id = `ds-select-${createUniqueId()}`;
@@ -58,7 +72,10 @@ export function Select(props: SelectProps) {
   };
   const collator = new Intl.Collator(undefined, { usage: "search", sensitivity: "base" });
   let search = "", searchTimer: ReturnType<typeof setTimeout> | undefined;
-  /** Typeahead: index of the enabled option whose label starts with what was typed in the last 500ms, from `from`. */
+  /**
+   * Typeahead: index of the enabled option whose label starts with what was typed in the last 500ms, from `from`; -1 if
+   * none does, `undefined` if the key is not a typeahead key.
+   */
   const typeahead = (e: KeyboardEvent, from: number) => {
     if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey || (e.key === " " && !search.trim())) return;
     e.preventDefault();

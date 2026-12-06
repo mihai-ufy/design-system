@@ -13,13 +13,13 @@ const users = Array.from({ length: 57 }, (_, i) => ({
 
 const props: PropRow[] = [
   ["count", "number", "-", "Total number of rows across all pages."],
-  ["page", "number", "-", "Current page, 1-based (controlled)."],
+  ["page", "number", "-", "Current page, 1-based (controlled). Shown clamped to 1…page count."],
   ["defaultPage", "number", "1", "Initial page when uncontrolled."],
-  ["onPageChange", "(page: number) => void", "-", "Called when the page changes."],
+  ["onPageChange", "(page: number) => void", "-", "Called with the new page when a button or a page-size change moves it, also when controlled."],
   ["pageSize", "number", "-", "Rows per page (controlled)."],
-  ["defaultPageSize", "number", "pageSizeOptions[0]", "Initial rows per page when uncontrolled."],
+  ["defaultPageSize", "number", "pageSizeOptions[0] ?? 10", "Initial rows per page when uncontrolled."],
   ["onPageSizeChange", "(size: number) => void", "-", "Called when rows per page changes. The page moves so the first visible row stays on screen."],
-  ["pageSizeOptions", "number[]", "[10, 20, 30, 40, 50]", "Choices for the \"Rows per page\" select; [] hides it."],
+  ["pageSizeOptions", "number[]", "[10, 20, 30, 40, 50]", "Choices for the \"Rows per page\" select, shown sorted with the current size added if missing; [] hides it."],
   ["children", "JSX.Element", '"Showing a–b of n"', "Start-side summary, e.g. a selection count."],
   ["class", "string", "-", "Extra class names; other div attributes are passed through."],
 ];
@@ -91,8 +91,8 @@ const rows = () => users.slice((page() - 1) * size(), page() * size());
         <ul>
           <li>The buttons sit in a <code>nav</code> labelled "Pagination" and are named "First page", "Previous page", "Next page" and "Last page". At the ends they are <code>aria-disabled</code> rather than disabled, so a button that runs out under focus (Last page) keeps it.</li>
           <li>The select has a visible "Rows per page" label.</li>
-          <li>The summary is an <code>aria-live</code> region, so changes in the visible range are announced.</li>
-          <li>Below 640px wide the first/last buttons are hidden to save room; previous/next remain.</li>
+          <li>The summary is an <code>aria-live</code> region, so changes to it (by default, the visible range) are announced.</li>
+          <li>At 640px wide or narrower the first/last buttons are hidden to save room; previous/next remain.</li>
         </ul>
       </Section>
 
