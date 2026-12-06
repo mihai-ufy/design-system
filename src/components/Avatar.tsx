@@ -3,25 +3,34 @@ import type { JSX } from "@solidjs/web";
 import "./Avatar.css";
 
 export interface AvatarProps {
-  /** Image URL. Falls back to initials when missing or failing to load. */
+  /**
+   * Image URL. The image stays hidden, behind the initials, until it loads; it is removed if it fails. A new src starts
+   * over; an empty one counts as none.
+   */
   src?: string;
-  /** Accessible name; also used to derive initials. */
+  /**
+   * Accessible name: the `aria-label` of the `role="img"` root (the `<img>` itself has `alt=""`). The initials are the
+   * first letters of its first and last words, uppercased ("Ada Lovelace" gives "AL").
+   */
   name: string;
+  /** 20, 24, 32, 40 or 64px square; the initials are 40% of that. Default "md". */
   size?: "xs" | "sm" | "md" | "lg" | "xl";
+  /** "square" has 8px corners (`--ds-radius-panel`). Default "circle". */
   shape?: "circle" | "square";
-  /** Override derived initials. */
+  /** Shown instead of the initials (e.g. "+2" in a group); text is shown in capitals. Default: the initials of `name`. */
   fallback?: JSX.Element;
-  /** Class for the root element. */
+  /** Added to the root span's classes. Avatar takes no other attributes. */
   class?: string;
-  /** Tooltip text (e.g. the full name next to initials). */
+  /** Tooltip text (`title` on the root), e.g. the full name next to the initials. */
   title?: string;
 }
 
 export interface AvatarGroupProps {
+  /** The avatars; each after the first overlaps the one before by `--ds-space-2`, with a 2px ring of the surface color. */
   children: JSX.Element;
-  /** Class for the root element. */
+  /** Added to the root div's classes. */
   class?: string;
-  /** Accessible name of the group (e.g. "Assignees"). */
+  /** Accessible name of the `role="group"` div (e.g. "Assignees"). AvatarGroup takes no other attributes. */
   "aria-label"?: string;
 }
 
@@ -30,7 +39,10 @@ function initials(name: string) {
   return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 }
 
-/** Avatar showing the image once it has loaded, and initials (or `fallback`) before that or when it fails. */
+/**
+ * A `role="img"` span named by `name`, showing the image once it has loaded, and the initials (or `fallback`) before
+ * that, without a src or when it fails.
+ */
 export function Avatar(props: AvatarProps) {
   const [status, setStatus] = createSignal<"loading" | "loaded" | "error">("loading");
   let img: HTMLImageElement | undefined;
@@ -64,6 +76,7 @@ export function Avatar(props: AvatarProps) {
   );
 }
 
+/** A `role="group"` row of overlapping avatars. */
 export function AvatarGroup(props: AvatarGroupProps) {
   return <div class={["ds-avatar-group", props.class]} role="group" aria-label={props["aria-label"]}>{props.children}</div>;
 }

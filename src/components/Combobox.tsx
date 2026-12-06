@@ -26,8 +26,10 @@ export interface ComboboxBaseProps {
   filter?: (option: ComboboxOption, query: string) => boolean;
   /** Selected values (always an array here). */
   selected: string[];
+  /** MultiSelect mode: chips, one hidden input per value, the list stays open after a pick and the input shows only the typed text. */
   multiple?: boolean;
   onSelect: (value: string) => void;
+  /** Multiple mode: Backspace in an empty input (called even when nothing is selected). */
   onRemoveLast?: () => void;
 }
 
@@ -44,7 +46,8 @@ export function ComboboxBase(props: ComboboxBaseProps) {
     !typing() || (props.filter ? props.filter(o, query()) : o.label.toLowerCase().includes(query().toLowerCase())));
   const text = () => (typing() || props.multiple ? query() : labelOf(props.selected[0] ?? ""));
   const close = () => { setOpen(false); setTyping(false); setQuery(""); };
-  // Reopening starts on the selected option (or the first), not wherever the last session left off.
+  // Reopening starts on the selected option (in multiple mode the first selected one in list order) or else the first
+  // option, not wherever the last session left off.
   const show = () => {
     if (open()) return;
     setActive(Math.max(0, shown().findIndex((o) => props.selected.includes(o.value))));

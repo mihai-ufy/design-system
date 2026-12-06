@@ -19,5 +19,5 @@ const ms = extract((s: State) => [...s.document.querySelectorAll(".ds-combobox")
 export const combobox_expanded_state_valid = always(() => ms.current.every((c) => c.expanded === "true" || c.expanded === "false"));
 export const chip_remove_buttons_named = always(() => ms.current.every((c) => c.removeNamed));
 export const multiselectable = always(() => ms.current.every((c) => c.sel === -1 || c.multi === "true"));
-// When the listbox lists every option, selected options must equal the chip count (filtering may hide some).
+// The selected options listed never outnumber the chips (a filter may hide some, and a value with no option still gets a chip).
 export const selected_options_never_exceed_chips = always(() => ms.current.every((c) => c.sel <= c.chips));

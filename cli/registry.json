@@ -554,61 +554,88 @@
       "name": "Avatar",
       "status": "available",
       "category": "data-display",
-      "description": "User or entity image with initials fallback.",
+      "description": "A person or entity as a round (or square) image: a span with role=\"img\" named by name, showing the initials of name (or fallback) until the image loads, and when there is no src or it fails. AvatarGroup overlaps several in a role=\"group\".",
       "useWhen": [
         "show a user identity",
-        "lists of people"
+        "lists of people",
+        "a stack of participants or assignees, with a \"+N\" count (AvatarGroup)"
+      ],
+      "avoidWhen": [
+        "content images or decoration (use an <img> with alt text)",
+        "a person with a name, subtitle and action on one row (use Entity, which draws the avatar)"
       ],
       "keywords": [
         "user",
         "profile",
         "picture",
-        "image"
+        "image",
+        "initials",
+        "group"
       ],
       "related": [
         "Badge",
-        "Menu"
+        "Menu",
+        "Entity",
+        "Message"
       ],
       "props": [
         {
           "name": "name",
           "type": "string",
-          "description": "Full name; used for initials fallback and alt text.",
+          "description": "Accessible name: the aria-label of the role=\"img\" span (the <img> itself has alt=\"\"). The initials are the first letters of its first and last words, uppercased (\"Ada Lovelace\" gives AL).",
           "required": true
         },
         {
           "name": "src",
           "type": "string",
-          "description": "Image URL."
+          "description": "Image URL. The image stays hidden behind the initials until it loads and is removed if it fails; a new src starts over, and an empty one counts as none."
         },
         {
           "name": "size",
           "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
-          "description": "Avatar size.",
+          "description": "20, 24, 32, 40 or 64px square; the initials are 40% of that.",
           "default": "md"
         },
         {
           "name": "shape",
           "type": "\"circle\" | \"square\"",
-          "description": "Shape.",
+          "description": "\"square\" has 8px corners (--ds-radius-panel).",
           "default": "circle"
         },
         {
           "name": "fallback",
           "type": "JSX.Element",
-          "description": "Custom fallback content."
+          "description": "Shown instead of the initials, e.g. \"+2\" for the rest of a group; text is shown in capitals (text-transform: uppercase).",
+          "default": "the initials of name"
         },
         {
           "name": "class",
           "type": "string",
-          "description": "Class for the root element (AvatarGroup takes class and aria-label too)."
+          "description": "Added to the root span's classes. Avatar takes no other attributes."
         },
         {
           "name": "title",
           "type": "string",
-          "description": "Tooltip text, e.g. the full name next to the initials."
+          "description": "Tooltip text (title on the root), e.g. the full name next to the initials."
+        },
+        {
+          "name": "AvatarGroup.children",
+          "type": "JSX.Element",
+          "description": "The avatars; each after the first overlaps the one before by --ds-space-2, with a 2px ring of the surface color.",
+          "required": true
+        },
+        {
+          "name": "AvatarGroup.aria-label",
+          "type": "string",
+          "description": "Names the role=\"group\" div, e.g. \"Assignees\"."
+        },
+        {
+          "name": "AvatarGroup.class",
+          "type": "string",
+          "description": "Added to the root div's classes. AvatarGroup takes no other attributes."
         }
       ],
+      "example": "<AvatarGroup aria-label=\"Assignees\">\n  <Avatar name=\"Ada Lovelace\" src=\"/ada.png\" />\n  <Avatar name=\"Grace Hopper\" />\n  <Avatar name=\"2 more people\" fallback=\"+2\" />\n</AvatarGroup>",
       "import": "Avatar",
       "exports": [
         "Avatar",
@@ -2794,7 +2821,7 @@
       "name": "MultiSelect",
       "status": "available",
       "category": "forms",
-      "description": "Searchable multi-select with chips; also accepts Combobox props (options, label, hint, error, placeholder, disabled, name, filter).",
+      "description": "Searchable multi-select: an ARIA 1.2 combobox whose chosen options appear as chips, in the order picked, each with a remove button; the list stays open after a pick, picking a chosen option again removes it and Backspace in an empty input removes the last chip.",
       "keywords": [
         "multiselect",
         "multiple",
@@ -2805,29 +2832,91 @@
       "import": "MultiSelect",
       "props": [
         {
+          "name": "options",
+          "type": "ComboboxOption[]",
+          "description": "Items { value, label, disabled? }; a disabled item can't be picked.",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label (a <label for> the input), also the list's aria-label.",
+          "required": true
+        },
+        {
           "name": "value",
           "type": "string[]",
-          "description": "Controlled values."
+          "description": "Controlled selection, in chip order: a pick or a removal then only calls onChange."
         },
         {
           "name": "defaultValue",
           "type": "string[]",
-          "description": "Initial values."
+          "description": "Initial selection when uncontrolled.",
+          "default": "[]"
         },
         {
           "name": "onChange",
           "type": "(value: string[]) => void",
-          "description": "Called on change."
+          "description": "Called with the new array on every pick, unpick and removal (a new pick goes last), also when controlled. Backspace in an empty input calls it even with nothing selected (with [])."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Shown while nothing is selected."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Help text under the field, linked with aria-describedby; hidden while error is set."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Shown in place of the hint; sets aria-invalid and a red border."
+        },
+        {
+          "name": "filter",
+          "type": "(option: ComboboxOption, query: string) => boolean",
+          "description": "Which options match the typed text. The full list shows again after each pick.",
+          "default": "case-insensitive substring of the label"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the input and the chips' remove buttons, so the selection can't change.",
+          "default": "false"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Adds one hidden input per selected value: the form posts name=value for each, in chip order."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root <div>."
+        },
+        {
+          "name": "style",
+          "type": "JSX.CSSProperties | string",
+          "description": "Inline style on the root <div>. MultiSelect takes no other attributes."
         }
       ],
       "useWhen": [
         "choose several from a list",
-        "tag-like selection"
+        "tag-like selection",
+        "a long list of options to filter by typing"
+      ],
+      "avoidWhen": [
+        "a single choice (use Combobox or Select)",
+        "a few options that fit on screen (use Checkbox or Choicebox)"
       ],
       "related": [
         "Combobox",
-        "Select"
-      ]
+        "Select",
+        "Checkbox"
+      ],
+      "example": "const [langs, setLangs] = createSignal<string[]>([\"rust\"]);\n\n<MultiSelect\n  label=\"Languages\"\n  options={[{ value: \"rust\", label: \"Rust\" }, { value: \"go\", label: \"Go\" }]}\n  value={langs()}\n  onChange={setLangs}\n/>"
     },
     {
       "name": "Note",
@@ -6534,22 +6623,96 @@
       "name": "Checkpoint",
       "status": "available",
       "category": "ai",
-      "description": "A marked point in a conversation: icon, label/actions and a rule. Compose with CheckpointIcon, CheckpointLabel and CheckpointTrigger.",
+      "description": "A point in a conversation the user can return to: a <div> (no role) holding a CheckpointIcon, a CheckpointLabel and a CheckpointTrigger restore button, then a decorative rule filling the row. Restoring is up to the trigger's onClick.",
       "useWhen": [
-        "building checkpoint UI in an AI or chat interface"
+        "letting the user roll a conversation back to an earlier assistant turn",
+        "marking a restorable point after a turn that changed files or state"
+      ],
+      "avoidWhen": [
+        "a status note or labeled divider the user can't act on (use Marker)",
+        "a divider without a label (use Separator)"
       ],
       "keywords": [
         "ai",
-        "checkpoint"
+        "checkpoint",
+        "restore",
+        "rollback",
+        "undo",
+        "history"
       ],
-      "related": [],
+      "related": [
+        "Marker",
+        "Message",
+        "Chat",
+        "Separator"
+      ],
       "props": [
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "The parts: CheckpointIcon, CheckpointLabel and CheckpointTrigger; a decorative rule (aria-hidden) follows them."
+        },
         {
           "name": "active",
           "type": "boolean",
-          "description": "Marks this checkpoint as the one currently restored/active."
+          "description": "Marks the checkpoint as the one currently restored: the text and the rule take the primary color.",
+          "default": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root <div>; other attributes (id, aria-*, data-*, handlers) are forwarded to it."
+        },
+        {
+          "name": "CheckpointIcon.children",
+          "type": "JSX.Element",
+          "description": "Replaces the default icon. CheckpointIcon takes no class or other attributes.",
+          "default": "a bookmark icon (aria-hidden)"
+        },
+        {
+          "name": "CheckpointLabel.children",
+          "type": "JSX.Element",
+          "description": "Small text that doesn't wrap, such as a timestamp. CheckpointLabel takes no class or other attributes."
+        },
+        {
+          "name": "CheckpointTrigger.children",
+          "type": "JSX.Element",
+          "description": "The button's label."
+        },
+        {
+          "name": "CheckpointTrigger.onClick",
+          "type": "(e: MouseEvent) => void",
+          "description": "Called on a press; it should do the restoring. Not called while disabled or aria-disabled=\"true\"."
+        },
+        {
+          "name": "CheckpointTrigger.tooltip",
+          "type": "JSX.Element",
+          "description": "Wraps the button in a Tooltip: it opens at once on keyboard focus, after 300 ms on hover, and describes the button while open."
+        },
+        {
+          "name": "CheckpointTrigger.aria-label",
+          "type": "string",
+          "description": "A specific name, e.g. \"Restore checkpoint from 10:02\", so triggers in a list can be told apart."
+        },
+        {
+          "name": "CheckpointTrigger.variant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+          "description": "Button variant.",
+          "default": "ghost"
+        },
+        {
+          "name": "CheckpointTrigger.size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "description": "Button size.",
+          "default": "sm"
+        },
+        {
+          "name": "CheckpointTrigger.class",
+          "type": "string",
+          "description": "Extra class on the <button>; every other Button prop and button attribute (disabled, aria-disabled...) goes to it too."
         }
       ],
+      "example": "<Checkpoint>\n  <CheckpointIcon />\n  <CheckpointLabel>10:02</CheckpointLabel>\n  <CheckpointTrigger tooltip=\"Restore checkpoint\" aria-label=\"Restore checkpoint from 10:02\" onClick={restore}>\n    Restore\n  </CheckpointTrigger>\n</Checkpoint>",
       "import": "Checkpoint",
       "exports": [
         "Checkpoint",
@@ -6822,47 +6985,135 @@
       "name": "Message",
       "status": "available",
       "category": "ai",
-      "description": "A single conversation turn. Compose with MessageContent, MessageActions and MessageBranch.",
+      "description": "A single conversation turn, an <article> named \"<name> message\": a user turn sits at the end of the row with its text in a filled bubble, an assistant turn at the start, unboxed, each with an optional avatar. Compose with MessageContent (the text), MessageActions (a toolbar of MessageAction icon buttons with tooltips, shown when the turn is hovered or holds focus) and MessageBranch (a pager through alternative responses).",
       "useWhen": [
-        "building message UI in an AI or chat interface"
+        "one turn of an AI chat or agent transcript you lay out yourself (in a MessageScroller, say)",
+        "per-message actions such as copy, rate or regenerate",
+        "paging through alternative responses to the same prompt"
+      ],
+      "avoidWhen": [
+        "a complete chat with its composer (use Chat)",
+        "a chat bubble with reactions (use Bubble)"
       ],
       "keywords": [
         "ai",
-        "message"
+        "message",
+        "turn",
+        "chat",
+        "actions",
+        "branch",
+        "versions",
+        "regenerate"
       ],
-      "related": [],
+      "related": [
+        "MessageScroller",
+        "Chat",
+        "Bubble",
+        "Avatar",
+        "PromptInput"
+      ],
       "props": [
         {
           "name": "from",
           "type": "\"user\" | \"assistant\"",
-          "description": "Who authored the turn; user messages align right in a filled bubble."
+          "description": "Who wrote the turn. \"user\": at the end of the row (right in left-to-right), avatar after the text, MessageContent in a filled bubble; \"assistant\": at the start, unboxed.",
+          "required": true
         },
         {
           "name": "name",
           "type": "string",
-          "description": "Display name, used for the avatar and accessible label."
+          "description": "Author name: the article's aria-label is \"<name> message\", and the avatar is named (and initialed) by it.",
+          "default": "\"You\" (user) or \"Assistant\""
         },
         {
           "name": "avatar",
           "type": "string",
-          "description": "avatar."
+          "description": "Avatar image URL, shown only with showAvatar; the initials of the name until it loads or when it fails."
         },
         {
           "name": "showAvatar",
           "type": "boolean",
-          "description": "Show an avatar beside the message."
+          "description": "Show a small (24px) Avatar beside the turn.",
+          "default": "false"
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "children."
+          "description": "MessageContent, MessageActions and anything else, in a column up to 85% of the row's width."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "class."
+          "description": "Added to the <article>'s classes. Message takes no other attributes."
+        },
+        {
+          "name": "MessageContent.children / class",
+          "type": "JSX.Element / string",
+          "description": "The text of the turn (a filled bubble in a user turn); class is added to its div. It takes no other attributes."
+        },
+        {
+          "name": "MessageActions.children",
+          "type": "JSX.Element",
+          "description": "MessageAction buttons (and a MessageBranch). The toolbar is transparent until the turn is hovered or holds focus, and always shown on touch screens; each action is its own Tab stop (arrow keys don't move focus)."
+        },
+        {
+          "name": "MessageActions.label",
+          "type": "string",
+          "description": "Accessible name of the role=\"toolbar\" div. MessageActions takes no class or other attributes.",
+          "default": "Message actions"
+        },
+        {
+          "name": "MessageAction.label",
+          "type": "string",
+          "description": "Accessible name (aria-label) and tooltip text, shown on hover or focus.",
+          "required": true
+        },
+        {
+          "name": "MessageAction.children",
+          "type": "JSX.Element",
+          "description": "The icon (or short content) of the small, ghost, circular button.",
+          "required": true
+        },
+        {
+          "name": "MessageAction.onClick",
+          "type": "() => void",
+          "description": "Called on click, Enter or Space, with no arguments."
+        },
+        {
+          "name": "MessageAction.pressed",
+          "type": "boolean",
+          "description": "Toggle state, as aria-pressed \"true\" or \"false\"; leave it undefined for a plain action (no aria-pressed)."
+        },
+        {
+          "name": "MessageAction.disabled",
+          "type": "boolean",
+          "description": "Native disabled: out of the Tab order, presses ignored.",
+          "default": "false"
+        },
+        {
+          "name": "MessageBranch.count",
+          "type": "number",
+          "description": "Number of versions; MessageBranch renders nothing when it is 1 or less.",
+          "required": true
+        },
+        {
+          "name": "MessageBranch.index",
+          "type": "number",
+          "description": "Controlled version (0-based), shown clamped into 0…count-1; a press then only calls onIndexChange."
+        },
+        {
+          "name": "MessageBranch.defaultIndex",
+          "type": "number",
+          "description": "Initial version when uncontrolled (clamped too).",
+          "default": "0"
+        },
+        {
+          "name": "MessageBranch.onIndexChange",
+          "type": "(index: number) => void",
+          "description": "Called with the new index on Previous/Next or ArrowLeft/ArrowRight (mirrored in right-to-left), also when controlled. Not at the first or last version, where Previous or Next stays focusable but aria-disabled and a press does nothing."
         }
       ],
+      "example": "<Message from=\"assistant\" showAvatar>\n  <MessageContent>{versions[idx()]}</MessageContent>\n  <MessageActions>\n    <MessageBranch count={versions.length} index={idx()} onIndexChange={setIdx} />\n    <MessageAction label=\"Copy\" onClick={() => navigator.clipboard.writeText(versions[idx()])}><Icon name=\"copy\" size=\"xs\" /></MessageAction>\n  </MessageActions>\n</Message>",
       "import": "Message",
       "exports": [
         "Message",
