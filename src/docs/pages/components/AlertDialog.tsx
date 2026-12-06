@@ -83,7 +83,7 @@ export default function AlertDialogPage() {
         <ul>
           <li>Rendered with <code>role="alertdialog"</code>, labelled by the title and described by the description.</li>
           <li>Focus moves to Cancel, the safe choice, and is trapped inside until the dialog closes, then returns to the trigger.</li>
-          <li>Escape cancels; clicking outside does nothing.</li>
+          <li>Escape closes it without calling <code>onCancel</code> (only <code>onOpenChange(false)</code>); clicking outside does nothing.</li>
           <li>Content behind the dialog is inert while it is open.</li>
         </ul>
       </Section>

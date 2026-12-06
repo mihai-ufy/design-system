@@ -13,6 +13,7 @@ const props: PropRow[] = [
   ["prefix", "JSX.Element", "-", "Content before the input, such as an icon or https://."],
   ["suffix", "JSX.Element", "-", "Content after the input, such as a unit or .com."],
   ["disabled", "boolean", "false", "Prevents interaction."],
+  ["class", "string", "-", "Extra class on the root wrapper, not the input."],
   ["...input attrs", "InputHTMLAttributes", "-", "type, value, placeholder, onInput, etc. are passed to the input."],
 ];
 
@@ -23,7 +24,7 @@ const SearchIcon = () => (
 export default function TextFieldPage() {
   const [value, setValue] = createSignal("");
   return (
-    <PageShell title="Text field" section="Components" description="Lets people enter and edit a single line of text. Every field has a visible label.">
+    <PageShell title="Text field" section="Components" description="Lets people enter and edit a single line of text.">
       <Example class="tf__hero" code={`const [value, setValue] = createSignal("");
 
 <TextField label="Name" placeholder="Ada Lovelace" value={value()}
@@ -79,7 +80,7 @@ export default function TextFieldPage() {
         <ul>
           <li>The label is associated through <code>for</code>/<code>id</code>; the id is generated if omitted.</li>
           <li>Hint and error text are linked with <code>aria-describedby</code>; errors set <code>aria-invalid</code>.</li>
-          <li>The whole control shows a focus ring on keyboard focus (<code>:focus-within</code>).</li>
+          <li>The whole control shows a focus ring while the input has focus (<code>:focus-within</code>).</li>
           <li>Prefix and suffix are visual; if they carry meaning, include it in the label.</li>
         </ul>
       </Section>

@@ -14,7 +14,7 @@ const eases = [
   ["--ds-ease-standard", "cubic-bezier(0.2, 0, 0, 1)", "Elements moving between two on-screen states"],
   ["--ds-ease-enter", "cubic-bezier(0, 0, 0, 1)", "Elements entering: fast start, soft landing"],
   ["--ds-ease-exit", "cubic-bezier(0.3, 0, 1, 1)", "Elements leaving: gentle start, quick finish"],
-  ["--ds-ease-linear", "linear", "Progress bars and spinners only"],
+  ["--ds-ease-linear", "linear", "Endless loops such as spinners and skeleton shimmer"],
 ];
 
 export default function MotionPage() {

@@ -21,9 +21,11 @@ export interface QueueProps {
   items: QueueItemData[];
   onToggle?: (id: string, completed: boolean) => void;
   onRemove?: (id: string) => void;
+  /** Heading of the pending section. Default "Queued". */
   pendingLabel?: string;
+  /** Heading of the completed section. Default "Completed". */
   completedLabel?: string;
-  /** Message when there are no items at all. */
+  /** Message when there are no items at all. Default "Queue is empty." */
   empty?: JSX.Element;
   class?: string;
 }

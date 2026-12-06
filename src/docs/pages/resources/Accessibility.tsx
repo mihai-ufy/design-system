@@ -47,7 +47,7 @@ export default function AccessibilityPage() {
 
       <Section title="ARIA labelling">
         <ul>
-          <li>Prefer visible labels. TextField requires <code>label</code> and links it with <code>for</code> and a generated id.</li>
+          <li>Prefer visible labels. TextField requires <code>label</code> unless you pass <code>aria-label</code> or <code>aria-labelledby</code>, and links it with <code>for</code> and the input's id (generated if omitted).</li>
           <li>Hints and errors are tied to the input with <code>aria-describedby</code>.</li>
           <li>Use <code>aria-label</code> only when there is no visible text, such as icon buttons. Extra attributes pass through to the underlying element.</li>
           <li>Do not add ARIA roles that duplicate native semantics.</li>

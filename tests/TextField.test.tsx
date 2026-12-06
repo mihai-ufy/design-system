@@ -5,12 +5,14 @@ import { TextField } from "../src/components/TextField";
 const input = (c: HTMLElement) => c.querySelector("input")!;
 
 describe("TextField", () => {
-  it("label is associated with input", () => {
-    const { container } = mount(() => <TextField label="Email" />);
+  it("label is associated with input; clicking it focuses the input", async () => {
+    const { container, user } = mount(() => <TextField label="Email" />);
     const l = container.querySelector("label")!;
     expect(l.textContent).toBe("Email");
     expect(l.htmlFor).toBe(input(container).id);
     expect(input(container).id).toBeTruthy();
+    await user.click(l);
+    expect(document.activeElement).toBe(input(container));
   });
   it("defaults: md size, no aria-invalid/describedby", () => {
     const { container } = mount(() => <TextField label="x" />);
@@ -90,12 +92,6 @@ describe("TextField", () => {
     expect(kids[0].querySelector("[data-t=p]")).not.toBeNull();
     expect(kids[2].querySelector("[data-t=s]")).not.toBeNull();
   });
-  it("clicking label focuses input", async () => {
-    const { container, user } = mount(() => <TextField label="Lbl" />);
-    await user.click(container.querySelector("label")!);
-    expect(document.activeElement).toBe(input(container));
-  });
-
   it("renders no label element when named by aria-label", () => {
     const { container } = mount(() => <TextField aria-label="Search" />);
     expect(container.querySelector("label")).toBeNull();

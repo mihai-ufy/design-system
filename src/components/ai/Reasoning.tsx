@@ -14,6 +14,7 @@ export interface ReasoningProps {
   duration?: number;
   /** Controlled open state. */
   open?: boolean;
+  /** Initial open state when uncontrolled. Defaults to open when `streaming` is true on mount. */
   defaultOpen?: boolean;
   /** Collapse automatically shortly after streaming ends. Default true. */
   autoClose?: boolean;
