@@ -11,114 +11,157 @@ const columns = [
   { id: "age", header: "Age", sortable: true, align: "end" as const },
 ];
 const names = (c: HTMLElement) => [...c.querySelectorAll("tbody tr")].map((r) => r.querySelector("td:not(.ds-datatable__select)")!.textContent);
+const count = (c: HTMLElement) => c.querySelector(".ds-datatable__count")!;
 
 describe("DataTable", () => {
-  it("a column with wrap lets its header and cells wrap", () => {
-    const { container } = mount(() => <DataTable aria-label="t" data={data} columns={[{ id: "name", header: "Name", wrap: true }, { id: "age", header: "Age" }]} />);
-    expect(container.querySelector("th")!.className).toContain("ds-table__th--wrap");
-    expect(container.querySelector("td")!.className).toContain("ds-table__td--wrap");
-    expect(container.querySelectorAll(".ds-table__td--wrap").length).toBe(data.length);
-  });
-  it("renders headers, rows and merges class/attrs", () => {
-    const { container } = mount(() => <DataTable columns={columns} data={data} class="x" data-a="1" aria-label="People" />);
+  it.each([
+    { footer: { pageSize: 10 }, status: null, sizes: null },
+    { footer: { pageSize: 10, pageSizeOptions: [5] }, status: "Page 1 of 1", sizes: ["5", "10"] },
+  ])("renders headers and rows in data order, names the table, forwards class/attrs only; no checkboxes or filter; footer %o", ({ footer, status, sizes }) => {
+    const { container } = mount(() => <DataTable columns={columns} data={data} {...footer} class="x" data-a="1" aria-label="People" />);
     const root = container.querySelector(".ds-datatable")!;
-    expect(root.classList.contains("x")).toBe(true);
-    expect(root.getAttribute("data-a")).toBe("1");
+    expect(root.className).toBe("ds-datatable x");
+    expect([...root.attributes].map((a) => a.name).sort()).toEqual(["class", "data-a"]);
     expect(container.querySelector("table")!.getAttribute("aria-label")).toBe("People");
+    expect(container.querySelector(".ds-table-wrap")!.getAttribute("aria-label")).toBe("People");
     expect(container.querySelectorAll("th").length).toBe(2);
     expect(names(container)).toEqual(["Carol", "alice", "Bob", "Dave", "Eve"]);
+    expect(container.querySelector("input")).toBeNull();
+    expect([...container.querySelectorAll("tbody tr")].some((r) => r.hasAttribute("aria-selected"))).toBe(false);
+    expect(count(container).textContent).toBe("5 row(s)");
+    expect(count(container).closest("[aria-live=polite]")).not.toBeNull();
+    // The rows fit one page: Pagination's page buttons stay hidden; pageSizeOptions' footer shows anyway.
+    expect(container.querySelector(".ds-pagination")).toBeNull();
+    expect(container.querySelector("nav") === null).toBe(status === null);
+    expect(container.querySelector(".ds-table-pagination__status")?.textContent ?? null).toBe(status);
+    // With pageSizeOptions, pageSize is the initial choice.
+    expect(sizes && [...container.querySelectorAll("option")].map((o) => o.value)).toEqual(sizes);
+    expect(container.querySelector("select")?.value ?? null).toBe(sizes && "10");
   });
-  it("custom cell renderer and accessor", () => {
-    const { container } = mount(() => <DataTable columns={[{ id: "n", header: "N", accessor: (r: any) => r.name, cell: (r: any) => <b>{r.name}!</b> }]} data={data} />);
-    expect(container.querySelector("td b")!.textContent).toBe("Carol!");
+  it("columns: the accessor feeds the cell text, sort and filter, cell renders; wrap and align reach header and cells", async () => {
+    const { container, user, settle } = mount(() => (
+      <DataTable aria-label="t" data={data} defaultSort={{ id: "n", direction: "asc" }} filterable columns={[
+        { id: "n", header: "N", sortable: true, wrap: true, accessor: (r: any) => r.name, cell: (r: any) => <b>{r.name}!</b> },
+        { id: "initial", header: "Initial", align: "end", accessor: (r: any) => r.name[0].toUpperCase() },
+      ]} />
+    ));
+    const [n, initial] = container.querySelectorAll("th");
+    expect(n.className).toContain("ds-table__th--wrap");
+    expect(container.querySelector("td")!.className).toContain("ds-table__td--wrap");
+    expect(container.querySelectorAll(".ds-table__td--wrap").length).toBe(data.length);
+    expect(n.getAttribute("aria-sort")).toBe("ascending");
+    expect(initial.className).toContain("ds-table__th--end");
+    expect(initial.hasAttribute("aria-sort")).toBe(false);
+    expect(initial.querySelector("button")).toBeNull();
+    // row.n doesn't exist: the order comes from the accessor.
+    expect([...container.querySelectorAll("td b")].map((b) => b.textContent)).toEqual(["alice!", "Bob!", "Carol!", "Dave!", "Eve!"]);
+    expect([...container.querySelectorAll("td.ds-table__td--end")].map((td) => td.textContent)).toEqual(["A", "B", "C", "D", "E"]);
+    const input = container.querySelector<HTMLInputElement>("input[type=search]")!;
+    await user.type(input, "ali"); await settle();
+    expect([...container.querySelectorAll("td b")].map((b) => b.textContent)).toEqual(["alice!"]);
+    // The filter reads the accessor, not what `cell` renders.
+    await user.clear(input); await user.type(input, "!"); await settle();
+    expect(container.querySelector(".ds-datatable__empty")).not.toBeNull();
   });
-  it("sorts asc, desc, then clears; sets aria-sort", async () => {
+  it("a header click sorts asc, desc, then clears; another column starts asc; numbers sort numerically, empty values last", async () => {
     const onSort = vi.fn();
-    const { container, user, settle } = mount(() => <DataTable columns={columns} data={data} onSortChange={onSort} />);
-    const btn = container.querySelector(".ds-datatable__sort") as HTMLButtonElement;
-    const th = btn.closest("th")!;
+    const { container, user, settle } = mount(() => <DataTable columns={columns} data={[...data, { name: "Fay", age: null }]} onSortChange={onSort} />);
+    const [nameBtn, ageBtn] = container.querySelectorAll<HTMLButtonElement>(".ds-datatable__sort");
+    const [th, ageTh] = [nameBtn.closest("th")!, ageBtn.closest("th")!];
+    const icon = (h: Element) => h.querySelector(".ds-datatable__sort-icon svg")!.getAttribute("data-icon");
     expect(th.getAttribute("aria-sort")).toBe("none");
-    await user.click(btn); await settle();
-    expect(names(container)).toEqual(["alice", "Bob", "Carol", "Dave", "Eve"]);
+    expect(icon(th)).toBe("chevrons-up-down");
+    await user.click(nameBtn); await settle();
+    expect(names(container)).toEqual(["alice", "Bob", "Carol", "Dave", "Eve", "Fay"]);
     expect(th.getAttribute("aria-sort")).toBe("ascending");
-    await user.click(btn); await settle();
-    expect(names(container)[0]).toBe("Eve");
+    expect(icon(th)).toBe("arrow-up");
+    await user.click(nameBtn); await settle();
+    expect(names(container)).toEqual(["Fay", "Eve", "Dave", "Carol", "Bob", "alice"]);
     expect(th.getAttribute("aria-sort")).toBe("descending");
-    await user.click(btn); await settle();
+    expect(icon(th)).toBe("arrow-down");
+    await user.click(nameBtn); await settle();
     expect(names(container)[0]).toBe("Carol");
     expect(onSort).toHaveBeenLastCalledWith(null);
+    await user.click(nameBtn); await settle();
+    await user.click(ageBtn); await settle();
+    expect(onSort).toHaveBeenLastCalledWith({ id: "age", direction: "asc" });
+    expect([th.getAttribute("aria-sort"), ageTh.getAttribute("aria-sort")]).toEqual(["none", "ascending"]);
+    expect(names(container)).toEqual(["Eve", "Bob", "alice", "Carol", "Dave", "Fay"]);
+    await user.click(ageBtn); await settle();
+    expect(names(container)).toEqual(["Dave", "Carol", "alice", "Bob", "Eve", "Fay"]);
   });
-  it("sorts numbers numerically", async () => {
-    const { container, user, settle } = mount(() => <DataTable columns={columns} data={data} defaultSort={{ id: "age", direction: "asc" }} />);
-    expect(names(container)).toEqual(["Eve", "Bob", "alice", "Carol", "Dave"]);
-  });
-  it("filters by text and shows empty message", async () => {
-    const { container, user, settle } = mount(() => <DataTable columns={columns} data={data} filterable filterPlaceholder="Search" />);
+  it("filters by text (back to page 1), pages, shows the empty message; no own props leak", async () => {
+    const { container, user, settle } = mount(() => <DataTable columns={columns} data={data} selectable filterable filterPlaceholder="Search" pageSize={2} />);
+    expect([...container.querySelector(".ds-datatable")!.attributes].map((a) => a.name)).toEqual(["class"]);
     const input = container.querySelector("input[type=search]") as HTMLInputElement;
     expect(input.getAttribute("aria-label")).toBe("Search");
-    await user.type(input, "ob"); await settle();
-    expect(names(container)).toEqual(["Bob"]);
-    await user.clear(input); await user.type(input, "zzz"); await settle();
-    expect(container.querySelector(".ds-datatable__empty")!.textContent).toBe("No results.");
-  });
-  it("selects rows and select-all with indeterminate state", async () => {
-    const onSel = vi.fn();
-    const { container, user, settle } = mount(() => <DataTable columns={columns} data={data} selectable getRowId={(r) => r.name} onSelectionChange={onSel} />);
-    const boxes = () => [...container.querySelectorAll<HTMLInputElement>("tbody input[type=checkbox]")];
-    const all = container.querySelector<HTMLInputElement>("thead input[type=checkbox]")!;
-    await user.click(boxes()[1]); await settle();
-    expect(onSel).toHaveBeenLastCalledWith(["alice"]);
-    expect(container.querySelectorAll("tbody tr")[1].getAttribute("aria-selected")).toBe("true");
-    expect(all.indeterminate).toBe(true);
-    expect(container.querySelector(".ds-datatable__count")!.textContent).toBe("1 of 5 row(s) selected.");
-    await user.click(all); await settle();
-    expect(all.checked).toBe(true);
-    expect(onSel.mock.calls.at(-1)![0].length).toBe(5);
-    await user.click(all); await settle();
-    expect(onSel).toHaveBeenLastCalledWith([]);
-  });
-  it("no checkboxes when not selectable", () => {
-    const { container } = mount(() => <DataTable columns={columns} data={data} />);
-    expect(container.querySelector("input[type=checkbox]")).toBeNull();
-  });
-  it("paginates", async () => {
-    const { container, user, settle } = mount(() => <DataTable columns={columns} data={data} pageSize={2} />);
+    expect(input.placeholder).toBe("Search");
     expect(names(container)).toEqual(["Carol", "alice"]);
     await user.click(container.querySelector("[aria-label='Next page']")!); await settle();
     expect(names(container)).toEqual(["Bob", "Dave"]);
     await user.click(container.querySelector("[aria-label='Page 3']")!); await settle();
     expect(names(container)).toEqual(["Eve"]);
-  });
-  it("no pagination when rows fit one page", () => {
-    const { container } = mount(() => <DataTable columns={columns} data={data} pageSize={10} />);
+    await user.click(container.querySelector("[aria-label='Page 2']")!); await settle();
+    await user.type(input, "E"); await settle();
+    expect(names(container)).toEqual(["alice", "Dave"]);
+    expect(container.querySelector("[aria-current=page]")!.textContent).toBe("1");
+    await user.clear(input); await user.type(input, "ob"); await settle();
+    expect(names(container)).toEqual(["Bob"]);
     expect(container.querySelector("nav")).toBeNull();
+    await user.clear(input); await user.type(input, "zzz"); await settle();
+    const empty = container.querySelector(".ds-datatable__empty")!;
+    expect(empty.textContent).toBe("No results.");
+    expect(empty.getAttribute("colspan")).toBe("3");
+    // filterColumn limits the search to one column; the default placeholder and name.
+    const b = mount(() => <DataTable columns={columns} data={data} filterable filterColumn="name" />);
+    const input2 = b.container.querySelector("input[type=search]") as HTMLInputElement;
+    expect([input2.placeholder, input2.getAttribute("aria-label")]).toEqual(["Filter...", "Filter rows"]);
+    await user.type(input2, "5"); await settle();
+    expect(b.container.querySelector(".ds-datatable__empty")!.textContent).toBe("No results.");
   });
-  it("does not leak custom props to DOM", () => {
-    const { container } = mount(() => <DataTable columns={columns} data={data} selectable filterable pageSize={2} />);
-    const root = container.querySelector(".ds-datatable")!;
-    for (const a of ["columns", "data", "selectable", "filterable", "pagesize"]) expect(root.hasAttribute(a)).toBe(false);
+  it("selects rows; select-all, indeterminate on a partial page, covers only the current page", async () => {
+    const onSel = vi.fn();
+    const { container, user, settle } = mount(() => <DataTable columns={columns} data={data} selectable getRowId={(r) => r.name} onSelectionChange={onSel} pageSize={2} />);
+    const boxes = () => [...container.querySelectorAll<HTMLInputElement>("tbody input[type=checkbox]")];
+    const all = container.querySelector<HTMLInputElement>("thead input[type=checkbox]")!;
+    expect([all.getAttribute("aria-label"), boxes()[0].getAttribute("aria-label")]).toEqual(["Select all rows", "Select row"]);
+    await user.click(boxes()[1]); await settle();
+    expect(onSel).toHaveBeenLastCalledWith(["alice"]);
+    expect([...container.querySelectorAll("tbody tr")].map((r) => r.getAttribute("aria-selected"))).toEqual(["false", "true"]);
+    expect(all.indeterminate).toBe(true);
+    expect(count(container).textContent).toBe("1 of 5 row(s) selected.");
+    await user.click(all); await settle();
+    expect(all.checked).toBe(true);
+    expect(onSel).toHaveBeenLastCalledWith(["alice", "Carol"]);
+    await user.click(container.querySelector("[aria-label='Next page']")!); await settle();
+    expect([all.checked, all.indeterminate, ...boxes().map((b) => b.checked)]).toEqual([false, false, false, false]);
+    await user.click(boxes()[0]); await settle();
+    expect(onSel).toHaveBeenLastCalledWith(["alice", "Carol", "Bob"]);
+    await user.click(container.querySelector("[aria-label='Page 1']")!); await settle();
+    expect(all.checked).toBe(true);
+    await user.click(all); await settle();
+    expect(onSel).toHaveBeenLastCalledWith(["Bob"]);
+    expect(count(container).textContent).toBe("1 of 5 row(s) selected.");
   });
   it("pageSizeOptions shows rows-per-page select and page status", async () => {
     const onSize = vi.fn();
     const many = Array.from({ length: 25 }, (_, i) => ({ name: `n${i + 1}`, age: i }));
-    const { container, user, settle } = mount(() => <DataTable columns={columns} data={many} pageSizeOptions={[10, 20]} onPageSizeChange={onSize} selectable />);
+    // No getRowId: ids are the indexes in data.
+    const { container, user, settle } = mount(() => <DataTable columns={columns} data={many} pageSizeOptions={[10, 20]} onPageSizeChange={onSize} selectable defaultSelected={["0", "24"]} />);
     const status = () => container.querySelector(".ds-table-pagination__status")!.textContent;
+    const checked = () => [...container.querySelectorAll<HTMLInputElement>("tbody input")].map((b) => b.checked);
     expect(container.querySelectorAll("tbody tr").length).toBe(10);
     expect(status()).toBe("Page 1 of 3");
-    expect(container.querySelector(".ds-datatable__count")!.textContent).toBe("0 of 25 row(s) selected.");
+    expect(count(container).textContent).toBe("2 of 25 row(s) selected.");
+    expect(checked().slice(0, 2)).toEqual([true, false]);
     await user.click(container.querySelector("[aria-label='Last page']")!); await settle();
     expect(names(container)).toEqual(["n21", "n22", "n23", "n24", "n25"]);
+    expect(checked()).toEqual([false, false, false, false, true]);
     await user.selectOptions(container.querySelector("select")!, "20"); await settle();
     expect(onSize).toHaveBeenLastCalledWith(20);
     expect(status()).toBe("Page 2 of 2");
     expect(names(container)).toEqual(["n21", "n22", "n23", "n24", "n25"]);
     await user.click(container.querySelector("[aria-label='First page']")!); await settle();
     expect(container.querySelectorAll("tbody tr").length).toBe(20);
-  });
-  it("pageSizeOptions footer stays visible on a single page", () => {
-    const { container } = mount(() => <DataTable columns={columns} data={data} pageSizeOptions={[10]} />);
-    expect(container.querySelector(".ds-table-pagination__status")!.textContent).toBe("Page 1 of 1");
-    expect(container.querySelector(".ds-datatable__count")!.textContent).toBe("5 row(s)");
-    expect(container.querySelector(".ds-datatable")!.hasAttribute("pagesizeoptions")).toBe(false);
   });
 });

@@ -7,18 +7,26 @@ import { useControllable } from "./useControllable";
 import { isRtl } from "./roving";
 
 export interface TreeNode {
+  /** Unique across the whole tree: selection and expansion are kept by id. */
   id: string;
+  /** Row content. */
   label: JSX.Element;
+  /** Child nodes. A node with at least one is a branch that opens and closes; without, a leaf. */
   children?: TreeNode[];
 }
 
+/** Other `ul` attributes go on the root list (`role` stays `tree`). */
 export interface TreeViewProps extends Omit<JSX.HTMLAttributes<HTMLUListElement>, "onSelect"> {
+  /** Root nodes. */
   nodes: TreeNode[];
-  /** Selected node id (controlled). */
+  /** Selected node id (controlled). Uncontrolled, nothing is selected at first. */
   selected?: string;
+  /** Called with the node's id on a click, Enter or Space, also when it is already selected and when controlled. Arrow
+   * keys move focus without selecting. */
   onSelect?: (id: string) => void;
+  /** Ids of the branches open at first; read once at mount (expansion is not controllable). Default []. */
   defaultExpanded?: string[];
-  /** Accessible name for the tree. */
+  /** Accessible name of the tree; an `aria-label` attribute is ignored (`aria-labelledby` passes through). */
   label?: string;
 }
 
@@ -31,6 +39,7 @@ export function TreeView(props: TreeViewProps) {
   /** Click, Enter or Space: select the node and open or close it if it has children. */
   const activate = (n: TreeNode) => { select(n.id); if (n.children?.length) toggle(n.id); };
   let root!: HTMLUListElement;
+  // Collapsed branches are not rendered; offsetParent also skips items hidden with CSS.
   const items = () => [...root.querySelectorAll<HTMLElement>('[role="treeitem"]')].filter((el) => el.offsetParent !== null);
   const focusAt = (el?: HTMLElement | null) => el?.focus();
 

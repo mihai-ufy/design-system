@@ -5,12 +5,20 @@ import type { JSX } from "@solidjs/web";
 export type BubbleVariant = "default" | "secondary" | "muted" | "tinted" | "outline" | "ghost" | "destructive";
 
 export interface BubbleProps extends JSX.HTMLAttributes<HTMLDivElement> {
+  /** Surface style of its BubbleContent. "ghost" is unframed and drops the 80% max-width. Default "default". */
   variant?: BubbleVariant;
-  /** Side of the container the bubble sits on. */
+  /**
+   * Side of the container the bubble sits on. It sets align-self, so the parent must be a flex column (BubbleGroup is
+   * one). Default "start".
+   */
   align?: "start" | "end";
 }
 
-/** Chat message bubble surface. Compose with BubbleContent, BubbleReactions, BubbleGroup. */
+/**
+ * Chat message bubble: sizes to its content, up to 80% of the container's width. The surface (fill, border, padding)
+ * is drawn by the BubbleContent inside it; add BubbleReactions and group bubbles with BubbleGroup. Other attributes go
+ * on the root div.
+ */
 export function Bubble(props: BubbleProps) {
   const rest = omit(props, "variant", "align", "class", "children");
   const variant = () => props.variant ?? "default";
@@ -28,10 +36,11 @@ export function Bubble(props: BubbleProps) {
 }
 
 export interface BubbleContentProps extends JSX.HTMLAttributes<HTMLElement> {
-  /** When set, renders an anchor instead of a div. */
+  /** When set (not empty), renders an anchor instead of a div, with a hover tint and a focus ring. */
   href?: string;
 }
 
+/** The bubble's surface and text. Other attributes go on the div (or the anchor, with href). */
 export function BubbleContent(props: BubbleContentProps) {
   const rest = omit(props, "href", "class", "children");
   const cls = () => ["ds-bubble__content", props.class];
@@ -48,10 +57,16 @@ export function BubbleContent(props: BubbleContentProps) {
 }
 
 export interface BubbleReactionsProps extends JSX.HTMLAttributes<HTMLDivElement> {
+  /** Edge of the bubble the pill overlaps; the bubble gets a margin on that side to make room. Default "bottom". */
   side?: "top" | "bottom";
+  /** End of that edge the pill sits at (mirrored in RTL). Default "end". */
   align?: "start" | "end";
 }
 
+/**
+ * A pill of reactions overlapping an edge of the Bubble it is a direct child of. role="group" unless you pass another
+ * role; name it with aria-label. Other attributes go on the div.
+ */
 export function BubbleReactions(props: BubbleReactionsProps) {
   const rest = omit(props, "side", "align", "class", "children");
   const side = () => props.side ?? "bottom";
@@ -69,6 +84,10 @@ export function BubbleReactions(props: BubbleReactionsProps) {
   );
 }
 
+/**
+ * Stacks consecutive bubbles from one sender in a full-width flex column. role="group" unless you pass another role;
+ * name it with aria-label, e.g. the sender. Other attributes go on the div.
+ */
 export function BubbleGroup(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
   return (

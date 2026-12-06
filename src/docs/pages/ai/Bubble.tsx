@@ -7,25 +7,28 @@ import { Icon } from "../../../icons";
 const variants = ["default", "secondary", "muted", "tinted", "outline", "ghost", "destructive"] as const;
 
 const bubbleProps: PropRow[] = [
-  ["variant", "BubbleVariant", '"default"', 'Visual style: "default" | "secondary" | "muted" | "tinted" | "outline" | "ghost" | "destructive". Ghost is unframed and drops the 80% max-width.'],
-  ["align", '"start" | "end"', '"start"', "Side of the container the bubble sits on."],
-  ["class", "string", "-", "Extra class names."],
+  ["variant", "BubbleVariant", '"default"', 'Surface style of its BubbleContent: "default" | "secondary" | "muted" | "tinted" | "outline" | "ghost" | "destructive". Ghost is unframed and drops the 80% max-width.'],
+  ["align", '"start" | "end"', '"start"', "Side of the container the bubble sits on. It sets align-self, so the parent must be a flex column (BubbleGroup is one)."],
+  ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the <div>."],
 ];
 
 const contentProps: PropRow[] = [
   ["href", "string", "-", "Renders an anchor instead of a div, making the bubble a link."],
-  ["class", "string", "-", "Extra class names."],
+  ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the <div> (or the <a>)."],
 ];
 
 const reactionsProps: PropRow[] = [
-  ["side", '"top" | "bottom"', '"bottom"', "Edge of the bubble the reactions overlap."],
-  ["align", '"start" | "end"', '"end"', "Horizontal anchor along the bubble edge."],
+  ["side", '"top" | "bottom"', '"bottom"', "Edge of the bubble the reactions overlap; the bubble gets a margin on that side to make room."],
+  ["align", '"start" | "end"', '"end"', "End of that edge the reactions sit at; mirrored in RTL."],
   ["aria-label", "string", "-", "Accessible name of the reactions group."],
+  ["role", "string", '"group"', "Replaces the group role."],
+  ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the <div>."],
 ];
 
 const groupProps: PropRow[] = [
-  ["aria-label", "string", "-", "Accessible name, e.g. the sender. Renders role=\"group\"."],
-  ["class", "string", "-", "Extra class names."],
+  ["aria-label", "string", "-", "Accessible name, e.g. the sender."],
+  ["role", "string", '"group"', "Replaces the group role."],
+  ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the <div>."],
 ];
 
 export default function BubblePage() {
@@ -46,16 +49,20 @@ export default function BubblePage() {
       </Section>
 
       <Section title="Variants" description="Seven surfaces, from solid to unframed.">
-        <Example align="stretch" layout="column" code={`<Bubble variant="secondary"><BubbleContent>secondary bubble</BubbleContent></Bubble>
+        <Example align="stretch" layout="column" code={`<Bubble variant="default"><BubbleContent>default bubble</BubbleContent></Bubble>
+<Bubble variant="secondary"><BubbleContent>secondary bubble</BubbleContent></Bubble>
+<Bubble variant="muted"><BubbleContent>muted bubble</BubbleContent></Bubble>
+<Bubble variant="tinted"><BubbleContent>tinted bubble</BubbleContent></Bubble>
 <Bubble variant="outline"><BubbleContent>outline bubble</BubbleContent></Bubble>
-…`}>
+<Bubble variant="ghost"><BubbleContent>ghost bubble</BubbleContent></Bubble>
+<Bubble variant="destructive"><BubbleContent>destructive bubble</BubbleContent></Bubble>`}>
           <For each={variants}>{(v) => (
             <Bubble variant={v}><BubbleContent>{v} bubble</BubbleContent></Bubble>
           )}</For>
         </Example>
       </Section>
 
-      <Section title="Alignment" description={<>Use <code>align="end"</code> for the current user.</>}>
+      <Section title="Alignment" description={<>Use <code>align="end"</code> for the current user. It sets <code>align-self</code>, so the bubbles' parent must be a flex column, like <code>BubbleGroup</code> or this example.</>}>
         <Example align="stretch" layout="column" code={`<Bubble variant="secondary"><BubbleContent>How can I help today?</BubbleContent></Bubble>
 <Bubble align="end"><BubbleContent>Summarise this document.</BubbleContent></Bubble>`}>
           <Bubble variant="secondary"><BubbleContent>How can I help today?</BubbleContent></Bubble>
@@ -63,7 +70,7 @@ export default function BubblePage() {
         </Example>
       </Section>
 
-      <Section title="Reactions" description="BubbleReactions overlaps an edge of the bubble.">
+      <Section title="Reactions" description="BubbleReactions, placed directly inside the Bubble, overlaps an edge of it.">
         <Example align="stretch" layout="column" code={`<Bubble variant="secondary">
   <BubbleContent>Shipped the fix.</BubbleContent>
   <BubbleReactions aria-label="Reactions"><Icon name="thumbs-up" size="xs" label="Thumbs up" /><Icon name="heart" size="xs" label="Heart" /></BubbleReactions>
@@ -104,9 +111,9 @@ export default function BubblePage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Text colours use design tokens with sufficient contrast in light and dark themes.</li>
+          <li>Secondary, muted, tinted, outline and ghost text meets WCAG AA (4.5:1) in both themes; the default variant's white on indigo (4.47:1) and, in the light theme, destructive text (4.35:1) fall just short.</li>
           <li>Link bubbles render a real anchor, focusable with a visible focus ring.</li>
-          <li>BubbleGroup and BubbleReactions use <code>role="group"</code>; give them an <code>aria-label</code>.</li>
+          <li>BubbleGroup and BubbleReactions use <code>role="group"</code> unless you pass another <code>role</code>; give them an <code>aria-label</code>.</li>
         </ul>
       </Section>
 

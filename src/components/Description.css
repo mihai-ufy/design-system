@@ -5,6 +5,7 @@
 /* A 24px target (WCAG 2.5.8) around the 16px icon; the negative margins keep the row's height and the icon 6px from the title. */
 .ds-description__hint { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 24px; height: 24px;
   margin-block: -4px; margin-inline: -2px -4px; padding: 0; border: 0; border-radius: var(--ds-radius-full); background: none; color: inherit; font: inherit; cursor: help; }
+/* Darker while its hint shows: Tooltip sets aria-describedby on the button then. */
 .ds-description__hint[aria-describedby] { color: var(--ds-text); }
 @media (hover: hover) { .ds-description__hint:hover { color: var(--ds-text); } }
 /* Inside the target, so the ring stays clear of the title text and of the row above and below. */

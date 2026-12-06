@@ -4,13 +4,15 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Toggle } from "../../../components/Toggle";
 
 const props: PropRow[] = [
-  ["pressed", "boolean", "-", "Pressed state (controlled)."],
+  ["pressed", "boolean", "-", "Pressed state; setting it makes the toggle controlled."],
   ["defaultPressed", "boolean", "false", "Initial state when uncontrolled."],
   ["variant", '"default" | "outline"', '"default"', "Outline adds a border."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "Button height."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Height and padding; sm and lg also set the font size (md inherits it)."],
   ["disabled", "boolean", "false", "Prevents interaction."],
-  ["onChange", "(pressed: boolean) => void", "-", "Called after each press."],
-  ["...rest", "button attributes", "-", "aria-label, onClick and so on."],
+  ["onChange", "(pressed: boolean) => void", "-", "Called with the new state on each press, also when controlled."],
+  ["onClick", "button click handler", "-", "Runs before the state flips; preventDefault() doesn't stop the toggle."],
+  ["class", "string", "-", "Extra class names."],
+  ["...rest", "button attributes", "-", 'Forwarded to the button (aria-label, title and so on); type defaults to "button".'],
 ];
 
 export default function TogglePage() {
@@ -19,7 +21,8 @@ export default function TogglePage() {
     <PageShell title="Toggle" section="Components" description="A button that stays pressed, for formatting or view options that apply immediately; use Switch for a setting.">
       <Example code={`const [bold, setBold] = createSignal(false);
 
-<Toggle pressed={bold()} onChange={setBold} aria-label="Bold"><b>B</b></Toggle>`}>
+<Toggle pressed={bold()} onChange={setBold} aria-label="Bold"><b>B</b></Toggle>
+<span>Bold is <code>{bold() ? "on" : "off"}</code></span>`}>
         <Toggle pressed={bold()} onChange={setBold} aria-label="Bold"><b>B</b></Toggle>
         <span>Bold is <code>{bold() ? "on" : "off"}</code></span>
       </Example>
@@ -30,7 +33,7 @@ export default function TogglePage() {
 <Toggle defaultPressed aria-label="Italic"><i>I</i></Toggle>`} />
       </Section>
 
-      <Section title="Variants and sizes" description="Outline adds a border; sizes match Button heights.">
+      <Section title="Variants and sizes" description="Outline adds a border; size sets the height.">
         <Example code={`<Toggle size="sm" defaultPressed>sm</Toggle>
 <Toggle size="md" defaultPressed>md</Toggle>
 <Toggle size="lg" defaultPressed>lg</Toggle>

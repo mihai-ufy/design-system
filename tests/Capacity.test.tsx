@@ -3,78 +3,53 @@ import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
 import { Capacity } from "../src/components/Capacity";
 
-const m = (c: HTMLElement) => c.querySelector('[role="meter"]')!;
-const on = (c: HTMLElement) => c.querySelectorAll(".ds-capacity__seg--on").length;
-const all = (c: HTMLElement) => c.querySelectorAll(".ds-capacity__seg").length;
+const m = (c: HTMLElement) => c.querySelector<HTMLElement>('[role="meter"]')!;
+/** Segments in order, "1" filled and "0" empty. */
+const segs = (c: HTMLElement) => [...c.querySelectorAll(".ds-capacity__seg")].map((s) => (s.classList.contains("ds-capacity__seg--on") ? "1" : "0")).join("");
+const OWN = ["aria-label", "aria-valuemax", "aria-valuemin", "aria-valuenow", "class", "role"];
+
 describe("Capacity", () => {
-  it("meter aria", () => {
-    const { container } = mount(() => <Capacity value={40} />);
-    expect(m(container).getAttribute("aria-valuenow")).toBe("40");
-    expect(m(container).getAttribute("aria-valuemin")).toBe("0");
-    expect(m(container).getAttribute("aria-valuemax")).toBe("100");
-    expect(m(container).getAttribute("aria-label")).toBe("Capacity");
+  it.each([
+    { props: { value: 30 }, now: "30", on: "1110000000", tone: "ok" },
+    { props: { value: 25 }, now: "25", on: "1110000000", tone: "ok" },
+    { props: { value: 24 }, now: "24", on: "1100000000", tone: "ok" },
+    { props: { value: 0 }, now: "0", on: "0000000000", tone: "ok" },
+    { props: { value: -50 }, now: "0", on: "0000000000", tone: "ok" },
+    { props: { value: 500 }, now: "100", on: "1111111111", tone: "danger" },
+    { props: { value: 69 }, now: "69", on: "1111111000", tone: "ok" },
+    { props: { value: 70 }, now: "70", on: "1111111000", tone: "warning" },
+    { props: { value: 89 }, now: "89", on: "1111111110", tone: "warning" },
+    { props: { value: 90 }, now: "90", on: "1111111110", tone: "danger" },
+    { props: { value: 100 }, now: "100", on: "1111111111", tone: "danger" },
+    { props: { value: 50, segments: 4 }, now: "50", on: "1100", tone: "ok" },
+    { props: { value: 9, max: 10 }, now: "9", max: "10", on: "1111111110", tone: "danger" },
+    { props: { value: 5, max: 10, segments: 3, label: "Disk" }, now: "5", max: "10", label: "Disk", on: "110", tone: "ok" },
+    {
+      props: { value: 1, class: "k", "data-q": "1", "aria-label": "Used", role: "progressbar", children: "kids" },
+      now: "1", on: "0000000000", tone: "ok", cls: " k", extra: ["data-q"],
+    },
+  ])("value $props.value, max $props.max, segments $props.segments: meter aria, leading segments filled (rounded), tone $tone", ({ props, now, max = "100", label = "Capacity", on, tone, cls = "", extra = [] }) => {
+    const { container } = mount(() => <Capacity {...props} />);
+    const e = m(container);
+    expect(e.getAttribute("aria-valuenow")).toBe(now);
+    expect(e.getAttribute("aria-valuemin")).toBe("0");
+    expect(e.getAttribute("aria-valuemax")).toBe(max);
+    expect(e.getAttribute("aria-label")).toBe(label);
+    expect(segs(container)).toBe(on);
+    expect(e.textContent).toBe("");
+    expect(e.className).toBe(`ds-capacity ds-capacity--${tone}${cls}`);
+    expect([...e.attributes].map((a) => a.name).sort()).toEqual([...OWN, ...extra].sort());
+    if (extra.length) expect(e.getAttribute("data-q")).toBe("1");
   });
-  it("custom label/max", () => {
-    const { container } = mount(() => <Capacity value={5} max={10} label="Disk" />);
-    expect(m(container).getAttribute("aria-label")).toBe("Disk");
-    expect(m(container).getAttribute("aria-valuemax")).toBe("10");
-  });
-  it("defaults to 10 segments and fills proportionally", () => {
-    const { container } = mount(() => <Capacity value={30} />);
-    expect(all(container)).toBe(10);
-    expect(on(container)).toBe(3);
-  });
-  it("custom segments", () => {
-    const { container } = mount(() => <Capacity value={50} segments={4} />);
-    expect(all(container)).toBe(4);
-    expect(on(container)).toBe(2);
-  });
-  it("filled segments are the leading ones", () => {
-    const { container } = mount(() => <Capacity value={20} />);
-    const s = [...container.querySelectorAll(".ds-capacity__seg")];
-    expect(s[0].classList.contains("ds-capacity__seg--on")).toBe(true);
-    expect(s[1].classList.contains("ds-capacity__seg--on")).toBe(true);
-    expect(s[2].classList.contains("ds-capacity__seg--on")).toBe(false);
-  });
-  it("zero and clamped values", () => {
-    expect(on(mount(() => <Capacity value={0} />).container)).toBe(0);
-    expect(on(mount(() => <Capacity value={-50} />).container)).toBe(0);
-    expect(on(mount(() => <Capacity value={500} />).container)).toBe(10);
-  });
-  it("tone thresholds: ok <70, warning >=70, danger >=90", () => {
-    const t = (v: number) => m(mount(() => <Capacity value={v} />).container).className;
-    expect(t(69)).toContain("ds-capacity--ok");
-    expect(t(70)).toContain("ds-capacity--warning");
-    expect(t(89)).toContain("ds-capacity--warning");
-    expect(t(90)).toContain("ds-capacity--danger");
-    expect(t(100)).toContain("ds-capacity--danger");
-  });
-  it("tone respects max", () => {
-    expect(m(mount(() => <Capacity value={9} max={10} />).container).className).toContain("danger");
-  });
-  it("reactive", async () => {
+
+  it("follows a changing value", async () => {
     const [v, setV] = createSignal(10);
     const { container } = mount(() => <Capacity value={v()} />);
-    expect(on(container)).toBe(1);
+    expect(segs(container)).toBe("1000000000");
+    expect(m(container).className).toBe("ds-capacity ds-capacity--ok");
     setV(95); await settle();
-    expect(on(container)).toBe(10);
-    expect(m(container).className).toContain("danger");
-  });
-  it("merges class/attrs", () => {
-    const { container } = mount(() => <Capacity value={1} class="k" data-q="1" />);
-    expect(m(container).classList.contains("k")).toBe(true);
-    expect(m(container).getAttribute("data-q")).toBe("1");
-  });
-  it("exact class and omitted props not leaked", () => {
-    const e = m(mount(() => <Capacity value={5} max={10} segments={3} label="l" />).container);
-    expect(e.className.trim()).toBe("ds-capacity ds-capacity--ok");
-    for (const a of ["value", "max", "segments", "label"]) expect(e.hasAttribute(a)).toBe(false);
-  });
-});
-
-describe("Capacity aria bounds", () => {
-  it("clamps aria-valuenow into [0, max]", () => {
-    expect(m(mount(() => <Capacity value={500} />).container).getAttribute("aria-valuenow")).toBe("100");
-    expect(m(mount(() => <Capacity value={-5} />).container).getAttribute("aria-valuenow")).toBe("0");
+    expect(segs(container)).toBe("1111111111");
+    expect(m(container).className).toBe("ds-capacity ds-capacity--danger");
+    expect(m(container).getAttribute("aria-valuenow")).toBe("95");
   });
 });

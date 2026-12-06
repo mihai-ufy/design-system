@@ -10,21 +10,27 @@ const opts = [
 ];
 
 const props: PropRow[] = [
-  ["options", "ChoiceboxOption[]", "required", "Items with value, label, description and disabled."],
-  ["label", "JSX.Element", "-", "Group label and accessible name."],
-  ["value / defaultValue", "string[]", "[]", "Selected values; single mode holds at most one."],
+  ["options", "ChoiceboxOption[]", "required", "The cards: value (submitted and reported), label (the title), optional description and disabled."],
+  ["label", "JSX.Element", "-", "Group label and accessible name (Choicebox takes no aria-label)."],
+  ["value", "string[]", "-", "Selected values (controlled); single mode holds at most one."],
+  ["defaultValue", "string[]", "[]", "Initial selection when uncontrolled."],
   ["multiple", "boolean", "false", "Checkbox behavior instead of radio."],
   ["disabled", "boolean", "false", "Disables every card."],
-  ["name", "string", "generated", "Form field name."],
-  ["class", "string", "-", "Extra class names."],
-  ["onChange", "(value: string[]) => void", "-", "Called when the selection changes."],
+  ["name", "string", "generated", "Form field name; each picked card submits its value under it."],
+  ["class", "string", "-", "Extra class names on the root; no other attributes are forwarded."],
+  ["onChange", "(value: string[]) => void", "-", "Called with the new selection on each pick, also when controlled. In single mode a pick can be changed but not cleared."],
 ];
 
 export default function ChoiceboxPage() {
   const [v, setV] = createSignal<string[]>(["pro"]);
   return (
     <PageShell title="Choicebox" section="Components" description="Options as large selectable cards with a title and description, for choices that need explaining.">
-      <Example align="stretch" code={`const [v, setV] = createSignal(["pro"]);
+      <Example align="stretch" code={`const opts = [
+  { value: "hobby", label: "Hobby", description: "For personal projects." },
+  { value: "pro", label: "Pro", description: "For teams shipping to production." },
+  { value: "ent", label: "Enterprise", description: "Contact sales.", disabled: true },
+];
+const [v, setV] = createSignal(["pro"]);
 
 <Choicebox label="Plan" options={opts} value={v()} onChange={setV} />`}>
         <Choicebox label="Plan" options={opts} value={v()} onChange={setV} />
@@ -66,8 +72,9 @@ const opts = [
       <Section title="Accessibility">
         <ul>
           <li>Each card wraps a native radio or checkbox, so the entire card is the click target.</li>
-          <li>Group uses <code>radiogroup</code> or <code>group</code> labelled by the label.</li>
-          <li>Selection is conveyed by state and border, not color alone; the focus ring surrounds the card.</li>
+          <li>The group is a <code>radiogroup</code> (a <code>group</code> with <code>multiple</code>), named by <code>label</code> when there is one.</li>
+          <li>Arrow keys move the pick between radios; Space toggles a checkbox.</li>
+          <li>Selection is conveyed by the checked state and the mark (a thick ring on a radio, a check on a checkbox), not color alone; the focus ring surrounds the card.</li>
         </ul>
       </Section>
 
