@@ -3,13 +3,17 @@ import { omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 
 export interface GaugeProps extends JSX.HTMLAttributes<HTMLDivElement> {
-  /** Value from 0 to max. */
+  /** Value from 0 to max (aria-valuenow); values outside are clamped. */
   value: number;
+  /** Upper bound (aria-valuemax); the lower bound is always 0. Defaults to 100. */
   max?: number;
+  /** Arc color. Defaults to "primary". */
   tone?: "primary" | "success" | "danger";
+  /** Ring size: 40px, 64px or 96px. Defaults to "md". */
   size?: "sm" | "md" | "lg";
+  /** Accessible name (aria-label); not shown. Defaults to "Gauge". */
   label?: string;
-  /** Show the value in the center. Defaults to true. */
+  /** Show the percentage of max, rounded, in the center (not the value itself). Defaults to true. */
   showValue?: boolean;
 }
 

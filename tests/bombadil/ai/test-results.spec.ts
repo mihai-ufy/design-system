@@ -1,4 +1,4 @@
-import { always, eventually, extract } from "@antithesishq/bombadil";
+import { always, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
 import { explore } from "../shared.ts";
 export * from "../page.ts";
@@ -21,5 +21,5 @@ export const testresults_filter_limits_statuses = always(() => trs.current.every
 }));
 export const testresults_never_empty_on_active_filter = always(() => trs.current.every((r) => !r.empty));
 export const testresults_pass_rate_in_bounds = always(() => trs.current.every((r) => r.now >= 0 && r.now <= 100));
-// Content stays mounted while it animates closed: it follows aria-expanded within a second.
-export const testresults_details_match_expanded = always(eventually(() => trs.current.every((r) => r.expandedOk)).within(1, "seconds"));
+// Failure details aren't animated (unlike the suites): they are in the DOM exactly while their row is expanded.
+export const testresults_details_match_expanded = always(() => trs.current.every((r) => r.expandedOk));

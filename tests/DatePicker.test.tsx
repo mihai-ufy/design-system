@@ -1,164 +1,114 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { DatePicker, fromISODate, toISODate } from "../src/components/DatePicker";
+import { DatePicker, fromISODate, toISODate, type DatePickerProps } from "../src/components/DatePicker";
 import { DirectionProvider } from "../src/components/Direction";
 import { Field } from "../src/components/Field";
 
 const trigger = (c: HTMLElement) => c.querySelector<HTMLButtonElement>(".ds-datepicker__trigger")!;
-const day = (n: number) => document.body.querySelectorAll<HTMLElement>(".ds-calendar__day:not([data-outside])")[n - 1];
+const input = (c: HTMLElement) => c.querySelector<HTMLInputElement>("input.ds-datepicker__native")!;
+/** The trigger, or the native input in native mode. */
+const control = (c: HTMLElement, native: boolean) => (native ? input(c) : trigger(c));
+const text = (c: HTMLElement) => c.querySelector(".ds-datepicker__text")!.textContent;
+const day = (n: number) => document.body.querySelectorAll<HTMLButtonElement>(".ds-calendar__day:not([data-outside])")[n - 1];
 const d = new Date(2024, 4, 15);
 
 describe("DatePicker", () => {
-  it("shows placeholder, default and custom", () => {
-    const a = mount(() => <DatePicker />);
-    expect(trigger(a.container).textContent).toContain("Pick a date");
-    expect(trigger(a.container).hasAttribute("data-placeholder")).toBe(true);
-    const b = mount(() => <DatePicker placeholder="Choose" />);
-    expect(trigger(b.container).textContent).toContain("Choose");
-  });
-  it("formats defaultValue and honours locale/formatOptions", () => {
-    const { container } = mount(() => <DatePicker defaultValue={d} locale="en-US" />);
-    expect(trigger(container).textContent).toContain("May 15, 2024");
-    expect(trigger(container).hasAttribute("data-placeholder")).toBe(false);
-    const b = mount(() => <DatePicker defaultValue={d} locale="en-US" formatOptions={{ year: "numeric", month: "2-digit", day: "2-digit" }} />);
-    expect(trigger(b.container).textContent).toContain("05/15/2024");
-  });
-  it("trigger has ARIA popup state and toggles open", async () => {
-    const { container, user } = mount(() => <DatePicker />);
-    expect(trigger(container).getAttribute("aria-haspopup")).toBe("dialog");
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
-    await user.click(trigger(container));
-    await settle();
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("true");
-    expect(document.body.querySelector(".ds-calendar")).not.toBeNull();
-    expect(document.body.querySelector(".ds-datepicker__content")!.getAttribute("aria-label")).toBe("Choose date");
-  });
-  it("selecting a date updates text, calls onChange and closes", async () => {
-    const onChange = vi.fn();
-    const { container, user } = mount(() => <DatePicker defaultValue={d} locale="en-US" onChange={onChange} />);
-    await user.click(trigger(container));
-    await settle();
-    await user.click(day(20));
-    await settle();
-    expect(onChange).toHaveBeenCalledTimes(1);
-    expect((onChange.mock.calls[0][0] as Date).getDate()).toBe(20);
-    expect(trigger(container).textContent).toContain("May 20, 2024");
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
-  });
-  it("controlled value wins until the parent updates", async () => {
-    const [v, setV] = createSignal<Date | null>(d);
-    const { container, user } = mount(() => <DatePicker value={v()} locale="en-US" onChange={() => {}} />);
-    await user.click(trigger(container));
-    await settle();
-    await user.click(day(20));
-    await settle();
-    expect(trigger(container).textContent).toContain("May 15, 2024");
-    setV(new Date(2024, 4, 1));
-    await settle();
-    expect(trigger(container).textContent).toContain("May 1, 2024");
-    setV(null);
-    await settle();
-    expect(trigger(container).textContent).toContain("Pick a date");
-  });
-  it("disabled prevents opening", async () => {
-    const { container, user } = mount(() => <DatePicker disabled clearable defaultValue={d} />);
-    expect(trigger(container).disabled).toBe(true);
-    await user.click(trigger(container));
-    await settle();
-    expect(document.body.querySelector(".ds-calendar")).toBeNull();
-    expect(container.querySelector(".ds-datepicker__clear")).toBeNull();
-  });
-  it("clearable button clears the value", async () => {
-    const onChange = vi.fn();
-    const { container, user } = mount(() => <DatePicker clearable defaultValue={d} onChange={onChange} />);
-    await user.click(container.querySelector(".ds-datepicker__clear")!);
-    await settle();
-    expect(onChange).toHaveBeenCalledWith(null);
-    expect(trigger(container).textContent).toContain("Pick a date");
-    expect(container.querySelector(".ds-datepicker__clear")).toBeNull();
-  });
-  it("keyboard: Enter opens, Escape closes", async () => {
-    const { container, user } = mount(() => <DatePicker />);
-    trigger(container).focus();
-    await user.keyboard("{Enter}");
-    await settle();
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("true");
-    await user.keyboard("{Escape}");
-    await settle();
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
-  });
-  it("min/max disable days", async () => {
-    const { container, user } = mount(() => <DatePicker defaultValue={d} min={new Date(2024, 4, 10)} />);
-    await user.click(trigger(container));
-    await settle();
-    expect((day(5) as HTMLButtonElement).disabled || day(5).getAttribute("aria-disabled") === "true").toBe(true);
-  });
-  it("merges class, passes attributes, does not leak props", () => {
-    const { container } = mount(() => <DatePicker class="x" aria-label="Birthday" data-a="1" placeholder="p" clearable />);
-    const root = container.querySelector(".ds-datepicker")!;
-    expect(root.classList.contains("x")).toBe(true);
-    expect(trigger(container).getAttribute("aria-label")).toBe("Birthday");
-    expect(trigger(container).getAttribute("data-a")).toBe("1");
-    expect(trigger(container).hasAttribute("placeholder")).toBe(false);
-    expect(trigger(container).hasAttribute("clearable")).toBe(false);
-  });
-  it("RTL: the portalled calendar popover is rtl", async () => {
-    const { container, user } = mount(() => <DirectionProvider direction="rtl"><DatePicker /></DirectionProvider>);
-    await user.click(trigger(container));
-    await settle();
-    expect(document.body.querySelector(".ds-datepicker__content")!.getAttribute("dir")).toBe("rtl");
+  it.each(
+    [
+      { props: {}, shown: "Pick a date", empty: true },
+      { props: { placeholder: "Choose" }, shown: "Choose", empty: true },
+      { props: { placeholder: "Choose", defaultValue: d, locale: "en-US" }, shown: "May 15, 2024", empty: false },
+      { props: { defaultValue: d, locale: "de-DE" }, shown: "15. Mai 2024", empty: false },
+      { props: { defaultValue: d, locale: "en-US", formatOptions: { year: "numeric", month: "2-digit", day: "2-digit" } }, shown: "05/15/2024", empty: false },
+    ].flatMap((c) => [false, true].map((native) => ({ ...c, native }))) as { props: DatePickerProps; shown: string; empty: boolean; native: boolean }[],
+  )("native $native: shows $shown (placeholder until a date is set, then the date in locale and formatOptions)", ({ props, shown, empty, native }) => {
+    const { container } = mount(() => <DatePicker native={native} {...props} />);
+    expect(text(container)).toBe(shown);
+    const face = container.querySelector(native ? ".ds-datepicker__face" : ".ds-datepicker__trigger")!;
+    expect(face.hasAttribute("data-placeholder")).toBe(empty);
   });
 
-  it("labelled trigger keeps the selected date in its accessible name", () => {
-    const a = mount(() => <DatePicker aria-label="Birthday" defaultValue={d} locale="en-US" />);
-    const t = trigger(a.container);
-    const ids = t.getAttribute("aria-labelledby")!.split(" ");
-    expect(ids).toEqual([t.id, a.container.querySelector(".ds-datepicker__text")!.id]);
-    expect(document.getElementById(ids[1])!.textContent).toBe("May 15, 2024");
-    const b = mount(() => <><span id="lbl">Start</span><DatePicker aria-labelledby="lbl" /></>);
-    expect(trigger(b.container).getAttribute("aria-labelledby")).toBe(`lbl ${b.container.querySelector(".ds-datepicker__text")!.id}`);
-    // Unlabelled: the content is already the name, so no aria-labelledby (it would repeat the text).
-    const c = mount(() => <DatePicker />);
-    expect(trigger(c.container).hasAttribute("aria-labelledby")).toBe(false);
-  });
-  it("a <label for> (Field) also gets the date appended", async () => {
-    const { container } = mount(() => <Field label="Due">{(p) => <DatePicker {...p} />}</Field>);
-    await settle();
-    const t = trigger(container);
-    expect(t.id).toBe(container.querySelector("label")!.getAttribute("for"));
-    expect(t.getAttribute("aria-labelledby")).toBe(`${t.id} ${container.querySelector(".ds-datepicker__text")!.id}`);
-  });
-  it("opening focuses the selected day", async () => {
-    const { container, user } = mount(() => <DatePicker defaultValue={d} />);
-    await user.click(trigger(container));
-    await vi.waitFor(() => expect(document.activeElement!.classList.contains("ds-calendar__day")).toBe(true));
-    expect(document.activeElement!.textContent).toBe("15");
-  });
-  it("clearing moves focus back to the trigger", async () => {
-    const { container, user } = mount(() => <DatePicker clearable defaultValue={d} />);
-    await user.click(container.querySelector(".ds-datepicker__clear")!);
-    await settle();
-    expect(document.activeElement).toBe(trigger(container));
-  });
-  it("name submits the date as YYYY-MM-DD", async () => {
-    const { container } = mount(() => <form><DatePicker name="due" defaultValue={d} clearable /></form>);
-    const form = container.querySelector("form")!;
-    expect(new FormData(form).get("due")).toBe("2024-05-15");
-    expect(trigger(container).hasAttribute("name")).toBe(false);
-    (container.querySelector(".ds-datepicker__clear") as HTMLButtonElement).click();
-    await settle();
-    expect(new FormData(form).get("due")).toBe("");
-  });
-  it("ISO date helpers round-trip local dates and reject bad input", () => {
-    expect(toISODate(d)).toBe("2024-05-15");
-    expect(toISODate(null)).toBe("");
-    expect(fromISODate("2024-05-15")!.getTime()).toBe(d.getTime());
-    expect(fromISODate("0099-01-02")!.getFullYear()).toBe(99);
-    expect(fromISODate("2024-02-30")).toBeNull();
-    expect(fromISODate("")).toBeNull();
-    expect(fromISODate("15/05/2024")).toBeNull();
-  });
+  it.each([
+    { open: "click", close: "click", props: { defaultValue: d }, focused: () => "Wednesday, May 15, 2024", dir: "ltr" as const, onClick: vi.fn() },
+    { open: "{Enter}", close: "{Escape}", props: {}, focused: () => new Date().toLocaleDateString("en-US", { dateStyle: "full" }), dir: "ltr" as const, onClick: undefined },
+    { open: " ", close: "{Escape}", props: { min: new Date(2099, 0, 10) }, focused: () => "Saturday, January 10, 2099", dir: "rtl" as const, onClick: undefined },
+  ])(
+    "$open opens a modal 'Choose date' dialog focused on the selected day, else today kept within min ($dir), Tab stays inside; $close closes it and focus goes back to the trigger",
+    async ({ open, close, props, focused, dir, onClick }) => {
+      const { container, user } = mount(() => <DirectionProvider direction={dir}><DatePicker locale="en-US" onClick={onClick} {...props} /></DirectionProvider>);
+      const t = trigger(container);
+      expect(t.getAttribute("aria-haspopup")).toBe("dialog");
+      expect(t.getAttribute("aria-expanded")).toBe("false");
+      expect(t.hasAttribute("aria-controls")).toBe(false);
+      if (open === "click") await user.click(t);
+      else { t.focus(); await user.keyboard(open); }
+      await settle();
+      const content = document.body.querySelector<HTMLElement>(".ds-datepicker__content")!;
+      expect(t.getAttribute("aria-expanded")).toBe("true");
+      expect(t.getAttribute("aria-controls")).toBe(content.id);
+      expect(content.getAttribute("role")).toBe("dialog");
+      expect(content.getAttribute("aria-label")).toBe("Choose date");
+      expect(content.getAttribute("dir")).toBe(dir);
+      expect(content.querySelector(".ds-calendar")).not.toBeNull();
+      await vi.waitFor(() => expect(document.activeElement!.getAttribute("aria-label")).toBe(focused()));
+      // Modal: the page is hidden from screen readers and Tab wraps inside, but the page still scrolls.
+      expect(t.closest('[aria-hidden="true"]')).not.toBeNull();
+      expect(document.documentElement.style.overflow).toBe("");
+      const focusedDay = document.activeElement;
+      await user.tab();
+      expect(document.activeElement!.getAttribute("aria-label")).toBe("Previous month");
+      await user.tab();
+      expect(document.activeElement!.getAttribute("aria-label")).toBe("Next month");
+      await user.tab();
+      expect(document.activeElement).toBe(focusedDay);
+      if (close === "click") await user.click(t);
+      else await user.keyboard(close);
+      await settle();
+      expect(t.getAttribute("aria-expanded")).toBe("false");
+      expect(t.hasAttribute("aria-controls")).toBe(false);
+      expect(t.closest('[aria-hidden="true"]')).toBeNull();
+      expect(document.activeElement).toBe(t);
+      if (onClick) expect(onClick).toHaveBeenCalledTimes(2);
+    },
+  );
+
+  it.each([
+    { controlled: false, shown: "May 20, 2024" },
+    { controlled: true, shown: "May 15, 2024" },
+  ])(
+    "controlled $controlled: picking a day (Monday-first, within min/max) calls onChange and closes, then shows $shown; the closing calendar takes no presses",
+    async ({ controlled, shown }) => {
+      useStyles("src/components/DatePicker.css");
+      const onChange = vi.fn();
+      const [v, setV] = createSignal<Date | null>(d);
+      const { container, user } = mount(() => (
+        <DatePicker value={controlled ? v() : undefined} defaultValue={d} min={new Date(2024, 4, 10)} max={new Date(2024, 4, 20)} weekStart={1} locale="en-US" onChange={onChange} />
+      ));
+      await user.click(trigger(container));
+      await settle();
+      const content = document.body.querySelector<HTMLElement>(".ds-datepicker__content")!;
+      expect(getComputedStyle(content).pointerEvents).not.toBe("none");
+      expect(content.querySelector('[role="columnheader"]')!.getAttribute("aria-label")).toBe("Monday");
+      expect([9, 10, 20, 21].map((n) => day(n).disabled)).toEqual([true, false, false, true]);
+      await user.click(day(20));
+      await settle();
+      expect(onChange.mock.calls.map(([x]) => (x as Date).getTime())).toEqual([new Date(2024, 4, 20).getTime()]);
+      expect(text(container)).toBe(shown);
+      expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
+      expect(content.isConnected).toBe(true);
+      expect(content.hasAttribute("data-closed")).toBe(true);
+      expect(getComputedStyle(content).pointerEvents).toBe("none");
+      if (!controlled) return;
+      setV(new Date(2024, 4, 1));
+      await settle();
+      expect(text(container)).toBe("May 1, 2024");
+      setV(null);
+      await settle();
+      expect(text(container)).toBe("Pick a date");
+    },
+  );
+
   // Like Popover, Modal and Drawer: a calendar fading out has given focus back to the trigger, so a press on it must go
   // to what is under it. A press that landed moved the grid to another month under the focused day button and dropped
   // focus when that button became a disabled day (Bombadil: components/date-picker).
@@ -169,83 +119,140 @@ describe("DatePicker", () => {
     await settle();
     await user.click(document.body.querySelector<HTMLElement>('[aria-label="Monday, December 28, 2026"]')!);
     await settle(); await new Promise((r) => setTimeout(r)); await settle();
-    expect(trigger(container).textContent).toContain("December 28, 2026");
+    expect(text(container)).toBe("December 28, 2026");
     expect(document.activeElement).toBe(trigger(container));
   });
-  it("a calendar animating out takes no presses", async () => {
-    useStyles("src/components/DatePicker.css");
-    const { container, user } = mount(() => <DatePicker defaultValue={d} locale="en-US" />);
-    await user.click(trigger(container));
+
+  it.each([false, true])("native %s: disabled disables the control and hides the clear button; a click opens nothing", async (native) => {
+    const { container, user } = mount(() => <DatePicker native={native} disabled clearable defaultValue={d} />);
+    expect(control(container, native).disabled).toBe(true);
+    expect(container.querySelector(".ds-datepicker__clear")).toBeNull();
+    await user.click(control(container, native));
     await settle();
-    const content = document.body.querySelector<HTMLElement>(".ds-datepicker__content")!;
-    expect(getComputedStyle(content).pointerEvents).not.toBe("none");
-    await user.click(day(20));
+    expect(document.body.querySelector(".ds-calendar")).toBeNull();
+  });
+
+  it.each([
+    { native: false, withOnChange: true },
+    { native: false, withOnChange: false },
+    { native: true, withOnChange: true },
+    { native: true, withOnChange: false },
+  ])(
+    "native $native, onChange $withOnChange: name posts YYYY-MM-DD from one field; Clear date empties it, focuses the field and goes away",
+    async ({ native, withOnChange }) => {
+      const onChange = vi.fn();
+      const { container, user } = mount(() => (
+        <form><DatePicker native={native} name="due" defaultValue={d} clearable locale="en-US" onChange={withOnChange ? onChange : undefined} /></form>
+      ));
+      const form = container.querySelector("form")!;
+      const field = control(container, native);
+      expect([...new FormData(form).entries()]).toEqual([["due", "2024-05-15"]]);
+      expect(container.querySelectorAll('[name="due"]')).toHaveLength(1);
+      expect(container.querySelector('[name="due"]')).toBe(native ? field : container.querySelector('input[type="hidden"]'));
+      const clear = container.querySelector<HTMLButtonElement>(".ds-datepicker__clear")!;
+      expect(clear.getAttribute("aria-label")).toBe("Clear date");
+      expect(clear.type).toBe("button");
+      await user.click(clear);
+      await settle();
+      if (withOnChange) expect(onChange.mock.calls).toEqual([[null]]);
+      expect([...new FormData(form).entries()]).toEqual([["due", ""]]);
+      expect(text(container)).toBe("Pick a date");
+      expect(container.querySelector(".ds-datepicker__clear")).toBeNull();
+      expect(document.activeElement).toBe(field);
+    },
+  );
+
+  it.each([
+    { native: false, root: "ds-datepicker x", attrs: ["aria-describedby", "aria-expanded", "aria-haspopup", "aria-label", "aria-labelledby", "class", "data-a", "data-closed", "id", "style", "type"] },
+    { native: true, root: "ds-datepicker ds-datepicker--native x", attrs: ["aria-describedby", "aria-label", "class", "data-a", "id", "max", "min", "name", "style", "type"] },
+  ])("native $native: class goes on the root; id and other attributes on the control (onClick only on the trigger); none of its own props leak", ({ native, root, attrs }) => {
+    const onClick = vi.fn();
+    const { container } = mount(() => (
+      <DatePicker
+        native={native} class="x" id="due" aria-label="Due" aria-describedby="hint" data-a="1" style={{ margin: "1px" }} onClick={onClick}
+        placeholder="p" clearable defaultValue={d} min={new Date(2024, 0, 1)} max={new Date(2024, 11, 31)} locale="en-US" weekStart={1}
+        formatOptions={{ dateStyle: "short" }} name="due" onChange={() => {}}
+      />
+    ));
+    expect(container.querySelector(".ds-datepicker")!.className).toBe(root);
+    const el = control(container, native);
+    expect([el.id, el.getAttribute("aria-label"), el.getAttribute("aria-describedby"), el.getAttribute("data-a"), el.style.margin]).toEqual(["due", "Due", "hint", "1", "1px"]);
+    expect([...el.attributes].map((a) => a.name).sort()).toEqual(attrs);
+    el.click();
+    expect(onClick).toHaveBeenCalledTimes(native ? 0 : 1);
+  });
+
+  it.each([
+    { by: "aria-label", ui: () => <DatePicker aria-label="Birthday" defaultValue={d} locale="en-US" />, first: (t: HTMLElement) => t.id },
+    { by: "aria-labelledby", ui: () => <><span id="lbl">Start</span><DatePicker aria-labelledby="lbl" defaultValue={d} locale="en-US" /></>, first: () => "lbl" },
+    { by: "a <label for> (Field)", ui: () => <Field label="Due">{(p) => <DatePicker {...p} defaultValue={d} locale="en-US" />}</Field>, first: (t: HTMLElement) => t.id },
+    // Unlabelled: the content is already the name, so no aria-labelledby (it would repeat the text).
+    { by: "nothing", ui: () => <DatePicker defaultValue={d} locale="en-US" />, first: undefined },
+  ])("labelled by $by: the trigger's accessible name keeps the selected date", async ({ ui, first }) => {
+    const { container } = mount(ui);
     await settle();
-    expect(content.isConnected).toBe(true);
-    expect(content.hasAttribute("data-closed")).toBe(true);
-    expect(getComputedStyle(content).pointerEvents).toBe("none");
+    const t = trigger(container);
+    const dateText = container.querySelector(".ds-datepicker__text")!;
+    expect(dateText.textContent).toBe("May 15, 2024");
+    expect(t.id).not.toBe("");
+    expect(dateText.id).not.toBe("");
+    expect(t.getAttribute("aria-labelledby")).toBe(first ? `${first(t)} ${dateText.id}` : null);
+    const label = container.querySelector("label");
+    if (label) expect(label.htmlFor).toBe(t.id);
+  });
+
+  it("ISO date helpers round-trip local dates and reject bad input", () => {
+    expect(toISODate(d)).toBe("2024-05-15");
+    expect(toISODate(null)).toBe("");
+    expect(fromISODate("2024-05-15")!.getTime()).toBe(d.getTime());
+    expect(fromISODate("0099-01-02")!.getFullYear()).toBe(99);
+    expect(toISODate(fromISODate("0099-01-02"))).toBe("0099-01-02");
+    expect(fromISODate("2024-02-30")).toBeNull();
+    expect(fromISODate("")).toBeNull();
+    expect(fromISODate("15/05/2024")).toBeNull();
   });
 });
 
 describe("DatePicker native", () => {
-  const input = (c: HTMLElement) => c.querySelector<HTMLInputElement>("input.ds-datepicker__native")!;
   const change = async (el: HTMLInputElement, v: string) => { el.value = v; el.dispatchEvent(new Event("change", { bubbles: true })); await settle(); };
 
-  it("native renders an <input type=date> over the styled face", () => {
-    const { container } = mount(() => <DatePicker native defaultValue={d} min={new Date(2024, 0, 1)} max={new Date(2024, 11, 31)} locale="en-US" aria-label="Due" name="due" />);
+  it("an <input type=date> under an aria-hidden face: OS picker choices call onChange; out-of-range and unchanged dates are ignored; a controlled value is kept", async () => {
+    const onChange = vi.fn();
+    const { container } = mount(() => <DatePicker native defaultValue={d} min={new Date(2024, 4, 10)} max={new Date(2024, 11, 31)} locale="en-US" onChange={onChange} />);
     const el = input(container);
-    expect(el.type).toBe("date");
-    expect(el.value).toBe("2024-05-15");
-    expect(el.min).toBe("2024-01-01");
-    expect(el.max).toBe("2024-12-31");
-    expect(el.name).toBe("due");
-    expect(el.getAttribute("aria-label")).toBe("Due");
+    expect([el.type, el.value, el.min, el.max]).toEqual(["date", "2024-05-15", "2024-05-10", "2024-12-31"]);
     expect(trigger(container)).toBeNull();
-    expect(container.querySelector('input[type="hidden"]')).toBeNull();
     const face = container.querySelector(".ds-datepicker__face")!;
     expect(face.getAttribute("aria-hidden")).toBe("true");
-    expect(face.textContent).toContain("May 15, 2024");
-    expect(container.querySelector(".ds-datepicker")!.classList.contains("ds-datepicker--native")).toBe(true);
-  });
-  it("native: picking and clearing in the OS picker calls onChange", async () => {
-    const onChange = vi.fn();
-    const { container } = mount(() => <DatePicker native locale="en-US" onChange={onChange} />);
-    expect(container.querySelector(".ds-datepicker__face")!.hasAttribute("data-placeholder")).toBe(true);
-    await change(input(container), "2024-05-20");
-    expect((onChange.mock.calls[0][0] as Date).getTime()).toBe(new Date(2024, 4, 20).getTime());
-    expect(container.querySelector(".ds-datepicker__face")!.textContent).toContain("May 20, 2024");
-    await change(input(container), "");
-    expect(onChange).toHaveBeenLastCalledWith(null);
-    expect(container.querySelector(".ds-datepicker__face")!.textContent).toContain("Pick a date");
-  });
-  it("native: rejects out-of-range dates and respects a controlled value", async () => {
-    const onChange = vi.fn();
-    const a = mount(() => <DatePicker native defaultValue={d} min={new Date(2024, 4, 10)} onChange={onChange} />);
-    await change(input(a.container), "2024-05-01");
+    expect(face.contains(container.querySelector(".ds-datepicker__text"))).toBe(true);
+    for (const v of ["2024-05-09", "2025-01-01", "2024-05-15"]) await change(el, v);
     expect(onChange).not.toHaveBeenCalled();
-    expect(input(a.container).value).toBe("2024-05-15");
-    const b = mount(() => <DatePicker native value={d} onChange={onChange} />);
+    expect(el.value).toBe("2024-05-15");
+    await change(el, "2024-05-10");
+    expect(text(container)).toBe("May 10, 2024");
+    await change(el, "2024-12-31");
+    expect(text(container)).toBe("December 31, 2024");
+    await change(el, "");
+    expect(text(container)).toBe("Pick a date");
+    expect(face.hasAttribute("data-placeholder")).toBe(true);
+    expect(onChange.mock.calls.map(([x]) => x && (x as Date).getTime())).toEqual([new Date(2024, 4, 10).getTime(), new Date(2024, 11, 31).getTime(), null]);
+
+    const onControlled = vi.fn();
+    const b = mount(() => <DatePicker native value={d} onChange={onControlled} />);
     await change(input(b.container), "2024-05-20");
-    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onControlled.mock.calls.map(([x]) => (x as Date).getTime())).toEqual([new Date(2024, 4, 20).getTime()]);
     expect(input(b.container).value).toBe("2024-05-15");
   });
-  it("native: disabled, clear focuses the input", async () => {
-    const a = mount(() => <DatePicker native disabled />);
-    expect(input(a.container).disabled).toBe(true);
-    const { container, user } = mount(() => <DatePicker native clearable defaultValue={d} />);
-    await user.click(container.querySelector(".ds-datepicker__clear")!);
-    await settle();
-    expect(document.activeElement).toBe(input(container));
-    expect(input(container).value).toBe("");
-  });
-  it("native: clicking opens the picker where supported", async () => {
+  it("a click anywhere on the field opens the OS picker where showPicker exists and is allowed", () => {
     const { container } = mount(() => <DatePicker native />);
+    const el = input(container) as HTMLInputElement & { showPicker?: () => void };
+    if (!("showPicker" in el)) expect(() => el.click()).not.toThrow();
     const showPicker = vi.fn();
-    (input(container) as HTMLInputElement & { showPicker: () => void }).showPicker = showPicker;
-    input(container).click();
+    el.showPicker = showPicker;
+    el.click();
     expect(showPicker).toHaveBeenCalledTimes(1);
-    (input(container) as HTMLInputElement & { showPicker: () => void }).showPicker = () => { throw new Error("NotAllowedError"); };
-    expect(() => input(container).click()).not.toThrow();
+    el.showPicker = () => { throw new Error("NotAllowedError"); };
+    expect(() => el.click()).not.toThrow();
   });
   it('"auto" follows the pointer media query; false always uses the popover', async () => {
     const listeners: (() => void)[] = [];

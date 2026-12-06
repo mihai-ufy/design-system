@@ -3,14 +3,19 @@ import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } 
 import { ThemeSwitcher, ThemeToggle } from "../../../components/ThemeSwitcher";
 
 const props: PropRow[] = [
-  ["defaultValue", '"light" | "system" | "dark"', "-", "Initially selected option. Defaults to the current data-theme on <html>, else \"system\"."],
-  ["onChange", "(theme: Theme) => void", "-", "Called with the chosen theme, also when another mounted switcher changes it."],
+  ["defaultValue", '"light" | "system" | "dark"', "-", "Option checked at mount. Defaults to the current data-theme on <html> when it is \"light\" or \"dark\", else \"system\". Mounting doesn't change data-theme: set a stored theme on <html> yourself before first paint."],
+  ["onChange", "(theme: Theme) => void", "-", "Called with the theme on each pick (also of the option already checked) and when another mounted switcher or toggle changes it."],
   ["aria-label", "string", '"Theme"', "Accessible name of the group."],
+  ["class", "string", "-", "Added to the group's classes."],
+  ["...rest", "div attributes", "-", "Forwarded to the radiogroup div (id, style, data-* and so on), except onKeyDown, which is dropped."],
 ];
 
 const toggleProps: PropRow[] = [
-  ["onChange", "(theme: Theme) => void", "-", "Called with \"light\" or \"dark\" after each tap, also when another mounted switcher changes it."],
-  ["aria-label", "string", '"Switch to dark theme"', "Defaults to the theme it switches to."],
+  ["onChange", "(theme: Theme) => void", "-", "Called with \"light\" or \"dark\" after each tap, and with another mounted switcher's pick (which can be \"system\") when it changes the theme."],
+  ["aria-label", "string", '"Switch to dark theme" or "Switch to light theme"', "Accessible name. By default it names the theme a tap switches to and follows the theme on screen; a value you pass replaces it."],
+  ["title", "string", "Same as aria-label", "Tooltip text."],
+  ["class", "string", "-", "Added to the button's classes."],
+  ["...rest", "button attributes", "-", "Forwarded to the <button> (id, data-* and so on). It takes no onClick."],
 ];
 
 export default function ThemeSwitcherPage() {
@@ -33,24 +38,24 @@ export default function ThemeSwitcherPage() {
         </Example>
       </Section>
 
-      <Section title="Browser bar colour" description="Add a theme-color meta tag and both components keep it on the surface colour, so the phone's status and address bar switch with the page.">
+      <Section title="Browser bar colour" description="Add a theme-color meta tag and both components set it to the surface colour on each pick, so the phone's status and address bar switch with the page. They don't touch it at mount: give it the colour of the theme the page loads with.">
         <Code lang="text" code={`<meta name="theme-color" content="#ffffff" />`} />
       </Section>
 
       <Section title="Guidelines">
         <DoDont
-          do={["Offer System so users keep their OS preference.", <>Persist the choice yourself in <code>onChange</code> if needed.</>]}
+          do={["Offer System so users keep their OS preference.", <>Persist the choice yourself in <code>onChange</code> if needed, and set the stored theme on <code>&lt;html&gt;</code> before first paint; <code>defaultValue</code> only checks the option.</>]}
           dont={["Place several in the same view; one in the header or settings is enough (swap the switcher for the toggle on small screens)."]}
         />
       </Section>
 
       <Section title="Accessibility">
         <ul>
-          <li>A <code>radiogroup</code> with roving tabindex; arrow keys move and select.</li>
-          <li>Each option has a text label via <code>aria-label</code>; icons are hidden.</li>
-          <li>"System" follows <code>prefers-color-scheme</code> at selection time.</li>
+          <li>A <code>radiogroup</code> with roving tabindex: only the checked option is in the Tab order; arrow keys move and select, wrapping at the ends, with Left and Right swapped in right-to-left layouts.</li>
+          <li>Each option is named by <code>aria-label</code> (also its <code>title</code> tooltip); icons are hidden.</li>
+          <li>"System" reads <code>prefers-color-scheme</code> when picked; it doesn't follow later OS changes until picked again.</li>
           <li>The toggle's label names the theme it switches to ("Switch to dark theme"); its icon is hidden.</li>
-          <li>Every mounted switcher and toggle stays in sync, so this demo and the header always agree.</li>
+          <li>A pick in one mounted switcher or toggle updates all the others, so picking in this demo also updates the header.</li>
         </ul>
       </Section>
 

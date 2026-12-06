@@ -4,19 +4,21 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { DatePicker } from "../../../components/DatePicker";
 
 const props: PropRow[] = [
-  ["value", "Date | null", "-", "Selected date (controlled). null means no date."],
+  ["value", "Date | null", "-", "Selected date (controlled). null means no date. Picking or clearing only calls onChange; the field keeps this value until you update it."],
   ["defaultValue", "Date | null", "null", "Initial date (uncontrolled)."],
-  ["onChange", "(date: Date | null) => void", "-", "Called when a date is picked or cleared."],
-  ["placeholder", "string", '"Pick a date"', "Trigger text when no date is selected."],
-  ["disabled", "boolean", "false", "Disables the trigger."],
-  ["min / max", "Date", "-", "Earliest / latest selectable date."],
-  ["locale", "string", "-", "BCP 47 locale for formatting and the calendar."],
-  ["weekStart", "0 | 1", "0", "First day of the week (0 Sunday, 1 Monday)."],
+  ["onChange", "(date: Date | null) => void", "-", "Called with the picked date (at local midnight), or null when cleared; also when controlled."],
+  ["placeholder", "string", '"Pick a date"', "Field text when no date is selected."],
+  ["disabled", "boolean", "false", "Disables the trigger (or the native input) and hides the clear button."],
+  ["min / max", "Date", "-", "Earliest / latest selectable day, inclusive (the time is ignored). Days outside are disabled in the calendar and rejected by the native input."],
+  ["locale", "string", "browser's", "BCP 47 locale for the field text and the calendar. The native picker uses the device's language."],
+  ["weekStart", "0 | 1", "0", "First day of the calendar week (0 Sunday, 1 Monday). The native picker ignores it."],
   ["formatOptions", "Intl.DateTimeFormatOptions", '{ dateStyle: "long" }', "How the date is shown in the trigger."],
-  ["clearable", "boolean", "false", "Show a button that clears the date."],
+  ["clearable", "boolean", "false", "Show a \"Clear date\" button while a date is set and the field isn't disabled. Clearing moves focus back to the field."],
   ["native", 'boolean | "auto"', '"auto"', "Use the platform date picker (<input type=\"date\">). \"auto\" does so on touch devices only."],
-  ["name", "string", "-", "Form field name; submits the date as YYYY-MM-DD."],
-  ["class", "string", "-", "Extra class names for the root element."],
+  ["name", "string", "-", "Form field name; submits the date as YYYY-MM-DD (empty when no date)."],
+  ["id", "string", "generated", "id of the trigger (or the native input), for a <label for>."],
+  ["class", "string", "-", "Extra class names for the root span, which holds the field and the clear button."],
+  ["...rest", "button attributes", "-", "Forwarded to the trigger, or to the input in native mode: aria-label, aria-labelledby, aria-describedby, style, data-*, handlers. In native mode an onClick is not called."],
 ];
 
 export default function DatePickerPage() {
@@ -30,19 +32,22 @@ export default function DatePickerPage() {
       <Section title="Usage">
         <Code code={`import { DatePicker } from "@neaguio/design-system";
 
-<DatePicker aria-label="Date" onChange={(date) => …} />`} />
+<DatePicker aria-label="Date" onChange={(date) => console.log(date)} />`} />
       </Section>
 
       <Section title="Controlled" description={<>Pass <code>value</code> and <code>onChange</code>; add <code>clearable</code> to let people reset it.</>}>
         <Example minHeight={380} code={`const [date, setDate] = createSignal<Date | null>(null);
 
-<DatePicker
-  value={date()}
-  onChange={setDate}
-  clearable
-  placeholder="Select a date"
-  aria-label="Appointment date"
-/>`}>
+<>
+  <DatePicker
+    value={date()}
+    onChange={setDate}
+    clearable
+    placeholder="Select a date"
+    aria-label="Appointment date"
+  />
+  <span>{date() ? date()!.toDateString() : "No date selected"}</span>
+</>`}>
           <DatePicker value={date()} onChange={setDate} clearable placeholder="Select a date" aria-label="Appointment date" />
           <span>{date() ? date()!.toDateString() : "No date selected"}</span>
         </Example>
@@ -91,14 +96,14 @@ export default function DatePickerPage() {
       <Section title="Accessibility">
         <ul>
           <li>The trigger is a button with <code>aria-haspopup="dialog"</code> and <code>aria-expanded</code>. When it is labelled (<code>aria-label</code>, <code>aria-labelledby</code> or a <code>{"<label for>"}</code>), the selected date is added to its name, so screen readers say "Appointment date, May 15, 2024" rather than just the label.</li>
-          <li>Enter or Space opens a modal dialog and focuses the selected day (or today). Tab moves between the month buttons and the grid, and Escape closes the dialog and returns focus to the trigger.</li>
+          <li>Enter or Space opens a modal dialog labelled "Choose date" and focuses the selected day (else today, moved into <code>min</code>/<code>max</code>). The rest of the page is hidden from screen readers but still scrolls. Tab cycles through the month buttons and the grid without leaving the dialog; Escape closes it and returns focus to the trigger, and so does picking a day. A press outside also closes it.</li>
           <li>The calendar grid supports arrow keys, Home/End and PageUp/PageDown; days have full-date labels.</li>
           <li>The clear button has <code>aria-label="Clear date"</code>, and clearing moves focus back to the field.</li>
           <li>In native mode the control is a real <code>{'<input type="date">'}</code>, so assistive technology announces it with the platform's date semantics. The styled text over it is <code>aria-hidden</code>.</li>
         </ul>
       </Section>
 
-      <Section title="API reference" description={<>Other attributes (such as <code>id</code> and <code>aria-label</code>) are passed to the trigger, or to the input in native mode.</>}>
+      <Section title="API reference">
         <PropsTable rows={props} />
       </Section>
     </PageShell>
