@@ -6,15 +6,21 @@ import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 
 interface TextareaBaseProps extends Omit<JSX.TextareaHTMLAttributes<HTMLTextAreaElement>, "value" | "onChange" | "aria-label" | "aria-labelledby"> {
+  /** Helper text under the field, linked with aria-describedby; error replaces it. */
   hint?: string;
+  /** Shown in place of the hint; sets aria-invalid="true". */
   error?: string;
+  /** Text (controlled). */
   value?: string;
+  /** Initial text when uncontrolled. Default "". */
   defaultValue?: string;
+  /** Resize handle; ignored with autoResize. Default "vertical". */
   resize?: "none" | "vertical" | "both";
-  /** Grow with content instead of scrolling. */
+  /** Fit the height to the text as the user types instead of scrolling; turns the resize handle off. Default false. */
   autoResize?: boolean;
-  /** Shows a live character counter. */
+  /** Native character limit; also shows a live "length/maxLength" counter (a polite live region) under the field. */
   maxLength?: number;
+  /** Called with the new text on every input event, before onInput; not on blur, not when value changes. */
   onChange?: (value: string) => void;
 }
 
@@ -25,6 +31,11 @@ export type TextareaProps = TextareaBaseProps & (
   | { label?: undefined; "aria-label"?: string; "aria-labelledby": string }
 );
 
+/**
+ * A labelled multi-line text field: a wrapper div (which gets `class`) around the label, the `<textarea>` and, if
+ * any, a footer with the hint or error and the counter. Other attributes (rows, default 3; placeholder, disabled,
+ * name, onInput...) go to the textarea, except aria-invalid and aria-describedby, which come from error and hint.
+ */
 export function Textarea(props: TextareaProps) {
   const rest = omit(props, "label", "hint", "error", "id", "class", "value", "defaultValue", "resize", "autoResize", "onChange", "onInput");
   const generated = createUniqueId();

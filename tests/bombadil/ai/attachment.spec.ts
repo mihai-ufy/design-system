@@ -10,4 +10,5 @@ const chips = extract((s: State) => [...s.document.querySelectorAll(".ds-attachm
   removeType: c.querySelector(".ds-attachment__remove")?.getAttribute("type") ?? null,
 })));
 export const chip_is_labelled = always(() => chips.current.every((c) => c.label.length > 0));
-export const remove_button_names_its_file = always(() => chips.current.every((c) => c.removeLabel === null || (c.removeLabel.length > 0 && c.removeType === "button")));
+// No demo here sets removeLabel, so every remove button says "Remove <name>".
+export const remove_button_names_its_file = always(() => chips.current.every((c) => c.removeLabel === null || (c.removeLabel.includes(c.name) && c.removeType === "button")));

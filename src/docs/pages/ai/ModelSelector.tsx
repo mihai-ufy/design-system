@@ -14,21 +14,25 @@ const models: ModelOption[] = [
 ];
 
 const modelProps: PropRow[] = [
-  ["models", "ModelOption[]", "-", "Models to list: { id, name, provider, description?, context?, efforts?, disabled?, badge? }. Grouped by provider in first-seen order."],
-  ["value", "string", "-", "Selected model id (controlled)."],
-  ["defaultValue", "string", "first model", "Initial model id when uncontrolled."],
-  ["onChange", "(id: string) => void", "-", "Called when a model is chosen."],
+  ["models", "ModelOption[]", "-", "Required. Models to list, grouped by provider in first-seen order."],
+  ["value", "string", "-", 'Selected model id (controlled). An id that matches no model leaves the trigger reading "Select model".'],
+  ["defaultValue", "string", "first model's id", "Initial model id when uncontrolled; the default is taken at mount, even from a disabled model."],
+  ["onChange", "(id: string) => void", "-", "Called with the chosen id, also when it is already selected."],
   ["disabled", "boolean", "false", "Disables the trigger."],
-  ["aria-label", "string", '"Select model"', "Accessible name of the trigger."],
+  ["aria-label", "string", '"Select model"', "Names the trigger, in place of its text, and the menu."],
+  ["model.id / name / provider", "string", "-", "Required. The value; the name on the trigger and item; the group heading, whose first character fills the trigger's round badge."],
+  ["model.description / context / badge", "string", "-", "Second line of the item; a label at its end such as \"200K\"; a Badge after the name."],
+  ["model.disabled", "boolean", "false", "Dimmed, skipped by the arrow keys and can't be chosen."],
+  ["model.efforts", "ReasoningEffort[]", "-", "Not read by ModelSelector: pass it to ReasoningEffortSelector (an empty array disables that menu)."],
 ];
 
 const effortProps: PropRow[] = [
-  ["efforts", "ReasoningEffort[]", "all four", "Efforts offered; the trigger disables when empty."],
-  ["value", "ReasoningEffort", "-", 'Selected effort (controlled): "low" | "medium" | "high" | "max".'],
+  ["efforts", "ReasoningEffort[]", "all four", "Efforts offered, in this order, each with a fixed hint; an empty array disables the trigger."],
+  ["value", "ReasoningEffort", "-", 'Selected effort (controlled): "low" | "medium" | "high" | "max". It stays on the trigger when efforts no longer include it, with no item checked.'],
   ["defaultValue", "ReasoningEffort", '"medium"', "Initial effort when uncontrolled."],
-  ["onChange", "(effort: ReasoningEffort) => void", "-", "Called when an effort is chosen."],
+  ["onChange", "(effort: ReasoningEffort) => void", "-", "Called with the chosen effort, also when it is already selected."],
   ["disabled", "boolean", "false", "Disables the trigger."],
-  ["aria-label", "string", '"Reasoning effort"', "Accessible name of the trigger."],
+  ["aria-label", "string", '"Reasoning effort"', "Names the trigger, in place of its text, and the menu."],
 ];
 
 export default function ModelSelectorPage() {
@@ -42,10 +46,25 @@ export default function ModelSelectorPage() {
   };
   return (
     <PageShell title="Model Selector" section="AI Elements" description="Two menus for choosing a model and its reasoning effort; the effort menu follows what the selected model supports.">
-      <Example minHeight={360} class="msel__row" code={`<ModelSelectorBar>
+      <Example minHeight={360} class="msel__row" code={`const models: ModelOption[] = [
+  { id: "opus", name: "Opus", provider: "Anthropic", description: "Most capable, complex work", context: "1M", efforts: ["low", "medium", "high", "max"], badge: "New" },
+  …
+];
+const [model, setModel] = createSignal("sonnet");
+const [effort, setEffort] = createSignal<ReasoningEffort>("medium");
+const efforts = () => models.find((m) => m.id === model())?.efforts ?? [];
+// A model that doesn't support the current effort switches to its highest one.
+const pick = (id: string) => {
+  setModel(id);
+  const list = models.find((m) => m.id === id)?.efforts ?? [];
+  if (list.length && !list.includes(effort())) setEffort(list[list.length - 1]);
+};
+
+<ModelSelectorBar>
   <ModelSelector models={models} value={model()} onChange={pick} />
   <ReasoningEffortSelector value={effort()} onChange={setEffort} efforts={efforts()} />
-</ModelSelectorBar>`}>
+</ModelSelectorBar>
+<span>Using <code>{model()}</code> at <code>{effort()}</code> effort</span>`}>
         <ModelSelectorBar>
           <ModelSelector models={models} value={model()} onChange={pick} />
           <ReasoningEffortSelector value={effort()} onChange={setEffort} efforts={efforts()} />
@@ -87,16 +106,16 @@ const models = [
 
       <Section title="Accessibility">
         <ul>
-          <li>A menu of radio items: arrow keys move, Enter or Space selects, Escape closes.</li>
-          <li>Typeahead jumps to matching names; focus returns to the trigger on close.</li>
-          <li>The selected item is exposed with <code>aria-checked</code>; disabled models are skipped.</li>
+          <li>Each trigger is a button with <code>aria-haspopup</code> and <code>aria-expanded</code>, named by <code>aria-label</code> in place of its text, so the selected model or effort isn't part of its name; the menu is named by the trigger.</li>
+          <li>Enter, Space or ArrowDown open the menu on the first item, ArrowUp on the last; the arrows move (wrapping), Home and End jump, typing jumps to a matching name, Enter or Space chooses and the menu stays open; Escape closes it and focus returns to the trigger.</li>
+          <li>Items are <code>menuitemradio</code> with <code>aria-checked</code>; disabled models have <code>aria-disabled</code>, are skipped by the arrows and can't be chosen.</li>
         </ul>
       </Section>
 
       <Section title="API reference">
         <SubSection title="ModelSelector"><PropsTable rows={modelProps} /></SubSection>
         <SubSection title="ReasoningEffortSelector"><PropsTable rows={effortProps} /></SubSection>
-        <SubSection title="ModelSelectorBar" description={<>Groups the two menus (<code>role="group"</code>, labelled "Model settings"). Takes only <code>children</code>.</>} />
+        <SubSection title="ModelSelectorBar" description={<>Lays the two menus out in a wrapping row, a <code>role="group"</code> named "Model settings". Takes only <code>children</code>.</>} />
       </Section>
     </PageShell>
   );

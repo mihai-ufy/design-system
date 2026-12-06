@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
-import { Radio } from "../src/components/Radio";
+import { mount, settle, useStyles } from "./helpers";
+import { Radio, type RadioProps } from "../src/components/Radio";
 
 const opts = [
   { value: "a", label: "Alpha", description: "first" },
@@ -9,104 +9,114 @@ const opts = [
   { value: "c", label: "Gamma", disabled: true },
 ];
 const inputs = (c: HTMLElement) => Array.from(c.querySelectorAll<HTMLInputElement>("input"));
+const items = (c: HTMLElement) => c.querySelectorAll<HTMLElement>(".ds-radio__item");
+const checked = (c: HTMLElement) => inputs(c).map((i) => i.checked);
+const [GRAY, INDIGO, RED] = ["rgb(232, 232, 236)", "rgb(99, 102, 241)", "rgb(239, 68, 68)"]; // --ds-border, --ds-primary, --ds-danger
+
+/** What a group shows; an aria-labelledby or aria-describedby resolves to [id, class, text] of the element it names. */
+const look = (c: HTMLElement) => {
+  const g = c.querySelector<HTMLElement>("[role=radiogroup]")!;
+  const ref = (attr: string) => {
+    const id = g.getAttribute(attr), el = id ? document.getElementById(id) : null;
+    return id && [id, el?.className, el?.textContent];
+  };
+  return {
+    attrs: [...g.attributes].map((a) => a.name).sort(),
+    class: g.className,
+    labelledby: ref("aria-labelledby"),
+    describedby: ref("aria-describedby"),
+    texts: c.querySelectorAll(".ds-field__label, .ds-field__hint, .ds-field__error").length,
+    invalid: g.getAttribute("aria-invalid"),
+    required: g.getAttribute("aria-required"),
+    names: [...new Set(inputs(c).map((i) => i.name))],
+    checked: checked(c),
+    disabled: inputs(c).map((i) => i.disabled),
+    inputRequired: inputs(c).map((i) => i.required),
+    invalidItems: c.querySelectorAll(".ds-radio__item--invalid").length,
+    labels: [...c.querySelectorAll(".ds-radio__label")].map((l) => l.textContent),
+    descriptions: [...c.querySelectorAll(".ds-radio__description")].map((d) => d.textContent),
+    circles: [...c.querySelectorAll(".ds-radio__control")].map((s) => s.getAttribute("aria-hidden")),
+    borders: [...c.querySelectorAll(".ds-radio__control")].map((s) => getComputedStyle(s).borderTopColor),
+  };
+};
+const base = {
+  attrs: ["class", "role"],
+  class: "ds-radio ds-radio--md ds-radio--vertical",
+  labelledby: null,
+  describedby: null,
+  texts: 0,
+  invalid: null,
+  required: null,
+  names: [expect.stringMatching(/^ds-radio-/)],
+  checked: [false, false, false],
+  disabled: [false, false, true],
+  inputRequired: [false, false, false],
+  invalidItems: 0,
+  labels: ["Alpha", "Beta", "Gamma"],
+  descriptions: ["first"],
+  circles: ["true", "true", "true"],
+  borders: [GRAY, GRAY, GRAY],
+};
 
 describe("Radio", () => {
-  it("renders radiogroup with options and defaults", () => {
-    const { container } = mount(() => <Radio options={opts} />);
-    const g = container.querySelector("[role=radiogroup]")!;
-    expect(g.className).toContain("ds-radio--md");
-    expect(g.className).toContain("ds-radio--vertical");
-    expect(inputs(container).length).toBe(3);
-    expect(inputs(container).every((i) => !i.checked)).toBe(true);
-    expect(g.hasAttribute("aria-labelledby")).toBe(false);
-    expect(g.hasAttribute("aria-describedby")).toBe(false);
-    expect(g.hasAttribute("aria-invalid")).toBe(false);
-    expect(g.hasAttribute("aria-required")).toBe(false);
-    expect(container.querySelectorAll(".ds-radio__description").length).toBe(1);
-    expect(container.querySelector(".ds-field__hint, .ds-field__error")).toBeNull();
-    expect(g.className.trim()).toBe("ds-radio ds-radio--md ds-radio--vertical");
+  it.each<[Omit<RadioProps, "options">, Partial<typeof base>]>([
+    [{}, {}],
+    [
+      { label: "Pick", name: "grp", orientation: "horizontal", size: "sm", class: "zz", required: true, defaultValue: "b" },
+      {
+        attrs: ["aria-labelledby", "aria-required", "class", "role"], class: "ds-radio ds-radio--sm ds-radio--horizontal zz",
+        labelledby: ["grp-label", "ds-field__label", "Pick"], texts: 1, required: "true", names: ["grp"],
+        checked: [false, true, false], inputRequired: [true, true, true], borders: [GRAY, INDIGO, GRAY],
+      },
+    ],
+    [{ hint: "Hint" }, { attrs: ["aria-describedby", "class", "role"], describedby: [expect.stringMatching(/^ds-radio-.+-desc$/), "ds-field__hint", "Hint"], texts: 1 }],
+    [
+      { hint: "Hint", error: "Bad", name: "e", defaultValue: "b" },
+      {
+        attrs: ["aria-describedby", "aria-invalid", "class", "role"], describedby: ["e-desc", "ds-field__error", "Bad"], texts: 1,
+        invalid: "true", invalidItems: 3, names: ["e"], checked: [false, true, false], borders: [RED, INDIGO, RED],
+      },
+    ],
+    [{ disabled: true, defaultValue: "a" }, { disabled: [true, true, true], checked: [true, false, false], borders: [INDIGO, GRAY, GRAY] }],
+  ])("renders %o", (props, expected) => {
+    useStyles("src/components/Radio.css");
+    const { container } = mount(() => <Radio options={opts} {...props} />);
+    expect(look(container)).toEqual({ ...base, ...expected });
   });
-  it("group is labelled by label", () => {
-    const { container } = mount(() => <Radio options={opts} label="Pick" />);
-    const g = container.querySelector("[role=radiogroup]")!;
-    const l = container.querySelector(".ds-field__label")!;
-    expect(l.textContent).toBe("Pick");
-    expect(g.getAttribute("aria-labelledby")).toBe(l.id);
-  });
-  it("all inputs share name; custom name used", () => {
-    const { container } = mount(() => <Radio options={opts} name="grp" />);
-    expect(inputs(container).every((i) => i.name === "grp")).toBe(true);
-    const m = mount(() => <Radio options={opts} />);
-    const names = new Set(inputs(m.container).map((i) => i.name));
-    expect(names.size).toBe(1);
-    expect([...names][0]).toMatch(/^ds-radio-/);
-  });
-  it("uncontrolled selection fires onChange", async () => {
+
+  it("clicks and arrow keys pick an option, calling onChange once per change; disabled options are skipped", async () => {
     const fn = vi.fn();
     const { container, user } = mount(() => <Radio options={opts} onChange={fn} />);
-    await user.click(container.querySelectorAll(".ds-radio__item")[1]); await settle();
-    expect(fn).toHaveBeenCalledWith("b");
-    expect(inputs(container)[1].checked).toBe(true);
-    await user.click(container.querySelectorAll(".ds-radio__item")[0]); await settle();
-    expect(fn).toHaveBeenLastCalledWith("a");
-    expect(inputs(container)[1].checked).toBe(false);
-  });
-  it("defaultValue preselects", () => {
-    const { container } = mount(() => <Radio options={opts} defaultValue="b" />);
-    expect(inputs(container).map((i) => i.checked)).toEqual([false, true, false]);
-  });
-  it("controlled value", async () => {
-    const [v, setV] = createSignal("a");
-    const { container } = mount(() => <Radio options={opts} value={v()} />);
-    expect(inputs(container)[0].checked).toBe(true);
-    setV("b"); await settle();
-    expect(inputs(container).map((i) => i.checked)).toEqual([false, true, false]);
-  });
-  it("arrow keys move selection and skip disabled", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Radio options={opts} defaultValue="a" onChange={fn} />);
+    await user.click(items(container)[1]); await settle();
+    expect(fn.mock.calls).toEqual([["b"]]);
+    expect(checked(container)).toEqual([false, true, false]);
+    await user.click(items(container)[0]); await settle();
+    await user.click(items(container)[0]); await settle(); // already selected: no change event
+    await user.click(items(container)[2]); await settle(); // disabled
+    expect(fn.mock.calls).toEqual([["b"], ["a"]]);
+    expect(checked(container)).toEqual([true, false, false]);
     inputs(container)[0].focus();
     await user.keyboard("{ArrowDown}"); await settle();
     expect(fn).toHaveBeenLastCalledWith("b");
-    await user.keyboard("{ArrowDown}"); await settle();
-    expect(fn).toHaveBeenLastCalledWith("a");
+    await user.keyboard("{ArrowDown}"); await settle(); // skips disabled Gamma and wraps
+    expect(fn.mock.calls).toEqual([["b"], ["a"], ["b"], ["a"]]);
+    expect(checked(container)).toEqual([true, false, false]);
+    // Without onChange the selection still moves.
+    const m = mount(() => <Radio options={opts} />);
+    await m.user.click(items(m.container)[1]); await settle();
+    expect(checked(m.container)).toEqual([false, true, false]);
   });
-  it("option disabled and group disabled", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <Radio options={opts} onChange={fn} />);
-    expect(inputs(container).map((i) => i.disabled)).toEqual([false, false, true]);
-    await user.click(container.querySelectorAll(".ds-radio__item")[2]);
+
+  it("controlled: checks the option matching value and follows it; clicks go to onChange, value changes don't", async () => {
+    const [v, setV] = createSignal("a");
+    const fn = vi.fn((x: string) => setV(x));
+    const { container, user } = mount(() => <Radio options={opts} value={v()} onChange={fn} />);
+    expect(checked(container)).toEqual([true, false, false]);
+    setV("b"); await settle();
+    expect(checked(container)).toEqual([false, true, false]);
     expect(fn).not.toHaveBeenCalled();
-    const m = mount(() => <Radio options={opts} disabled />);
-    expect(inputs(m.container).every((i) => i.disabled)).toBe(true);
-  });
-  it("error: aria-invalid, describedby, invalid item class, error replaces hint", () => {
-    const { container } = mount(() => <Radio options={opts} hint="Hint" error="Bad" />);
-    const g = container.querySelector("[role=radiogroup]")!;
-    expect(g.getAttribute("aria-invalid")).toBe("true");
-    const d = container.querySelector(".ds-field__error")!;
-    expect(d.textContent).toBe("Bad");
-    expect(container.querySelector(".ds-field__hint")).toBeNull();
-    expect(g.getAttribute("aria-describedby")).toBe(d.id);
-    expect(container.querySelectorAll(".ds-radio__item--invalid").length).toBe(3);
-  });
-  it("hint only", () => {
-    const { container } = mount(() => <Radio options={opts} hint="Hint" />);
-    const g = container.querySelector("[role=radiogroup]")!;
-    const d = container.querySelector(".ds-field__hint")!;
-    expect(d.textContent).toBe("Hint");
-    expect(g.getAttribute("aria-describedby")).toBe(d.id);
-    expect(g.hasAttribute("aria-invalid")).toBe(false);
-    expect(container.querySelector(".ds-radio__item--invalid")).toBeNull();
-  });
-  it("required sets aria-required and input required", () => {
-    const { container } = mount(() => <Radio options={opts} required />);
-    expect(container.querySelector("[role=radiogroup]")!.getAttribute("aria-required")).toBe("true");
-    expect(inputs(container).every((i) => i.required)).toBe(true);
-  });
-  it("orientation, size, class", () => {
-    const { container } = mount(() => <Radio options={opts} orientation="horizontal" size="sm" class="zz" />);
-    const c = container.querySelector("[role=radiogroup]")!.className;
-    for (const k of ["ds-radio--horizontal", "ds-radio--sm", "zz"]) expect(c).toContain(k);
+    await user.click(items(container)[0]); await settle();
+    expect(fn.mock.calls).toEqual([["a"]]);
+    expect(checked(container)).toEqual([true, false, false]);
   });
 });

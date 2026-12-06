@@ -9,36 +9,56 @@ import { createMenu, menuButtonProps, MenuContent, MenuGroup, MenuItem } from ".
 import "./ModelSelector.css";
 
 export interface ModelOption {
+  /** Value passed to onChange and matched against value / defaultValue. */
   id: string;
+  /** Shown on the trigger and the item. */
   name: string;
+  /** Group heading in the menu (groups in first-seen order); its first character fills the trigger's round badge. */
   provider: string;
+  /** Second line of the item. */
   description?: string;
-  /** Context window label, e.g. "200K". */
+  /** Context window label at the item's end, e.g. "200K". */
   context?: string;
-  /** Efforts this model supports; omit for "no reasoning control". */
+  /**
+   * Efforts this model supports. ModelSelector doesn't read it: pass it to ReasoningEffortSelector's `efforts` (`[]`
+   * for a model without reasoning control, which disables that menu).
+   */
   efforts?: ReasoningEffort[];
+  /** Shown dimmed, skipped by the arrow keys and can't be chosen. Default false. */
   disabled?: boolean;
+  /** Text of a Badge after the name, e.g. "New". */
   badge?: string;
 }
 
 export type ReasoningEffort = "low" | "medium" | "high" | "max";
 
 export interface ModelSelectorProps {
+  /** Models to list, grouped by provider. */
   models: ModelOption[];
+  /** Selected model id (controlled). An id that matches no model leaves the trigger reading "Select model". */
   value?: string;
+  /** Initial model id when uncontrolled. Default: the first model's id at mount (even a disabled one). */
   defaultValue?: string;
+  /** Called with the chosen id, also when it is already selected. */
   onChange?: (id: string) => void;
+  /** Disables the trigger. Default false. */
   disabled?: boolean;
+  /** Names the trigger, in place of its text, and the menu. Default "Select model". */
   "aria-label"?: string;
 }
 
 export interface ReasoningEffortSelectorProps {
+  /** Selected effort (controlled). It stays on the trigger even when `efforts` doesn't include it (no item is checked). */
   value?: ReasoningEffort;
+  /** Initial effort when uncontrolled. Default "medium". */
   defaultValue?: ReasoningEffort;
+  /** Called with the chosen effort, also when it is already selected. */
   onChange?: (effort: ReasoningEffort) => void;
-  /** Limits the options shown, e.g. `model.efforts`. */
+  /** The efforts offered, in this order, e.g. `model.efforts`; an empty array disables the trigger. Default all four. */
   efforts?: ReasoningEffort[];
+  /** Disables the trigger. Default false. */
   disabled?: boolean;
+  /** Names the trigger, in place of its text, and the menu. Default "Reasoning effort". */
   "aria-label"?: string;
 }
 
@@ -58,7 +78,10 @@ function groupByProvider(models: ModelOption[]) {
   return [...map.entries()];
 }
 
-/** Menu for choosing a model, grouped by provider, with radio items (./menuBase); bottom-start follows the text direction. */
+/**
+ * Menu button for choosing a model (./menuBase): the trigger shows the selected model, the menu lists `menuitemradio`
+ * items grouped by provider and opens below it (bottom-start, mirrored in RTL). Choosing one keeps the menu open.
+ */
 export function ModelSelector(props: ModelSelectorProps) {
   const [value, set] = useControllable<string | undefined>(() => props.value, props.defaultValue ?? props.models[0]?.id, (id) => props.onChange?.(id!));
   const current = () => props.models.find((m) => m.id === value());
@@ -94,7 +117,10 @@ export function ModelSelector(props: ModelSelectorProps) {
   );
 }
 
-/** Menu for choosing reasoning effort. */
+/**
+ * Menu button for choosing reasoning effort: "Effort" and the value on the trigger, a `menuitemradio` per effort with a
+ * fixed hint in the menu. Choosing one keeps the menu open.
+ */
 export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
   const options = () => props.efforts ?? ALL_EFFORTS;
   const [value, setValue] = useControllable<ReasoningEffort>(() => props.value, props.defaultValue ?? "medium", (v) => props.onChange?.(v));
@@ -127,7 +153,7 @@ export function ReasoningEffortSelector(props: ReasoningEffortSelectorProps) {
   );
 }
 
-/** Lays the two menus side by side. */
+/** Lays the two menus side by side in a wrapping row: a div with role="group" named "Model settings". */
 export function ModelSelectorBar(props: { children: JSX.Element }) {
   return <div class="ds-model-selector__bar" role="group" aria-label="Model settings">{props.children}</div>;
 }

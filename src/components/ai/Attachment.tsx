@@ -5,25 +5,32 @@ import { file as fileGlyph, x } from "../../icons/glyphs";
 import "./Attachment.css";
 
 export interface AttachmentProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onClick"> {
-  /** File name shown in the chip. */
+  /** File name, on one line with an ellipsis; also the root's aria-label (unless one is passed) and in the remove label. */
   name: string;
-  /** Media type, e.g. "image/png". Used to choose the preview/icon. */
+  /** Media type, e.g. "image/png": an image/* type with a url shows a thumbnail; anything else shows a file icon. */
   mediaType?: string;
-  /** Image URL; rendered as a thumbnail when the media type is an image. */
+  /** Image URL for the thumbnail; used only when mediaType is image/*. Not a link. */
   url?: string;
-  /** Secondary text such as a file size. */
+  /** Secondary text under the name, such as a file size. */
   description?: string;
-  /** "chip" is compact inline; "card" is a larger tile. */
+  /**
+   * "chip" is a compact inline row; "card" is a 120px tile with a larger preview and the remove button in its corner.
+   * Default "chip".
+   */
   variant?: "chip" | "card";
-  /** Shows a remove button when provided. */
+  /** Shows a remove button, which calls it (with no arguments) when pressed. */
   onRemove?: () => void;
-  /** Accessible label for the remove button. Defaults to "Remove <name>". */
+  /** Accessible label for the remove button. Default "Remove <name>". */
   removeLabel?: string;
 }
 
 const isImage = (t?: string) => !!t && t.startsWith("image/");
 
-/** File or image attachment with an optional remove action. */
+/**
+ * A file or image attached to a message: a thumbnail or file icon (decorative), the name and description, then children
+ * and an optional remove button. Renders a `<div role="group">` labelled by the name; role, aria-label and other
+ * attributes (id, data-*, event handlers; onClick is left out of the type) are forwarded.
+ */
 export function Attachment(props: AttachmentProps) {
   const rest = omit(props, "name", "mediaType", "url", "description", "variant", "onRemove", "removeLabel", "class", "children");
   const variant = () => props.variant ?? "chip";

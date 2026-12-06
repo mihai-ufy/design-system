@@ -4,23 +4,23 @@ import { Popover } from "../../../components/Popover";
 import { TextField } from "../../../components/TextField";
 
 const props: PropRow[] = [
-  ["trigger", "JSX.Element", "-", "Required. Content of the trigger button."],
-  ["title", "JSX.Element", "-", "Heading; names the popover."],
-  ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "left" | "right" | "start" | "end"', '"bottom-start"', "Preferred side; flips when out of space. start and end follow the text direction."],
+  ["trigger", "JSX.Element", "-", "Required. Content of the trigger button: text or an icon, not a Button or another control (it would end up inside a button)."],
+  ["title", "JSX.Element", "-", "Heading (an h2) and the popover's accessible name. Without it the dialog has no name."],
+  ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "left" | "right" | "start" | "end"', '"bottom-start"', "Preferred side and alignment; flips to the other side, then shifts, to stay in view. start and end follow the text direction."],
   ["arrow", "boolean", "false", "Show an arrow toward the trigger."],
-  ["class", "string", "-", "Class for the popover panel."],
-  ["open", "boolean", "-", "Controlled open state."],
-  ["defaultOpen", "boolean", "false", "Initial open state."],
-  ["onOpenChange", "(open: boolean) => void", "-", "Open state callback."],
-  ["triggerClass", "string", "-", "Class for the trigger button; replaces the default trigger styling."],
-  ["children", "JSX.Element", "-", "Panel content."],
+  ["class", "string", "-", "Extra class for the popover panel."],
+  ["open", "boolean", "-", "Controlled open state; the popover then only follows it."],
+  ["defaultOpen", "boolean", "false", "Initial open state when uncontrolled."],
+  ["onOpenChange", "(open: boolean) => void", "-", "Called with the new state when the trigger, the close button, Escape, a press outside or focus moving out opens or closes it."],
+  ["triggerClass", "string", '"ds-popover__trigger"', "Class for the trigger button; replaces the default trigger styling."],
+  ["children", "JSX.Element", "-", "Panel content, above the close button."],
 ];
 
 export default function PopoverPage() {
   return (
     <PageShell title="Popover" section="Components" description="Shows rich, interactive content in a floating panel anchored to a trigger; it opens on click and stays until dismissed.">
       <Example minHeight={280} code={`<Popover trigger="Share" title="Share link">
-  <p>Anyone with the link can view this page.</p>
+  <p style={{ margin: "0 0 var(--ds-space-3)" }}>Anyone with the link can view this page.</p>
   <TextField aria-label="Link" value="https://example.com/d/42" readonly />
 </Popover>`}>
         <Popover trigger="Share" title="Share link">
@@ -37,9 +37,9 @@ export default function PopoverPage() {
 
       <Section title="Arrow and placement" description={<>Add an <code>arrow</code> and choose the preferred side with <code>placement</code>.</>}>
         <Example minHeight={280} code={`<Popover trigger="Top" arrow placement="top">A short explanation.</Popover>
-<Popover trigger="Right" arrow placement="right">…</Popover>
-<Popover trigger="Bottom" arrow placement="bottom">…</Popover>
-<Popover trigger="Left" arrow placement="left">…</Popover>`}>
+<Popover trigger="Right" arrow placement="right">A short explanation.</Popover>
+<Popover trigger="Bottom" arrow placement="bottom">A short explanation.</Popover>
+<Popover trigger="Left" arrow placement="left">A short explanation.</Popover>`}>
           <Popover trigger="Top" arrow placement="top">A short explanation.</Popover>
           <Popover trigger="Right" arrow placement="right">A short explanation.</Popover>
           <Popover trigger="Bottom" arrow placement="bottom">A short explanation.</Popover>
@@ -56,9 +56,10 @@ export default function PopoverPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Trigger exposes <code>aria-expanded</code> and <code>aria-controls</code>.</li>
-          <li>Escape and outside click close it; focus moves into the panel and returns to the trigger.</li>
-          <li>The panel has a close button with an accessible name.</li>
+          <li>The trigger is a button with <code>aria-haspopup="dialog"</code> and <code>aria-expanded</code>, and <code>aria-controls</code> while open; Enter and Space open it.</li>
+          <li>The panel is a non-modal <code>role="dialog"</code>, named by its <code>title</code> (give every popover one). Focus moves to its first control, else to the close button, which comes last and is named "Close".</li>
+          <li>Escape, a press outside, the close button or focus moving out of the panel close it; focus goes back to the trigger unless it has moved on.</li>
+          <li>Tab is not kept inside, and the rest of the page stays readable and scrollable. Inside a Modal or Drawer the panel is portaled into that dialog, so it counts as inside it, and Escape closes only the popover.</li>
         </ul>
       </Section>
 
