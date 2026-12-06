@@ -13,20 +13,20 @@ const chatProps: PropRow[] = [
   ["threshold", "number", "32", "Pixels from the bottom still treated as 'at bottom'."],
   ["footer", "JSX.Element", "-", "Pinned area below the thread, usually a ChatInput."],
   ["children", "JSX.Element", "-", "The thread: ChatMessage elements."],
-  ["class", "string", "-", "Extra class names."],
+  ["class", "string", "-", "Extra class names on the root <section>. Chat takes no other HTML attributes."],
 ];
 
 const messageProps: PropRow[] = [
-  ["role", '"user" | "assistant" | "system"', "-", "Controls alignment and styling. System messages render as a centred note."],
-  ["name", "string", '"You" / "Assistant"', "Name used for the avatar and label."],
-  ["streaming", "boolean", "false", "Shows a caret and sets aria-busy; with no children shows typing dots."],
+  ["role", '"user" | "assistant" | "system"', "-", "Required. Controls alignment and styling. System messages render as a centred note, without avatar, label, meta or streaming state."],
+  ["name", "string", '"You" / "Assistant"', 'Name used for the avatar and the label ("<name> message"). "You" for user messages, else "Assistant".'],
+  ["streaming", "boolean", "false", "Shows a blinking caret after the content and sets aria-busy."],
   ["meta", "JSX.Element", "-", "Small line under the bubble, e.g. a timestamp."],
-  ["children", "JSX.Element", "-", "Message content."],
+  ["children", "JSX.Element", "-", 'Message content. Without any, the bubble shows typing dots named "Assistant is typing", streaming or not.'],
 ];
 
 const inputProps: PropRow[] = [
-  ["onSend", "(text: string) => void", "-", "Called on Enter or Send with the trimmed text."],
-  ["busy", "boolean", "false", "Swaps Send for a Stop button."],
+  ["onSend", "(text: string) => void", "-", "Required. Called on Enter or Send with the trimmed text, then the field clears. Blank text is never sent."],
+  ["busy", "boolean", "false", "Swaps Send for a Stop button; Enter does not send meanwhile."],
   ["onStop", "() => void", "-", "Called by the Stop button."],
   ["placeholder", "string", '"Send a message..."', "Placeholder of the field."],
   ["label", "string", '"Message"', "Accessible name of the field."],
@@ -96,14 +96,14 @@ export default function ChatPage() {
 </Chat>`} />
       </Section>
 
-      <Section title="Messages" description={<>Use <code>meta</code> for timestamps; a streaming message with no text yet shows typing dots.</>}>
-        <Example align="stretch" padding="sm" code={`<Chat height="16rem">
+      <Section title="Messages" description={<>Use <code>meta</code> for timestamps; a message with no content yet (here a streaming one) shows typing dots.</>}>
+        <Example align="stretch" padding="sm" code={`<Chat height="16rem" label="Deploy conversation">
   <ChatMessage role="system">Yesterday</ChatMessage>
   <ChatMessage role="user" meta="10:42">Is the deploy done?</ChatMessage>
   <ChatMessage role="assistant" name="Ops bot" meta="10:43">Yes, all checks passed.</ChatMessage>
   <ChatMessage role="assistant" name="Ops bot" streaming />
 </Chat>`}>
-          <Chat height="16rem" label="Messages example">
+          <Chat height="16rem" label="Deploy conversation">
             <ChatMessage role="system">Yesterday</ChatMessage>
             <ChatMessage role="user" meta="10:42">Is the deploy done?</ChatMessage>
             <ChatMessage role="assistant" name="Ops bot" meta="10:43">Yes, all checks passed.</ChatMessage>

@@ -6,17 +6,18 @@ import { circleHelp } from "../icons/glyphs";
 import { Tooltip } from "./Tooltip";
 
 export interface DescriptionProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "title"> {
-  /** Label of the field. */
+  /** Label above the content; it also ends the hint button's name ("More information <title>"). */
   title: JSX.Element;
   /**
-   * Extra help behind a "?" button beside the title, in a toggletip: hover or focus shows it, and a click or tap keeps
-   * it open, so touch screens can read it too.
+   * Extra help behind a "?" (circle-help icon) button beside the title, in a toggletip: hover or focus shows it, and a
+   * click, tap, Enter or Space keeps it open, so touch screens can read it too; a second one hides it.
    */
   hint?: JSX.Element;
-  /** The description content. */
+  /** The value or text described, below the title. */
   children?: JSX.Element;
 }
 
+/** A title over its content, with an optional hint beside the title. `class` and other div attributes go to the root div. */
 export function Description(props: DescriptionProps) {
   const rest = omit(props, "title", "hint", "children", "class");
   const id = `ds-description-${createUniqueId()}`;

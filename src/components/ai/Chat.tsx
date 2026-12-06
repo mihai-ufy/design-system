@@ -7,21 +7,23 @@ import { onWidthChange } from "../onWidthChange";
 import "./Chat.css";
 
 export interface ChatProps {
-  /** Accessible name for the conversation log. */
+  /** Accessible name for the conversation log. Default "Conversation". */
   label?: string;
-  /** Pixel distance from the bottom within which the thread is considered "at bottom". */
+  /** Pixel distance from the bottom within which the thread is considered "at bottom". Default 32. */
   threshold?: number;
-  /** Height of the scroll viewport (CSS value). */
+  /** Height of the scroll viewport (CSS value). Default "28rem". */
   height?: string;
+  /** Extra class on the root section. Chat takes no other HTML attributes. */
   class?: string;
+  /** The thread, usually ChatMessage elements. */
   children?: JSX.Element;
   /** Pinned below the thread, e.g. a ChatInput. */
   footer?: JSX.Element;
 }
 
 /**
- * Conversation thread. Sticks to the bottom while content grows (streaming),
- * but stops following as soon as the user scrolls up, offering a "Jump to latest" button.
+ * Conversation thread. Opens scrolled to the bottom and sticks there while content grows (streaming), but stops
+ * following once the user scrolls more than `threshold` pixels up, showing a "Jump to latest" button until they are back.
  */
 export function Chat(props: ChatProps) {
   let viewport!: HTMLDivElement;
@@ -76,16 +78,19 @@ export function Chat(props: ChatProps) {
 }
 
 export interface ChatMessageProps {
+  /** "user" sits at the end in an inverted bubble; "system" is a centred note without avatar, label, meta or streaming state. */
   role: "user" | "assistant" | "system";
-  /** Display name used for the avatar. */
+  /** Display name used for the avatar and the label ("<name> message"). Default "You" for user, else "Assistant". */
   name?: string;
-  /** Shows typing dots (assistant is preparing a reply) when there is no content yet. */
+  /** Sets aria-busy and shows a blinking caret after the content. */
   streaming?: boolean;
   /** Footer slot, e.g. timestamp or actions. */
   meta?: JSX.Element;
+  /** Message content. Without any, the bubble shows typing dots named "Assistant is typing", streaming or not. */
   children?: JSX.Element;
 }
 
+/** One message: an article with an avatar, a bubble and an optional meta line, or a plain note for role="system". */
 export function ChatMessage(props: ChatMessageProps) {
   const name = () => props.name ?? (props.role === "user" ? "You" : "Assistant");
   return (
@@ -110,15 +115,22 @@ export function ChatMessage(props: ChatMessageProps) {
 }
 
 export interface ChatInputProps {
+  /** Called with the trimmed text on Enter or Send, then the field clears. Blank text is never sent. */
   onSend: (text: string) => void;
-  /** While true the send button becomes a Stop button calling onStop. */
+  /** While true the send button becomes a Stop button calling onStop, and Enter does not send. Default false. */
   busy?: boolean;
+  /** Called by the Stop button. */
   onStop?: () => void;
+  /** Default "Send a message...". */
   placeholder?: string;
+  /** Accessible name of the field. Default "Message". */
   label?: string;
 }
 
-/** Message composer. Enter sends, Shift+Enter inserts a newline. */
+/**
+ * Message composer. Enter sends (not while an IME is composing), Shift+Enter inserts a newline. The field grows with
+ * its text up to 160px, then scrolls.
+ */
 export function ChatInput(props: ChatInputProps) {
   let ta!: HTMLTextAreaElement;
   const [text, setText] = createSignal("");

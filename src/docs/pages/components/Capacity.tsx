@@ -3,10 +3,12 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Capacity } from "../../../components/Capacity";
 
 const props: PropRow[] = [
-  ["value", "number", "required", "Used amount."],
+  ["value", "number", "required", "Used amount, clamped to 0…max."],
   ["max", "number", "100", "Total capacity."],
-  ["segments", "number", "10", "Number of segments."],
-  ["label", "string", '"Capacity"', "Accessible name."],
+  ["segments", "number", "10", "Number of segments; value / max of them are filled, rounded to the nearest."],
+  ["label", "string", '"Capacity"', "Accessible name; an aria-label attribute can't override it."],
+  ["class", "string", "-", "Extra class names on the root."],
+  ["...rest", "div attributes", "-", "id, style, data-* and so on go to the root; role is always meter and children are ignored."],
 ];
 
 export default function CapacityPage() {
@@ -22,7 +24,7 @@ export default function CapacityPage() {
 <Capacity value={75} label="Storage used" />`} />
       </Section>
 
-      <Section title="Levels" description="The color shifts at 70% and 90%.">
+      <Section title="Levels" description="The color turns to warning at 70% of max and to danger at 90%.">
         <Example code={`<Capacity value={30} />
 <Capacity value={75} />
 <Capacity value={95} />`}>
@@ -45,7 +47,7 @@ export default function CapacityPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Renders <code>role="meter"</code> with value attributes.</li>
+          <li>Renders <code>role="meter"</code> named by <code>label</code>, with <code>aria-valuemin</code> 0, <code>aria-valuemax</code> max and <code>aria-valuenow</code> the value clamped to 0…max.</li>
           <li>Color changes are supplemental; the value is exposed to assistive tech.</li>
         </ul>
       </Section>

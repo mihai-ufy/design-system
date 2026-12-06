@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeAll } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
 import { TreeView } from "../src/components/TreeView";
@@ -9,181 +9,166 @@ const nodes = [
 ];
 const item = (c: HTMLElement, text: string) =>
   [...c.querySelectorAll<HTMLElement>('[role="treeitem"]')].find((e) => e.querySelector(".ds-tree__row")!.textContent!.includes(text))!;
+const row = (c: HTMLElement, text: string) => item(c, text).querySelector<HTMLElement>(".ds-tree__row")!;
+const keydown = (el: HTMLElement, key: string) => {
+  const ev = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+  el.dispatchEvent(ev);
+  return ev;
+};
 
 // jsdom has no layout: offsetParent is always null; make visible items focusable by navigation.
-import { beforeAll } from "vitest";
 beforeAll(() => {
   Object.defineProperty(HTMLElement.prototype, "offsetParent", { configurable: true, get() { return this.parentNode; } });
 });
 
 describe("TreeView", () => {
-  it("renders tree role, label and items", () => {
-    const { container } = mount(() => <TreeView nodes={nodes} label="Files" class="x" data-k="1" />);
-    const tree = container.querySelector('[role="tree"]')!;
-    expect(tree.getAttribute("aria-label")).toBe("Files");
-    expect(tree.className).toContain("ds-tree");
-    expect(tree.className).toContain("x");
-    expect(tree.getAttribute("data-k")).toBe("1");
-    expect(container.querySelectorAll('[role="treeitem"]').length).toBe(2);
+  it("renders a labelled tree with one tab stop; open branches show a group; forwards attributes, not its own props", () => {
+    const { container } = mount(() => (
+      <TreeView nodes={nodes} selected="b" onSelect={() => {}} defaultExpanded={["a"]} label="L" class="k" data-k="1" aria-label="ignored" />
+    ));
+    const r = container.querySelector<HTMLElement>(".ds-tree")!;
+    expect(r.tagName).toBe("UL");
+    expect([...r.attributes].map((a) => a.name).sort()).toEqual(["aria-label", "class", "data-k", "role"]);
+    expect(r.getAttribute("role")).toBe("tree");
+    expect(r.getAttribute("aria-label")).toBe("L");
+    expect(r.getAttribute("data-k")).toBe("1");
+    expect(r.className).toBe("ds-tree k");
+    expect(container.querySelector('[role="group"]')!.className).toBe("ds-tree__group");
+    const all = [...container.querySelectorAll('[role="treeitem"]')];
+    expect(all.length).toBe(4);
+    expect(all.map((e) => e.getAttribute("tabindex"))).toEqual(["0", "-1", "-1", "-1"]);
+    expect(item(container, "Alpha").getAttribute("aria-expanded")).toBe("true");
+    expect(item(container, "Beta").getAttribute("aria-selected")).toBe("true");
+    const chev = (t: string) => item(container, t).querySelector(".ds-tree__chevron")!;
+    expect(chev("Alpha").getAttribute("data-open")).toBe("");
+    expect(chev("Alpha").hasAttribute("data-leaf")).toBe(false);
+    expect(chev("Beta").getAttribute("data-leaf")).toBe("");
+    expect(chev("Beta").hasAttribute("data-open")).toBe(false);
+    expect(chev("Beta").getAttribute("aria-hidden")).toBe("true");
+    // An SVG, not a bidi-mirrored glyph (CSS flips it in RTL).
+    expect(chev("Alpha").querySelector("svg")).not.toBeNull();
+    expect(chev("Alpha").textContent).toBe("");
+
+    // An aria-label attribute is dropped even without label; aria-labelledby passes through.
+    const bare = mount(() => <TreeView nodes={nodes} aria-label="ignored" aria-labelledby="h" />).container;
+    const br = bare.querySelector(".ds-tree")!;
+    expect([...br.attributes].map((a) => a.name).sort()).toEqual(["aria-labelledby", "class", "role"]);
+    expect(br.className.trim()).toBe("ds-tree");
+    expect([...bare.querySelectorAll('[role="treeitem"]')].map((e) => e.getAttribute("tabindex"))).toEqual(["0", "-1"]);
+    expect(bare.querySelector('[role="group"]')).toBeNull();
+    expect(mount(() => <TreeView nodes={[]} />).container.querySelectorAll('[role="treeitem"]').length).toBe(0);
   });
-  it("aria-expanded only on parents; children hidden until expanded", async () => {
+  it("a click selects the item and opens or closes its branch; onSelect gets the id each time, also on a re-pick", async () => {
     const { container, user } = mount(() => <TreeView nodes={nodes} />);
     expect(item(container, "Alpha").getAttribute("aria-expanded")).toBe("false");
     expect(item(container, "Beta").hasAttribute("aria-expanded")).toBe(false);
     expect(container.querySelector('[role="group"]')).toBeNull();
-    await user.click(item(container, "Alpha").querySelector(".ds-tree__row")!); await settle();
+    await user.click(row(container, "Alpha")); await settle();
     expect(item(container, "Alpha").getAttribute("aria-expanded")).toBe("true");
+    expect(item(container, "Alpha").getAttribute("aria-selected")).toBe("true");
     expect(container.querySelector('[role="group"]')!.className).toContain("ds-tree__group");
     expect(container.querySelectorAll('[role="treeitem"]').length).toBe(4);
-    await user.click(item(container, "Alpha").querySelector(".ds-tree__row")!); await settle();
+    await user.click(row(container, "Alpha")); await settle();
     expect(container.querySelector('[role="group"]')).toBeNull();
-  });
-  it("defaultExpanded", () => {
-    const { container } = mount(() => <TreeView nodes={nodes} defaultExpanded={["a"]} />);
-    expect(container.querySelectorAll('[role="treeitem"]').length).toBe(4);
-  });
-  it("click selects and fires onSelect; aria-selected updates", async () => {
+
+    // A leaf: selected, nothing expands; Enter on it (focused by the click) picks it again.
     const fn = vi.fn();
-    const { container, user } = mount(() => <TreeView nodes={nodes} onSelect={fn} />);
-    await user.click(item(container, "Beta").querySelector(".ds-tree__row")!); await settle();
+    const b = mount(() => <TreeView nodes={nodes} onSelect={fn} />).container;
+    await user.click(row(b, "Beta")); await settle();
     expect(fn).toHaveBeenCalledWith("b");
-    expect(item(container, "Beta").getAttribute("aria-selected")).toBe("true");
-    expect(item(container, "Alpha").getAttribute("aria-selected")).toBe("false");
+    expect(item(b, "Beta").getAttribute("aria-selected")).toBe("true");
+    expect(item(b, "Alpha").getAttribute("aria-selected")).toBe("false");
+    expect(item(b, "Beta").hasAttribute("aria-expanded")).toBe(false);
+    expect(b.querySelectorAll('[role="treeitem"]').length).toBe(2);
+    await user.keyboard("{Enter}"); await settle();
+    expect(fn.mock.calls).toEqual([["b"], ["b"]]);
+    expect(b.querySelectorAll('[role="treeitem"]').length).toBe(2);
   });
-  it("controlled selected prop", async () => {
+  it("controlled selected: a click reports the id, the prop decides the selection; expansion stays internal", async () => {
     const [s, setS] = createSignal("b");
-    const { container } = mount(() => <TreeView nodes={nodes} selected={s()} />);
+    const fn = vi.fn();
+    const { container, user } = mount(() => <TreeView nodes={nodes} selected={s()} onSelect={fn} />);
     expect(item(container, "Beta").getAttribute("aria-selected")).toBe("true");
+    await user.click(row(container, "Alpha")); await settle();
+    expect(fn).toHaveBeenCalledWith("a");
+    expect(item(container, "Alpha").getAttribute("aria-selected")).toBe("false");
+    expect(item(container, "Alpha").getAttribute("aria-expanded")).toBe("true");
     setS("a"); await settle();
     expect(item(container, "Alpha").getAttribute("aria-selected")).toBe("true");
+    expect(item(container, "Beta").getAttribute("aria-selected")).toBe("false");
   });
-  it("a key an item does not use stays with it: ArrowRight on a leaf does nothing (it did reach the parent item)", async () => {
-    const { container, user } = mount(() => <TreeView nodes={nodes} defaultExpanded={["a"]} />);
-    item(container, "Alpha 2").focus();
-    await user.keyboard("{ArrowRight}"); await settle();
-    expect(document.activeElement).toBe(item(container, "Alpha 2"));
-    expect(item(container, "Alpha").getAttribute("aria-expanded")).toBe("true");
+  it.each([
+    { dir: "ltr", fwd: "ArrowRight", back: "ArrowLeft" },
+    { dir: "rtl", fwd: "ArrowLeft", back: "ArrowRight" },
+  ])("keys ($dir, no onSelect): arrows move, open and close, Home/End jump, Enter selects; other keys pass through", async ({ dir, fwd, back }) => {
+    document.documentElement.dir = dir;
+    try {
+      const { container, user } = mount(() => <TreeView nodes={nodes} />);
+      await user.tab();
+      const alpha = item(container, "Alpha");
+      expect(document.activeElement).toBe(alpha);
+      await user.keyboard(`{${fwd}}`); await settle();
+      expect(alpha.getAttribute("aria-expanded")).toBe("true");
+      await user.keyboard(`{${fwd}}`); await settle();
+      expect(document.activeElement).toBe(item(container, "Alpha 1"));
+      await user.keyboard("{ArrowDown}"); await settle();
+      expect(document.activeElement).toBe(item(container, "Alpha 2"));
+      await user.keyboard("{ArrowUp}"); await settle();
+      expect(document.activeElement).toBe(item(container, "Alpha 1"));
+      await user.keyboard(`{${back}}`); await settle();
+      expect(document.activeElement).toBe(alpha);
+      expect(alpha.getAttribute("aria-expanded")).toBe("true");
+      await user.keyboard(`{${back}}`); await settle();
+      expect(alpha.getAttribute("aria-expanded")).toBe("false");
+      // At the end Down stays, and back on a root leaf has no parent to go to.
+      await user.keyboard(`{End}{ArrowDown}{${back}}`); await settle();
+      const beta = item(container, "Beta");
+      expect(document.activeElement).toBe(beta);
+      expect(container.querySelector('[aria-selected="true"]')).toBeNull();
+      // Forward on a leaf is not the item's key: not prevented, focus stays.
+      expect(keydown(beta, fwd).defaultPrevented).toBe(false);
+      expect(document.activeElement).toBe(beta);
+      await user.keyboard("{Enter}"); await settle();
+      expect(beta.getAttribute("aria-selected")).toBe("true");
+      expect(alpha.getAttribute("aria-selected")).toBe("false");
+      expect(container.querySelectorAll('[role="treeitem"]').length).toBe(2);
+      await user.keyboard("{Home}"); await settle();
+      expect(document.activeElement).toBe(alpha);
+      expect(keydown(alpha, "x").defaultPrevented).toBe(false);
+      expect(keydown(alpha, "ArrowDown").defaultPrevented).toBe(true);
+    } finally { document.documentElement.dir = ""; }
   });
-  it("roving tabindex: only first root item tabbable", () => {
-    const { container } = mount(() => <TreeView nodes={nodes} defaultExpanded={["a"]} />);
-    const all = [...container.querySelectorAll('[role="treeitem"]')];
-    expect(all.map((e) => e.getAttribute("tabindex"))).toEqual(["0", "-1", "-1", "-1"]);
-  });
-  it("chevron marks open and leaf state", () => {
-    const { container } = mount(() => <TreeView nodes={nodes} defaultExpanded={["a"]} />);
-    const chev = (t: string) => item(container, t).querySelector(".ds-tree__chevron")!;
-    expect(chev("Alpha").hasAttribute("data-open")).toBe(true);
-    expect(chev("Alpha").hasAttribute("data-leaf")).toBe(false);
-    expect(chev("Beta").hasAttribute("data-leaf")).toBe(true);
-    expect(chev("Beta").hasAttribute("data-open")).toBe(false);
-    expect(chev("Beta").getAttribute("aria-hidden")).toBe("true");
-  });
-  it("arrow navigation", async () => {
-    const { container, user } = mount(() => <TreeView nodes={nodes} />);
-    await user.tab();
-    const alpha = item(container, "Alpha");
-    expect(document.activeElement).toBe(alpha);
-    await user.keyboard("{ArrowRight}"); await settle();
-    expect(alpha.getAttribute("aria-expanded")).toBe("true");
-    await user.keyboard("{ArrowRight}"); await settle();
-    expect(document.activeElement).toBe(item(container, "Alpha 1"));
-    await user.keyboard("{ArrowDown}"); await settle();
-    expect(document.activeElement).toBe(item(container, "Alpha 2"));
-    await user.keyboard("{ArrowUp}"); await settle();
-    expect(document.activeElement).toBe(item(container, "Alpha 1"));
-    await user.keyboard("{ArrowLeft}"); await settle();
-    expect(document.activeElement).toBe(alpha);
-    await user.keyboard("{ArrowLeft}"); await settle();
-    expect(alpha.getAttribute("aria-expanded")).toBe("false");
-    await user.keyboard("{End}"); await settle();
-    expect(document.activeElement).toBe(item(container, "Beta"));
-    await user.keyboard("{Home}"); await settle();
-    expect(document.activeElement).toBe(alpha);
-  });
-  it("ArrowRight on leaf does nothing; Enter/Space select and toggle", async () => {
+  it("Enter and Space select and toggle; back from a child goes to its open parent; a nested leaf keeps ArrowRight; hidden items are skipped", async () => {
     const fn = vi.fn();
-    const { container, user } = mount(() => <TreeView nodes={nodes} onSelect={fn} />);
+    const { container, user } = mount(() => <TreeView nodes={nodes} defaultExpanded={["a"]} onSelect={fn} />);
+    const alpha = item(container, "Alpha");
     await user.tab();
     await user.keyboard("{Enter}"); await settle();
     expect(fn).toHaveBeenLastCalledWith("a");
-    expect(item(container, "Alpha").getAttribute("aria-expanded")).toBe("true");
+    expect(alpha.getAttribute("aria-expanded")).toBe("false");
     await user.keyboard(" "); await settle();
-    expect(item(container, "Alpha").getAttribute("aria-expanded")).toBe("false");
+    expect(alpha.getAttribute("aria-expanded")).toBe("true");
+    expect(fn).toHaveBeenCalledTimes(2);
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(document.activeElement).toBe(item(container, "Alpha 1"));
+    await user.keyboard("{ArrowLeft}"); await settle();
+    expect(document.activeElement).toBe(alpha);
+    expect(alpha.getAttribute("aria-expanded")).toBe("true");
+    // ArrowRight on a nested leaf must not reach the parent item (which would move focus to its first child).
+    await user.keyboard("{End}{ArrowUp}{ArrowRight}"); await settle();
+    expect(document.activeElement).toBe(item(container, "Alpha 2"));
+    expect(alpha.getAttribute("aria-expanded")).toBe("true");
+    await user.keyboard("{Enter}"); await settle();
+    expect(fn).toHaveBeenLastCalledWith("a2");
+    expect(item(container, "Alpha 2").getAttribute("aria-selected")).toBe("true");
+    expect(alpha.getAttribute("aria-selected")).toBe("false");
+    await user.keyboard("{Home}"); await settle();
+    Object.defineProperty(item(container, "Alpha 1"), "offsetParent", { configurable: true, get: () => null });
+    await user.keyboard("{ArrowDown}"); await settle();
+    expect(document.activeElement).toBe(item(container, "Alpha 2"));
     await user.keyboard("{End}{ArrowRight}"); await settle();
     expect(document.activeElement).toBe(item(container, "Beta"));
     await user.keyboard("{Enter}"); await settle();
     expect(fn).toHaveBeenLastCalledWith("b");
-  });
-  it("ArrowLeft on root leaf stays; ArrowDown at end stays", async () => {
-    const { container, user } = mount(() => <TreeView nodes={nodes} />);
-    await user.tab();
-    await user.keyboard("{End}{ArrowDown}{ArrowLeft}"); await settle();
-    expect(document.activeElement).toBe(item(container, "Beta"));
-  });
-  it("unhandled keys are not prevented", async () => {
-    const { container, user } = mount(() => <TreeView nodes={nodes} />);
-    await user.tab();
-    const ev = new KeyboardEvent("keydown", { key: "x", bubbles: true, cancelable: true });
-    item(container, "Alpha").dispatchEvent(ev);
-    expect(ev.defaultPrevented).toBe(false);
-    const ev2 = new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true });
-    item(container, "Alpha").dispatchEvent(ev2);
-    expect(ev2.defaultPrevented).toBe(true);
-  });
-  it("empty nodes", () => {
-    const { container } = mount(() => <TreeView nodes={[]} />);
-    expect(container.querySelectorAll('[role="treeitem"]').length).toBe(0);
-  });
-  it("does not leak own props; exact root/group class", async () => {
-    const { container } = mount(() => <TreeView nodes={nodes} selected="b" onSelect={() => {}} defaultExpanded={["a"]} label="L" class="k" />);
-    const r = container.querySelector(".ds-tree")!;
-    expect([...r.attributes].map((a) => a.name).sort()).toEqual(["aria-label", "class", "role"]);
-    expect(r.className).toBe("ds-tree k");
-    expect(container.querySelector('[role="group"]')!.className).toBe("ds-tree__group");
-    expect(mount(() => <TreeView nodes={nodes} />).container.querySelector(".ds-tree")!.className.trim()).toBe("ds-tree");
-  });
-  it("chevron data attrs are empty strings", () => {
-    const { container } = mount(() => <TreeView nodes={nodes} defaultExpanded={["a"]} />);
-    expect(item(container, "Alpha").querySelector(".ds-tree__chevron")!.getAttribute("data-open")).toBe("");
-    expect(item(container, "Beta").querySelector(".ds-tree__chevron")!.getAttribute("data-leaf")).toBe("");
-  });
-  it("clicking a leaf selects but does not touch expansion; keyboard Enter on leaf does not toggle", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <TreeView nodes={nodes} onSelect={fn} />);
-    await user.click(item(container, "Beta").querySelector(".ds-tree__row")!); await settle();
-    expect(item(container, "Beta").hasAttribute("aria-expanded")).toBe(false);
-    expect(container.querySelectorAll('[role="treeitem"]').length).toBe(2);
-    await user.keyboard("{Enter}");
-  });
-  it("Enter on a leaf selects it without expanding anything; keyboard without onSelect does not throw", async () => {
-    const { container, user } = mount(() => <TreeView nodes={nodes} />);
-    await user.tab();
-    await user.keyboard("{End}"); await settle();
-    await user.keyboard("{Enter}"); await settle();
-    expect(item(container, "Beta").getAttribute("aria-selected")).toBe("true");
-    expect(container.querySelectorAll('[role="treeitem"]').length).toBe(2);
-  });
-  it("ArrowLeft on a collapsed parent with expanded-state false moves to its parent or stays", async () => {
-    const { container, user } = mount(() => <TreeView nodes={nodes} defaultExpanded={["a"]} />);
-    await user.tab();
-    await user.keyboard("{ArrowDown}"); await settle();
-    expect(document.activeElement).toBe(item(container, "Alpha 1"));
-    await user.keyboard("{ArrowLeft}"); await settle();
-    expect(document.activeElement).toBe(item(container, "Alpha"));
-    expect(item(container, "Alpha").getAttribute("aria-expanded")).toBe("true");
-  });
-  it("only visible items are navigated (hidden ones skipped)", async () => {
-    const { container, user } = mount(() => <TreeView nodes={nodes} defaultExpanded={["a"]} />);
-    await user.tab();
-    const hidden = item(container, "Alpha 1");
-    Object.defineProperty(hidden, "offsetParent", { configurable: true, get: () => null });
-    await user.keyboard("{ArrowDown}"); await settle();
-    expect(document.activeElement).toBe(item(container, "Alpha 2"));
-  });
-  it("chevron is an SVG, not a bidi-mirrored glyph (CSS flips it in RTL)", () => {
-    const { container } = mount(() => <TreeView label="Files" nodes={[{ id: "a", label: "A", children: [{ id: "b", label: "B" }] }]} />);
-    const chev = container.querySelector(".ds-tree__chevron")!;
-    expect(chev.querySelector("svg")).not.toBeNull();
-    expect(chev.textContent).toBe("");
   });
 });
