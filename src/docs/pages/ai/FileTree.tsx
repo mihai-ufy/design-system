@@ -16,32 +16,49 @@ const files: FileChange[] = [
 ];
 
 const props: PropRow[] = [
-  ["files", "FileChange[]", "-", "Changed files: { path, status?: \"added\" | \"modified\" | \"deleted\" }."],
-  ["selected", "string", "-", "Controlled selected file path."],
-  ["onSelect", "(path: string) => void", "-", "Called when a file is activated."],
-  ["defaultExpanded", "string[]", "all folders", "Folder paths expanded initially."],
+  ["files", "FileChange[]", "-", "Changed files: { path, status?: \"added\" | \"modified\" | \"deleted\" }, with slash-separated paths. Folders are built from them and listed first, then by name."],
+  ["selected", "string", "-", "Selected file path; setting it makes the selection controlled."],
+  ["onSelect", "(path: string) => void", "-", "Called with the file's path on a click, Enter or Space on a file, also when it is already selected and when controlled. Folders open or close instead."],
+  ["defaultExpanded", "string[]", "all folders", "Folder paths open at first; read once at mount, so a folder that only appears in a later files starts closed."],
   ["aria-label", "string", "\"Changed files\"", "Accessible name of the tree."],
-  ["class", "string", "-", "Extra class names."],
+  ["class", "string", "-", "Extra class names on the root list; no other attributes are passed through."],
 ];
 
 export default function FileTreePage() {
   const [sel, setSel] = createSignal<string>();
   return (
     <PageShell title="File Tree" section="AI Elements" description="Shows the files an agent changed as a folder tree, with status badges for added, modified and deleted files.">
-      <Example align="stretch" class="ftp__row" code={`<FileTree files={files} onSelect={setSel} />`}>
+      <Example align="stretch" class="ftp__row" code={`const files: FileChange[] = [
+  { path: "src/components/Button.tsx", status: "modified" },
+  { path: "src/components/Button.css", status: "modified" },
+  { path: "src/components/IconButton.tsx", status: "added" },
+  { path: "src/components/LegacyButton.tsx", status: "deleted" },
+  { path: "src/hooks/useHotkey.ts", status: "added" },
+  { path: "src/index.ts", status: "modified" },
+  { path: "tests/button.test.tsx", status: "added" },
+  { path: "package.json", status: "modified" },
+];
+const [sel, setSel] = createSignal<string>();
+
+<FileTree files={files} onSelect={setSel} />
+<p>Selected: {sel() ?? "none"}</p>`}>
         <FileTree files={files} onSelect={setSel} />
         <p class="ftp__sel">Selected: {sel() ?? "none"}</p>
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { FileTree } from "@neaguio/design-system";
+        <Code code={`import { createSignal } from "solid-js";
+import { FileTree } from "@neaguio/design-system";
+
+const [selected, setSelected] = createSignal("src/index.ts");
 
 <FileTree
   files={[
     { path: "src/index.ts", status: "modified" },
     { path: "tests/button.test.tsx", status: "added" },
   ]}
-  onSelect={(path) => open(path)}
+  selected={selected()}
+  onSelect={setSelected}
 />`} />
       </Section>
 
@@ -60,9 +77,9 @@ export default function FileTreePage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Uses the ARIA tree pattern with <code>aria-level</code>, <code>aria-expanded</code> and <code>aria-selected</code>.</li>
-          <li>Single tab stop; arrow keys move, Right/Left expand and collapse, Home/End jump, Enter or Space activates.</li>
-          <li>Status is conveyed by a letter and label, not colour alone.</li>
+          <li>Uses the ARIA tree pattern: <code>treeitem</code> rows with <code>aria-level</code>, <code>aria-setsize</code> and <code>aria-posinset</code>; folders have <code>aria-expanded</code>, files <code>aria-selected</code>.</li>
+          <li>One tab stop: the last focused row (before that, the selected file, else the first row). Up/Down move between visible rows, Right opens a folder or moves into it, Left closes it or goes to the parent folder, Home/End jump to the first/last visible row; Left and Right swap in right-to-left layouts. Arrow keys only move focus: Enter or Space selects a file or opens or closes a folder, as a click does.</li>
+          <li>Status is conveyed by a letter (A, M, D) and the status name as the badge's label, not colour alone; deleted files are also struck through.</li>
         </ul>
       </Section>
 

@@ -13,4 +13,4 @@ const LABELS: Record<string, string> = { "input-streaming": "Pending", "input-av
 // Content stays mounted while it animates closed: it follows aria-expanded within a second.
 export const tool_expanded_matches_content = always(eventually(() => tools.current.every((t) => (t.expanded === "true") === t.content)).within(1, "seconds"));
 export const tool_has_name_and_state = always(() => tools.current.every((t) => t.name.length > 0 && t.state in LABELS));
-export const tool_badge_matches_state = always(() => tools.current.every((t) => t.badge.includes(LABELS[t.state])));
+export const tool_badge_matches_state = always(() => tools.current.every((t) => t.badge === LABELS[t.state]));

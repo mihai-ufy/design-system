@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
+import { getByRole } from "@testing-library/dom";
 import { mount, settle, useStyles } from "./helpers";
 import { Task, TaskTrigger, TaskContent, TaskItem, TaskItemFile, type TaskStatus } from "../src/components/ai/Task";
 
@@ -7,37 +8,39 @@ const trigger = (c: Element) => c.querySelector<HTMLButtonElement>(".ds-task__tr
 const srText = (li: Element) => li.querySelector(".ds-task__sr")?.textContent?.trim();
 
 describe("Task", () => {
-  it("is open by default; the trigger toggles it and reports the change", async () => {
-    const fn = vi.fn();
+  it.each([
+    { defaultOpen: undefined, callback: true },
+    { defaultOpen: undefined, callback: false },
+    { defaultOpen: false, callback: true },
+  ])("starts open unless defaultOpen={false}; the trigger toggles it and the root's state (defaultOpen: $defaultOpen, onOpenChange: $callback)", async ({ defaultOpen, callback }) => {
+    const fn = callback ? vi.fn() : undefined;
     const { container, user } = mount(() => (
-      <Task onOpenChange={fn}>
+      <Task class="mine" defaultOpen={defaultOpen} onOpenChange={fn}>
         <TaskTrigger title="Fix bug" />
         <TaskContent><TaskItem>Step A</TaskItem></TaskContent>
       </Task>
     ));
+    const root = container.firstElementChild!;
     const t = trigger(container);
+    expect(root.getAttribute("class")).toBe("ds-task mine");
     expect(t.tagName).toBe("BUTTON");
     expect(t.getAttribute("type")).toBe("button");
-    expect(t.getAttribute("aria-expanded")).toBe("true");
-    const list = container.querySelector("ul.ds-task__list")!;
-    expect(list.closest(".ds-task__content")!.id).toBe(t.getAttribute("aria-controls"));
-    expect(list.textContent).toContain("Step A");
+    const expectOpen = (open: boolean) => {
+      expect(t.getAttribute("aria-expanded")).toBe(String(open));
+      expect([root.hasAttribute("data-expanded"), root.hasAttribute("data-closed")]).toEqual([open, !open]);
+      // Closed: the steps are not in the document at all.
+      expect(root.textContent).toBe(open ? "Fix bugStep A (Completed)" : "Fix bug");
+      if (open) expect(container.querySelector("ul.ds-task__list")!.closest(".ds-task__content")!.id).toBe(t.getAttribute("aria-controls"));
+      else expect([t.hasAttribute("aria-controls"), container.querySelector(".ds-task__content")]).toEqual([false, null]);
+    };
+    const initial = defaultOpen ?? true;
+    expectOpen(initial);
     await user.click(t); await settle();
-    expect(fn).toHaveBeenLastCalledWith(false);
-    expect(t.getAttribute("aria-expanded")).toBe("false");
-    expect(t.hasAttribute("aria-controls")).toBe(false);
+    expectOpen(!initial);
+    if (fn) expect(fn.mock.calls).toEqual([[!initial]]);
     await user.click(t); await settle();
-    expect(fn).toHaveBeenLastCalledWith(true);
-    expect(t.getAttribute("aria-expanded")).toBe("true");
-  });
-
-  it("defaultOpen={false} starts closed, with no steps in the document", () => {
-    const { container } = mount(() => (
-      <Task defaultOpen={false}><TaskTrigger title="T" /><TaskContent><TaskItem>Hidden</TaskItem></TaskContent></Task>
-    ));
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
-    expect(container.querySelector(".ds-task__content")).toBeNull();
-    expect(container.textContent).not.toContain("Hidden");
+    expectOpen(initial);
+    if (fn) expect(fn.mock.calls).toEqual([[!initial], [initial]]);
   });
 
   it("controlled: open follows the prop, a press only asks for a change", async () => {
@@ -46,117 +49,101 @@ describe("Task", () => {
     const { container, user } = mount(() => (
       <Task open={open()} onOpenChange={fn}><TaskTrigger title="T" /><TaskContent><TaskItem>Body</TaskItem></TaskContent></Task>
     ));
-    await user.click(trigger(container)); await settle();
-    expect(fn).toHaveBeenLastCalledWith(true);
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
+    const t = trigger(container);
+    await user.click(t); await settle();
+    expect(fn.mock.calls).toEqual([[true]]);
+    expect(t.getAttribute("aria-expanded")).toBe("false");
+    expect(container.querySelector(".ds-task__content")).toBeNull();
     setOpen(true); await settle();
-    expect(trigger(container).getAttribute("aria-expanded")).toBe("true");
-    expect(container.textContent).toContain("Body");
-  });
-
-  it("root carries ds-task plus the caller's class, and the expanded state for styling", async () => {
-    const { container, user } = mount(() => <Task class="mine"><TaskTrigger title="T" /></Task>);
-    const root = container.querySelector(".ds-task")!;
-    expect(root.getAttribute("class")).toBe("ds-task mine");
-    expect(root.hasAttribute("data-expanded")).toBe(true);
-    await user.click(trigger(container)); await settle();
-    expect(root.hasAttribute("data-closed")).toBe(true);
-    expect(root.hasAttribute("data-expanded")).toBe(false);
+    expect(t.getAttribute("aria-expanded")).toBe("true");
+    expect(container.querySelector("ul")!.textContent).toBe("Body (Completed)");
+    await user.click(t); await settle();
+    expect(fn.mock.calls).toEqual([[true], [false]]);
+    expect(t.getAttribute("aria-expanded")).toBe("true");
+    setOpen(false); await settle();
+    expect(t.getAttribute("aria-expanded")).toBe("false");
+    expect(container.querySelector(".ds-task__content")).toBeNull();
   });
 });
 
 describe("TaskTrigger", () => {
-  const cases: [TaskStatus | undefined, string, string][] = [
-    [undefined, "pending", "Pending"],
-    ["pending", "pending", "Pending"],
-    ["done", "done", "Completed"],
-    ["error", "error", "Failed"],
-    ["running", "running", "In progress"],
+  const cases: [TaskStatus | undefined, string, string, string | null, string | undefined][] = [
+    [undefined, "pending", "Pending", "circle", "2/5"],
+    ["pending", "pending", "Pending", "circle", undefined],
+    ["done", "done", "Completed", "check", "2 steps"],
+    ["error", "error", "Failed", "x", undefined],
+    ["running", "running", "In progress", null, "1/3"],
   ];
-  it.each(cases)("status %s draws a labelled %s icon", (status, drawn, label) => {
-    const { container } = mount(() => <Task><TaskTrigger title="Build" status={status} /></Task>);
-    const s = container.querySelector(".ds-task__status")!;
+  it.each(cases)("status %s draws a labelled %s icon that names the button with the title and meta", (status, drawn, label, icon, meta) => {
+    useStyles("src/components/ai/Task.css"); // flex items, so the accessible name has spaces between the parts
+    const { container } = mount(() => <Task><TaskTrigger title="Build" status={status} meta={meta} /></Task>);
+    const t = trigger(container);
+    const s = t.querySelector(".ds-task__status")!;
     expect(s.getAttribute("data-status")).toBe(drawn);
-    expect(s.classList.contains(`ds-task__status--${drawn}`)).toBe(true);
+    expect(s.getAttribute("class")).toBe(`ds-task__status ds-task__status--${drawn}`);
     const labelled = s.querySelectorAll("[aria-label]");
     expect(labelled).toHaveLength(1);
     expect(labelled[0].getAttribute("aria-label")).toBe(label);
-    if (drawn === "running") expect(s.querySelector(".ds-spinner")).not.toBeNull();
-    else expect(labelled[0].getAttribute("role")).toBe("img");
-  });
-
-  it("the status icon follows the status as it changes", async () => {
-    const [status, setStatus] = createSignal<TaskStatus>("running");
-    const { container } = mount(() => <Task><TaskTrigger title="Build" status={status()} /></Task>);
-    expect(container.querySelector(".ds-task__status .ds-spinner")).not.toBeNull();
-    setStatus("done"); await settle();
-    expect(container.querySelector(".ds-task__status .ds-spinner")).toBeNull();
-    expect(container.querySelector(".ds-task__status [aria-label]")!.getAttribute("aria-label")).toBe("Completed");
-  });
-
-  it("shows the title and the meta text; no meta element without meta; the chevron is decorative", () => {
-    const { container } = mount(() => (
-      <div>
-        <Task><TaskTrigger title="With meta" meta="2/5" /></Task>
-        <Task><TaskTrigger title="Without meta" /></Task>
-      </div>
-    ));
-    const [a, b] = [...container.querySelectorAll(".ds-task__trigger")];
-    expect(a.querySelector(".ds-task__title")!.textContent).toBe("With meta");
-    expect(a.querySelector(".ds-task__meta")!.textContent).toBe("2/5");
-    expect(b.querySelector(".ds-task__meta")).toBeNull();
-    expect(a.querySelector(".ds-task__chevron")!.getAttribute("aria-hidden")).toBe("true");
+    expect(labelled[0].getAttribute("data-icon")).toBe(icon);
+    expect(labelled[0].getAttribute("role")).toBe(drawn === "running" ? "status" : "img");
+    expect(!!s.querySelector(".ds-spinner")).toBe(drawn === "running");
+    expect(t.querySelector(".ds-task__title")!.textContent).toBe("Build");
+    expect(t.querySelector(".ds-task__meta")?.textContent ?? null).toBe(meta ?? null);
+    expect(t.querySelector(".ds-task__chevron")!.getAttribute("aria-hidden")).toBe("true");
+    // The docs' "the button reads Completed Install dependencies 2 steps".
+    expect(getByRole(container, "button", { name: [label, "Build", meta].filter(Boolean).join(" ") })).toBe(t);
   });
 });
 
 describe("TaskItem", () => {
-  it("defaults to done; each step says its status to assistive tech, and the running one is the current step", () => {
+  it("defaults to done; each step says its status to assistive tech and the running one is the current step; li attributes pass through; file chips", () => {
     const { container } = mount(() => (
       <Task>
         <TaskTrigger title="T" />
         <TaskContent>
           <TaskItem>Default</TaskItem>
-          <TaskItem status="done">Done</TaskItem>
+          <TaskItem id="s1" class="extra" data-x="1" title="tip" aria-current="true">Attrs</TaskItem>
+          <TaskItem status="done">Reading <TaskItemFile>src/a.ts</TaskItemFile></TaskItem>
           <TaskItem status="running">Now</TaskItem>
           <TaskItem status="pending">Later</TaskItem>
           <TaskItem status="error">Broke</TaskItem>
         </TaskContent>
       </Task>
     ));
-    const li = [...container.querySelectorAll("li.ds-task__item")];
-    expect(li.map((l) => [...l.classList].find((c) => c.startsWith("ds-task__item--")))).toEqual([
-      "ds-task__item--done", "ds-task__item--done", "ds-task__item--running", "ds-task__item--pending", "ds-task__item--error",
+    const li = [...container.querySelectorAll("li")];
+    expect(li.map((l) => l.getAttribute("class"))).toEqual([
+      "ds-task__item ds-task__item--done", "ds-task__item ds-task__item--done extra", "ds-task__item ds-task__item--done",
+      "ds-task__item ds-task__item--running", "ds-task__item ds-task__item--pending", "ds-task__item ds-task__item--error",
     ]);
-    expect(li.map(srText)).toEqual(["(Completed)", "(Completed)", "(In progress)", "(Pending)", "(Failed)"]);
-    expect(li.map((l) => l.getAttribute("aria-current"))).toEqual([null, null, "step", null, null]);
-    expect(li[2].textContent).toBe("Now (In progress)");
+    expect(li.map(srText)).toEqual(["(Completed)", "(Completed)", "(Completed)", "(In progress)", "(Pending)", "(Failed)"]);
+    // aria-current comes from status only: the "true" passed to the done step is dropped.
+    expect(li.map((l) => l.getAttribute("aria-current"))).toEqual([null, null, null, "step", null, null]);
+    expect(li.map((l) => l.textContent)).toEqual([
+      "Default (Completed)", "Attrs (Completed)", "Reading src/a.ts (Completed)", "Now (In progress)", "Later (Pending)", "Broke (Failed)",
+    ]);
+    expect([li[1].id, li[1].getAttribute("data-x"), li[1].getAttribute("title")]).toEqual(["s1", "1", "tip"]);
+    const chip = li[2].querySelector(".ds-task__file")!;
+    expect(chip.getAttribute("class")).toBe("ds-badge ds-badge--outline ds-badge--sm ds-badge--mono ds-task__file");
+    expect(chip.textContent).toBe("src/a.ts");
+    expect(chip.querySelector("svg[data-icon='file']")!.getAttribute("aria-hidden")).toBe("true");
   });
 
-  it("status text and aria-current follow a changing status", async () => {
+  it("the trigger's icon, the step's status text and aria-current follow a changing status", async () => {
     const [status, setStatus] = createSignal<TaskStatus>("pending");
-    const { container } = mount(() => <Task><TaskContent><TaskItem status={status()}>Step</TaskItem></TaskContent></Task>);
-    const li = container.querySelector("li")!;
-    expect(srText(li)).toBe("(Pending)");
-    setStatus("running"); await settle();
-    expect(srText(li)).toBe("(In progress)");
-    expect(li.getAttribute("aria-current")).toBe("step");
-    setStatus("done"); await settle();
-    expect(srText(li)).toBe("(Completed)");
-    expect(li.hasAttribute("aria-current")).toBe(false);
-  });
-
-  it("passes through li attributes and class", () => {
     const { container } = mount(() => (
-      <Task><TaskContent><TaskItem id="s1" class="extra" data-x="1" title="tip">Step</TaskItem></TaskContent></Task>
+      <Task><TaskTrigger title="Build" status={status()} /><TaskContent><TaskItem status={status()}>Step</TaskItem></TaskContent></Task>
     ));
     const li = container.querySelector("li")!;
-    expect(li.id).toBe("s1");
-    expect(li.getAttribute("class")).toBe("ds-task__item ds-task__item--done extra");
-    expect(li.getAttribute("data-x")).toBe("1");
-    expect(li.getAttribute("title")).toBe("tip");
+    const icon = () => container.querySelector(".ds-task__status [aria-label]")!;
+    const spinning = () => !!container.querySelector(".ds-task__status .ds-spinner");
+    expect([srText(li), li.getAttribute("aria-current"), icon().getAttribute("aria-label"), spinning()]).toEqual(["(Pending)", null, "Pending", false]);
+    setStatus("running"); await settle();
+    expect([srText(li), li.getAttribute("aria-current"), icon().getAttribute("aria-label"), spinning()]).toEqual(["(In progress)", "step", "In progress", true]);
+    setStatus("done"); await settle();
+    expect([srText(li), li.getAttribute("aria-current"), icon().getAttribute("aria-label"), spinning()]).toEqual(["(Completed)", null, "Completed", false]);
   });
 
-  it("styles: pending steps keep full opacity and continue the timeline dashed; error steps use the danger text color", () => {
+  it("styles: pending steps keep full opacity and continue the timeline dashed; running steps use the main text color, error steps the danger text color", () => {
     useStyles("src/components/ai/Task.css");
     const { container } = mount(() => (
       <Task>
@@ -164,30 +151,19 @@ describe("TaskItem", () => {
           <TaskItem status="done">Done</TaskItem>
           <TaskItem status="pending">Later</TaskItem>
           <TaskItem status="error">Broke</TaskItem>
+          <TaskItem status="running">Now</TaskItem>
         </TaskContent>
       </Task>
     ));
-    const [done, pending, error] = [...container.querySelectorAll("li")].map((l) => getComputedStyle(l));
+    const [done, pending, error, running] = [...container.querySelectorAll("li")].map((l) => getComputedStyle(l));
     expect(pending.opacity === "" || pending.opacity === "1").toBe(true);
     expect(pending.color).toBe(done.color);
     expect(pending.borderInlineStartStyle || pending.borderLeftStyle).toBe("dashed");
     expect(done.borderInlineStartStyle || done.borderLeftStyle).toBe("solid");
     expect(error.color).toBe("rgb(220, 38, 38)"); // --ds-danger-text: 4.8:1 on white, where --ds-danger is 3.8:1
+    expect([done.color, running.color]).toEqual(["rgb(107, 107, 107)", "rgb(10, 10, 10)"]); // --ds-text-secondary, --ds-text
     const sr = getComputedStyle(container.querySelector(".ds-task__sr")!);
     expect(sr.position).toBe("absolute");
     expect(sr.width).toBe("1px");
-  });
-});
-
-describe("TaskItemFile", () => {
-  it("is an outline mono Badge with a decorative file icon", () => {
-    const { container } = mount(() => (
-      <Task><TaskContent><TaskItem>Reading <TaskItemFile>src/a.ts</TaskItemFile></TaskItem></TaskContent></Task>
-    ));
-    const chip = container.querySelector(".ds-task__file")!;
-    expect([...chip.classList]).toEqual(expect.arrayContaining(["ds-badge", "ds-badge--outline", "ds-badge--sm", "ds-badge--mono"]));
-    expect(chip.textContent).toBe("src/a.ts");
-    const icon = chip.querySelector("svg[data-icon='file']")!;
-    expect(icon.getAttribute("aria-hidden")).toBe("true");
   });
 });

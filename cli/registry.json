@@ -161,54 +161,75 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "default": "md",
-          "description": "Button size."
+          "description": "Height (the shared --ds-control-height-* tokens, so it lines up with fields), padding and, for lg, font size."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Label content."
+          "description": "Label content; omit it for an icon-only button (then give it an aria-label)."
         },
         {
           "name": "shape",
           "type": "\"square\" | \"pill\" | \"circle\"",
-          "description": "Shape."
+          "default": "square",
+          "description": "Corner style: square is a rounded rectangle, pill is fully rounded, circle is round and as wide as it is tall, for icon-only buttons."
         },
         {
           "name": "loading",
           "type": "boolean",
-          "description": "Show spinner and ignore presses; stays focusable (aria-disabled)."
+          "default": "false",
+          "description": "Shows a spinner before the label, sets aria-busy and aria-disabled and ignores presses. Stays focusable, so a button that starts loading when pressed keeps focus."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Native disabled: ignores presses and leaves the tab order. Wins over loading and aria-disabled (no aria-disabled is set)."
         },
         {
           "name": "aria-disabled",
           "type": "\"true\" | \"false\"",
-          "description": "\"true\": looks disabled and ignores presses but stays focusable, for a button that runs out when pressed."
+          "description": "\"true\": looks disabled and ignores presses (no onClick, no parent click handler, no form submit) but stays focusable, for a button that runs out when pressed (a pager's Next on the last page)."
         },
         {
           "name": "prefix",
           "type": "JSX.Element",
-          "description": "Leading icon."
+          "description": "Content before the label, e.g. an Icon."
         },
         {
           "name": "suffix",
           "type": "JSX.Element",
-          "description": "Trailing icon."
+          "description": "Content after the label, e.g. an Icon."
         },
         {
           "name": "fullWidth",
           "type": "boolean",
-          "description": "Fill container."
+          "default": "false",
+          "description": "Stretches to the container's width."
+        },
+        {
+          "name": "type",
+          "type": "\"button\" | \"submit\" | \"reset\"",
+          "default": "button",
+          "description": "Native button type; set \"submit\" in forms."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Added to the button's own classes."
         },
         {
           "name": "...JSX.ButtonHTMLAttributes",
           "type": "native",
-          "description": "onClick, disabled, type (defaults to \"button\"; set \"submit\" in forms), aria-*, etc."
+          "description": "Every other native button attribute (onClick, aria-label, name, form, data-*...) is forwarded to the <button>."
         }
       ],
       "example": "<Button variant=\"primary\" onClick={save}>Save</Button>",
       "related": [
         "ButtonLink",
-        "Modal",
-        "Menu"
+        "ButtonGroup",
+        "SplitButton",
+        "Toggle"
       ]
     },
     {
@@ -239,7 +260,8 @@
         {
           "name": "href",
           "type": "string",
-          "description": "Link target (required)."
+          "description": "Link target.",
+          "required": true
         },
         {
           "name": "variant",
@@ -251,7 +273,7 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "default": "md",
-          "description": "Height and padding, as on Button."
+          "description": "Height, padding and, for lg, font size, as on Button."
         },
         {
           "name": "shape",
@@ -262,22 +284,28 @@
         {
           "name": "prefix",
           "type": "JSX.Element",
-          "description": "Leading icon."
+          "description": "Content before the label, e.g. an Icon."
         },
         {
           "name": "suffix",
           "type": "JSX.Element",
-          "description": "Trailing icon."
+          "description": "Content after the label, e.g. an Icon."
         },
         {
           "name": "fullWidth",
           "type": "boolean",
-          "description": "Fill container."
+          "default": "false",
+          "description": "Stretches to the container's width."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Added to the link's Button classes."
         },
         {
           "name": "...JSX.AnchorHTMLAttributes",
           "type": "native",
-          "description": "target, rel (target=\"_blank\" gets rel=\"noopener noreferrer\" unless rel is set), aria-label, onClick, etc."
+          "description": "Every other native anchor attribute is forwarded to the <a>: target, rel (target=\"_blank\" gets rel=\"noopener noreferrer\" unless rel is set), aria-label, onClick, etc."
         }
       ],
       "example": "<ButtonLink href=\"/docs\" variant=\"secondary\">Read the docs</ButtonLink>",
@@ -591,11 +619,17 @@
       "name": "Checkbox",
       "status": "available",
       "category": "forms",
-      "description": "Boolean or multi-select choice, submitted with a form.",
+      "description": "Native checkbox input (visually hidden) with a styled box, a label and an optional description: one on/off choice in a form, or any number of picks from a list. Posts with its form.",
       "useWhen": [
         "agree to terms",
-        "select multiple options",
-        "table row selection"
+        "select multiple options from a short list",
+        "table row selection",
+        "a \"select all\" parent over a list (indeterminate when only some are picked)"
+      ],
+      "avoidWhen": [
+        "an on/off setting that applies immediately (use Switch)",
+        "picking exactly one option (use Radio)",
+        "many options in little space (use MultiSelect)"
       ],
       "keywords": [
         "check",
@@ -605,54 +639,62 @@
       ],
       "related": [
         "Switch",
-        "TextField"
+        "Radio",
+        "Choicebox",
+        "MultiSelect"
       ],
       "props": [
         {
           "name": "label",
           "type": "JSX.Element",
-          "description": "Visible label.",
+          "description": "Visible label in a <label for>: the input's accessible name; clicking it toggles the checkbox.",
           "required": true
         },
         {
           "name": "description",
           "type": "JSX.Element",
-          "description": "Helper text."
+          "description": "Muted text under the label, linked to the input with aria-describedby."
         },
         {
           "name": "checked",
           "type": "boolean",
-          "description": "Controlled state."
+          "description": "Controlled state: a press only calls onChange, and the input keeps this value until you update it."
         },
         {
           "name": "defaultChecked",
           "type": "boolean",
-          "description": "Initial state."
+          "default": "false",
+          "description": "Initial state when uncontrolled, and the state a form reset returns to."
         },
         {
           "name": "indeterminate",
           "type": "boolean",
-          "description": "Mixed state."
+          "default": "false",
+          "description": "Mixed state (native indeterminate, announced as mixed): shows a dash instead of the check; a click doesn't clear it while this is true."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "Disable."
+          "default": "false",
+          "description": "Disables the input and dims the whole control."
         },
         {
           "name": "required",
           "type": "boolean",
+          "default": "false",
           "description": "Marks the input as required for form validation."
         },
         {
           "name": "invalid",
           "type": "boolean",
-          "description": "Invalid state."
+          "default": "false",
+          "description": "Error style; sets aria-invalid on the input."
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\"",
-          "description": "Size."
+          "default": "md",
+          "description": "Box and text size."
         },
         {
           "name": "name",
@@ -668,7 +710,7 @@
         {
           "name": "onChange",
           "type": "(checked: boolean) => void",
-          "description": "Change handler."
+          "description": "Called with the new state when the user toggles it, and when a form reset changes an uncontrolled one."
         },
         {
           "name": "class",
@@ -681,6 +723,7 @@
           "description": "Tooltip text for the whole control (title attribute on the root)."
         }
       ],
+      "example": "<Checkbox label=\"Accept terms\" name=\"terms\" required />",
       "import": "Checkbox"
     },
     {
@@ -1173,12 +1216,16 @@
       "name": "Table",
       "status": "available",
       "category": "data-display",
-      "description": "Rows and columns of structured data.",
+      "description": "Styled native table (thead, tbody, tfoot, tr, th, td) for rows and columns of structured data, inside a focusable scroll region (role=\"region\", tabindex 0) that scrolls sideways when the table is wider than its container. Cells stay on one line unless wrap is set.",
       "useWhen": [
-        "lists of records",
-        "comparing attributes",
-        "admin/data pages",
+        "lists of records with the same fields",
+        "comparing attributes across rows",
+        "admin/data pages; page rows yourself with TablePagination",
         "a table inside text or a chat message (rendered Markdown): fullWidth={false} plainHeaders wrap"
+      ],
+      "avoidWhen": [
+        "sorting, filtering or row selection (use DataTable)",
+        "page layout, or a list whose items don't share columns (use Item)"
       ],
       "keywords": [
         "grid",
@@ -1189,53 +1236,98 @@
         "markdown"
       ],
       "related": [
+        "DataTable",
+        "TablePagination",
         "Badge",
-        "Card",
-        "Menu",
-        "TablePagination"
+        "Menu"
       ],
       "props": [
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Density."
+          "default": "md",
+          "description": "Cell padding density."
         },
         {
           "name": "striped",
           "type": "boolean",
-          "description": "Zebra rows."
+          "default": "false",
+          "description": "Alternate row backgrounds."
         },
         {
           "name": "hoverable",
           "type": "boolean",
-          "description": "Row hover."
+          "default": "false",
+          "description": "Highlight the row under the pointer."
         },
         {
           "name": "caption",
           "type": "JSX.Element",
-          "description": "Caption."
+          "description": "Visible caption below the table. It names the <table> only when there is no aria-label, and never the scroll region."
         },
         {
           "name": "wrap",
           "type": "boolean",
-          "description": "Let text in every cell wrap; cells stay on one line by default. TableCell and TableHeaderCell also take wrap for one cell."
+          "default": "false",
+          "description": "Let text in every cell wrap onto several lines, between words (a longer word makes the table scroll sideways); cells stay on one line by default. TableCell and TableHeaderCell also take wrap for one cell."
         },
         {
           "name": "fullWidth",
           "type": "boolean",
-          "description": "Fill the container's width (default true); false sizes the table to its content, up to the container's width."
+          "default": "true",
+          "description": "Fill the container's width; false sizes the table to its content, up to the container's width."
         },
         {
           "name": "plainHeaders",
           "type": "boolean",
+          "default": "false",
           "description": "Header cells show their text as written (file.ts, not FILE.TS), at the cells' text size, instead of small uppercase labels."
         },
         {
-          "name": "parts",
-          "type": "TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell",
-          "description": "Compose the table."
+          "name": "aria-label",
+          "type": "string",
+          "default": "Scrollable table",
+          "description": "Names the scroll region and is also set on the <table> (the default only names the region). Give every table one."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "TableHead, TableBody and TableFooter."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the <table>, not the scroll region."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <table>: id, style, data-*, event handlers. The region around it takes only aria-label."
+        },
+        {
+          "name": "TableHead, TableBody, TableFooter, TableRow",
+          "type": "thead / tbody / tfoot / tr attributes",
+          "description": "Sections and rows; each takes class and forwards its element's native attributes. Use TableFooter for totals."
+        },
+        {
+          "name": "TableCell, TableHeaderCell",
+          "type": "td / th attributes",
+          "description": "Body cell (<td>) and header cell (<th>, scope=\"col\" unless you pass scope, e.g. \"row\" for a row header); both take class and forward native attributes (colspan, etc.)."
+        },
+        {
+          "name": "TableCell.align / TableHeaderCell.align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "default": "start",
+          "description": "Text alignment; use end for numbers."
+        },
+        {
+          "name": "TableCell.wrap / TableHeaderCell.wrap",
+          "type": "boolean",
+          "default": "false",
+          "description": "Let this one cell's text wrap onto several lines."
         }
       ],
+      "example": "<Table aria-label=\"Deployments\">\n  <TableHead>\n    <TableRow>\n      <TableHeaderCell>Project</TableHeaderCell>\n      <TableHeaderCell align=\"end\">Requests</TableHeaderCell>\n    </TableRow>\n  </TableHead>\n  <TableBody>\n    <TableRow>\n      <TableCell>api-gateway</TableCell>\n      <TableCell align=\"end\">124</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>",
       "import": "Table",
       "exports": [
         "Table",
@@ -2760,7 +2852,7 @@
       "name": "Phone",
       "status": "available",
       "category": "layout",
-      "description": "Phone device frame wrapping content.",
+      "description": "Phone frame (9:19, rounded, with a notch hidden from assistive tech) around a screen that scrolls its content. Decorative: media queries inside still follow the window, not the frame.",
       "keywords": [
         "phone",
         "mobile",
@@ -2773,18 +2865,33 @@
         {
           "name": "width",
           "type": "number",
-          "description": "Width in px.",
+          "description": "Frame width in px; the height follows a 9:19 ratio, and the frame shrinks to fit a narrower container.",
           "default": "240"
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Screen content."
+          "description": "Content of the screen, which scrolls when it is taller than the frame."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, data-*, etc.; an object style is merged with the width. To name the frame, pass a role such as \"figure\" with an aria-label."
         }
       ],
+      "example": "<Phone width={240}>Mobile screen content</Phone>",
       "useWhen": [
-        "mobile mockup",
-        "preview responsive UI"
+        "mockup of a mobile screen",
+        "preview a mobile layout in docs, marketing or onboarding"
+      ],
+      "avoidWhen": [
+        "testing responsive layouts (the frame doesn't change the viewport)",
+        "desktop page mockups (use Browser)"
       ],
       "related": [
         "Browser",
@@ -3103,7 +3210,7 @@
       "name": "Scroller",
       "status": "available",
       "category": "navigation",
-      "description": "Scroll container with edge fade masks.",
+      "description": "Scroll container, a keyboard-focusable role=\"region\" named by label, whose start and end edges fade out (a CSS mask) while content is hidden past them. data-start and data-end mark the hidden edges; they are set on mount, on scroll and on resize. Give it a bounded height (vertical) or width (horizontal).",
       "keywords": [
         "scroll",
         "scroller",
@@ -3122,21 +3229,38 @@
         {
           "name": "label",
           "type": "string",
-          "description": "Accessible label."
+          "description": "Accessible name (aria-label) of the region. An aria-label of your own is dropped; aria-labelledby is passed on. Without either the region is unnamed."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "Content."
+          "description": "The scrolling content. For horizontal, a row wider than the box (e.g. display: flex; width: max-content)."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root div."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: style (e.g. the height), id, data-*, onScroll (a function or [handler, data] pair) and other handlers. role and tabindex stay region and 0."
         }
       ],
       "useWhen": [
-        "overflowing lists",
-        "horizontal scrolling rows"
+        "a list or panel with a bounded height that scrolls, with a hint that more is hidden",
+        "a row of chips or cards that scrolls sideways"
       ],
+      "avoidWhen": [
+        "a chat transcript that should stay pinned to the newest message (use MessageScroller)",
+        "folding long content behind a Show more button (use ShowMore)",
+        "a wide data table (Table scrolls sideways on its own)"
+      ],
+      "example": "<Scroller label=\"Items\" style={{ height: \"160px\" }}>\n  <For each={items}>{(n) => <p>Item {n}</p>}</For>\n</Scroller>",
       "related": [
+        "MessageScroller",
         "ShowMore",
-        "Table"
+        "Carousel"
       ]
     },
     {
@@ -3221,7 +3345,7 @@
       "name": "Slider",
       "status": "available",
       "category": "forms",
-      "description": "Range input for a numeric value.",
+      "description": "Labelled single-thumb slider on a native range input (arrows, Home/End, PageUp/PageDown), with an optional formatted value readout.",
       "keywords": [
         "slider",
         "range",
@@ -3233,59 +3357,98 @@
         {
           "name": "label",
           "type": "string",
-          "description": "Field label."
+          "required": true,
+          "description": "Visible label, bound to the input as its accessible name."
         },
         {
           "name": "value",
           "type": "number",
-          "description": "Controlled value."
+          "description": "Controlled value: user input only calls onChange; the readout and fill keep this value until you change it."
         },
         {
           "name": "defaultValue",
           "type": "number",
-          "description": "Initial value."
+          "description": "Initial value when uncontrolled.",
+          "default": "min"
         },
         {
           "name": "min",
           "type": "number",
-          "description": "Minimum.",
+          "description": "Lowest value.",
           "default": "0"
         },
         {
           "name": "max",
           "type": "number",
-          "description": "Maximum.",
+          "description": "Highest value.",
           "default": "100"
         },
         {
           "name": "step",
           "type": "number",
-          "description": "Step.",
+          "description": "Increment between values, for keys and dragging.",
           "default": "1"
         },
         {
           "name": "showValue",
           "type": "boolean",
-          "description": "Show current value."
+          "description": "Show the current value beside the label, in an <output> tied to the input.",
+          "default": "false"
         },
         {
           "name": "format",
           "type": "(value: number) => string",
-          "description": "Value formatter."
+          "description": "Formats the shown value and sets aria-valuetext (no aria-valuetext without it).",
+          "default": "String"
         },
         {
           "name": "onChange",
           "type": "(value: number) => void",
-          "description": "Change handler."
+          "description": "Called with the new number on every input event: while dragging and on each key press."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Prevents interaction and removes the slider from the Tab order.",
+          "default": "false"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Id of the input; the label and the readout point at it.",
+          "default": "generated"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the wrapper div, not the input."
+        },
+        {
+          "name": "style",
+          "type": "JSX.CSSProperties",
+          "description": "Inline style on the input, merged with the --ds-slider-pct fill variable."
+        },
+        {
+          "name": "...JSX.InputHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <input type=\"range\">: name, aria-describedby, data-*, etc."
         }
       ],
+      "example": "const [volume, setVolume] = createSignal(40);\n\n<Slider label=\"Volume\" showValue value={volume()} onChange={setVolume} />",
       "useWhen": [
-        "pick a number in a range",
-        "continuous adjustments"
+        "pick an approximate number in a range, where the position matters more than the exact value (volume, opacity, zoom)",
+        "continuous adjustments with live feedback"
+      ],
+      "avoidWhen": [
+        "people must type an exact value (use TextField)",
+        "fewer than three discrete options (use Radio)",
+        "showing progress or a measurement nobody edits (use Progress or Gauge)"
       ],
       "related": [
         "TextField",
-        "Progress"
+        "Radio",
+        "Progress",
+        "Gauge"
       ]
     },
     {
@@ -4502,7 +4665,8 @@
       ],
       "avoidWhen": [
         "wrapping a container in a border (style the container)",
-        "spacing alone already groups content"
+        "spacing alone already groups content (use Stack)",
+        "a divider with a label such as a date (use Marker variant=\"separator\")"
       ],
       "keywords": [
         "divider",
@@ -4512,22 +4676,35 @@
         "split"
       ],
       "related": [
-        "Card"
+        "Card",
+        "Stack",
+        "Marker"
       ],
       "props": [
         {
           "name": "orientation",
           "type": "\"horizontal\" | \"vertical\"",
-          "description": "Direction.",
+          "description": "horizontal: a full-width 1px line; vertical: a 1px line that stretches to the height of a flex row.",
           "default": "horizontal"
         },
         {
           "name": "decorative",
           "type": "boolean",
-          "description": "True: role=none. False: role=separator with aria-orientation.",
+          "description": "True: role=none, ignored by assistive tech. False: role=separator, plus aria-orientation=\"vertical\" when vertical.",
           "default": "true"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class names."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the div: aria-label, id, style, data-*, etc. Children are not rendered."
         }
       ],
+      "example": "<Separator />\n<div style={{ display: \"flex\", \"align-items\": \"center\", gap: \"16px\", height: \"24px\" }}>\n  <span>Blog</span><Separator orientation=\"vertical\" />\n  <span>Docs</span>\n</div>",
       "import": "Separator"
     },
     {
@@ -6208,43 +6385,69 @@
       "name": "FileTree",
       "status": "available",
       "category": "ai",
-      "description": "Folder tree of files an agent changed. Roving-tabindex tree with full keyboard support.",
+      "description": "Folder tree of the files an agent changed, built from flat paths (folders first, then by name): a status badge (A, M, D) per file, a file count per folder. A WAI-ARIA tree with one tab stop: arrow keys (mirrored in RTL), Home and End move focus; a click, Enter or Space selects a file or opens or closes a folder.",
       "useWhen": [
-        "building file tree UI in an AI or chat interface"
+        "summarising the files an agent or a change set added, modified or deleted",
+        "picking a changed file to show next to a diff or code view"
+      ],
+      "avoidWhen": [
+        "browsing a large file system (every visible row is rendered)",
+        "nested data that isn't a list of file paths, or that needs custom row content (use TreeView)"
       ],
       "keywords": [
         "ai",
         "file",
-        "tree"
+        "tree",
+        "changes",
+        "diff",
+        "status"
       ],
-      "related": [],
+      "related": [
+        "TreeView",
+        "CodeBlock",
+        "Task"
+      ],
       "props": [
         {
           "name": "files",
           "type": "FileChange[]",
-          "description": "Changed files, as slash-separated paths."
+          "required": true,
+          "description": "Changed files: { path: string, status?: \"added\" | \"modified\" | \"deleted\" }, with slash-separated paths (empty segments are ignored). Without a status, a file has no badge."
         },
         {
           "name": "selected",
           "type": "string",
-          "description": "Controlled selected path."
+          "description": "Selected file path; setting it makes the selection controlled. Uncontrolled, nothing is selected at first."
         },
         {
           "name": "onSelect",
           "type": "(path: string) => void",
-          "description": "on Select."
+          "description": "Called with the file's path on a click, Enter or Space on a file, also when it is already selected and when controlled. Folders open or close instead; arrow keys only move focus."
         },
         {
           "name": "defaultExpanded",
           "type": "string[]",
-          "description": "Folder paths expanded initially. Defaults to all folders."
+          "default": "every folder",
+          "description": "Folder paths open at first; read once at mount, so a folder that only appears in a later files starts closed."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "default": "\"Changed files\"",
+          "description": "Accessible name of the tree."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "class."
+          "description": "Extra class on the root list (role=tree). No other attributes are forwarded."
+        },
+        {
+          "name": "buildFileTree",
+          "type": "(files: FileChange[]) => FileNode[]",
+          "description": "Also exported: the nested tree FileTree renders, nodes { name, path, folder, status?, children }, folders first, then by name."
         }
       ],
+      "example": "<FileTree files={[{ path: \"src/index.ts\", status: \"modified\" }, { path: \"tests/index.test.ts\", status: \"added\" }]} onSelect={(path) => console.log(path)} />",
       "import": "FileTree",
       "exports": [
         "buildFileTree",
@@ -7456,7 +7659,7 @@
       "name": "Task",
       "status": "available",
       "category": "ai",
-      "description": "Collapsible group of steps an agent takes: a trigger with a status icon, title and meta text, and a list of steps that can reference files. Compose with TaskTrigger, TaskContent, TaskItem and TaskItemFile.",
+      "description": "Collapsible group of steps an agent takes, open by default: a trigger button with a status icon, title and meta text, and a list of steps that can reference files. Each step tells screen readers its status in hidden text. Compose with TaskTrigger, TaskContent, TaskItem and TaskItemFile.",
       "useWhen": [
         "showing the steps of one piece of agent work as it runs (search, read, patch, test)",
         "a step needs to name a file inline"
@@ -7491,47 +7694,71 @@
         {
           "name": "open",
           "type": "boolean",
-          "description": "Controlled expanded state."
+          "description": "Controlled expanded state: a press on the trigger then only calls onOpenChange."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "description": "Initial expanded state when uncontrolled. Default true."
+          "default": "true",
+          "description": "Initial expanded state when uncontrolled."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "description": "Called when the user toggles the task."
+          "description": "Called with the new state when the trigger is pressed, also when controlled."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "Extra class names on the root."
+          "description": "Extra class on the root <div>. Task takes no other attributes (wrap it to add an id or data-*)."
         },
         {
           "name": "TaskTrigger.title",
           "type": "JSX.Element",
-          "description": "Heading of the task."
+          "required": true,
+          "description": "Task title, in the trigger button after the status icon. With the icon's label and meta it names the button (\"Completed Install dependencies 2 steps\")."
         },
         {
           "name": "TaskTrigger.status",
-          "type": "TaskStatus",
-          "description": "\"pending\" | \"running\" | \"done\" | \"error\". Leading icon, labelled for screen readers; running spins. Default \"pending\"."
+          "type": "\"pending\" | \"running\" | \"done\" | \"error\"",
+          "default": "pending",
+          "description": "Leading icon, labelled \"Pending\", \"In progress\", \"Completed\" or \"Failed\" for screen readers; running is a spinner."
         },
         {
           "name": "TaskTrigger.meta",
           "type": "JSX.Element",
-          "description": "Secondary text at the end, e.g. \"2/5\"."
+          "description": "Secondary text after the title, e.g. \"2/5\". TaskTrigger takes no class or other attributes."
+        },
+        {
+          "name": "TaskContent.children",
+          "type": "JSX.Element",
+          "description": "TaskItem steps, rendered in a <ul>. Unmounted while the task is closed, once its closing animation ends."
         },
         {
           "name": "TaskItem.status",
-          "type": "TaskStatus",
-          "description": "Default \"done\". Colors the step and adds hidden status text; running sets aria-current=\"step\". Other li attributes pass through."
+          "type": "\"pending\" | \"running\" | \"done\" | \"error\"",
+          "default": "done",
+          "description": "Ends the step with visually hidden text (\"(Pending)\", \"(In progress)\", \"(Completed)\", \"(Failed)\") and styles it: pending continues the step line dashed, running uses the main text color, error the danger text color. running also sets aria-current=\"step\"."
+        },
+        {
+          "name": "TaskItem.children",
+          "type": "JSX.Element",
+          "description": "The step's text; may include TaskItemFile chips."
+        },
+        {
+          "name": "TaskItem.class",
+          "type": "string",
+          "description": "Extra class on the <li>."
+        },
+        {
+          "name": "TaskItem...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <li>: id, title, data-*, etc. An aria-current you pass is replaced by the one status sets."
         },
         {
           "name": "TaskItemFile.children",
           "type": "JSX.Element",
-          "description": "File path shown as an inline mono chip inside a TaskItem."
+          "description": "File path shown as an inline mono chip (an outline Badge with a file icon) inside a TaskItem. Takes no class or other attributes."
         }
       ],
       "example": "<Task>\n  <TaskTrigger title=\"Fix token refresh bug\" status=\"running\" meta=\"2/3\" />\n  <TaskContent>\n    <TaskItem status=\"done\">Reading <TaskItemFile>auth/session.ts</TaskItemFile></TaskItem>\n    <TaskItem status=\"running\">Patching refresh logic</TaskItem>\n    <TaskItem status=\"pending\">Running the test suite</TaskItem>\n  </TaskContent>\n</Task>",
@@ -7652,45 +7879,64 @@
       "name": "Tool",
       "status": "available",
       "category": "ai",
-      "description": "Collapsible container for one tool call.",
+      "description": "Collapsible container for one tool call, closed by default: ToolHeader is a button with the tool name, what the call does, a status badge and the duration; ToolContent holds ToolInput (the parameters as JSON) and ToolOutput (the result, or an error).",
       "useWhen": [
-        "building tool UI in an AI or chat interface"
+        "showing a tool or function call an agent made, with its parameters and its result or error",
+        "a transcript of calls whose details stay collapsed until opened"
+      ],
+      "avoidWhen": [
+        "the steps of a longer piece of agent work (use Task)",
+        "a delegated run with its own tool calls (use Subagent)",
+        "asking the user to approve a call (use Confirmation)",
+        "long command output (use Terminal)"
       ],
       "keywords": [
         "ai",
-        "tool"
+        "tool",
+        "tool call",
+        "function call",
+        "parameters",
+        "result"
       ],
-      "related": [],
+      "related": [
+        "Task",
+        "Subagent",
+        "Confirmation",
+        "Terminal",
+        "CodeBlock"
+      ],
       "props": [
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "children."
+          "description": "A ToolHeader and a ToolContent."
         },
         {
           "name": "open",
           "type": "boolean",
-          "description": "open."
+          "description": "Controlled expanded state: a press on the header then only calls onOpenChange."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "description": "default Open."
+          "default": "false",
+          "description": "Initial expanded state when uncontrolled."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "description": "on Open Change."
+          "description": "Called with the new state when the header is pressed, also when controlled."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "class."
+          "description": "Extra class on the root <div>. Tool takes no other attributes (wrap it to add an id or data-*)."
         },
         {
           "name": "ToolHeader.name",
           "type": "string",
-          "description": "Tool identifier, e.g. \"web_search\"."
+          "required": true,
+          "description": "Tool identifier, e.g. \"web_search\", in monospace."
         },
         {
           "name": "ToolHeader.detail",
@@ -7700,34 +7946,49 @@
         {
           "name": "ToolHeader.state",
           "type": "ToolState",
-          "description": "\"input-streaming\" | \"input-available\" | \"approval-requested\" | \"output-available\" | \"output-error\" | \"output-denied\" | \"interrupted\". Only input-available spins; use interrupted for calls that never got a result."
+          "required": true,
+          "description": "The status badge: \"input-streaming\" Pending, \"input-available\" Running (the only one with a spinner), \"approval-requested\" Awaiting approval, \"output-available\" Completed, \"output-error\" Error, \"output-denied\" Denied, \"interrupted\" Interrupted (use it for calls that never got a result)."
         },
         {
           "name": "ToolHeader.duration",
           "type": "string",
-          "description": "Optional duration text, e.g. \"1.2s\"."
+          "description": "Optional duration text after the badge, e.g. \"1.2s\". ToolHeader takes no class or other attributes."
+        },
+        {
+          "name": "ToolStatus.state",
+          "type": "ToolState",
+          "required": true,
+          "description": "The header's status badge on its own, e.g. for a custom header."
+        },
+        {
+          "name": "ToolContent.children",
+          "type": "JSX.Element",
+          "description": "ToolInput and ToolOutput. Unmounted while the call is closed, once its closing animation ends."
         },
         {
           "name": "ToolInput.input",
           "type": "unknown",
-          "description": "Parameters, pretty-printed as JSON."
+          "required": true,
+          "description": "Parameters, pretty-printed as JSON in a CodeBlock (with a Copy button) under a \"Parameters\" heading."
         },
         {
           "name": "ToolOutput.output",
           "type": "unknown",
-          "description": "Result; strings shown as-is, other values pretty-printed as JSON."
+          "description": "Result in a CodeBlock under a \"Result\" heading; strings shown as-is, other values pretty-printed as JSON. Without output or errorText, ToolOutput renders nothing."
         },
         {
           "name": "ToolOutput.language",
           "type": "string",
-          "description": "Label above the result. Default \"text\" for strings, \"json\" otherwise."
+          "default": "\"text\" for strings, \"json\" otherwise",
+          "description": "Label above the result; it applies no syntax highlighting."
         },
         {
           "name": "ToolOutput.errorText",
           "type": "string",
-          "description": "Error message (role=alert); takes precedence over output."
+          "description": "Error message under an \"Error\" heading, in a role=\"alert\" box; takes precedence over output."
         }
       ],
+      "example": "<Tool defaultOpen>\n  <ToolHeader name=\"read_file\" detail=\"src/index.ts\" state=\"output-available\" duration=\"48ms\" />\n  <ToolContent>\n    <ToolInput input={{ path: \"src/index.ts\" }} />\n    <ToolOutput output={\"export * from './components';\"} language=\"ts\" />\n  </ToolContent>\n</Tool>",
       "import": "Tool",
       "exports": [
         "Tool",

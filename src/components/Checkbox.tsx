@@ -7,17 +7,29 @@ import { useControllable } from "./useControllable";
 import { onFormReset } from "./formReset";
 
 export interface CheckboxProps {
+  /** Visible text in a `<label for>`: the input's accessible name; clicking it toggles the checkbox. */
   label: JSX.Element;
+  /** Smaller muted text under the label, linked to the input with aria-describedby. */
   description?: JSX.Element;
+  /** Checked state (controlled): a press only calls onChange, and the input keeps this value until you change it. */
   checked?: boolean;
+  /** Checked state when uncontrolled, and the state a form reset returns to. Default false. */
   defaultChecked?: boolean;
+  /** Mixed state (the native `indeterminate` flag): shows a dash instead of the check. A click keeps it set while this is true. Default false. */
   indeterminate?: boolean;
+  /** Disables the input and dims the whole control. Default false. */
   disabled?: boolean;
+  /** Native `required` on the input. Default false. */
   required?: boolean;
+  /** Error style; sets aria-invalid on the input. Default false. */
   invalid?: boolean;
+  /** Control and text size. Default "md". */
   size?: "sm" | "md";
+  /** Form field name. */
   name?: string;
+  /** Value posted with the form when checked. Default "on". */
   value?: string;
+  /** Called with the new state when the user toggles it, and when a form reset changes it (uncontrolled). */
   onChange?: (checked: boolean) => void;
   /** Class for the root element. */
   class?: string;

@@ -12,16 +12,24 @@ const Row = () => (
 );
 
 const props: PropRow[] = [
-  ["width", "number", "240", "Frame width in px; height follows a 9:19 ratio."],
-  ["children", "JSX.Element", "-", "Screen content."],
-  ["class", "string", "-", "Extra class names."],
+  ["width", "number", "240", "Frame width in px; the height follows a 9:19 ratio, and the frame shrinks to fit a narrower container."],
+  ["children", "JSX.Element", "-", "Content of the screen, which scrolls when it is taller than the frame."],
+  ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the root <div>, and an object style is merged with the width."],
 ];
 
 export default function PhonePage() {
   return (
     <PageShell title="Phone" section="Components" description="Frames mobile content in a device outline.">
-      <Example code={`<Phone>
-  <InboxScreen />
+      <Example code={`const Row = () => (
+  <div>
+    <Skeleton shape="circle" width={32} />
+    <div><Skeleton width="70%" /><Skeleton width="90%" /></div>
+  </div>
+);
+
+<Phone>
+  <p>Inbox</p>
+  <Row /><Row /><Row /><Row />
 </Phone>`}>
         <Phone>
           <div class="phn__screen">
@@ -53,7 +61,8 @@ export default function PhonePage() {
       <Section title="Accessibility">
         <ul>
           <li>The notch is decorative and hidden from assistive tech.</li>
-          <li>Screen content is a normal scrollable region in the DOM order.</li>
+          <li>The frame adds no role or name: screen content reads in DOM order and scrolls inside the screen when it is taller than the frame.</li>
+          <li>To name the frame, pass a <code>role</code> such as <code>"figure"</code> with an <code>aria-label</code>; an <code>aria-label</code> alone is not allowed on a plain <code>div</code>.</li>
         </ul>
       </Section>
 

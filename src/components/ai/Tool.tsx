@@ -31,14 +31,19 @@ const STATE_META: Record<ToolState, { label: string; tone: "neutral" | "info" | 
 const json = (v: unknown) => JSON.stringify(v, null, 2) ?? "";
 
 export interface ToolProps {
+  /** A ToolHeader and a ToolContent. */
   children?: JSX.Element;
+  /** Controlled expanded state: a press then only calls onOpenChange. Default undefined (uncontrolled). */
   open?: boolean;
+  /** Initial expanded state when uncontrolled. Default false. */
   defaultOpen?: boolean;
+  /** Called with the new state when the header is pressed, also when controlled. */
   onOpenChange?: (open: boolean) => void;
+  /** Extra class names on the root <div>. */
   class?: string;
 }
 
-/** Collapsible container for one tool call. */
+/** Collapsible container for one tool call, closed by default. Compose with ToolHeader and ToolContent. Takes no attributes besides class. */
 export function Tool(props: ToolProps) {
   return (
     <Disclosure
@@ -53,15 +58,20 @@ export function Tool(props: ToolProps) {
 }
 
 export interface ToolHeaderProps {
-  /** Tool name, e.g. "web_search". */
+  /** Tool name, e.g. "web_search", in monospace. */
   name: string;
-  /** What the call does, e.g. the command or file path. Shown after the name, truncated, with the full text as a tooltip. */
+  /** What the call does, e.g. the command or file path. Shown after the name, truncated, with the full text as a tooltip. Default none. */
   detail?: string;
+  /** Shown as a ToolStatus badge. */
   state: ToolState;
-  /** Optional duration text, e.g. "1.2s". */
+  /** Duration text after the badge, e.g. "1.2s". Default none. */
   duration?: string;
 }
 
+/**
+ * Status badge of a call: "Pending", "Running" (with a spinner), "Awaiting approval", "Completed", "Error", "Denied" or
+ * "Interrupted", in the state's tone. ToolHeader draws one; use it alone in a custom header.
+ */
 export function ToolStatus(props: { state: ToolState }) {
   const meta = () => STATE_META[props.state];
   return (
@@ -72,6 +82,7 @@ export function ToolStatus(props: { state: ToolState }) {
   );
 }
 
+/** The button that toggles the call: wrench icon, name, detail, status badge, duration and a chevron. Takes no class or other attributes. */
 export function ToolHeader(props: ToolHeaderProps) {
   return (
     <Disclosure.Trigger class="ds-tool__trigger">
@@ -85,6 +96,7 @@ export function ToolHeader(props: ToolHeaderProps) {
   );
 }
 
+/** The call's details (ToolInput, ToolOutput); unmounted while the call is closed, once its closing animation ends. */
 export function ToolContent(props: { children?: JSX.Element }) {
   return (
     <Disclosure.Content class="ds-tool__content">
@@ -93,6 +105,7 @@ export function ToolContent(props: { children?: JSX.Element }) {
   );
 }
 
+/** The call's parameters under a "Parameters" heading, pretty-printed as JSON in a CodeBlock (with a Copy button). */
 export function ToolInput(props: { input: unknown }) {
   return (
     <section class="ds-tool__section">
@@ -103,12 +116,15 @@ export function ToolInput(props: { input: unknown }) {
 }
 
 export interface ToolOutputProps {
+  /** Result, in a CodeBlock under a "Result" heading: strings as they are, other values pretty-printed as JSON. Default none. */
   output?: unknown;
+  /** Error message under an "Error" heading, in a role="alert" box that replaces the output. Default none. */
   errorText?: string;
-  /** Label shown above the result. Default "json" for structured output, "text" for strings. */
+  /** Label shown above the result (no syntax highlighting). Default "json" for structured output, "text" for strings. */
   language?: string;
 }
 
+/** The call's result or error. Renders nothing while output is undefined and there is no errorText. */
 export function ToolOutput(props: ToolOutputProps) {
   const code = () => (typeof props.output === "string" ? props.output : json(props.output));
   return (

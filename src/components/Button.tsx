@@ -3,21 +3,27 @@ import type { JSX } from "@solidjs/web";
 import { callHandler } from "./callHandler";
 import "./Button.css";
 
+/**
+ * Every native button attribute is forwarded to the `<button>`; `type` defaults to "button" and `class` is added to the
+ * component's classes.
+ */
 export interface ButtonProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "prefix"> {
+  /** Visual emphasis. Default "primary". */
   variant?: "primary" | "secondary" | "ghost" | "danger";
+  /** Height (`--ds-control-height-*`), padding and, for "lg", font size. Default "md". */
   size?: "sm" | "md" | "lg";
-  /** "square" is the default rounded rectangle; "pill" is fully rounded; "circle" is for icon-only buttons. */
+  /** "square" is a rounded rectangle; "pill" is fully rounded; "circle" is a round, square-sized button for icon-only use. Default "square". */
   shape?: "square" | "pill" | "circle";
   /**
-   * Shows a spinner, sets aria-busy and blocks interaction. The button stays focusable (`aria-disabled`, not `disabled`),
-   * so pressing a button that then loads does not drop focus to the page.
+   * Shows a spinner before the label, sets aria-busy and ignores presses. The button stays focusable (`aria-disabled`,
+   * not `disabled`), so pressing a button that then loads does not drop focus to the page. Default false.
    */
   loading?: boolean;
   /** Content rendered before the label (e.g. an icon). */
   prefix?: JSX.Element;
   /** Content rendered after the label. */
   suffix?: JSX.Element;
-  /** Stretch to the width of the container. */
+  /** Stretch to the width of the container. Default false. */
   fullWidth?: boolean;
 }
 
@@ -47,8 +53,10 @@ function ButtonContent(props: ButtonStyle & { loading?: boolean }) {
 }
 
 /**
- * A Button. `disabled` takes it out of the tab order; `aria-disabled="true"` (and `loading`) keep it focusable but inert:
- * use that for a button that disables itself when pressed (a pager's Next on the last page), so focus is not dropped.
+ * A native `<button>`. `disabled` takes it out of the tab order; `aria-disabled="true"` (and `loading`) keep it focusable
+ * but inert, so a press runs no onClick, reaches no parent click handler and submits no form: use that for a button that
+ * disables itself when pressed (a pager's Next on the last page), so focus is not dropped. With `disabled` too, the
+ * button is just disabled (no aria-disabled).
  */
 export function Button(props: ButtonProps) {
   const rest = omit(props, ...STYLE_PROPS, "loading", "disabled", "onClick", "aria-disabled");
@@ -69,13 +77,20 @@ export function Button(props: ButtonProps) {
   );
 }
 
+/** Every native anchor attribute is forwarded to the `<a>`; `class` is added to the component's classes. */
 export interface ButtonLinkProps extends Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, "prefix" | "shape"> {
   href: string;
+  /** As on Button. Default "primary". */
   variant?: ButtonProps["variant"];
+  /** As on Button. Default "md". */
   size?: ButtonProps["size"];
+  /** As on Button. Default "square". */
   shape?: ButtonProps["shape"];
+  /** Content rendered before the label (e.g. an icon). */
   prefix?: JSX.Element;
+  /** Content rendered after the label. */
   suffix?: JSX.Element;
+  /** Stretch to the width of the container. Default false. */
   fullWidth?: boolean;
 }
 

@@ -5,13 +5,18 @@ import { Slider } from "../../../components/Slider";
 import "./Slider.css";
 
 const props: PropRow[] = [
-  ["label", "string", "required", "Visible label and accessible name."],
-  ["value / defaultValue", "number", "min", "Controlled / initial value."],
+  ["label", "string", "required", "Visible label, bound to the input as its accessible name."],
+  ["value", "number", "-", "Controlled value: user input only calls onChange; the readout and fill keep this value until you change it."],
+  ["defaultValue", "number", "min", "Initial value when uncontrolled."],
   ["min / max / step", "number", "0 / 100 / 1", "Range and increment."],
-  ["showValue", "boolean", "false", "Shows the current value beside the label."],
-  ["format", "(value: number) => string", "-", "Display and aria-valuetext formatting."],
-  ["disabled", "boolean", "false", "Prevents interaction."],
-  ["onChange", "(value: number) => void", "-", "Called while dragging or using the keyboard."],
+  ["showValue", "boolean", "false", "Shows the current value beside the label, in an output element tied to the input."],
+  ["format", "(value: number) => string", "String", "Formats the shown value and sets aria-valuetext (no aria-valuetext without it)."],
+  ["disabled", "boolean", "false", "Prevents interaction and removes the slider from the Tab order."],
+  ["onChange", "(value: number) => void", "-", "Called with the new number on every input event: while dragging and on each key press."],
+  ["id", "string", "generated", "Id of the input; the label and the readout point at it."],
+  ["class", "string", "-", "Extra class names on the wrapper div, not the input."],
+  ["style", "JSX.CSSProperties", "-", "Inline style on the input, merged with the --ds-slider-pct fill variable."],
+  ["...rest", "input attributes", "-", "Forwarded to the input: name, aria-describedby, data-* and so on."],
 ];
 
 export default function SliderPage() {

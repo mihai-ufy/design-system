@@ -8,7 +8,8 @@ const tasks = extract((s: State) => [...s.document.querySelectorAll(".ds-task")]
   expanded: t.querySelector(".ds-task__trigger")?.getAttribute("aria-expanded"),
   content: !!t.querySelector(".ds-task__content"),
   title: t.querySelector(".ds-task__title")?.textContent ?? "",
-  statusLabelled: [...t.querySelectorAll(".ds-task__status")].every((x) => x.getAttribute("data-status") === "running" || !!x.querySelector("[aria-label]")),
+  // Every status icon has a label, the running spinner too ("In progress").
+  statusLabelled: [...t.querySelectorAll(".ds-task__status")].every((x) => !!x.querySelector("[aria-label]")),
 })));
 // Content stays mounted while it animates closed: it follows aria-expanded within a second.
 export const task_expanded_matches_content = always(eventually(() => tasks.current.every((t) => (t.expanded === "true") === t.content)).within(1, "seconds"));

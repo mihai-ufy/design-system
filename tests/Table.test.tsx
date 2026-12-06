@@ -1,114 +1,84 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell } from "../src/components/Table";
+import { Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell, type TableProps, type TableCellProps } from "../src/components/Table";
+
+const attrs = (el: Element) => Object.fromEntries([...el.attributes].map((a) => [a.name, a.value]));
 
 describe("Table", () => {
-  it("renders structure with classes", () => {
+  it.each<[string, TableProps, string, string]>([
+    ["no props", {}, "ds-table ds-table--md", "ds-table-wrap"],
+    ["size, striped, hoverable, class", { size: "sm", striped: true, hoverable: true, class: "extra" }, "ds-table ds-table--sm ds-table--striped ds-table--hoverable extra", "ds-table-wrap"],
+    ["caption too", { size: "sm", striped: true, hoverable: true, caption: "c", class: "k" }, "ds-table ds-table--sm ds-table--striped ds-table--hoverable k", "ds-table-wrap"],
+    ["wrap", { wrap: true }, "ds-table ds-table--md ds-table--wrap", "ds-table-wrap"],
+    ["fullWidth={false}", { fullWidth: false }, "ds-table ds-table--md ds-table--fit", "ds-table-wrap ds-table-wrap--fit"],
+    ["plainHeaders", { plainHeaders: true }, "ds-table ds-table--md ds-table--plain-headers", "ds-table-wrap"],
+  ])("%s: exact classes on the table and its focusable region, no own prop on the DOM", (_, props, table, wrap) => {
+    const { container } = mount(() => <Table {...props} />);
+    const w = container.querySelector(".ds-table-wrap")!;
+    expect(attrs(w)).toEqual({ class: wrap, role: "region", tabindex: "0", "aria-label": "Scrollable table" });
+    expect(attrs(w.querySelector("table")!)).toEqual({ class: table });
+  });
+  it("forwards native attributes; aria-label names both the scroll region and the table, scope=\"row\" replaces a header cell's default", () => {
     const { container } = mount(() => (
-      <Table>
-        <TableHead><TableRow><TableHeaderCell>Name</TableHeaderCell></TableRow></TableHead>
-        <TableBody><TableRow><TableCell>Bob</TableCell></TableRow></TableBody>
+      <Table aria-label="Users" size="lg" striped data-x="1" id="t">
+        <TableHead id="h"><TableRow id="r"><TableHeaderCell id="th">Name</TableHeaderCell></TableRow></TableHead>
+        <TableBody id="b"><TableRow><TableHeaderCell align="end" scope="row">Bob</TableHeaderCell><TableCell colspan={2} id="td">x</TableCell></TableRow></TableBody>
+        <TableFooter id="f" />
       </Table>
     ));
-    expect(container.querySelector("thead")!.className).toContain("ds-table__head");
-    expect(container.querySelector("tbody")!.className).toContain("ds-table__body");
-    expect(container.querySelector("tr")!.className).toContain("ds-table__row");
-    expect(container.querySelector("td")!.className).toContain("ds-table__td");
-    expect(container.querySelector("th")!.className).toContain("ds-table__th");
-    expect(container.querySelector("th")!.getAttribute("scope")).toBe("col");
-    expect(container.querySelector("td")!.textContent).toBe("Bob");
+    expect(attrs(container.querySelector(".ds-table-wrap")!)).toEqual({ class: "ds-table-wrap", role: "region", tabindex: "0", "aria-label": "Users" });
+    expect(attrs(container.querySelector("table")!)).toEqual({ class: "ds-table ds-table--lg ds-table--striped", "aria-label": "Users", "data-x": "1", id: "t" });
+    expect(attrs(container.querySelector("thead")!)).toEqual({ class: "ds-table__head", id: "h" });
+    expect(attrs(container.querySelector("tr")!)).toEqual({ class: "ds-table__row", id: "r" });
+    expect(attrs(container.querySelector("th")!)).toEqual({ class: "ds-table__th", scope: "col", id: "th" });
+    expect(attrs(container.querySelector("tbody")!)).toEqual({ class: "ds-table__body", id: "b" });
+    expect(attrs(container.querySelector("tbody th")!)).toEqual({ class: "ds-table__th ds-table__th--end", scope: "row" });
+    expect(attrs(container.querySelector("td")!)).toEqual({ class: "ds-table__td", colspan: "2", id: "td" });
+    expect(attrs(container.querySelector("tfoot")!)).toEqual({ class: "ds-table__foot", id: "f" });
   });
-  it("wrapper is a focusable labelled region", () => {
-    const a = mount(() => <Table />);
-    const w = a.container.querySelector(".ds-table-wrap")!;
-    expect(w.getAttribute("role")).toBe("region");
-    expect(w.getAttribute("tabindex")).toBe("0");
-    expect(w.getAttribute("aria-label")).toBe("Scrollable table");
-    const b = mount(() => <Table aria-label="Users" />);
-    expect(b.container.querySelector(".ds-table-wrap")!.getAttribute("aria-label")).toBe("Users");
+  it.each<[string, Record<"head" | "body" | "foot" | "row", string | undefined>, string[]]>([
+    ["", { head: undefined, body: undefined, foot: undefined, row: undefined }, ["ds-table__head", "ds-table__body", "ds-table__foot", "ds-table__row"]],
+    [" merged with class", { head: "h", body: "b", foot: "f", row: "r" }, ["ds-table__head h", "ds-table__body b", "ds-table__foot f", "ds-table__row r"]],
+  ])("renders thead, tbody, tfoot and tr with their classes%s", (_, c, [head, body, foot, row]) => {
+    const { container } = mount(() => (
+      <Table>
+        <TableHead class={c.head}><TableRow class={c.row}><TableHeaderCell>Name</TableHeaderCell></TableRow></TableHead>
+        <TableBody class={c.body}><TableRow class={c.row}><TableCell>Bob</TableCell></TableRow></TableBody>
+        <TableFooter class={c.foot}><TableRow class={c.row}><TableCell>Total</TableCell></TableRow></TableFooter>
+      </Table>
+    ));
+    expect(attrs(container.querySelector("thead")!)).toEqual({ class: head });
+    expect(attrs(container.querySelector("tbody")!)).toEqual({ class: body });
+    expect(attrs(container.querySelector("tfoot")!)).toEqual({ class: foot });
+    expect([...container.querySelectorAll("tr")].map((r) => attrs(r))).toEqual([{ class: row }, { class: row }, { class: row }]);
+    expect([...container.querySelectorAll("th, td")].map((c) => c.textContent)).toEqual(["Name", "Bob", "Total"]);
   });
-  it("size, striped, hoverable classes", () => {
-    const a = mount(() => <Table />);
-    const t = a.container.querySelector("table")!;
-    expect(t.className).toContain("ds-table--md");
-    expect(t.className).not.toContain("striped");
-    expect(t.className).not.toContain("hoverable");
-    const b = mount(() => <Table size="sm" striped hoverable class="extra" />);
-    const u = b.container.querySelector("table")!;
-    expect(u.className).toContain("ds-table--sm");
-    expect(u.className).toContain("ds-table--striped");
-    expect(u.className).toContain("ds-table--hoverable");
-    expect(u.className).toContain("extra");
+  it.each<[TableCellProps, string, string]>([
+    [{}, "ds-table__td", "ds-table__th"],
+    [{ align: "start" }, "ds-table__td", "ds-table__th"],
+    [{ align: "center" }, "ds-table__td ds-table__td--center", "ds-table__th ds-table__th--center"],
+    [{ align: "center", class: "y" }, "ds-table__td ds-table__td--center y", "ds-table__th ds-table__th--center y"],
+    [{ align: "end", class: "k" }, "ds-table__td ds-table__td--end k", "ds-table__th ds-table__th--end k"],
+    [{ wrap: true }, "ds-table__td ds-table__td--wrap", "ds-table__th ds-table__th--wrap"],
+  ])("cells %o: exact classes, header cells get scope=\"col\", align and wrap are not passed to the DOM", (props, td, th) => {
+    const { container } = mount(() => (
+      <Table>
+        <TableHead><TableRow><TableHeaderCell {...props}>a</TableHeaderCell></TableRow></TableHead>
+        <TableBody><TableRow><TableCell {...props}>b</TableCell></TableRow></TableBody>
+      </Table>
+    ));
+    expect(attrs(container.querySelector("th")!)).toEqual({ class: th, scope: "col" });
+    expect(attrs(container.querySelector("td")!)).toEqual({ class: td });
   });
-  it("caption renders only when provided", () => {
+  it("caption renders below the table only when provided", () => {
+    useStyles("src/components/Table.css");
     const a = mount(() => <Table />);
     expect(a.container.querySelector("caption")).toBeNull();
     const b = mount(() => <Table caption="My caption" />);
     const cap = b.container.querySelector("caption")!;
+    expect(attrs(cap)).toEqual({ class: "ds-table__caption" });
     expect(cap.textContent).toBe("My caption");
-    expect(cap.className).toContain("ds-table__caption");
-  });
-  it("does not leak custom props to DOM and forwards others", () => {
-    const { container } = mount(() => <Table size="lg" striped data-x="1" id="t" />);
-    const t = container.querySelector("table")!;
-    expect(t.getAttribute("data-x")).toBe("1");
-    expect(t.id).toBe("t");
-    expect(t.hasAttribute("striped")).toBe(false);
-    expect(t.hasAttribute("size")).toBe(false);
-  });
-  it("cell alignment classes", () => {
-    const { container } = mount(() => (
-      <Table><TableBody><TableRow>
-        <TableCell>a</TableCell><TableCell align="start">b</TableCell><TableCell align="center">c</TableCell><TableCell align="end" class="k">d</TableCell>
-      </TableRow></TableBody>
-      <TableHead><TableRow>
-        <TableHeaderCell>a</TableHeaderCell><TableHeaderCell align="start">b</TableHeaderCell><TableHeaderCell align="center">c</TableHeaderCell><TableHeaderCell align="end" scope="row">d</TableHeaderCell>
-      </TableRow></TableHead></Table>
-    ));
-    const td = [...container.querySelectorAll("td")];
-    expect(td[0].className).not.toContain("--");
-    expect(td[1].className).not.toContain("--");
-    expect(td[2].className).toContain("ds-table__td--center");
-    expect(td[3].className).toContain("ds-table__td--end");
-    expect(td[3].className).toContain("k");
-    const th = [...container.querySelectorAll("th")];
-    expect(th[0].className).not.toContain("--");
-    expect(th[1].className).not.toContain("--");
-    expect(th[2].className).toContain("ds-table__th--center");
-    expect(th[3].className).toContain("ds-table__th--end");
-    expect(th[3].getAttribute("scope")).toBe("row");
-    expect(th[0].getAttribute("scope")).toBe("col");
-  });
-  it("section classes merge custom class", () => {
-    const { container } = mount(() => (
-      <Table><TableHead class="h"><TableRow class="r" /></TableHead><TableBody class="b" /></Table>
-    ));
-    expect(container.querySelector("thead")!.className).toContain("h");
-    expect(container.querySelector("tbody")!.className).toContain("b");
-    expect(container.querySelector("tr")!.className).toContain("r");
-  });
-  it("does not leak own props; exact classes", () => {
-    const { container } = mount(() => (
-      <Table size="sm" striped hoverable caption="c" class="k">
-        <TableHead class="h"><TableRow class="r"><TableHeaderCell align="end" class="x">a</TableHeaderCell></TableRow></TableHead>
-        <TableBody class="b"><TableRow><TableCell align="center" class="y">a</TableCell></TableRow></TableBody>
-      </Table>
-    ));
-    const names = (s: string) => [...container.querySelector(s)!.attributes].map((a) => a.name).sort();
-    expect(names("table")).toEqual(["class"]);
-    expect(container.querySelector("table")!.className).toBe("ds-table ds-table--sm ds-table--striped ds-table--hoverable k");
-    expect(names("thead")).toEqual(["class"]);
-    expect(container.querySelector("thead")!.className).toBe("ds-table__head h");
-    expect(container.querySelector("tbody")!.className).toBe("ds-table__body b");
-    expect(container.querySelector("tr")!.className).toBe("ds-table__row r");
-    expect(container.querySelector("th")!.className).toBe("ds-table__th ds-table__th--end x");
-    expect(names("th")).toEqual(["class", "scope"]);
-    expect(container.querySelector("td")!.className).toBe("ds-table__td ds-table__td--center y");
-    expect(names("td")).toEqual(["class"]);
-    const e = mount(() => <Table><TableHead><TableRow><TableHeaderCell>a</TableHeaderCell></TableRow></TableHead><TableBody><TableRow><TableCell>b</TableCell></TableRow></TableBody></Table>);
-    const t = (s: string) => e.container.querySelector(s)!.className.trim();
-    expect([t("table"), t("thead"), t("tbody"), t("tr"), t("th"), t("td")]).toEqual([
-      "ds-table ds-table--md", "ds-table__head", "ds-table__body", "ds-table__row", "ds-table__th", "ds-table__td"]);
+    expect(getComputedStyle(cap).captionSide).toBe("bottom");
   });
   it("cells stay on one line unless the table, the cell or the header cell has wrap", () => {
     useStyles("src/components/Table.css");
@@ -123,11 +93,9 @@ describe("Table", () => {
     expect(ws(".t1 td:first-child")).toBe("nowrap");
     expect(ws(".t1 td:last-child")).toBe("normal");
     expect(ws(".t2 td")).toBe("normal");
-    // Between words only: \`anywhere\` would let the table squeeze short words such as file.ts into "file.t" / "s".
+    // Between words only: `anywhere` would let the table squeeze short words such as file.ts into "file.t" / "s".
     expect(getComputedStyle(container.querySelector(".t2 td")!).overflowWrap).toBe("break-word");
     expect(getComputedStyle(container.querySelector(".t1 td:last-child")!).overflowWrap).toBe("break-word");
-    expect(container.querySelector(".t2")!.className).toContain("ds-table--wrap");
-    for (const el of container.querySelectorAll("table, th, td")) expect(el.hasAttribute("wrap")).toBe(false);
   });
   it("fills the container's width unless fullWidth={false}, which sizes the table and its wrapper to the content", () => {
     useStyles("src/components/Table.css");
@@ -137,13 +105,10 @@ describe("Table", () => {
     </>);
     const style = (sel: string) => getComputedStyle(container.querySelector(sel)!);
     expect(style("table.full").width).toBe("100%");
-    expect(container.querySelector("table.full")!.parentElement!.className).toBe("ds-table-wrap");
     expect(style("table.fit").width).toBe("auto");
-    const wrap = container.querySelector("table.fit")!.parentElement!;
-    expect(wrap.className).toBe("ds-table-wrap ds-table-wrap--fit");
-    expect(getComputedStyle(wrap).width).toBe("fit-content");
-    expect(getComputedStyle(wrap).maxWidth).toBe("100%");
-    expect(container.querySelector("table.fit")!.hasAttribute("fullwidth")).toBe(false);
+    const wrap = getComputedStyle(container.querySelector("table.fit")!.parentElement!);
+    expect(wrap.width).toBe("fit-content");
+    expect(wrap.maxWidth).toBe("100%");
   });
   it("headers are small uppercase labels unless plainHeaders, which keeps their text as written at the cells' size", () => {
     useStyles("src/components/Table.css");
@@ -158,16 +123,5 @@ describe("Table", () => {
     expect(th(".plain").letterSpacing).toBe("normal");
     expect(th(".plain").fontSize).not.toBe("11px");
     expect(th(".plain").fontSize).toBe(getComputedStyle(container.querySelector("table.plain")!).fontSize);
-    expect(container.querySelector("table.plain")!.className).toBe("ds-table ds-table--md ds-table--plain-headers plain");
-    expect(container.querySelector("table.plain")!.hasAttribute("plainheaders")).toBe(false);
-  });
-  it("footer renders tfoot with class", () => {
-    const { container } = mount(() => (
-      <Table><TableFooter class="f"><TableRow><TableCell>Total</TableCell></TableRow></TableFooter></Table>
-    ));
-    const f = container.querySelector("tfoot")!;
-    expect(f.className).toContain("ds-table__foot");
-    expect(f.className).toContain("f");
-    expect(f.textContent).toBe("Total");
   });
 });
