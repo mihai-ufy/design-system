@@ -5,11 +5,13 @@ import type { JSX } from "@solidjs/web";
 import { createCopy } from "./createCopy";
 
 export interface CodeBlockProps extends JSX.HTMLAttributes<HTMLDivElement> {
+  /** Code to show and copy. One trailing newline is not shown as an empty line; the copy keeps it. */
   code: string;
-  /** Shown in the header as a label (e.g. "tsx"). */
+  /** Label shown in the header (e.g. "tsx") when there is no `filename`; it applies no syntax highlighting. */
   language?: string;
-  /** Optional file name shown in the header. */
+  /** File name shown in the header, in place of `language`. */
   filename?: string;
+  /** Numbers each line (default false); the numbers are CSS-generated, so they are not selected or copied. */
   lineNumbers?: boolean;
   /** Caps the height of the code area, which then scrolls (px number or CSS length such as "50vh"). Default: no cap. */
   maxHeight?: number | string;

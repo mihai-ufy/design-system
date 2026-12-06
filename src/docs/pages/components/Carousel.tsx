@@ -19,10 +19,11 @@ import "./Carousel.css";
 const props: PropRow[] = [
   ["Carousel orientation", '"horizontal" | "vertical"', '"horizontal"', "Scroll axis; also selects which arrow keys navigate."],
   ["Carousel class", "string", "-", "Extra class names on the root region."],
+  ["Carousel ...rest", "div attributes", "-", "aria-label (give every carousel one), id, style and so on go to the root. Your onKeyDown runs first; call preventDefault() to skip the built-in keys."],
   ["--ds-carousel-control-offset", "CSS length", "var(--ds-space-2)", "Inset of the prev/next buttons. Negative values (e.g. -44px) move them outside the slides."],
-  ["CarouselContent", "div props", "-", "Scroll-snap viewport. Focusable (tabindex 0) so arrow keys, Home and End work."],
+  ["CarouselContent", "div props", "-", "Scroll-snap viewport. Focusable (tabindex 0) so arrow keys, Home and End work; ref is forwarded. A vertical carousel needs a height on it."],
   ["CarouselItem", "div props", "-", "One slide (role=group, aria-roledescription=slide, labelled \"n of m\" unless you pass aria-label). Full width by default; set flex-basis for several per view."],
-  ["CarouselPrevious / CarouselNext", "button props", "-", "Page by one viewport and land on a slide; rapid clicks add up. aria-disabled at the ends so focus stays put. Children replace the default arrow icon."],
+  ["CarouselPrevious / CarouselNext", "button props", "-", "Page by one viewport and land on a slide; rapid clicks add up. aria-disabled at the ends so focus stays put. Children replace the default arrow icon; your onClick runs first, and preventDefault() skips the scroll."],
 ];
 
 const slides = [1, 2, 3, 4, 5];
@@ -53,9 +54,9 @@ export default function CarouselPage() {
         <Code code={`import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@neaguio/design-system";`} />
       </Section>
 
-      <Section title="Vertical" description={<>Set <code>orientation="vertical"</code>; Up and Down then move between slides.</>}>
+      <Section title="Vertical" description={<>Set <code>orientation="vertical"</code> and give <code>CarouselContent</code> a height; Up and Down then move between slides.</>}>
         <Example class="car__demo" code={`<Carousel orientation="vertical" aria-label="Vertical slides">
-  <CarouselContent>…</CarouselContent>
+  <CarouselContent style={{ height: "160px" }}>…</CarouselContent>
   <CarouselPrevious />
   <CarouselNext />
 </Carousel>`}>
@@ -137,7 +138,7 @@ export default function CarouselPage() {
       <Section title="Accessibility">
         <ul>
           <li>Root is <code>role="region"</code> with <code>aria-roledescription="carousel"</code>; slides are groups with <code>aria-roledescription="slide"</code>.</li>
-          <li>Focus the viewport and press Left/Right (Up/Down when vertical) to move between slides; Home and End jump to the ends. Arrow keys inside slide controls (text fields, sliders, menus) are left to those controls.</li>
+          <li>Focus the viewport and press Left/Right (Up/Down when vertical) to page like the buttons, which take the same keys; Home and End jump to the ends. In right-to-left pages Left and Right swap. Arrow keys inside slide controls (text fields, sliders, menus) are left to those controls.</li>
           <li>Tabbing to a control in a hidden slide scrolls that slide into view.</li>
           <li>Buttons are labelled "Previous slide" / "Next slide" and use <code>aria-disabled</code> at the ends, so a focused button keeps focus.</li>
           <li>A visually hidden live region announces "Slide n of m" after each move.</li>

@@ -1,16 +1,26 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { CommandMenu } from "../../../components/CommandMenu";
 import { Button } from "../../../components/Button";
 
 const props: PropRow[] = [
-  ["items", "CommandItem[]", "required", "{ id, label, group?, shortcut?, icon?, keywords?, onSelect? }"],
-  ["open / defaultOpen", "boolean", "-", "Controlled / initial open state."],
-  ["onOpenChange", "(open: boolean) => void", "-", "Open state callback."],
-  ["placeholder", "string", "'Type a command or search...'", "Input placeholder."],
-  ["hotkey", "boolean", "true", "Toggle with Cmd/Ctrl+K."],
-  ["emptyText", "string", "'No results found.'", "Shown when nothing matches."],
+  ["items", "CommandItem[]", "required", "Commands in display order; typing filters them by label and keywords (case-insensitive)."],
+  ["open", "boolean", "-", "Open state; setting it makes the menu controlled."],
+  ["defaultOpen", "boolean", "false", "Initial open state when uncontrolled."],
+  ["onOpenChange", "(open: boolean) => void", "-", "Called with the new state on Cmd/Ctrl+K, Escape, a press outside or running a command, also when controlled."],
+  ["placeholder", "string", '"Type a command or search..."', "Input placeholder."],
+  ["hotkey", "boolean", "true", "Toggle with Cmd/Ctrl+K anywhere on the page. Read once, when the menu is created."],
+  ["emptyText", "string", '"No results found."', "Shown when nothing matches."],
+];
+const itemProps: PropRow[] = [
+  ["id", "string", "required", "Unique among the items; the option's element id is ds-cmd-<id>."],
+  ["label", "string", "required", "Option text; searched."],
+  ["group", "string", "-", "Heading shown above each run of consecutive items with the same group. Items are not reordered, so keep a group's items together."],
+  ["shortcut", "string", "-", "Hint shown on the right; display only, the menu does not bind it."],
+  ["icon", "JSX.Element", "-", "Leading icon, hidden from screen readers."],
+  ["keywords", "string", "-", "Extra search terms, matched like the label."],
+  ["onSelect", "() => void", "-", "Runs on Enter or a click, after the menu has closed."],
 ];
 
 export default function CommandMenuPage() {
@@ -55,13 +65,19 @@ const items = [
       <Section title="Accessibility">
         <ul>
           <li>The input is a <code>combobox</code> controlling a <code>listbox</code>; the highlighted option is exposed with <code>aria-activedescendant</code>.</li>
-          <li>Arrow keys move, Enter runs, Escape closes; focus is trapped and restored.</li>
+          <li>The dialog is labelled "Command menu" and the input "Search commands" (fixed English labels).</li>
+          <li>Up and Down arrows move the highlight and wrap around, Enter runs it, Escape closes; focus is trapped and restored.</li>
           <li>Empty state is announced via <code>role="status"</code>.</li>
         </ul>
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="CommandMenu">
+          <PropsTable rows={props} />
+        </SubSection>
+        <SubSection title="CommandItem" description="Fields of an entry in items.">
+          <PropsTable rows={itemProps} label="Item props" />
+        </SubSection>
       </Section>
     </PageShell>
   );

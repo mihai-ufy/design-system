@@ -14,7 +14,7 @@ const sts = extract((s: State) => [...s.document.querySelectorAll(".ds-stacktrac
   return { expanded: t?.getAttribute("aria-expanded"), body: !!r.querySelector(".ds-stacktrace__body"), bodyId: r.querySelector(".ds-stacktrace__body")?.id ?? null, ctl,
     frames: frames.length, internal, hidden: hidden === undefined ? null : Number(hidden), showInternal: cb?.checked ?? null };
 }));
-// Content stays mounted while it animates closed: it follows aria-expanded within a second.
+// The body has no closing animation: it mounts and unmounts with aria-expanded (checked within a second).
 export const stacktrace_expanded_matches_body = always(eventually(() => sts.current.every((x) => (x.expanded === "true") === x.body)).within(1, "seconds"));
 export const stacktrace_controls_points_to_body = always(() => sts.current.every((x) => !x.body || x.bodyId === x.ctl));
 export const stacktrace_internal_filter_consistent = always(() => sts.current.every((x) => !x.body || x.showInternal === null || (x.showInternal ? x.internal === x.hidden : x.internal === 0)));

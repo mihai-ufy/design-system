@@ -7,25 +7,39 @@ import { createDialog, DialogContent, DialogOverlay, DialogPortal } from "./dial
 import { useOverlayDir } from "./overlayDir";
 
 export interface CommandItem {
+  /** Unique among the items; the option's element id is `ds-cmd-<id>`. */
   id: string;
+  /** Option text; searched. */
   label: string;
-  /** Section heading; items with the same group are listed together. */
+  /**
+   * Section heading, shown above each run of consecutive items with the same group. Items are not reordered, so keep
+   * a group's items together.
+   */
   group?: string;
+  /** Hint shown on the right; display only, the menu does not bind it. */
   shortcut?: string;
+  /** Leading icon, hidden from screen readers. */
   icon?: JSX.Element;
-  /** Extra search terms. */
+  /** Extra search terms, matched like the label. */
   keywords?: string;
+  /** Runs on Enter or a click, after the menu has closed. */
   onSelect?: () => void;
 }
 
 export interface CommandMenuProps {
+  /** Commands in display order; typing filters them by label and keywords (case-insensitive). */
   items: CommandItem[];
+  /** Open state; setting it makes the menu controlled. */
   open?: boolean;
+  /** Initial open state when uncontrolled. Default false. */
   defaultOpen?: boolean;
+  /** Called with the new state on Cmd/Ctrl+K, Escape, a press outside or running a command, also when controlled. */
   onOpenChange?: (open: boolean) => void;
+  /** Default "Type a command or search...". */
   placeholder?: string;
-  /** Open with Cmd/Ctrl+K (default true). */
+  /** Toggle with Cmd/Ctrl+K anywhere on the page (default true). Read once, when the menu is created. */
   hotkey?: boolean;
+  /** Shown when nothing matches. Default "No results found.". */
   emptyText?: string;
 }
 

@@ -9,12 +9,13 @@ import { createCopy } from "../createCopy";
 import "./StackTrace.css";
 
 export interface StackFrame {
+  /** The trimmed line; a frame without a file location also loses its leading "at ". */
   raw: string;
   fn?: string;
   file?: string;
   line?: number;
   col?: number;
-  /** True for node_modules / node: / internal frames. */
+  /** True for node_modules, node: and internal/ frames, and for frames without a file location (e.g. `new Promise (<anonymous>)`). */
   internal: boolean;
 }
 
@@ -26,7 +27,7 @@ export interface ParsedStackTrace {
 
 const FRAME_RE = /^\s*at\s+(?:(.+?)\s+\()?(.+?):(\d+):(\d+)\)?\s*$/;
 
-/** Parses a V8-style stack string into error type, message and frames. */
+/** Parses a V8-style stack string into error type (default "Error"), message and frames. */
 export function parseStackTrace(trace: string): ParsedStackTrace {
   const lines = trace.split("\n");
   const head: string[] = [];
@@ -56,15 +57,18 @@ export function parseStackTrace(trace: string): ParsedStackTrace {
 export interface StackTraceProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> {
   /** Raw stack trace text (V8 format). */
   trace: string;
-  /** Whether the frames list starts expanded. */
+  /** Whether the frames list starts expanded. Default true. */
   defaultOpen?: boolean;
-  /** Whether internal (node_modules / node:) frames start visible. */
+  /** Whether internal frames (see StackFrame.internal) start visible; a checkbox toggles them. Default false. */
   defaultShowInternal?: boolean;
-  /** Called when a frame with a file location is clicked. */
+  /** Called with the frame when a frame with a file location is pressed. Without it those frames are disabled buttons. */
   onFrameClick?: (frame: StackFrame) => void;
 }
 
-/** Failed tool call with a collapsible, filterable list of stack frames. */
+/**
+ * Failed tool call with a copy button and a collapsible, filterable list of stack frames. The root is a group named
+ * "Stack trace" unless `aria-label` says otherwise.
+ */
 export function StackTrace(props: StackTraceProps) {
   const rest = omit(props, "trace", "defaultOpen", "defaultShowInternal", "onFrameClick", "class", "aria-label");
   const parsed = createMemo(() => parseStackTrace(props.trace));

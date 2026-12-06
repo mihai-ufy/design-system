@@ -6,7 +6,9 @@ import "./LoadingDots.css";
 
 const props: PropRow[] = [
   ["size", '"sm" | "md" | "lg"', '"md"', "3px, 4px or 6px dots."],
-  ["label", "string", '"Loading"', "Accessible name."],
+  ["label", "string", '"Loading"', "Accessible name; an aria-label attribute can't override it."],
+  ["class", "string", "-", "Extra class names on the root."],
+  ["...rest", "span attributes", "-", "id, style, data-* and so on go to the root; role is always status."],
 ];
 
 export default function LoadingDotsPage() {

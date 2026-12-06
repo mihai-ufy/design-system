@@ -15,9 +15,10 @@ const TRACE = `TypeError: Cannot read properties of undefined (reading 'id')
 const props: PropRow[] = [
   ["trace", "string", "-", "Raw V8-style stack trace text."],
   ["defaultOpen", "boolean", "true", "Whether the frame list starts expanded."],
-  ["defaultShowInternal", "boolean", "false", "Show node_modules and node: frames initially."],
-  ["onFrameClick", "(frame: StackFrame) => void", "-", "Makes frames with a location clickable."],
-  ["class", "string", "-", "Extra class names."],
+  ["defaultShowInternal", "boolean", "false", "Show internal frames (node_modules, node:, internal/ and frames without a location) initially."],
+  ["onFrameClick", "(frame: StackFrame) => void", "-", "Makes frames with a location clickable; without it they are disabled buttons."],
+  ["aria-label", "string", '"Stack trace"', "Accessible name of the group."],
+  ["class", "string", "-", "Extra class names. Other HTML attributes pass through to the root."],
 ];
 
 export default function StackTracePage() {
@@ -41,10 +42,10 @@ export default function StackTracePage() {
       <Section title="Usage">
         <Code code={`import { StackTrace } from "@neaguio/design-system";
 
-<StackTrace trace={error.stack} />`} />
+<StackTrace trace={error.stack ?? String(error)} />`} />
       </Section>
 
-      <Section title="Collapsed, all frames" description={<>Internal frames (<code>node_modules</code>, <code>node:</code>) are hidden by default; <code>defaultShowInternal</code> reveals them.</>}>
+      <Section title="Collapsed, all frames" description={<>Internal frames (<code>node_modules</code>, <code>node:</code>, frames without a location) are hidden behind a checkbox; <code>defaultShowInternal</code> starts with them shown.</>}>
         <Example align="stretch" class="stk__demo" code={`<StackTrace trace={trace} defaultOpen={false} defaultShowInternal />`}>
           <StackTrace trace={TRACE} defaultOpen={false} defaultShowInternal />
         </Example>
