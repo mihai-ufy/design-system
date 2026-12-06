@@ -10,21 +10,33 @@ import { useControllable } from "./useControllable";
 import { Icon } from "../icons/Icon";
 import { calendar as calendarGlyph, x } from "../icons/glyphs";
 
+/**
+ * `class` goes on the root span (which also holds the clear button and, with `name`, a hidden input). `id` (default
+ * generated), aria-*, `style` and other attributes go on the trigger button, or on the date input in native mode, where
+ * an `onClick` is not called.
+ */
 export interface DatePickerProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, "onChange" | "value" | "children" | "name"> {
-  /** Selected date (controlled). Use null for "no date". */
+  /** Selected date (controlled). Use null for "no date". Picking or clearing only calls onChange; the field keeps this value until you update it. */
   value?: Date | null;
+  /** Initial date when uncontrolled. Default null. */
   defaultValue?: Date | null;
+  /** Called with the picked date (at local midnight), or null when cleared; also when controlled. */
   onChange?: (date: Date | null) => void;
-  /** Text shown when no date is selected. */
+  /** Text shown when no date is selected. Default "Pick a date". */
   placeholder?: string;
+  /** Disables the trigger (or the native input) and hides the clear button. Default false. */
   disabled?: boolean;
+  /** Earliest selectable day (the time is ignored): earlier days are disabled in the calendar and rejected by the native input. */
   min?: Date;
+  /** Latest selectable day (the time is ignored): later days are disabled in the calendar and rejected by the native input. */
   max?: Date;
+  /** BCP 47 locale for the field text and the calendar. Default: the browser's. The native picker uses the device's language. */
   locale?: string;
+  /** First day of the calendar week: 0 Sunday, 1 Monday. Default 0. The native picker ignores it. */
   weekStart?: 0 | 1;
-  /** Intl.DateTimeFormat options used to format the trigger text. */
+  /** Intl.DateTimeFormat options used to format the field text. Default { dateStyle: "long" }. */
   formatOptions?: Intl.DateTimeFormatOptions;
-  /** Show a button that clears the selected date. */
+  /** Show a "Clear date" button while a date is set and the field isn't disabled; clearing focuses the field. Default false. */
   clearable?: boolean;
   /**
    * Use the platform's own date picker (`<input type="date">`).
@@ -37,9 +49,9 @@ export interface DatePickerProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButto
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
-/** Local calendar date as `YYYY-MM-DD` (the `<input type="date">` value format). */
+/** Local calendar date as `YYYY-MM-DD` (the `<input type="date">` value format); "" for null or undefined. */
 export const toISODate = (d: Date | null | undefined) => (d ? `${String(d.getFullYear()).padStart(4, "0")}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : "");
-/** Parses `YYYY-MM-DD` as a local date; null for empty or malformed input. */
+/** Parses `YYYY-MM-DD` as a local date; null for empty or malformed input and for days that don't exist (2024-02-30). */
 export const fromISODate = (s: string) => {
   const m = /^(\d{4,})-(\d{2})-(\d{2})$/.exec(s);
   if (!m) return null;
@@ -89,7 +101,8 @@ export function DatePicker(props: DatePickerProps) {
     return props["aria-label"] || hasLabelEl() ? `${id()} ${textId}` : undefined;
   };
 
-  // Focus the selected day (or today) rather than the "Previous month" button, as in the APG date picker dialog.
+  // Focus the calendar's tab stop (the selected day, else today, moved into min/max) rather than the "Previous month"
+  // button, as in the APG date picker dialog.
   const focusDay = (e: Event) => {
     e.preventDefault();
     const content = e.currentTarget as HTMLElement;

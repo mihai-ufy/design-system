@@ -3,15 +3,16 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Field } from "../../../components/Field";
 
 const props: PropRow[] = [
-  ["label", "JSX.Element", "-", "Visible label, associated with the control."],
-  ["description", "JSX.Element", "-", "Helper text; referenced by aria-describedby."],
-  ["error", "JSX.Element", "-", "Error message; sets aria-invalid on the control and is announced."],
-  ["orientation", '"vertical" | "horizontal"', '"vertical"', "Label above or beside the control."],
-  ["required", "boolean", "false", "Shows a marker and passes required to the control."],
+  ["label", "JSX.Element", "-", "Required. Visible label; its for attribute points at the control's id."],
+  ["description", "JSX.Element", "-", "Muted text under the control; its id is in the control's aria-describedby."],
+  ["error", "JSX.Element", "-", "Error message under the control, announced when it appears (role=\"alert\"); sets aria-invalid on the control and adds its id to aria-describedby, after the description's."],
+  ["orientation", '"vertical" | "horizontal"', '"vertical"', "Label above the control, or in a column beside it (--ds-formfield-label-width, 10rem when unset)."],
+  ["required", "boolean", "false", "Shows an asterisk after the label (hidden from assistive tech) and passes required to the control."],
   ["disabled", "boolean", "false", "Dims the label and passes disabled to the control."],
-  ["id", "string", "generated", "Control id; the label's for attribute points to it."],
-  ["children", "JSX.Element | (control) => JSX.Element", "-", "Render function receiving id, aria-describedby, aria-invalid, required, disabled to spread on the control."],
-  ["class", "string", "-", "Extra class names."],
+  ["id", "string", "generated", "Control id; the label's for attribute points to it, and the description and error ids are built from it."],
+  ["children", "JSX.Element | (control) => JSX.Element", "-", "Render function receiving id, aria-describedby, aria-invalid, required, disabled to spread on the control. Plain nodes are rendered as given and not wired: give your control the Field's id."],
+  ["class", "string", "-", "Added to the root's classes."],
+  ["...rest", "div attributes", "-", "style, aria-label (names the group), data-* and so on go to the root div; id goes to the control, and role is always group."],
 ];
 
 export default function FieldPage() {
@@ -58,6 +59,7 @@ export default function FieldPage() {
           <li><code>aria-describedby</code> lists the description and error ids; <code>aria-invalid="true"</code> is set when there is an error.</li>
           <li>The error has <code>role="alert"</code> so it is announced when it appears.</li>
           <li>The required marker is hidden from assistive tech; the control gets the native <code>required</code> attribute.</li>
+          <li>All of this reaches the control only through the render function. Plain children are not wired, so give your control the Field's <code>id</code> for the label to point at it.</li>
         </ul>
       </Section>
 

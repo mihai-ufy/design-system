@@ -1,44 +1,26 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
-import { Stack } from "../src/components/Stack";
-
-const root = (c: HTMLElement) => c.querySelector<HTMLElement>(".ds-stack")!;
+import { mount, useStyles } from "./helpers";
+import { Stack, type StackProps } from "../src/components/Stack";
 
 describe("Stack", () => {
-  it("defaults", () => {
-    const { container } = mount(() => <Stack>hi</Stack>);
-    const r = root(container);
-    expect(r.className).toContain("ds-stack--column");
-    expect(r.className).toContain("ds-stack--align-stretch");
-    expect(r.className).toContain("ds-stack--justify-start");
-    expect(r.className).not.toContain("wrap");
-    expect(r.style.getPropertyValue("--ds-stack-gap")).toBe("var(--ds-space-3)");
-    expect(r.textContent).toBe("hi");
-  });
-  it("props map to classes and gap", () => {
-    const { container } = mount(() => <Stack direction="row" align="center" justify="between" wrap gap={5} class="k" />);
-    const r = root(container);
-    expect(r.className).toContain("ds-stack--row");
-    expect(r.className).toContain("ds-stack--align-center");
-    expect(r.className).toContain("ds-stack--justify-between");
-    expect(r.className).toContain("ds-stack--wrap");
-    expect(r.className).toContain("k");
-    expect(r.style.getPropertyValue("--ds-stack-gap")).toBe("var(--ds-space-5)");
-  });
-  it("merges custom style and forwards attributes", () => {
-    const { container } = mount(() => <Stack style={{ color: "red" }} data-x="1" id="s" />);
-    const r = root(container);
-    expect(r.style.color).toBe("red");
-    expect(r.style.getPropertyValue("--ds-stack-gap")).toBe("var(--ds-space-3)");
-    expect(r.getAttribute("data-x")).toBe("1");
-    expect(r.id).toBe("s");
-    expect(r.hasAttribute("direction")).toBe(false);
-  });
-  it("does not leak own props; exact class", () => {
-    const { container } = mount(() => <Stack direction="row" gap={2} align="end" justify="center" wrap class="k">c</Stack>);
-    const r = root(container);
-    expect([...r.attributes].map((a) => a.name).sort()).toEqual(["class", "style"]);
-    expect(r.className).toBe("ds-stack ds-stack--row ds-stack--align-end ds-stack--justify-center ds-stack--wrap k");
-    expect(root(mount(() => <Stack />).container).className.trim()).toBe("ds-stack ds-stack--column ds-stack--align-stretch ds-stack--justify-start");
-  });
+  it.each([
+    { name: "defaults", props: {}, cls: "ds-stack ds-stack--column ds-stack--align-stretch ds-stack--justify-start", gap: 3, css: ["column", "stretch", "flex-start", false] },
+    { name: "row, center, between, wrap, gap 5", props: { direction: "row", align: "center", justify: "between", wrap: true, gap: 5, class: "k" }, cls: "ds-stack ds-stack--row ds-stack--align-center ds-stack--justify-between ds-stack--wrap k", gap: 5, css: ["row", "center", "space-between", true] },
+    { name: "row, end, center, wrap, gap 2", props: { direction: "row", align: "end", justify: "center", wrap: true, gap: 2, class: "k" }, cls: "ds-stack ds-stack--row ds-stack--align-end ds-stack--justify-center ds-stack--wrap k", gap: 2, css: ["row", "flex-end", "center", true] },
+    { name: "column, start, end, no wrap, gap 1, a string style (dropped)", props: { direction: "column", align: "start", justify: "end", wrap: false, gap: 1, style: "color: red" }, color: "", cls: "ds-stack ds-stack--column ds-stack--align-start ds-stack--justify-end", gap: 1, css: ["column", "flex-start", "flex-end", false] },
+  ] as { name: string; props: StackProps; color?: string; cls: string; gap: number; css: [string, string, string, boolean] }[])(
+    "$name: exact classes and flex styles, the gap step as --ds-stack-gap next to an object style; children and other attributes pass through, its own props don't",
+    ({ props, color = "red", cls, gap, css: [direction, align, justify, wrap] }) => {
+      useStyles("src/components/Stack.css");
+      const { container } = mount(() => <Stack style={{ color: "red" }} {...props} id="s" data-x="1">hi</Stack>);
+      const r = container.firstElementChild as HTMLElement;
+      expect(r.className).toBe(cls);
+      expect(r.style.getPropertyValue("--ds-stack-gap")).toBe(`var(--ds-space-${gap})`);
+      expect(r.style.color).toBe(color);
+      expect([r.id, r.getAttribute("data-x"), r.textContent]).toEqual(["s", "1", "hi"]);
+      expect([...r.attributes].map((a) => a.name).sort()).toEqual(["class", "data-x", "id", "style"]);
+      const s = getComputedStyle(r);
+      expect([s.display, s.flexDirection, s.alignItems, s.justifyContent, s.flexWrap === "wrap"]).toEqual(["flex", direction, align, justify, wrap]);
+    },
+  );
 });

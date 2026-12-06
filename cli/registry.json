@@ -804,10 +804,17 @@
       "name": "Menu",
       "status": "available",
       "category": "navigation",
-      "description": "Dropdown list of actions anchored to a trigger.",
+      "description": "A button (styled like Button) that opens a dropdown list of actions (role=\"menu\", portaled to <body> and labelled by the trigger) from a MenuEntry array: items with an optional icon, shortcut hint, danger style or link, separators and labelled groups. Arrow keys, Home/End and typeahead move through the items; selecting or Escape closes it and returns focus to the trigger.",
       "useWhen": [
         "row actions (more menu)",
-        "user account menu"
+        "user account menu",
+        "a handful of secondary actions behind one button"
+      ],
+      "avoidWhen": [
+        "choosing a value for a form field (use Select)",
+        "right-click actions on an area (use ContextMenu)",
+        "an app-level File / Edit / View bar (use Menubar)",
+        "navigation between pages (use NavigationMenu or links)"
       ],
       "keywords": [
         "dropdown",
@@ -818,52 +825,99 @@
       ],
       "related": [
         "Button",
+        "SplitButton",
+        "ContextMenu",
+        "Menubar",
         "Select"
       ],
       "props": [
         {
           "name": "trigger",
           "type": "JSX.Element",
-          "description": "Element that opens the menu.",
+          "description": "Content of the trigger <button> that Menu renders: text or an icon, not a Button or another control (it would end up inside a button).",
           "required": true
         },
         {
           "name": "items",
           "type": "MenuEntry[]",
-          "description": "Items, separators and groups.",
+          "description": "Items, separators ({ type: \"separator\" }, an <hr>) and groups ({ type: \"group\", label, items }, a role=\"group\" named by its visible label).",
           "required": true
         },
         {
           "name": "placement",
-          "type": "string",
-          "description": "e.g. bottom-start, top, right-start."
+          "type": "\"bottom-start\" | \"bottom\" | \"bottom-end\" | \"top-start\" | \"top\" | \"top-end\" | \"right-start\" | \"left-start\" | \"start-start\" | \"end-start\"",
+          "default": "bottom-start",
+          "description": "Where the menu opens; start and end follow the text direction, and it flips to the other side when there is no room."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "Disables the trigger."
+          "default": "false",
+          "description": "Disables the trigger button (native disabled, out of the Tab order), so the menu can't open."
         },
         {
           "name": "triggerVariant",
           "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
-          "description": "Button variant of the trigger (default secondary)."
+          "default": "secondary",
+          "description": "Button variant of the trigger."
         },
         {
           "name": "triggerSize",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Button size of the trigger (default md)."
+          "default": "md",
+          "description": "Button size of the trigger."
         },
         {
           "name": "triggerShape",
           "type": "\"square\" | \"pill\" | \"circle\"",
-          "description": "Button shape of the trigger (default square); circle for an icon-only trigger such as \"⋯\"."
+          "default": "square",
+          "description": "Button shape of the trigger; circle for an icon-only trigger such as \"⋯\"."
         },
         {
           "name": "triggerClass",
           "type": "string",
-          "description": "Replaces the trigger classes entirely; prefer triggerVariant / triggerSize / triggerShape."
+          "description": "Replaces the trigger classes entirely, ds-menu__trigger included; prefer triggerVariant / triggerSize / triggerShape. Menu has no class prop and forwards no other attributes."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Names the trigger and so the menu, which is labelled by its trigger; give one to an icon-only trigger."
+        },
+        {
+          "name": "items[].label",
+          "type": "JSX.Element",
+          "description": "Item text; typing its first letters jumps to it.",
+          "required": true
+        },
+        {
+          "name": "items[].onSelect",
+          "type": "() => void",
+          "description": "Called on click, Enter or Space; then the menu closes and focus returns to the trigger, unless onSelect moved it (into a dialog it opened, say)."
+        },
+        {
+          "name": "items[].disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Dimmed and aria-disabled: the arrow keys and typeahead skip it and it can't be selected."
+        },
+        {
+          "name": "items[].danger",
+          "type": "boolean",
+          "default": "false",
+          "description": "Danger text color, for destructive actions."
+        },
+        {
+          "name": "items[].shortcut / icon",
+          "type": "string / JSX.Element",
+          "description": "A <kbd> hint at the item's end (it binds no key); content before the label, hidden from screen readers."
+        },
+        {
+          "name": "items[].href",
+          "type": "string",
+          "description": "Renders the item as a link (<a href>)."
         }
       ],
+      "example": "<Menu trigger=\"⋯\" aria-label=\"Row actions\" triggerVariant=\"ghost\" triggerShape=\"circle\" items={[{ label: \"Rename\", shortcut: \"F2\", onSelect: rename }, { type: \"separator\" }, { label: \"Delete\", danger: true, onSelect: remove }]} />",
       "import": "Menu"
     },
     {
@@ -1147,9 +1201,15 @@
       "name": "Switch",
       "status": "available",
       "category": "forms",
-      "description": "Toggle that applies immediately.",
+      "description": "Native checkbox input with role=\"switch\" (visually hidden) drawn as a track and thumb, with a label: an on/off setting that takes effect as soon as it is flipped. Posts \"on\" with its form while on.",
       "useWhen": [
-        "enable/disable a setting instantly"
+        "enable/disable a setting instantly",
+        "a list of on/off preferences, each applied as it changes"
+      ],
+      "avoidWhen": [
+        "a choice that only applies after Save or submit (use Checkbox)",
+        "picking one of several options (use Radio or ToggleGroup)",
+        "a pressed/unpressed toolbar button such as Bold (use Toggle)"
       ],
       "keywords": [
         "toggle",
@@ -1159,45 +1219,49 @@
         "boolean"
       ],
       "related": [
-        "Checkbox"
+        "Checkbox",
+        "Toggle",
+        "Radio"
       ],
       "props": [
         {
           "name": "label",
           "type": "JSX.Element",
-          "description": "Label.",
+          "description": "Visible label in a <label for> (also the input's aria-labelledby): the accessible name; clicking it toggles the switch.",
           "required": true
         },
         {
           "name": "checked",
           "type": "boolean",
-          "description": "Controlled state."
+          "description": "Controlled state: a press only calls onChange, and the input keeps this value until you update it."
         },
         {
           "name": "defaultChecked",
           "type": "boolean",
-          "description": "Initial state."
+          "description": "Initial state when uncontrolled, and the state a form reset returns to.",
+          "default": "false"
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "Disable."
+          "description": "Disables the input (it leaves the tab order) and dims the whole control.",
+          "default": "false"
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Size.",
+          "description": "Track, thumb and label text size.",
           "default": "md"
         },
         {
           "name": "name",
           "type": "string",
-          "description": "Form field name."
+          "description": "Form field name: the form posts name=on while the switch is on, nothing while it is off."
         },
         {
           "name": "onChange",
           "type": "(checked: boolean) => void",
-          "description": "Change handler."
+          "description": "Called with the new state when the user toggles it, and when a form reset changes an uncontrolled one."
         },
         {
           "name": "class",
@@ -1210,6 +1274,7 @@
           "description": "Tooltip text for the whole control (title attribute on the root)."
         }
       ],
+      "example": "<Switch label=\"Notifications\" checked={on()} onChange={setOn} />",
       "import": "Switch"
     },
     {
@@ -2568,7 +2633,7 @@
       "name": "Gauge",
       "status": "available",
       "category": "feedback",
-      "description": "Circular value gauge.",
+      "description": "Circular meter (role=\"meter\") that draws a value between 0 and max as an arc around a ring, with the percentage of max in the center. Values outside the range are clamped.",
       "keywords": [
         "gauge",
         "score",
@@ -2581,41 +2646,59 @@
         {
           "name": "value",
           "type": "number",
-          "description": "Current value."
+          "description": "Value from 0 to max (aria-valuenow); values outside are clamped.",
+          "required": true
         },
         {
           "name": "max",
           "type": "number",
-          "description": "Maximum value.",
+          "description": "Upper bound (aria-valuemax). The lower bound is always 0.",
           "default": "100"
         },
         {
           "name": "tone",
           "type": "\"primary\" | \"success\" | \"danger\"",
-          "description": "Color tone.",
+          "description": "Arc color.",
           "default": "primary"
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Size.",
+          "description": "Ring size: 40px, 64px or 96px; the number's font size follows.",
           "default": "md"
         },
         {
           "name": "label",
           "type": "string",
-          "description": "Accessible label.",
+          "description": "Accessible name (aria-label); not shown. An aria-label you pass is ignored.",
           "default": "Gauge"
         },
         {
           "name": "showValue",
           "type": "boolean",
-          "description": "Show value text."
+          "description": "Show the percentage of max, rounded and without a % sign, in the center.",
+          "default": "true"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Added to the root's classes."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the meter <div>: id, title, data-*, aria-describedby, etc. Children are not rendered."
         }
       ],
+      "example": "<Gauge value={72} label=\"CPU\" />",
       "useWhen": [
         "show a score or percentage",
-        "single metric against max"
+        "single metric against max",
+        "utilization (CPU, disk, quota) at a glance"
+      ],
+      "avoidWhen": [
+        "progress of a task toward completion (use Progress)",
+        "a range that doesn't start at 0 (the lower bound is always 0)"
       ],
       "related": [
         "Progress",
@@ -3621,7 +3704,7 @@
       "name": "Stack",
       "status": "available",
       "category": "layout",
-      "description": "Flex layout helper with gap.",
+      "description": "Flex div that lays out its children in a column (default) or a row with a gap from the --ds-space-* scale, plus cross-axis alignment, main-axis distribution and optional wrapping. Children stay in DOM order (no reverse direction).",
       "keywords": [
         "stack",
         "flex",
@@ -3635,47 +3718,74 @@
         {
           "name": "direction",
           "type": "\"row\" | \"column\"",
-          "description": "Flex direction.",
+          "description": "Main axis (flex-direction).",
           "default": "column"
         },
         {
           "name": "gap",
           "type": "1 | 2 | 3 | 4 | 5 | 6",
-          "description": "Spacing step.",
+          "description": "Space between children, a step of the --ds-space-* scale (sets --ds-stack-gap to var(--ds-space-N)).",
           "default": "3"
         },
         {
           "name": "align",
           "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
-          "description": "Cross-axis alignment.",
+          "description": "Cross-axis alignment (align-items).",
           "default": "stretch"
         },
         {
           "name": "justify",
           "type": "\"start\" | \"center\" | \"end\" | \"between\"",
-          "description": "Main-axis distribution.",
+          "description": "Main-axis distribution (justify-content; \"between\" is space-between).",
           "default": "start"
         },
         {
           "name": "wrap",
           "type": "boolean",
-          "description": "Allow wrapping."
+          "description": "Let children wrap onto new lines (flex-wrap: wrap).",
+          "default": "false"
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "The items to lay out."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Added to the div's ds-stack classes."
+        },
+        {
+          "name": "style",
+          "type": "JSX.CSSProperties",
+          "description": "An object style is merged with the --ds-stack-gap variable (and can override it); a string style is dropped."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Every other div attribute (id, role, aria-*, data-*, event handlers) is forwarded to the <div>."
         }
       ],
       "useWhen": [
-        "arrange children in row or column",
-        "consistent spacing"
+        "arrange children in a row or column",
+        "consistent spacing between siblings",
+        "a toolbar-like row: direction=\"row\" align=\"center\" justify=\"between\""
+      ],
+      "avoidWhen": [
+        "two-dimensional layouts whose items line up in rows and columns (use CSS grid)"
       ],
       "related": [
         "Card",
-        "Text"
-      ]
+        "Text",
+        "Separator"
+      ],
+      "example": "<Stack direction=\"row\" gap={2} align=\"center\"><Button>Cancel</Button><Button variant=\"primary\">Save</Button></Stack>"
     },
     {
       "name": "StatusDot",
       "status": "available",
       "category": "feedback",
-      "description": "Colored status indicator dot.",
+      "description": "Small (8px) colored dot for a state such as online, degraded or failing, an empty span. Decorative (aria-hidden) next to visible text; with label it is role=\"img\" with that accessible name.",
       "keywords": [
         "status",
         "dot",
@@ -3688,23 +3798,39 @@
         {
           "name": "tone",
           "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\"",
-          "description": "Tone.",
+          "description": "Dot color; neutral is the muted text color.",
           "default": "neutral"
         },
         {
           "name": "pulse",
           "type": "boolean",
-          "description": "Animate pulse."
+          "description": "Animated pulse ring for live activity; off under reduced motion.",
+          "default": "false"
         },
         {
           "name": "label",
           "type": "string",
-          "description": "Accessible/visible label."
+          "description": "Accessible name, not shown: the dot becomes role=\"img\" with this aria-label. Without it the dot is aria-hidden; an aria-label, role or aria-hidden of your own is replaced."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Added to the span's own classes."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Other span attributes (id, title, style, data-*...) are forwarded to the <span>; children are not rendered."
         }
       ],
+      "example": "<span><StatusDot tone=\"success\" /> Online</span>",
       "useWhen": [
         "show online/health state",
         "inline status with label"
+      ],
+      "avoidWhen": [
+        "the only cue for a state (pair it with text, or give it a label)",
+        "a status that needs a visible word (use Badge)"
       ],
       "related": [
         "Badge",
@@ -3894,7 +4020,7 @@
       "name": "ThemeSwitcher",
       "status": "available",
       "category": "navigation",
-      "description": "Light/dark/system theme selector.",
+      "description": "Radiogroup of three icon options (Light, System, Dark) that sets data-theme (\"light\" or \"dark\") on <html> when one is picked; System reads prefers-color-scheme at that moment. A pick in any mounted ThemeSwitcher or ThemeToggle updates the others. It doesn't persist the choice.",
       "keywords": [
         "theme",
         "dark",
@@ -3906,30 +4032,50 @@
       "props": [
         {
           "name": "defaultValue",
-          "type": "Theme",
-          "description": "Initial theme.",
-          "default": "system"
+          "type": "\"light\" | \"system\" | \"dark\"",
+          "description": "Option checked at mount. Without it, the one matching <html>'s data-theme when that is \"light\" or \"dark\", else \"system\". Mounting doesn't change data-theme: set a stored theme on <html> yourself before first paint."
         },
         {
           "name": "onChange",
           "type": "(theme: Theme) => void",
-          "description": "Change handler."
+          "description": "Called with the theme on each pick (also of the option already checked) and when another mounted switcher or toggle changes it; persist the choice here."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name of the radiogroup.",
+          "default": "Theme"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Added to the group's classes."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the radiogroup <div>: id, style, data-*, etc. An onKeyDown is dropped (the arrow-key handler replaces it)."
         }
       ],
+      "example": "<ThemeSwitcher onChange={(theme) => localStorage.setItem(\"theme\", theme)} />",
       "useWhen": [
-        "let users change theme"
+        "let users change theme",
+        "light, dark and system choices in a header or settings page"
+      ],
+      "avoidWhen": [
+        "a tight header on phones (use ThemeToggle)"
       ],
       "related": [
-        "Toggle",
-        "Tabs",
-        "ThemeToggle"
+        "ThemeToggle",
+        "ToggleGroup",
+        "Radio"
       ]
     },
     {
       "name": "ThemeToggle",
       "status": "available",
       "category": "navigation",
-      "description": "One-tap light/dark icon button (shadcn-style), for tight headers and phones.",
+      "description": "One icon button that flips the theme on screen between light and dark (from System, the opposite of what the OS shows) by setting data-theme on <html>, for tight headers and phones. It is labelled with the theme a tap switches to and stays in sync with every mounted ThemeSwitcher and ThemeToggle.",
       "keywords": [
         "theme",
         "dark",
@@ -3943,11 +4089,35 @@
         {
           "name": "onChange",
           "type": "(theme: Theme) => void",
-          "description": "Called with \"light\" or \"dark\" after each toggle."
+          "description": "Called with \"light\" or \"dark\" after each tap, and with another mounted switcher's pick (which can be \"system\") when it changes the theme."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name. Defaults to \"Switch to dark theme\" or \"Switch to light theme\", following the theme on screen; a value you pass replaces it."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Tooltip text; defaults to the same text as aria-label's default."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Added to the button's classes."
+        },
+        {
+          "name": "...JSX.ButtonHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <button>: id, data-*, etc. It takes no onClick, and type is always \"button\"."
         }
       ],
+      "example": "<ThemeToggle onChange={(theme) => localStorage.setItem(\"theme\", theme)} />",
       "useWhen": [
         "a compact theme control in a mobile header"
+      ],
+      "avoidWhen": [
+        "offering System as a choice (use ThemeSwitcher)"
       ],
       "related": [
         "ThemeSwitcher"
@@ -4408,14 +4578,15 @@
       "status": "available",
       "category": "forms",
       "import": "Field",
-      "description": "Form field layout wrapper with label, description and error; wires id, aria-describedby and aria-invalid to the child control via a render function.",
+      "description": "Form field layout wrapper (a div role=\"group\") with a label, a description and an error; wires id, aria-describedby, aria-invalid, required and disabled to the control through a render function. Plain children are not wired.",
       "useWhen": [
         "wrap a native input, select or textarea with label and help text",
         "label beside the control (horizontal layout)",
         "show validation error for a custom control"
       ],
       "avoidWhen": [
-        "plain labelled text input (use TextField, which already includes label, hint and error)"
+        "plain labelled text input (use TextField, which already includes label, hint and error)",
+        "a multi-line text field or a custom listbox select (Textarea and Select have their own label and error)"
       ],
       "keywords": [
         "form",
@@ -4429,53 +4600,68 @@
       ],
       "related": [
         "TextField",
+        "Textarea",
         "Select",
-        "Textarea"
+        "NativeSelect",
+        "Label"
       ],
       "props": [
         {
           "name": "label",
           "type": "JSX.Element",
           "required": true,
-          "description": "Visible label."
+          "description": "Visible label in a <label for> pointing at the control's id."
         },
         {
           "name": "description",
           "type": "JSX.Element",
-          "description": "Helper text, referenced by aria-describedby."
+          "description": "Muted text under the control; its id is in the control's aria-describedby."
         },
         {
           "name": "error",
           "type": "JSX.Element",
-          "description": "Error message; sets aria-invalid on the control."
+          "description": "Error message under the control, announced when it appears (role=\"alert\"); sets aria-invalid on the control and adds its id to aria-describedby, after the description's."
         },
         {
           "name": "orientation",
           "type": "\"vertical\" | \"horizontal\"",
-          "description": "Label placement.",
+          "description": "Label above the control, or in a column beside it (--ds-formfield-label-width, 10rem when unset).",
           "default": "vertical"
         },
         {
           "name": "required",
           "type": "boolean",
-          "description": "Show marker and pass required to the control."
+          "description": "Shows an asterisk after the label (hidden from assistive tech) and passes required to the control.",
+          "default": "false"
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "Pass disabled to the control and dim the label."
+          "description": "Passes disabled to the control and dims the label.",
+          "default": "false"
         },
         {
           "name": "id",
           "type": "string",
-          "description": "Control id; generated when omitted."
+          "description": "Control id (the label's for); the description and error ids are built from it. Generated when omitted."
         },
         {
           "name": "children",
           "type": "JSX.Element | (control: FieldControlProps) => JSX.Element",
-          "description": "Render function whose argument is spread onto the control."
+          "description": "Render function called with { id, aria-describedby, aria-invalid, required, disabled } to spread onto the control, or plain nodes, which are rendered as given and not wired (give your control the Field's id)."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Added to the root div's classes."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Every other div attribute (style, aria-label to name the group, data-*...) is forwarded to the root <div role=\"group\">; role is always group."
         }
-      ]
+      ],
+      "example": "<Field label=\"Email\" description=\"We never share it.\">{(c) => <input class=\"ds-input\" type=\"email\" {...c} />}</Field>"
     },
     {
       "name": "InputOtp",
@@ -5212,66 +5398,69 @@
       ],
       "related": [
         "Calendar",
-        "Popover"
+        "Popover",
+        "Field"
       ],
       "props": [
         {
           "name": "value",
           "type": "Date | null",
-          "description": "Controlled selected date."
+          "description": "Selected date (controlled); null for no date. Picking or clearing only calls onChange: the field keeps this value until you update it."
         },
         {
           "name": "defaultValue",
           "type": "Date | null",
-          "description": "Initial date (uncontrolled)."
+          "description": "Initial date when uncontrolled.",
+          "default": "null"
         },
         {
           "name": "onChange",
           "type": "(date: Date | null) => void",
-          "description": "Called on select or clear."
+          "description": "Called with the picked date (local midnight), or null when cleared; also when controlled."
         },
         {
           "name": "placeholder",
           "type": "string",
-          "description": "Text when empty.",
+          "description": "Text shown while no date is selected.",
           "default": "Pick a date"
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "Disable the trigger.",
+          "description": "Disables the trigger (or the native input) and hides the clear button.",
           "default": "false"
         },
         {
           "name": "min",
           "type": "Date",
-          "description": "Earliest selectable date."
+          "description": "Earliest selectable day, inclusive (the time is ignored); earlier days are disabled in the calendar and rejected by the native input."
         },
         {
           "name": "max",
           "type": "Date",
-          "description": "Latest selectable date."
+          "description": "Latest selectable day, inclusive (the time is ignored); later days are disabled in the calendar and rejected by the native input."
         },
         {
           "name": "locale",
           "type": "string",
-          "description": "Locale for formatting and calendar."
+          "description": "BCP 47 locale for the field text and the calendar (default: the browser's). The native picker uses the device's language."
         },
         {
           "name": "weekStart",
           "type": "0 | 1",
-          "description": "First day of the week in the calendar (0 Sunday, 1 Monday)."
+          "description": "First day of the calendar week: 0 Sunday, 1 Monday. The native picker ignores it.",
+          "default": "0"
         },
         {
           "name": "formatOptions",
           "type": "Intl.DateTimeFormatOptions",
-          "description": "Trigger date format.",
+          "description": "Intl.DateTimeFormat options for the field text.",
           "default": "{ dateStyle: \"long\" }"
         },
         {
           "name": "clearable",
           "type": "boolean",
-          "description": "Show a clear button.",
+          "description": "Shows a \"Clear date\" button while a date is set and the field isn't disabled; clearing focuses the field.",
           "default": "false"
         },
         {
@@ -5283,11 +5472,31 @@
         {
           "name": "name",
           "type": "string",
-          "description": "Form field name; submits YYYY-MM-DD."
+          "description": "Form field name; the date is submitted as YYYY-MM-DD (empty when no date)."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Id of the trigger (or the native input), for <label for>. Default generated."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Names the field; the selected date or placeholder is still read after it. Also aria-labelledby, or a <label for> / Field."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Added to the root span, which also holds the clear button and, with name, a hidden input."
+        },
+        {
+          "name": "...JSX.ButtonHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the trigger button, or to the date input in native mode (where an onClick is not called)."
         }
       ],
       "import": "DatePicker",
-      "example": "<DatePicker value={date()} onChange={setDate} clearable placeholder=\"Select a date\" />"
+      "example": "<DatePicker aria-label=\"Start date\" value={date()} onChange={setDate} clearable placeholder=\"Select a date\" />"
     },
     {
       "name": "Direction",
@@ -7359,42 +7568,102 @@
       "name": "Sources",
       "status": "available",
       "category": "ai",
-      "description": "Collapsible list of links the agent used for a reply.",
+      "description": "Collapsible list of the links an agent used for a reply, closed by default: SourcesTrigger is a button reading \"Used N sources\", SourcesContent a list of Source links that open in a new tab. SourcesList builds it all from data.",
       "useWhen": [
-        "building sources UI in an AI or chat interface"
+        "listing the web pages or documents an answer drew on, under the assistant message",
+        "a one-line summary of the sources that expands to the links on demand"
+      ],
+      "avoidWhen": [
+        "citing a source at a point in the text (use InlineCitation)",
+        "files the user attached (use Attachment)"
       ],
       "keywords": [
         "ai",
-        "sources"
+        "sources",
+        "citations",
+        "references",
+        "links"
       ],
-      "related": [],
+      "related": [
+        "InlineCitation",
+        "Attachment",
+        "Message",
+        "Reasoning"
+      ],
       "props": [
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "children."
+          "description": "A SourcesTrigger and a SourcesContent."
         },
         {
           "name": "open",
           "type": "boolean",
-          "description": "open."
+          "description": "Controlled open state: a press on the trigger then only calls onOpenChange."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "description": "default Open."
+          "default": "false",
+          "description": "Initial open state when uncontrolled."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
-          "description": "on Open Change."
+          "description": "Called with the new state when the trigger is pressed, also when controlled."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "class."
+          "description": "Extra class on the root <div>. Sources takes no other attributes."
+        },
+        {
+          "name": "SourcesTrigger.count",
+          "type": "number",
+          "required": true,
+          "description": "Number of sources, for the default label \"Used N sources\" (\"Used 1 source\" for one). Required even with children."
+        },
+        {
+          "name": "SourcesTrigger.children",
+          "type": "JSX.Element",
+          "description": "Replaces the default label; the chevron stays. SourcesTrigger takes no class or other attributes."
+        },
+        {
+          "name": "SourcesContent.children",
+          "type": "JSX.Element",
+          "description": "Source items, in a <ul>. Unmounted while closed, once the closing animation ends."
+        },
+        {
+          "name": "Source.href",
+          "type": "string",
+          "required": true,
+          "description": "Link target; the link opens in a new tab with rel=\"noreferrer noopener\"."
+        },
+        {
+          "name": "Source.title",
+          "type": "string",
+          "default": "the href",
+          "description": "Link text, after a book icon."
+        },
+        {
+          "name": "Source.children",
+          "type": "JSX.Element",
+          "description": "Replaces the icon and the title inside the link."
+        },
+        {
+          "name": "SourcesList.sources",
+          "type": "SourceItem[]",
+          "required": true,
+          "description": "Links to list, each { href, title }; the trigger counts them. SourcesList takes no open, onOpenChange or class."
+        },
+        {
+          "name": "SourcesList.defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": "Initial open state."
         }
       ],
+      "example": "<Sources>\n  <SourcesTrigger count={2} />\n  <SourcesContent>\n    <Source href=\"https://docs.solidjs.com/\" title=\"SolidJS Documentation\" />\n    <Source href=\"https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API\" title=\"Fetch API - MDN Web Docs\" />\n  </SourcesContent>\n</Sources>",
       "import": "Sources",
       "exports": [
         "Sources",
@@ -7831,43 +8100,79 @@
       "name": "TestResults",
       "status": "available",
       "category": "ai",
-      "description": "Full test run view with status filter, collapsible suites and failure details.",
+      "description": "Full test run view: a summary (a badge per status, total tests and duration, a pass-rate bar), status filter buttons, one collapsible suite per TestSuite (open when it has a failure) and test rows whose error and stack expand in place.",
       "useWhen": [
-        "building test results UI in an AI or chat interface"
+        "showing the outcome of a test run an agent started, with the failures easy to find",
+        "a run summary with per-suite and per-test status and durations"
+      ],
+      "avoidWhen": [
+        "raw test or command output (use Terminal)",
+        "the stack frames of one failed call (use StackTrace)"
       ],
       "keywords": [
         "ai",
         "test",
-        "results"
+        "results",
+        "test run",
+        "pass rate",
+        "failures",
+        "ci"
       ],
-      "related": [],
+      "related": [
+        "Terminal",
+        "StackTrace",
+        "Tool",
+        "Collapse",
+        "Progress"
+      ],
       "props": [
         {
           "name": "suites",
           "type": "TestSuite[]",
-          "description": "suites."
+          "required": true,
+          "description": "Suites in order, each { name, tests }; a test is { name, status: \"passed\" | \"failed\" | \"skipped\" | \"running\", duration? (ms, shown as 5ms or 1.50s), error?, stack? }. A suite with a failing test starts open, the others closed."
         },
         {
           "name": "label",
           "type": "string",
-          "description": "Accessible label for the region."
+          "default": "\"Test results\"",
+          "description": "Accessible name (aria-label) of the <section> region."
         },
         {
           "name": "defaultFilter",
           "type": "TestStatus | \"all\"",
-          "description": "Initial status filter."
+          "default": "\"all\"",
+          "description": "Initial status filter. Only statuses that have tests get a filter button; while the chosen one has none, All is used, and the filter applies again when such tests come back."
         },
         {
           "name": "onTestSelect",
           "type": "(suite: TestSuite, test: TestCase) => void",
-          "description": "on Test Select."
+          "description": "Called with the row's suite and test whenever a test row is pressed; a row with an error or stack also toggles its details."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "class."
+          "description": "Extra class on the root <section>. TestResults takes no other attributes."
+        },
+        {
+          "name": "TestSummary.suites",
+          "type": "TestSuite[]",
+          "required": true,
+          "description": "The summary on its own: a badge per status (passed always, the others when non-zero), \"N tests in\" the summed durations, and a \"Pass rate\" progress bar (danger tone when a test failed)."
+        },
+        {
+          "name": "TestRow.test",
+          "type": "TestCase",
+          "required": true,
+          "description": "One test as an <li> (put it in a <ul>): a button with a labelled status icon, the name and the duration. With an error or stack it toggles a \"Failure details\" group on press, open at first for a failed test."
+        },
+        {
+          "name": "TestRow.onSelect",
+          "type": "() => void",
+          "description": "Called whenever the row is pressed."
         }
       ],
+      "example": "<TestResults\n  label=\"Unit tests\"\n  suites={[{ name: \"auth/session.test.ts\", tests: [\n    { name: \"creates a session\", status: \"passed\", duration: 42 },\n    { name: \"refreshes the token\", status: \"failed\", duration: 230, error: \"expected 'stale' to equal 'fresh'\", stack: \"at refresh (src/auth/session.ts:58:11)\" },\n  ] }]}\n/>",
       "import": "TestResults",
       "exports": [
         "TestSummary",

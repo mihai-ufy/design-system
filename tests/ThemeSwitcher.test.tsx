@@ -1,158 +1,163 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { mount, settle } from "./helpers";
-import { ThemeSwitcher, ThemeToggle } from "../src/components/ThemeSwitcher";
+import { mount, settle, painted } from "./helpers";
+import { ThemeSwitcher, ThemeToggle, type Theme, type ThemeSwitcherProps, type ThemeToggleProps } from "../src/components/ThemeSwitcher";
 
-const radios = (c: HTMLElement) => [...c.querySelectorAll('[role="radio"]')] as HTMLElement[];
-const checked = (c: HTMLElement) => radios(c).filter((r) => r.getAttribute("aria-checked") === "true").map((r) => r.dataset.value);
+const html = document.documentElement;
+const radios = (c: Element) => [...c.querySelectorAll<HTMLElement>('[role="radio"]')];
+const checked = (c: Element) => radios(c).filter((r) => r.getAttribute("aria-checked") === "true").map((r) => r.dataset.value);
+const attrs = (e: Element) => Object.fromEntries([...e.attributes].map((a) => [a.name, a.value]));
 const mm = (dark: boolean) => vi.stubGlobal("matchMedia", (q: string) => ({ matches: dark, media: q, addEventListener() {}, removeEventListener() {} }));
+/** The style apply() adds to switch transitions off until the next frame. */
+const pauses = () => [...document.head.querySelectorAll("style")].filter((s) => s.textContent!.includes("transition:none")).length;
+/** A `<meta name="theme-color">` and a --ds-surface for syncThemeColor to copy into it. */
+const themeColorMeta = (surface: string) => {
+  const meta = document.createElement("meta");
+  meta.name = "theme-color"; meta.content = "#ffffff";
+  document.head.appendChild(meta);
+  html.style.setProperty("--ds-surface", surface);
+  return meta;
+};
 
-beforeEach(() => { delete document.documentElement.dataset.theme; document.head.querySelector('meta[name="theme-color"]')?.remove(); mm(false); });
+beforeEach(async () => {
+  await painted(); // lets a previous test's transition pause end
+  delete html.dataset.theme;
+  html.removeAttribute("style");
+  document.head.querySelector('meta[name="theme-color"]')?.remove();
+  mm(false);
+});
 
 describe("ThemeSwitcher", () => {
-  it("radiogroup with three labelled radios, default system", () => {
-    const { container } = mount(() => <ThemeSwitcher />);
+  const option = (value: Theme, label: string, on: Theme) => ({
+    type: "button", role: "radio", class: "ds-theme__option", "data-value": value, "aria-checked": String(value === on), "aria-label": label, title: label, tabindex: value === on ? "0" : "-1",
+  });
+  it.each<[ThemeSwitcherProps, string | undefined, Theme, Record<string, string>?]>([
+    [{}, undefined, "system"],
+    [{ defaultValue: "dark" }, undefined, "dark"],
+    [{}, "dark", "dark"],
+    [{}, "light", "light"],
+    [{ defaultValue: "system" }, "dark", "system"],
+    // Only "light" and "dark" are read from <html>.
+    [{}, "sepia", "system"],
+    [{ "aria-label": "Mode", class: "c", id: "t", "data-x": "y" }, undefined, "system", { "aria-label": "Mode", class: "ds-theme c", id: "t", "data-x": "y" }],
+  ])("renders %j with <html data-theme=%s>: three labelled radios with %s checked and tabbable; mounting leaves data-theme alone", (props, theme, on, group = {}) => {
+    if (theme) html.dataset.theme = theme;
+    const { container } = mount(() => <ThemeSwitcher {...props} />);
     const g = container.firstElementChild!;
-    expect(g.getAttribute("role")).toBe("radiogroup");
-    expect(g.getAttribute("aria-label")).toBe("Theme");
-    expect(radios(container).map((r) => r.getAttribute("aria-label"))).toEqual(["Light", "System", "Dark"]);
-    expect(radios(container).map((r) => r.title)).toEqual(["Light", "System", "Dark"]);
-    expect(checked(container)).toEqual(["system"]);
-    expect(radios(container).map((r) => r.getAttribute("tabindex"))).toEqual(["-1", "0", "-1"]);
-    expect(radios(container).every((r) => (r as HTMLButtonElement).type === "button")).toBe(true);
+    expect({
+      group: attrs(g),
+      radios: radios(g).map(attrs),
+      icons: radios(g).map((r) => [r.querySelector("svg")!.getAttribute("data-icon"), r.querySelector("svg")!.getAttribute("aria-hidden")]),
+      theme: html.dataset.theme,
+    }).toEqual({
+      group: { role: "radiogroup", "aria-label": "Theme", class: "ds-theme", ...group },
+      radios: [option("light", "Light", on), option("system", "System", on), option("dark", "Dark", on)],
+      icons: [["sun", "true"], ["monitor", "true"], ["moon", "true"]],
+      theme,
+    });
   });
-  it("custom aria-label and class", () => {
-    const { container } = mount(() => <ThemeSwitcher aria-label="Mode" class="c" />);
-    expect(container.firstElementChild!.getAttribute("aria-label")).toBe("Mode");
-    expect(container.firstElementChild!.className).toContain("ds-theme");
-    expect(container.firstElementChild!.className).toContain("c");
-  });
-  it("defaultValue selects initial", () => {
-    const { container } = mount(() => <ThemeSwitcher defaultValue="dark" />);
-    expect(checked(container)).toEqual(["dark"]);
-  });
-  it("defaults to html data-theme when set", () => {
-    document.documentElement.dataset.theme = "dark";
-    const a = mount(() => <ThemeSwitcher />);
-    expect(checked(a.container)).toEqual(["dark"]);
-    document.documentElement.dataset.theme = "light";
-    const b = mount(() => <ThemeSwitcher />);
-    expect(checked(b.container)).toEqual(["light"]);
-  });
-  it("click selects, applies theme, fires onChange", async () => {
+
+  it("a click, Enter or Space picks a theme, also the one already checked: checks it, sets data-theme (System resolves prefers-color-scheme then), pauses transitions for a frame, copies the surface colour into meta theme-color and reports onChange", async () => {
+    const meta = themeColorMeta("#123456");
     const fn = vi.fn();
     const { container, user } = mount(() => <ThemeSwitcher onChange={fn} />);
-    await user.click(radios(container)[2]); await settle();
-    expect(fn).toHaveBeenCalledWith("dark");
-    expect(checked(container)).toEqual(["dark"]);
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    await user.click(radios(container)[0]); await settle();
-    expect(document.documentElement.dataset.theme).toBe("light");
-    expect(checked(container)).toEqual(["light"]);
-  });
-  it("system follows prefers-color-scheme", async () => {
+    const [light, system, dark] = radios(container);
+    const state = () => [checked(container), html.dataset.theme, fn.mock.calls.at(-1)];
+    await user.click(dark); await settle();
+    expect([...state(), meta.content, pauses()]).toEqual([["dark"], "dark", ["dark"], "#123456", 1]);
+    await painted();
+    expect(pauses()).toBe(0);
+    await user.click(light); await settle();
+    expect(state()).toEqual([["light"], "light", ["light"]]);
     mm(true);
-    const { container, user } = mount(() => <ThemeSwitcher defaultValue="light" />);
-    await user.click(radios(container)[1]); await settle();
-    expect(document.documentElement.dataset.theme).toBe("dark");
+    await user.click(system); await settle();
+    expect(state()).toEqual([["system"], "dark", ["system"]]);
     mm(false);
-    await user.click(radios(container)[0]);
-    await user.click(radios(container)[1]); await settle();
-    expect(document.documentElement.dataset.theme).toBe("light");
-  });
-  it("arrow keys move selection with wrap and focus", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <ThemeSwitcher defaultValue="system" onChange={fn} />);
-    await user.tab();
-    expect(document.activeElement).toBe(radios(container)[1]);
-    await user.keyboard("{ArrowRight}"); await settle();
-    expect(checked(container)).toEqual(["dark"]);
-    expect(document.activeElement).toBe(radios(container)[2]);
-    await user.keyboard("{ArrowRight}"); await settle();
-    expect(checked(container)).toEqual(["light"]);
-    expect(document.activeElement).toBe(radios(container)[0]);
-    await user.keyboard("{ArrowLeft}"); await settle();
-    expect(checked(container)).toEqual(["dark"]);
-    await user.keyboard("{ArrowUp}"); await settle();
-    expect(checked(container)).toEqual(["system"]);
-    await user.keyboard("{ArrowDown}"); await settle();
-    expect(checked(container)).toEqual(["dark"]);
-    expect(fn).toHaveBeenCalledTimes(5);
-  });
-  it("arrow keys step from the focused radio when the theme changed elsewhere under it", async () => {
-    const { container, user } = mount(() => <><ThemeSwitcher defaultValue="system" /><ThemeSwitcher class="other" /></>);
-    const [a, b] = [container.querySelector<HTMLElement>(".ds-theme:not(.other)")!, container.querySelector<HTMLElement>(".ds-theme.other")!];
-    await user.click(radios(b)[0]); await settle(); // the other switcher picks Light; this one follows
-    expect(checked(a)).toEqual(["light"]);
-    radios(a)[1].focus(); // focus was on System, now unchecked
-    await user.keyboard("{ArrowRight}"); await settle();
-    expect(checked(a)).toEqual(["dark"]); // System's next, not Light's
-    expect(document.activeElement).toBe(radios(a)[2]);
-  });
-  it("other keys do nothing", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <ThemeSwitcher onChange={fn} />);
-    await user.tab();
-    await user.keyboard("a{Tab}");
-    expect(fn).not.toHaveBeenCalled();
-    expect(checked(container)).toEqual(["system"]);
-  });
-  it("Space/Enter activates focused radio", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <ThemeSwitcher onChange={fn} />);
-    radios(container)[0].focus();
+    await user.click(system); await settle();
+    expect(state()).toEqual([["system"], "light", ["system"]]);
+    dark.focus();
     await user.keyboard("{Enter}"); await settle();
-    expect(fn).toHaveBeenCalledWith("light");
+    expect(state()).toEqual([["dark"], "dark", ["dark"]]);
+    light.focus();
+    await user.keyboard(" "); await settle();
+    expect(state()).toEqual([["light"], "light", ["light"]]);
+    expect(fn).toHaveBeenCalledTimes(6);
+  });
+
+  it("arrow keys move and select with wrap and move focus along (Left/Right mirrored in RTL, default action prevented); other keys and Tab do nothing; an own onKeyDown is dropped", async () => {
+    const [fn, onKeyDown] = [vi.fn(), vi.fn()];
+    const { container, user } = mount(() => <ThemeSwitcher onChange={fn} onKeyDown={onKeyDown} />);
+    const r = radios(container);
+    await user.tab();
+    expect(document.activeElement).toBe(r[1]);
+    const press = (key: string) => { const e = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }); document.activeElement!.dispatchEvent(e); return e.defaultPrevented; };
+    expect(press("a")).toBe(false);
+    await user.keyboard("a"); await settle();
+    expect([checked(container), fn.mock.calls]).toEqual([["system"], []]);
+    expect(press("ArrowDown")).toBe(true);
+    await settle();
+    expect([checked(container), document.activeElement]).toEqual([["dark"], r[2]]);
+    for (const [key, i, theme] of [["{ArrowRight}", 0, "light"], ["{ArrowLeft}", 2, "dark"], ["{ArrowUp}", 1, "system"], ["{ArrowRight}", 2, "dark"]] as const) {
+      await user.keyboard(key); await settle();
+      expect([key, checked(container), document.activeElement, html.dataset.theme]).toEqual([key, [theme], r[i], theme === "system" ? "light" : theme]);
+    }
+    (container.firstElementChild as HTMLElement).style.direction = "rtl";
+    for (const [key, i, theme] of [["{ArrowLeft}", 0, "light"], ["{ArrowRight}", 2, "dark"], ["{ArrowDown}", 0, "light"], ["{ArrowUp}", 2, "dark"]] as const) {
+      await user.keyboard(key); await settle();
+      expect(["rtl", key, checked(container), document.activeElement]).toEqual(["rtl", key, [theme], r[i]]);
+    }
+    await user.keyboard("{Tab}"); await settle();
+    expect([fn.mock.calls.flat(), checked(container), document.activeElement]).toEqual([["dark", "light", "dark", "system", "dark", "light", "dark", "light", "dark"], ["dark"], document.body]);
+    expect(onKeyDown).not.toHaveBeenCalled();
   });
 });
 
 describe("ThemeToggle", () => {
   const btn = (c: HTMLElement) => c.querySelector("button")!;
-  it("icon button labelled with the theme it switches to", () => {
-    const { container } = mount(() => <ThemeToggle class="c" />);
+  it.each<[string | undefined, ThemeToggleProps, Record<string, string>, string]>([
+    [undefined, {}, { type: "button", class: "ds-theme-toggle", "aria-label": "Switch to dark theme", title: "Switch to dark theme" }, "moon"],
+    ["dark", {}, { type: "button", class: "ds-theme-toggle", "aria-label": "Switch to light theme", title: "Switch to light theme" }, "sun"],
+    ["dark", { "aria-label": "Theme", title: "Change theme", class: "c", id: "t" }, { type: "button", class: "ds-theme-toggle c", "aria-label": "Theme", title: "Change theme", id: "t" }, "sun"],
+  ])("with <html data-theme=%s>, renders %j: an icon button labelled with the theme a tap switches to", (theme, props, expected, icon) => {
+    if (theme) html.dataset.theme = theme;
+    const b = btn(mount(() => <ThemeToggle {...props} />).container);
+    const svg = b.querySelector("svg")!;
+    expect([attrs(b), svg.getAttribute("data-icon"), svg.getAttribute("aria-hidden"), html.dataset.theme]).toEqual([expected, icon, "true", theme]);
+  });
+
+  it("a tap flips data-theme between light and dark, updating its label, title, icon and meta theme-color", async () => {
+    const meta = themeColorMeta("#123456");
+    const { container, user } = mount(() => <ThemeToggle />);
     const b = btn(container);
-    expect(b.type).toBe("button");
-    expect(b.className).toContain("ds-theme-toggle");
-    expect(b.className).toContain("c");
-    expect(b.getAttribute("aria-label")).toBe("Switch to dark theme");
-    expect(b.title).toBe("Switch to dark theme");
-    expect(b.querySelector("svg")!.getAttribute("aria-hidden")).toBe("true");
+    const state = () => [html.dataset.theme, b.getAttribute("aria-label"), b.title, b.querySelector("svg")!.getAttribute("data-icon"), meta.content];
+    await user.click(b); await settle();
+    expect(state()).toEqual(["dark", "Switch to light theme", "Switch to light theme", "sun", "#123456"]);
+    html.style.setProperty("--ds-surface", "#abcdef");
+    await user.click(b); await settle();
+    expect(state()).toEqual(["light", "Switch to dark theme", "Switch to dark theme", "moon", "#abcdef"]);
   });
-  it("flips light and dark, fires onChange", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <ThemeToggle onChange={fn} />);
-    await user.click(btn(container)); await settle();
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(fn).toHaveBeenLastCalledWith("dark");
-    expect(btn(container).getAttribute("aria-label")).toBe("Switch to light theme");
-    expect(btn(container).querySelector("svg")!.getAttribute("data-icon")).toBe("sun");
-    await user.click(btn(container)); await settle();
-    expect(document.documentElement.dataset.theme).toBe("light");
-    expect(fn).toHaveBeenLastCalledWith("light");
-    expect(btn(container).querySelector("svg")!.getAttribute("data-icon")).toBe("moon");
-  });
-  it("from system, flips what the OS shows", async () => {
+});
+
+describe("ThemeSwitcher and ThemeToggle together", () => {
+  it("a pick in one mounted switcher or toggle updates the others and calls their onChange when their value changes (System included); arrows step from the focused radio when the theme changed under it; from System the toggle flips what the OS shows", async () => {
     mm(true);
-    document.documentElement.dataset.theme = "dark";
-    const { container, user } = mount(() => <ThemeToggle />);
-    expect(btn(container).getAttribute("aria-label")).toBe("Switch to light theme");
-    await user.click(btn(container)); await settle();
-    expect(document.documentElement.dataset.theme).toBe("light");
-  });
-  it("stays in sync with ThemeSwitcher both ways", async () => {
-    const { container, user } = mount(() => <><ThemeSwitcher /><ThemeToggle /></>);
-    await user.click(container.querySelector<HTMLElement>(".ds-theme-toggle")!); await settle();
-    expect(checked(container)).toEqual(["dark"]);
-    await user.click(radios(container)[0]); await settle();
-    expect(container.querySelector(".ds-theme-toggle")!.getAttribute("aria-label")).toBe("Switch to dark theme");
-  });
-  it("updates meta theme-color when the page has one", async () => {
-    const meta = document.createElement("meta");
-    meta.name = "theme-color"; meta.content = "#ffffff";
-    document.head.appendChild(meta);
-    document.documentElement.style.setProperty("--ds-surface", "#123456");
-    const { container, user } = mount(() => <ThemeToggle />);
-    await user.click(btn(container)); await settle();
-    expect(meta.content).toBe("#123456");
-    document.documentElement.style.removeProperty("--ds-surface");
+    const [fnS, fnT] = [vi.fn(), vi.fn()];
+    const { container, user } = mount(() => <><ThemeSwitcher /><ThemeSwitcher class="other" onChange={fnS} /><ThemeToggle onChange={fnT} /></>);
+    const [a, b] = container.querySelectorAll<HTMLElement>(".ds-theme");
+    const toggle = container.querySelector<HTMLElement>(".ds-theme-toggle")!;
+    const state = () => [checked(a), checked(b), html.dataset.theme, toggle.getAttribute("aria-label")];
+    await user.click(toggle); await settle();
+    expect(state()).toEqual([["dark"], ["dark"], "dark", "Switch to light theme"]);
+    await user.click(radios(b)[0]); await settle();
+    expect(state()).toEqual([["light"], ["light"], "light", "Switch to dark theme"]);
+    radios(a)[1].focus(); // System, unchecked now
+    await user.keyboard("{ArrowRight}"); await settle();
+    expect([...state(), document.activeElement]).toEqual([["dark"], ["dark"], "dark", "Switch to light theme", radios(a)[2]]); // System's next, not Light's
+    await user.click(radios(a)[1]); await settle(); // the OS is dark
+    expect(state()).toEqual([["system"], ["system"], "dark", "Switch to light theme"]);
+    await user.click(radios(a)[1]); await settle(); // already System everywhere: no onChange for the others
+    expect([...state(), fnS.mock.calls.length, fnT.mock.calls.length]).toEqual([["system"], ["system"], "dark", "Switch to light theme", 4, 4]);
+    await user.click(toggle); await settle();
+    expect(state()).toEqual([["light"], ["light"], "light", "Switch to dark theme"]);
+    expect([fnS.mock.calls.flat(), fnT.mock.calls.flat()]).toEqual([["dark", "light", "dark", "system", "light"], ["dark", "light", "dark", "system", "light"]]);
   });
 });

@@ -11,29 +11,37 @@ export interface SourceItem {
 }
 
 export interface SourcesProps {
+  /** A SourcesTrigger and a SourcesContent. */
   children?: JSX.Element;
+  /** Controlled open state: a press on the trigger then only calls onOpenChange. Default undefined (uncontrolled). */
   open?: boolean;
+  /** Initial open state when uncontrolled. Default false. */
   defaultOpen?: boolean;
+  /** Called with the new state when the trigger is pressed, also when controlled. */
   onOpenChange?: (open: boolean) => void;
+  /** Extra class names on the root <div>. */
   class?: string;
 }
 
 export interface SourcesTriggerProps {
-  /** Number of sources, used for the default label. */
+  /** Number of sources, for the default label ("Used 1 source", "Used N sources"). Required even with children. */
   count: number;
-  /** Override the default "Used N sources" label. */
+  /** Replaces the default "Used N sources" label; the chevron stays. Default none. */
   children?: JSX.Element;
 }
 
 export interface SourcesContentProps { children?: JSX.Element }
 
 export interface SourceProps {
+  /** Link target; opens in a new tab. */
   href: string;
+  /** Link text, after a book icon. Default the href. */
   title?: string;
+  /** Replaces the icon and the title inside the link. */
   children?: JSX.Element;
 }
 
-/** Collapsible list of links the agent used for a reply. */
+/** Collapsible list of links the agent used for a reply, closed by default. Takes no attributes besides class. */
 export function Sources(props: SourcesProps) {
   return (
     <Disclosure class={["ds-sources", props.class]} open={props.open} defaultOpen={props.defaultOpen}
@@ -43,6 +51,7 @@ export function Sources(props: SourcesProps) {
   );
 }
 
+/** The toggle button: the label and a decorative chevron. Takes no class or other attributes. */
 export function SourcesTrigger(props: SourcesTriggerProps) {
   return (
     <Disclosure.Trigger class="ds-sources__trigger">
@@ -54,6 +63,7 @@ export function SourcesTrigger(props: SourcesTriggerProps) {
   );
 }
 
+/** The <ul> of Source items; unmounted while closed, once its closing animation ends. */
 export function SourcesContent(props: SourcesContentProps) {
   return (
     <Disclosure.Content class="ds-sources__content">
@@ -62,6 +72,7 @@ export function SourcesContent(props: SourcesContentProps) {
   );
 }
 
+/** One <li> with a link that opens in a new tab (rel="noreferrer noopener"). */
 export function Source(props: SourceProps) {
   return (
     <li class="ds-sources__item">
@@ -74,7 +85,7 @@ export function Source(props: SourceProps) {
   );
 }
 
-/** Convenience: render a whole list from data. */
+/** Convenience: a Sources (closed unless defaultOpen) with a counting trigger and one Source per item. */
 export function SourcesList(props: { sources: SourceItem[]; defaultOpen?: boolean }) {
   return (
     <Sources defaultOpen={props.defaultOpen}>
