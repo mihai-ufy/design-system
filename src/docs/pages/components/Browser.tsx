@@ -3,9 +3,9 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Browser } from "../../../components/Browser";
 
 const props: PropRow[] = [
-  ["url", "string", "-", "Address shown in the toolbar."],
-  ["children", "JSX.Element", "-", "Window content."],
-  ["class", "string", "-", "Extra class names."],
+  ["url", "string", "-", "Address shown in the toolbar; without it the toolbar shows only the dots."],
+  ["children", "JSX.Element", "-", "Window content, in a padded body."],
+  ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the root <div>."],
 ];
 
 export default function BrowserPage() {
@@ -38,8 +38,8 @@ export default function BrowserPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>The toolbar is decorative and hidden from assistive tech; content remains fully accessible.</li>
-          <li>Pass your own <code>role</code> or <code>aria-label</code> to name the region if needed.</li>
+          <li>The toolbar, address included, is decorative and hidden from assistive tech; content remains fully accessible.</li>
+          <li>To name the frame, pass a <code>role</code> such as <code>"figure"</code> with an <code>aria-label</code>; an <code>aria-label</code> alone is not allowed on a plain <code>div</code>.</li>
         </ul>
       </Section>
 

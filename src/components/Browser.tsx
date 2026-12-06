@@ -3,10 +3,14 @@ import { omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 
 export interface BrowserProps extends JSX.HTMLAttributes<HTMLDivElement> {
-  /** Address shown in the toolbar. */
+  /** Address shown in the toolbar; without it the toolbar shows only the dots. Like the whole toolbar, it is aria-hidden. */
   url?: string;
 }
 
+/**
+ * A browser window frame (toolbar with three dots and the address) around a padded body, for page mockups and
+ * screenshots. Other attributes go to the root div; to name the frame, pass a role such as "figure" with an aria-label.
+ */
 export function Browser(props: BrowserProps) {
   const rest = omit(props, "url", "class", "children");
   return (

@@ -1,11 +1,16 @@
 import { PageShell } from "../../PageShell";
-import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
+import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { DirectionProvider, useDirection } from "../../../components/Direction";
 
 const props: PropRow[] = [
-  ["direction", '"ltr" | "rtl"', 'inherited, else "ltr"', "Text direction for the subtree."],
-  ["class", "string", "-", "Extra class names on the wrapper."],
+  ["direction", '"ltr" | "rtl"', 'inherited, else "ltr"', "Text direction for the subtree: the wrapper's dir and what useDirection() returns inside. Without it, a parent provider's direction (an ancestor's dir attribute isn't read), else \"ltr\"."],
+  ["class", "string", "-", "Extra class names on the wrapper. It is display: contents, so it draws no box of its own."],
   ["children", "JSX.Element", "-", "Content rendered inside the wrapper."],
+  ["...rest", "div attributes", "-", "lang, id, data-* and so on go on the wrapper; dir always comes from direction."],
+];
+
+const hookRows: PropRow[] = [
+  ["useDirection()", '() => "ltr" | "rtl"', '"ltr"', "Accessor for the nearest provider's direction, \"ltr\" outside any provider. It doesn't read dir attributes."],
 ];
 
 function Current() {
@@ -16,7 +21,12 @@ function Current() {
 export default function DirectionPage() {
   return (
     <PageShell title="Direction" section="Components" description={<>Sets the text direction for a subtree and exposes it through <code>useDirection()</code>.</>}>
-      <Example layout="column" minHeight={160} code={`<DirectionProvider direction="ltr">
+      <Example layout="column" minHeight={160} code={`function Current() {
+  const dir = useDirection();
+  return <span>Current direction: <code>{dir()}</code></span>;
+}
+
+<DirectionProvider direction="ltr">
   <Current />
   <span>Hello, world.</span>
 </DirectionProvider>`}>
@@ -49,8 +59,8 @@ function Current() {
 
       <Section title="Guidelines">
         <DoDont
-          do={["Wrap the app or a localized region once and read the value with the hook.", <>Use logical CSS properties (<code>margin-inline-start</code>) so layouts flip automatically.</>]}
-          dont={["Nest providers needlessly; children inherit the parent direction."]}
+          do={["Wrap the app or a localized region once and read the value with the hook; portaled overlays (menus, popovers, tooltips, dialogs) read it too.", <>Use logical CSS properties (<code>margin-inline-start</code>) so layouts flip automatically.</>]}
+          dont={["Nest providers needlessly; children inherit the parent direction.", <>Expect <code>useDirection()</code> to see <code>&lt;html dir="rtl"&gt;</code>: only providers count.</>]}
         />
       </Section>
 
@@ -64,7 +74,12 @@ function Current() {
       </Section>
 
       <Section title="API reference">
-        <PropsTable rows={props} />
+        <SubSection title="DirectionProvider">
+          <PropsTable rows={props} />
+        </SubSection>
+        <SubSection title="useDirection">
+          <PropsTable rows={hookRows} />
+        </SubSection>
       </Section>
     </PageShell>
   );

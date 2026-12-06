@@ -2,44 +2,48 @@ import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
 import { Marker, MarkerIcon, MarkerContent } from "../src/components/ai/Marker";
 
-const el = (c: HTMLElement) => c.querySelector(".ds-marker")!;
 describe("Marker", () => {
-  it("renders default variant with exact class", () => {
-    const { container } = mount(() => <Marker>Hi</Marker>);
-    expect(el(container).className.trim()).toBe("ds-marker ds-marker--default");
-    expect(el(container).getAttribute("data-variant")).toBe("default");
-    expect(el(container).textContent).toBe("Hi");
-  });
-  it("variant classes", () => {
-    for (const v of ["border", "separator"] as const) {
-      const { container } = mount(() => <Marker variant={v} />);
-      expect(el(container).classList.contains(`ds-marker--${v}`)).toBe(true);
-      expect(el(container).getAttribute("data-variant")).toBe(v);
-    }
-  });
-  it("does not add role by default (labeled separator stays readable)", () => {
-    const { container } = mount(() => <Marker variant="separator">Today</Marker>);
-    expect(el(container).hasAttribute("role")).toBe(false);
-  });
-  it("forwards role/aria, merges class, no prop leak", () => {
-    const { container } = mount(() => <Marker role="status" aria-live="polite" class="x" variant="border" />);
-    expect(el(container).getAttribute("role")).toBe("status");
-    expect(el(container).getAttribute("aria-live")).toBe("polite");
-    expect(el(container).classList.contains("x")).toBe(true);
-    expect(el(container).hasAttribute("variant")).toBe(false);
-  });
-  it("icon is aria-hidden and merges class", () => {
-    const { container } = mount(() => <Marker><MarkerIcon class="i">*</MarkerIcon></Marker>);
-    const i = container.querySelector(".ds-marker__icon")!;
-    expect(i.getAttribute("aria-hidden")).toBe("true");
-    expect(i.classList.contains("i")).toBe(true);
-  });
-  it("content shimmer modifier", () => {
-    const a = mount(() => <MarkerContent class="c">A</MarkerContent>).container.querySelector(".ds-marker__content")!;
-    expect(a.classList.contains("ds-marker__content--shimmer")).toBe(false);
-    expect(a.classList.contains("c")).toBe(true);
-    const b = mount(() => <MarkerContent shimmer>B</MarkerContent>).container.querySelector(".ds-marker__content")!;
-    expect(b.classList.contains("ds-marker__content--shimmer")).toBe(true);
-    expect(b.hasAttribute("shimmer")).toBe(false);
+  it("sets its variant's class and data-variant (default \"default\") and no role; forwards role, class and attributes without leaking variant; MarkerIcon is always aria-hidden; MarkerContent adds the shimmer class only with shimmer", () => {
+    const { container } = mount(() => (
+      <>
+        <Marker>Hi</Marker>
+        <Marker variant="border" />
+        <Marker variant="separator">Today</Marker>
+        <Marker role="status" aria-live="polite" class="x" variant="border" id="m">
+          <MarkerIcon class="i" id="ic" aria-hidden="false">*</MarkerIcon>
+          <MarkerContent class="c" id="c">A</MarkerContent>
+          <MarkerContent shimmer>B</MarkerContent>
+        </Marker>
+      </>
+    ));
+    const [d, border, sep, status] = container.querySelectorAll(".ds-marker");
+    expect(d.className).toBe("ds-marker ds-marker--default");
+    expect(d.getAttribute("data-variant")).toBe("default");
+    expect(d.textContent).toBe("Hi");
+    expect(border.className).toBe("ds-marker ds-marker--border");
+    expect(border.getAttribute("data-variant")).toBe("border");
+    expect(sep.className).toBe("ds-marker ds-marker--separator");
+    expect(sep.getAttribute("data-variant")).toBe("separator");
+    expect(sep.textContent).toBe("Today");
+    expect([d, sep].map((m) => m.hasAttribute("role"))).toEqual([false, false]);
+
+    expect(status.getAttribute("role")).toBe("status");
+    expect(status.getAttribute("aria-live")).toBe("polite");
+    expect(status.id).toBe("m");
+    expect(status.className).toBe("ds-marker ds-marker--border x");
+    expect(status.hasAttribute("variant")).toBe(false);
+
+    const icon = status.querySelector(".ds-marker__icon")!;
+    expect(icon.getAttribute("aria-hidden")).toBe("true");
+    expect(icon.className).toBe("ds-marker__icon i");
+    expect(icon.id).toBe("ic");
+    expect(icon.textContent).toBe("*");
+    const [plain, shimmer] = status.querySelectorAll(".ds-marker__content");
+    expect(plain.className).toBe("ds-marker__content c");
+    expect(plain.id).toBe("c");
+    expect(plain.textContent).toBe("A");
+    expect(shimmer.className).toBe("ds-marker__content ds-marker__content--shimmer");
+    expect(shimmer.hasAttribute("shimmer")).toBe(false);
+    expect(shimmer.textContent).toBe("B");
   });
 });
