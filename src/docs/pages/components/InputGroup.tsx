@@ -4,17 +4,20 @@ import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } 
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "../../../components/InputGroup";
 
 const groupProps: PropRow[] = [
-  ["disabled", "boolean", "false", "Disables the contained controls and dims the group."],
-  ["invalid", "boolean", "false", "Danger border and ring; sets aria-invalid on contained input/textarea."],
-  ["class", "string", "-", "Extra class names."],
+  ["disabled", "boolean", "false", "Disables the InputGroupInput, InputGroupTextarea and InputGroupButton inside (not other controls) and dims the group."],
+  ["invalid", "boolean", "false", 'Danger border and focus ring; sets aria-invalid="true" on the InputGroupInput and InputGroupTextarea inside, in place of their own.'],
+  ["role", "string", '"group"', "Replaces the group role."],
+  ["class / …", "string / div attributes", "-", "Extra class names; other attributes (aria-label…) go on the <div>."],
 ];
 const addonProps: PropRow[] = [
-  ["align", '"start" | "end"', '"start"', "Side of the control the addon sits on. Clicking it focuses the control."],
+  ["align", '"start" | "end"', '"start"', "Side of the control the addon sits on. With a textarea, addons are full-width rows instead: start above it, end below."],
+  ["onClick", "(e: MouseEvent) => void", "-", "Runs on every click in the addon. A click that isn't on a button, link, input or textarea inside first focuses the group's first input or textarea."],
+  ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the <div>."],
 ];
 const partProps: PropRow[] = [
-  ["InputGroupInput / InputGroupTextarea", "native attributes", "-", "Borderless control that fills the group."],
-  ["InputGroupText", "span attributes", "-", "Muted static text such as a prefix, unit or character count."],
-  ["InputGroupButton", "ButtonProps", 'variant "ghost", size "sm"', "Compact button for use inside an addon."],
+  ["InputGroupInput / InputGroupTextarea", "native attributes", "-", 'Borderless control that fills the group (the textarea is at least 64px tall and resizes vertically). Disabled when it or the group is; aria-invalid="true" when the group is invalid, otherwise its own.'],
+  ["InputGroupText", "span attributes", "-", "Muted text that doesn't wrap, such as a prefix, unit or character count."],
+  ["InputGroupButton", "ButtonProps", 'variant "ghost", size "sm"', "Compact Button for use inside an addon; disabled when it or the group is."],
 ];
 
 export default function InputGroupPage() {
@@ -54,7 +57,7 @@ export default function InputGroupPage() {
         </Example>
       </Section>
 
-      <Section title="Textarea" description="Works with a textarea, for example to show a character count.">
+      <Section title="Textarea" description="Works with a textarea, for example to show a character count. Addons become full-width rows: start above the text, end below.">
         <Example align="stretch" code={`const [text, setText] = createSignal("");
 
 <InputGroup aria-label="Message">
@@ -98,9 +101,9 @@ export default function InputGroupPage() {
       <Section title="Accessibility">
         <ul>
           <li>The root has <code>role="group"</code>; give it an <code>aria-label</code> when it needs a name.</li>
-          <li>Focus ring appears on the group via <code>:focus-within</code>, so keyboard focus is always visible.</li>
+          <li>The input and textarea draw no outline of their own: the group shows the focus ring (<code>:focus-within</code>) while anything inside it has focus.</li>
           <li>Icon-only <code>InputGroupButton</code> needs an <code>aria-label</code>.</li>
-          <li>Invalid state sets <code>aria-invalid</code> on the control; disabled sets the native disabled attribute.</li>
+          <li>Invalid sets <code>aria-invalid="true"</code> on the input or textarea; disabled sets the native <code>disabled</code> attribute on it and on each <code>InputGroupButton</code>, which takes them out of the tab order.</li>
         </ul>
       </Section>
 

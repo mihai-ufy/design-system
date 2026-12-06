@@ -3,9 +3,11 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Feedback } from "../../../components/Feedback";
 
 const props: PropRow[] = [
-  ["onSubmit", "(rating: number, comment: string) => void", "-", "Called with a 1-5 rating."],
-  ["label", "string", '"How was your experience?"', "Heading."],
-  ["placeholder", "string", '"Tell us more (optional)"', "Comment placeholder."],
+  ["onSubmit", "(rating: number, comment: string) => void", "-", 'Called on send with the rating (1 "Very unhappy" to 5 "Very happy") and the comment ("" if empty).'],
+  ["label", "string", '"How was your experience?"', "Title above the ratings; also names the radiogroup."],
+  ["placeholder", "string", '"Tell us more (optional)"', "Placeholder of the comment field."],
+  ["class", "string", "-", "Extra class names on the root <form>."],
+  ["...rest", "form attributes", "-", "Forwarded to the <form> (id, aria-*, data-* and so on); children are ignored."],
 ];
 
 export default function FeedbackPage() {
@@ -30,9 +32,10 @@ export default function FeedbackPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Ratings form a radiogroup of buttons with text labels.</li>
-          <li>Submit is disabled until a rating is chosen.</li>
-          <li>Confirmation is announced via <code>role="status"</code>.</li>
+          <li>The five ratings are a radiogroup named by the title: icon buttons with <code>role="radio"</code> and an <code>aria-label</code> each, "Very unhappy" to "Very happy".</li>
+          <li>Only the picked rating (the first one before any pick) is a Tab stop; arrow keys move the pick and focus, wrapping, with Left/Right swapped in RTL.</li>
+          <li>The comment field is named "Comment"; "Send feedback" is disabled until a rating is picked.</li>
+          <li>Once sent, the form is replaced by "Thanks for your feedback!" in a <code>role="status"</code> paragraph.</li>
         </ul>
       </Section>
 

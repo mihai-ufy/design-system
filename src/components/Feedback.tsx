@@ -15,12 +15,20 @@ const RATINGS = [
 ] as const;
 
 export interface FeedbackProps extends Omit<JSX.HTMLAttributes<HTMLFormElement>, "onSubmit"> {
-  /** Called with the 1-5 rating and optional comment. */
+  /** Called on send with the rating (1 "Very unhappy" to 5 "Very happy") and the comment ("" if empty). */
   onSubmit?: (rating: number, comment: string) => void;
+  /** Title above the ratings, also the radiogroup's accessible name. Default "How was your experience?". */
   label?: string;
+  /** Placeholder of the comment field. Default "Tell us more (optional)". */
   placeholder?: string;
 }
 
+/**
+ * A 1-5 rating (five face icons in a radiogroup) with an optional comment. "Send feedback" stays disabled until a
+ * rating is picked; once sent, "Thanks for your feedback!" (role="status") replaces the form until it remounts.
+ * Arrow keys move the rating and focus, wrapping; Left/Right swap in RTL. Other form attributes are forwarded;
+ * children are ignored.
+ */
 export function Feedback(props: FeedbackProps) {
   const rest = omit(props, "onSubmit", "label", "placeholder", "class", "children");
   const labelId = `ds-feedback-label-${createUniqueId()}`;

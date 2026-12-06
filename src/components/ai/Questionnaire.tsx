@@ -8,38 +8,53 @@ export interface QuestionnaireChoice { value: string; label: JSX.Element; disabl
 export interface QuestionnaireItem {
   /** Key in the submitted answers. */
   name: string;
+  /** The question, rendered as the fieldset's legend. */
   prompt: JSX.Element;
+  /** Helper text under the prompt, linked with aria-describedby. */
   description?: JSX.Element;
+  /** Next and Submit show an error until it has an answer (spaces alone don't count), and Skip is hidden. Default false. */
   required?: boolean;
-  /** Allow several choices (checkboxes) instead of one (radios). */
+  /** Allow several choices (checkboxes, answer string[]) instead of one (radios, answer string). Default false. */
   multiple?: boolean;
+  /** Fixed options: value is what the answers hold, label is shown, a disabled one can't be picked. */
   choices?: QuestionnaireChoice[];
-  /** Free-text answer alongside (or instead of) the fixed choices. */
+  /**
+   * Free-text field (label is its accessible name); the answer is the trimmed text. With multiple it is added after
+   * the picked values; otherwise typing clears the picked choice and picking one clears the text.
+   */
   input?: { label: string; placeholder?: string };
 }
 export type QuestionnaireAnswers = Record<string, string | string[]>;
 
 export interface QuestionnaireProps {
+  /** Questions, shown one at a time. */
   items: QuestionnaireItem[];
   /**
-   * Called with the answers once the last question is submitted. Skipped questions are omitted.
-   * Return a Promise to keep the form busy (locked, Submit loading) until it settles.
+   * Called with the answers on Submit (or Skip) on the last question. Unanswered questions are omitted; Skip doesn't
+   * clear an answer already given. Return a Promise to keep the form busy (locked, Submit loading) until it settles.
    */
   onSubmit?: ((answers: QuestionnaireAnswers) => void) | ((answers: QuestionnaireAnswers) => Promise<unknown>);
-  /** Called whenever the active step changes. */
+  /** Called with the new index when Next, Skip or Previous changes the question. */
   onStepChange?: (index: number) => void;
-  /** Locks every control. */
+  /** Disables the questions and the Previous, Skip and Submit buttons (not `actions`). Default false. */
   disabled?: boolean;
-  /** Locks every control, sets aria-busy and shows Submit loading, e.g. while the answers are being sent. */
+  /**
+   * Locks the questions and buttons like `disabled` (not `actions`), sets aria-busy and shows Submit loading (it stays
+   * focusable), e.g. while the answers are being sent. Default false.
+   */
   busy?: boolean;
-  /** Extra controls for the action row, e.g. a "Decline" button. */
+  /** Extra controls for the action row, before Skip and Submit, e.g. a "Decline" button. `disabled` and `busy` don't lock them. */
   actions?: JSX.Element;
-  /** Accessible name of the form. */
+  /** Accessible name of the form. Default "Questionnaire". */
   label?: string;
+  /** Extra class on the form. Questionnaire takes no other HTML attributes. */
   class?: string;
 }
 
-/** Step-by-step question flow: one fieldset at a time, with progress, validation and Previous / Skip / Next / Submit. */
+/**
+ * Step-by-step question flow: one fieldset at a time, with validation and Skip / Next / Submit; a progress bar and
+ * Previous when there is more than one question.
+ */
 export function Questionnaire(props: QuestionnaireProps) {
   const uid = createUniqueId();
   const [step, setStep] = createSignal(0);
@@ -65,7 +80,7 @@ export function Questionnaire(props: QuestionnaireProps) {
   let submitButton: HTMLButtonElement | undefined;
   const focus = createLastFocus();
   // Locking disables the fieldset, which drops focus from a choice or the text field (Enter there sends the answers):
-  // it moves to Submit, which shows the send is pending and stays focusable.
+  // it moves to Submit, which shows the send is pending and stays focusable (unless `disabled` disables it too).
   createEffect(locked, (on) => {
     const a = document.activeElement, last = focus.get();
     if (on && last && fieldset.contains(last) && (!a || a === document.body || fieldset.contains(a))) submitButton?.focus();
