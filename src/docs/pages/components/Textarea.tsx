@@ -11,11 +11,14 @@ const props: PropRow[] = [
   ["error", "string", "-", "Error message; marks the field invalid and replaces the hint."],
   ["value", "string", "-", "Text (controlled)."],
   ["defaultValue", "string", '""', "Initial text when uncontrolled."],
-  ["resize", '"none" | "vertical" | "both"', '"vertical"', "User resize handle."],
-  ["autoResize", "boolean", "false", "Grow with content."],
-  ["maxLength", "number", "-", "Native limit plus a live counter."],
-  ["onChange", "(value: string) => void", "-", "Called on every edit with the new text."],
-  ["...rest", "textarea attributes", "-", "rows, placeholder, disabled, name and so on."],
+  ["resize", '"none" | "vertical" | "both"', '"vertical"', "User resize handle; ignored with autoResize."],
+  ["autoResize", "boolean", "false", "Fits the height to the text as the user types instead of scrolling; turns the resize handle off."],
+  ["maxLength", "number", "-", "Native limit plus a live length/maxLength counter."],
+  ["onChange", "(value: string) => void", "-", "Called on every edit with the new text, before onInput; not on blur."],
+  ["rows", "number", "3", "Initial height in lines. The field is never shorter than three lines (min-height 4.5em), so fewer rows change nothing."],
+  ["id", "string", "generated", "Id of the textarea; the label points at it and the hint or error gets id-desc."],
+  ["class", "string", "-", "Extra class names on the wrapper div, not the textarea."],
+  ["...rest", "textarea attributes", "-", "Forwarded to the textarea: placeholder, disabled, name, onInput and so on. aria-invalid and aria-describedby come from error and hint; your own are dropped."],
 ];
 
 export default function TextareaPage() {
@@ -37,9 +40,9 @@ export default function TextareaPage() {
 
       <Section title="Counter and auto-resize" description={<><code>maxLength</code> adds a live counter; <code>autoResize</code> grows the field with its content.</>}>
         <Example class="tap__demo" align="stretch" code={`<Textarea label="Bio" maxLength={120} hint="Keep it short." />
-<Textarea label="Notes" autoResize rows={1} placeholder="Grows as you type" />`}>
+<Textarea label="Notes" autoResize placeholder="Grows as you type" />`}>
           <Textarea label="Bio" maxLength={120} hint="Keep it short." />
-          <Textarea label="Notes" autoResize rows={1} placeholder="Grows as you type" />
+          <Textarea label="Notes" autoResize placeholder="Grows as you type" />
         </Example>
       </Section>
 
@@ -61,8 +64,8 @@ export default function TextareaPage() {
       <Section title="Accessibility">
         <ul>
           <li>The label is bound with <code>for</code>/<code>id</code>.</li>
-          <li>Errors set <code>aria-invalid</code>; hint and error are referenced by <code>aria-describedby</code>.</li>
-          <li>The counter is a polite live region.</li>
+          <li>Errors set <code>aria-invalid</code>; hint and error are referenced by <code>aria-describedby</code>, which replaces any you pass.</li>
+          <li>The counter is a polite live region, announced as the length changes; it is not part of the description.</li>
         </ul>
       </Section>
 

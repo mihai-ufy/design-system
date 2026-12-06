@@ -7,14 +7,16 @@ import { Button } from "../../../components/Button";
 const img = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#8b5cf6"/><circle cx="40" cy="40" r="20" fill="#fff" opacity=".7"/></svg>');
 
 const props: PropRow[] = [
-  ["name", "string", "-", "File name. Also the default aria-label."],
-  ["mediaType", "string", "-", "Media type; image/* with a url shows a thumbnail, otherwise a file icon."],
-  ["url", "string", "-", "Image source for the thumbnail."],
-  ["description", "string", "-", "Secondary text such as file size."],
-  ["variant", '"chip" | "card"', '"chip"', "Compact inline chip or larger tile."],
-  ["onRemove", "() => void", "-", "When set, renders a remove button."],
+  ["name", "string", "-", "Required. File name, on one line with an ellipsis. Also the default aria-label and part of the default remove label."],
+  ["mediaType", "string", "-", "Media type; image/* with a url shows a thumbnail, anything else a file icon."],
+  ["url", "string", "-", "Image source for the thumbnail, used only with an image/* mediaType. Not a link."],
+  ["description", "string", "-", "Secondary text under the name, such as the file size."],
+  ["variant", '"chip" | "card"', '"chip"', "Compact inline chip, or a 120px tile with a larger preview and the remove button in its corner."],
+  ["onRemove", "() => void", "-", "When set, renders a remove button that calls it."],
   ["removeLabel", "string", '"Remove <name>"', "Accessible label of the remove button."],
+  ["children", "JSX.Element", "-", "Extra content after the name and description, before the remove button."],
   ["class", "string", "-", "Extra class names."],
+  ["...rest", "div attributes", "-", "Forwarded to the root: id, data-*, event handlers (onClick is not in the type); role and aria-label replace the defaults."],
 ];
 
 export default function AttachmentPage() {
@@ -37,7 +39,10 @@ export default function AttachmentPage() {
       <Section title="Removable" description={<>Pass <code>onRemove</code> to show a remove button.</>}>
         <Example code={`<For each={files()}>{(f) => (
   <Attachment name={f} onRemove={() => setFiles((l) => l.filter((x) => x !== f))} />
-)}</For>`}>
+)}</For>
+<Show when={files().length === 0}>
+  <Button size="sm" variant="secondary" onClick={() => setFiles(initial)}>Reset</Button>
+</Show>`}>
           <For each={files()}>{(f) => <Attachment name={f} onRemove={() => setFiles((l) => l.filter((x) => x !== f))} />}</For>
           <Show when={files().length === 0}>
             <Button size="sm" variant="secondary" onClick={() => setFiles(initial)}>Reset</Button>
@@ -69,9 +74,9 @@ export default function AttachmentPage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Rendered as <code>role="group"</code> labelled by the file name.</li>
-          <li>Thumbnails are decorative (<code>alt=""</code>); the name carries the meaning.</li>
-          <li>The remove button is a native button, focusable, and labelled "Remove &lt;name&gt;".</li>
+          <li>Rendered as <code>role="group"</code> labelled by the file name; pass <code>role</code> or <code>aria-label</code> to change either.</li>
+          <li>The thumbnail or file icon is decorative (<code>aria-hidden</code>, <code>alt=""</code>); the name carries the meaning.</li>
+          <li>The remove button is a native button, focusable, and labelled "Remove &lt;name&gt;" unless <code>removeLabel</code> is set. Removing the attachment unmounts the button, so move focus yourself (to the next attachment or the input).</li>
         </ul>
       </Section>
 

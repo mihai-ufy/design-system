@@ -8,10 +8,13 @@ import { useOverlayDir } from "../overlayDir";
 import "./InlineCitation.css";
 
 export interface CitationSource {
+  /** Bold first line of the source block. */
   title: string;
+  /** Linked under the title (new tab). The first source's host, without `www.`, is the badge text. */
   url: string;
+  /** Summary under the URL, clamped to three lines. */
   description?: string;
-  /** Optional author / publication line. */
+  /** Small muted line at the end, e.g. author or publication. */
   meta?: string;
 }
 
@@ -19,26 +22,38 @@ function hostname(url: string) {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; }
 }
 
-/** Wrapper for a cited phrase and its source badge. */
+/** Inline `<span>` around a cited phrase (InlineCitationText) and its InlineCitationCard; class and other attributes go on it. */
 export function InlineCitation(props: JSX.HTMLAttributes<HTMLSpanElement>) {
   const rest = omit(props, "class", "children");
   return <span {...rest} class={["ds-icite", props.class]}>{props.children}</span>;
 }
 
-/** The cited text, subtly highlighted. */
+/** The cited phrase, on a soft primary background; class and other attributes go on its `<span>`. */
 export function InlineCitationText(props: JSX.HTMLAttributes<HTMLSpanElement>) {
   const rest = omit(props, "class", "children");
   return <span {...rest} class={["ds-icite__text", props.class]}>{props.children}</span>;
 }
 
 export interface InlineCitationCardProps {
+  /**
+   * At least one. The badge shows the first source's host (a URL that doesn't parse, such as a relative one, as is)
+   * plus `+N` for the others, and links to it.
+   */
   sources: CitationSource[];
-  /** Custom hover content; defaults to the source carousel. */
+  /** Card content in place of the default: the Previous/Next arrows, the counter and the current source. */
   children?: JSX.Element;
+  /**
+   * Milliseconds the pointer or focus rests on the badge before the card opens (default 150). It closes 150 ms after
+   * both have left; Escape and a press outside close it at once.
+   */
   openDelay?: number;
 }
 
-/** Badge showing the first source host (+N more) that reveals source details on hover or focus. */
+/**
+ * Badge showing the first source host (+N more) that reveals source details on hover or focus. The badge is a link to
+ * the first source (new tab), named "Source: host and N more"; the card opens above it, below when there is no room,
+ * and with several sources its arrows page through them, wrapping around. Takes no class or other attributes.
+ */
 export function InlineCitationCard(props: InlineCitationCardProps) {
   const [index, setIndex] = createSignal(0);
   const count = () => props.sources.length;
@@ -84,7 +99,7 @@ export function InlineCitationCard(props: InlineCitationCardProps) {
 
 export interface InlineCitationSourceProps extends CitationSource {}
 
-/** Source details block: title, URL, description. */
+/** Source details block: title, the URL as a link (new tab), then description and meta when given. Takes no class or other attributes. */
 export function InlineCitationSource(props: InlineCitationSourceProps) {
   return (
     <div class="ds-icite__source">

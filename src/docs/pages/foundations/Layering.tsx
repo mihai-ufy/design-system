@@ -28,7 +28,7 @@ const rules = [
 
 const portals = [
   ["Modal, Drawer, AlertDialog, CommandMenu", "<body>, overlay first"],
-  ["Select list, Menu, ContextMenu, Menubar", "<body>"],
+  ["Select list, Menu, ContextMenu, Menubar, the model selectors", "<body>"],
   ["Popover, DatePicker", "The dialog holding the trigger, else <body>"],
   ["Tooltip, ContextCard", "The dialog holding the trigger, else <body>"],
 ];
