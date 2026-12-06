@@ -4,13 +4,17 @@ import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 
 export interface ShowMoreProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
-  /** Collapsed height in px. */
+  /** Collapsed height in px. Default 80. */
   collapsedHeight?: number;
   /** Controlled state. */
   expanded?: boolean;
+  /** Initial state when uncontrolled. Default false. */
   defaultExpanded?: boolean;
+  /** Called with the new state when the toggle is pressed, also when controlled. */
   onChange?: (expanded: boolean) => void;
+  /** Toggle text while collapsed. Default "Show more". */
   moreLabel?: string;
+  /** Toggle text while expanded. Default "Show less". */
   lessLabel?: string;
 }
 

@@ -6,14 +6,23 @@ import { resolvePlacement, useOverlayDir } from "./overlayDir";
 import type { Placement } from "./floating";
 
 export interface ContextCardProps {
-  /** Element that reveals the card on hover or focus (rendered as a link-like anchor). */
+  /** Trigger content, rendered inside the anchor that reveals the card on hover or focus. */
   children: JSX.Element;
   /** Card content. */
   content: JSX.Element;
-  /** Optional link target for the trigger. */
+  /** Link target for the trigger. Without it the anchor takes no keyboard focus, so only hover opens the card. */
   href?: string;
+  /**
+   * Preferred side (default `bottom-start`), flipped or shifted to stay in the viewport. `start`/`end` and the
+   * `-start`/`-end` alignments follow the text direction.
+   */
   placement?: "bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "right" | "left" | "start" | "end";
+  /** Milliseconds the pointer or focus rests on the trigger before the card opens (default 300). */
   openDelay?: number;
+  /**
+   * Milliseconds after the pointer and focus leave the trigger and card before it closes (default 200); Escape and a
+   * press outside close it at once.
+   */
   closeDelay?: number;
 }
 

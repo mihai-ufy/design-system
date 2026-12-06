@@ -9,159 +9,61 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 afterEach(() => { toast.clear(); });
 
 describe("Toast", () => {
-  it("renders region with class and custom class", async () => {
-    mount(() => <Toaster class="extra" />);
-    await settle();
-    const r = document.querySelector(".ds-toast-region")!;
-    expect(r.className).toContain("extra");
-    expect(r.getAttribute("aria-label")).toMatch(/notifications/i);
-    expect(r.querySelector(".ds-toast-list")).not.toBeNull();
-  });
-  it("string shorthand shows a title", async () => {
-    mount(() => <Toaster />);
-    toast.show("Saved"); await settle();
-    expect(toasts().length).toBe(1);
-    expect(toasts()[0].querySelector(".ds-toast__title")!.textContent).toBe("Saved");
-    expect(toasts()[0].querySelector(".ds-toast__description")).toBeNull();
-  });
-  it("default type class, role and body", async () => {
-    mount(() => <Toaster />);
-    toast.show({ title: "T", description: "D" }); await settle();
-    const t = toasts()[0];
-    expect(t.className).toContain("ds-toast--default");
-    expect(t.getAttribute("role")).toBe("status");
-    expect(t.querySelector(".ds-toast__description")!.textContent).toBe("D");
-    expect(t.querySelector(".ds-toast__body")).not.toBeNull();
-  });
-  it("title omitted when not given", async () => {
-    mount(() => <Toaster />);
-    toast.show({ description: "only" }); await settle();
-    expect(toasts()[0].querySelector(".ds-toast__title")).toBeNull();
-  });
-  it.each(["success", "error", "info"] as const)("toast.%s sets type class (string and object)", async (type) => {
-    mount(() => <Toaster />);
-    toast[type]("Msg"); toast[type]({ title: "Obj" }); await settle();
-    expect(toasts().length).toBe(2);
-    for (const t of toasts()) expect(t.className).toContain(`ds-toast--${type}`);
-    expect(toasts().map((t) => t.querySelector(".ds-toast__title")!.textContent).sort()).toEqual(["Msg", "Obj"]);
-  });
-  it("show returns a numeric id and dismiss removes it", async () => {
-    mount(() => <Toaster />);
-    const id = toast.show("x"); await settle();
-    expect(typeof id).toBe("number");
-    toast.dismiss(id); await settle(); await wait(50); await settle();
-    expect(toasts().length).toBe(0);
-  });
-  it("clear removes all", async () => {
-    mount(() => <Toaster />);
-    toast.show("a"); toast.show("b"); await settle();
-    expect(toasts().length).toBe(2);
-    toast.clear(); await settle(); await wait(50); await settle();
-    expect(toasts().length).toBe(0);
-  });
-  it("close button dismisses and has aria-label", async () => {
-    const { user } = mount(() => <Toaster />);
-    toast.show("x"); await settle();
-    const c = document.querySelector(".ds-toast__close")!;
-    expect(c.getAttribute("aria-label")).toBe("Dismiss");
-    await user.click(c); await settle(); await wait(50); await settle();
-    expect(toasts().length).toBe(0);
-  });
-  it("action button calls onAction and dismisses", async () => {
-    const fn = vi.fn();
-    const { user } = mount(() => <Toaster />);
-    toast.show({ title: "x", action: "Undo", onAction: fn }); await settle();
-    const b = document.querySelector(".ds-toast__action") as HTMLButtonElement;
-    expect(b.textContent).toBe("Undo");
-    expect(b.type).toBe("button");
-    await user.click(b); await settle(); await wait(50); await settle();
-    expect(fn).toHaveBeenCalledTimes(1);
-    expect(toasts().length).toBe(0);
-  });
-  it("action without onAction still dismisses; no action -> no button", async () => {
-    const { user } = mount(() => <Toaster />);
-    toast.show({ title: "x", action: "OK" }); await settle();
-    await user.click(document.querySelector(".ds-toast__action")!); await settle(); await wait(50); await settle();
-    expect(toasts().length).toBe(0);
-    toast.show("y"); await settle();
-    expect(document.querySelector(".ds-toast__action")).toBeNull();
-  });
-  it("auto-dismisses after duration", async () => {
-    mount(() => <Toaster />);
-    toast.show({ title: "x", duration: 100 }); await settle();
-    expect(toasts().length).toBe(1);
-    await wait(300); await settle(); await wait(50); await settle();
-    expect(toasts().length).toBe(0);
-  });
-  it("limits visible toasts to 5", async () => {
-    mount(() => <Toaster />);
-    for (let i = 0; i < 7; i++) toast.show(`t${i}`);
-    await settle();
-    expect(toasts().length).toBe(5);
-  });
-  it("region class is exactly base when no custom class", async () => {
-    mount(() => <Toaster />);
-    await settle();
-    expect(document.querySelector(".ds-toast-region")!.className.trim()).toBe("ds-toast-region");
-  });
-});
-
-describe("Toast behaviour", () => {
   const list = () => document.querySelector(".ds-toast-list") as HTMLElement;
   const titles = () => toasts().map((t) => t.querySelector(".ds-toast__title")!.textContent);
   const gone = async () => { await settle(); await wait(50); await settle(); };
   const ptr = (el: Element, type: string, clientX: number, pointerType = "mouse") =>
     el.dispatchEvent(new PointerEvent(type, { bubbles: true, clientX, clientY: 0, button: 0, pointerId: 1, pointerType }));
 
-  it("region, list and toast semantics", async () => {
+  it("region, list and toast semantics and content", async () => {
     mount(() => <Toaster />);
-    toast.show({ title: "T", description: "D" }); toast.show({ description: "only" }); await settle();
+    toast.show({ title: "T", description: "D" }); toast.show({ description: "only" }); toast.show("Saved"); await settle();
     const r = document.querySelector(".ds-toast-region")!;
+    expect(r.className.trim()).toBe("ds-toast-region");
     expect(r.getAttribute("role")).toBe("region");
     expect(r.getAttribute("tabindex")).toBe("-1");
     expect(r.getAttribute("aria-label")).toBe("Notifications (alt+T)");
     expect(list().tagName).toBe("OL");
     expect(list().getAttribute("tabindex")).toBe("-1");
-    const [t, u] = toasts();
+    expect(toasts().length).toBe(3);
+    const [t, u, v] = toasts();
     expect(t.tagName).toBe("LI");
+    expect(t.getAttribute("role")).toBe("status");
+    expect(t.className).toContain("ds-toast--default");
     expect(t.getAttribute("aria-live")).toBe("assertive");
     expect(t.getAttribute("aria-atomic")).toBe("true");
     expect(t.getAttribute("tabindex")).toBe("0");
     expect(t.hasAttribute("data-opened")).toBe(true);
     expect(t.hasAttribute("data-closed")).toBe(false);
+    expect(t.querySelector(".ds-toast__body")).not.toBeNull();
+    expect(t.querySelector(".ds-toast__description")!.textContent).toBe("D");
     expect(document.getElementById(t.getAttribute("aria-labelledby")!)!.textContent).toBe("T");
     expect(document.getElementById(t.getAttribute("aria-describedby")!)!.textContent).toBe("D");
     expect(u.hasAttribute("aria-labelledby")).toBe(false);
+    expect(u.querySelector(".ds-toast__title")).toBeNull();
     expect(document.getElementById(u.getAttribute("aria-describedby")!)!.textContent).toBe("only");
+    // A string is the title.
+    expect(v.querySelector(".ds-toast__title")!.textContent).toBe("Saved");
+    expect(v.querySelector(".ds-toast__description")).toBeNull();
     expect((document.querySelector(".ds-toast__close") as HTMLButtonElement).type).toBe("button");
   });
-  it("region lets clicks through only while empty", async () => {
-    mount(() => <Toaster />);
+  it("region takes a custom class and lets clicks through only while empty", async () => {
+    mount(() => <Toaster class="extra" />);
     await settle();
     const r = document.querySelector(".ds-toast-region") as HTMLElement;
+    expect(r.className).toContain("extra");
     expect(r.style.pointerEvents).toBe("none");
     toast.show("x"); await settle();
     expect(r.style.pointerEvents).toBe("auto");
   });
-  it("toasts shown before the Toaster mounts appear once it does", async () => {
-    toast.show("early");
-    mount(() => <Toaster />); await settle();
-    expect(titles()).toEqual(["early"]);
-  });
-  it("queues past the limit and shows the next as visible ones go", async () => {
+  it.each(["success", "error", "info", "warning"] as const)("toast.%s sets type class (string and object)", async (type) => {
     mount(() => <Toaster />);
-    const ids = Array.from({ length: 7 }, (_, i) => toast.show(`t${i}`)); await settle();
-    expect(titles()).toEqual(["t0", "t1", "t2", "t3", "t4"]);
-    toast.dismiss(ids[0]); toast.dismiss(ids[1]); await gone();
-    expect(titles()).toEqual(["t2", "t3", "t4", "t5", "t6"]);
+    toast[type]("Msg"); toast[type]({ title: "Obj" }); await settle();
+    expect(toasts().length).toBe(2);
+    for (const t of toasts()) expect(t.className).toContain(`ds-toast--${type}`);
+    expect(titles().sort()).toEqual(["Msg", "Obj"]);
   });
-  it("dismissing a queued toast drops it without showing it", async () => {
-    mount(() => <Toaster />);
-    const ids = Array.from({ length: 6 }, (_, i) => toast.show(`t${i}`)); await settle();
-    toast.dismiss(ids[5]); toast.dismiss(ids[0]); await gone();
-    expect(titles()).toEqual(["t1", "t2", "t3", "t4"]);
-  });
-  it("dismiss and clear work without a Toaster", async () => {
+  it("toasts shown before a Toaster mounts appear once it does; dismiss works before, clear after", async () => {
     const id = toast.show("a"); toast.show("b");
     toast.dismiss(id);
     mount(() => <Toaster />); await settle();
@@ -169,55 +71,45 @@ describe("Toast behaviour", () => {
     toast.clear(); toast.show("c"); await settle();
     expect(titles()).toEqual(["c"]);
   });
-  it("pauses the timer while the pointer is over the list", async () => {
+  it("shows five, queues the rest, and drops a dismissed queued toast without showing it", async () => {
     mount(() => <Toaster />);
-    toast.show({ title: "x", duration: 100 }); await settle();
-    ptr(toasts()[0], "pointermove", 0); await settle();
-    await wait(200); await settle();
-    expect(toasts().length).toBe(1);
-    list().dispatchEvent(new PointerEvent("pointerleave")); await settle();
-    await wait(200); await gone();
-    expect(toasts().length).toBe(0);
+    const ids = Array.from({ length: 8 }, (_, i) => toast.show(`t${i}`)); await settle();
+    expect(typeof ids[0]).toBe("number");
+    expect(titles()).toEqual(["t0", "t1", "t2", "t3", "t4"]);
+    toast.dismiss(ids[5]); toast.dismiss(ids[0]); toast.dismiss(ids[1]); await gone();
+    expect(titles()).toEqual(["t2", "t3", "t4", "t6", "t7"]);
   });
-  it("pauses while focus is inside and resumes the remaining time when it leaves", async () => {
-    const { container } = mount(() => <><button id="out">out</button><Toaster /></>);
-    toast.show({ title: "x", duration: 300 }); await settle();
-    await wait(200);
-    (document.querySelector(".ds-toast__close") as HTMLElement).focus(); await settle();
-    await wait(200); await settle();
+  it.each([[100, 0], [Infinity, 1]])("duration %s leaves %i toasts after 300ms", async (duration, left) => {
+    mount(() => <Toaster />);
+    toast.show({ title: "x", duration }); await settle();
     expect(toasts().length).toBe(1);
-    (container.querySelector("#out") as HTMLElement).focus(); await settle();
+    await wait(300); await gone();
+    expect(toasts().length).toBe(left);
+  });
+  it.each([
+    ["the pointer is over the list", () => ptr(toasts()[0], "pointermove", 0), () => list().dispatchEvent(new PointerEvent("pointerleave"))],
+    ["focus is inside", () => (document.querySelector(".ds-toast__close") as HTMLElement).focus(), () => (document.querySelector("#out") as HTMLElement).focus()],
+    ["the window is in the background", () => window.dispatchEvent(new Event("blur")), () => window.dispatchEvent(new Event("focus"))],
+  ])("pauses every timer while %s and resumes the remaining time", async (_, pause, resume) => {
+    mount(() => <><button id="out">out</button><Toaster /></>);
+    toast.show({ title: "x", duration: 300 }); toast.show({ title: "y", duration: 300 }); await settle();
+    await wait(150);
+    pause(); await settle();
+    await wait(200); await settle();
+    expect(toasts().length).toBe(2);
+    resume(); await settle();
     await wait(40); await settle();
-    expect(toasts().length).toBe(1); // ~100ms were left, not the full 300ms
-    await wait(60); await gone();
+    expect(toasts().length).toBe(2);
+    // ~150ms were left: gone well before the full 300ms would have run again.
+    await wait(160); await gone();
     expect(toasts().length).toBe(0);
   });
-  it("pauses while the window is in the background", async () => {
-    mount(() => <Toaster />);
-    toast.show({ title: "x", duration: 100 }); await settle();
-    window.dispatchEvent(new Event("blur")); await settle();
-    await wait(200); await settle();
-    expect(toasts().length).toBe(1);
-    window.dispatchEvent(new Event("focus")); await settle();
-    await wait(200); await gone();
-    expect(toasts().length).toBe(0);
-  });
-  it("a non-finite duration never auto-dismisses", async () => {
-    mount(() => <Toaster />);
-    toast.show({ title: "x", duration: Infinity }); await settle();
-    await wait(50); await settle();
-    expect(toasts().length).toBe(1);
-  });
-  it("Alt+T moves focus to the toast list", async () => {
+  it("Alt+T moves focus to the toast list; Escape on a focused toast dismisses it", async () => {
     const { user } = mount(() => <Toaster />);
-    toast.show("x"); await settle();
+    toast.show("a"); toast.show("b"); await settle();
     await user.keyboard("{Alt>}t{/Alt}");
     expect(document.activeElement).toBe(list());
     expect(document.querySelector(".ds-toast-region")!.contains(document.activeElement)).toBe(true);
-  });
-  it("Escape on a focused toast dismisses it", async () => {
-    const { user } = mount(() => <Toaster />);
-    toast.show("a"); toast.show("b"); await settle();
     toasts()[0].focus();
     await user.keyboard("{Escape}"); await gone();
     expect(titles()).toEqual(["b"]);
@@ -238,56 +130,43 @@ describe("Toast behaviour", () => {
       expect(t.isConnected).toBe(false);
     } finally { style.remove(); }
   });
-  it("swipe past the threshold dismisses, with swipe state and offsets", async () => {
-    mount(() => <Toaster />);
-    toast.show("x"); await settle();
-    const t = toasts()[0];
-    ptr(t, "pointerdown", 0);
-    ptr(t, "pointermove", 10);
-    expect(t.dataset.swipe).toBe("start");
-    ptr(t, "pointermove", 80);
-    expect(t.dataset.swipe).toBe("move");
-    expect(t.style.getPropertyValue("--ds-toast-swipe-move-x")).toBe("80px");
-    ptr(t, "pointerup", 80);
-    expect(t.dataset.swipe).toBe("end");
-    expect(t.style.getPropertyValue("--ds-toast-swipe-move-x")).toBe("");
-    expect(t.style.getPropertyValue("--ds-toast-swipe-end-x")).toBe("80px");
-    await gone();
-    expect(toasts().length).toBe(0);
-  });
-  it("a short swipe cancels; a swipe the other way does not start", async () => {
-    mount(() => <Toaster />);
-    toast.show("x"); await settle();
-    const t = toasts()[0];
-    ptr(t, "pointerdown", 100); ptr(t, "pointermove", 110); ptr(t, "pointermove", 130); ptr(t, "pointerup", 130);
-    expect(t.dataset.swipe).toBe("cancel");
-    expect(t.style.getPropertyValue("--ds-toast-swipe-move-x")).toBe("");
-    ptr(t, "pointerdown", 100); ptr(t, "pointermove", 20); ptr(t, "pointermove", 200); ptr(t, "pointerup", 200);
-    expect(t.dataset.swipe).toBe("cancel");
-    await gone();
-    expect(toasts().length).toBe(1);
-  });
-  it("swipes left in rtl", async () => {
-    document.documentElement.dir = "rtl";
+  it.each([["ltr", 1], ["rtl", -1]] as const)("%s: a swipe the other way does not start, a short one cancels, one past the threshold dismisses", async (dir, s) => {
+    document.documentElement.dir = dir === "rtl" ? "rtl" : "";
     try {
       mount(() => <Toaster />);
       toast.show("x"); await settle();
-      expect(document.querySelector(".ds-toast-region")!.getAttribute("dir")).toBe("rtl");
+      expect(document.querySelector(".ds-toast-region")!.getAttribute("dir")).toBe(dir);
       const t = toasts()[0];
-      ptr(t, "pointerdown", 100); ptr(t, "pointermove", 160); ptr(t, "pointerup", 160);
+      // Distance from 100 in the reading direction (right, left in rtl).
+      const at = (d: number) => 100 + s * d;
+      ptr(t, "pointerdown", at(0)); ptr(t, "pointermove", at(-80)); ptr(t, "pointermove", at(100)); ptr(t, "pointerup", at(100));
       expect(t.dataset.swipe).toBeUndefined();
-      ptr(t, "pointerdown", 100); ptr(t, "pointermove", 90); ptr(t, "pointermove", 20); ptr(t, "pointerup", 20);
+      ptr(t, "pointerdown", at(0)); ptr(t, "pointermove", at(10)); ptr(t, "pointermove", at(30)); ptr(t, "pointerup", at(30));
+      expect(t.dataset.swipe).toBe("cancel");
+      expect(t.style.getPropertyValue("--ds-toast-swipe-move-x")).toBe("");
+      await gone();
+      expect(toasts().length).toBe(1);
+      ptr(t, "pointerdown", at(0));
+      ptr(t, "pointermove", at(10));
+      expect(t.dataset.swipe).toBe("start");
+      ptr(t, "pointermove", at(80));
+      expect(t.dataset.swipe).toBe("move");
+      expect(t.style.getPropertyValue("--ds-toast-swipe-move-x")).toBe(`${s * 80}px`);
+      ptr(t, "pointerup", at(80));
       expect(t.dataset.swipe).toBe("end");
-      expect(t.style.getPropertyValue("--ds-toast-swipe-end-x")).toBe("-80px");
+      expect(t.style.getPropertyValue("--ds-toast-swipe-move-x")).toBe("");
+      expect(t.style.getPropertyValue("--ds-toast-swipe-end-x")).toBe(`${s * 80}px`);
       await gone();
       expect(toasts().length).toBe(0);
     } finally { document.documentElement.dir = ""; }
   });
-  it("a swipe that starts on the action button does not press it", async () => {
+  it("the action button calls onAction and dismisses, but not at the end of a swipe that started on it", async () => {
     const fn = vi.fn();
     const { user } = mount(() => <Toaster />);
     toast.show({ title: "x", action: "Undo", onAction: fn }); await settle();
-    const b = document.querySelector(".ds-toast__action")!;
+    const b = document.querySelector(".ds-toast__action") as HTMLButtonElement;
+    expect(b.textContent).toBe("Undo");
+    expect(b.type).toBe("button");
     await user.pointer([
       { keys: "[MouseLeft>]", target: b, coords: { clientX: 0, clientY: 0 } },
       { target: b, coords: { clientX: 20, clientY: 0 } },
@@ -299,6 +178,19 @@ describe("Toast behaviour", () => {
     expect(toasts().length).toBe(1);
     await user.click(b); await gone();
     expect(fn).toHaveBeenCalledTimes(1);
+    expect(toasts().length).toBe(0);
+  });
+  it("the close button (Dismiss) and an action without onAction dismiss; no action, no action button", async () => {
+    const { user } = mount(() => <Toaster />);
+    toast.show({ title: "a", action: "OK" }); toast.show("b"); await settle();
+    const [a, b] = toasts();
+    expect(b.querySelector(".ds-toast__action")).toBeNull();
+    await user.click(a.querySelector(".ds-toast__action")!); await gone();
+    expect(titles()).toEqual(["b"]);
+    const close = b.querySelector(".ds-toast__close")!;
+    expect(close.getAttribute("aria-label")).toBe("Dismiss");
+    await user.click(close); await gone();
+    expect(toasts().length).toBe(0);
   });
 });
 

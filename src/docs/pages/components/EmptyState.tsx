@@ -9,6 +9,8 @@ const props: PropRow[] = [
   ["description", "JSX.Element", "-", "Supporting text."],
   ["icon", "JSX.Element", "-", "Decorative icon."],
   ["action", "JSX.Element", "-", "Call to action."],
+  ["children", "JSX.Element", "-", "Extra content between the description and the action."],
+  ["class", "string", "-", "Extra class names. Other HTML attributes pass through to the root."],
 ];
 
 export default function EmptyStatePage() {

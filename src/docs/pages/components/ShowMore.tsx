@@ -7,10 +7,13 @@ const props: PropRow[] = [
   ["collapsedHeight", "number", "80", "Collapsed height in px."],
   ["expanded", "boolean", "-", "Controlled state."],
   ["defaultExpanded", "boolean", "false", "Initial state when uncontrolled."],
-  ["onChange", "(expanded: boolean) => void", "-", "Called when toggled."],
+  ["onChange", "(expanded: boolean) => void", "-", "Called with the new state when the toggle is pressed, also when controlled."],
   ["moreLabel", "string", "\"Show more\"", "Label when collapsed."],
   ["lessLabel", "string", "\"Show less\"", "Label when expanded."],
+  ["children", "JSX.Element", "-", "Content to clamp."],
   ["class", "string", "-", "Extra class names."],
+  ["style", "JSX.CSSProperties | string", "-", "Inline style on the root, e.g. --ds-showmore-fade."],
+  ["...rest", "div attributes", "-", "id, data-*, aria-* and so on go to the root element."],
 ];
 
 export default function ShowMorePage() {
@@ -59,7 +62,6 @@ export default function ShowMorePage() {
         <ul>
           <li>The toggle is a native button with <code>aria-expanded</code> and <code>aria-controls</code>.</li>
           <li>Collapsed content stays in the DOM; clipped text is still readable by screen readers.</li>
-          <li>The height transition is disabled with <code>prefers-reduced-motion</code>.</li>
         </ul>
       </Section>
 

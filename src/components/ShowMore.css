@@ -5,5 +5,4 @@
 .ds-showmore__toggle { margin-top: var(--ds-space-2); padding: 0; font: inherit; font-size: var(--ds-text-sm); color: var(--ds-primary); background: none; border: 0; cursor: pointer; touch-action: manipulation; }
 .ds-showmore__toggle:hover { text-decoration: underline; }
 .ds-showmore__toggle:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; border-radius: var(--ds-radius-sm); }
-@media (prefers-reduced-motion: no-preference) { .ds-showmore__content { transition: max-height var(--ds-duration-base) var(--ds-ease-standard); } }
 }
