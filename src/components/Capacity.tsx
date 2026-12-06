@@ -3,14 +3,20 @@ import { omit, For } from "solid-js";
 import type { JSX } from "@solidjs/web";
 
 export interface CapacityProps extends JSX.HTMLAttributes<HTMLDivElement> {
-  /** Used amount, 0 to max. */
+  /** Used amount, 0 to max; clamped into that range for `aria-valuenow` and the filled segments. */
   value: number;
+  /** Total capacity (`aria-valuemax`). Default 100. */
   max?: number;
-  /** Number of segments. */
+  /** Number of segments; value / max of them are filled, rounded to the nearest. Default 10. */
   segments?: number;
+  /** Accessible name of the meter: its `aria-label`, which an `aria-label` attribute can't override. Default "Capacity". */
   label?: string;
 }
 
+/**
+ * A `role="meter"` row of segments (a `role` attribute can't override it; children are ignored), primary below 70%
+ * of max, warning from 70% and danger from 90%. `class` and other div attributes go on the root.
+ */
 export function Capacity(props: CapacityProps) {
   const rest = omit(props, "value", "max", "segments", "label", "class", "children");
   const max = () => props.max ?? 100;

@@ -4,12 +4,12 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { TreeView, type TreeNode } from "../../../components/TreeView";
 
 const props: PropRow[] = [
-  ["nodes", "TreeNode[]", "-", "Tree data: { id, label, children? }."],
+  ["nodes", "TreeNode[]", "-", "Root nodes: { id, label, children? }. Ids must be unique across the tree; a node with children is a branch."],
   ["selected", "string", "-", "Selected node id (controlled)."],
-  ["onSelect", "(id: string) => void", "-", "Called when a node is activated."],
-  ["defaultExpanded", "string[]", "[]", "Ids of initially expanded nodes."],
-  ["label", "string", "-", "Accessible name of the tree."],
-  ["class", "string", "-", "Extra class names."],
+  ["onSelect", "(id: string) => void", "-", "Called with the node's id on a click, Enter or Space, also when it is already selected and when controlled."],
+  ["defaultExpanded", "string[]", "[]", "Ids of the branches open at first; read once at mount (expansion is not controllable)."],
+  ["label", "string", "-", "Accessible name of the tree; an aria-label attribute is ignored."],
+  ["class", "string", "-", "Extra class names; other ul attributes are passed through."],
 ];
 
 const nodes: TreeNode[] = [
@@ -26,21 +26,27 @@ export default function TreeViewPage() {
     <PageShell title="Tree view" section="Components" description="Shows hierarchical data, such as a file system, with expandable branches.">
       <Example layout="column" minHeight={260} code={`const nodes: TreeNode[] = [
   { id: "src", label: "src", children: [
-    { id: "components", label: "components", children: […] },
+    { id: "components", label: "components", children: [{ id: "button", label: "Button.tsx" }, { id: "tabs", label: "Tabs.tsx" }] },
     { id: "index", label: "index.ts" },
   ] },
   { id: "pkg", label: "package.json" },
 ];
+const [sel, setSel] = createSignal("");
 
-<TreeView label="Project files" nodes={nodes} defaultExpanded={["src"]} onSelect={setSel} />`}>
+<TreeView label="Project files" nodes={nodes} defaultExpanded={["src"]} onSelect={setSel} />
+<span>Selected: <code>{sel() || "none"}</code></span>`}>
         <TreeView label="Project files" nodes={nodes} defaultExpanded={["src"]} onSelect={setSel} />
         <span>Selected: <code>{sel() || "none"}</code></span>
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { TreeView, type TreeNode } from "@neaguio/design-system";
+        <Code code={`import { createSignal } from "solid-js";
+import { TreeView, type TreeNode } from "@neaguio/design-system";
 
-<TreeView label="Files" nodes={nodes} onSelect={(id) => open(id)} />`} />
+const nodes: TreeNode[] = [{ id: "docs", label: "docs", children: [{ id: "readme", label: "README.md" }] }];
+const [selected, setSelected] = createSignal("readme");
+
+<TreeView label="Files" nodes={nodes} defaultExpanded={["docs"]} selected={selected()} onSelect={setSelected} />`} />
       </Section>
 
       <Section title="Guidelines">
@@ -53,7 +59,7 @@ export default function TreeViewPage() {
       <Section title="Accessibility">
         <ul>
           <li>Uses the <code>tree</code>, <code>group</code> and <code>treeitem</code> roles with <code>aria-expanded</code> and <code>aria-selected</code>.</li>
-          <li>One tab stop; Up/Down move, Right expands or enters a branch, Left collapses or goes to the parent, Home/End jump, Enter or Space selects.</li>
+          <li>The first item is the tab stop. Up/Down move between visible items, Right opens a branch or moves into it, Left closes it or goes to the parent, Home/End jump to the first/last visible item; Left and Right swap in right-to-left layouts. Arrow keys only move focus: Enter or Space selects the item and opens or closes a branch, as a click does.</li>
         </ul>
       </Section>
 

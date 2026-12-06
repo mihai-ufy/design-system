@@ -5,23 +5,28 @@ import { Description } from "../src/components/Description";
 
 const tip = () => document.querySelector('[role="tooltip"]') as HTMLElement | null;
 describe("Description", () => {
-  it("renders title and content", () => {
+  it("renders title and content; forwards class and attributes, not its own props", () => {
     const { container } = mount(() => <Description title="Name">Bob</Description>);
+    const r = container.querySelector(".ds-description")!;
+    expect(r.className).toBe("ds-description");
+    expect([...r.attributes].map((a) => a.name)).toEqual(["class"]);
     expect(container.querySelector(".ds-description__title")!.textContent).toBe("Name");
     expect(container.querySelector(".ds-description__content")!.textContent).toBe("Bob");
     expect(container.querySelector(".ds-description__hint")).toBeNull();
+    const o = mount(() => <Description title="T" hint="h" class="k" data-x="1">c</Description>);
+    const r2 = o.container.querySelector(".ds-description")!;
+    expect(r2.className).toBe("ds-description k");
+    expect([...r2.attributes].map((a) => a.name).sort()).toEqual(["class", "data-x"]);
+    expect(r2.getAttribute("data-x")).toBe("1");
   });
-  it("class and attrs forwarded; title not leaked as attribute", () => {
-    const { container } = mount(() => <Description title="N" class="k" data-x="1" />);
-    const r = container.querySelector(".ds-description")!;
-    expect(r.className).toContain("k");
-    expect(r.getAttribute("data-x")).toBe("1");
-    expect(r.hasAttribute("title")).toBe(false);
-  });
-  it("the hint is a button named after its title, drawn with the circle-help icon", () => {
-    const { container } = mount(() => <Description title="Build time" hint="Help text">x</Description>);
-    const h = container.querySelector(".ds-description__hint")!;
+  it("the hint is a 24px button named after its title, drawn with the circle-help icon; each Description has its own ids", () => {
+    useStyles("src/components/Description.css");
+    const { container } = mount(() => <><Description title="Build time" hint="Help text">x</Description><Description title="B" hint="b" /></>);
+    const [h, b] = container.querySelectorAll(".ds-description__hint");
     expect(getByRole(container, "button", { name: "More information Build time" })).toBe(h);
+    expect(getByRole(container, "button", { name: "More information B" })).toBe(b);
+    const ids = [...container.querySelectorAll("[id]")].map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
     expect(h.getAttribute("type")).toBe("button");
     expect(h.getAttribute("aria-label")).toBe("More information");
     expect(h.textContent).toBe("");
@@ -30,25 +35,15 @@ describe("Description", () => {
     expect(icon.getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector(".ds-description__title")!.contains(h)).toBe(true);
     expect(container.querySelector(".ds-description__title")!.textContent).toBe("Build time");
+    // Drops the browser's button look.
+    const s = getComputedStyle(h);
+    expect([s.width, s.height]).toEqual(["24px", "24px"]);
+    expect(s.borderTopWidth === "0px" || s.borderTopStyle === "none").toBe(true);
+    expect(s.paddingTop).toBe("0px");
+    expect(s.cursor).toBe("help");
   });
-  it("two descriptions on a page have their own ids", () => {
-    const { container } = mount(() => <><Description title="A" hint="a" /><Description title="B" hint="b" /></>);
-    const [a, b] = container.querySelectorAll(".ds-description__hint");
-    expect(getByRole(container, "button", { name: "More information A" })).toBe(a);
-    expect(getByRole(container, "button", { name: "More information B" })).toBe(b);
-    const ids = [...container.querySelectorAll("[id]")].map((e) => e.id);
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-  it("focus shows the hint and describes the button with it", async () => {
-    const { container, user } = mount(() => <Description title="N" hint="Help text">x</Description>);
-    await user.tab(); await settle();
-    const h = container.querySelector(".ds-description__hint")!;
-    expect(document.activeElement).toBe(h);
-    expect(tip()!.textContent).toBe("Help text");
-    expect(h.getAttribute("aria-describedby")).toBe(tip()!.id);
-  });
-  it("a click or tap on the hint shows it and keeps it open; a second one hides it", async () => {
-    const { container, user } = mount(() => <Description title="N" hint="Help text">x</Description>);
+  it("a click or tap on the hint shows it and keeps it open, a second one hides it; focus shows it and Space toggles it", async () => {
+    const { container, user } = mount(() => <><Description title="N" hint="Help text">x</Description><button>after</button></>);
     const h = container.querySelector<HTMLElement>(".ds-description__hint")!;
     await tap(h);
     expect(tip()!.textContent).toBe("Help text");
@@ -60,21 +55,14 @@ describe("Description", () => {
     expect(tip()).not.toBeNull();
     await user.keyboard("{Escape}"); await settle();
     expect(tip()).toBeNull();
-  });
-  it("does not leak own props; exact class", () => {
-    const { container } = mount(() => <Description title="T" hint="h" class="k">c</Description>);
-    const r = container.querySelector(".ds-description")!;
-    expect([...r.attributes].map((a) => a.name)).toEqual(["class"]);
-    expect(r.className).toBe("ds-description k");
-    expect(mount(() => <Description title="T" />).container.querySelector(".ds-description")!.className.trim()).toBe("ds-description");
-  });
-  it("the hint button drops the browser's button look and is a 24px target", () => {
-    useStyles("src/components/Description.css");
-    const { container } = mount(() => <Description title="T" hint="h">c</Description>);
-    const s = getComputedStyle(container.querySelector(".ds-description__hint")!);
-    expect([s.width, s.height]).toEqual(["24px", "24px"]);
-    expect(s.borderTopWidth === "0px" || s.borderTopStyle === "none").toBe(true);
-    expect(s.paddingTop).toBe("0px");
-    expect(s.cursor).toBe("help");
+    expect(h.hasAttribute("aria-describedby")).toBe(false);
+    await user.tab(); await user.tab({ shift: true }); await settle();
+    expect(document.activeElement).toBe(h);
+    expect(tip()!.textContent).toBe("Help text");
+    expect(h.getAttribute("aria-describedby")).toBe(tip()!.id);
+    await user.keyboard(" "); await settle();
+    expect(tip()).not.toBeNull();
+    await user.keyboard(" "); await settle();
+    expect(tip()).toBeNull();
   });
 });

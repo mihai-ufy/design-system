@@ -4,36 +4,49 @@ import { useOverlayDir } from "./overlayDir";
 import type { JSX } from "@solidjs/web";
 
 export interface ChartSeries {
-  /** Key of the numeric value in each data row. */
+  /** Key of the value in each data row. Values go through `Number()`; one that isn't a number plots as 0. */
   key: string;
-  /** Display label (legend, tooltip). Defaults to key. */
+  /** Display label (legend, tooltip, data table header). Defaults to key. */
   label?: string;
-  /** Any CSS color; defaults to var(--ds-chart-N). */
+  /** Any CSS color. Default var(--ds-chart-N), N = 1 to 5 by series index, repeating after five. */
   color?: string;
 }
 
+/** One row: the category label under `xKey` and a value under each series key. */
 export type ChartDatum = Record<string, string | number>;
 
 export interface ChartProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> {
+  /** Rows, one per category, in axis order (mirrored in RTL). */
   data: ChartDatum[];
+  /** Series to plot: a line, a filled line or one bar per row each. */
   series: ChartSeries[];
+  /** Chart kind. Default "line". */
   type?: "line" | "area" | "bar";
-  /** Key of the category label in each row. Default "label". */
+  /** Key of the category label in each row; also the data table's first column header. Default "label". */
   xKey?: string;
-  /** Accessible name (required for screen readers). */
+  /** Accessible name of the plot (`role="img"`) and caption of the hidden data table; not set on the root. */
   "aria-label": string;
   /** Plot height in pixels (width follows the container). Default 260. */
   height?: number;
+  /** Dashed horizontal lines at the five y-axis ticks. Default true. */
   grid?: boolean;
+  /** Series names and colors below the plot. Default true. */
   legend?: boolean;
+  /**
+   * Tooltip and highlight for the hovered point or the one picked with the arrow keys; false also takes the plot
+   * out of the tab order. Default true.
+   */
   tooltip?: boolean;
-  /** Format values in tooltip, axis and table. */
+  /** Format values in tooltip, axis and table. Default `String(v)`. */
   formatValue?: (v: number) => string;
 }
 
+/** Width until the plot is measured (and while it measures 0, e.g. hidden). */
 const DEFAULT_W = 600;
+/** Margins around the plotting area: room for the x labels below and the y labels at the start. */
 const M = { t: 12, r: 12, b: 28, l: 40 };
 
+/** Top of the y axis: v rounded up to 1, 2, 5 or 10 times a power of ten (1 when nothing is above 0). */
 function niceMax(v: number) {
   if (v <= 0) return 1;
   const p = Math.pow(10, Math.floor(Math.log10(v)));
@@ -41,6 +54,10 @@ function niceMax(v: number) {
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p;
 }
 
+/**
+ * Line, area or bar chart drawn as SVG, with a visually hidden data table for screen readers. The y axis runs from 0
+ * up to `niceMax` of the largest value. `class` and other div attributes go on the root.
+ */
 export function Chart(props: ChartProps) {
   const rest = omit(props, "data", "series", "type", "xKey", "height", "grid", "legend", "tooltip", "formatValue", "class", "aria-label");
   const [W, setW] = createSignal(DEFAULT_W);

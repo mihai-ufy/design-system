@@ -4,96 +4,97 @@ import { getByRole, queryByRole } from "@testing-library/dom";
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "../src/components/Breadcrumb";
 
 const full = () => (
-  <Breadcrumb>
-    <BreadcrumbList>
-      <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
-      <BreadcrumbSeparator />
-      <BreadcrumbItem><BreadcrumbEllipsis /></BreadcrumbItem>
+  <Breadcrumb class="x" data-a="1">
+    <BreadcrumbList class="y" data-a="2">
+      <BreadcrumbItem class="i" data-a="3"><BreadcrumbLink class="l" href="/">Home</BreadcrumbLink></BreadcrumbItem>
+      <BreadcrumbSeparator class="s" data-a="4" />
+      <BreadcrumbItem><BreadcrumbEllipsis class="e" data-a="5">ignored</BreadcrumbEllipsis></BreadcrumbItem>
       <BreadcrumbSeparator>/</BreadcrumbSeparator>
-      <BreadcrumbItem><BreadcrumbPage>Current</BreadcrumbPage></BreadcrumbItem>
+      <BreadcrumbItem><BreadcrumbPage class="p" data-a="6">Current</BreadcrumbPage></BreadcrumbItem>
     </BreadcrumbList>
   </Breadcrumb>
 );
 
 describe("Breadcrumb", () => {
-  it("renders a nav landmark with default and custom label", () => {
+  it("renders a labelled nav with an ordered list of links, separators, ellipsis and current page; parts merge class and forward attributes", () => {
     const { container } = mount(full);
     const nav = container.querySelector("nav")!;
     expect(nav.getAttribute("aria-label")).toBe("Breadcrumb");
-    expect(nav.classList.contains("ds-breadcrumb")).toBe(true);
-    const c2 = mount(() => <Breadcrumb label="Trail"><BreadcrumbList /></Breadcrumb>).container;
-    expect(c2.querySelector("nav")!.getAttribute("aria-label")).toBe("Trail");
-  });
-  it("list is an ol with li items", () => {
-    const { container } = mount(full);
-    const ol = container.querySelector("ol.ds-breadcrumb__list")!;
-    expect(ol).not.toBeNull();
-    expect(ol.querySelectorAll("li.ds-breadcrumb__item").length).toBe(3);
-  });
-  it("link renders an anchor with href", () => {
-    const { container } = mount(full);
-    const a = container.querySelector("a.ds-breadcrumb__link")!;
+    expect(nav.className).toBe("ds-breadcrumb x");
+    expect(nav.getAttribute("data-a")).toBe("1");
+    const ol = nav.querySelector(":scope > ol")!;
+    expect(ol.className).toBe("ds-breadcrumb__list y");
+    expect(ol.getAttribute("data-a")).toBe("2");
+    const items = ol.querySelectorAll(":scope > li.ds-breadcrumb__item");
+    expect(items.length).toBe(3);
+    expect(items[0].className).toBe("ds-breadcrumb__item i");
+    expect(items[0].getAttribute("data-a")).toBe("3");
+
+    const a = container.querySelector("a")!;
+    expect(a.className).toBe("ds-breadcrumb__link l");
     expect(a.getAttribute("href")).toBe("/");
+    expect(a.hasAttribute("type")).toBe(false);
     expect(a.textContent).toBe("Home");
-  });
-  it("page is the current page and not a link", () => {
-    const { container } = mount(full);
-    const p = container.querySelector(".ds-breadcrumb__page")!;
+
+    const p = container.querySelector<HTMLElement>(".ds-breadcrumb__page")!;
+    expect(p.tagName).toBe("SPAN");
+    expect(p.className).toBe("ds-breadcrumb__page p");
+    expect(p.getAttribute("data-a")).toBe("6");
+    expect(p.getAttribute("role")).toBe("link");
     expect(p.getAttribute("aria-current")).toBe("page");
     expect(p.getAttribute("aria-disabled")).toBe("true");
-    expect(p.tagName).toBe("SPAN");
     expect(p.getAttribute("href")).toBeNull();
-  });
-  it("separators are presentational, with default chevron and custom children", () => {
-    const { container } = mount(full);
-    const seps = container.querySelectorAll("li.ds-breadcrumb__separator");
+    expect(p.hasAttribute("tabindex")).toBe(false);
+
+    const seps = ol.querySelectorAll(":scope > li.ds-breadcrumb__separator");
     expect(seps.length).toBe(2);
     for (const s of seps) {
       expect(s.getAttribute("role")).toBe("presentation");
       expect(s.getAttribute("aria-hidden")).toBe("true");
     }
+    expect(seps[0].className).toBe("ds-breadcrumb__separator s");
+    expect(seps[0].getAttribute("data-a")).toBe("4");
     expect(seps[0].querySelector("svg")).not.toBeNull();
     expect(seps[1].textContent).toBe("/");
     expect(seps[1].querySelector("svg")).toBeNull();
-  });
-  it("ellipsis is hidden but has a screen-reader label", () => {
-    const { container } = mount(full);
+
+    // Attributes go on the hidden icon span, children nowhere; the "More" after it is what screen readers read.
     const e = container.querySelector(".ds-breadcrumb__ellipsis")!;
+    expect(e.className).toBe("ds-breadcrumb__ellipsis e");
+    expect(e.getAttribute("data-a")).toBe("5");
     expect(e.getAttribute("aria-hidden")).toBe("true");
-    expect(container.querySelector(".ds-breadcrumb__sr")!.textContent).toBe("More");
+    expect(e.querySelector("svg")).not.toBeNull();
+    expect(e.textContent).toBe("");
+    expect(e.nextElementSibling!.className).toBe("ds-breadcrumb__sr");
+    expect(e.nextElementSibling!.textContent).toBe("More");
+
+    // label names the landmark and is not forwarded; an aria-label attribute is overridden.
+    const named = mount(() => <Breadcrumb label="Trail" aria-label="ignored"><BreadcrumbList /></Breadcrumb>).container.querySelector("nav")!;
+    expect(named.getAttribute("aria-label")).toBe("Trail");
+    expect([...named.attributes].map((x) => x.name).sort()).toEqual(["aria-label", "class"]);
+    expect(mount(() => <Breadcrumb aria-label="ignored" />).container.querySelector("nav")!.getAttribute("aria-label")).toBe("Breadcrumb");
   });
-  it("merges class and attributes", () => {
-    const { container } = mount(() => <Breadcrumb class="x" data-a="1"><BreadcrumbList class="y" /></Breadcrumb>);
-    const nav = container.querySelector("nav")!;
-    expect(nav.classList.contains("x")).toBe(true);
-    expect(nav.getAttribute("data-a")).toBe("1");
-    expect(container.querySelector("ol")!.classList.contains("y")).toBe(true);
-    expect(nav.hasAttribute("label")).toBe(false);
-  });
-  describe("BreadcrumbLink without href", () => {
-    it("onClick without href renders a button styled as a crumb, and clicking calls it", () => {
-      let clicks = 0;
-      const { container } = mount(() => <BreadcrumbLink class="x" onClick={() => clicks++}>Projects</BreadcrumbLink>);
-      const button = getByRole(container, "button", { name: "Projects" });
-      expect(button.getAttribute("type")).toBe("button");
-      expect(button.className).toBe("ds-breadcrumb__link x");
-      expect(queryByRole(container, "link")).toBeNull();
-      button.click();
-      expect(clicks).toBe(1);
-    });
-    it("forwards attributes to the button", () => {
-      const { container } = mount(() => <BreadcrumbLink onClick={() => {}} aria-label="Back to projects" disabled>Projects</BreadcrumbLink>);
-      const button = getByRole(container, "button", { name: "Back to projects" }) as HTMLButtonElement;
-      expect(button.disabled).toBe(true);
-    });
-    it("with href stays a link even when it has onClick", () => {
-      let clicks = 0;
-      const { container } = mount(() => <BreadcrumbLink href="#p" onClick={(e) => { e.preventDefault(); clicks++; }}>Projects</BreadcrumbLink>);
-      const link = getByRole(container, "link", { name: "Projects" });
-      expect(link.getAttribute("href")).toBe("#p");
-      expect(queryByRole(container, "button")).toBeNull();
-      link.click();
-      expect(clicks).toBe(1);
-    });
+  it("BreadcrumbLink: onClick without href renders a type=button button; with href it stays a link; attributes reach either", () => {
+    let clicks = 0;
+    const b = mount(() => <BreadcrumbLink class="x" onClick={() => clicks++}>Projects</BreadcrumbLink>).container;
+    const button = getByRole(b, "button", { name: "Projects" });
+    expect(button.getAttribute("type")).toBe("button");
+    expect(button.className).toBe("ds-breadcrumb__link x");
+    expect(queryByRole(b, "link")).toBeNull();
+    button.click();
+    expect(clicks).toBe(1);
+
+    const d = mount(() => <BreadcrumbLink onClick={() => clicks++} aria-label="Back to projects" disabled>Projects</BreadcrumbLink>).container;
+    const disabled = getByRole(d, "button", { name: "Back to projects" }) as HTMLButtonElement;
+    expect(disabled.disabled).toBe(true);
+    disabled.click();
+    expect(clicks).toBe(1);
+
+    const l = mount(() => <BreadcrumbLink href="#p" onClick={(e) => { e.preventDefault(); clicks++; }}>Projects</BreadcrumbLink>).container;
+    const link = getByRole(l, "link", { name: "Projects" });
+    expect(link.getAttribute("href")).toBe("#p");
+    expect(queryByRole(l, "button")).toBeNull();
+    link.click();
+    expect(clicks).toBe(2);
   });
 });

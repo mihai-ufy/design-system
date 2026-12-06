@@ -1684,7 +1684,7 @@
       "name": "Capacity",
       "status": "available",
       "category": "data-display",
-      "description": "Segmented usage bar.",
+      "description": "Segmented meter of how much of a quota or limit is used; turns warning at 70% of max and danger at 90%.",
       "keywords": [
         "capacity",
         "usage",
@@ -1697,30 +1697,45 @@
         {
           "name": "value",
           "type": "number",
-          "description": "Current value."
+          "required": true,
+          "description": "Used amount, clamped to 0…max for aria-valuenow and the filled segments."
         },
         {
           "name": "max",
           "type": "number",
-          "description": "Maximum value.",
+          "description": "Total capacity (aria-valuemax).",
           "default": "100"
         },
         {
           "name": "segments",
           "type": "number",
-          "description": "Number of segments.",
+          "description": "Number of segments; value / max of them are filled, rounded to the nearest.",
           "default": "10"
         },
         {
           "name": "label",
           "type": "string",
-          "description": "Accessible label.",
+          "description": "Accessible name of the meter; an aria-label attribute can't override it.",
           "default": "Capacity"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, style, title, data-*, etc. role is always meter; children are ignored."
         }
       ],
+      "example": "<Capacity value={75} label=\"Storage used\" />",
       "useWhen": [
         "show quota or usage",
         "coarse fill level"
+      ],
+      "avoidWhen": [
+        "progress of a task over time (use Progress)"
       ],
       "related": [
         "Progress",
@@ -1731,7 +1746,7 @@
       "name": "Choicebox",
       "status": "available",
       "category": "forms",
-      "description": "Selectable card-style option group.",
+      "description": "Options as large selectable cards (title and description) on native radios, or checkboxes with multiple.",
       "keywords": [
         "choicebox",
         "choice",
@@ -1744,57 +1759,67 @@
         {
           "name": "options",
           "type": "ChoiceboxOption[]",
-          "description": "Options {value,label,description?,disabled?}."
+          "description": "The cards in order, {value, label, description?, disabled?}: value is submitted and reported by onChange, label is the card title, a disabled card can't be picked.",
+          "required": true
         },
         {
           "name": "label",
           "type": "JSX.Element",
-          "description": "Group label."
+          "description": "Group label above the cards, also the group's accessible name (Choicebox takes no aria-label)."
         },
         {
           "name": "value",
           "type": "string[]",
-          "description": "Controlled selected values."
+          "description": "Selected values; setting it makes the component controlled. Single mode holds at most one."
         },
         {
           "name": "defaultValue",
           "type": "string[]",
-          "description": "Initial selected values."
+          "description": "Initial selection when uncontrolled.",
+          "default": "[]"
         },
         {
           "name": "multiple",
           "type": "boolean",
-          "description": "Allow multiple selection."
+          "description": "Checkboxes (pick any number) instead of radios (pick one).",
+          "default": "false"
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "description": "Disable all."
+          "description": "Disables every card.",
+          "default": "false"
         },
         {
           "name": "name",
           "type": "string",
-          "description": "Form field name."
+          "description": "Form field name of the inputs; each picked card submits its value under it.",
+          "default": "generated"
         },
         {
           "name": "class",
           "type": "string",
-          "description": "Extra class.",
-          "default": ""
+          "description": "Extra class on the root. No other attributes are forwarded."
         },
         {
           "name": "onChange",
           "type": "(value: string[]) => void",
-          "description": "Called on change."
+          "description": "Called with the new selection (always an array) on each pick, also when controlled. In single mode a pick can be changed but not cleared."
         }
       ],
       "useWhen": [
         "choose with descriptions per option",
         "single or multiple choice cards"
       ],
+      "avoidWhen": [
+        "long lists of options (use Select or Combobox)",
+        "options that need no explanation (use Radio or Checkbox)"
+      ],
+      "example": "<Choicebox label=\"Plan\" defaultValue={[\"pro\"]} options={[{ value: \"hobby\", label: \"Hobby\", description: \"For personal projects.\" }, { value: \"pro\", label: \"Pro\", description: \"For teams.\" }]} />",
       "related": [
         "Radio",
-        "Checkbox"
+        "Checkbox",
+        "Select"
       ]
     },
     {
@@ -2090,23 +2115,28 @@
         {
           "name": "title",
           "type": "JSX.Element",
-          "description": "Label of the field, above the content.",
+          "description": "Label above the content; also ends the hint button's name (\"More information <title>\").",
           "required": true
         },
         {
           "name": "hint",
           "type": "JSX.Element",
-          "description": "Extra help behind a \"?\" button beside the title, named \"More information <title>\". Hover or focus shows it; a click or tap keeps it open until Escape, a press outside, scrolling, focus moving on or another tooltip opening, so touch screens can read it."
+          "description": "Extra help behind a \"?\" button beside the title, named \"More information <title>\". Hover or focus shows it; a click, tap, Enter or Space keeps it open (a second one hides it) until Escape, a press outside, scrolling, focus moving on or another tooltip opening, so touch screens can read it."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "The description content."
+          "description": "The value or text described, below the title."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "Extra class names on the root. Other div attributes pass through."
+          "description": "Extra class names on the root div."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, style, aria-*, data-*, etc."
         }
       ],
       "useWhen": [
@@ -3635,7 +3665,7 @@
       "name": "Toggle",
       "status": "available",
       "category": "forms",
-      "description": "Pressable toggle button.",
+      "description": "Two-state button (aria-pressed) for formatting or view options that apply immediately.",
       "keywords": [
         "toggle",
         "pressed",
@@ -3647,46 +3677,67 @@
         {
           "name": "pressed",
           "type": "boolean",
-          "description": "Controlled pressed."
+          "description": "Pressed state; setting it makes the toggle controlled."
         },
         {
           "name": "defaultPressed",
           "type": "boolean",
-          "description": "Initially pressed.",
+          "description": "Initial state when uncontrolled.",
           "default": "false"
         },
         {
           "name": "variant",
           "type": "\"default\" | \"outline\"",
-          "description": "Style variant.",
+          "description": "\"outline\" adds a border.",
           "default": "default"
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
-          "description": "Size.",
+          "description": "Height and padding; sm and lg also set the font size (md inherits it).",
           "default": "md"
         },
         {
           "name": "onChange",
           "type": "(pressed: boolean) => void",
-          "description": "Change handler."
+          "description": "Called with the new state on each press, also when controlled."
+        },
+        {
+          "name": "onClick",
+          "type": "JSX.EventHandlerUnion<HTMLButtonElement, MouseEvent>",
+          "description": "Runs before the state flips; preventDefault() doesn't stop the toggle."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the button."
+        },
+        {
+          "name": "...JSX.ButtonHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <button>: children (text, or an icon plus aria-label), aria-label, title, disabled, etc. type defaults to \"button\"; aria-pressed always comes from the state."
         }
       ],
       "useWhen": [
         "on/off toolbar-style button",
         "pressed state button"
       ],
+      "avoidWhen": [
+        "a setting or a form value (use Switch or Checkbox)",
+        "one choice out of a set of buttons (use ToggleGroup)"
+      ],
+      "example": "<Toggle pressed={bold()} onChange={setBold} aria-label=\"Bold\"><b>B</b></Toggle>",
       "related": [
         "Switch",
-        "Button"
+        "Button",
+        "ToggleGroup"
       ]
     },
     {
       "name": "TreeView",
       "status": "available",
       "category": "navigation",
-      "description": "Hierarchical expandable tree.",
+      "description": "Expandable tree of nested nodes (WAI-ARIA tree) with single selection: a click, Enter or Space selects a node and opens or closes a branch; arrow keys (mirrored in RTL), Home and End move focus.",
       "keywords": [
         "tree",
         "hierarchy",
@@ -3699,32 +3750,49 @@
         {
           "name": "nodes",
           "type": "TreeNode[]",
-          "description": "Tree nodes."
+          "required": true,
+          "description": "Root nodes: { id: string, label: JSX.Element, children?: TreeNode[] }. Ids must be unique across the tree; a node with children is a branch."
         },
         {
           "name": "selected",
           "type": "string",
-          "description": "Selected node id."
+          "description": "Selected node id; setting it makes the selection controlled."
         },
         {
           "name": "onSelect",
           "type": "(id: string) => void",
-          "description": "Selection handler."
+          "description": "Called with the node's id on a click, Enter or Space, also when it is already selected and when controlled. Arrow keys move focus without selecting."
         },
         {
           "name": "defaultExpanded",
           "type": "string[]",
-          "description": "Initially expanded ids."
+          "default": "[]",
+          "description": "Ids of the branches open at first; read once at mount (expansion is not controllable)."
         },
         {
           "name": "label",
           "type": "string",
-          "description": "Accessible label."
+          "description": "Accessible name of the tree (give every tree one); an aria-label attribute is ignored, aria-labelledby passes through."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root list."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root ul (role=tree, which can't be overridden): id, style, aria-labelledby, data-*, etc."
         }
       ],
+      "example": "<TreeView label=\"Files\" nodes={[{ id: \"src\", label: \"src\", children: [{ id: \"index\", label: \"index.ts\" }] }]} defaultExpanded={[\"src\"]} onSelect={(id) => console.log(id)} />",
       "useWhen": [
         "file or nested navigation",
         "hierarchical data"
+      ],
+      "avoidWhen": [
+        "flat lists with no nesting",
+        "hierarchies more than a few levels deep (consider Breadcrumb or search)"
       ],
       "related": [
         "Collapse",
@@ -3889,15 +3957,52 @@
         {
           "name": "label",
           "type": "string",
-          "description": "Accessible name of the nav landmark.",
+          "description": "Accessible name of the nav landmark; an aria-label attribute is ignored.",
           "default": "Breadcrumb"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the nav. Every part takes class."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Every part forwards its element's attributes (nav, ol, li, a or button, span): id, style, data-*, etc."
+        },
+        {
+          "name": "BreadcrumbList",
+          "type": "ol attributes",
+          "description": "The ordered list inside the nav; holds BreadcrumbItem and BreadcrumbSeparator."
+        },
+        {
+          "name": "BreadcrumbItem",
+          "type": "li attributes",
+          "description": "One crumb: wraps a BreadcrumbLink, BreadcrumbPage or BreadcrumbEllipsis."
         },
         {
           "name": "BreadcrumbLink",
           "type": "a attributes | button attributes",
           "description": "Ancestor crumb: a link with href; with onClick and no href, a <button type=\"button\"> styled the same (state-driven navigation)."
+        },
+        {
+          "name": "BreadcrumbPage",
+          "type": "span attributes",
+          "description": "The current page, last in the trail: no href and no focus, exposed as a disabled link (role=link, aria-disabled) with aria-current=\"page\"."
+        },
+        {
+          "name": "BreadcrumbSeparator",
+          "type": "li attributes",
+          "default": "chevron icon",
+          "description": "Goes between items, hidden from assistive tech; children (e.g. \"/\") replace the chevron."
+        },
+        {
+          "name": "BreadcrumbEllipsis",
+          "type": "span attributes",
+          "description": "Stands for collapsed levels: an ellipsis icon hidden from assistive tech (it gets the attributes), then a visually hidden \"More\". Children are ignored."
         }
       ],
+      "example": "<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href=\"/\">Home</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem><BreadcrumbPage>Settings</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>",
       "import": "Breadcrumb",
       "exports": [
         "Breadcrumb",
@@ -4532,7 +4637,7 @@
       ],
       "avoidWhen": [
         "dense or highly interactive analytics (use a charting library)",
-        "a single number (use a stat or Progress)"
+        "a single number (show it as text; Progress, Gauge or Capacity for a share of a total)"
       ],
       "keywords": [
         "chart",
@@ -4554,12 +4659,14 @@
         {
           "name": "data",
           "type": "Record<string, string | number>[]",
-          "description": "Rows, one per category."
+          "required": true,
+          "description": "Rows, one per category. The y axis runs from 0 to the largest value rounded up."
         },
         {
           "name": "series",
           "type": "{ key: string; label?: string; color?: string }[]",
-          "description": "Series to plot; colors default to --ds-chart-1..5."
+          "required": true,
+          "description": "Series to plot. A value that isn't a number plots as 0; label defaults to key; colors default to --ds-chart-1..5, repeating after five. Set --ds-chart-N on the chart itself (class or style): values on a parent don't reach it."
         },
         {
           "name": "type",
@@ -4570,42 +4677,54 @@
         {
           "name": "xKey",
           "type": "string",
-          "description": "Row key for category labels.",
+          "description": "Row key for category labels; also the data table's first column header.",
           "default": "label"
         },
         {
           "name": "aria-label",
           "type": "string",
-          "description": "Required accessible name."
+          "required": true,
+          "description": "Accessible name of the plot (role=\"img\"), also the hidden data table's caption; not set on the root."
         },
         {
           "name": "height",
           "type": "number",
-          "description": "Plot height in viewBox units.",
+          "description": "Plot height in pixels; width follows the container.",
           "default": "260"
         },
         {
           "name": "grid",
           "type": "boolean",
-          "description": "Show grid lines.",
+          "description": "Dashed horizontal lines at the y-axis ticks.",
           "default": "true"
         },
         {
           "name": "legend",
           "type": "boolean",
-          "description": "Show legend.",
+          "description": "Series names and colors below the plot.",
           "default": "true"
         },
         {
           "name": "tooltip",
           "type": "boolean",
-          "description": "Show tooltip on hover/focus.",
+          "description": "Tooltip and highlight for the hovered point or the one picked with the arrow keys (mirrored in RTL), Home and End; false also takes the plot out of the tab order.",
           "default": "true"
         },
         {
           "name": "formatValue",
           "type": "(v: number) => string",
-          "description": "Format values."
+          "description": "Formats values in the y axis, tooltip and data table.",
+          "default": "String(v)"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, style, title, data-*, etc."
         }
       ],
       "import": "Chart",
@@ -4615,7 +4734,7 @@
       "name": "DataTable",
       "status": "available",
       "category": "data-display",
-      "description": "Table with sortable columns, text filter, row selection checkboxes and pagination, built on Table and Pagination.",
+      "description": "Table with sortable columns, text filter, row selection checkboxes and pagination, built on Table, Pagination and (with pageSizeOptions) TablePagination.",
       "useWhen": [
         "tabular data that users sort, filter or paginate",
         "bulk row selection",
@@ -4644,27 +4763,31 @@
         {
           "name": "columns",
           "type": "DataTableColumn<T>[]",
-          "description": "Column definitions: id, header, accessor, cell, sortable, align."
+          "description": "Column definitions, in display order: id (the key into the row), header, accessor (the value sorted, filtered and shown; default row[id]), cell (renders it; sorting and filtering still read the accessor), sortable, align, wrap.",
+          "required": true
         },
         {
           "name": "columns[].wrap",
           "type": "boolean",
+          "default": "false",
           "description": "Let the text in that column wrap onto several lines (one line by default)."
         },
         {
           "name": "data",
           "type": "T[]",
-          "description": "Row objects."
+          "description": "Row objects.",
+          "required": true
         },
         {
           "name": "getRowId",
           "type": "(row: T, index: number) => string",
+          "default": "index in data",
           "description": "Stable row id used for selection."
         },
         {
           "name": "selectable",
           "type": "boolean",
-          "description": "Adds checkbox column with select-all.",
+          "description": "Adds a checkbox column; the header checkbox selects or clears the rows on the current page.",
           "default": "false"
         },
         {
@@ -4675,23 +4798,25 @@
         {
           "name": "defaultSelected",
           "type": "string[]",
-          "description": "Initially selected row ids when uncontrolled."
+          "description": "Initially selected row ids when uncontrolled.",
+          "default": "[]"
         },
         {
           "name": "onSelectionChange",
           "type": "(ids: string[]) => void",
-          "description": "Selection changed."
+          "description": "Called with the selected ids when a checkbox changes them."
         },
         {
           "name": "filterable",
           "type": "boolean",
-          "description": "Show text filter input.",
+          "description": "Shows a text filter input: it keeps rows where any column's accessor value contains the text, ignoring case, and goes back to page 1.",
           "default": "false"
         },
         {
           "name": "filterPlaceholder",
           "type": "string",
-          "description": "Placeholder of the filter input."
+          "default": "Filter...",
+          "description": "Placeholder and accessible name of the filter input (the default name is \"Filter rows\")."
         },
         {
           "name": "filterColumn",
@@ -4701,17 +4826,17 @@
         {
           "name": "pageSize",
           "type": "number",
-          "description": "Rows per page; omit for no pagination."
+          "description": "Rows per page; omit to show all rows. With pageSizeOptions, the initial size (default: the first option)."
         },
         {
           "name": "pageSizeOptions",
           "type": "number[]",
-          "description": "Rows-per-page choices; footer becomes TablePagination (select, Page X of Y, first/prev/next/last)."
+          "description": "Rows-per-page choices; footer becomes TablePagination (select, Page X of Y, first/prev/next/last), shown even on a single page."
         },
         {
           "name": "onPageSizeChange",
           "type": "(size: number) => void",
-          "description": "Rows per page changed."
+          "description": "Called with the new size when the rows-per-page select changes (with pageSizeOptions)."
         },
         {
           "name": "sort",
@@ -4721,26 +4846,37 @@
         {
           "name": "defaultSort",
           "type": "{ id: string; direction: \"asc\" | \"desc\" } | null",
-          "description": "Initial sort."
+          "description": "Initial sort when uncontrolled.",
+          "default": "null"
         },
         {
           "name": "onSortChange",
           "type": "(sort: { id: string; direction: \"asc\" | \"desc\" } | null) => void",
-          "description": "Called when the sort changes."
+          "description": "Called when a header click changes the sort: ascending, descending, then null; another column starts ascending. Rows without a value sort last either way."
         },
         {
           "name": "aria-label",
           "type": "string",
-          "description": "Accessible name of the table."
+          "description": "Accessible name of the table and its scrollable region."
         },
         {
           "name": "emptyMessage",
           "type": "JSX.Element",
           "default": "No results.",
-          "description": "Shown when there are no rows."
+          "description": "Shown in one full-width row when no row matches."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root div."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, style, data-*, etc."
         }
       ],
-      "example": "<DataTable aria-label=\"Payments\" columns={[{ id: \"email\", header: \"Email\", sortable: true }, { id: \"amount\", header: \"Amount\", align: \"end\" }]} data={rows} selectable filterable pageSize={10} />",
+      "example": "<DataTable aria-label=\"Payments\" columns={[{ id: \"email\", header: \"Email\", sortable: true }, { id: \"amount\", header: \"Amount\", align: \"end\" }]} data={rows} getRowId={(r) => r.id} selectable filterable pageSize={10} />",
       "import": "DataTable"
     },
     {
@@ -5498,7 +5634,7 @@
       "name": "Bubble",
       "status": "available",
       "category": "ai",
-      "description": "Chat message bubble surface. Compose with BubbleContent, BubbleReactions, BubbleGroup.",
+      "description": "Chat message bubble surface, sized to its content up to 80% of the container's width. Compose with BubbleContent (draws the surface), BubbleReactions, BubbleGroup.",
       "useWhen": [
         "building bubble UI in an AI or chat interface"
       ],
@@ -5510,13 +5646,48 @@
       "props": [
         {
           "name": "variant",
-          "type": "BubbleVariant",
-          "description": "variant."
+          "type": "\"default\" | \"secondary\" | \"muted\" | \"tinted\" | \"outline\" | \"ghost\" | \"destructive\"",
+          "default": "default",
+          "description": "Surface style of its BubbleContent. ghost is unframed and drops the 80% max-width."
         },
         {
           "name": "align",
           "type": "\"start\" | \"end\"",
-          "description": "Side of the container the bubble sits on."
+          "default": "start",
+          "description": "Side of the container the bubble sits on. It sets align-self, so the parent must be a flex column (BubbleGroup is one)."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root div. Every part takes class."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to each part's root element (div, or the anchor of a BubbleContent with href): id, style, aria-*, data-*, etc."
+        },
+        {
+          "name": "BubbleContent.href",
+          "type": "string",
+          "description": "When set (not empty), BubbleContent renders an anchor instead of a div, making the bubble a link with a hover tint and a focus ring."
+        },
+        {
+          "name": "BubbleReactions.side",
+          "type": "\"top\" | \"bottom\"",
+          "default": "bottom",
+          "description": "Edge of the bubble the reactions pill overlaps (place it directly inside the Bubble, which gets a margin on that side)."
+        },
+        {
+          "name": "BubbleReactions.align",
+          "type": "\"start\" | \"end\"",
+          "default": "end",
+          "description": "End of that edge the pill sits at; mirrored in RTL."
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "default": "group",
+          "description": "BubbleReactions and BubbleGroup are groups unless you pass another role; name them with aria-label (BubbleGroup: e.g. the sender)."
         }
       ],
       "import": "Bubble",
@@ -5585,7 +5756,7 @@
       "name": "Chat",
       "status": "available",
       "category": "ai",
-      "description": "Chat component for AI interfaces.",
+      "description": "Conversation thread that sticks to the bottom while messages stream in and shows a \"Jump to latest\" button once the user scrolls up. ChatMessage is one message, ChatInput the composer.",
       "useWhen": [
         "building chat UI in an AI or chat interface"
       ],
@@ -5598,32 +5769,92 @@
         {
           "name": "label",
           "type": "string",
+          "default": "Conversation",
           "description": "Accessible name for the conversation log."
         },
         {
           "name": "threshold",
           "type": "number",
-          "description": "Pixel distance from the bottom within which the thread is considered \"at bottom\"."
+          "default": "32",
+          "description": "Pixel distance from the bottom within which the thread is considered \"at bottom\" (it keeps following new content and hides Jump to latest)."
         },
         {
           "name": "height",
           "type": "string",
+          "default": "28rem",
           "description": "Height of the scroll viewport (CSS value)."
         },
         {
           "name": "class",
           "type": "string",
-          "description": "class."
+          "description": "Extra class on the root section. Chat, ChatMessage and ChatInput take no other HTML attributes."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "description": "children."
+          "description": "The thread, usually ChatMessage elements."
         },
         {
           "name": "footer",
           "type": "JSX.Element",
           "description": "Pinned below the thread, e.g. a ChatInput."
+        },
+        {
+          "name": "ChatMessage.role",
+          "type": "\"user\" | \"assistant\" | \"system\"",
+          "required": true,
+          "description": "user messages sit at the end in an inverted bubble; system renders a centred note without avatar, label, meta or streaming state."
+        },
+        {
+          "name": "ChatMessage.name",
+          "type": "string",
+          "default": "You (user) / Assistant",
+          "description": "Name used for the avatar and the message's label (\"<name> message\")."
+        },
+        {
+          "name": "ChatMessage.streaming",
+          "type": "boolean",
+          "default": "false",
+          "description": "Sets aria-busy and shows a blinking caret after the content."
+        },
+        {
+          "name": "ChatMessage.meta",
+          "type": "JSX.Element",
+          "description": "Line under the bubble, e.g. a timestamp or actions."
+        },
+        {
+          "name": "ChatMessage.children",
+          "type": "JSX.Element",
+          "description": "Message content. Without any, the bubble shows typing dots named \"Assistant is typing\", streaming or not."
+        },
+        {
+          "name": "ChatInput.onSend",
+          "type": "(text: string) => void",
+          "required": true,
+          "description": "Called with the trimmed text on Enter or Send, then the field clears. Blank text is never sent. Shift+Enter inserts a newline."
+        },
+        {
+          "name": "ChatInput.busy",
+          "type": "boolean",
+          "default": "false",
+          "description": "Swaps Send for a Stop button that calls onStop; Enter does not send meanwhile."
+        },
+        {
+          "name": "ChatInput.onStop",
+          "type": "() => void",
+          "description": "Called by the Stop button."
+        },
+        {
+          "name": "ChatInput.placeholder",
+          "type": "string",
+          "default": "Send a message...",
+          "description": "Placeholder of the field."
+        },
+        {
+          "name": "ChatInput.label",
+          "type": "string",
+          "default": "Message",
+          "description": "Accessible name of the field."
         }
       ],
       "import": "Chat",

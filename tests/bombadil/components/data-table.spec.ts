@@ -25,7 +25,8 @@ export const row_aria_selected_matches_checkbox = always(() => tables.current.ev
 export const select_all_matches_rows = always(() => tables.current.every((t) => !t.selectable || t.rowCount === 0 || t.allChecked === (t.checkedRows === t.rowCount)));
 
 // The rows are in the order the sorted column's header announces: its cells read ascending or descending (as numbers
-// when they all are, "$1,250.00" included; else as text with numbers in it compared numerically), empty cells last.
+// when they all are, "$1,250.00" included; else as text with numbers in it compared numerically). Empty cells are
+// skipped, not checked.
 const order = extract((s: State) => [...s.document.querySelectorAll(".ds-datatable")].map((root) => {
   const ths = [...root.querySelectorAll("thead th")];
   const i = ths.findIndex((h) => ["ascending", "descending"].includes(h.getAttribute("aria-sort") ?? ""));

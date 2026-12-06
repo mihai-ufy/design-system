@@ -22,7 +22,7 @@ const MAP_LIMIT = 8;
 const CLI = [
   "\x1b[2m$ npm run ds -- docs suggest \"chat that streams answers and shows tool calls\"\x1b[0m",
   "\x1b[1mTool\x1b[0m        ai       Collapsible container for one tool call.",
-  "\x1b[1mChat\x1b[0m        ai       Chat component for AI interfaces.",
+  "\x1b[1mChat\x1b[0m        ai       Conversation thread that sticks to the bottom.",
   "\x1b[1mSubagent\x1b[0m    ai       Collapsible card showing a subagent run.",
   "",
   "\x1b[2m$ npm run ds -- docs lookup Reasoning\x1b[0m",

@@ -7,24 +7,37 @@ import { Icon } from "../icons/Icon";
 import { check } from "../icons/glyphs";
 
 export interface ChoiceboxOption {
+  /** Submitted with the form and reported by onChange. */
   value: string;
+  /** Card title. */
   label: JSX.Element;
+  /** Muted text under the title. */
   description?: JSX.Element;
+  /** The card can't be picked. */
   disabled?: boolean;
 }
 
 export interface ChoiceboxProps {
+  /** The cards, in order. */
   options: ChoiceboxOption[];
-  /** Group label, also the accessible name. */
+  /** Group label shown above the cards, also the group's accessible name (Choicebox takes no aria-label). */
   label?: JSX.Element;
-  /** Selected values. Always an array; single-select holds at most one. */
+  /** Selected values; setting it makes the component controlled. Always an array; single-select holds at most one. */
   value?: string[];
+  /** Initial selection when uncontrolled. Default []. */
   defaultValue?: string[];
-  /** Allow several choices (checkboxes) instead of one (radios). */
+  /** Allow several choices (checkboxes) instead of one (radios). Default false. */
   multiple?: boolean;
+  /** Disables every card. Default false. */
   disabled?: boolean;
+  /** Form field name of the inputs; each picked card submits its value under it. Default: a generated name. */
   name?: string;
+  /** Extra class on the root; Choicebox forwards no other attributes. */
   class?: string;
+  /**
+   * Called with the new selection on each pick, also when controlled. In single mode, picking the picked card again
+   * does nothing: a pick can be changed but not cleared.
+   */
   onChange?: (value: string[]) => void;
 }
 
