@@ -5,13 +5,14 @@ import { Pagination } from "../../../components/Pagination";
 import { Text } from "../../../components/Text";
 
 const props: PropRow[] = [
-  ["total", "number", "-", "Total number of pages."],
-  ["page", "number", "-", "Current page, 1-based (controlled)."],
-  ["defaultPage", "number", "1", "Initial page (uncontrolled)."],
-  ["onChange", "(page: number) => void", "-", "Called when the page changes."],
+  ["total", "number", "required", "Total pages. A total below 1 shows the two arrows only, both disabled."],
+  ["page", "number", "-", "Current page, 1-based (controlled), shown clamped to 1…total."],
+  ["defaultPage", "number", "1", "Initial page when uncontrolled."],
+  ["onChange", "(page: number) => void", "-", "Called with the new page, also when controlled; not when the current page is pressed."],
   ["siblings", "number", "1", "Pages shown on each side of the current page."],
   ["showLabels", "boolean", "false", "Show \"Previous\"/\"Next\" text beside the arrow icons (hidden below 480px)."],
-  ["class", "string", "-", "Extra class names."],
+  ["class", "string", "-", "Extra class on the nav."],
+  ["...rest", "nav attributes", "-", "id, style, aria-*, data-* and so on go to the <nav>; an aria-label you pass replaces \"Pagination\", and children are not rendered."],
 ];
 
 export default function PaginationPage() {
