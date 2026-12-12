@@ -2878,56 +2878,77 @@
       "name": "Pagination",
       "status": "available",
       "category": "navigation",
-      "description": "Page navigation control.",
+      "description": "Page numbers with previous/next arrows, collapsing distant pages into ellipses.",
       "keywords": [
         "pagination",
         "pages",
         "paging",
         "next",
-        "previous"
+        "previous",
+        "page numbers",
+        "ellipses"
       ],
       "import": "Pagination",
       "props": [
         {
           "name": "total",
           "type": "number",
-          "description": "Total pages."
+          "required": true,
+          "description": "Total pages. A total below 1 shows the two arrows only, both disabled."
         },
         {
           "name": "page",
           "type": "number",
-          "description": "Controlled page (1-based)."
+          "description": "Controlled page (1-based), shown clamped to 1…total."
         },
         {
           "name": "defaultPage",
           "type": "number",
-          "description": "Initial page.",
-          "default": "1"
+          "default": "1",
+          "description": "Initial page when uncontrolled."
         },
         {
           "name": "onChange",
           "type": "(page: number) => void",
-          "description": "Page change handler."
+          "description": "Called with the new page, also when controlled; not when the current page is pressed."
         },
         {
           "name": "siblings",
           "type": "number",
-          "description": "Pages shown beside current.",
-          "default": "1"
+          "default": "1",
+          "description": "Pages shown on each side of the current page."
         },
         {
           "name": "showLabels",
           "type": "boolean",
-          "description": "Show Previous/Next text beside the arrows.",
-          "default": "false"
+          "default": "false",
+          "description": "Show \"Previous\"/\"Next\" text beside the arrow icons (hidden below 480px)."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the nav."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the nav: id, style, aria-*, data-*, etc. An aria-label you pass replaces \"Pagination\"; children are not rendered."
         }
       ],
       "useWhen": [
         "paged lists or tables",
-        "large result sets"
+        "large result sets",
+        "search results with many pages"
       ],
+      "avoidWhen": [
+        "paging rows of a Table (use TablePagination)",
+        "a handful of pages; show them all"
+      ],
+      "example": "<Pagination total={20} defaultPage={1} onChange={(page) => load(page)} />",
       "related": [
         "Table",
+        "DataTable",
+        "TablePagination",
         "Tabs"
       ]
     },
