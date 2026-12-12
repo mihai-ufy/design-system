@@ -6,7 +6,7 @@ import { Icon } from "../icons/Icon";
 import { chevronLeft, chevronRight, ellipsis } from "../icons/glyphs";
 
 export interface PaginationProps extends Omit<JSX.HTMLAttributes<HTMLElement>, "onChange"> {
-  /** Total number of pages. */
+  /** Total number of pages. A total below 1 shows the two arrows only, both disabled. */
   total: number;
   /** Current page, 1-based (controlled). */
   page?: number;
@@ -24,6 +24,9 @@ const ELLIPSIS = 0;
 const Chevron = (p: { name: "chevron-left" | "chevron-right" }) => <Icon name={p.name} fallback={p.name === "chevron-left" ? chevronLeft : chevronRight} size="xs" class="ds-pagination__icon" />;
 
 function range(page: number, total: number, sib: number): number[] {
+  // A total below 1 (0, negative, NaN) has no page to list: without this the sentinel 0 lands in the set and the
+  // nav shows a page button for a page that does not exist, plus an ellipsis beside it.
+  if (!(total >= 1)) return [];
   const set = new Set([1, total]);
   for (let i = page - sib; i <= page + sib; i++) if (i > 0 && i <= total) set.add(i);
   const out: number[] = [];
