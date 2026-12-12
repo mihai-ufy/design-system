@@ -8,10 +8,12 @@
 //   5. server-renders with vite-plugin-solid in SSR mode,
 //   6. runs the shipped `ds` CLI against its packed registry and token file,
 //   7. ships no module that imports a package other than its peer dependencies (no `@kobalte/core`, which used to be an
-//      optional peer, nor `@floating-ui/dom`, which used to be a dependency).
-// The app sits inside the repo so solid-js and Vite resolve from the repo's node_modules.
+//      optional peer, nor `@floating-ui/dom`, which used to be a dependency),
+//   8. builds an app and runs the `ds` CLI against a linked checkout: a symlink to the repository in node_modules,
+//      which resolves lib/ as built and cli/ds.mjs as committed, the way a bind mount or an `ln -s` does.
+// Both apps sit inside the repo so solid-js and Vite resolve from the repo's node_modules.
 import { execFileSync } from "node:child_process";
-import { globSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { globSync, mkdirSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
@@ -23,7 +25,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const app = join(root, ".smoke");
 const installed = join(app, "node_modules", ...pkg.name.split("/"));
-const write = (file, text) => { mkdirSync(dirname(join(app, file)), { recursive: true }); writeFileSync(join(app, file), text); };
+const write = (file, text, base = app) => { const to = join(base, file); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, text); };
 const step = (name) => console.log(`\n> ${name}`);
 
 rmSync(app, { recursive: true, force: true });
@@ -39,15 +41,17 @@ execFileSync("tar", ["-xzf", join(app, filename), "-C", installed, "--strip-comp
 // Consumer code: JSX (for the solid-plugin builds and tsc) and plain JS (for the compiled build).
 const imports = `import { Button, Card, Badge, Icon, IconProvider, ICON_NAMES, type ButtonProps } from "${pkg.name}";
 import { tabler } from "${pkg.name}/icons/tabler";`;
-write("src/App.tsx", `${imports}
+const appSource = `${imports}
 const props: ButtonProps = { variant: "primary" };
 export const App = () => (
   <IconProvider set={tabler}>
     <Card><Badge>{ICON_NAMES.length}</Badge><Button {...props}><Icon name="search" />Smoke</Button></Card>
   </IconProvider>
 );
-`);
-write("src/main.tsx", `import { render } from "@solidjs/web";\nimport { App } from "./App.tsx";\nrender(() => <App />, document.getElementById("root")!);\n`);
+`;
+const mainSource = `import { render } from "@solidjs/web";\nimport { App } from "./App.tsx";\nrender(() => <App />, document.getElementById("root")!);\n`;
+write("src/App.tsx", appSource);
+write("src/main.tsx", mainSource);
 write("src/server.tsx", `import { renderToString } from "@solidjs/web";\nimport { App } from "./App.tsx";\nexport const html = () => renderToString(() => <App />);\n`);
 write("src/plain.js", `import { render, createComponent } from "@solidjs/web";
 import { Button, Icon, IconProvider } from "${pkg.name}";
@@ -149,10 +153,34 @@ assert.match(out, /<svg/, "SSR: Icon missing");
 console.log(`  ok: SSR renders ${out.length} bytes of HTML`);
 
 step("ds CLI from the package");
-const ds = (...args) => JSON.parse(execFileSync("node", [join(installed, pkg.bin.ds), ...args, "--json"], { encoding: "utf8" }));
+// Run it the way a consumer runs it, through the node_modules/.bin symlink npm writes, not through `node`: the
+// executable bit of the bin is what the shell checks, and npm only chmods the bin of a package it installs.
+const packedBin = join(app, "node_modules", ".bin", "ds");
+mkdirSync(dirname(packedBin), { recursive: true });
+symlinkSync(join(installed, pkg.bin.ds), packedBin);
+const ds = (...args) => JSON.parse(execFileSync(packedBin, [...args, "--json"], { encoding: "utf8" }));
 assert.equal(ds("docs", "lookup", "Button").name, "Button", "ds docs lookup Button");
 assert.ok(ds("tokens", "primary").length > 0, "ds tokens primary");
-console.log("  ok: ds reads the packed registry and tokens");
+console.log("  ok: ds reads the packed registry and tokens through the .bin symlink");
+
+step("linked checkout (npm link): build and the ds CLI");
+// A symlink to the repository instead of a copy: the app resolves lib/ as built and cli/ds.mjs as committed.
+const linked = join(app, "linked");
+const linkedNodeModules = join(linked, "node_modules", ...pkg.name.split("/"));
+mkdirSync(dirname(linkedNodeModules), { recursive: true });
+symlinkSync(root, linkedNodeModules, "dir");
+// vite-plugin-solid reads the app's dependencies, so the linked app declares the package like any consumer.
+write("package.json", JSON.stringify({ name: "smoke-linked", private: true, type: "module", dependencies: { [pkg.name]: pkg.version } }), linked);
+write("src/App.tsx", appSource, linked);
+write("src/main.tsx", mainSource, linked);
+write("index.html", page("main.tsx"), linked);
+assertRendered(await client("linked", "index.html", [solid()], linked), "linked checkout");
+// npm's own layout: node_modules/.bin/ds points at the bin inside the linked package.
+const linkedBin = join(linked, "node_modules", ".bin", "ds");
+mkdirSync(dirname(linkedBin), { recursive: true });
+symlinkSync(join(linkedNodeModules, pkg.bin.ds), linkedBin);
+assert.equal(execFileSync(linkedBin, ["-V"], { encoding: "utf8" }).trim(), pkg.version, "ds from a linked checkout");
+console.log("  ok: a symlinked checkout builds, and ds runs from node_modules/.bin");
 
 step("only peer dependencies");
 // The package has no dependencies of its own: shipped modules import only solid-js and @solidjs/web.

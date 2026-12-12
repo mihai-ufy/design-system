@@ -46,6 +46,8 @@ Components draw icons through one semantic layer (`src/icons`): `<Icon name="sea
 
 Components with `status: "planned"` are documented but not implemented; the CLI flags them so agents don't import them.
 
+`cli/ds.mjs` keeps its executable bit (`100755`), and it stays that way. npm, yarn, bun and pnpm all chmod the bin of a package they install, and `npm link` and a workspace link do too, so a missing bit is invisible in an install and only shows where the file is used as committed: `./cli/ds.mjs` in a clone, a tarball unpacked by hand, or a `node_modules` entry no installer touched (a bind mount, an `ln -s`), where `ds` dies with `Permission denied`. `npm run test:cli` runs the bin through a `node_modules/.bin` symlink and `npm run test:package` builds an app against a linked checkout and runs `ds` from its `.bin`, so a lost bit fails the suite rather than a user.
+
 ## Tests
 
 - `npm test`: vitest + jsdom functional tests, one `tests/<Name>.test.tsx` per component (`tests/helpers.tsx` has `mount()`/`settle()`).
@@ -71,6 +73,14 @@ No source maps are built: they doubled the package size, and the unminified `lib
 `tsconfig.build.json` has no Vite client types, so it turns off TypeScript 7's `noUncheckedSideEffectImports` to accept the `import "./X.css"` lines; `npm run typecheck` still checks them.
 
 `solid-js` and `@solidjs/web` stay external: they are peer dependencies, and the package has no other dependency. `package.json` marks only CSS, the two `index.js` barrels, the two `styles.js` modules and the entry points as having side effects (they import stylesheets), so consumers tree-shake unused components and their stylesheets. `npm run test:package` proves the result works: it type-checks a consumer with `moduleResolution: "nodenext"`, renders it from the compiled and the `solid` builds, renders it from per-component entry points without loading the root barrel, server-renders it, and checks that shipped modules import nothing but the peer dependencies (`@kobalte/core` was an optional peer until 0.4).
+
+### Working on the package from another app
+
+`npm link` here, `npm link @neaguio/design-system` there (a workspace links the same way). The app then resolves this checkout instead of a copy of it, which is what makes it worth testing:
+
+- Every entry in `exports` points into `lib/`, so run `npm run build:lib` before the app starts and again after every change to `src/` (a second or two). The docs site's `npm run dev` reads `src/` and needs no build; the app does.
+- The `ds` CLI runs from the checkout and reads `cli/registry.json` and `src/tokens/tokens.css` from it, so `npx ds validate` works in the app too.
+- Vite serves the linked files where they live and compiles `lib/solid/**` with the app's own `vite-plugin-solid`, so the app needs nothing else: no alias, no `server.fs.allow` (its `fs.strict` check is off by default) and no `resolve.dedupe` — one `solid-js`, the app's, serves the library's imports too.
 
 ## Releasing
 
