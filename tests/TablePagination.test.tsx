@@ -11,7 +11,7 @@ const summary = (c: HTMLElement) => c.querySelector(".ds-table-pagination__summa
 const select = (c: HTMLElement) => c.querySelector<HTMLSelectElement>("select")!;
 
 describe("TablePagination", () => {
-  it("renders summary, status, labelled select and nav, merges class/attrs; buttons page and are aria-disabled at the ends", async () => {
+  it("renders summary, status, labelled select and nav, merges class/attrs; buttons page, the select picks a size uncontrolled, and the ends are aria-disabled", async () => {
     const onPage = vi.fn();
     const { container, user, settle } = mount(() => <TablePagination count={25} onPageChange={onPage} class="x" data-a="1" />);
     const root = container.querySelector(".ds-table-pagination")!;
@@ -27,10 +27,14 @@ describe("TablePagination", () => {
     expect(container.querySelector("nav")!.getAttribute("aria-label")).toBe("Pagination");
     expect(off(q(container, "First page"))).toBe(true);
     expect(off(q(container, "Previous page"))).toBe(true);
+    expect(off(q(container, "Next page"))).toBe(false);
+    expect(off(q(container, "Last page"))).toBe(false);
     await user.click(q(container, "Next page")); await settle();
     expect(onPage).toHaveBeenLastCalledWith(2);
     expect(status(container)).toBe("Page 2 of 3");
     expect(summary(container)).toBe("Showing 11–20 of 25");
+    // The two that are pressable again on page 2.
+    expect([off(q(container, "First page")), off(q(container, "Previous page"))]).toEqual([false, false]);
     await user.click(q(container, "Last page")); await settle();
     expect(status(container)).toBe("Page 3 of 3");
     expect(summary(container)).toBe("Showing 21–25 of 25");
@@ -46,12 +50,18 @@ describe("TablePagination", () => {
     await user.click(q(container, "First page")); await settle();
     expect(onPage).toHaveBeenLastCalledWith(1);
     expect(status(container)).toBe("Page 1 of 3");
+    // Uncontrolled, and with no onPageSizeChange: picking a size still works, and page 1 keeps its first row on screen.
+    await user.selectOptions(select(container), "20"); await settle();
+    expect(status(container)).toBe("Page 1 of 2");
+    expect(summary(container)).toBe("Showing 1–20 of 25");
   });
   it("changing page size keeps the first visible row on screen", async () => {
     const onSize = vi.fn();
     const onPage = vi.fn();
     const { container, user, settle } = mount(() => <TablePagination count={100} defaultPage={4} defaultPageSize={10} onPageSizeChange={onSize} onPageChange={onPage} />);
     expect(summary(container)).toBe("Showing 31–40 of 100");
+    await user.selectOptions(select(container), "10"); await settle();
+    expect(onPage).not.toHaveBeenCalled(); // the size it already is: the page does not move, so nothing is reported
     await user.selectOptions(select(container), "20"); await settle();
     expect(onSize).toHaveBeenLastCalledWith(20);
     expect(onPage).toHaveBeenLastCalledWith(2);
@@ -70,6 +80,8 @@ describe("TablePagination", () => {
   it.each([
     { name: "clamps a page past the end", props: { count: 12, defaultPage: 9, defaultPageSize: 10 }, text: "Showing 11–12 of 12", page: "Page 2 of 2", last: true, sizes: ["10", "20", "30", "40", "50"], size: "10" },
     { name: "zero rows", props: { count: 0 }, text: "Showing 0–0 of 0", page: "Page 1 of 1", last: true, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    // A count that is not a number (a missing server field) is no rows, not "Page NaN of NaN" with four live buttons.
+    { name: "a count that is not a number", props: { count: NaN }, text: "Showing 0–0 of 0", page: "Page 1 of 1", last: true, sizes: ["10", "20", "30", "40", "50"], size: "10" },
     { name: "custom summary; options gain the current size", props: { count: 50, defaultPageSize: 25, pageSizeOptions: [10, 50], children: "3 selected" }, text: "3 selected", page: "Page 1 of 2", last: false, sizes: ["10", "25", "50"], size: "25" },
     { name: "[] hides the select; size defaults to 10", props: { count: 50, pageSizeOptions: [] }, text: "Showing 1–10 of 50", page: "Page 1 of 5", last: false, sizes: null, size: null },
   ])("$name", ({ props, text, page, last, sizes, size }) => {

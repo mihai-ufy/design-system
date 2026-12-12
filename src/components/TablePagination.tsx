@@ -7,7 +7,7 @@ import { Icon } from "../icons/Icon";
 import { chevronLeft, chevronRight, chevronsLeft, chevronsRight } from "../icons/glyphs";
 
 export interface TablePaginationProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
-  /** Total number of rows across all pages. */
+  /** Total number of rows across all pages. A count that is not a number (a missing field, NaN) reads as 0 rows. */
   count: number;
   /** Current page, 1-based (controlled). Shown clamped to 1…page count. */
   page?: number;
@@ -40,7 +40,8 @@ export function TablePagination(props: TablePaginationProps) {
   const options = () => props.pageSizeOptions ?? DEFAULT_SIZES;
   const [size, setSize] = useControllable(() => props.pageSize, props.defaultPageSize ?? options()[0] ?? 10, (v) => props.onPageSizeChange?.(v));
   const [rawPage, setPage] = useControllable(() => props.page, props.defaultPage ?? 1, (v) => props.onPageChange?.(v));
-  const count = () => Math.max(props.count, 0);
+  // A count that is not a number (a missing server field) reads as 0 rows, not "Page NaN of NaN".
+  const count = () => (props.count >= 0 ? props.count : 0);
   const pages = () => Math.max(1, Math.ceil(count() / Math.max(size(), 1)));
   const page = () => Math.min(Math.max(rawPage(), 1), pages());
   const go = (p: number) => { if (p >= 1 && p <= pages() && p !== page()) setPage(p); };
@@ -65,7 +66,7 @@ export function TablePagination(props: TablePaginationProps) {
         <Show when={options().length > 0}>
           <div class="ds-table-pagination__size">
             <label for={selectId}>Rows per page</label>
-            <NativeSelect id={selectId} size="sm" value={String(size())}
+            <NativeSelect id={selectId} size="sm" fullWidth={false} value={String(size())}
               onChange={(e) => changeSize(Number(e.currentTarget.value))}>
               <For each={sizes()}>{(n) => <option value={String(n)} selected={n === size()}>{n}</option>}</For>
             </NativeSelect>

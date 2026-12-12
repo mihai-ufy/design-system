@@ -12,7 +12,7 @@ const users = Array.from({ length: 57 }, (_, i) => ({
 }));
 
 const props: PropRow[] = [
-  ["count", "number", "-", "Total number of rows across all pages."],
+  ["count", "number", "required", "Total number of rows across all pages. A count that is not a number (a missing field, NaN) reads as 0 rows."],
   ["page", "number", "-", "Current page, 1-based (controlled). Shown clamped to 1…page count."],
   ["defaultPage", "number", "1", "Initial page when uncontrolled."],
   ["onPageChange", "(page: number) => void", "-", "Called with the new page when a button or a page-size change moves it, also when controlled."],
