@@ -4,6 +4,10 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- `ds` runs wherever the package is used as committed, not only where a package manager installed it. `cli/ds.mjs` was committed without the executable bit and the tarball shipped it that way; npm, yarn, bun and pnpm chmod the bin they install (and `npm link` and a workspace), which hid it, so `./cli/ds.mjs` in a clone, an unpacked tarball and a `node_modules` entry no installer touched (a bind mount, an `ln -s`) all died with `Permission denied`. The file is now `100755`, the CLI tests run the bin through a `node_modules/.bin` symlink, and `npm run test:package` runs `ds` from the `.bin` of both its apps and builds one against a linked checkout.
+
 ### Added
 
 - `Tooltip` `toggle`: a click or tap on the trigger opens the tooltip and keeps it open until Escape, a press outside, scrolling, focus moving on or another tooltip opening; a second one closes it (a toggletip). Use it for an info button whose tooltip holds text found nowhere else, so touch screens, which have no hover, can show it.

@@ -78,6 +78,17 @@ export default function ContributingPage() {
         <Code lang="bash" code={"npm run typecheck\nnpm test\nnpm run test:cli\nnpm run build\nnpm run ds -- validate"} />
       </Section>
 
+      <Section
+        title="Working on the package from another app"
+        description={<>Run <code>npm link</code> in the repository and <code>npm link @neaguio/design-system</code> in the app to develop against this checkout instead of a published copy.</>}
+      >
+        <ul>
+          <li>Every entry in <code>exports</code> points into <code>lib/</code>: run <code>npm run build:lib</code> before the app starts, and again after each change to <code>src/</code>. The docs site's <code>npm run dev</code> reads <code>src/</code> and needs no build.</li>
+          <li><code>cli/ds.mjs</code> is committed executable (<code>100755</code>): a package manager chmods the bin it installs, but a clone, an unpacked tarball or a <code>node_modules</code> entry no installer touched runs the file as it is.</li>
+          <li>Vite serves the linked files where they live and compiles <code>lib/solid/**</code> with the app's own <code>vite-plugin-solid</code>: no alias, no <code>server.fs.allow</code> entry and no <code>resolve.dedupe</code>.</li>
+        </ul>
+      </Section>
+
       <Section title="Conventions">
         <ul>
           <li>Use <code>--ds-*</code> tokens for color, spacing, radius and type. Do not hard-code values.</li>

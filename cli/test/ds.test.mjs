@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync, existsSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -17,6 +18,24 @@ const planned = registry.components.filter((c) => c.status === "planned");
 
 test("--version prints package version", () => assert.equal(ok("-V").trim(), pkg.version));
 test("docs lookup prints imports from the published package name", () => assert.match(ok("docs", "lookup", "Button"), new RegExp(`from "${pkg.name}";`)));
+// The shell execs the bin, so its mode is what decides: npm, yarn, bun and pnpm chmod the bin of a package they
+// install (and `npm link` and a workspace), which hides a missing bit, while a node_modules/.bin/ds that points
+// at the repository's own file — a clone, a bind mount, an `ln -s` — runs it as committed.
+test("the bin runs through a node_modules/.bin symlink", { skip: process.platform === "win32" && "symlinks need admin rights on Windows" }, () => {
+  assert.ok(existsSync(join(root, pkg.bin.ds)), `${pkg.bin.ds} is missing`);
+  const dir = mkdtempSync(join(tmpdir(), "ds-bin-"));
+  try {
+    const bin = join(dir, "node_modules", ".bin", "ds");
+    mkdirSync(dirname(bin), { recursive: true });
+    symlinkSync(join(root, pkg.bin.ds), bin);
+    const r = spawnSync(bin, ["-V"], { encoding: "utf8" });
+    assert.equal(r.status, 0, r.error?.message ?? r.stderr);
+    assert.equal(r.stdout.trim(), pkg.version);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("--help and no args print usage", () => {
   assert.match(ok("--help"), /Usage: ds/);
   assert.match(ok(), /Commands:/);
