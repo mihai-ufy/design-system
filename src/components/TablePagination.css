@@ -3,10 +3,12 @@
 .ds-table-pagination__summary { flex: 1 1 auto; min-width: 0; }
 .ds-table-pagination__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3) var(--ds-space-6); }
 .ds-table-pagination__size { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-text); font-weight: var(--ds-weight-medium); white-space: nowrap; }
-.ds-table-pagination__size .ds-native-select { width: auto; font-weight: var(--ds-weight-regular); }
+.ds-table-pagination__size .ds-native-select { font-weight: var(--ds-weight-regular); }
 .ds-table-pagination__status { color: var(--ds-text); font-weight: var(--ds-weight-medium); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ds-table-pagination__nav { display: inline-flex; align-items: center; gap: var(--ds-space-2); }
-.ds-table-pagination__btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);
+/* The square matches the rows-per-page select beside it, so both take the control height: a theme that
+   changes --ds-control-height-sm moves the whole footer row, and the 1px border stays inside the box. */
+.ds-table-pagination__btn { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: var(--ds-control-height-sm); height: var(--ds-control-height-sm); padding: 0; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);
   background: var(--ds-surface); color: var(--ds-text); cursor: pointer; touch-action: manipulation;
   transition: background var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard); }
 .ds-table-pagination__btn:hover:not([aria-disabled="true"]) { background: var(--ds-primary-soft); border-color: var(--ds-primary); }
