@@ -4,6 +4,12 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-12
+
+### Added
+
+- `Tooltip` `toggle`: a click or tap on the trigger opens the tooltip and keeps it open until Escape, a press outside, scrolling, focus moving on or another tooltip opening; a second one closes it (a toggletip). Use it for an info button whose tooltip holds text found nowhere else, so touch screens, which have no hover, can show it.
+
 ### Fixed
 
 - `Pagination`'s current page stays readable under the pointer. The hover wash (`.ds-pagination__item:hover`) outranked the `[aria-current="page"]` fill, so resting on the current page repainted it `--ds-primary-soft` while its text stayed `--ds-on-primary`: white on `#eef0ff`, 1.13:1 in the light theme — the page number vanished exactly when the pointer reached it. The current page is now out of the wash (it is already the highlighted item, and pressing it does nothing); the other pages keep it. Measured in Chrome at 1280px, light and dark: 4.47:1 hovered, as at rest.
@@ -13,13 +19,6 @@ All notable changes to this package are documented here. The format follows [Kee
 - `TablePagination`'s nav buttons ignored `--ds-control-height-sm`. They were a hardcoded 32px square next to a `NativeSelect size="sm"`, whose height is that token, so a theme with `--ds-control-height-sm: 40px` grew the rows-per-page select to 40px and left the four buttons at 32px: the footer's controls no longer lined up (measured in Chrome at 1280px, select 40px against buttons 32px). They take the token's width and height, and set `box-sizing: border-box` like every other fixed-size control here, so the 1px border stays inside the box.
 - `TablePagination` read a `count` that is not a number as `NaN`. A missing field (`count={data?.total}`) rendered "Showing 0–NaN of NaN" and "Page NaN of NaN", with all four buttons live and nothing to press. It reads as 0 rows now — "Showing 0–0 of 0", "Page 1 of 1", every button `aria-disabled` — the way a negative `count` already did. The docs page marks `count` required, as the registry and `ds docs lookup` do.
 - `TablePagination` no longer overrides `NativeSelect`'s width from its own stylesheet: the rows-per-page select is `fullWidth={false}`, `NativeSelect`'s own prop for a select sized to its choices. It measures the same (62px with 5/10/20 choices).
-
-### Added
-
-- `Tooltip` `toggle`: a click or tap on the trigger opens the tooltip and keeps it open until Escape, a press outside, scrolling, focus moving on or another tooltip opening; a second one closes it (a toggletip). Use it for an info button whose tooltip holds text found nowhere else, so touch screens, which have no hover, can show it.
-
-### Fixed
-
 - `ds docs lookup` (and `llms.txt`) missed or garbled some props: `TextField`'s `class` (it goes on the wrapper, not the input) and `Combobox`'s `style` were missing, several `Queue` and `Reasoning` props were described as "on Toggle." or "default Open.", and defaults were missing for `Confirmation` `state`, `Queue`'s labels, `Spinner` `size`/`color` and `TextField` `size`. `Entity`'s `title` is now marked required.
 - `ds docs lookup` (and `llms.txt`) missed or misdescribed props of ten more components. `EmptyState` `title`, `Snippet` `text`, `Plan` `title`/`steps`, `SplitButton` `items`, `ToggleGroup` `items` and `ContextCard` `children`/`content` are now marked required. Props that were missing are listed: `class` and the forwarded attributes (`NativeSelect`'s `class` goes on the wrapper, everything else on the `<select>`); `SplitButton` `variant`, `size` and `disabled`; `Sidebar` `aria-label`, `onOpenChange`, `shortcut`, `icon` and `href`; `Toaster` `class`; `toast.warning`; `ContextCard`'s `start`/`end` placements. Placeholder descriptions ("Size.", "Change handler.", "default Open.") are gone. Other corrections: `Snippet`'s `onCopy` runs on every press, before the clipboard write settles, so also when it fails; `toast()` returns a `number` id, and `duration: Infinity` keeps a toast open. The JSDoc of these components also gives the missing defaults.
 - `ds docs lookup` (and `llms.txt`) missed or misdescribed props of ten more components. `CodeBlock` `code`, `CommandMenu` `items`, `StackTrace` `trace` and `TablePagination` `count` are now marked required. `Carousel` listed only `orientation`: `CarouselContent`, `CarouselItem`, `CarouselPrevious`/`CarouselNext` and the forwarded attributes are now documented, and `Trace` had a single placeholder prop: every part (`TraceLine` `status`, `TraceCollapsible` `open`/`defaultOpen`/`onOpenChange`, `TraceCollapsibleContent` `keepMounted`, `TraceLink` `target`) is now listed. `Badge` lists all seven tones (`warning`, `solid` and `outline` were missing). `class` and forwarded attributes are listed for `Badge`, `CodeBlock`, `InputOtp`, `LoadingDots`, `StackTrace`, `TablePagination` and `Trace`; `StackTrace` also lists `aria-label` and the exported `parseStackTrace`. Placeholder descriptions ("Size.", "Options.", "Change handler.", "Code text.") and empty defaults ("(default )") are gone, and missing defaults are given. Other corrections: `InputOtp` `onComplete` fires each time the code becomes complete, not once; `CommandMenu` `hotkey` toggles the menu (it doesn't only open it) and is read once at mount, and items with the same `group` are not gathered together: a heading shows above each run of consecutive items; `Select` `onChange` gets `null` when the selected option is picked again, and also fires on autofill and form reset; `TablePagination` `defaultPageSize` is 10 when `pageSizeOptions` is empty, and the options are shown sorted with the current size added; `TraceLink` opens a new tab only with `target="_blank"`, which replaces the `rel` you pass; `StackTrace` counts frames without a file location as internal, and without `onFrameClick` frames are disabled buttons. The JSDoc of these components also gives the missing defaults.
@@ -194,7 +193,8 @@ First release published to npm.
 - `solid-js` and `@solidjs/web` are peer dependencies (`^2.0.0`); `@kobalte/core` remains a regular dependency.
 - The package is built with TypeScript 7 and Vite 8. Supported tooling for apps: Vite 8 and TypeScript 5.7 or newer (Solid 2's own type declarations need TypeScript 5.7).
 
-[Unreleased]: https://github.com/mihai-ufy/design-system/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/mihai-ufy/design-system/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/mihai-ufy/design-system/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/mihai-ufy/design-system/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/mihai-ufy/design-system/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/mihai-ufy/design-system/compare/v0.3.0...v0.4.0
