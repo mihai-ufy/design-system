@@ -9,6 +9,8 @@
 //   lib/**/*.css    every stylesheet next to the compiled module that imports it; the solid tree's
 //                   `./X.css` imports are rewritten to point at these, so each stylesheet ships once
 //   lib/registry.json  the `ds` CLI's registry (cli/registry.json), minified
+//   lib/index.json     the `ds` CLI's generated index (cli/index.json), minified: the contract of every export and
+//                      the parts of every template, so a consumer's `ds` answers the same as a clone's
 //   lib/entries/*    per-component entry points (`@neaguio/design-system/button`), see scripts/entries.mjs;
 //                    lib/solid/entries/* is the same for the solid tree
 //
@@ -32,8 +34,10 @@ run(bin("tsc"), ["-p", "tsconfig.build.json"]);
 
 const css = globSync("src/**/*.css", { cwd: root }).filter((f) => !f.startsWith(join("src", "docs")));
 for (const file of css) cpSync(join(root, file), join(lib, relative("src", file)));
-const registry = JSON.parse(readFileSync(join(root, "cli", "registry.json"), "utf8"));
-writeFileSync(join(lib, "registry.json"), JSON.stringify(registry));
+for (const file of ["registry.json", "index.json"]) {
+  const data = JSON.parse(readFileSync(join(root, "cli", file), "utf8"));
+  writeFileSync(join(lib, file), JSON.stringify(data));
+}
 
 /** Points a stylesheet import from lib/solid/** at the single copy in lib/ (declarations drop theirs first). */
 function sharedCss(dir, spec) {
