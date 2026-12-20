@@ -10,7 +10,7 @@ const groupProps: PropRow[] = [
   ["class", "string", "-", "Extra class names."],
 ];
 const panelProps: PropRow[] = [
-  ["defaultSize", "number", "-", "Initial size in percent. Panels without one share the remainder equally."],
+  ["defaultSize", "number", "-", "Initial size in percent. Panels without one share the remainder equally; sizes that do not total 100 are scaled to 100."],
   ["minSize", "number", "0", "Minimum size in percent."],
   ["maxSize", "number", "100", "Maximum size in percent."],
   ["class", "string", "-", "Extra class names."],
