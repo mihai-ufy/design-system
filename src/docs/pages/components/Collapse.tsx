@@ -67,6 +67,12 @@ export default function CollapsePage() {
         </Example>
       </Section>
 
+      <Section title="Long words" description="A word that does not fit (a URL in a title or body) breaks inside the section instead of pushing the chevron off or spilling past the border.">
+        <Example align="stretch" code={`<Collapse title="https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" defaultOpen>Body with a https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd word.</Collapse>`}>
+          <Collapse title="https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" defaultOpen>Body with a https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd word.</Collapse>
+        </Example>
+      </Section>
+
       <Section title="Accordion (single)" description="Only one item is open at a time.">
         <Example align="stretch" code={`${itemsSnippet}
 

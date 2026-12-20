@@ -1,5 +1,5 @@
 @layer ds {
-.ds-collapse { border-bottom: 1px solid var(--ds-border); color: var(--ds-text); font-family: var(--ds-font); }
+.ds-collapse { border-bottom: 1px solid var(--ds-border); color: var(--ds-text); font-family: var(--ds-font); overflow-wrap: break-word; }
 .ds-collapse--md { --ds-collapse-pad: var(--ds-space-4); --ds-collapse-font: var(--ds-text-md); }
 .ds-collapse--sm { --ds-collapse-pad: var(--ds-space-3); --ds-collapse-font: var(--ds-text-sm); --ds-collapse-body-font: var(--ds-text-sm); }
 .ds-collapse--lg { --ds-collapse-pad: var(--ds-space-5); --ds-collapse-font: var(--ds-text-lg); }
@@ -17,6 +17,7 @@
 .ds-collapse__trigger[disabled], .ds-collapse__trigger[data-disabled] { color: var(--ds-neutral); cursor: not-allowed; opacity: 0.6; }
 .ds-collapse__icon { flex: none; color: var(--ds-text-secondary); transition: transform var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-collapse__trigger[data-expanded] .ds-collapse__icon { transform: rotate(180deg); }
+.ds-collapse__title { min-width: 0; }
 .ds-collapse__content { overflow: hidden; }
 .ds-collapse__content[data-expanded] { animation: ds-collapse-down var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-collapse__content[data-closed] { animation: ds-collapse-up var(--ds-duration-base) var(--ds-ease-exit); }

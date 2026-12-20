@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Collapse, CollapseGroup } from "../src/components/Collapse";
 
 const trig = (c: HTMLElement) => [...c.querySelectorAll<HTMLElement>(".ds-collapse__trigger")];
@@ -22,9 +22,15 @@ describe("Collapse", () => {
     expect(fn).toHaveBeenLastCalledWith(false);
   });
   it("defaultOpen", () => {
+    useStyles("src/components/Collapse.css");
     const { container } = mount(() => <Collapse title="T" defaultOpen>Body</Collapse>);
     expect(trig(container)[0].getAttribute("aria-expanded")).toBe("true");
     expect(container.querySelector(".ds-collapse__body")!.textContent).toBe("Body");
+    // Long unbreakable words break inside instead of pushing the chevron out: the title is a flex item,
+    // so it needs min-width: 0 to shrink, and the root's overflow-wrap inherits into title and body.
+    expect(getComputedStyle(container.querySelector(".ds-collapse")!).overflowWrap).toBe("break-word");
+    expect(getComputedStyle(container.querySelector(".ds-collapse__title")!).minWidth).toBe("0px");
+    expect(getComputedStyle(container.querySelector(".ds-collapse__body")!).overflowWrap).toBe("break-word");
   });
   it("controlled open", async () => {
     const [o, setO] = createSignal(false);
