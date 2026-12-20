@@ -1702,13 +1702,13 @@
           "name": "href",
           "type": "string",
           "required": false,
-          "description": "Renders the whole card as a link (`<a class=\"ds-card\">`) with the interactive styles. Don't nest links or buttons inside."
+          "description": "Renders the whole card as a link (`<a class=\"ds-card\">`) with the interactive styles. Don't nest links or buttons inside. An empty (or whitespace-only) href renders a `<section>` instead."
         },
         {
           "name": "target",
           "type": "string",
           "required": false,
-          "description": "Link target, for use with href."
+          "description": "Link target, for use with href. `target=\"_blank\"` gets `rel=\"noopener noreferrer\"` unless you pass `rel`."
         },
         {
           "name": "rel",
