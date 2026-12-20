@@ -4033,6 +4033,10 @@
         }
       ],
       "tokens": [
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
+        "--ds-space-1",
         "--ds-space-3",
         "--ds-text",
         "--ds-text-muted",

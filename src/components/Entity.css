@@ -1,7 +1,25 @@
 @layer ds {
 .ds-entity { display: flex; align-items: center; gap: var(--ds-space-3); min-width: 0; }
-.ds-entity__text { flex: 1; min-width: 0; }
+/* Custom media and the action are the addons and the text is the control, as in InputGroup (the default
+   Avatar needs no wrapper: it is flex: none on its own): each addon can shrink below its longest word
+   (flex: 0 1 auto, min-width: 0, max-width: 100%) while the text keeps a 64px floor, so a long action
+   label or a wide custom media gives up width instead of crushing the title to nothing (measured in
+   Chrome: "Invite new member" in a 184px row left the title 0px wide, and a 400px media image did
+   too). A child that is itself a flex item must be allowed to shrink as well, and anything wider than
+   the addon is clipped, not spilling. */
+.ds-entity__media { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; overflow-wrap: anywhere; }
+.ds-entity__media > * { min-width: 0; max-width: 100%; }
+.ds-entity__media > img { height: auto; }
+.ds-entity__text { flex: 1 1 0; min-width: min(64px, 100%); }
 .ds-entity__title { font-size: var(--ds-text-sm); font-weight: 600; color: var(--ds-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ds-entity__subtitle { font-size: var(--ds-text-xs); color: var(--ds-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ds-entity__action { flex: none; }
+.ds-entity__action { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.ds-entity__action > * { min-width: 0; max-width: 100%; }
+/* A Button in the action wraps its label inside the button (as in Drawer and AlertDialog) instead of
+   staying on one line and pushing the text out; height: auto with the size's control height as a floor
+   keeps a wrapped label from clipping under the fixed single-line height. */
+.ds-entity__action .ds-btn { min-width: 0; max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; height: auto; padding-block: var(--ds-space-1); }
+.ds-entity__action .ds-btn--sm { min-height: var(--ds-control-height-sm); }
+.ds-entity__action .ds-btn--md { min-height: var(--ds-control-height-md); }
+.ds-entity__action .ds-btn--lg { min-height: var(--ds-control-height-lg); }
 }
