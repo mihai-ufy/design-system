@@ -33,7 +33,7 @@ export function InputOtp(props: InputOtpProps) {
   let root!: HTMLDivElement;
   const slotEls = () => Array.from(root.querySelectorAll<HTMLInputElement>(".ds-input-otp__slot"));
   /** Index of the first empty slot (or the last slot when full): where the next character goes. */
-  const active = () => Math.min(value().length, len() - 1);
+  const active = () => Math.min(cleanValue().length, len() - 1);
   /** Set while the component moves focus itself, so onFocus does not redirect it. */
   let moving = false;
   const focusAt = (i: number) => {
@@ -43,22 +43,26 @@ export function InputOtp(props: InputOtpProps) {
     el?.select();
   };
   const clean = (s: string) => (props.type === "text" ? s.replace(/[^a-zA-Z0-9]/g, "") : s.replace(/\D/g, ""));
-  const chars = () => Array.from({ length: len() }, (_, i) => value()[i] ?? "");
+  /** The value as the slots show it: characters the type drops removed, cut to `length` (a raw initial or controlled value bypasses `clean`). */
+  const cleanValue = () => clean(value()).slice(0, len());
+  const chars = () => Array.from({ length: len() }, (_, i) => cleanValue()[i] ?? "");
 
   const commit = (arr: string[]) => {
     const v = arr.join("").slice(0, len());
-    const before = value();
+    const before = cleanValue();
+    if (v === before) return; // Nothing changed: do not report the same value again.
     setValue(v);
     if (v.length === len() && before.length !== len() && !arr.includes("")) props.onComplete?.(v);
   };
   /** Write the accepted characters of `text` from slot i on, then focus the slot after the last one written. */
   const fill = (i: number, text: string) => {
-    const t = clean(text).slice(0, len() - i);
+    const start = Math.min(i, cleanValue().length);
+    const t = clean(text).slice(0, len() - start);
     if (!t) return;
     const arr = chars();
-    for (let k = 0; k < t.length; k++) arr[i + k] = t[k];
+    for (let k = 0; k < t.length; k++) arr[start + k] = t[k];
     commit(arr);
-    focusAt(i + t.length);
+    focusAt(start + t.length);
   };
   const clearAt = (i: number) => {
     const arr = chars();
@@ -104,6 +108,15 @@ export function InputOtp(props: InputOtpProps) {
             if (e.key === "Backspace") {
               e.preventDefault();
               clearAt(i);
+            } else if (e.key === "Delete") {
+              e.preventDefault();
+              if (chars()[i]) { const arr = chars(); arr[i] = ""; commit(arr); }
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              focusAt(0);
+            } else if (e.key === "End") {
+              e.preventDefault();
+              focusAt(active());
             } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
               e.preventDefault();
               // Slots are always laid out left to right (InputOtp.css), so arrows map directly.
@@ -112,7 +125,7 @@ export function InputOtp(props: InputOtpProps) {
           }}
         />
       )}</For>
-      <Show when={props.name}><input type="hidden" name={props.name} value={value()} /></Show>
+      <Show when={props.name}><input type="hidden" name={props.name} value={cleanValue()} /></Show>
     </div>
   );
 }

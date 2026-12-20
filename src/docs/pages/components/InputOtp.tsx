@@ -9,7 +9,7 @@ const props: PropRow[] = [
   ["defaultValue", "string", '""', "Initial value when uncontrolled."],
   ["onChange", "(value: string) => void", "-", "Called with the new value on every edit, also when controlled."],
   ["onComplete", "(value: string) => void", "-", "Called each time the code becomes complete (every slot filled), so again after a cleared slot is refilled."],
-  ["type", '"number" | "text"', '"number"', "number accepts digits only; text accepts ASCII letters and digits. Other typed or pasted characters are dropped."],
+  ["type", '"number" | "text"', '"number"', "number accepts digits only; text accepts ASCII letters and digits. Other typed, pasted or initial characters are dropped, and a value longer than length is cut to it."],
   ["disabled", "boolean", "false", "Disables all slots."],
   ["invalid", "boolean", "false", "Sets aria-invalid on every slot and shows a danger border."],
   ["name", "string", "-", "Adds a hidden input so the value is submitted with a form."],
@@ -60,6 +60,16 @@ const [done, setDone] = createSignal("");
         </Example>
       </Section>
 
+      <Section title="Narrow containers" description="Slots shrink to share a narrow host instead of pushing past it, so an 8-digit code fits a 200px container.">
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <InputOtp length={8} defaultValue="12345678" />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <InputOtp length={8} defaultValue="12345678" />
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use it for short codes (4 to 8 characters) such as SMS or email verification.", <>Submit or verify in <code>onComplete</code> for a smooth flow.</>]}
@@ -74,8 +84,8 @@ const [done, setDone] = createSignal("");
           <li>Tapping or clicking a slot past the first empty one moves focus to the first empty one, so the code never has gaps.</li>
           <li>Every slot has <code>inputmode="numeric"</code> (<code>"text"</code> for <code>type="text"</code>); the first also has <code>autocomplete="one-time-code"</code> for OS code suggestions, and the whole code can be autofilled into it.</li>
           <li>Autocorrect, autocapitalize and spellcheck are off so phone keyboards do not alter the code.</li>
-          <li>Arrow keys move between the filled slots and the first empty one. Backspace clears the focused slot, or, on an empty slot, clears the one before and moves there; keyboards that report Backspace only as an input (some Android ones) clear a filled slot but don't step back.</li>
-          <li>Slots shrink on narrow screens but stay at least 28px wide and 48px tall, above the 24px minimum target size.</li>
+          <li>Arrow keys move between the filled slots and the first empty one; Home and End jump to the first slot and to where input goes next. Backspace clears the focused slot, or, on an empty slot, clears the one before and moves there; Delete clears the focused slot. Keyboards that report Backspace only as an input (some Android ones) clear a filled slot but don't step back.</li>
+          <li>Slots shrink below their 40px size on narrow screens instead of overflowing, and stay 48px tall.</li>
           <li><code>invalid</code> sets <code>aria-invalid</code> on every slot.</li>
         </ul>
       </Section>
