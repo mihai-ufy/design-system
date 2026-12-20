@@ -71,7 +71,7 @@ export function Radio(props: RadioProps) {
               onChange={() => setValue(o.value)}
             />
             <span class="ds-radio__control" aria-hidden="true" />
-            <span>
+            <span class="ds-radio__text">
               <span class="ds-radio__label">{o.label}</span>
               <Show when={o.description}><span class="ds-radio__description">{o.description}</span></Show>
             </span>

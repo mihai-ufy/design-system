@@ -107,6 +107,27 @@ describe("Radio", () => {
     expect(checked(m.container)).toEqual([false, true, false]);
   });
 
+  it("a long label or description breaks inside a narrow container, and the circle's hit area reaches 24px at both sizes", () => {
+    useStyles("src/components/Radio.css");
+    const { container } = mount(() => <>
+      <Radio options={[{ value: "a", label: "A", description: "d" }]} />
+      <Radio size="sm" options={[{ value: "a", label: "A", description: "d" }]} />
+      <Radio defaultValue="a" options={[{ value: "a", label: "A" }]} />
+      <Radio size="sm" defaultValue="a" options={[{ value: "a", label: "A" }]} />
+    </>);
+    const [md, sm, mdChecked, smChecked] = [...container.querySelectorAll(".ds-radio")];
+    // The text column gives up width first and breaks a long word instead of pushing the circle out.
+    expect(getComputedStyle(md.querySelector(".ds-radio__text")!).minWidth).toBe("0px");
+    expect([md, sm].map((g) => [
+      getComputedStyle(g.querySelector(".ds-radio__label")!).overflowWrap,
+      getComputedStyle(g.querySelector(".ds-radio__description")!).overflowWrap,
+    ])).toEqual([["anywhere", "anywhere"], ["anywhere", "anywhere"]]);
+    // The md circle renders 16px and the sm one 14px: the hit strip reaches 24px at both sizes, checked or not.
+    // ::before is placed against the padding box, so a checked circle's thicker border (5px, 4px at sm) needs a deeper inset.
+    const inset = (g: Element) => getComputedStyle(g.querySelector(".ds-radio__control")!, "::before").inset;
+    expect([inset(md), inset(sm), inset(mdChecked), inset(smChecked)]).toEqual(["-5px", "-5px", "-9px", "-8px"]);
+  });
+
   it("controlled: checks the option matching value and follows it; clicks go to onChange, value changes don't", async () => {
     const [v, setV] = createSignal("a");
     const fn = vi.fn((x: string) => setV(x));

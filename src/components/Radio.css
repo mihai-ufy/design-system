@@ -3,17 +3,25 @@
 .ds-radio--sm { font-size: var(--ds-text-sm); }
 .ds-radio__items { display: flex; flex-direction: column; gap: var(--ds-space-2); }
 .ds-radio--horizontal .ds-radio__items { flex-direction: row; flex-wrap: wrap; gap: var(--ds-space-5); }
-.ds-radio__item { position: relative; display: inline-flex; align-items: flex-start; gap: var(--ds-space-2); cursor: pointer; }
+.ds-radio__item { position: relative; display: inline-flex; align-items: flex-start; gap: var(--ds-space-2); cursor: pointer; min-width: 0; max-width: 100%; }
+/* The text column gives up width first, so a long word breaks instead of pushing the circle past the container. */
+.ds-radio__text { min-width: 0; }
 .ds-radio__input { position: absolute; opacity: 0; width: 16px; height: 16px; margin: 0; }
-.ds-radio__control { flex: none; width: 16px; height: 16px; margin-top: 2px; box-sizing: border-box; border: 1px solid var(--ds-border);
+.ds-radio__control { position: relative; flex: none; width: 16px; height: 16px; margin-top: 2px; box-sizing: border-box; border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius-full); background: var(--ds-surface); transition: border-color var(--ds-duration-fast) var(--ds-ease-standard); }
 .ds-radio--sm .ds-radio__control { width: 14px; height: 14px; margin-top: 1px; }
+/* The circle is 16px (14px at sm), under the 24px minimum target: the hit area grows 4px past the border box on every side without changing what is drawn.
+   ::before is placed against the padding box, so its inset also covers the border: 1px unchecked, 5px (4px at sm) checked. */
+.ds-radio__control::before { content: ""; position: absolute; inset: -5px; }
+.ds-radio__input:checked + .ds-radio__control::before { inset: -9px; }
+.ds-radio--sm .ds-radio__control::before { inset: -5px; }
+.ds-radio--sm .ds-radio__input:checked + .ds-radio__control::before { inset: -8px; }
 .ds-radio__input:checked + .ds-radio__control { border: 5px solid var(--ds-primary); }
 .ds-radio--sm .ds-radio__input:checked + .ds-radio__control { border-width: 4px; }
 .ds-radio__input:focus-visible + .ds-radio__control { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
 .ds-radio__item--invalid .ds-radio__control { border-color: var(--ds-danger); }
 .ds-radio__input:disabled ~ * { opacity: .5; }
 .ds-radio__item:has(:disabled) { cursor: not-allowed; }
-.ds-radio__label { display: block; line-height: 1.4; }
-.ds-radio__description { display: block; font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
+.ds-radio__label { display: block; line-height: 1.4; overflow-wrap: anywhere; }
+.ds-radio__description { display: block; font-size: var(--ds-text-sm); color: var(--ds-text-muted); overflow-wrap: anywhere; }
 }
