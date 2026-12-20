@@ -44,6 +44,7 @@ export default function CarouselPage() {
           <Carousel aria-label="Numbered slides">
             <CarouselContent>
               <For each={slides}>{(n) => <CarouselItem><div class="car__slide">Slide {n}</div></CarouselItem>}</For>
+              <CarouselItem><div class="car__slide">https://example.com/releases/2.4/announcement</div></CarouselItem>
             </CarouselContent>
             <CarouselPrevious /><CarouselNext />
           </Carousel>

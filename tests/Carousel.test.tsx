@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render } from "@solidjs/web";
 import { flush } from "solid-js";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "../src/components/Carousel";
 
 const ui = (p: any = {}, extra?: () => any) => () => (
@@ -59,7 +59,19 @@ describe("Carousel", () => {
   afterEach(() => { vi.unstubAllGlobals(); });
 
   it("has region and slide ARIA, n-of-m slide labels (keeping an author's), labelled buttons and a focusable viewport; forwards class, attributes and ref", async () => {
+    useStyles("src/components/Carousel.css");
     const { container, settle } = mount(ui({ class: "x", "data-a": "1" }));
+    // A long unbreakable word breaks inside its slide (not over the next), a padded
+    // flex-basis % stays its border box, and the buttons take the control-height token.
+    expect(getComputedStyle(container.querySelector(".ds-carousel")!).minWidth).toBe("0px");
+    const item = getComputedStyle(container.querySelector(".ds-carousel__item")!);
+    expect(item.overflowWrap).toBe("anywhere");
+    expect(item.boxSizing).toBe("border-box");
+    expect(item.minHeight).toBe("0px");
+    const btn = getComputedStyle(container.querySelector(".ds-carousel__btn")!);
+    expect(btn.boxSizing).toBe("border-box");
+    expect(btn.width).toBe("32px");
+    expect(btn.height).toBe("32px");
     // Previous starts off, before the first measure too.
     expect(isOff(btns(container)[0])).toBe(true);
     await settle();
