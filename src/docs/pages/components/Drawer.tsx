@@ -52,6 +52,23 @@ export default function DrawerPage() {
         </Example>
       </Section>
 
+      <Section title="Long content" description="A long unbreakable title, description, body word or action label breaks or wraps inside the panel instead of pushing past it.">
+        <Example code={`<Drawer
+  trigger={<Button variant="secondary">Open long drawer</Button>}
+  title="averylongunbreakabletitlewordthatexceedsthepanelwidth"
+  description="averylongunbreakabledescriptionwordthatexceedsthepanelwidth"
+  actions={<><Button variant="secondary">A long action label</Button><Button>Another long action label</Button></>}
+>
+  averylongunbreakablebodywordthatexceedsthepanelwidthandthenalotmore
+</Drawer>`}>
+          <Drawer trigger={<Button variant="secondary">Open long drawer</Button>} title="averylongunbreakabletitlewordthatexceedsthepanelwidth"
+            description="averylongunbreakabledescriptionwordthatexceedsthepanelwidth"
+            actions={<><Button variant="secondary">A long action label</Button><Button>Another long action label</Button></>}>
+            averylongunbreakablebodywordthatexceedsthepanelwidthandthenalotmore
+          </Drawer>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use it for contextual tasks that should keep the page visible behind.", <>Put the primary action in <code>actions</code>.</>]}

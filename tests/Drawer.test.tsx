@@ -1,7 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Drawer } from "../src/components/Drawer";
+import { Button } from "../src/components/Button";
 
 const dlg = () => document.querySelector('[role="dialog"]') as HTMLElement | null;
 
@@ -19,24 +20,18 @@ describe("Drawer", () => {
     const { container } = mount(() => <Drawer title="T" />);
     expect(container.querySelector(".ds-modal__trigger")).toBeNull();
   });
-  it("side defaults to right; left/bottom apply", async () => {
-    mount(() => <Drawer defaultOpen title="x" />);
-    await settle();
-    expect(dlg()!.className).toContain("ds-drawer--right");
-  });
-  it("side left", async () => {
-    mount(() => <Drawer defaultOpen title="x" side="left" />);
-    await settle();
-    expect(dlg()!.className).toContain("ds-drawer--left");
-    expect(dlg()!.className).not.toContain("ds-drawer--right");
-  });
-  it("side bottom", async () => {
-    mount(() => <Drawer defaultOpen title="x" side="bottom" />);
-    await settle();
-    expect(dlg()!.className).toContain("ds-drawer--bottom");
-  });
+  // One side per row; the first row is the omitted-prop default.
+  it.each([[undefined, "ds-drawer--right"], ["left", "ds-drawer--left"], ["bottom", "ds-drawer--bottom"]] as const)(
+    "side %s -> %s", async (side, cls) => {
+      mount(() => <Drawer defaultOpen title="x" side={side} />);
+      await settle();
+      expect(dlg()!.className).toContain(cls);
+      for (const other of ["ds-drawer--left", "ds-drawer--right", "ds-drawer--bottom"].filter((c) => c !== cls))
+        expect(dlg()!.className).not.toContain(other);
+    });
   it("labels dialog by title and description; renders parts", async () => {
-    mount(() => <Drawer defaultOpen title="Ttl" description="Dsc" actions={<button>Go</button>}><p>Body</p></Drawer>);
+    useStyles("src/components/Drawer.css");
+    mount(() => <Drawer defaultOpen title="Ttl" description="Dsc" actions={<Button>Go</Button>}><p>Body</p></Drawer>);
     await settle();
     const t = document.querySelector(".ds-drawer__title")!;
     const d = document.querySelector(".ds-drawer__description")!;
@@ -47,6 +42,16 @@ describe("Drawer", () => {
     expect(document.querySelector(".ds-drawer__actions")!.textContent).toBe("Go");
     expect(document.querySelector(".ds-modal__overlay")).not.toBeNull();
     expect(document.querySelector(".ds-drawer__header")).not.toBeNull();
+    // A long unbreakable word breaks inside the panel (inherited from .ds-drawer) instead of painting past it.
+    for (const el of [dlg()!, t, d, document.querySelector(".ds-drawer__body")!])
+      expect(getComputedStyle(el).overflowWrap).toBe("break-word");
+    expect(getComputedStyle(dlg()!).overflow).toBe("hidden");
+    expect(getComputedStyle(document.querySelector(".ds-drawer__body")!).minHeight).toBe("0px");
+    // Long action labels wrap: the row wraps, and a Button in it can shrink and wrap its own label.
+    const actions = document.querySelector(".ds-drawer__actions")!;
+    expect(getComputedStyle(actions).flexWrap).toBe("wrap");
+    const actionBtn = getComputedStyle(actions.querySelector(".ds-btn")!);
+    expect([actionBtn.minWidth, actionBtn.maxWidth, actionBtn.whiteSpace]).toEqual(["0px", "100%", "normal"]);
   });
   it("omits description and actions when absent", async () => {
     mount(() => <Drawer defaultOpen title="x" />);
