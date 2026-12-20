@@ -1680,7 +1680,7 @@
         {
           "name": "openDelay",
           "type": "number",
-          "description": "ms."
+          "description": "Milliseconds before opening on hover."
         },
         {
           "name": "closeDelay",
@@ -1691,7 +1691,7 @@
         {
           "name": "inverted",
           "type": "boolean",
-          "description": "Dark style."
+          "description": "Surface colours with a border instead of the default contrasting fill."
         },
         {
           "name": "disabled",

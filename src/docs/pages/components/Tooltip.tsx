@@ -8,7 +8,7 @@ import { Icon } from "../../../icons";
 const props: PropRow[] = [
   ["content", "JSX.Element", "required", "Content shown in the tooltip."],
   ["children", "JSX.Element", "required", "Trigger element; must be focusable."],
-  ["placement", '"top" | "bottom" | "left" | "right"', '"top"', "Preferred side; flips if there is no room."],
+  ["placement", '"top" | "bottom" | "left" | "right" | "start" | "end"', '"top"', "Preferred side; flips if there is no room. `start`/`end` follow the text direction."],
   ["openDelay", "number", "300", "Milliseconds before opening on hover."],
   ["closeDelay", "number", "0", "Milliseconds before closing."],
   ["inverted", "boolean", "false", "Surface colours with a border instead of the default contrasting fill."],
