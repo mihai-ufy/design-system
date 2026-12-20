@@ -7,7 +7,7 @@ const props: PropRow[] = [
   ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Layout direction; merges borders and radii along that axis."],
   ["label", "string", "-", "Accessible name, rendered as aria-label."],
   ["class", "string", "-", "Extra class names."],
-  ["ButtonGroupSeparator orientation", '"horizontal" | "vertical"', '"vertical"', "Direction of the divider line."],
+  ["ButtonGroupSeparator orientation", '"horizontal" | "vertical"', "group", "Direction of the divider line; defaults to the enclosing group's (vertical in a horizontal group, horizontal in a vertical one)."],
 ];
 
 export default function ButtonGroupPage() {
@@ -34,15 +34,35 @@ export default function ButtonGroupPage() {
 </ButtonGroup>`} />
       </Section>
 
-      <Section title="Vertical" description={<>Set <code>orientation="vertical"</code> to stack the buttons.</>}>
+      <Section title="Vertical" description={<>Set <code>orientation="vertical"</code> to stack the buttons. A separator with no orientation divides along the group, so it is a horizontal line here.</>}>
         <Example code={`<ButtonGroup orientation="vertical" label="Zoom">
   <Button variant="secondary">Zoom in</Button>
+  <ButtonGroupSeparator />
   <Button variant="secondary">Zoom out</Button>
 </ButtonGroup>`}>
           <ButtonGroup orientation="vertical" label="Zoom">
             <Button variant="secondary">Zoom in</Button>
+            <ButtonGroupSeparator />
             <Button variant="secondary">Zoom out</Button>
           </ButtonGroup>
+        </Example>
+      </Section>
+
+      <Section title="Long labels" description="A long unbreakable label wraps and breaks inside its button instead of pushing the group past a narrow container.">
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <ButtonGroup label="Text style">
+    <Button variant="secondary">SupercalifragilisticexpialidociousInternationalization</Button>
+    <Button variant="secondary">Center</Button>
+    <Button variant="secondary">Right</Button>
+  </ButtonGroup>
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <ButtonGroup label="Text style">
+              <Button variant="secondary">SupercalifragilisticexpialidociousInternationalization</Button>
+              <Button variant="secondary">Center</Button>
+              <Button variant="secondary">Right</Button>
+            </ButtonGroup>
+          </div>
         </Example>
       </Section>
 

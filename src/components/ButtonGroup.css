@@ -1,7 +1,17 @@
 @layer ds {
-.ds-btn-group { display: inline-flex; align-items: stretch; }
+.ds-btn-group { display: inline-flex; align-items: stretch; min-width: 0; max-width: 100%; }
 .ds-btn-group--vertical { flex-direction: column; }
 .ds-btn-group > .ds-btn:hover, .ds-btn-group > .ds-btn:focus-visible { z-index: 1; }
+/* A button is nowrap and never shrinks below its longest word by default, so a long unbreakable label pushed the
+   whole group past its container (534px in a 200px host, measured in Chrome). As in Entity's action and
+   InputGroup's buttons, a group button gives up width first, wraps and breaks long words, and keeps only its
+   size's control height as a floor; height: auto lets align-items: stretch make every button in the group as
+   tall as the tallest one, instead of leaving mixed sizes ragged (32/40/48px, all top-aligned). */
+.ds-btn-group > .ds-btn { flex: 0 1 auto; min-width: 0; max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; height: auto; padding-block: var(--ds-space-1); }
+.ds-btn-group > .ds-btn--sm { min-height: var(--ds-control-height-sm); }
+.ds-btn-group > .ds-btn--md { min-height: var(--ds-control-height-md); }
+.ds-btn-group > .ds-btn--lg { min-height: var(--ds-control-height-lg); }
+.ds-btn-group > .ds-btn > .ds-btn__label { min-width: 0; overflow-wrap: anywhere; }
 .ds-btn-group--horizontal > .ds-btn:not(:first-child) { border-start-start-radius: 0; border-end-start-radius: 0; margin-inline-start: -1px; }
 .ds-btn-group--horizontal > .ds-btn:not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
 .ds-btn-group--vertical > .ds-btn:not(:first-child) { border-start-start-radius: 0; border-start-end-radius: 0; margin-block-start: -1px; }

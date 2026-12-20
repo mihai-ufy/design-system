@@ -1396,7 +1396,11 @@
         }
       ],
       "tokens": [
-        "--ds-border"
+        "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
+        "--ds-space-1"
       ]
     },
     {
@@ -1421,11 +1425,15 @@
             "horizontal",
             "vertical"
           ],
-          "description": "Line direction. Defaults to \"vertical\" (for a horizontal group)."
+          "description": "Line direction. Defaults to the enclosing group's: \"vertical\" in a horizontal group, \"horizontal\" in a vertical one."
         }
       ],
       "tokens": [
-        "--ds-border"
+        "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
+        "--ds-space-1"
       ]
     },
     {
