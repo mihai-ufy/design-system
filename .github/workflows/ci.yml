@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run ds -- validate
+      - name: The generated index matches the sources
+        run: npm run check:index
       - run: npm run test:cli
       - run: npm test
       - name: Docs site builds

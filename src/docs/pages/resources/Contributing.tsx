@@ -12,7 +12,9 @@ const structure = [
   ["src/docs/kit", "The blocks every docs page is built from (conventions in its README.md)"],
   ["src/docs/pages/<section>/<Page>.tsx", "One docs page per nav entry, rendered with PageShell"],
   ["src/docs/router.ts", "Small hash router (#/components/button)"],
-  ["cli/ds.mjs, cli/registry.json", "Agent CLI and the component registry it reads"],
+  ["cli/ds.mjs", "Agent CLI (ds template, ds component, ds docs …)"],
+  ["cli/registry.json", "Hand-written component guidance the CLI and llms.txt read"],
+  ["cli/index.json", "Generated index: every export's contract and every block's composition (npm run index:gen)"],
 ];
 
 const component = `import type { JSX } from "@solidjs/web";
@@ -72,10 +74,11 @@ export default function ContributingPage() {
         <p>Each component needs a name, status, category, description, <code>useWhen</code> and <code>avoidWhen</code> lists, keywords, props, an example and related components. Use <code>status: "available"</code> only when the component is exported from <code>src/index.ts</code>. Use <code>"planned"</code> for components that are documented but not built yet.</p>
         <Code lang="bash" code="npm run ds -- validate" />
         <p>Run it before every commit that touches components.</p>
+        <p>The contract side of the CLI (<code>ds component</code>, <code>ds template</code>) reads <code>cli/index.json</code>, which is generated from the sources: after changing a component or a block, run <code>npm run index:gen</code> and commit the result. <code>npm run check:index</code> fails when it is stale.</p>
       </Section>
 
       <Section title="Before you open a pull request">
-        <Code lang="bash" code={"npm run typecheck\nnpm test\nnpm run test:cli\nnpm run build\nnpm run ds -- validate"} />
+        <Code lang="bash" code={"npm run typecheck\nnpm test\nnpm run test:cli\nnpm run build\nnpm run ds -- validate\nnpm run check:index"} />
       </Section>
 
       <Section

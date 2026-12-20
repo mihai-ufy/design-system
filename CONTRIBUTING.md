@@ -6,7 +6,7 @@ Requires Node.js 22 (see `.nvmrc`). `npm ci` installs everything; `npm run dev` 
 
 - `src/tokens`, `src/components`, `src/icons`, `src/theme`: the library (Solid 2.0: `@solidjs/web` JSX, `omit` instead of `splitProps`). Public API = `src/index.ts`. Shared helpers: `useControllable` (controlled-or-uncontrolled state), `createCopy` (clipboard + "Copied" and "Copy failed" flags), `overlayDir` (RTL for portaled overlays), `disclosure` (show/hide parts and accordion groups), `roving` (arrow-key focus for Tabs, ToggleGroup, NavigationMenu, Suggestions and accordion headers; `isRtl` for mirroring keys and drags), `hoverOverlay` (hover/focus content for Tooltip, ContextCard and InlineCitationCard; with `toggle`, a click or tap pins a tooltip open, as Description's hint does), `dialog` (modal and anchored dialogs for Modal, Drawer, AlertDialog, CommandMenu, Popover and DatePicker) on `layer` (Escape and outside-press dismissal of the innermost layer, focus trap, `aria-hidden` outside, scroll lock; tooltips and hover cards follow its stack, every layer sits at `z-index: 50` so the one portaled last is on top), `floating` (anchored positioning for every floating part: Floating UI's offset, flip, shift, size and arrow logic without the dependency; `tests/floating.test.ts`), `presence` (wait for a closing animation before unmounting), `menuBase` (menus, submenus and menubars for Menu, ContextMenu, Menubar and the model selectors); the library has no headless-UI or positioning dependency, so new behaviour goes in these helpers; classes are written as arrays, `class={["ds-x", cond && "ds-x--on", props.class]}`. Each component imports its own stylesheet (`import "./Button.css"`); keep it that way, the package build relies on it. Every library stylesheet (components, tokens, theme) is one `@layer ds { … }` block, so an app's own CSS always beats it; only `@property` rules sit outside. Start new stylesheets the same way (`tests/cssLayer.test.tsx` checks). Single-line controls take their height from `--ds-control-height-sm|md|lg`, so buttons and fields line up.
 - `src/docs`: the docs site (not published). `src/docs/nav.ts` is the single source of truth for sections/pages; `src/docs/pages/<section>/<Page>.tsx` is one page per entry, rendered via `PageShell`; `src/docs/kit` is the kit every page is built from (conventions in `src/docs/kit/README.md`); `src/docs/router.ts` is a tiny hash router (`#/components/button`).
-- `cli/`: the `ds` CLI and `cli/registry.json`, which also feeds `llms.txt`.
+- `cli/`: the `ds` CLI, `cli/registry.json` (hand-written guidance, which also feeds `llms.txt`) and `cli/index.json` (generated: every export's contract and every block's composition; `npm run index:gen`, gated by `npm run check:index`). `cli/schema.json` describes what `--json` prints.
 
 To add a page: create the file in `src/docs/pages/...` and add one line to `nav.ts`. To add a component: export it from `src/index.ts` (one `export { ... } from "./components/X"` line per module; that line also becomes its `@neaguio/design-system/x` subpath), add its registry entry and run `npm run ds -- validate`.
 
@@ -21,7 +21,9 @@ Design language: editorial precision (indigo `#6366F1` interactive color, Genera
 | `npm run build:lib` | Package build into `lib/` (see below) |
 | `npm run typecheck` | `tsc --noEmit` (TypeScript 7) |
 | `npm test` | vitest + jsdom component tests |
-| `npm run test:cli` | `ds` CLI tests |
+| `npm run test:cli` | `ds` CLI tests, the index generator and its staleness check |
+| `npm run index:gen` | Regenerate `cli/index.json` from `src/` (commit the result) |
+| `npm run check:index` | Fail when `cli/index.json` no longer matches `src/` (CI runs it) |
 | `npm run test:package` | Packs the tarball and builds a throwaway app against it |
 | `npm run check:package` | `publint` and `arethetypeswrong` on the packed package |
 
@@ -36,15 +38,24 @@ Components draw icons through one semantic layer (`src/icons`): `<Icon name="sea
 
 ## The `ds` CLI
 
-`npm run ds -- <command>` in the repo, `npx ds <command>` where the package is installed. Zero dependencies; data lives in `cli/registry.json` (the package ships a minified copy as `lib/registry.json`), tokens are read from `src/tokens/tokens.css` (from the built `lib/tokens/tokens.css` where the package is installed).
+`npm run ds -- <command>` in the repo, `npx ds <command>` where the package is installed. Zero dependencies; data lives in `cli/registry.json` (the package ships a minified copy as `lib/registry.json`) and in the generated `cli/index.json` (shipped as `lib/index.json`), tokens are read from `src/tokens/tokens.css` (from the built `lib/tokens/tokens.css` where the package is installed).
 
+- `ds template <id>` / `ds block <id>`: the components a template (a docs "block") is built from, in order, each required or optional; `ds templates [--category c]` lists them
+- `ds component <Component>`: its contract — import and subpath, kind, props (type, required, default, description), the variants it takes and the `--ds-*` tokens it uses
+- `ds list [--kind components|templates|all]`, `ds search <query>`: discovery over both
 - `ds docs suggest "settings page with email field and save"`: which components fit a task
 - `ds docs search <query>`, `ds docs list [--category forms]`, `ds docs categories`
 - `ds docs lookup Button [--json]`: props, use/avoid guidance, example, related
 - `ds tokens [query]`: CSS variables from `tokens.css`
 - `ds validate` (repo only): fails if `src/index.ts` exports and the registry drift apart
 
+Every command takes `--json`; the shapes are in `cli/schema.json`, and `npm run test:cli` validates each one against it.
+
 Components with `status: "planned"` are documented but not implemented; the CLI flags them so agents don't import them.
+
+`cli/index.json` is generated, never edited: `scripts/index/gen.mjs` reads `src/index.ts` (following `export * from`), each component's props interfaces, JSDoc and stylesheets, and every file in `src/docs/pages/blocks/library`, and writes the whole index in one pass. It records what it cannot expand instead of guessing — a prop type it cannot resolve (`Omit<JSX.ButtonHTMLAttributes<…>>`) stays as written under `inherits`, and a prop a union declares as required in one form and optional in another is marked `note` — and `ds component` completes it with the registry's guidance, marking a prop it only the registry knows (`source: "registry"`, a native attribute the component forwards). Two rules keep an agent from trusting a wrong index: a block that imports something the index does not know stops the generator, and `npm run check:index` (CI) fails when the committed file differs from what the sources produce, naming the entries that moved. A template's part is `required` unless it only ever renders in a branch (`<Show>`, `<For>`, `{cond && …}`, a ternary).
+
+Adding a component needs no index edit: export it from `src/index.ts`, run `npm run index:gen`, commit. Adding a block needs the same, and `ds validate` still checks the registry side.
 
 `cli/ds.mjs` keeps its executable bit (`100755`), and it stays that way. npm, yarn, bun and pnpm all chmod the bin of a package they install, and `npm link` and a workspace link do too, so a missing bit is invisible in an install and only shows where the file is used as committed: `./cli/ds.mjs` in a clone, a tarball unpacked by hand, or a `node_modules` entry no installer touched (a bind mount, an `ln -s`), where `ds` dies with `Permission denied`. `npm run test:cli` runs the bin through a `node_modules/.bin` symlink and `npm run test:package` builds an app against a linked checkout and runs `ds` from its `.bin`, so a lost bit fails the suite rather than a user.
 
@@ -67,6 +78,7 @@ Components with `status: "planned"` are documented but not implemented; the CLI 
 | `lib/**/*.css` | Copied next to the compiled modules that import them; `lib/solid/**` imports the same copies (`../../components/Button.css`), so each stylesheet ships once | `scripts/build-lib.mjs` |
 | `lib/entries/*`, `lib/solid/entries/*` | Per-component entry points (`./*` in `exports`, e.g. `@neaguio/design-system/prompt-input`). One per `export { ... } from "./components/X"` line of `src/index.ts`, named after the module in kebab-case (`scripts/entries.mjs`). Each imports `lib/styles.js` (tokens and global styles, `src/styles.ts`) and re-exports what the root exports from that module | `scripts/build-lib.mjs` |
 | `lib/registry.json` | Minified `cli/registry.json` for the packaged `ds` CLI, which falls back to it when `cli/registry.json` is absent | `scripts/build-lib.mjs` |
+| `lib/index.json` | Minified `cli/index.json`, so `ds template` and `ds component` answer the same in an installed package as in a clone | `scripts/build-lib.mjs` |
 
 No source maps are built: they doubled the package size, and the unminified `lib/` and the JSX in `lib/solid/` read fine in a debugger.
 
@@ -79,7 +91,7 @@ No source maps are built: they doubled the package size, and the unminified `lib
 `npm link` here, `npm link @neaguio/design-system` there (a workspace links the same way). The app then resolves this checkout instead of a copy of it, which is what makes it worth testing:
 
 - Every entry in `exports` points into `lib/`, so run `npm run build:lib` before the app starts and again after every change to `src/` (a second or two). The docs site's `npm run dev` reads `src/` and needs no build; the app does.
-- The `ds` CLI runs from the checkout and reads `cli/registry.json` and `src/tokens/tokens.css` from it, so `npx ds validate` works in the app too.
+- The `ds` CLI runs from the checkout and reads `cli/registry.json`, `cli/index.json` and `src/tokens/tokens.css` from it, so `npx ds validate` works in the app too.
 - Vite serves the linked files where they live and compiles `lib/solid/**` with the app's own `vite-plugin-solid`, so the app needs nothing else: no alias, no `server.fs.allow` (its `fs.strict` check is off by default) and no `resolve.dedupe` — one `solid-js`, the app's, serves the library's imports too.
 
 ## Releasing
