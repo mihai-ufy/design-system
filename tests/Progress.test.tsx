@@ -34,13 +34,28 @@ describe("Progress", () => {
     expect(fill(container).style.width).toBe("25%");
     expect(container.querySelector(".ds-progress__value")!.textContent).toBe("25%");
   });
-  it("clamps above max and below zero", () => {
+  it("clamps above max and below zero, and sanitizes degenerate inputs", () => {
     const a = mount(() => <Progress value={250} showValue />);
+    expect(bar(a.container).getAttribute("aria-valuenow")).toBe("100");
     expect(fill(a.container).style.width).toBe("100%");
     expect(a.container.querySelector(".ds-progress__value")!.textContent).toBe("100%");
     const b = mount(() => <Progress value={-5} showValue />);
+    expect(bar(b.container).getAttribute("aria-valuenow")).toBe("0");
     expect(fill(b.container).style.width).toBe("0%");
     expect(b.container.querySelector(".ds-progress__value")!.textContent).toBe("0%");
+    // Infinities clamp to the ends and NaN reads as 0, so aria and the bar never report NaN/Infinity.
+    for (const [value, now, width] of [[Infinity, "100", "100%"], [-Infinity, "0", "0%"], [NaN, "0", "0%"]] as const) {
+      const c = mount(() => <Progress value={value} showValue />);
+      expect(bar(c.container).getAttribute("aria-valuenow")).toBe(now);
+      expect(fill(c.container).style.width).toBe(width);
+    }
+    // A non-finite or non-positive max falls back to 100 instead of corrupting the ratio.
+    for (const max of [0, -5, NaN, Infinity]) {
+      const c = mount(() => <Progress value={40} max={max} showValue />);
+      expect(bar(c.container).getAttribute("aria-valuemax")).toBe("100");
+      expect(bar(c.container).getAttribute("aria-valuenow")).toBe("40");
+      expect(fill(c.container).style.width).toBe("40%");
+    }
   });
   it("rounds displayed value", () => {
     const { container } = mount(() => <Progress value={33.6} showValue />);

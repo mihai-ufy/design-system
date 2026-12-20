@@ -11,3 +11,9 @@ const bars = extract((s: State) => [...s.document.querySelectorAll('.ds-progress
 export const progress_values_in_bounds = always(() => bars.current.every((b) => b.now === null || (Number(b.now) >= 0 && Number(b.now) <= b.max)));
 export const progress_indeterminate_has_no_value = always(() => bars.current.every((b) => b.indeterminate === (b.now === null)));
 export const progress_has_name = always(() => bars.current.every((b) => !!b.name));
+const boxes = extract((s: State) => [...s.document.querySelectorAll(".ds-progress")].map((c) => {
+  const r = c.getBoundingClientRect(), p = c.parentElement?.getBoundingClientRect();
+  return { fitsParent: !p || (r.left >= p.left - 1 && r.right <= p.right + 1), noInnerScroll: c.scrollWidth <= c.clientWidth + 1 };
+}));
+// The narrow demo is a 200px host with a percentage shown: the track gives up width, not the host.
+export const progress_fits_its_parent = always(() => boxes.current.every((x) => x.fitsParent && x.noInnerScroll));
