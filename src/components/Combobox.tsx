@@ -39,7 +39,8 @@ export function ComboboxBase(props: ComboboxBaseProps) {
   const [typing, setTyping] = createSignal(false);
   const [open, setOpen] = createSignal(false);
   const [active, setActive] = createSignal(0);
-  const labelOf = (v: string) => props.options.find((o) => o.value === v)?.label ?? "";
+  let inputEl: HTMLInputElement | undefined;
+  const labelOf = (v: string) => props.options.find((o) => o.value === v)?.label ?? v; // A value with no option (e.g. a stale saved one) still names its chip instead of rendering an empty one.
   const shown = () => props.options.filter((o) =>
     !typing() || (props.filter ? props.filter(o, query()) : o.label.toLowerCase().includes(query().toLowerCase())));
   const text = () => (typing() || props.multiple ? query() : labelOf(props.selected[0] ?? ""));
@@ -97,11 +98,12 @@ export function ComboboxBase(props: ComboboxBaseProps) {
               <span class="ds-combobox__chip">
                 {labelOf(v)}
                 <button type="button" class="ds-combobox__chip-remove" tabindex="-1" disabled={props.disabled}
-                  aria-label={`Remove ${labelOf(v)}`} onClick={() => props.onSelect(v)}><Icon name="x" fallback={x} size={12} /></button>
+                  aria-label={`Remove ${labelOf(v)}`} onClick={() => { props.onSelect(v); if (!props.disabled) inputEl?.focus(); }}><Icon name="x" fallback={x} size={12} /></button>
               </span>
             )}</For>
           </Show>
           <input
+            ref={inputEl}
             id={id}
             class="ds-combobox__input"
             role="combobox"

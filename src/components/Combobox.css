@@ -14,7 +14,8 @@
    new line instead of pushing the remove button (and the whole page, on a phone) sideways. */
 .ds-combobox__chip { display: inline-flex; align-items: center; gap: var(--ds-space-1); min-width: 0; max-width: 100%; overflow-wrap: anywhere; padding: 0 var(--ds-space-2); margin: var(--ds-space-1) 0;
   background: var(--ds-bg-alt); color: var(--ds-text); border-radius: var(--ds-radius-sm); font-size: var(--ds-text-xs); line-height: 22px; }
-.ds-combobox__chip-remove { display: inline-flex; flex: none; align-items: center; justify-content: center; font: inherit; padding: 2px; border: 0; background: transparent; color: var(--ds-text-muted); cursor: pointer; border-radius: var(--ds-radius-xs); }
+/* The 12px icon alone is under the 24px minimum target: padding carries the hit area to 24x24, inside the chip. */
+.ds-combobox__chip-remove { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; min-width: 24px; min-height: 24px; font: inherit; padding: 6px; border: 0; background: transparent; color: var(--ds-text-muted); cursor: pointer; border-radius: var(--ds-radius-xs); }
 .ds-combobox__chip-remove:hover:not(:disabled) { color: var(--ds-text); }
 .ds-combobox__anchor > .ds-combobox__list { box-sizing: border-box; position: absolute; top: 100%; inset-inline: 0; z-index: 50; margin: var(--ds-space-1) 0 0; padding: var(--ds-space-1); list-style: none;
   max-height: 240px; overflow-y: auto; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); box-shadow: var(--ds-shadow-md); }
