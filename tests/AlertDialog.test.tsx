@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { AlertDialog } from "../src/components/AlertDialog";
 
 const dlg = () => document.querySelector('[role="alertdialog"]') as HTMLElement | null;
@@ -7,18 +7,34 @@ const btn = (cls: string) => document.querySelector(cls) as HTMLElement;
 
 describe("AlertDialog", () => {
   it("is closed by default; the trigger opens it and focuses Cancel (the safe choice)", async () => {
-    const { user } = mount(() => <AlertDialog trigger={<button>Delete</button>} title="Sure?" />);
+    useStyles("src/components/Modal.css");
+    const { container, user } = mount(() => <AlertDialog trigger="Delete" title="Sure?" />);
+    // Plain text is wrapped in the same bare button Modal uses, not a native-looking one.
+    const t = container.querySelector(".ds-modal__trigger")!;
+    expect(t.tagName).toBe("BUTTON");
+    expect(getComputedStyle(t).backgroundColor).toBe("rgba(0, 0, 0, 0)"); // jsdom spells "transparent" this way
+    expect(getComputedStyle(t).borderTopWidth).toBe("0px");
+    expect(getComputedStyle(t).padding).toBe("0px");
     expect(dlg()).toBeNull();
     await user.click(document.querySelector("button")!); await settle();
     expect(dlg()).not.toBeNull();
     await vi.waitFor(() => expect(document.activeElement).toBe(btn(".ds-alert-dialog__cancel")));
   });
   it("labels the dialog by title and description", async () => {
-    mount(() => <AlertDialog defaultOpen title="Sure?" description="Cannot undo" />);
+    useStyles("src/components/Modal.css", "src/components/AlertDialog.css");
+    mount(() => <AlertDialog defaultOpen title="Sure?" description="Cannot undo"><p>Body</p></AlertDialog>);
     await settle();
     const t = btn(".ds-alert-dialog__title"), d = btn(".ds-alert-dialog__description");
     expect(dlg()!.getAttribute("aria-labelledby")).toBe(t.id);
     expect(dlg()!.getAttribute("aria-describedby")).toBe(d.id);
+    // Long unbreakable words break inside the panel instead of spilling past it, and long labels wrap instead of pushing it off-screen.
+    for (const el of [dlg()!, t, d, btn(".ds-alert-dialog__body")]) expect(getComputedStyle(el).overflowWrap).toBe("break-word");
+    expect(getComputedStyle(dlg()!).minWidth).toBe("0px"); // the panel shrinks below its longest word instead of sticking past the viewport
+    expect(getComputedStyle(btn(".ds-alert-dialog__footer")).flexWrap).toBe("wrap");
+    for (const el of [btn(".ds-alert-dialog__cancel"), btn(".ds-alert-dialog__action")]) {
+      expect(getComputedStyle(el).whiteSpace).toBe("normal");
+      expect(getComputedStyle(el).minWidth).toBe("0px");
+    }
   });
   it("has default labels and no close button", async () => {
     mount(() => <AlertDialog defaultOpen title="x" />);
