@@ -11,6 +11,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Fixed
 
+- `Collapse` let a long unbreakable word push the chevron out of the trigger and spill past the section: measured in Chrome, a URL-sized title made the title 889px wide against a 324px trigger at 390px (chevron at x=950, off-screen) and the body scrolled 872px against a 706px box at 1280px. The root breaks words now (`overflow-wrap: break-word`) and the title, a flex item, shrinks with `min-width: 0`, like `Tooltip`'s bubble. `CollapseGroup` shares the classes, so it is fixed too.
+
 - `Tooltip` stayed open when it became `disabled`, and `defaultOpen` showed a disabled one. The hover overlay only refused to *open* a disabled tooltip, so flipping `disabled` on an open one (or mounting with `defaultOpen` and `disabled`) left it on screen. Disabling now closes it at once (and reports the close for a controlled `open`).
 - `ContextCard` let a long unbreakable word spill out of its 320px card: measured in Chrome, a URL made the content 527px wide against a 320px box (207px over, on a 390px viewport too). The card breaks words inside its max-width now (`overflow-wrap: break-word`), like `Tooltip`'s bubble.
 - `ContextCard` without an `href` rendered a dead `<a>`: link-styled, but with no `href` it took no keyboard focus, so Tab skipped it and the card could only ever open on hover. The trigger is a `<button>` instead (styled as the link it replaces), so focus opens the card the same way it does for a link.
