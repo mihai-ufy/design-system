@@ -1,5 +1,5 @@
 @layer ds {
-.ds-tooltip { z-index: 50; max-width: 260px; padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-md);
+.ds-tooltip { z-index: 50; max-width: 260px; overflow-wrap: break-word; padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-md);
   background: var(--ds-text); color: var(--ds-bg); font-size: var(--ds-text-xs); line-height: var(--ds-leading-normal);
   box-shadow: var(--ds-shadow-lg); transform-origin: var(--ds-floating-transform-origin);
   animation: ds-tooltip-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }

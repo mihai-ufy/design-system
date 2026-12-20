@@ -59,6 +59,7 @@ describe("Tooltip", () => {
     expect(inverted.backgroundColor).not.toBe("");
     expect(inverted.backgroundColor).not.toBe(plain.backgroundColor);
     expect(inverted.color).not.toBe(plain.color);
+    expect(plain.overflowWrap).toBe("break-word"); // a long unbreakable word breaks inside the 260px bubble
   });
   it("non-inverted by default", async () => {
     mount(() => <Tooltip content="Tip" defaultOpen><button>B</button></Tooltip>);
@@ -66,12 +67,20 @@ describe("Tooltip", () => {
     expect(tip()!.className).toContain("ds-tooltip");
     expect(tip()!.className).not.toContain("inverted");
   });
-  it("disabled never shows", async () => {
-    const { container, user } = mount(() => <Tooltip content="Tip" disabled openDelay={0}><button>B</button></Tooltip>);
+  it("disabled never shows, and disabling an open one closes it", async () => {
+    const [disabled, setDisabled] = createSignal(true);
+    const { container, user } = mount(() => <Tooltip content="Tip" disabled={disabled()} defaultOpen openDelay={0}><button>B</button></Tooltip>);
+    await settle();
+    expect(tip()).toBeNull(); // born disabled: defaultOpen does not show it
     await user.hover(container.querySelector("button")!);
     await user.tab();
     await wait(30); await settle();
-    expect(tip()).toBeNull();
+    expect(tip()).toBeNull(); // hover and focus do not open a disabled one
+    setDisabled(false);
+    await user.unhover(container.querySelector("button")!); await user.hover(container.querySelector("button")!); await settle();
+    expect(tip()).not.toBeNull();
+    setDisabled(true); await settle();
+    expect(tip()).toBeNull(); // disabling while open closes it
   });
   it("controlled open", async () => {
     const [o, setO] = createSignal(false);
