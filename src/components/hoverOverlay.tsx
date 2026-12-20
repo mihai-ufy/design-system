@@ -144,6 +144,10 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
     if (immediate || warm || o.openDelay() <= 0) show();
     else openTimer = setTimeout(show, o.openDelay());
   };
+  // Disabled while open (or born disabled, `defaultOpen`): close at once. `show` already refuses a disabled
+  // one, so without this an open overlay would outlive its `disabled`. Controlled `open` only reports the close.
+  createEffect(() => [o.disabled?.(), open()], ([d, isOpen]) => { if (d && isOpen) hide(); });
+
   /** Pointer and focus are both gone: close, after `closeDelay` unless `immediate`. */
   const release = (immediate = false) => {
     if (hovering || focused || (pinned && open())) return;
