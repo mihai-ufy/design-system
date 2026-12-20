@@ -21,7 +21,7 @@ const props: PropRow[] = [
   ["disabled", "boolean", "false", "Disables the main button and the toggle."],
   ["loading", "boolean", "false", "Shows a spinner and aria-busy on the main button, which ignores presses."],
   ["prefix", "JSX.Element", "-", "Content before the main button's label."],
-  ["fullWidth", "boolean", "false", "Passed to the main button only; the wrapper does not stretch."],
+  ["fullWidth", "boolean", "false", "Stretches the wrapper to the container; the main button takes what the toggle leaves."],
   ["class", "string", "-", "Extra class on the wrapper around both halves."],
   ["style", "JSX.CSSProperties | string", "-", "Inline style on the main button, not the wrapper."],
   ["...ButtonProps", "ButtonProps", "-", "Other Button props except shape and suffix (onClick, type, aria-*…) go to the main button."],
@@ -44,9 +44,25 @@ export default function SplitButtonPage() {
 
       <Section title="Variants" description="Both halves share the Button variant.">
         <Example minHeight={260} code={`<SplitButton items={items}>Publish</SplitButton>
-<SplitButton variant="secondary" items={items}>Publish</SplitButton>`}>
+<SplitButton variant="secondary" items={items}>Publish</SplitButton>
+<SplitButton variant="ghost" items={items}>Publish</SplitButton>
+<SplitButton variant="danger" items={items}>Delete</SplitButton>`}>
           <SplitButton items={items}>Publish</SplitButton>
           <SplitButton variant="secondary" items={items}>Publish</SplitButton>
+          <SplitButton variant="ghost" items={items}>Publish</SplitButton>
+          <SplitButton variant="danger" items={items}>Delete</SplitButton>
+        </Example>
+      </Section>
+
+      <Section title="Full width" description="The wrapper stretches to the container and the main button takes the space the toggle leaves.">
+        <Example code={`<SplitButton fullWidth items={items}>Publish</SplitButton>`}>
+          <SplitButton fullWidth items={items}>Publish</SplitButton>
+        </Example>
+      </Section>
+
+      <Section title="Long words" description="A main-button label that does not fit wraps inside the button instead of pushing the toggle past the container.">
+        <Example code={`<SplitButton items={items}>Publish the quarterly report</SplitButton>`}>
+          <SplitButton items={items}>Publish the quarterly report to everyone</SplitButton>
         </Example>
       </Section>
 
