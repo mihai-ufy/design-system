@@ -1,12 +1,20 @@
 @layer ds {
 /* The wrapper holds the size's height and both halves stretch to the taller one, so a min-height that an app adds to
    only one of them (e.g. a 48px touch target that skips buttons with aria-haspopup) keeps the halves the same height. */
-.ds-split { display: inline-flex; align-items: stretch; }
+.ds-split { display: inline-flex; align-items: stretch; min-width: 0; }
 .ds-split--sm { min-height: var(--ds-control-height-sm); }
 .ds-split--md { min-height: var(--ds-control-height-md); }
 .ds-split--lg { min-height: var(--ds-control-height-lg); }
+/* fullWidth stretches the wrapper; the main button then takes the space the toggle leaves. */
+.ds-split--full { display: flex; width: 100%; }
 .ds-split > .ds-btn { height: auto; }
-.ds-split__main.ds-btn { border-start-end-radius: 0; border-end-end-radius: 0; }
-.ds-split__toggle.ds-btn { padding: 0 var(--ds-space-2); border-start-start-radius: 0; border-end-start-radius: 0; margin-inline-start: 1px; }
-.ds-split__toggle.ds-btn--secondary { margin-inline-start: -1px; }
+/* The hovered half paints over the seam, as in ButtonGroup, so its lift and shadow do not shear the join. */
+.ds-split .ds-btn:hover, .ds-split .ds-btn:focus-visible { z-index: 1; }
+/* A long label wraps inside the main button instead of pushing the toggle (and the page) past the container. */
+.ds-split__main.ds-btn { border-start-end-radius: 0; border-end-end-radius: 0; min-width: 0; white-space: normal; text-align: center; overflow-wrap: break-word; }
+.ds-split--full > .ds-split__main.ds-btn { flex: 1 1 auto; width: auto; }
+/* The toggle overlaps the main button's end border by 1px, for every variant, so the seam is one border: two borders
+   and a 1px gap of page background between them (a 3px seam for the bordered secondary and danger, a visible line
+   for the solid primary and ghost) was the join before. */
+.ds-split__toggle.ds-btn { padding: 0 var(--ds-space-2); border-start-start-radius: 0; border-end-start-radius: 0; margin-inline-start: -1px; }
 }
