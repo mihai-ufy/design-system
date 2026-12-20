@@ -4,8 +4,8 @@ import { Progress } from "../../../components/Progress";
 import "./Progress.css";
 
 const props: PropRow[] = [
-  ["value", "number", "-", "Current value; omit for indeterminate."],
-  ["max", "number", "100", "Upper bound."],
+  ["value", "number", "-", "Current value; omit for indeterminate. Clamped to 0…max; NaN reads as 0 and infinities clamp to the ends."],
+  ["max", "number", "100", "Upper bound; a non-finite or non-positive value falls back to 100."],
   ["tone", '"primary" | "success" | "danger"', '"primary"', "Bar color."],
   ["size", '"sm" | "md" | "lg"', '"md"', "4px, 8px or 12px."],
   ["label", "string", '"Progress"', "Accessible name."],
@@ -41,6 +41,18 @@ export default function ProgressPage() {
         </Example>
       </Section>
 
+      <Section title="Clamped and narrow" description="Values outside 0…max clamp to the ends — the bar, the percentage and aria-valuenow all read the clamped value — and the track gives up width first in a narrow host.">
+        <Example code={`<Progress value={250} showValue label="Over the max" />
+<div style={{ width: "200px", "max-width": "100%" }}>
+  <Progress value={60} showValue label="Narrow" />
+</div>`}>
+          <Progress value={250} showValue label="Over the max" />
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Progress value={60} showValue label="Narrow" />
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use it when progress can be measured.", "Give it an accessible label."]}
@@ -51,7 +63,7 @@ export default function ProgressPage() {
       <Section title="Accessibility">
         <ul>
           <li>Renders <code>role="progressbar"</code> with <code>aria-valuemin</code>, <code>aria-valuemax</code> and <code>aria-valuenow</code>.</li>
-          <li><code>aria-valuenow</code> is omitted when indeterminate.</li>
+          <li><code>aria-valuenow</code> is the value clamped to 0…max, and is omitted when indeterminate.</li>
           <li>Reduced motion slows the indeterminate animation.</li>
         </ul>
       </Section>
