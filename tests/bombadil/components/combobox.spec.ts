@@ -18,3 +18,6 @@ const boxes = extract((s: State) => [...s.document.querySelectorAll("input[role=
 export const expanded_iff_listbox_rendered = always(() => boxes.current.every((b) => b.expanded === b.listExists));
 export const activedescendant_resolves = always(() => boxes.current.every((b) => b.adOk));
 export const inputs_labelled = always(() => boxes.current.every((b) => b.labelled));
+
+const active = extract((s: State) => [...s.document.querySelectorAll(".ds-combobox__option[data-active]")].map((e) => e.getAttribute("aria-disabled")));
+export const active_option_never_disabled = always(() => active.current.every((d) => d !== "true"));

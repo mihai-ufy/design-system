@@ -45,9 +45,14 @@ export function ComboboxBase(props: ComboboxBaseProps) {
   const text = () => (typing() || props.multiple ? query() : labelOf(props.selected[0] ?? ""));
   const close = () => { setOpen(false); setTyping(false); setQuery(""); };
   // Reopening starts on the selected option (or the first), not wherever the last session left off.
+  // Disabled options are never the active one (Select does the same): opening lands on the selected enabled
+  // option, else the first enabled one, and arrows skip over disabled ones instead of dead-ending on Enter.
+  const firstEnabled = (list: ComboboxOption[]) => list.findIndex((o) => !o.disabled);
   const show = () => {
     if (open()) return;
-    setActive(Math.max(0, shown().findIndex((o) => props.selected.includes(o.value))));
+    const list = shown();
+    const selected = list.findIndex((o) => props.selected.includes(o.value) && !o.disabled);
+    setActive(Math.max(0, selected >= 0 ? selected : firstEnabled(list)));
     setOpen(true);
   };
   const pick = (o: ComboboxOption | undefined) => {
@@ -60,8 +65,13 @@ export function ComboboxBase(props: ComboboxBaseProps) {
     if (v !== undefined) document.getElementById(`${id}-opt-${v}`)?.scrollIntoView({ block: "nearest" });
   });
   const move = (d: number) => {
-    const n = shown().length;
-    if (n) setActive((active() + d + n) % n);
+    const list = shown();
+    if (!list.some((o) => !o.disabled)) return;
+    let i = active();
+    for (let step = 0; step < list.length; step++) {
+      i = (i + d + list.length) % list.length;
+      if (!list[i].disabled) { setActive(i); return; }
+    }
   };
   const onKeyDown: JSX.EventHandler<HTMLInputElement, KeyboardEvent> = (e) => {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -99,13 +109,13 @@ export function ComboboxBase(props: ComboboxBaseProps) {
             aria-autocomplete="list"
             aria-expanded={open() ? "true" : "false"}
             aria-controls={`${id}-list`}
-            aria-activedescendant={open() && shown()[active()] ? `${id}-opt-${shown()[active()].value}` : undefined}
+            aria-activedescendant={open() && shown()[active()] && !shown()[active()].disabled ? `${id}-opt-${shown()[active()].value}` : undefined}
             aria-invalid={props.error ? "true" : undefined}
             aria-describedby={props.error || props.hint ? `${id}-desc` : undefined}
             placeholder={props.selected.length && props.multiple ? undefined : props.placeholder}
             disabled={props.disabled}
             value={text()}
-            onInput={(e) => { setQuery(e.currentTarget.value); setTyping(true); setOpen(true); setActive(0); }}
+            onInput={(e) => { setQuery(e.currentTarget.value); setTyping(true); setOpen(true); setActive(Math.max(0, firstEnabled(shown()))); }}
             onFocus={show}
             onClick={show}
             onBlur={close}
@@ -124,12 +134,12 @@ export function ComboboxBase(props: ComboboxBaseProps) {
                 class="ds-combobox__option"
                 aria-selected={props.selected.includes(o.value) ? "true" : "false"}
                 aria-disabled={o.disabled ? "true" : undefined}
-                data-active={shown()[active()] === o ? "" : undefined}
+                data-active={shown()[active()] === o && !o.disabled ? "" : undefined}
                 onMouseDown={(e) => e.preventDefault()}
-                onMouseMove={() => setActive(shown().indexOf(o))}
+                onMouseMove={() => { if (!o.disabled) setActive(shown().indexOf(o)); }}
                 onClick={() => pick(o)}
               >
-                {o.label}
+                <span class="ds-combobox__option-label">{o.label}</span>
                 <Show when={props.selected.includes(o.value)}><Icon name="check" fallback={check} size="sm" class="ds-combobox__check" /></Show>
               </li>
             )}</For>

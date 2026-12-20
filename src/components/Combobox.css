@@ -1,5 +1,5 @@
 @layer ds {
-.ds-combobox { width: 100%; }
+.ds-combobox { width: 100%; min-width: 0; }
 /* The listbox is anchored to the control (not the whole field) so it opens right under the input, above hint/error text. */
 .ds-combobox__anchor { position: relative; }
 .ds-combobox__control { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1); box-sizing: border-box; min-height: var(--ds-control-height-md); padding: 0 var(--ds-space-3); background: var(--ds-surface);
@@ -10,16 +10,21 @@
 .ds-combobox__control--disabled { opacity: .5; cursor: not-allowed; background: var(--ds-bg); }
 .ds-combobox__input { flex: 1; min-width: 80px; font: inherit; font-size: max(var(--ds-text-sm), var(--ds-text-control-min)); color: inherit; border: 0; background: transparent; outline: none; padding: 6px 0; }
 .ds-combobox__input::placeholder { color: var(--ds-text-muted); }
-.ds-combobox__chip { display: inline-flex; align-items: center; gap: var(--ds-space-1); padding: 0 var(--ds-space-2); margin: var(--ds-space-1) 0;
+/* A chip is capped at the control's width and its label breaks, so an unbreakable long label wraps the chip to a
+   new line instead of pushing the remove button (and the whole page, on a phone) sideways. */
+.ds-combobox__chip { display: inline-flex; align-items: center; gap: var(--ds-space-1); min-width: 0; max-width: 100%; overflow-wrap: anywhere; padding: 0 var(--ds-space-2); margin: var(--ds-space-1) 0;
   background: var(--ds-bg-alt); color: var(--ds-text); border-radius: var(--ds-radius-sm); font-size: var(--ds-text-xs); line-height: 22px; }
-.ds-combobox__chip-remove { display: inline-flex; align-items: center; justify-content: center; font: inherit; padding: 2px; border: 0; background: transparent; color: var(--ds-text-muted); cursor: pointer; border-radius: var(--ds-radius-xs); }
+.ds-combobox__chip-remove { display: inline-flex; flex: none; align-items: center; justify-content: center; font: inherit; padding: 2px; border: 0; background: transparent; color: var(--ds-text-muted); cursor: pointer; border-radius: var(--ds-radius-xs); }
 .ds-combobox__chip-remove:hover:not(:disabled) { color: var(--ds-text); }
-.ds-combobox__anchor > .ds-combobox__list { position: absolute; top: 100%; inset-inline: 0; z-index: 50; margin: var(--ds-space-1) 0 0; padding: var(--ds-space-1); list-style: none;
+.ds-combobox__anchor > .ds-combobox__list { box-sizing: border-box; position: absolute; top: 100%; inset-inline: 0; z-index: 50; margin: var(--ds-space-1) 0 0; padding: var(--ds-space-1); list-style: none;
   max-height: 240px; overflow-y: auto; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); box-shadow: var(--ds-shadow-md); }
-.ds-combobox__option { display: flex; justify-content: space-between; gap: var(--ds-space-2); padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-sm); cursor: pointer; }
+.ds-combobox__option { display: flex; justify-content: space-between; gap: var(--ds-space-2); min-width: 0; padding: var(--ds-space-2) var(--ds-space-3); border-radius: var(--ds-radius-sm); cursor: pointer; }
+/* The label is a span, not bare text in the <li>: a real flex item with min-width: 0 can shrink, and overflow-wrap
+   set on it is not overridden by prose rules that target <li> (the docs site's `.docs-page li`). */
+.ds-combobox__option-label { min-width: 0; overflow-wrap: anywhere; }
 .ds-combobox__option[data-active] { background: var(--ds-primary-soft); color: var(--ds-primary); }
 .ds-combobox__option[aria-selected="true"] { font-weight: var(--ds-weight-semibold); }
 .ds-combobox__option[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
-.ds-combobox__check { align-self: center; color: var(--ds-primary); }
+.ds-combobox__check { flex: none; align-self: center; color: var(--ds-primary); }
 .ds-combobox__empty { padding: var(--ds-space-2) var(--ds-space-3); color: var(--ds-text-muted); }
 }

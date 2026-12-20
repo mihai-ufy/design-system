@@ -2,6 +2,7 @@ import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Combobox } from "../../../components/Combobox";
+import { MultiSelect } from "../../../components/MultiSelect";
 import "./Combobox.css";
 
 const fruits = ["Apple", "Banana", "Cherry", "Grape", "Mango", "Orange", "Peach"].map((f) => ({ value: f.toLowerCase(), label: f }));
@@ -54,6 +55,14 @@ ${optionsSnippet}
 <Combobox label="Locked" options={fruits} disabled defaultValue="mango" />`}>
           <Combobox label="Required" options={fruits} error="Pick a fruit." />
           <Combobox label="Locked" options={fruits} disabled defaultValue="mango" />
+        </Example>
+      </Section>
+
+      <Section title="Long labels" description="An unbreakable label breaks inside the listbox, and a chip is capped at the control's width, so neither overflows a narrow screen.">
+        <Example minHeight={380} class="comboboxp__demo" code={`<Combobox label="Term" options={[{ value: "long", label: "Supercalifragilisticexpialidociouspneumonoultramicroscopicsilicavolcanoconiosis" }]} />
+<MultiSelect label="Terms" options={[{ value: "long", label: "Supercalifragilisticexpialidociouspneumonoultramicroscopicsilicavolcanoconiosis" }]} defaultValue={["long"]} />`}>
+          <Combobox label="Term" options={[{ value: "long", label: "Supercalifragilisticexpialidociouspneumonoultramicroscopicsilicavolcanoconiosis" }]} />
+          <MultiSelect label="Terms" options={[{ value: "long", label: "Supercalifragilisticexpialidociouspneumonoultramicroscopicsilicavolcanoconiosis" }]} defaultValue={["long"]} />
         </Example>
       </Section>
 
