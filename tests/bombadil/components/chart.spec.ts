@@ -12,8 +12,15 @@ const charts = extract((s: State) => [...s.document.querySelectorAll(".ds-chart"
   cols: c.querySelectorAll("thead th").length - 1,
   cells: c.querySelectorAll("tbody td").length,
   nan: [...c.querySelectorAll("svg path, svg rect, svg circle, svg line")].some((e) => /NaN|Infinity/.test(e.outerHTML)),
+  // A tooltip centred on an edge point must still stay inside the chart root.
+  tooltipInside: (() => {
+    const tip = c.querySelector(".ds-chart__tooltip"); if (!tip) return true;
+    const t = tip.getBoundingClientRect(), r = c.getBoundingClientRect();
+    return t.left >= r.left - 1 && t.right <= r.right + 1;
+  })(),
 })));
 export const chart_accessible = always(() => charts.current.every((c) => c.plot === "img" && c.label));
 export const chart_single_tooltip = always(() => charts.current.every((c) => c.tooltips <= 1));
 export const chart_table_complete = always(() => charts.current.every((c) => c.cells === c.rows * c.cols));
 export const chart_no_nan_geometry = always(() => charts.current.every((c) => !c.nan));
+export const chart_tooltip_inside = always(() => charts.current.every((c) => c.tooltipInside));

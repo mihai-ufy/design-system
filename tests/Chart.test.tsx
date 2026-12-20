@@ -32,6 +32,9 @@ describe("Chart", () => {
     expect(attrs(container, ".ds-chart__bar", "fill")).toEqual(fills);
     expect(all(container, ".ds-chart__grid").length).toBe(5);
     expect(all(container, ".ds-chart__hit").length).toBe(3);
+    // Edge x labels anchor inward (line/area points sit on the plot edge); bar centres are already inset.
+    const xTicks = all(container, ".ds-chart__tick").filter((t) => t.getAttribute("y") === "252");
+    expect(xTicks.map((t) => t.getAttribute("text-anchor"))).toEqual(type === "bar" ? ["middle", "middle", "middle"] : ["start", "middle", "end"]);
     expect(texts(container, ".ds-chart__legend-item")).toEqual(["Alpha", "Beta"]);
     expect(q(container, "caption").textContent).toBe("Visits");
     expect(texts(container, "thead th")).toEqual(["label", "Alpha", "Beta"]);
@@ -75,13 +78,13 @@ describe("Chart", () => {
   });
 
   it.each([
-    { dir: "ltr", fwd: "ArrowRight", back: "ArrowLeft", tickX: "34", left: 52.33 },
-    { dir: "rtl", fwd: "ArrowLeft", back: "ArrowRight", tickX: "566", left: 47.67 },
-  ] as const)("$dir: y ticks at the start; tooltip on hover until the pointer leaves; arrows (mirrored), Home, End, Escape, focus out", async ({ dir, fwd, back, tickX, left }) => {
+    { dir: "ltr", fwd: "ArrowRight", back: "ArrowLeft", tickX: "34", left: 314, firstLeft: 112, lastLeft: 488 },
+    { dir: "rtl", fwd: "ArrowLeft", back: "ArrowRight", tickX: "566", left: 286, firstLeft: 488, lastLeft: 112 },
+  ] as const)("$dir: y ticks at the start; tooltip on hover until the pointer leaves; arrows (mirrored), Home, End, Escape, focus out", async ({ dir, fwd, back, tickX, left, firstLeft, lastLeft }) => {
     const { container, user, settle } = mount(() => (
       <DirectionProvider direction={dir}><Chart data={data} series={series} aria-label="x" formatValue={(v) => `$${v}`} /></DirectionProvider>
     ));
-    const yTicks = all(container, ".ds-chart__tick").filter((t) => t.getAttribute("text-anchor") !== "middle");
+    const yTicks = all(container, ".ds-chart__tick").filter((t) => t.getAttribute("y") !== "252"); // x labels sit at H - 8
     expect(yTicks.map((t) => t.textContent)).toEqual(["$0", "$12.5", "$25", "$37.5", "$50"]);
     // text-anchor is logical, so "end" flips with the direction.
     yTicks.forEach((t) => expect([t.getAttribute("text-anchor"), t.getAttribute("x")]).toEqual(["end", tickX]));
@@ -104,8 +107,10 @@ describe("Chart", () => {
     plot.focus();
     const press = async (key: string, expected: string | null) => { await user.keyboard(`{${key}}`); await settle(); expect(title()).toBe(expected); };
     await press(fwd, "Jan");
+    expect(parseFloat(q(container, ".ds-chart__tooltip").style.left)).toBe(firstLeft);
     await press(fwd, "Feb");
     await press("End", "Mar");
+    expect(parseFloat(q(container, ".ds-chart__tooltip").style.left)).toBe(lastLeft);
     await press(fwd, "Mar");
     await press(back, "Feb");
     await press("Home", "Jan");
