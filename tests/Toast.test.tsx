@@ -79,10 +79,11 @@ describe("Toast", () => {
     toast.dismiss(ids[5]); toast.dismiss(ids[0]); toast.dismiss(ids[1]); await gone();
     expect(titles()).toEqual(["t2", "t3", "t4", "t6", "t7"]);
   });
-  it.each([[100, 0], [Infinity, 1]])("duration %s leaves %i toasts after 300ms", async (duration, left) => {
+  // [duration, mounted right away, left after 300ms]: a zero or negative delay dismisses before the first settle.
+  it.each([[100, 1, 0], [0, 0, 0], [-100, 0, 0], [NaN, 1, 1], [Infinity, 1, 1]])("duration %s mounts %i and leaves %i after 300ms", async (duration, mounted, left) => {
     mount(() => <Toaster />);
     toast.show({ title: "x", duration }); await settle();
-    expect(toasts().length).toBe(1);
+    expect(toasts().length).toBe(mounted);
     await wait(300); await gone();
     expect(toasts().length).toBe(left);
   });
@@ -146,6 +147,13 @@ describe("Toast", () => {
       expect(t.style.getPropertyValue("--ds-toast-swipe-move-x")).toBe("");
       await gone();
       expect(toasts().length).toBe(1);
+      // A cancelled gesture (a vertical scroll taken over from the toast) drops the half-started swipe.
+      ptr(t, "pointerdown", at(0)); ptr(t, "pointermove", at(10));
+      expect(t.dataset.swipe).toBe("start");
+      ptr(t, "pointercancel", at(10));
+      expect(t.dataset.swipe).toBeUndefined();
+      ptr(t, "pointermove", at(80));
+      expect(t.dataset.swipe).toBeUndefined();
       ptr(t, "pointerdown", at(0));
       ptr(t, "pointermove", at(10));
       expect(t.dataset.swipe).toBe("start");

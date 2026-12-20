@@ -60,6 +60,17 @@ toast.dismiss(id);`} />
         </Example>
       </Section>
 
+      <Section title="Long text" description="Unbreakable words break inside the toast, and a long action label wraps inside its button.">
+        <Example code={`<Button variant="secondary" onClick={() => toast.show({
+  title: "https://example.com/reports/quarterly-earnings-summary.pdf",
+  description: "Download started for a file named " + "download-2026-12-20".repeat(3) + ".zip",
+  action: "Open the download folder",
+  duration: Infinity,
+})}>Show long toast</Button>`}>
+          <Button variant="secondary" onClick={() => toast.show({ title: "https://example.com/reports/quarterly-earnings-summary.pdf", description: `Download started for a file named ${"download-2026-12-20".repeat(3)}.zip`, action: "Open the download folder", duration: Infinity })}>Show long toast</Button>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Keep messages short and confirm the result of an action the user just took."]}

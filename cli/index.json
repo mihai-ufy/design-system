@@ -11723,6 +11723,7 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-sm",
         "--ds-danger",
         "--ds-duration-base",
         "--ds-duration-fast",
@@ -12934,6 +12935,7 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-sm",
         "--ds-danger",
         "--ds-duration-base",
         "--ds-duration-fast",

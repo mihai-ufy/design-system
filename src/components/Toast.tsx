@@ -17,7 +17,7 @@ export interface ToastProps {
   action?: string;
   /** Called when the action button is pressed; the toast then dismisses. */
   onAction?: () => void;
-  /** Auto-dismiss delay in ms (default 5000); `Infinity` keeps the toast until it is dismissed. */
+  /** Auto-dismiss delay in ms (default 5000); `Infinity` keeps the toast until it is dismissed. A negative delay dismisses at once and `NaN` reads as the default. */
   duration?: number;
 }
 
@@ -72,7 +72,10 @@ export function Toaster(props: { class?: string }) {
 
   const Item = (e: Entry) => {
     const p = e.p, id = `ds-toast-${createUniqueId()}`, close = () => dismiss(e.id);
-    let el!: HTMLLIElement, left = p.duration || 5000;
+    let el!: HTMLLIElement;
+    // 0 and a negative delay dismiss at once; NaN reads as the default, so no delay ever reaches the timer raw.
+    const left0 = Number.isNaN(p.duration) ? 5000 : Math.max(0, p.duration ?? 5000);
+    let left = left0;
     let from: { x: number; y: number } | null = null, dx: number | null = null;
     e.views++;
     onCleanup(() => { if (!--e.views && !e.open()) remove(e.id); });
@@ -97,6 +100,11 @@ export function Toaster(props: { class?: string }) {
         el.dataset.swipe = "start";
         (ev.target as Element).setPointerCapture?.(ev.pointerId);
       } else if (Math.abs(rawX) > buffer || Math.abs(ev.clientY - from.y) > buffer) from = null;
+    };
+    const onPointerCancel = () => {
+      from = dx = null;
+      el.style.removeProperty("--ds-toast-swipe-move-x");
+      delete el.dataset.swipe;
     };
     const onPointerUp = (ev: PointerEvent) => {
       const t = ev.target as Element, x = dx;
@@ -131,6 +139,7 @@ export function Toaster(props: { class?: string }) {
         onPointerDown={(ev) => { if (ev.button === 0) from = { x: ev.clientX, y: ev.clientY }; }}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
+        onPointerCancel={onPointerCancel}
       >
         <div class="ds-toast__body">
           {p.title && <div id={`${id}-title`} class="ds-toast__title">{p.title}</div>}
