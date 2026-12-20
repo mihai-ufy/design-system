@@ -23,5 +23,10 @@ export const prompt_has_names = always(() => forms.current.every((f) => !!f.form
 export const prompt_textarea_height_capped = always(() => forms.current.every((f) => !f.height || parseFloat(f.height) <= 200));
 export const prompt_textarea_fits_its_text = always(eventually(() => forms.current.every((f) => f.fits)).within(1, "seconds"));
 export const prompt_files_within_max = always(() => forms.current.every((f) => f.files <= f.max));
-const removes = extract((s: State) => [...s.document.querySelectorAll(".ds-pi__file-remove")].map((b) => b.getAttribute("aria-label")));
-export const prompt_remove_buttons_labelled = always(() => removes.current.every((l) => !!l && l.startsWith("Remove ")));
+const removes = extract((s: State) => [...s.document.querySelectorAll(".ds-pi__file-remove")].map((b) => ({ label: b.getAttribute("aria-label"), w: b.getBoundingClientRect().width, h: b.getBoundingClientRect().height })));
+export const prompt_remove_buttons_labelled = always(() => removes.current.every((r) => !!r.label && r.label.startsWith("Remove ")));
+// A 14px icon in 2px of padding was an 18px target; Remove keeps a 24px hit strip.
+export const prompt_remove_hit_area = always(() => removes.current.every((r) => r.w >= 24 && r.h >= 24));
+const chips = extract((s: State) => [...s.document.querySelectorAll(".ds-pi__file")].map((c) => c.getBoundingClientRect().height));
+// The name ellipsizes instead of wrapping the chip onto a second line at phone width.
+export const prompt_chips_one_line = always(() => chips.current.every((h) => h <= 33));
