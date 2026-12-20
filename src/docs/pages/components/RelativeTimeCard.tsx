@@ -3,8 +3,8 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { RelativeTimeCard } from "../../../components/RelativeTimeCard";
 
 const props: PropRow[] = [
-  ["date", "Date | string | number", "-", "Required. The moment to show: a Date, an ISO string or a timestamp in ms. Also the <time>'s datetime, in ISO form (UTC)."],
-  ["locale", "string", "browser", "BCP 47 locale for the relative text and the tooltip's date."],
+  ["date", "Date | string | number", "-", "Required. The moment to show: a Date, an ISO string or a timestamp in ms. Also the <time>'s datetime, in ISO form (UTC). An unparseable date renders nothing."],
+  ["locale", "string", "browser", "BCP 47 locale for the relative text and the tooltip's date; an unusable one falls back to the runtime default."],
   ["now", "Date | number", "Date.now()", "Reference time for the relative text. The default is read whenever the text is computed (at render and when date or locale change), so the text doesn't tick; pass a now you update to keep it current."],
   ["class", "string", "-", "Extra class names on the <time>."],
   ["...rest", "time attributes", "-", "Forwarded to the <time>: id, title, aria-*, dir (default auto) and so on. tabindex (0) and datetime can't be overridden, and children are ignored."],
