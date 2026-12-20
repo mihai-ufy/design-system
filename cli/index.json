@@ -650,7 +650,7 @@
         "--ds-border",
         "--ds-radius-full",
         "--ds-radius-panel",
-        "--ds-space-2",
+        "--ds-space-1",
         "--ds-surface",
         "--ds-text-secondary",
         "--ds-weight-medium"
@@ -691,7 +691,7 @@
         "--ds-border",
         "--ds-radius-full",
         "--ds-radius-panel",
-        "--ds-space-2",
+        "--ds-space-1",
         "--ds-surface",
         "--ds-text-secondary",
         "--ds-weight-medium"

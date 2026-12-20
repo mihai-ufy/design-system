@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Avatar, AvatarGroup } from "../src/components/Avatar";
 
 describe("Avatar", () => {
@@ -10,20 +10,16 @@ describe("Avatar", () => {
     expect(el.getAttribute("role")).toBe("img");
     expect(el.getAttribute("aria-label")).toBe("Ada Lovelace");
   });
-  it("derives two-letter initials from first and last name", async () => {
-    const { container } = mount(() => <Avatar name="  ada  byron  lovelace " />);
+  it.each([
+    ["  ada  byron  lovelace ", "AL"],
+    ["plato", "P"],
+    ["", ""],
+    ["🚀 Star", "🚀S"], // first code point, not a lone surrogate half of the emoji
+    ["🚀", "🚀"],
+  ])("derives initials from %j", async (name, expected) => {
+    const { container } = mount(() => <Avatar name={name} />);
     await settle();
-    expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("AL");
-  });
-  it("single name gives one initial", async () => {
-    const { container } = mount(() => <Avatar name="plato" />);
-    await settle();
-    expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("P");
-  });
-  it("empty name gives empty fallback without crashing", async () => {
-    const { container } = mount(() => <Avatar name="" />);
-    await settle();
-    expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("");
+    expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe(expected);
   });
   it("fallback prop overrides initials", async () => {
     const { container } = mount(() => <Avatar name="Ada Lovelace" fallback="??" />);
@@ -31,6 +27,11 @@ describe("Avatar", () => {
     expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("??");
   });
   it("defaults to md circle; size and square shape apply", () => {
+    useStyles("src/components/Avatar.css");
+    const fallback = getComputedStyle(mount(() => <Avatar name="Ada Lovelace" />).container.querySelector(".ds-avatar__fallback")!);
+    expect(fallback.overflowWrap).toBe("anywhere"); // a long custom fallback breaks inside its box
+    expect(fallback.minWidth).toBe("0px");
+    expect(fallback.overflow).toBe("hidden");
     const a = mount(() => <Avatar name="A" />);
     const c = a.container.querySelector(".ds-avatar")!.className;
     expect(c).toContain("ds-avatar--md");
@@ -48,10 +49,17 @@ describe("Avatar", () => {
     expect(container.querySelector(".ds-avatar__fallback")).not.toBeNull();
   });
   it("AvatarGroup renders a group with children", () => {
+    useStyles("src/components/Avatar.css");
     const { container } = mount(() => <AvatarGroup><Avatar name="A B" /><Avatar name="C D" /></AvatarGroup>);
     const g = container.querySelector(".ds-avatar-group")!;
     expect(g.getAttribute("role")).toBe("group");
-    expect(g.querySelectorAll(".ds-avatar").length).toBe(2);
+    const avatars = [...g.querySelectorAll(".ds-avatar")];
+    expect(avatars.length).toBe(2);
+    // 4px overlap (not 8): two initials stay visible at every size, and a covered avatar centres
+    // its initials in the part the next avatar does not cover; the last avatar stays centred.
+    expect(getComputedStyle(avatars[1]).marginInlineStart).toBe("-4px");
+    expect(getComputedStyle(avatars[0].querySelector(".ds-avatar__fallback")!).paddingInlineEnd).toBe("4px");
+    expect(getComputedStyle(avatars[1].querySelector(".ds-avatar__fallback")!).paddingInlineEnd).toBe("0px");
   });
   it("exact class names without extras", () => {
     expect(mount(() => <Avatar name="A" />).container.querySelector(".ds-avatar")!.className).toBe("ds-avatar ds-avatar--md");
