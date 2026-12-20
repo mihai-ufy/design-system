@@ -52,6 +52,7 @@ describe("MultiSelect", () => {
     await user.click(btn); await settle();
     expect(fn).toHaveBeenCalledWith(["b"]);
     expect(chips(container)).toEqual(["Beta"]);
+    expect(document.activeElement).toBe(input(container));
   });
   it("Backspace on empty input removes the last chip; not when query present", async () => {
     const fn = vi.fn();
@@ -68,7 +69,7 @@ describe("MultiSelect", () => {
     const { container, user } = mount(() => <MultiSelect label="L" options={opts} onChange={fn} />);
     await user.click(input(container));
     await user.keyboard("{Backspace}");
-    expect(fn).toHaveBeenCalledWith([]);
+    expect(fn).not.toHaveBeenCalled();
   });
   it("keyboard selection with Enter", async () => {
     const fn = vi.fn();
@@ -105,5 +106,13 @@ describe("MultiSelect", () => {
     const { container } = mount(() => <MultiSelect label="L" options={opts} defaultValue={["a", "d"]} name="x" />);
     const hs = Array.from(container.querySelectorAll<HTMLInputElement>("input[type=hidden]"));
     expect(hs.map((h) => [h.name, h.value])).toEqual([["x", "a"], ["x", "d"]]);
+  });
+  it("a value with no option still names its chip, and duplicates collapse to one", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <MultiSelect label="L" options={opts} defaultValue={["ghost", "a", "a"]} name="x" onChange={fn} />);
+    expect(chips(container)).toEqual(["ghost", "Alpha"]);
+    expect(Array.from(container.querySelectorAll<HTMLInputElement>("input[type=hidden]")).map((h) => h.value)).toEqual(["ghost", "a"]);
+    await user.click(container.querySelector("[aria-label='Remove ghost']")!); await settle();
+    expect(fn).toHaveBeenCalledWith(["a"]);
   });
 });

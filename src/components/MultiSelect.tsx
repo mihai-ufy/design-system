@@ -9,6 +9,9 @@ export interface MultiSelectProps extends Omit<ComboboxBaseProps, "selected" | "
   onChange?: (value: string[]) => void;
 }
 
+/** Duplicates would render doubled chips and one remove would clear them all: keep first occurrence only. */
+const unique = (vs: string[]) => [...new Set(vs)];
+
 /** Searchable multi select: chosen options appear as removable chips; Backspace removes the last one. */
 export function MultiSelect(props: MultiSelectProps) {
   const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? [], (v) => props.onChange?.(v));
@@ -16,9 +19,9 @@ export function MultiSelect(props: MultiSelectProps) {
     <ComboboxBase
       {...props}
       multiple
-      selected={value()}
-      onSelect={(v) => setValue(value().includes(v) ? value().filter((x) => x !== v) : [...value(), v])}
-      onRemoveLast={() => setValue(value().slice(0, -1))}
+      selected={unique(value())}
+      onSelect={(v) => { const cur = unique(value()); setValue(cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]); }}
+      onRemoveLast={() => { const cur = unique(value()); if (cur.length) setValue(cur.slice(0, -1)); }}
     />
   );
 }
