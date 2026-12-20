@@ -2260,7 +2260,7 @@
         {
           "name": "href",
           "type": "string",
-          "description": "Link target of the trigger. Without it the trigger takes no keyboard focus, so only hover opens the card."
+          "description": "Link target of the trigger. Without it the trigger is a button instead of a link; it still takes keyboard focus, so hover and focus both open the card."
         },
         {
           "name": "placement",

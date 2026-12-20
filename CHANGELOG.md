@@ -12,6 +12,9 @@ All notable changes to this package are documented here. The format follows [Kee
 ### Fixed
 
 - `Tooltip` stayed open when it became `disabled`, and `defaultOpen` showed a disabled one. The hover overlay only refused to *open* a disabled tooltip, so flipping `disabled` on an open one (or mounting with `defaultOpen` and `disabled`) left it on screen. Disabling now closes it at once (and reports the close for a controlled `open`).
+- `ContextCard` let a long unbreakable word spill out of its 320px card: measured in Chrome, a URL made the content 527px wide against a 320px box (207px over, on a 390px viewport too). The card breaks words inside its max-width now (`overflow-wrap: break-word`), like `Tooltip`'s bubble.
+- `ContextCard` without an `href` rendered a dead `<a>`: link-styled, but with no `href` it took no keyboard focus, so Tab skipped it and the card could only ever open on hover. The trigger is a `<button>` instead (styled as the link it replaces), so focus opens the card the same way it does for a link.
+- `Modal` let a long unbreakable word spill out of its panel: measured in Chrome, a URL-sized title made the panel content 1379px wide against a 362px box (1017px over, on a 390px viewport too), clipped by the panel so the rest of the title was unreachable. The panel breaks words inside its max-width now (`overflow-wrap: break-word`), like `Tooltip`'s bubble and `ContextCard`'s card.
 - `Tooltip` let a long unbreakable word spill out of its 260px bubble: measured in Chrome, a URL-sized word made the content 470px wide against a 276px box, reaching 411px on a 390px viewport. The bubble breaks words inside its max-width now (`overflow-wrap: break-word`), like `Table`'s wrapped cells.
 
 ## [0.5.2] - 2026-12-12

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal, flush } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Modal } from "../src/components/Modal";
 import { Drawer } from "../src/components/Drawer";
 import { AlertDialog } from "../src/components/AlertDialog";
@@ -24,6 +24,7 @@ describe("Modal", () => {
     expect([...container.querySelectorAll(".ds-modal__trigger")].map((t) => t.textContent)).toEqual(["Open"]);
   });
   it("labels dialog by title and description", async () => {
+    useStyles("src/components/Modal.css");
     mount(() => <Modal defaultOpen title="My title" description="My desc" />);
     await settle();
     const d = dlg()!;
@@ -35,6 +36,9 @@ describe("Modal", () => {
     expect(document.querySelector(".ds-modal__overlay")).not.toBeNull();
     expect(document.querySelector(".ds-modal__positioner")).not.toBeNull();
     expect(document.querySelector(".ds-modal__header")).not.toBeNull();
+    expect(getComputedStyle(d).overflowWrap).toBe("break-word"); // a long unbreakable word breaks inside the panel instead of spilling past it
+    expect(getComputedStyle(t).overflowWrap).toBe("break-word");
+    expect(getComputedStyle(desc).overflowWrap).toBe("break-word");
   });
   it("omits optional parts when absent", async () => {
     mount(() => <Modal defaultOpen title="x" />);
