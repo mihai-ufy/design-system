@@ -10,7 +10,7 @@
 .ds-input-group[data-disabled] { opacity: 0.5; cursor: not-allowed; }
 .ds-input-group[data-disabled] .ds-input-group__addon { pointer-events: none; }
 
-.ds-input-group__control { flex: 1 1 0; min-width: 0; border: 0; outline: 0; background: transparent; color: inherit;
+.ds-input-group__control { flex: 1 1 0; /* A floor, so a long addon shrinks instead of crushing the control to nothing. */ min-width: min(64px, 100%); border: 0; outline: 0; background: transparent; color: inherit;
   font: inherit; font-size: max(var(--ds-text-md), var(--ds-text-control-min)); padding: 6px var(--ds-space-3); box-shadow: none; }
 .ds-input-group__control::placeholder { color: var(--ds-text-muted); }
 .ds-input-group__control:disabled { cursor: not-allowed; }
@@ -20,11 +20,13 @@
 .ds-input-group:has(textarea) > .ds-input-group__addon--start { padding-block-end: 0; }
 .ds-input-group:has(textarea) > .ds-input-group__addon--end { padding-block-start: 0; justify-content: flex-end; }
 
-.ds-input-group__addon { display: flex; align-items: center; gap: var(--ds-space-2); flex: none;
+/* Addons shrink below their longest word instead of pushing the control (or the group) past the container. */
+.ds-input-group__addon { display: flex; align-items: center; gap: var(--ds-space-2); flex: 0 1 auto; min-width: 0;
   padding-inline: var(--ds-space-3); color: var(--ds-text-muted); font-size: var(--ds-text-sm); cursor: text; }
 .ds-input-group__addon--start { order: -1; padding-inline-end: 0; }
 .ds-input-group__addon--end { order: 9999; padding-inline-start: 0; }
 .ds-input-group__addon svg { width: var(--ds-icon-size-md); height: var(--ds-icon-size-md); }
-.ds-input-group__text { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-text-muted); font-size: var(--ds-text-sm); white-space: nowrap; unicode-bidi: plaintext; }
-.ds-input-group__button { margin-inline: calc(var(--ds-space-1) * -1); }
+.ds-input-group__text { display: inline-flex; align-items: center; gap: var(--ds-space-2); min-width: 0; color: var(--ds-text-muted); font-size: var(--ds-text-sm); white-space: normal; unicode-bidi: plaintext; overflow-wrap: anywhere; }
+.ds-input-group__button { margin-inline: calc(var(--ds-space-1) * -1); /* A long button label wraps inside the button instead of pushing the control out. */ min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.ds-input-group__button .ds-btn__label { min-width: 0; overflow-wrap: anywhere; }
 }
