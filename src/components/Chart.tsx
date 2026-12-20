@@ -91,6 +91,13 @@ export function Chart(props: ChartProps) {
   const x0 = (i: number) => M.l + (bar() ? band() * (i + 0.5) : n() > 1 ? (iw() * i) / (n() - 1) : iw() / 2);
   const x = (i: number) => mx(x0(i));
   const y = (v: number) => M.t + ih() - (v / max()) * ih();
+  /** X tick anchor by physical position, so the first/last label stays inside the plot (mirrored in RTL via x()). */
+  const tickAnchor = (i: number) => (x(i) <= M.l ? "start" : x(i) >= W() - M.r ? "end" : "middle");
+  /** Tooltip left (px), clamped so a tooltip up to its 14rem CSS cap never spills past the chart root. */
+  const tooltipLeft = () => {
+    const half = Math.min(112, Math.max(0, (W() - 12) / 2));
+    return Math.min(W() - half, Math.max(half, x(active()!)));
+  };
   const ticks = () => [0, 1, 2, 3, 4].map((t) => (max() * t) / 4);
   const path = (s: number) => props.data.map((r, i) => `${i ? "L" : "M"}${x(i)},${y(val(r, s))}`).join(" ");
   const areaPath = (s: number) => `${path(s)} L${x(n() - 1)},${y(0)} L${x(0)},${y(0)} Z`;
@@ -124,7 +131,7 @@ export function Chart(props: ChartProps) {
           </Show>
           <line class="ds-chart__axis" x1={mx(M.l)} x2={mx(W() - M.r)} y1={y(0)} y2={y(0)} />
           <For each={ticks()}>{(t) => <text class="ds-chart__tick" x={mx(M.l - 6)} y={y(t) + 4} text-anchor="end">{fmt(t)}</text>}</For>
-          <For each={props.data}>{(r, i) => <text class="ds-chart__tick" x={x(i())} y={H() - 8} text-anchor="middle">{String(r[xKey()])}</text>}</For>
+          <For each={props.data}>{(r, i) => <text class="ds-chart__tick" x={x(i())} y={H() - 8} text-anchor={tickAnchor(i())}>{String(r[xKey()])}</text>}</For>
           <Show when={bar()}>
             <For each={props.series}>{(_s, si) => (
               <For each={props.data}>{(r, i) => (
@@ -160,7 +167,7 @@ export function Chart(props: ChartProps) {
         </svg>
       </div>
       <Show when={props.tooltip !== false && active() !== null}>
-        <div class="ds-chart__tooltip" role="status" style={{ left: `${(x(active()!) / W()) * 100}%` }}>
+        <div class="ds-chart__tooltip" role="status" style={{ left: `${tooltipLeft()}px` }}>
           <div class="ds-chart__tooltip-title">{String(props.data[active()!][xKey()])}</div>
           <For each={props.series}>{(_s, si) => (
             <div class="ds-chart__tooltip-row">
