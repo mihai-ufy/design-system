@@ -22,6 +22,9 @@
   /* Darker than --ds-primary, theme-stable (unlike --ds-primary-hover, which lightens in dark): white text on it
      holds 4.5:1 in both themes, where white on --ds-primary gives 4.47:1. For fills that carry text. */
   --ds-primary-strong: var(--ds-indigo-600);
+  /* Text on a page background, not a fill: --ds-primary itself is 4.28:1 on the light background (and 4.43:1 on the
+     dark one), under AA in both themes. Darker than --ds-primary in light, lighter in dark (below). */
+  --ds-primary-text: var(--ds-primary-strong);
   --ds-primary-soft: var(--ds-indigo-100);
   --ds-secondary: #20970b;
   --ds-danger: var(--ds-red-500);
@@ -58,7 +61,7 @@
 [data-theme="dark"] {
   --ds-bg: #0a0a0b; --ds-bg-alt: #1a1a1d; --ds-surface: #131315; --ds-border: #26262b;
   --ds-text: #f4f4f5; --ds-text-secondary: #a1a1aa; --ds-text-muted: #a1a1aa; --ds-neutral: #71717a;
-  --ds-primary: #6366f1; --ds-primary-hover: #7c7ff5; --ds-primary-soft: rgb(99 102 241 / 0.16);
+  --ds-primary: #6366f1; --ds-primary-hover: #7c7ff5; --ds-primary-text: var(--ds-indigo-300); --ds-primary-soft: rgb(99 102 241 / 0.16);
   --ds-secondary: #34c11c;
   --ds-danger-soft: rgb(239 68 68 / 0.16); --ds-success-soft: rgb(16 185 129 / 0.16); --ds-warning-soft: rgb(245 158 11 / 0.16);
   --ds-success-text: #34d399; --ds-warning-text: #fbbf24; --ds-danger-text: #f87171;
