@@ -1,4 +1,4 @@
-import { always, extract } from "@antithesishq/bombadil";
+import { always, eventually, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
 import { explore } from "../shared.ts";
 export * from "../page.ts";
@@ -16,3 +16,17 @@ export const at_most_one_current_page = always(() => bc.current.every((n) => n.c
 export const list_children_are_items = always(() => bc.current.every((n) => n.badChildren === 0));
 export const links_have_href = always(() => bc.current.every((n) => n.linksWithoutHref === 0));
 export const separators_hidden = always(() => bc.current.every((n) => n.seps));
+
+const boxes = extract((s: State) => [...s.document.querySelectorAll("nav.ds-breadcrumb")].map((n) => {
+  const rect = n.getBoundingClientRect();
+  const parentRect = n.parentElement?.getBoundingClientRect();
+  return {
+    fitsParent: !parentRect || (rect.left >= parentRect.left - 1 && rect.right <= parentRect.right + 1),
+    noInnerScroll: n.scrollWidth <= n.clientWidth + 1,
+    linksTallEnough: [...n.querySelectorAll(".ds-breadcrumb__link")].every((l) => l.getBoundingClientRect().height >= 24),
+  };
+}));
+// The long-crumb demo (a 200px container) must break inside it, and every link keeps a 24px hit area.
+// Eventually: a nav can be mid-resize when the viewport width switches.
+export const breadcrumb_fits_its_parent = always(eventually(() => boxes.current.every((x) => x.fitsParent && x.noInnerScroll)).within(1, "seconds"));
+export const breadcrumb_links_keep_24px = always(eventually(() => boxes.current.every((x) => x.linksTallEnough)).within(1, "seconds"));
