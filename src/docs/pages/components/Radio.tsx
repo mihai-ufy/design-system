@@ -70,6 +70,22 @@ const plans = [
         </Example>
       </Section>
 
+      <Section title="Long labels" description="A long unbreakable label or description breaks inside a narrow container instead of pushing the circle past it.">
+        <Example code={`<div style={{ "max-width": "200px" }}>
+  <Radio label="Plan" defaultValue="x" options={[
+    { value: "x", label: "SupercalifragilisticexpialidociousInternationalization", description: "Pneumonoultramicroscopicsilicovolcanoconiosis" },
+    { value: "y", label: "Short" },
+  ]} />
+</div>`}>
+          <div style={{ "max-width": "200px" }}>
+            <Radio label="Plan" defaultValue="x" options={[
+              { value: "x", label: "SupercalifragilisticexpialidociousInternationalization", description: "Pneumonoultramicroscopicsilicovolcanoconiosis" },
+              { value: "y", label: "Short" },
+            ]} />
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Error and disabled" description={<><code>error</code> marks the group invalid; <code>disabled</code> applies to every option.</>}>
         <Example class="rad__row" code={`<Radio label="Required choice" error="Choose one option." options={plans} />
 <Radio label="Locked" disabled defaultValue="free" options={plans} />`}>
