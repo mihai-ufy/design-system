@@ -24,12 +24,24 @@ describe("formatRelative", () => {
     [3 * 3600, "in 3 hours"],
     [90, "in 2 minutes"],
     [0, "now"],
+    // Rounding up to the next unit's count promotes instead of saying "60 minutes ago".
+    [-3599, "1 hour ago"], [-86399, "yesterday"], [-604799, "last week"], [-2591999, "4 weeks ago"], [-31535999, "12 months ago"],
+    [3599, "in 1 hour"], [86399, "tomorrow"], [604799, "next week"], [2591999, "in 4 weeks"], [31535999, "in 12 months"],
+    [-89 * 60, "1 hour ago"],
   ])("%i s -> %s", (s, out, now = NOW, locale = "en") => {
     expect(formatRelative(new Date(+NOW + s * 1000), now, locale)).toBe(out);
   });
 });
 
 describe("RelativeTimeCard", () => {
+  it("an unparseable date renders nothing instead of throwing, and a bad locale falls back", () => {
+    expect(formatRelative(new Date("not a date"), NOW, "en")).toBe("");
+    expect(formatRelative(ago(3600), Number.NaN, "en")).toBe("");
+    expect(formatRelative(ago(3600), NOW, "not a locale")).toBe("1 hour ago");
+    expect(mount(() => <RelativeTimeCard date="not a date" now={NOW} locale="en" />).container.querySelector("time")).toBeNull();
+    expect(mount(() => <RelativeTimeCard date={ago(3600)} now={NOW} locale="not a locale" />).container.querySelector("time")!.textContent).toBe("1 hour ago");
+  });
+
   it.each<[string, Date | string | number, Date, string]>([
     ["a Date", ago(3 * 3600), ago(3 * 3600), "3 hours ago"],
     ["an ISO string", ago(2 * 86400).toISOString(), ago(2 * 86400), "2 days ago"],

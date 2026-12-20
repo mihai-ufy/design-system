@@ -1,4 +1,6 @@
 @layer ds {
-.ds-reltime { color: var(--ds-text-muted); font-size: var(--ds-text-sm); text-decoration: underline dotted; text-underline-offset: 3px; cursor: default; }
+/* Padded with negative margins, like Description's hint: a 24px+ hit strip without growing the line it sits in. */
+.ds-reltime { display: inline-block; box-sizing: border-box; padding: 8px 2px; margin: -8px -2px; color: var(--ds-text-muted);
+  font-size: var(--ds-text-sm); text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; overflow-wrap: anywhere; }
 .ds-reltime:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; border-radius: var(--ds-radius-sm); }
 }
