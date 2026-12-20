@@ -1,9 +1,11 @@
 @layer ds {
-.ds-book { display: inline-block; width: var(--ds-book-width, 180px); aspect-ratio: 3 / 4; }
+.ds-book { display: inline-block; width: var(--ds-book-width, 180px); /* Never wider than its host: a 180px cover shrinks in a 200px-or-less box instead of pushing past it. */ max-width: 100%; aspect-ratio: 3 / 4; }
 .ds-book__cover { display: flex; flex-direction: column; justify-content: space-between; gap: var(--ds-space-2); width: 100%; height: 100%; box-sizing: border-box;
+  /* Clip, and let long words break inside, so an unbreakable title or oversized child never scrolls past the cover. */
+  overflow: hidden; overflow-wrap: anywhere;
   padding: var(--ds-space-4); padding-inline-start: var(--ds-space-5); color: #fff; background: var(--ds-book-color, var(--ds-primary));
   border-start-start-radius: 3px; border-end-start-radius: 3px; border-start-end-radius: var(--ds-radius-md); border-end-end-radius: var(--ds-radius-md); box-shadow: var(--ds-shadow-md), inset 6px 0 0 rgb(0 0 0 / 0.18), inset 7px 0 0 rgb(255 255 255 / 0.12); }
-.ds-book__title { font-size: var(--ds-text-lg); line-height: 1.2; }
-.ds-book__subtitle { font-size: var(--ds-text-xs); opacity: 0.85; }
+.ds-book__title { font-size: var(--ds-text-lg); line-height: 1.2; min-width: 0; }
+.ds-book__subtitle { font-size: var(--ds-text-xs); opacity: 0.85; min-width: 0; }
 [dir="rtl"] .ds-book__cover { box-shadow: var(--ds-shadow-md), inset -6px 0 0 rgb(0 0 0 / 0.18), inset -7px 0 0 rgb(255 255 255 / 0.12); }
 }
