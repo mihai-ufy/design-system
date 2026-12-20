@@ -59,6 +59,14 @@ export function Tabs(props: TabsProps) {
     const target = rovingKeydown(e, tabs(), { orientation: orientation(), rtl: isRtl(list) });
     const item = target && props.items.find((i) => tabId(i.value) === target.id);
     if (item) select(item);
+    // rovingKeydown only focuses: in a strip that scrolls, the focused tab can land off-screen
+    // (focus() does not scroll a scrollable ancestor reliably). Bring it into the strip's view.
+    if (target && typeof target.scrollIntoView === "function") {
+      // A tab wider than the strip can never fit: "nearest" would centre it and hide both edges,
+      // so align its start edge instead. Ordinary tabs use "nearest" and stay put when already visible.
+      const tooWide = orientation() === "vertical" ? target.offsetHeight > list.clientHeight : target.offsetWidth > list.clientWidth;
+      target.scrollIntoView(tooWide ? { block: orientation() === "vertical" ? "start" : "nearest", inline: orientation() === "vertical" ? "nearest" : "start" } : { block: "nearest", inline: "nearest" });
+    }
   };
 
   // The indicator is sized and moved under the selected tab through two custom properties.
@@ -81,6 +89,15 @@ export function Tabs(props: TabsProps) {
       for (const tab of list.querySelectorAll('[role="tab"]')) ro.observe(tab);
     });
     onCleanup(() => ro.disconnect());
+  }
+  if (typeof MutationObserver !== "undefined" && typeof document !== "undefined") {
+    // A `dir` flip (on <html>, or a DirectionProvider above) moves every tab to the other side but
+    // changes no size, so neither the effect's reactive sources (useOverlayDir reads document.dir
+    // imperatively) nor ResizeObserver re-place the indicator: it would keep the old direction's
+    // offset, past the list's edge in RTL. Re-place it on any dir change.
+    const mo = new MutationObserver(() => placeIndicator());
+    mo.observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["dir"] });
+    onCleanup(() => mo.disconnect());
   }
 
   return (

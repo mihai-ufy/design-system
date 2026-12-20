@@ -2,7 +2,6 @@ import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Tabs } from "../../../components/Tabs";
-import "./Tabs.css";
 
 const items = [
   { value: "overview", label: "Overview", content: "Traffic, deployments and alerts for this project at a glance." },
@@ -58,6 +57,24 @@ ${itemsCode}
           <For each={["sm", "md", "lg"] as const}>{(s) => (
             <Tabs items={items} size={s} aria-label={`${s} tabs`} />
           )}</For>
+        </Example>
+      </Section>
+
+      <Section title="Many and long labels" description="More tabs than fit, or a label that is one long word, scroll inside the tab list instead of pushing the rest of the page sideways; a long word in a panel breaks inside the panel.">
+        <Example align="stretch" code={`<Tabs items={[
+  { value: "overview", label: "Overview", content: "…" },
+  …
+  { value: "webhooks", label: "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", content: "…" },
+]} aria-label="Many tabs" />`}>
+          <Tabs items={[
+            { value: "overview", label: "Overview", content: "Traffic, deployments and alerts for this project at a glance." },
+            { value: "usage", label: "Usage", content: "Requests, bandwidth and build minutes for the current billing period." },
+            { value: "settings", label: "Settings", content: "Domains, environment variables and team access." },
+            { value: "billing", label: "Billing and invoices", content: "Invoices and payment methods." },
+            { value: "members", label: "Team members", content: "Who has access to this project." },
+            { value: "security", label: "Security policies", content: "Sessions, tokens and audit log." },
+            { value: "webhooks", label: "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", content: "Open https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd for the delivery log." },
+          ]} aria-label="Many tabs" />
         </Example>
       </Section>
 
