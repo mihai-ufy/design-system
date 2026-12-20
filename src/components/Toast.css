@@ -1,8 +1,11 @@
 @layer ds {
-.ds-toast-region { position: fixed; z-index: 1000; bottom: var(--ds-space-4); inset-inline-end: var(--ds-space-4); width: 380px; max-width: calc(100vw - 2 * var(--ds-space-4)); }
-.ds-toast-list { display: flex; flex-direction: column; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; outline: none; }
+.ds-toast-region { position: fixed; z-index: 1000; bottom: var(--ds-space-4); inset-inline-end: var(--ds-space-4); width: 380px; max-width: calc(100vw - 2 * var(--ds-space-4)); max-height: calc(100dvh - 2 * var(--ds-space-4)); }
+/* Five long toasts can outgrow a short phone screen; the list scrolls inside the capped region instead of
+   running past the top of the viewport. */
+.ds-toast-list { display: flex; flex-direction: column; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; outline: none;
+  max-height: calc(100dvh - 2 * var(--ds-space-4)); overflow-y: auto; overscroll-behavior: contain; }
 
-.ds-toast { --ds-toast-accent: var(--ds-border); display: flex; align-items: flex-start; gap: var(--ds-space-3); user-select: none; touch-action: none;
+.ds-toast { --ds-toast-accent: var(--ds-border); display: flex; align-items: flex-start; gap: var(--ds-space-3); user-select: none; touch-action: pan-y;
   padding: var(--ds-space-3) var(--ds-space-4); background: var(--ds-surface); color: var(--ds-text);
   border: 1px solid var(--ds-border); border-inline-start: 3px solid var(--ds-toast-accent); border-radius: var(--ds-radius-panel);
   box-shadow: var(--ds-shadow-lg); font-family: var(--ds-font); font-size: var(--ds-text-input); }
@@ -17,9 +20,13 @@
 .ds-toast[data-swipe="end"] { animation: ds-toast-swipe var(--ds-duration-base) var(--ds-ease-exit) forwards; }
 
 .ds-toast__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ds-space-1); }
-.ds-toast__title { margin: 0; font-weight: var(--ds-weight-medium); font-size: var(--ds-text-sm); }
-.ds-toast__description { margin: 0; color: var(--ds-text-secondary); line-height: 1.5; }
-.ds-toast__action { align-self: center; flex: none; }
+.ds-toast__title { margin: 0; font-weight: var(--ds-weight-medium); font-size: var(--ds-text-sm); min-width: 0; overflow-wrap: anywhere; }
+.ds-toast__description { margin: 0; color: var(--ds-text-secondary); line-height: 1.5; min-width: 0; overflow-wrap: anywhere; }
+/* A long action label wraps inside the button (as in Entity) instead of pushing the body out; the
+   body gives up width first and the button keeps its size's control height as a floor. */
+.ds-toast__action { align-self: center; flex: 0 1 auto; min-width: 0; max-width: 45%; white-space: normal; text-align: center;
+  overflow-wrap: anywhere; height: auto; padding-block: var(--ds-space-1); min-height: var(--ds-control-height-sm); }
+.ds-toast__action .ds-btn__label { min-width: 0; overflow-wrap: anywhere; }
 .ds-toast__close { flex: none; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
   padding: 0; color: var(--ds-text-secondary); background: transparent; border: 0; border-radius: var(--ds-radius-sm); cursor: pointer; }
 .ds-toast__close:hover { color: var(--ds-text); background: var(--ds-bg-alt); }
