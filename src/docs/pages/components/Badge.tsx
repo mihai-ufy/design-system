@@ -56,6 +56,19 @@ export default function BadgePage() {
         </Example>
       </Section>
 
+      <Section title="Long labels" description="A long unbreakable label breaks inside the pill instead of pushing its neighbours out of a narrow row.">
+        <Example layout="column" code={`<div style={{ display: "flex", gap: "var(--ds-space-2)", "align-items": "center", width: "min(220px, 100%)" }}>
+  <span>Branch</span>
+  <Badge tone="info" size="sm">feature/very-long-unbreakable-branch-name-123456</Badge>
+</div>`}>
+          <div style={{ display: "flex", gap: "var(--ds-space-2)", "align-items": "center", width: "min(220px, 100%)" }}>
+            <span>Branch</span>
+            <Badge tone="info" size="sm">feature/very-long-unbreakable-branch-name-123456</Badge>
+          </div>
+          <Badge tone="danger">https://example.com/some/very-long-unbreakable-path</Badge>
+        </Example>
+      </Section>
+
       <Section title="In context">
         <Example layout="column" code={`<span>Deployment <Badge tone="success">Ready</Badge></span>
 <span>Build <Badge tone="danger">Failed</Badge></span>`}>
