@@ -62,6 +62,18 @@ const opts = [
         </Example>
       </Section>
 
+      <Section title="Long words" description="A word that does not fit (a URL in a title or description) breaks inside the card instead of pushing the mark out or spilling past the border.">
+        <Example align="stretch" code={`<Choicebox label="Project" options={[
+  { value: "long", label: "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", description: "Hosted at https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd" },
+  { value: "short", label: "Short", description: "Fits easily." },
+]} />`}>
+          <Choicebox label="Project" options={[
+            { value: "long", label: "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", description: "Hosted at https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd" },
+            { value: "short", label: "Short", description: "Fits easily." },
+          ]} />
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Keep descriptions to one short line.", "Use it for a few high-impact choices such as plans."]}

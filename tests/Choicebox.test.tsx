@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Choicebox } from "../src/components/Choicebox";
 
 const opts = [
@@ -21,8 +21,14 @@ describe("Choicebox", () => {
       role: "group", type: "checkbox", checks: 3, checked: [true, true, false], disabled: [true, true, true], cls: "ds-choicebox zz",
     },
   ])("$mode", ({ props, role, type, checks, checked: on, disabled, cls }) => {
+    useStyles("src/components/Choicebox.css");
     const { container } = mount(() => <Choicebox options={opts} {...props} />);
     const root = container.querySelector<HTMLElement>(".ds-choicebox")!;
+    // A long unbreakable word breaks inside the card (root) instead of pushing the mark out:
+    // overflow-wrap is inherited, and the body/item must be allowed to shrink below the word.
+    expect(getComputedStyle(root).overflowWrap).toBe("break-word");
+    expect(getComputedStyle(container.querySelector(".ds-choicebox__body")!).minWidth).toBe("0px");
+    expect(getComputedStyle(container.querySelector(".ds-choicebox__item")!).minWidth).toBe("0px");
     expect(root.getAttribute("role")).toBe(role);
     expect(root.className).toBe(cls);
     expect(inputs(container).every((i) => i.type === type)).toBe(true);
