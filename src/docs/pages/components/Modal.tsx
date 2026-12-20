@@ -126,6 +126,14 @@ export default function ModalPage() {
         </Example>
       </Section>
 
+      <Section title="Long words" description="A title, description or body with a long unbreakable word (a URL, a hash) breaks inside the panel instead of spilling past it.">
+        <Example code={`<Modal size="sm" trigger={<Button variant="secondary">Open</Button>} title="https://example.com/a-very-long-unbroken-path">…</Modal>`}>
+          <Modal size="sm" trigger={<Button variant="secondary">Long word</Button>} title="https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" description="A verylongunbreakablewordthatexceedsthewidthofthemobilemodalpanelwithno spaces at all inside it.">
+            <p>Body with a long unbreakable token https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd end.</p>
+          </Modal>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Keep modals short, with one primary action and a clear Cancel.", "Label destructive confirmations with the exact action, such as Delete."]}

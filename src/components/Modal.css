@@ -10,7 +10,7 @@
   pointer-events: none; }
 .ds-modal__positioner > * { pointer-events: auto; }
 .ds-modal__overlay[data-closed], .ds-modal__positioner > [data-closed] { pointer-events: none; }
-.ds-modal { position: relative; display: flex; flex-direction: column; width: 100%; max-height: 100%; background: var(--ds-surface); color: var(--ds-text);
+.ds-modal { position: relative; display: flex; flex-direction: column; width: 100%; max-height: 100%; overflow-wrap: break-word; background: var(--ds-surface); color: var(--ds-text);
   border-radius: var(--ds-radius-lg); border: 1px solid var(--ds-border); box-shadow: var(--ds-shadow-lg); font-family: var(--ds-font); overflow: hidden;
   animation: ds-modal-in var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-modal[data-closed] { animation: ds-modal-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
