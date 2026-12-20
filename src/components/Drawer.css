@@ -1,6 +1,12 @@
 @layer ds {
 .ds-drawer { position: fixed; z-index: 50; display: flex; flex-direction: column; background: var(--ds-surface); color: var(--ds-text);
-  font-family: var(--ds-font); box-shadow: var(--ds-material-modal); animation: ds-drawer-in var(--ds-duration-base) var(--ds-ease-enter); }
+  font-family: var(--ds-font); box-shadow: var(--ds-material-modal); animation: ds-drawer-in var(--ds-duration-base) var(--ds-ease-enter);
+  /* A long unbreakable word (a URL-sized title) painted 235px past a 420px panel and past a 390px viewport
+     (title scrollWidth 605px against a 352px box, measured in Chrome). Breaking words inside the panel, as
+     Modal does, keeps the header and body inside it; overflow: hidden clips anything else (a wide child
+     element) instead of letting it spill onto the page behind. overflow-wrap inherits into title, description,
+     body and actions. */
+  overflow: hidden; overflow-wrap: break-word; }
 .ds-drawer--left, .ds-drawer--right { top: 0; bottom: 0; width: min(420px, 100%); }
 .ds-drawer--left { left: 0; border-radius: 0 var(--ds-radius-lg) var(--ds-radius-lg) 0; --ds-drawer-from: translateX(-100%); }
 .ds-drawer--right { right: 0; border-radius: var(--ds-radius-lg) 0 0 var(--ds-radius-lg); --ds-drawer-from: translateX(100%); }
@@ -9,8 +15,13 @@
 .ds-drawer__header { padding: var(--ds-space-5) var(--ds-space-5) 0; padding-inline-end: var(--ds-space-12); } /* clear of .ds-modal__close */
 .ds-drawer__title { margin: 0; font-size: var(--ds-text-xl); font-weight: var(--ds-weight-semibold); line-height: var(--ds-leading-tight); }
 .ds-drawer__description { margin: var(--ds-space-1) 0 0; color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
-.ds-drawer__body { flex: 1; padding: var(--ds-space-4) var(--ds-space-5); overflow-y: auto; font-size: var(--ds-text-sm); line-height: var(--ds-leading-relaxed); }
-.ds-drawer__actions { display: flex; justify-content: flex-end; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-space-5); border-top: 1px solid var(--ds-border); }
+/* The body gives up height first: without min-height: 0 a tall body keeps its content height and pushes the
+   footer past the panel instead of scrolling inside it. */
+.ds-drawer__body { flex: 1; min-height: 0; min-width: 0; padding: var(--ds-space-4) var(--ds-space-5); overflow-y: auto; font-size: var(--ds-text-sm); line-height: var(--ds-leading-relaxed); }
+/* Long action labels wrap to the next line (and inside a single Button, like AlertDialog's footer) instead of
+   pushing the row past a narrow panel: Buttons are nowrap and never shrink below their label by default. */
+.ds-drawer__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-space-5); border-top: 1px solid var(--ds-border); }
+.ds-drawer__actions .ds-btn { min-width: 0; max-width: 100%; white-space: normal; text-align: center; }
 @keyframes ds-drawer-in { from { transform: var(--ds-drawer-from); } }
 @keyframes ds-drawer-out { to { transform: var(--ds-drawer-from); } }
 @media (prefers-reduced-motion: reduce) { .ds-drawer { animation: none !important; } }
