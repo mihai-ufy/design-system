@@ -9390,6 +9390,7 @@
       ],
       "tokens": [
         "--ds-border",
+        "--ds-control-height-sm",
         "--ds-danger-text",
         "--ds-focus",
         "--ds-primary",

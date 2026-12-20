@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Slider, type SliderProps } from "../src/components/Slider";
 
 const input = (c: HTMLElement) => c.querySelector("input")!;
@@ -27,6 +27,8 @@ describe("Slider", () => {
     ["min, max, step and defaultValue; the fill is the value's share of the range", { min: 10, max: 50, step: 5, defaultValue: 30 }, { attrs: { ...attrs, min: "10", max: "50", step: "5", style: "--ds-slider-pct: 50%;" }, value: "30" }, true],
     ["value defaults to min", { min: 10, max: 50 }, { attrs: { ...attrs, min: "10", max: "50" }, value: "10" }, true],
     ["min equal to max: the fill is 0%, not NaN", { min: 5, max: 5 }, { attrs: { ...attrs, min: "5", max: "5" }, value: "5" }, true],
+    ["defaultValue off the step grid snaps to it: the input, fill and readout all read 123000", { min: 0, max: 1000000, step: 1000, defaultValue: 123456 }, { attrs: { ...attrs, max: "1000000", step: "1000", style: "--ds-slider-pct: 12.3%;" }, value: "123000" }, true],
+    ["a controlled value above max clamps to max", { value: 140 }, { attrs: { ...attrs, style: "--ds-slider-pct: 100%;" }, value: "100" }, true],
     ["a style object is kept alongside --ds-slider-pct", { style: { width: "50px" } }, { attrs: { ...attrs, style: "width: 50px; --ds-slider-pct: 0%;" } }, true],
     ["showValue: an output tied to the input shows the value", { showValue: true, defaultValue: 5 }, { attrs: { ...attrs, style: "--ds-slider-pct: 5%;" }, value: "5", output: [true, "ds-slider__value", "5"] }, true],
     ["format drives the readout and aria-valuetext", { showValue: true, defaultValue: 30, format: (n) => `${n}%` }, { attrs: { ...attrs, style: "--ds-slider-pct: 30%;", "aria-valuetext": "30%" }, value: "30", output: [true, "ds-slider__value", "30%"] }, true],
@@ -67,5 +69,20 @@ describe("Slider", () => {
     expect(input(container).value).toBe("70");
     expect(container.querySelector("output")!.textContent).toBe("70");
     expect(input(container).style.getPropertyValue("--ds-slider-pct")).toBe("70%");
+  });
+});
+
+describe("Slider layout", () => {
+  it("long label and readout break inside the head, and the input is a control-height hit strip", () => {
+    useStyles("src/components/Slider.css");
+    const { container } = mount(() => <Slider label="Supercalifragilisticexpialidociousness" showValue defaultValue={123456} format={(n) => `${n} units`} />);
+    const head = container.querySelector(".ds-slider__head")!;
+    expect(getComputedStyle(head).gap).toBe("8px"); // --ds-space-2
+    expect(getComputedStyle(head).minWidth).toBe("0px");
+    for (const el of [head.querySelector("label")!, head.querySelector("output")!]) {
+      expect(getComputedStyle(el).overflowWrap).toBe("anywhere");
+      expect(getComputedStyle(el).minWidth).toBe("0px");
+    }
+    expect(getComputedStyle(input(container)).height).toBe("32px"); // --ds-control-height-sm, not a 16px strip
   });
 });
