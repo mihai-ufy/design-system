@@ -1,6 +1,6 @@
 @layer ds {
-.ds-note { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-3);
-  padding: var(--ds-space-3) var(--ds-space-4); border: 1px solid var(--ds-note-color); border-radius: var(--ds-radius-md);
+.ds-note { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-3);
+  min-width: 0; padding: var(--ds-space-3) var(--ds-space-4); border: 1px solid var(--ds-note-color); border-radius: var(--ds-radius-md);
   background: var(--ds-note-soft); color: var(--ds-text); font-size: var(--ds-text-sm); line-height: 1.5; }
 .ds-note--neutral { --ds-note-color: var(--ds-border); --ds-note-soft: var(--ds-surface); }
 .ds-note--info { --ds-note-color: var(--ds-primary); --ds-note-soft: var(--ds-primary-soft); }
@@ -8,5 +8,9 @@
 .ds-note--warning { --ds-note-color: var(--ds-warning); --ds-note-soft: color-mix(in srgb, var(--ds-warning) 15%, var(--ds-surface)); }
 .ds-note--danger { --ds-note-color: var(--ds-danger); --ds-note-soft: var(--ds-danger-soft); }
 .ds-note__title { display: block; font-weight: 600; }
-.ds-note__action { flex: none; }
+/* The body is the flex item that gives up width first: without min-width: 0 it stays at least its longest word
+   wide, so a URL-sized word in the body pushed the action 63px past a 320px note (measured in Chrome) and
+   overflowed the page. overflow-wrap: anywhere (inherited by the title and children) breaks that word instead. */
+.ds-note__body { min-width: 0; overflow-wrap: anywhere; }
+.ds-note__action { flex: none; min-width: 0; overflow-wrap: anywhere; }
 }

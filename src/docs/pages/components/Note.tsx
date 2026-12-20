@@ -40,8 +40,14 @@ export default function NotePage() {
       <Section title="Title and action" description="Add a heading and a trailing control.">
         <Example layout="column" align="stretch" code={`<Note tone="info" title="Update available" action={<Button size="sm">Update</Button>}>
   Version 2 is out.
+</Note>
+<Note tone="danger" title="Payment failed" action={<Button size="sm">Retry</Button>}>
+  https://billing.example.com/invoices/very-long-unbreakable-token-1234567890
 </Note>`}>
           <Note tone="info" title="Update available" action={<Button size="sm">Update</Button>}>Version 2 is out.</Note>
+          <Note tone="danger" title="Payment failed" action={<Button size="sm">Retry</Button>}>
+            https://billing.example.com/invoices/very-long-unbreakable-token-1234567890
+          </Note>
         </Example>
       </Section>
 

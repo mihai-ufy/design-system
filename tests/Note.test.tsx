@@ -4,14 +4,11 @@ import { Note } from "../src/components/Note";
 
 const n = (c: HTMLElement) => c.querySelector(".ds-note")!;
 describe("Note", () => {
-  it("renders children", () => {
+  it("default role, neutral tone, exact class, and renders children", () => {
     const { container } = mount(() => <Note>Body text</Note>);
     expect(n(container).textContent).toBe("Body text");
-  });
-  it("default role note and neutral tone", () => {
-    const { container } = mount(() => <Note>x</Note>);
     expect(n(container).getAttribute("role")).toBe("note");
-    expect(n(container).className).toContain("ds-note--neutral");
+    expect(n(container).className.trim()).toBe("ds-note ds-note--neutral");
   });
   it("danger uses alert role", () => {
     const { container } = mount(() => <Note tone="danger">x</Note>);
@@ -52,6 +49,5 @@ describe("Note", () => {
     expect(n(container).hasAttribute("tone")).toBe(false);
     expect(n(container).hasAttribute("title")).toBe(false);
     expect(n(container).hasAttribute("action")).toBe(false);
-    expect(mount(() => <Note>x</Note>).container.querySelector(".ds-note")!.className.trim()).toBe("ds-note ds-note--neutral");
   });
 });
