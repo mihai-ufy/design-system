@@ -31,8 +31,37 @@ describe("SplitButton", () => {
       label: "More",
       busy: "true",
     },
+    {
+      name: "danger variant and an empty menuLabel falls back",
+      props: { variant: "danger", menuLabel: "" },
+      wrapper: "ds-split ds-split--md",
+      main: "ds-btn ds-btn--danger ds-btn--md ds-btn--square ds-split__main",
+      toggle: "ds-btn ds-btn--danger ds-btn--md ds-btn--square ds-split__toggle",
+      label: "More actions",
+      busy: null,
+    },
+    {
+      name: "fullWidth stretches the wrapper",
+      props: { fullWidth: true },
+      wrapper: "ds-split ds-split--md ds-split--full",
+      main: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-btn--full ds-split__main",
+      toggle: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__toggle",
+      label: "More actions",
+      busy: null,
+    },
+    {
+      name: "no selectable items disables the toggle",
+      props: {},
+      items: [{ type: "separator" }],
+      wrapper: "ds-split ds-split--md",
+      main: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__main",
+      toggle: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__toggle",
+      label: "More actions",
+      busy: null,
+      toggleDisabled: true,
+    },
   ])("renders the main button and the toggle: $name", (c) => {
-    const { items } = mk();
+    const items = c.items ?? mk().items;
     const { container } = mount(() => <SplitButton items={items} {...c.props}>Run</SplitButton>);
     expect(container.querySelector(".ds-split")!.className.trim()).toBe(c.wrapper);
     expect(main(container).textContent).toBe("Run");
@@ -42,6 +71,7 @@ describe("SplitButton", () => {
     for (const a of ["items", "menulabel"]) expect(main(container).hasAttribute(a)).toBe(false);
     expect(toggle(container).className.trim()).toBe(c.toggle);
     expect(toggle(container).getAttribute("aria-label")).toBe(c.label);
+    expect(toggle(container).disabled).toBe(!!c.toggleDisabled);
     expect(toggle(container).getAttribute("aria-haspopup")).toBe("true");
   });
   it("main click fires onClick; the toggle opens the menu (click or Enter), selecting or Escape closes it", async () => {
