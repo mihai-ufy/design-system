@@ -1615,21 +1615,21 @@
           "name": "value",
           "type": "number",
           "required": true,
-          "description": "Used amount, 0 to max; clamped into that range for `aria-valuenow` and the filled segments."
+          "description": "Used amount, 0 to max; clamped into that range for `aria-valuenow` and the filled segments. NaN reads as 0, infinities clamp to the ends."
         },
         {
           "name": "max",
           "type": "number",
           "required": false,
           "default": "100",
-          "description": "Total capacity (`aria-valuemax`). Default 100."
+          "description": "Total capacity (`aria-valuemax`). Default 100; a non-finite or non-positive value falls back to 100."
         },
         {
           "name": "segments",
           "type": "number",
           "required": false,
           "default": "10",
-          "description": "Number of segments; value / max of them are filled, rounded to the nearest. Default 10."
+          "description": "Number of segments; value / max of them are filled, rounded to the nearest. Default 10; a non-finite value below 1 falls back to 10, fractional values round down."
         },
         {
           "name": "label",
