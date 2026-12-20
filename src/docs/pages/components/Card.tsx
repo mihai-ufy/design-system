@@ -11,8 +11,8 @@ const props: PropRow[] = [
   ["padding", '"none" | "sm" | "md" | "lg"', '"md"', "Inner padding: 0, 12, 16 or 24px. Use none for edge-to-edge media."],
   ["interactive", "boolean", "false", "Adds a pointer cursor, a lift on hover and a focus ring while the card or anything in it has focus."],
   ["footer", "JSX.Element", "-", "Footer under a divider; its children sit in a row, spaced apart."],
-  ["href", "string", "-", "Renders the whole card as a link (<a>) with the interactive styles."],
-  ["target / rel", "string", "-", "Link attributes, for use with href."],
+  ["href", "string", "-", "Renders the whole card as a link (<a>) with the interactive styles. An empty href renders a <section> instead."],
+  ["target / rel", "string", "-", "Link attributes, for use with href. target=\"_blank\" gets rel=\"noopener noreferrer\" unless you pass rel."],
   ["children", "JSX.Element", "-", "Card body, between the title and the footer."],
   ["class", "string", "-", "Extra class names."],
   ["...rest", "section or a attributes", "-", "Forwarded to the root: id, tabindex, aria-*, event handlers and so on."],
@@ -82,6 +82,12 @@ export default function CardPage() {
   <p>Variants, padding and footers.</p>
 </Card>`}>
           <Card href="#/components/card" title="Read the card guide" footer="2 min read"><p>Variants, padding and footers.</p></Card>
+        </Example>
+      </Section>
+
+      <Section title="Long words" description="A word that does not fit (a URL in a title or body) breaks inside the card instead of spilling past its border.">
+        <Example class="cardp__demo" code={`<Card title="https://example.com/very/long/project-name">Body with a https://example.com/very/long/path word.</Card>`}>
+          <Card title="https://example.com/very/long/project-name" footer="https://example.com/very/long/project-name">Body with a https://example.com/very/long/path word.</Card>
         </Example>
       </Section>
 

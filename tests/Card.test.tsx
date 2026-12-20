@@ -11,6 +11,7 @@ describe("Card", () => {
     [{ variant: "muted", padding: "lg", interactive: true, class: "k" }, "ds-card ds-card--muted ds-card--pad-lg ds-card--interactive k", "rgb(243, 243, 245)", "24px", "pointer"],
     [{ variant: "flat", padding: "none" }, "ds-card ds-card--flat ds-card--pad-none", "rgba(0, 0, 0, 0)", "0px", "auto"],
     [{ variant: "default", padding: "sm", interactive: false }, "ds-card ds-card--default ds-card--pad-sm", "rgb(255, 255, 255)", "12px", "auto"],
+    [{ href: "", target: "_blank", rel: "noopener" }, "ds-card ds-card--default ds-card--pad-md", "rgb(255, 255, 255)", "16px", "auto"],
   ] as const)("%o renders a section of class %s: background %s, padding %s, cursor %s, a border and no shadow", (props, className, background, padding, cursor) => {
     useStyles("src/components/Card.css");
     const { container } = mount(() => <Card {...props}>body</Card>);
@@ -19,6 +20,8 @@ describe("Card", () => {
     expect([s.backgroundColor, s.paddingTop, s.cursor, s.borderTopWidth, s.borderTopStyle]).toEqual([background, padding, cursor, "1px", "solid"]);
     expect(s.boxShadow).toBe(getComputedStyle(container).boxShadow);
     expect(r.textContent).toBe("body");
+    expect(getComputedStyle(r).overflowWrap).toBe("break-word");
+    for (const a of ["href", "target", "rel"]) expect(r.hasAttribute(a)).toBe(false);
     expect(container.querySelector("h3")).toBeNull();
     expect(container.querySelector("footer")).toBeNull();
     expect(container.querySelector("a")).toBeNull();
@@ -65,5 +68,7 @@ describe("Card", () => {
     expect(l.getAttribute("target")).toBe("_blank");
     expect(l.getAttribute("rel")).toBe("noopener");
     expect(l.className).toBe("ds-card ds-card--muted ds-card--pad-sm ds-card--interactive k");
+    const blank = mount(() => <Card href="/x" target="_blank">y</Card>);
+    expect(getByRole(blank.container, "link").getAttribute("rel")).toBe("noopener noreferrer");
   });
 });
