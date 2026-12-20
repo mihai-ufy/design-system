@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { getByRole, queryByRole } from "@testing-library/dom";
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "../src/components/Breadcrumb";
 
@@ -96,5 +96,27 @@ describe("Breadcrumb", () => {
     expect(queryByRole(l, "button")).toBeNull();
     link.click();
     expect(clicks).toBe(2);
+  });
+
+  it("a long crumb breaks inside a narrow container, links keep a 24px hit area, and a disabled button link is visibly disabled", () => {
+    useStyles("src/components/Breadcrumb.css");
+    const { container } = mount(() => (
+      <Breadcrumb><BreadcrumbList>
+        <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbLink href="/x">SupercalifragilisticexpialidociousInternationalization</BreadcrumbLink></BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem><BreadcrumbPage>Pneumonoultramicroscopicsilicovolcanoconiosis</BreadcrumbPage></BreadcrumbItem>
+      </BreadcrumbList></Breadcrumb>
+    ));
+    const link = container.querySelector("a.ds-breadcrumb__link")!;
+    const linkStyle = getComputedStyle(link);
+    // Items and links give up width first, so the word breaks instead of overflowing the list.
+    expect([getComputedStyle(link.closest(".ds-breadcrumb__item")!).minWidth, getComputedStyle(link.closest(".ds-breadcrumb__item")!).maxWidth, linkStyle.minWidth, linkStyle.overflowWrap]).toEqual(["0px", "100%", "0px", "anywhere"]);
+    expect(getComputedStyle(container.querySelector(".ds-breadcrumb__page")!).overflowWrap).toBe("anywhere");
+    // The text line alone is 19.5px: the link keeps a 24px floor, and its padding sits inside that hit area.
+    expect([linkStyle.minHeight, linkStyle.paddingLeft, linkStyle.paddingRight]).toEqual(["24px", "4px", "4px"]);
+    const disabled = mount(() => <BreadcrumbLink onClick={() => {}} disabled>Projects</BreadcrumbLink>).container.querySelector("button")!;
+    expect(getComputedStyle(disabled).cursor).toBe("not-allowed");
   });
 });

@@ -99,6 +99,32 @@ export default function BreadcrumbPage_() {
         </Example>
       </Section>
 
+      <Section title="Long crumbs" description="A long unbreakable crumb breaks inside a narrow container instead of pushing the trail past it.">
+        <Example code={`<div style={{ "max-width": "200px" }}>
+  <Breadcrumb>
+    <BreadcrumbList>
+      <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem><BreadcrumbLink href="/components">SupercalifragilisticexpialidociousInternationalization</BreadcrumbLink></BreadcrumbItem>
+      <BreadcrumbSeparator />
+      <BreadcrumbItem><BreadcrumbPage>Pneumonoultramicroscopicsilicovolcanoconiosis</BreadcrumbPage></BreadcrumbItem>
+    </BreadcrumbList>
+  </Breadcrumb>
+</div>`}>
+          <div style={{ "max-width": "200px" }}>
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem><BreadcrumbLink href="#/components">SupercalifragilisticexpialidociousInternationalization</BreadcrumbLink></BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem><BreadcrumbPage>Pneumonoultramicroscopicsilicovolcanoconiosis</BreadcrumbPage></BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Without URLs" description={<>When navigation is app state rather than a URL, give <code>BreadcrumbLink</code> an <code>onClick</code> and no <code>href</code>: it renders a <code>button</code> that looks the same.</>}>
         <Example code={`const [folder, setFolder] = createSignal<string | null>("Reports");
 
