@@ -3,7 +3,7 @@
 .ds-bubble--start { align-self: flex-start; }
 .ds-bubble--end { align-self: flex-end; }
 .ds-bubble__content { display: block; padding: var(--ds-space-2) var(--ds-space-4); border: 1px solid transparent; border-radius: var(--ds-radius-lg); overflow-wrap: anywhere; color: inherit; text-decoration: none; }
-.ds-bubble--default .ds-bubble__content { background: var(--ds-primary); color: var(--ds-on-primary); }
+.ds-bubble--default .ds-bubble__content { background: var(--ds-primary-strong); color: var(--ds-on-primary); }
 .ds-bubble--secondary .ds-bubble__content { background: var(--ds-bg-alt); color: var(--ds-text); }
 .ds-bubble--muted .ds-bubble__content { background: var(--ds-surface); color: var(--ds-text-secondary); border-color: var(--ds-border); }
 .ds-bubble--tinted .ds-bubble__content { background: var(--ds-primary-soft); color: var(--ds-text); }
@@ -14,11 +14,14 @@
 .ds-bubble__content--interactive { cursor: pointer; transition: filter var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-bubble__content--interactive:hover { filter: brightness(0.96); }
 .ds-bubble__content--interactive:focus-visible { outline: 2px solid var(--ds-primary); outline-offset: 2px; }
-.ds-bubble__reactions { position: absolute; display: flex; align-items: center; gap: 2px; padding: 0 var(--ds-space-1); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-surface); box-shadow: var(--ds-shadow-sm, none); font-size: var(--ds-text-sm); line-height: 1.6; }
+/* The pill is at least 24px tall, like every other hit strip: with no padding an icon-only pill measured 16px,
+   its icons touching the border. The taller pill reaches further past the bubble edge, so the :has margins below
+   grow a step to keep the next bubble clear of it. */
+.ds-bubble__reactions { position: absolute; display: flex; align-items: center; gap: var(--ds-space-1); box-sizing: border-box; min-height: 24px; padding: var(--ds-space-1) var(--ds-space-2); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-surface); box-shadow: var(--ds-shadow-sm, none); font-size: var(--ds-text-sm); line-height: 1.6; }
 .ds-bubble__reactions--bottom { top: 100%; margin-top: calc(var(--ds-space-2) * -1); }
 .ds-bubble__reactions--top { bottom: 100%; margin-bottom: calc(var(--ds-space-2) * -1); }
-.ds-bubble:has(> .ds-bubble__reactions--bottom) { margin-bottom: var(--ds-space-3); }
-.ds-bubble:has(> .ds-bubble__reactions--top) { margin-top: var(--ds-space-3); }
+.ds-bubble:has(> .ds-bubble__reactions--bottom) { margin-bottom: var(--ds-space-4); }
+.ds-bubble:has(> .ds-bubble__reactions--top) { margin-top: var(--ds-space-4); }
 .ds-bubble__reactions--end { inset-inline-end: var(--ds-space-2); }
 .ds-bubble__reactions--start { inset-inline-start: var(--ds-space-2); }
 .ds-bubble-group { display: flex; flex-direction: column; gap: var(--ds-space-1); width: 100%; }

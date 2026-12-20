@@ -80,6 +80,15 @@ export default function BubblePage() {
             <BubbleReactions aria-label="Reactions"><Icon name="thumbs-up" size="xs" label="Thumbs up" /><Icon name="heart" size="xs" label="Heart" /></BubbleReactions>
           </Bubble>
         </Example>
+        <Example align="stretch" layout="column" code={`<Bubble variant="secondary">
+  <BubbleContent>Shipped the fix.</BubbleContent>
+  <BubbleReactions side="top" aria-label="Reactions"><Icon name="thumbs-up" size="xs" label="Thumbs up" /><Icon name="heart" size="xs" label="Heart" /></BubbleReactions>
+</Bubble>`}>
+          <Bubble variant="secondary">
+            <BubbleContent>Shipped the fix.</BubbleContent>
+            <BubbleReactions side="top" aria-label="Reactions"><Icon name="thumbs-up" size="xs" label="Thumbs up" /><Icon name="heart" size="xs" label="Heart" /></BubbleReactions>
+          </Bubble>
+        </Example>
       </Section>
 
       <Section title="Group" description="Group consecutive bubbles from one sender.">
@@ -111,7 +120,7 @@ export default function BubblePage() {
 
       <Section title="Accessibility">
         <ul>
-          <li>Secondary, muted, tinted, outline and ghost text meets WCAG AA (4.5:1) in both themes; the default variant's white on indigo (4.47:1) and, in the light theme, destructive text (4.35:1) fall just short.</li>
+          <li>Every variant's text meets WCAG AA (4.5:1) in both themes: the default fill is <code>--ds-primary-strong</code> (white on indigo-600, 6.29:1), not <code>--ds-primary</code> (4.47:1), and light-theme destructive text uses a darker <code>--ds-danger-text</code> (5.83:1 on its soft fill).</li>
           <li>Link bubbles render a real anchor, focusable with a visible focus ring.</li>
           <li>BubbleGroup and BubbleReactions use <code>role="group"</code> unless you pass another <code>role</code>; give them an <code>aria-label</code>.</li>
         </ul>
