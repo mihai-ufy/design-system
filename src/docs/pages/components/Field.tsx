@@ -46,6 +46,20 @@ export default function FieldPage() {
         </Example>
       </Section>
 
+      <Section title="Long words" description="A long unbreakable word breaks inside the label, description and error, and the horizontal label gives up width first instead of crushing the control.">
+        <Example align="stretch" code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <Field label="Supercalifragilisticexpialidocious" orientation="horizontal" description="Supercalifragilisticexpialidocious" error="Supercalifragilisticexpialidocious">
+    {(c) => <input class="ds-input" {...c} />}
+  </Field>
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Field label="Supercalifragilisticexpialidocious" orientation="horizontal" description="Supercalifragilisticexpialidocious" error="Supercalifragilisticexpialidocious">
+              {(c) => <input class="ds-input" {...c} />}
+            </Field>
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Spread the render-function argument onto the control so the wiring works.", "Keep descriptions short and put corrective guidance in the error."]}

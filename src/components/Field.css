@@ -1,14 +1,17 @@
 @layer ds {
-.ds-formfield { display: flex; font-size: var(--ds-text-sm); color: var(--ds-text); }
+.ds-formfield { display: flex; font-size: var(--ds-text-sm); color: var(--ds-text); min-width: 0; max-width: 100%; }
 /* Vertical: label 4px above the control, the same as TextField, Textarea and Combobox (.ds-field). */
 .ds-formfield--vertical { flex-direction: column; gap: var(--ds-space-1); }
 .ds-formfield--horizontal { flex-direction: row; align-items: flex-start; gap: var(--ds-space-2); }
-.ds-formfield--horizontal .ds-formfield__label { flex: 0 0 var(--ds-formfield-label-width, 10rem); padding-top: var(--ds-space-2); }
-.ds-formfield--horizontal .ds-formfield__body { flex: 1; min-width: 0; }
+/* The label gives up width first (flex: 0 1, min-width: 0, overflow-wrap) while the body keeps a 64px floor,
+   as the control does in InputGroup, so a long label word breaks inside the label instead of crushing the
+   control to nothing in a narrow host. */
+.ds-formfield--horizontal .ds-formfield__label { flex: 0 1 var(--ds-formfield-label-width, 10rem); min-width: 0; padding-top: var(--ds-space-2); }
+.ds-formfield--horizontal .ds-formfield__body { flex: 1 1 0; min-width: min(64px, 100%); }
 /* Label is line-height: 1; keep the field's line height so the label aligns with the control. */
-.ds-formfield > .ds-formfield__label { line-height: inherit; }
-.ds-formfield__body { display: flex; flex-direction: column; gap: var(--ds-space-1); }
-.ds-formfield__control { display: flex; flex-direction: column; }
-.ds-formfield__description { margin: 0; color: var(--ds-text-secondary); }
-.ds-formfield__error { margin: 0; color: var(--ds-danger-text); }
+.ds-formfield > .ds-formfield__label { line-height: inherit; min-width: 0; overflow-wrap: anywhere; }
+.ds-formfield__body { display: flex; flex-direction: column; gap: var(--ds-space-1); min-width: 0; }
+.ds-formfield__control { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.ds-formfield__description { margin: 0; color: var(--ds-text-secondary); overflow-wrap: anywhere; }
+.ds-formfield__error { margin: 0; color: var(--ds-danger-text); overflow-wrap: anywhere; }
 }

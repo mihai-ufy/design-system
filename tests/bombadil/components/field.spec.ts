@@ -1,4 +1,4 @@
-import { always, extract } from "@antithesishq/bombadil";
+import { always, eventually, extract } from "@antithesishq/bombadil";
 import type { State } from "@antithesishq/bombadil/browser";
 import { explore } from "../shared.ts";
 export * from "../page.ts";
@@ -13,3 +13,13 @@ const fields = extract((s: State) => [...s.document.querySelectorAll(".ds-formfi
 }));
 export const label_targets_control = always(() => fields.current.every((f) => f.hasCtl));
 export const error_marks_control_invalid = always(() => fields.current.every((f) => f.hasErr ? f.ariaInvalid === "true" && f.invalid && f.describes : true));
+
+const boxes = extract((s: State) => [...s.document.querySelectorAll(".ds-formfield")].map((f) => {
+  const rect = f.getBoundingClientRect();
+  const parentRect = f.parentElement?.getBoundingClientRect();
+  return { fitsParent: !parentRect || (rect.left >= parentRect.left - 1 && rect.right <= parentRect.right + 1), noInnerScroll: f.scrollWidth <= f.clientWidth + 1 };
+}));
+// The long-words demo (a 200px container) must break inside it, not push past it.
+// Eventually: a field can be mid-resize when the viewport width switches.
+export const field_fits_its_parent = always(eventually(() => boxes.current.every((x) => x.fitsParent)).within(1, "seconds"));
+export const field_no_inner_sideways_scroll = always(eventually(() => boxes.current.every((x) => x.noInnerScroll)).within(1, "seconds"));
