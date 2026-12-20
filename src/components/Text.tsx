@@ -9,7 +9,7 @@ export interface TextProps extends JSX.HTMLAttributes<HTMLElement> {
   size?: "xs" | "sm" | "md" | "lg" | "xl" | "inherit";
   /** Default "regular". "inherit" keeps the weight of the surrounding text. */
   weight?: "regular" | "medium" | "semibold" | "inherit";
-  /** Default "default". The status colors use the `--ds-*-text` tokens, readable on light and dark backgrounds. */
+  /** Default "default". The colored variants use the `--ds-*-text` tokens, readable on light and dark backgrounds. */
   color?: "default" | "muted" | "primary" | "danger" | "success" | "warning";
   /** Single line with ellipsis. */
   truncate?: boolean;

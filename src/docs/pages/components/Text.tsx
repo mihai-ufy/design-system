@@ -7,7 +7,7 @@ const props: PropRow[] = [
   ["as", "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"label\" | \"strong\" | \"em\"", "\"p\"", "Rendered element."],
   ["size", "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"inherit\"", "\"md\"", "Font size token; \"inherit\" keeps the size and line height of the surrounding text."],
   ["weight", "\"regular\" | \"medium\" | \"semibold\" | \"inherit\"", "\"regular\"", "Font weight; \"inherit\" keeps the surrounding weight."],
-  ["color", "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\" | \"warning\"", "\"default\"", "Text color token. Danger, success and warning use the --ds-*-text tokens."],
+  ["color", "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\" | \"warning\"", "\"default\"", "Text color token. Primary, danger, success and warning use the --ds-*-text tokens."],
   ["truncate", "boolean", "false", "Single line with ellipsis."],
   ["lines", "number", "-", "Wraps up to this many lines, then ends the last one with an ellipsis."],
   ["mono", "boolean", "false", "Monospace font."],
@@ -75,6 +75,18 @@ export default function TextPage() {
   <Text lines={2}>A longer description that wraps onto a second line and is cut off with an ellipsis after it.</Text>
 </div>`}>
           <div style={{ width: "260px" }}><Text lines={2}>A longer description that wraps onto a second line and is cut off with an ellipsis after it.</Text></div>
+        </Example>
+      </Section>
+
+      <Section title="Long words" description="A long unbreakable word breaks inside a narrow container, and a truncated span ellipsizes instead of painting past its parent.">
+        <Example layout="column" code={`<div style={{ width: "200px" }}>
+  <Text>SupercalifragilisticexpialidociousInternationalization2026</Text>
+  <Text as="span" truncate title="This is a very long message body that should ellipsize inside its parent.">This is a very long message body that should ellipsize inside its parent.</Text>
+</div>`}>
+          <div style={{ width: "200px" }}>
+            <Text>SupercalifragilisticexpialidociousInternationalization2026</Text>
+            <Text as="span" truncate title="This is a very long message body that should ellipsize inside its parent.">This is a very long message body that should ellipsize inside its parent.</Text>
+          </div>
         </Example>
       </Section>
 
