@@ -41,6 +41,16 @@ export default function SwitchPage() {
         </Example>
       </Section>
 
+      <Section title="Long labels" description="A long unbreakable label breaks inside a narrow container instead of pushing the track past it.">
+        <Example code={`<div style={{ "max-width": "200px" }}>
+  <Switch label="SupercalifragilisticexpialidociousInternationalization" />
+</div>`}>
+          <div style={{ "max-width": "200px" }}>
+            <Switch label="SupercalifragilisticexpialidociousInternationalization" />
+          </div>
+        </Example>
+      </Section>
+
       <Section title="States" description="Off, on, and both disabled.">
         <Example code={`<Switch label="Off" />
 <Switch label="On" defaultChecked />
