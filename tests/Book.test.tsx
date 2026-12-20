@@ -17,6 +17,11 @@ describe("Book", () => {
     const { container } = mount(() => <Book title="Dune" subtitle="Part 1" />);
     expect(root(container).getAttribute("aria-label")).toBe("Dune: Part 1");
     expect(container.querySelector(".ds-book__subtitle")!.textContent).toBe("Part 1");
+    const padded = mount(() => <Book title="  Dune  " subtitle="  Part 1  " />);
+    expect(root(padded.container).getAttribute("aria-label")).toBe("Dune: Part 1");
+    const blankSub = mount(() => <Book title="Dune" subtitle="  " />);
+    expect(root(blankSub.container).getAttribute("aria-label")).toBe("Dune");
+    expect(blankSub.container.querySelector(".ds-book__subtitle")).toBeNull();
   });
   it("default and custom css variables", () => {
     const a = mount(() => <Book title="x" />);
@@ -25,6 +30,13 @@ describe("Book", () => {
     const b = mount(() => <Book title="x" width={120} color="red" />);
     expect(root(b.container).style.getPropertyValue("--ds-book-width")).toBe("120px");
     expect(root(b.container).style.getPropertyValue("--ds-book-color")).toBe("red");
+    // Degenerate widths never reach the cover: non-finite / non-positive fall back to 180, below 96 clamps up.
+    for (const [width, expected] of [[0, "180px"], [-40, "180px"], [Number.NaN, "180px"], [Infinity, "180px"], [10, "96px"], [48, "96px"], [140.5, "140.5px"]] as const) {
+      const d = mount(() => <Book title="x" width={width} />);
+      expect(root(d.container).style.getPropertyValue("--ds-book-width")).toBe(expected);
+    }
+    const blank = mount(() => <Book title="x" color="  " />);
+    expect(root(blank.container).style.getPropertyValue("--ds-book-color")).toBe("var(--ds-primary)");
   });
   it("merges custom style", () => {
     const { container } = mount(() => <Book title="x" style={{ margin: "4px" }} />);
