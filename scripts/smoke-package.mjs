@@ -161,7 +161,10 @@ symlinkSync(join(installed, pkg.bin.ds), packedBin);
 const ds = (...args) => JSON.parse(execFileSync(packedBin, [...args, "--json"], { encoding: "utf8" }));
 assert.equal(ds("docs", "lookup", "Button").name, "Button", "ds docs lookup Button");
 assert.ok(ds("tokens", "primary").length > 0, "ds tokens primary");
-console.log("  ok: ds reads the packed registry and tokens through the .bin symlink");
+// The generated index ships in lib/, so the answers a consumer gets are the ones a clone gives.
+assert.ok(ds("template", "login-01").components.length > 0, "ds template login-01");
+assert.ok(ds("component", "TextField").props.length > 0, "ds component TextField");
+console.log("  ok: ds reads the packed registry, index and tokens through the .bin symlink");
 
 step("linked checkout (npm link): build and the ds CLI");
 // A symlink to the repository instead of a copy: the app resolves lib/ as built and cli/ds.mjs as committed.

@@ -78,14 +78,18 @@ import { PromptInput, type PromptInputMessage } from "@neaguio/design-system/pro
 
 ## The `ds` CLI (for you and your agents)
 
-The package installs a zero-dependency `ds` command that answers "which component, and how?" from the registry the docs are built from:
+The package installs a zero-dependency `ds` command that answers "which component, and how?" without reading source or scraping docs:
 
 ```bash
+npx ds template login-01 --json     # the components a template is built from, in order, required or optional
+npx ds component TextField --json   # one component's contract: import, props, variants, tokens
 npx ds docs suggest "settings page with email field and save"
 npx ds docs lookup Button --json
 npx ds docs list --category forms
 npx ds tokens primary
 ```
+
+An agent working in an app that uses this package runs the first two. `ds template` and `ds component` (aliases: `ds block`, `ds templates`, `ds docs template`, `ds docs component`) read `cli/index.json`, generated from the components' source and the docs' block examples and committed with the package, so the answer never depends on parsing anything at run time; `--json` output is described by [`cli/schema.json`](cli/schema.json). `ds list` and `ds search <term>` find the right name first, and cover templates as well as components.
 
 The docs site also serves an [`llms.txt`](https://design-system.sentimentbox.workers.dev/llms.txt).
 

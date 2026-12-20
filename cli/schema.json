@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://design-system.sentimentbox.workers.dev/cli/schema.json",
+  "title": "Shapes the ds CLI prints with --json, and of the index it reads",
+  "description": "One file, one $defs entry per shape. cli/test/index.test.mjs validates every command's --json output — all of them, not a sample — and cli/index.json against it, so a change to what the CLI prints is a change here first.",
+  "type": "object",
+  "$defs": {
+    "name": { "type": "string", "minLength": 1 },
+    "import": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "from"],
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "from": { "type": "string", "minLength": 1, "description": "The specifier an app imports from: the package, or the package and a component subpath." }
+      }
+    },
+    "prop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "required", "description", "source"],
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "type": { "type": "string", "minLength": 1 },
+        "required": { "type": "boolean" },
+        "default": { "type": "string" },
+        "values": { "type": "array", "items": { "type": "string" } },
+        "description": { "type": "string" },
+        "note": { "type": "string" },
+        "source": { "enum": ["source", "registry"], "description": "source: read from the component's TypeScript. registry: documented in cli/registry.json but inherited (a native attribute the component forwards)." }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "kind", "package", "import", "file", "description", "props", "variants", "tokens"],
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "kind": { "enum": ["component", "hook", "function", "value"] },
+        "package": { "type": "string" },
+        "entry": { "type": ["string", "null"], "description": "The subpath segment, when the package publishes one." },
+        "import": { "$ref": "#/$defs/import" },
+        "file": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": ["string", "null"] },
+        "inherits": { "type": "array", "items": { "type": "string" }, "description": "Prop types the index does not expand, e.g. the native attribute set the component forwards." },
+        "props": { "type": "array", "items": { "$ref": "#/$defs/prop" } },
+        "variants": {
+          "type": "array",
+          "description": "Props that take a fixed set of values.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "values"],
+            "properties": { "name": { "$ref": "#/$defs/name" }, "values": { "type": "array", "items": { "type": "string" } } }
+          }
+        },
+        "tokens": { "type": "array", "items": { "type": "string", "pattern": "^--ds-" } },
+        "useWhen": { "type": "array", "items": { "type": "string" } },
+        "avoidWhen": { "type": "array", "items": { "type": "string" } },
+        "related": { "type": "array", "items": { "$ref": "#/$defs/name" } },
+        "example": { "type": ["string", "null"] }
+      }
+    },
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "category", "description", "package", "file", "components"],
+      "properties": {
+        "id": { "$ref": "#/$defs/name" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "package": { "type": "string" },
+        "file": { "type": "string" },
+        "components": {
+          "type": "array",
+          "description": "In the order the template first uses them.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "required", "count", "kind", "import"],
+            "properties": {
+              "name": { "$ref": "#/$defs/name" },
+              "required": { "type": "boolean", "description": "false when it only ever renders in a branch: the template works without it." },
+              "count": { "type": "integer", "minimum": 1 },
+              "kind": { "enum": ["component", "hook", "function", "value"] },
+              "import": { "$ref": "#/$defs/import" }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name", "category", "description"],
+      "properties": {
+        "kind": { "enum": ["component", "template"] },
+        "name": { "$ref": "#/$defs/name" },
+        "title": { "type": "string" },
+        "category": { "type": ["string", "null"] },
+        "description": { "type": "string" },
+        "entry": { "type": ["string", "null"] },
+        "import": { "$ref": "#/$defs/import" },
+        "components": { "type": "integer", "minimum": 0, "description": "Templates only: how many components it is built from." },
+        "score": { "type": "number" }
+      }
+    },
+    "componentList": { "type": "array", "items": { "$ref": "#/$defs/summary" } },
+    "templateList": { "type": "array", "items": { "$ref": "#/$defs/summary" } },
+    "search": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "#/$defs/summary" },
+          { "type": "object", "required": ["score"], "properties": { "score": { "type": "number" } } }
+        ]
+      }
+    },
+    "index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "package", "generator", "components", "templates"],
+      "properties": {
+        "version": { "const": 1 },
+        "package": { "type": "string" },
+        "generator": { "const": "scripts/index/gen.mjs" },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "kind", "entry", "import", "file", "description", "inherits", "props", "tokens"],
+            "properties": {
+              "name": { "$ref": "#/$defs/name" },
+              "kind": { "enum": ["component", "hook", "function", "value"] },
+              "entry": { "type": ["string", "null"] },
+              "import": { "$ref": "#/$defs/import" },
+              "file": { "type": "string" },
+              "description": { "type": ["string", "null"] },
+              "inherits": { "type": "array", "items": { "type": "string" } },
+              "props": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "type", "required"],
+                  "properties": {
+                    "name": { "$ref": "#/$defs/name" },
+                    "type": { "type": "string" },
+                    "required": { "type": "boolean" },
+                    "default": { "type": "string" },
+                    "values": { "type": "array", "items": { "type": "string" } },
+                    "description": { "type": "string" },
+                    "note": { "type": "string" }
+                  }
+                }
+              },
+              "tokens": { "type": "array", "items": { "type": "string", "pattern": "^--ds-" } }
+            }
+          }
+        },
+        "templates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "title", "category", "description", "file", "components"],
+            "properties": {
+              "id": { "$ref": "#/$defs/name" },
+              "title": { "type": "string" },
+              "category": { "type": "string" },
+              "description": { "type": "string" },
+              "file": { "type": "string" },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "required", "count"],
+                  "properties": {
+                    "name": { "$ref": "#/$defs/name" },
+                    "required": { "type": "boolean" },
+                    "count": { "type": "integer", "minimum": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
