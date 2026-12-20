@@ -31,7 +31,7 @@ export function AlertDialog(props: AlertDialogProps) {
   const d = createDialog({ open: () => props.open, defaultOpen: props.defaultOpen, onOpenChange: (v) => props.onOpenChange?.(v) });
   return (
     <>
-      <DialogTrigger dialog={d} class="ds-alert-dialog__trigger">{props.trigger}</DialogTrigger>
+      <DialogTrigger dialog={d} class="ds-modal__trigger">{props.trigger}</DialogTrigger>
       <DialogPortal dialog={d}>
         <DialogOverlay dialog={d} class="ds-modal__overlay ds-alert-dialog__overlay" />
         <div class="ds-modal__positioner ds-alert-dialog__positioner" dir={dir()}>

@@ -7,7 +7,7 @@ import { Button } from "../../../components/Button";
 const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Dialog title (required). Labels the dialog."],
   ["description", "JSX.Element", "-", "Explains the consequence. Sets aria-describedby."],
-  ["trigger", "JSX.Element", "-", "Button that opens the dialog."],
+  ["trigger", "JSX.Element", "-", "Opens the dialog. A Button (or other control) stays the only tab stop; text is wrapped in a button."],
   ["children", "JSX.Element", "-", "Optional extra content above the buttons."],
   ["variant", '"default" | "danger"', '"default"', "danger styles the action as destructive."],
   ["actionLabel", "JSX.Element", '"Continue"', "Label of the confirming button."],
@@ -62,6 +62,20 @@ export default function AlertDialogPage() {
             onAction={() => setDeleted(true)}
           />
           <span>{deleted() ? "Project deleted." : "Project exists."}</span>
+        </Example>
+      </Section>
+
+      <Section title="Long words" description="A title, description or body with a long unbreakable word (a URL, a hash) breaks inside the panel instead of spilling past it, and button labels that do not fit side by side wrap.">
+        <Example code={`<AlertDialog trigger={<Button variant="secondary">Open</Button>} title="https://example.com/a-very-long-unbroken-path">…</AlertDialog>`}>
+          <AlertDialog
+            trigger={<Button variant="secondary">Long words</Button>}
+            title="https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            description="A verylongunbreakablewordthatexceedsthewidthofthemobiledialogpanelwithno spaces at all inside it."
+            cancelLabel="Keep my unsaved changes"
+            actionLabel="Discard draft permanently"
+          >
+            <p>Body with a long unbreakable token https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd end.</p>
+          </AlertDialog>
         </Example>
       </Section>
 
