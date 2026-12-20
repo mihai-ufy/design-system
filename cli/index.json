@@ -3333,7 +3333,7 @@
           "name": "children",
           "type": "JSX.Element",
           "required": true,
-          "description": "Trigger content, rendered inside the anchor that reveals the card on hover or focus."
+          "description": "Trigger content, rendered inside the trigger that reveals the card on hover or focus."
         },
         {
           "name": "content",
@@ -3345,7 +3345,7 @@
           "name": "href",
           "type": "string",
           "required": false,
-          "description": "Link target for the trigger. Without it the anchor takes no keyboard focus, so only hover opens the card."
+          "description": "Link target for the trigger. Without it the trigger is a `<button>` instead of a link; it still takes keyboard focus, so hover and focus both open the card."
         },
         {
           "name": "placement",
