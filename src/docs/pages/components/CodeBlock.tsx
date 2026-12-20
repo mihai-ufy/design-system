@@ -28,12 +28,13 @@ export default function CodeBlockPage() {
       <Section title="Filename and line numbers" description={<><code>filename</code> replaces the language label in the header.</>}>
         <Example align="stretch" code={`<CodeBlock filename="App.tsx" lineNumbers code={source} />`}>
           <CodeBlock filename="App.tsx" lineNumbers code={`import { Button } from "./Button";\n\nexport const App = () => <Button>Save</Button>;`} />
+          <CodeBlock filename="averylongunbreakablefilenamethatexceedstheheader.tsx" code={`const answer = 42;`} />
         </Example>
       </Section>
 
       <Section title="Max height" description={<>Long output such as a log scrolls inside the block past <code>maxHeight</code>; the header stays in view.</>}>
-        <Example align="stretch" code={`<CodeBlock filename="build.log" maxHeight={160} code={log} />`}>
-          <CodeBlock filename="build.log" maxHeight={160} code={Array.from({ length: 30 }, (_, i) => `[${String(i + 1).padStart(2, "0")}] step ${i + 1} done`).join("\n")} />
+        <Example align="stretch" code={`<CodeBlock filename="build.log" lineNumbers maxHeight={160} code={log} />`}>
+          <CodeBlock filename="build.log" lineNumbers maxHeight={160} code={Array.from({ length: 120 }, (_, i) => `[${String(i + 1).padStart(2, "0")}] step ${i + 1} done`).join("\n")} />
         </Example>
       </Section>
 

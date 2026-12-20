@@ -1,9 +1,16 @@
 @layer ds {
-.ds-codeblock { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); overflow: hidden; }
-.ds-codeblock__header { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-3);
+.ds-codeblock { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); overflow: hidden; min-width: 0; }
+.ds-codeblock__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-3);
   padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); }
-.ds-codeblock__title { font-size: var(--ds-text-xs); color: var(--ds-text-muted); }
+/* The title gives up width first: without min-width: 0 it stays at least its longest word wide, so an unbreakable
+   filename pushed the copy button 79px past a 390px block (measured in Chrome) where overflow: hidden clipped it.
+   overflow-wrap: anywhere breaks that word inside the header instead; the button aligns with the first line. */
+.ds-codeblock__title { min-width: 0; font-size: var(--ds-text-xs); color: var(--ds-text-muted); overflow-wrap: anywhere; }
+/* The shared Snippet copy button is a 28px strip; a header control takes --ds-control-height-sm like other controls. */
+.ds-codeblock .ds-snippet__copy { box-sizing: border-box; min-height: var(--ds-control-height-sm); }
 .ds-codeblock__pre { margin: 0; padding: var(--ds-space-3); overflow: auto; font: var(--ds-text-sm)/1.6 var(--ds-font-mono); color: var(--ds-text); text-align: left; }
 .ds-codeblock__pre:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: -2px; }
-.ds-codeblock__line[data-line]::before { content: attr(data-line); display: inline-block; width: 2.5ch; margin-inline-end: var(--ds-space-3); text-align: end; color: var(--ds-text-muted); user-select: none; }
+/* The gutter is as wide as the largest number (the component sets --ds-codeblock-gutter from the line count): a fixed
+   2.5ch gutter let "100" spill 4px into the code column, so lines past 99 started ragged against lines before them. */
+.ds-codeblock__line[data-line]::before { content: attr(data-line); display: inline-block; width: var(--ds-codeblock-gutter, 1ch); margin-inline-end: var(--ds-space-3); text-align: end; color: var(--ds-text-muted); user-select: none; }
 }

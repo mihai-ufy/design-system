@@ -21,6 +21,8 @@ export function CodeBlock(props: CodeBlockProps) {
   const rest = omit(props, "code", "language", "filename", "lineNumbers", "maxHeight", "class");
   const [copied, copy, failed] = createCopy();
   const lines = () => props.code.replace(/\n$/, "").split("\n");
+  // The number gutter is as wide as the largest line number, so "100" does not spill into the code column.
+  const gutter = () => `${String(lines().length).length}ch`;
   return (
     <div {...rest} class={["ds-codeblock", props.class]}>
       <div class="ds-codeblock__header">
@@ -31,7 +33,7 @@ export function CodeBlock(props: CodeBlockProps) {
       </div>
       <pre
         class="ds-codeblock__pre" dir="ltr" tabindex="0"
-        style={props.maxHeight === undefined ? undefined : { "max-height": typeof props.maxHeight === "number" ? `${props.maxHeight}px` : props.maxHeight }}
+        style={props.maxHeight === undefined ? { "--ds-codeblock-gutter": gutter() } : { "max-height": typeof props.maxHeight === "number" ? `${props.maxHeight}px` : props.maxHeight, "--ds-codeblock-gutter": gutter() }}
       ><code>
         <For each={lines()}>{(l, i) => (
           <span class="ds-codeblock__line" data-line={props.lineNumbers ? i() + 1 : undefined}>{l}{"\n"}</span>

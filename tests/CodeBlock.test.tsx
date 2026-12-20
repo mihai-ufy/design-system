@@ -43,6 +43,15 @@ describe("CodeBlock", () => {
     expect(pre(none).style.maxHeight).toBe("");
     expect(pre(none).hasAttribute("maxheight")).toBe(false);
     expect(getComputedStyle(pre(none)).overflowY).toBe("auto");
+    // A long unbreakable title shrinks below its longest word (so it breaks inside the header instead of pushing
+    // the copy button out), and the copy button takes the control-height token, not the Snippet strip's 28px.
+    const titleStyle = getComputedStyle(full.querySelector(".ds-codeblock__title")!);
+    expect(titleStyle.minWidth).toBe("0px");
+    expect(titleStyle.overflowWrap).toBe("anywhere");
+    expect(getComputedStyle(full.querySelector("button")!).minHeight).toBe("32px"); // --ds-control-height-sm
+    // The number gutter is as wide as the largest line number, so "100" does not spill into the code column.
+    for (const [count, gutter] of [[1, "1ch"], [9, "1ch"], [10, "2ch"], [99, "2ch"], [100, "3ch"]] as const)
+      expect(pre(mount(() => <CodeBlock code={Array.from({ length: count }, () => "x").join("\n")} lineNumbers />).container).style.getPropertyValue("--ds-codeblock-gutter")).toBe(gutter);
   });
   // The flags reverting after 1.5 s is createCopy's (tests/createCopy.test.tsx).
   it("the labelled non-submit button copies the full code, trailing newline included, and says Copied or Copy failed", async () => {
