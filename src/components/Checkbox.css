@@ -1,17 +1,20 @@
 @layer ds {
 .ds-checkbox { position: relative; display: inline-flex; align-items: flex-start; gap: var(--ds-space-2); font-size: var(--ds-text-md); color: var(--ds-text); }
+/* The text column gives up width first, so a long word breaks instead of pushing the control off a narrow container. */
+.ds-checkbox > div { min-width: 0; }
 .ds-checkbox--sm { font-size: var(--ds-text-sm); }
-.ds-checkbox__control { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; margin-top: 0;
-  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-border); color: var(--ds-on-primary);
+.ds-checkbox__control { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; margin-top: 0;
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); background: var(--ds-surface); color: var(--ds-on-primary);
   cursor: pointer; transition: background 0.15s, border-color 0.15s; }
 .ds-checkbox--sm .ds-checkbox__control { width: 16px; height: 16px; margin-top: 1px; }
+.ds-checkbox__control::before { content: ""; position: absolute; inset: -4px; }
 .ds-checkbox__control[data-checked], .ds-checkbox__control[data-indeterminate] { background: var(--ds-primary); border-color: var(--ds-primary); }
 .ds-checkbox__control[data-invalid] { border-color: var(--ds-danger); background: var(--ds-danger-soft); }
 .ds-checkbox__control[data-invalid][data-checked], .ds-checkbox__control[data-invalid][data-indeterminate] { background: var(--ds-danger); }
 .ds-checkbox__input:focus-visible + .ds-checkbox__control { outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); }
 .ds-checkbox--sm .ds-checkbox__icon { width: 12px; height: 12px; }
-.ds-checkbox__label { cursor: pointer; line-height: 1.4; }
-.ds-checkbox__description { display: block; font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
+.ds-checkbox__label { cursor: pointer; line-height: 1.4; overflow-wrap: anywhere; }
+.ds-checkbox__description { display: block; font-size: var(--ds-text-sm); color: var(--ds-text-muted); overflow-wrap: anywhere; }
 .ds-checkbox[data-disabled] { opacity: 0.5; }
 .ds-checkbox[data-disabled] .ds-checkbox__control, .ds-checkbox[data-disabled] .ds-checkbox__label { cursor: not-allowed; }
 /* The native input stays in the accessibility tree and the tab order; the control beside it draws it. */

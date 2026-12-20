@@ -8,3 +8,9 @@ const boxes = extract((s: State) => [...s.document.querySelectorAll(".ds-checkbo
 export const checkbox_aria_matches_state = always(() => boxes.current.every((b) => b.aria === null || b.aria === String(b.checked) || (b.aria === "mixed" && b.ind)));
 const names = extract((s: State) => [...s.document.querySelectorAll(".ds-checkbox")].map((c) => (c.querySelector(".ds-checkbox__label")?.textContent ?? "").trim().length > 0));
 export const checkbox_has_label = always(() => names.current.every(Boolean));
+// A checkbox is a square box, not a circle: square rect and a token corner radius, never the pill radius.
+const controlShapes = extract((s: State) => [...s.document.querySelectorAll(".ds-checkbox__control")].map((c) => {
+  const r = c.getBoundingClientRect();
+  return { square: r.width === r.height, radius: s.window.getComputedStyle(c).borderTopLeftRadius };
+}));
+export const checkbox_control_is_a_square_box = always(() => controlShapes.current.every((c) => c.square && c.radius !== "9999px"));
