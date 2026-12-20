@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "../src/components/InputGroup";
 
 describe("InputGroup", () => {
@@ -120,5 +120,24 @@ describe("InputGroup", () => {
     await user.click(container.querySelectorAll(".ds-input-group__addon")[2]);
     expect(document.activeElement).toBe(container.querySelector("textarea"));
     expect(clicks).toEqual(["start", "button", "end", "textarea addon"]);
+  });
+  it("long addons shrink and break inside the group instead of pushing the control out", () => {
+    useStyles("src/components/Button.css", "src/components/InputGroup.css"); // Button.css first, as Button is imported before InputGroup.css
+    const { container } = mount(() => (
+      <InputGroup aria-label="Endpoint">
+        <InputGroupAddon><InputGroupText>https://subdomain.example-domain.com/api/v1/</InputGroupText></InputGroupAddon>
+        <InputGroupInput placeholder="key" aria-label="Key" />
+        <InputGroupAddon align="end"><InputGroupButton>Search</InputGroupButton></InputGroupAddon>
+      </InputGroup>
+    ));
+    const addon = container.querySelector(".ds-input-group__addon")!;
+    // The addon gives up width first, and its text breaks a long word instead of stretching the group.
+    expect([getComputedStyle(addon).flexShrink, getComputedStyle(addon).minWidth]).toEqual(["1", "0px"]);
+    expect([getComputedStyle(container.querySelector(".ds-input-group__text")!).whiteSpace, getComputedStyle(container.querySelector(".ds-input-group__text")!).overflowWrap]).toEqual(["normal", "anywhere"]);
+    // The control keeps a floor, so the addon shrinks rather than crushing it to nothing.
+    expect(getComputedStyle(container.querySelector("input")!).minWidth).toContain("64px");
+    // A long button label wraps inside the button instead of pushing the control out.
+    const button = container.querySelector(".ds-input-group__button")!;
+    expect([getComputedStyle(button).whiteSpace, getComputedStyle(button.querySelector(".ds-btn__label")!).overflowWrap]).toEqual(["normal", "anywhere"]);
   });
 });
