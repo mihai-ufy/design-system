@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Tabs } from "../src/components/Tabs";
 
 const items = [
@@ -115,6 +115,9 @@ describe("Tabs", () => {
 describe("Tabs keyboard", () => {
   it("arrow keys move focus and select, skipping disabled tabs and wrapping; Home/End jump", async () => {
     const fn = vi.fn();
+    const scrolls: unknown[] = [];
+    (HTMLElement.prototype as any).scrollIntoView = function (...args: unknown[]) { scrolls.push(args[0]); };
+    try {
     const { container, user } = mount(() => <Tabs items={items} onChange={fn} />);
     await user.tab();
     await user.keyboard("{ArrowRight}"); await settle();
@@ -131,6 +134,10 @@ describe("Tabs keyboard", () => {
     await user.keyboard("{End}"); await settle();
     expect(document.activeElement).toBe(tabs(container)[1]);
     expect(fn).toHaveBeenLastCalledWith("b");
+    // The newly focused tab is scrolled into the strip (it can sit beyond its right edge).
+    expect(scrolls.length).toBeGreaterThan(0);
+    expect(scrolls.at(-1)).toEqual({ block: "nearest", inline: "nearest" });
+    } finally { delete (HTMLElement.prototype as any).scrollIntoView; }
   });
   it("vertical tabs use Up/Down; Left/Right do nothing", async () => {
     const { container, user } = mount(() => <Tabs items={items} orientation="vertical" />);
@@ -168,11 +175,20 @@ describe("Tabs keyboard", () => {
     expect(panel.getAttribute("tabindex")).toBe("0");
   });
   it("positions the indicator under the selected tab", async () => {
+    useStyles("src/components/Tabs.css");
     const { container } = mount(() => <Tabs items={items} />);
     await settle();
     const ind = container.querySelector<HTMLElement>(".ds-tabs__indicator")!;
     expect(ind.style.getPropertyValue("--ds-tabs-indicator-size")).toMatch(/px$/);
     expect(ind.style.getPropertyValue("--ds-tabs-indicator-offset")).toMatch(/px$/);
+    // A strip wider than its container scrolls inside itself instead of pushing tabs off the page,
+    // tabs do not shrink below their label, and a long word in a panel breaks inside the panel.
+    const list = container.querySelector(".ds-tabs__list")!;
+    expect(getComputedStyle(list).overflowX).toBe("auto");
+    expect(getComputedStyle(list).overflowY).toBe("hidden");
+    expect(getComputedStyle(tabs(container)[0]).flexShrink).toBe("0");
+    expect(getComputedStyle(container.querySelector(".ds-tabs")!).minWidth).toBe("0px");
+    expect(getComputedStyle(container.querySelector(".ds-tabs__content")!).overflowWrap).toBe("break-word");
   });
 });
 
