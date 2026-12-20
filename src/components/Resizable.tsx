@@ -31,12 +31,16 @@ export function ResizablePanelGroup(props: ResizablePanelGroupProps) {
   let handles = 0;
   let el!: HTMLDivElement;
 
-  // Once all panels have registered, resolve defaults: unspecified panels share the remainder equally.
+  // Once all panels have registered, resolve defaults into sizes that total 100: unspecified panels share the
+  // remainder equally, and specified sizes that do not total 100 (30 + 30, or 120 on its own) are scaled to fill it.
+  // Sizes are clamped to each panel's min/max first, so a default outside its own limits does not leak through.
   onSettled(() => {
-    const defs = panels.map((p) => p.def());
-    const used = defs.reduce<number>((s, d) => s + (d ?? 0), 0);
+    const defs = panels.map((p) => { const d = p.def(); return d === undefined ? undefined : Math.min(Math.max(d, p.min()), p.max()); });
     const free = defs.filter((d) => d === undefined).length;
-    setSizes(defs.map((d) => d ?? Math.max(0, 100 - used) / free));
+    const used = defs.reduce<number>((s, d) => s + (d ?? 0), 0);
+    if (free && used < 100) setSizes(defs.map((d) => d ?? (100 - used) / free));
+    else if (used <= 0) setSizes(defs.map(() => 100 / defs.length)); // every default was 0: share equally
+    else setSizes(defs.map((d) => (d ?? 0) * (100 / used)));
   });
 
   const ctx: Ctx = {
@@ -120,7 +124,12 @@ export function ResizableHandle(props: ResizableHandleProps) {
   const [dragging, setDragging] = createSignal(false);
   const vertical = () => ctx.direction() === "vertical";
   const now = () => ctx.sizes()[index];
-  const min = () => ctx.cfg(index)?.min() ?? 0;
+  // The floor is the panel's own min, raised by what the next panel's max leaves for this one.
+  const min = () => {
+    const a = ctx.cfg(index), b = ctx.cfg(index + 1), s = ctx.sizes();
+    if (!a || !b || s[index] === undefined || s[index + 1] === undefined) return a?.min() ?? 0;
+    return Math.max(a.min(), s[index] + s[index + 1] - b.max());
+  };
   const max = () => {
     const s = ctx.sizes();
     const next = ctx.cfg(index + 1);
