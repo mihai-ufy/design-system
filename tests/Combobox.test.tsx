@@ -1,7 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { Combobox } from "../src/components/Combobox";
+import { MultiSelect } from "../src/components/MultiSelect";
 
 const opts = [
   { value: "apple", label: "Apple" },
@@ -69,15 +70,23 @@ describe("Combobox", () => {
     expect(input(container).getAttribute("aria-expanded")).toBe("false");
     expect(document.querySelector("[role=listbox]")).toBeNull();
   });
-  it("does not select disabled options by click or Enter", async () => {
+  it("arrows skip disabled options, hover and click cannot activate them", async () => {
     const fn = vi.fn();
     const { container, user, settle } = mount(() => <Combobox label="F" options={opts} onChange={fn} />);
-    await user.click(input(container));
-    await user.keyboard("{ArrowDown}{ArrowDown}{Enter}"); await settle();
-    expect(fn).not.toHaveBeenCalled();
+    await user.click(input(container)); await settle();
+    const active = () => document.querySelector("[data-active]")!.textContent!;
+    expect(active()).toBe("Apple");
+    await user.hover(options()[2]); await settle();
+    expect(active()).toBe("Apple");
+    expect(input(container).getAttribute("aria-activedescendant")).toBe(options()[0].id);
     await user.click(options()[2]); await settle();
     expect(fn).not.toHaveBeenCalled();
     expect(input(container).getAttribute("aria-expanded")).toBe("true");
+    // Apple -> Banana -> Date: the disabled Cherry is skipped, so Enter lands on Date.
+    await user.keyboard("{ArrowDown}{ArrowDown}"); await settle();
+    expect(active()).toBe("Date");
+    await user.keyboard("{Enter}"); await settle();
+    expect(fn).toHaveBeenCalledWith("date");
   });
   it("keyboard: ArrowDown opens, arrows move with wrap, Enter selects", async () => {
     const fn = vi.fn();
@@ -211,5 +220,18 @@ describe("Combobox", () => {
     const root = container.querySelector<HTMLElement>(".ds-combobox")!;
     expect(root.classList.contains("extra")).toBe(true);
     expect(root.style.width).toBe("500px");
+  });
+});
+
+describe("Combobox long labels", () => {
+  it("options and chips break an unbreakable word instead of overflowing", async () => {
+    const long = [{ value: "long", label: "Supercalifragilisticexpialidociouspneumonoultramicroscopicsilicavolcanoconiosis" }];
+    const { container, user, settle } = mount(() => <MultiSelect label="F" options={long} defaultValue={["long"]} />);
+    useStyles("src/components/Combobox.css");
+    const chip = container.querySelector(".ds-combobox__chip")!;
+    expect([getComputedStyle(chip).overflowWrap, getComputedStyle(chip).maxWidth, getComputedStyle(chip.querySelector(".ds-combobox__chip-remove")!).flexShrink]).toEqual(["anywhere", "100%", "0"]);
+    await user.click(input(container)); await settle();
+    const option = options()[0];
+    expect([getComputedStyle(option.querySelector(".ds-combobox__option-label")!).overflowWrap, getComputedStyle(option.querySelector(".ds-combobox__option-label")!).minWidth, getComputedStyle(option.querySelector(".ds-combobox__check")!).flexShrink]).toEqual(["anywhere", "0px", "0"]);
   });
 });
