@@ -79,12 +79,12 @@ describe("Field", () => {
     expect(look(wired)).toEqual({ ...base, input: { id: "ID", "aria-describedby": "ID-description" }, description: description("ID"), texts: ["Help"] });
   });
 
-  it("layout: vertical puts the label as close above the control as TextField's; horizontal puts it beside the control with a wider gap", () => {
+  it("layout: vertical puts the label as close above the control as TextField's; horizontal puts it beside the control with a wider gap; long words break inside instead of pushing past the field", () => {
     useStyles("src/components/field-base.css", "src/components/input-base.css", "src/components/Field.css", "src/components/TextField.css", "src/components/Label.css");
     const { container } = mount(() => <>
-      <Field label="Email">{(a) => <input {...a} class="ds-input" />}</Field>
+      <Field label="Email" description="Help" error="Bad">{(a) => <input {...a} class="ds-input" />}</Field>
       <TextField label="Email" />
-      <Field label="Email" orientation="horizontal">{(a) => <input {...a} />}</Field>
+      <Field label="Email" orientation="horizontal" description="Help" error="Bad">{(a) => <input {...a} />}</Field>
     </>);
     const [vertical, horizontal] = [...container.querySelectorAll(".ds-formfield")].map((f) => getComputedStyle(f));
     const textField = getComputedStyle(container.querySelector(".ds-textfield")!);
@@ -92,5 +92,14 @@ describe("Field", () => {
     const lineHeight = (sel: string) => getComputedStyle(container.querySelector(sel)!).lineHeight;
     expect(lineHeight(".ds-formfield__label")).toBe(lineHeight(".ds-textfield .ds-field__label"));
     expect([horizontal.flexDirection, horizontal.columnGap]).toEqual(["row", "8px"]);
+    // Every text slot gives up width first, so a long unbreakable word breaks inside the field.
+    const cs = (sel: string, scope: Element = container) => getComputedStyle(scope.querySelector(sel)!);
+    expect([vertical.minWidth, vertical.maxWidth]).toEqual(["0px", "100%"]);
+    for (const sel of [".ds-formfield__label", ".ds-formfield__control", ".ds-formfield__description", ".ds-formfield__error"])
+      expect(cs(sel).overflowWrap).toBe("anywhere");
+    expect([cs(".ds-formfield__label").minWidth, cs(".ds-formfield__body").minWidth, cs(".ds-formfield__control").minWidth]).toEqual(["0px", "0px", "0px"]);
+    // Horizontal: the label shrinks below its 10rem column while the body keeps a 64px floor for the control.
+    const h = container.querySelector(".ds-formfield--horizontal")!;
+    expect([cs(".ds-formfield__label", h).flexShrink, cs(".ds-formfield__label", h).minWidth, cs(".ds-formfield__body", h).minWidth.includes("64px")]).toEqual(["1", "0px", true]);
   });
 });
