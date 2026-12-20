@@ -100,7 +100,7 @@ describe("Text class", () => {
   it("status colors use the --ds-*-text tokens, warning included", () => {
     useStyles("src/components/Text.css");
     const color = (c: "danger" | "success" | "warning") => getComputedStyle(mount(() => <Text color={c}>x</Text>).container.firstElementChild!).color;
-    expect(color("danger")).toBe("rgb(220, 38, 38)");
+    expect(color("danger")).toBe("rgb(185, 28, 28)");
     expect(color("success")).toBe("rgb(4, 120, 87)");
     expect(color("warning")).toBe("rgb(180, 83, 9)");
   });

@@ -21,6 +21,7 @@ const semantic: [token: string, use: string][] = [
   ["--ds-text-muted", "Captions, hints, placeholders"],
   ["--ds-primary", "Main actions, links, selected state"],
   ["--ds-primary-hover", "Hover/pressed state of primary"],
+  ["--ds-primary-strong", "Primary fills that carry white text (4.5:1 in both themes)"],
   ["--ds-primary-soft", "Tinted backgrounds for info"],
   ["--ds-on-primary", "Text and icons on primary fills"],
   ["--ds-danger", "Destructive actions and errors"],
