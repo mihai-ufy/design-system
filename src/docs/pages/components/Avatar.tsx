@@ -78,6 +78,25 @@ export default function AvatarPage() {
         </Example>
       </Section>
 
+      <Section title="Group sizes" description="The overlap is 4px at every size and a covered avatar centres its initials in the part that stays visible, so two-letter initials are never cut off by the next avatar.">
+        <Example code={`<AvatarGroup>
+  <Avatar name="Walt Whitman" size="xs" />
+  <Avatar name="Will Wright" size="xs" />
+  <Avatar name="Ada Lovelace" size="xs" />
+</AvatarGroup>`}>
+          <div style={{ display: "flex", "flex-direction": "column", gap: "12px" }}>
+            <For each={["xs", "sm", "md", "lg", "xl"] as const}>{(s) => (
+              <AvatarGroup>
+                <Avatar name="Walt Whitman" size={s} />
+                <Avatar name="Will Wright" size={s} />
+                <Avatar name="Ada Lovelace" size={s} />
+                <Avatar name="2 more people" size={s} fallback="+2" />
+              </AvatarGroup>
+            )}</For>
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use square images cropped around the subject; they are cover-fitted.", <>Use AvatarGroup for stacked participants and summarize overflow with a count avatar via <code>fallback</code>.</>]}

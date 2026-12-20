@@ -27,7 +27,10 @@ export interface AvatarGroupProps {
 
 function initials(name: string) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+  // First code point, not first UTF-16 unit: an astral first letter (an emoji name) would otherwise be a lone surrogate.
+  const first = [...(parts[0] ?? "")][0] ?? "";
+  const last = parts.length > 1 ? [...parts[parts.length - 1]][0] : "";
+  return (first + last).toUpperCase();
 }
 
 /** Avatar showing the image once it has loaded, and initials (or `fallback`) before that or when it fails. */
