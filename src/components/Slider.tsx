@@ -36,7 +36,17 @@ export function Slider(props: SliderProps) {
   const id = () => props.id ?? generated;
   const min = () => props.min ?? 0;
   const max = () => props.max ?? 100;
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? untrack(min), (v) => props.onChange?.(v));
+  const [raw, setValue] = useControllable(() => props.value, props.defaultValue ?? untrack(min), (v) => props.onChange?.(v));
+  // The browser snaps a range input to the step grid (and clamps it to min/max) before reporting it, but a prop or
+  // defaultValue need not be on the grid: 123456 with step 1000 renders 123000 while the fill and readout kept 123456.
+  // Snap the value the input, fill and readout all read, so they never disagree.
+  const value = () => {
+    const v = raw(), lo = min(), hi = max(), st = props.step ?? 1;
+    if (!Number.isFinite(v)) return lo;
+    const clamped = Math.min(hi, Math.max(lo, v));
+    if (!Number.isFinite(st) || st <= 0) return clamped;
+    return Number((Math.min(hi, lo + Math.round((clamped - lo) / st) * st)).toFixed(10));
+  };
   const text = () => props.format?.(value()) ?? String(value());
   const pct = () => (max() > min() ? `${((value() - min()) / (max() - min())) * 100}%` : "0%");
   return (

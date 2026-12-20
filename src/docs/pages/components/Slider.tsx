@@ -38,9 +38,12 @@ export default function SliderPage() {
       <Section title="Steps and formatting" description={<>Use <code>min</code>, <code>max</code> and <code>step</code> for the range and <code>format</code> for the displayed value.</>}>
         <Example class="sdp__row" code={`<Slider label="Opacity" showValue min={0} max={1} step={0.1} defaultValue={0.5}
   format={(n) => \`\${Math.round(n * 100)}%\`} />
-<Slider label="Rating" showValue min={1} max={5} defaultValue={3} />`}>
+<Slider label="Rating" showValue min={1} max={5} defaultValue={3} />
+<Slider label="Supercalifragilisticexpialidociousness" showValue min={0} max={1000000} step={1000} defaultValue={123456}
+  format={(n) => \`\${n.toLocaleString("en-US")} units\`} />`}>
           <Slider label="Opacity" showValue min={0} max={1} step={0.1} defaultValue={0.5} format={(n) => `${Math.round(n * 100)}%`} />
           <Slider label="Rating" showValue min={1} max={5} defaultValue={3} />
+          <Slider label="Supercalifragilisticexpialidociousness" showValue min={0} max={1000000} step={1000} defaultValue={123456} format={(n) => `${n.toLocaleString("en-US")} units`} />
         </Example>
       </Section>
 
