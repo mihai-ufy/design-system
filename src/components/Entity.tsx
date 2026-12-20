@@ -18,7 +18,7 @@ export function Entity(props: EntityProps) {
   const rest = omit(props, "title", "subtitle", "src", "media", "action", "class");
   return (
     <div {...rest} class={["ds-entity", props.class]}>
-      {props.media ?? <Avatar name={props.title} src={props.src} />}
+      <Show when={props.media} fallback={<Avatar name={props.title} src={props.src} />}><div class="ds-entity__media">{props.media}</div></Show>
       <div class="ds-entity__text">
         <div class="ds-entity__title">{props.title}</div>
         <Show when={props.subtitle}><div class="ds-entity__subtitle">{props.subtitle}</div></Show>
