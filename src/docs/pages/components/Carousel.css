@@ -9,7 +9,7 @@
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-bg-alt); color: var(--ds-text); font-size: var(--ds-text-lg); }
 .car__wrap--v .car__slide { margin: 0 0 var(--ds-space-2); height: 150px; }
 .car__wrap--cards { max-width: 720px; }
-.car__cell { flex-basis: 50%; box-sizing: border-box; padding-inline: var(--ds-space-2); }
+.car__cell { flex-basis: 50%; padding-inline: var(--ds-space-2); }
 .car__card { display: flex; flex-direction: column; gap: var(--ds-space-4); height: 100%; box-sizing: border-box; }
 .car__card .ds-card__title { margin: 0; }
 .car__card .ds-card__footer { margin-top: auto; }
