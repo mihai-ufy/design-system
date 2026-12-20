@@ -7609,12 +7609,14 @@
           "name": "value",
           "type": "number",
           "required": false,
-          "description": "Current value; omit for an indeterminate bar."
+          "description": "Current value; omit for an indeterminate bar. Clamped to 0…max; NaN reads as 0 and infinities clamp to the ends."
         },
         {
           "name": "max",
           "type": "number",
-          "required": false
+          "required": false,
+          "default": "100",
+          "description": "Upper bound (`aria-valuemax`). Default 100; a non-finite or non-positive value falls back to 100."
         },
         {
           "name": "tone",
