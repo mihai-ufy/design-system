@@ -11393,7 +11393,7 @@
             "success",
             "warning"
           ],
-          "description": "Default \"default\". The status colors use the `--ds-*-text` tokens, readable on light and dark backgrounds."
+          "description": "Default \"default\". The colored variants use the `--ds-*-text` tokens, readable on light and dark backgrounds."
         },
         {
           "name": "truncate",
@@ -11417,6 +11417,7 @@
         "--ds-danger-text",
         "--ds-font-mono",
         "--ds-primary",
+        "--ds-primary-text",
         "--ds-success-text",
         "--ds-text",
         "--ds-text-lg",

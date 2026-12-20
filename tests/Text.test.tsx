@@ -27,10 +27,25 @@ describe("Text", () => {
     expect(c).not.toContain("ds-text--md");
   });
   it("truncate and mono flags", () => {
+    useStyles("src/components/Text.css");
     const { container } = mount(() => <Text truncate mono>x</Text>);
     const c = container.firstElementChild!.className;
     expect(c).toContain("ds-text--truncate");
     expect(c).toContain("ds-text--mono");
+    // inline-block, so overflow and the ellipsis also apply when the element is inline (as="span").
+    const cs = getComputedStyle(container.firstElementChild!);
+    expect(cs.display).toBe("inline-block");
+    expect(cs.maxWidth).toBe("100%");
+    expect(cs.overflow).toBe("hidden");
+    expect(cs.whiteSpace).toBe("nowrap");
+    expect(cs.textOverflow).toBe("ellipsis");
+  });
+  it("long words break and the text can give up width as a flex or grid item", () => {
+    useStyles("src/components/Text.css");
+    const { container } = mount(() => <Text>x</Text>);
+    const cs = getComputedStyle(container.firstElementChild!);
+    expect(cs.overflowWrap).toBe("anywhere");
+    expect(cs.minWidth).toBe("0px");
   });
   it("lines clamps to that many lines and keeps the caller's style", () => {
     useStyles("src/components/Text.css");
@@ -97,9 +112,10 @@ describe("Text class", () => {
     expect(cs.lineHeight).toBe("30px");
     expect(cs.fontWeight).toBe("600");
   });
-  it("status colors use the --ds-*-text tokens, warning included", () => {
+  it("text colors use the --ds-*-text tokens, primary included", () => {
     useStyles("src/components/Text.css");
-    const color = (c: "danger" | "success" | "warning") => getComputedStyle(mount(() => <Text color={c}>x</Text>).container.firstElementChild!).color;
+    const color = (c: "primary" | "danger" | "success" | "warning") => getComputedStyle(mount(() => <Text color={c}>x</Text>).container.firstElementChild!).color;
+    expect(color("primary")).toBe("rgb(79, 70, 229)"); // --ds-primary-strong: --ds-primary is 4.28:1 on the light background
     expect(color("danger")).toBe("rgb(185, 28, 28)");
     expect(color("success")).toBe("rgb(4, 120, 87)");
     expect(color("warning")).toBe("rgb(180, 83, 9)");
