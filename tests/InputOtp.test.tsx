@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal, flush } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { InputOtp } from "../src/components/InputOtp";
 
 const slots = (c: HTMLElement) => Array.from(c.querySelectorAll<HTMLInputElement>("input.ds-input-otp__slot"));
@@ -45,6 +45,15 @@ describe("InputOtp", () => {
     const h = full.querySelector<HTMLInputElement>("input[type=hidden]")!;
     expect(h.name).toBe("otp");
     expect(h.value).toBe("a1");
+
+    // Slots shrink below 40px instead of overflowing a narrow host, and a raw initial value is cleaned and cut to length,
+    // so the slots and the hidden input always agree.
+    useStyles("src/components/InputOtp.css");
+    const slotStyle = getComputedStyle(slots(plain)[0]);
+    expect([slotStyle.flexShrink, slotStyle.minWidth, slotStyle.height]).toEqual(["1", "0px", "48px"]);
+    const over = mount(() => <InputOtp length={4} defaultValue="1a234" name="code" />).container;
+    expect(values(over)).toEqual(["1", "2", "3", "4"]);
+    expect(over.querySelector<HTMLInputElement>("input[type=hidden]")!.value).toBe("1234");
   });
   it("typing skips rejected characters, auto-advances, and fires onComplete each time the code becomes complete", async () => {
     const onComplete = vi.fn();
@@ -66,7 +75,8 @@ describe("InputOtp", () => {
     expect(onComplete.mock.calls).toEqual([["1234"], ["1235"]]);
   });
   it("is a single tab stop on the slot where input goes next; arrows stop there; Backspace on an empty slot clears the one before", async () => {
-    const { container, user } = mount(() => <><button>before</button><InputOtp length={4} defaultValue="12" /><button>after</button></>);
+    const onChange = vi.fn();
+    const { container, user } = mount(() => <><button>before</button><InputOtp length={4} defaultValue="12" onChange={onChange} /><button>after</button></>);
     const s = slots(container);
     expect(s.map((el) => el.tabIndex)).toEqual([-1, -1, 0, -1]);
     await user.click(container.querySelector("button")!);
@@ -79,12 +89,20 @@ describe("InputOtp", () => {
     expect(document.activeElement).toBe(s[0]);
     await user.keyboard("{ArrowRight}{ArrowRight}{ArrowRight}");
     expect(document.activeElement).toBe(s[2]);
-    await user.keyboard("{Backspace}");
-    expect(document.activeElement).toBe(s[1]);
-    expect(s[1].value).toBe("");
-    await user.keyboard("{Backspace}");
-    expect(s[0].value).toBe("");
+    await user.keyboard("{Home}");
     expect(document.activeElement).toBe(s[0]);
+    await user.keyboard("{End}");
+    expect(document.activeElement).toBe(s[2]);
+    await user.keyboard("{ArrowLeft}{Delete}"); // Delete clears the focused slot and stays there.
+    expect(document.activeElement).toBe(s[1]);
+    expect(values(container)).toEqual(["1", "", "", ""]);
+    await user.keyboard("{Backspace}"); // On an empty slot: clears the one before and moves there.
+    expect(document.activeElement).toBe(s[0]);
+    expect(s[0].value).toBe("");
+    await user.keyboard("{Backspace}"); // On an empty first slot there is nothing to clear: no duplicate onChange.
+    expect(document.activeElement).toBe(s[0]);
+    expect(values(container)).toEqual(["", "", "", ""]);
+    expect(onChange.mock.calls).toEqual([["1"], [""]]);
     expect(s.map((el) => el.tabIndex)).toEqual([0, -1, -1, -1]);
   });
   it("an input event keeps only a character typed next to the old one, and an emptied slot clears (Android Backspace)", async () => {
