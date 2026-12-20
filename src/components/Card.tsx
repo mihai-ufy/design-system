@@ -16,9 +16,9 @@ export interface CardProps extends JSX.HTMLAttributes<HTMLElement> {
   interactive?: boolean;
   /** Footer content (actions, metadata): a `<footer>` under a divider, its children in a row spaced apart. */
   footer?: JSX.Element;
-  /** Renders the whole card as a link (`<a class="ds-card">`) with the interactive styles. Don't nest links or buttons inside. */
+  /** Renders the whole card as a link (`<a class="ds-card">`) with the interactive styles. Don't nest links or buttons inside. An empty (or whitespace-only) href renders a `<section>` instead. */
   href?: string;
-  /** Link target, for use with href. */
+  /** Link target, for use with href. `target="_blank"` gets `rel="noopener noreferrer"` unless you pass `rel`. */
   target?: string;
   /** Link rel, for use with href. */
   rel?: string;
@@ -29,15 +29,24 @@ export interface CardProps extends JSX.HTMLAttributes<HTMLElement> {
  * an `<a>` when href is set; other attributes (id, tabindex, aria-*, event handlers) are forwarded to it.
  */
 export function Card(props: CardProps) {
-  const rest = omit(props, "title", "variant", "padding", "interactive", "footer", "class", "children");
+  const rest = omit(props, "title", "variant", "padding", "interactive", "footer", "href", "target", "rel", "class", "children");
+  /** An empty href would render a dead `<a href="">` that reloads the page, so it counts as no href. */
+  const isLink = () => !!props.href?.trim();
   return (
-    <Dynamic component={props.href === undefined ? "section" : "a"} {...rest} class={[
+    <Dynamic
+      component={isLink() ? "a" : "section"}
+      {...rest}
+      href={isLink() ? props.href : undefined}
+      target={isLink() ? props.target : undefined}
+      rel={isLink() ? props.rel ?? (props.target === "_blank" ? "noopener noreferrer" : undefined) : undefined}
+      class={[
         "ds-card",
         `ds-card--${props.variant ?? "default"}`,
         `ds-card--pad-${props.padding ?? "md"}`,
-        (props.interactive || props.href !== undefined) && "ds-card--interactive",
+        (props.interactive || isLink()) && "ds-card--interactive",
         props.class,
-      ]}>
+      ]}
+    >
       <Show when={props.title}><h3 class="ds-card__title">{props.title}</h3></Show>
       {props.children}
       <Show when={props.footer}><footer class="ds-card__footer">{props.footer}</footer></Show>
