@@ -4867,7 +4867,7 @@
         "from": "@neaguio/design-system/input-group"
       },
       "file": "src/components/InputGroup.tsx",
-      "description": "Muted text that doesn't wrap, for an addon: a prefix, unit or character count. Other attributes go on the span.",
+      "description": "Muted text for an addon: a prefix, unit or character count. Stays on one line unless the group is too narrow, then it breaks inside the addon. Other attributes go on the span.",
       "inherits": [
         "JSX.HTMLAttributes<HTMLSpanElement>"
       ],

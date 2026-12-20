@@ -16,7 +16,7 @@ const addonProps: PropRow[] = [
 ];
 const partProps: PropRow[] = [
   ["InputGroupInput / InputGroupTextarea", "native attributes", "-", 'Borderless control that fills the group (the textarea is at least 64px tall and resizes vertically). Disabled when it or the group is; aria-invalid="true" when the group is invalid, otherwise its own.'],
-  ["InputGroupText", "span attributes", "-", "Muted text that doesn't wrap, such as a prefix, unit or character count."],
+  ["InputGroupText", "span attributes", "-", "Muted text, such as a prefix, unit or character count: on one line, breaking inside the addon only when the group is too narrow."],
   ["InputGroupButton", "ButtonProps", 'variant "ghost", size "sm"', "Compact Button for use inside an addon; disabled when it or the group is."],
 ];
 
@@ -68,6 +68,24 @@ export default function InputGroupPage() {
             <InputGroupTextarea placeholder="Write a message" aria-label="Message" maxlength={280} onInput={(e) => setText(e.currentTarget.value)} />
             <InputGroupAddon align="end"><InputGroupText>{text().length} / 280</InputGroupText></InputGroupAddon>
           </InputGroup>
+        </Example>
+      </Section>
+
+      <Section title="Long addons" description="A long unbreakable prefix or suffix breaks inside the addon instead of pushing the control past a narrow container.">
+        <Example code={`<div style={{ "max-width": "200px" }}>
+  <InputGroup aria-label="Endpoint">
+    <InputGroupAddon><InputGroupText>https://subdomain.example-domain.com/api/v1/</InputGroupText></InputGroupAddon>
+    <InputGroupInput placeholder="key" aria-label="Key" />
+    <InputGroupAddon align="end"><InputGroupText>.example-domain.com</InputGroupText></InputGroupAddon>
+  </InputGroup>
+</div>`}>
+          <div style={{ "max-width": "200px" }}>
+            <InputGroup aria-label="Endpoint">
+              <InputGroupAddon><InputGroupText>https://subdomain.example-domain.com/api/v1/</InputGroupText></InputGroupAddon>
+              <InputGroupInput placeholder="key" aria-label="Key" />
+              <InputGroupAddon align="end"><InputGroupText>.example-domain.com</InputGroupText></InputGroupAddon>
+            </InputGroup>
+          </div>
         </Example>
       </Section>
 

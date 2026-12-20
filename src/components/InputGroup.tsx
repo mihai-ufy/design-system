@@ -113,7 +113,7 @@ export function InputGroupTextarea(props: InputGroupTextareaProps) {
 
 export interface InputGroupTextProps extends JSX.HTMLAttributes<HTMLSpanElement> {}
 
-/** Muted text that doesn't wrap, for an addon: a prefix, unit or character count. Other attributes go on the span. */
+/** Muted text for an addon: a prefix, unit or character count. Stays on one line unless the group is too narrow, then it breaks inside the addon. Other attributes go on the span. */
 export function InputGroupText(props: InputGroupTextProps) {
   const rest = omit(props, "class");
   return <span {...rest} class={["ds-input-group__text", props.class]} />;
