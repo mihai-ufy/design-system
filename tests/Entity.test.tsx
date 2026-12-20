@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { Entity } from "../src/components/Entity";
 
 describe("Entity", () => {
@@ -19,8 +19,20 @@ describe("Entity", () => {
   });
   it("media replaces avatar", () => {
     const { container } = mount(() => <Entity title="x" media={<i class="m" />} />);
-    expect(container.querySelector(".m")).not.toBeNull();
+    expect(container.querySelector(".ds-entity__media .m")).not.toBeNull();
     expect(container.querySelector(".ds-avatar")).toBeNull();
+    // The default avatar is not wrapped: it is flex: none on its own.
+    expect(mount(() => <Entity title="x" />).container.querySelector(".ds-entity__media")).toBeNull();
+  });
+  it("a long action or custom media gives up width first, the text keeps a 64px floor, and an action button wraps", () => {
+    useStyles("src/components/Entity.css");
+    const { container } = mount(() => <Entity title="T" media={<i />} action={<button class="ds-btn ds-btn--sm">Go</button>} />);
+    const cs = (s: string) => getComputedStyle(container.querySelector(s)!);
+    expect([cs(".ds-entity__media").flexShrink, cs(".ds-entity__media").minWidth]).toEqual(["1", "0px"]);
+    expect(cs(".ds-entity__text").minWidth).toContain("64px");
+    expect([cs(".ds-entity__action").flexShrink, cs(".ds-entity__action").minWidth]).toEqual(["1", "0px"]);
+    const btn = cs(".ds-entity__action .ds-btn");
+    expect([btn.whiteSpace, btn.height, btn.minHeight, btn.overflowWrap]).toEqual(["normal", "auto", "32px", "anywhere"]);
   });
   it("merges class, forwards attrs, does not leak own props; class has no stray text", () => {
     const { container } = mount(() => <Entity title="T" subtitle="S" src="a.png" media={<i />} action={<b />} class="k" id="e" />);

@@ -35,6 +35,20 @@ export default function EntityPage() {
         </Example>
       </Section>
 
+      <Section title="Narrow container" description="The text keeps a 64px floor: a long action label wraps inside the button and custom media gives up width, instead of crushing the title to nothing.">
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <Entity
+    title="Platform team"
+    subtitle="12 members"
+    action={<Button size="sm" variant="secondary">Invite new members to the platform</Button>}
+  />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Entity title="Platform team" subtitle="12 members" action={<Button size="sm" variant="secondary">Invite new members to the platform</Button>} />
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use it in lists of people, teams or projects.", "Keep the subtitle short; long text is truncated."]}
