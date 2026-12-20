@@ -164,10 +164,10 @@ describe("PromptInput", () => {
     const click = vi.spyOn(input, "click");
     await user.click(attach(container));
     expect(click).toHaveBeenCalledTimes(1);
-    await user.upload(input, [file("a.txt", 1023), file("b.txt", 1024), file("notes.markdown", 1024 * 1024)]);
+    await user.upload(input, [file("a.txt", 1023), file("b.txt", 1024), file("README", 1024 * 1024)]);
     await settle();
     const texts = () => [...container.querySelectorAll(".ds-pi__file")].map((e) => e.textContent);
-    expect(texts()).toEqual(["TXTa.txt1023 B", "TXTb.txt1.0 KB", "MARKnotes.markdown1.0 MB"]);
+    expect(texts()).toEqual(["TXTa.txt1023 B", "TXTb.txt1.0 KB", "README1.0 MB"]); // README has no extension: no badge inventing one from its name
     expect(container.querySelector(".ds-pi__files")!.getAttribute("aria-label")).toBe("Attachments");
     expect(send(container).disabled).toBe(false);
 
@@ -181,6 +181,9 @@ describe("PromptInput", () => {
     form.dispatchEvent(over);
     await settle();
     expect(over.defaultPrevented).toBe(true);
+    expect(form.classList.contains("ds-pi--drag")).toBe(true);
+    form.dispatchEvent(Object.assign(new Event("dragleave", { bubbles: true }), { relatedTarget: ta(container) }));
+    await settle();
     expect(form.classList.contains("ds-pi--drag")).toBe(true);
     form.dispatchEvent(new Event("dragleave", { bubbles: true }));
     await settle();
@@ -204,11 +207,11 @@ describe("PromptInput", () => {
     // Remove hands focus to the next file's Remove, else the previous one's, else the text field.
     await user.click(remove(container, "b.txt"));
     await settle();
-    expect(document.activeElement).toBe(remove(container, "notes.markdown"));
+    expect(document.activeElement).toBe(remove(container, "README"));
     await user.click(remove(container, "spec.pdf"));
     await settle();
     expect(document.activeElement).toBe(remove(container, "photo.png"));
-    expect(chips(container)).toEqual(["a.txt", "notes.markdown", "photo.png"]);
+    expect(chips(container)).toEqual(["a.txt", "README", "photo.png"]);
     expect(attach(container).disabled).toBe(false);
     await user.type(ta(container), "ab{Backspace}");
     await settle();
@@ -219,14 +222,18 @@ describe("PromptInput", () => {
     await user.keyboard("{Backspace}");
     await settle();
     expect(ta(container).value).toBe("");
-    expect(chips(container)).toEqual(["a.txt", "notes.markdown"]);
+    expect(chips(container)).toEqual(["a.txt", "README"]);
     await user.click(send(container));
-    expect(onSubmit).toHaveBeenCalledWith({ text: "", attachments: [expect.objectContaining({ name: "a.txt" }), expect.objectContaining({ name: "notes.markdown" })] });
+    expect(onSubmit).toHaveBeenCalledWith({ text: "", attachments: [expect.objectContaining({ name: "a.txt" }), expect.objectContaining({ name: "README" })] });
     await settle();
     expect(container.querySelector(".ds-pi__files")).toBeNull();
-    await user.upload(input, [file("z.txt")]);
+    await user.upload(input, [file(".gitignore"), file("archive.")]);
     await settle();
-    await user.click(remove(container, "z.txt"));
+    expect(texts()).toEqual([".gitignore10 B", "archive.10 B"]); // a leading or trailing dot is not an extension
+    await user.click(remove(container, ".gitignore"));
+    await settle();
+    expect(document.activeElement).toBe(remove(container, "archive."));
+    await user.click(remove(container, "archive."));
     await settle();
     expect(document.activeElement).toBe(ta(container));
   });
