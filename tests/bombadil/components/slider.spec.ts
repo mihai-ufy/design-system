@@ -21,3 +21,8 @@ export const slider_value_in_bounds = always(() => sliders.current.every((x) => 
 export const slider_fill_matches_value = always(() =>
   sliders.current.every((x) => x.max <= x.min || Math.abs(parseFloat(x.pct) - ((x.v - x.min) / (x.max - x.min)) * 100) < 0.01));
 export const slider_has_label = always(() => sliders.current.every((x) => x.labelled));
+
+const heads = extract((s: State) =>
+  [...s.document.querySelectorAll(".ds-slider__head")].map((h) => ({ scroll: h.scrollWidth, client: h.clientWidth })));
+/** A long label or readout breaks inside the head instead of spilling past the slider. */
+export const slider_head_fits = always(() => heads.current.every((h) => h.scroll <= h.client));
