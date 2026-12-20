@@ -23,6 +23,17 @@ describe("Capacity", () => {
     { props: { value: 100 }, now: "100", on: "1111111111", tone: "danger" },
     { props: { value: 50, segments: 4 }, now: "50", on: "1100", tone: "ok" },
     { props: { value: 9, max: 10 }, now: "9", max: "10", on: "1111111110", tone: "danger" },
+    // Degenerate inputs sanitize instead of leaking NaN or a negative bound into the meter.
+    { props: { value: NaN }, now: "0", on: "0000000000", tone: "ok" },
+    { props: { value: Infinity }, now: "100", on: "1111111111", tone: "danger" },
+    { props: { value: -Infinity }, now: "0", on: "0000000000", tone: "ok" },
+    { props: { value: 30, max: 0 }, max: "100", now: "30", on: "1110000000", tone: "ok" },
+    { props: { value: 30, max: -5 }, max: "100", now: "30", on: "1110000000", tone: "ok" },
+    { props: { value: 30, max: NaN }, max: "100", now: "30", on: "1110000000", tone: "ok" },
+    { props: { value: 30, segments: 0 }, now: "30", on: "1110000000", tone: "ok" },
+    { props: { value: 30, segments: -3 }, now: "30", on: "1110000000", tone: "ok" },
+    { props: { value: 30, segments: NaN }, now: "30", on: "1110000000", tone: "ok" },
+    { props: { value: 30, segments: 2.7 }, now: "30", on: "10", tone: "ok" },
     { props: { value: 5, max: 10, segments: 3, label: "Disk" }, now: "5", max: "10", label: "Disk", on: "110", tone: "ok" },
     {
       props: { value: 1, class: "k", "data-q": "1", "aria-label": "Used", role: "progressbar", children: "kids" },

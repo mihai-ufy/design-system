@@ -3,11 +3,11 @@ import { omit, For } from "solid-js";
 import type { JSX } from "@solidjs/web";
 
 export interface CapacityProps extends JSX.HTMLAttributes<HTMLDivElement> {
-  /** Used amount, 0 to max; clamped into that range for `aria-valuenow` and the filled segments. */
+  /** Used amount, 0 to max; clamped into that range for `aria-valuenow` and the filled segments. NaN reads as 0, infinities clamp to the ends. */
   value: number;
-  /** Total capacity (`aria-valuemax`). Default 100. */
+  /** Total capacity (`aria-valuemax`). Default 100; a non-finite or non-positive value falls back to 100. */
   max?: number;
-  /** Number of segments; value / max of them are filled, rounded to the nearest. Default 10. */
+  /** Number of segments; value / max of them are filled, rounded to the nearest. Default 10; a non-finite value below 1 falls back to 10, fractional values round down. */
   segments?: number;
   /** Accessible name of the meter: its `aria-label`, which an `aria-label` attribute can't override. Default "Capacity". */
   label?: string;
@@ -19,12 +19,19 @@ export interface CapacityProps extends JSX.HTMLAttributes<HTMLDivElement> {
  */
 export function Capacity(props: CapacityProps) {
   const rest = omit(props, "value", "max", "segments", "label", "class", "children");
-  const max = () => props.max ?? 100;
-  const n = () => props.segments ?? 10;
-  const clamped = () => Math.min(max(), Math.max(0, props.value));
+  // A non-finite or non-positive max would make every ratio NaN or negative, so fall back to the default.
+  const max = () => (Number.isFinite(props.max) && (props.max as number) > 0 ? (props.max as number) : 100);
+  const n = () => {
+    const s = props.segments ?? 10;
+    return Number.isFinite(s) && s >= 1 ? Math.floor(s) : 10;
+  };
+  const clamped = () => (Number.isNaN(props.value) ? 0 : Math.min(max(), Math.max(0, props.value)));
   const filled = () => Math.round((clamped() / max()) * n());
-  const ratio = () => props.value / max();
-  const tone = () => (ratio() >= 0.9 ? "danger" : ratio() >= 0.7 ? "warning" : "ok");
+  // The tone follows the clamped value, so out-of-range values read as the end they clamp to.
+  const tone = () => {
+    const ratio = clamped() / max();
+    return ratio >= 0.9 ? "danger" : ratio >= 0.7 ? "warning" : "ok";
+  };
   return (
     <div
       {...rest}

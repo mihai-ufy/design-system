@@ -1,8 +1,9 @@
 @layer ds {
-.ds-capacity { display: inline-flex; gap: 2px; height: 16px; }
+/* Segments keep their 6px width but shrink below it and grow to fill a stretched host, so many segments fit a narrow container and a flex: 1 host leaves no dead space. */
+.ds-capacity { display: inline-flex; gap: 2px; height: 16px; min-width: 0; max-width: 100%; box-sizing: border-box; }
 .ds-capacity--ok { --ds-capacity-color: var(--ds-primary); }
 .ds-capacity--warning { --ds-capacity-color: var(--ds-warning); }
 .ds-capacity--danger { --ds-capacity-color: var(--ds-danger); }
-.ds-capacity__seg { width: 6px; border-radius: var(--ds-radius-sm); background: var(--ds-border); }
+.ds-capacity__seg { flex: 1 1 auto; width: 6px; min-width: 0; border-radius: var(--ds-radius-sm); background: var(--ds-border); }
 .ds-capacity__seg--on { background: var(--ds-capacity-color); }
 }

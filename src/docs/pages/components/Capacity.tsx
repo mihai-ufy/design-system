@@ -3,9 +3,9 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Capacity } from "../../../components/Capacity";
 
 const props: PropRow[] = [
-  ["value", "number", "required", "Used amount, clamped to 0…max."],
-  ["max", "number", "100", "Total capacity."],
-  ["segments", "number", "10", "Number of segments; value / max of them are filled, rounded to the nearest."],
+  ["value", "number", "required", "Used amount, clamped to 0…max; NaN reads as 0 and infinities clamp to the ends."],
+  ["max", "number", "100", "Total capacity; a non-finite or non-positive value falls back to 100."],
+  ["segments", "number", "10", "Number of segments; value / max of them are filled, rounded to the nearest. A non-finite value below 1 falls back to 10, fractional values round down."],
   ["label", "string", '"Capacity"', "Accessible name; an aria-label attribute can't override it."],
   ["class", "string", "-", "Extra class names on the root."],
   ["...rest", "div attributes", "-", "id, style, data-* and so on go to the root; role is always meter and children are ignored."],
@@ -35,6 +35,16 @@ export default function CapacityPage() {
       <Section title="Custom segments" description={<>Use <code>max</code> and <code>segments</code> for small counts such as seats.</>}>
         <Example code={`<Capacity value={3} max={5} segments={5} label="Seats used" />`}>
           <Capacity value={3} max={5} segments={5} label="Seats used" />
+        </Example>
+      </Section>
+
+      <Section title="Narrow containers" description="Segments shrink to share a narrow host instead of pushing past it, so forty segments fit a 200px container.">
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <Capacity value={30} segments={40} label="Many segments" />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Capacity value={30} segments={40} label="Many segments" />
+          </div>
         </Example>
       </Section>
 
