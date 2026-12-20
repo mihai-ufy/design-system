@@ -13,3 +13,10 @@ const groups = extract((s: State) => [...s.document.querySelectorAll(".ds-resiza
 }));
 export const resizable_value_within_bounds = always(() => handles.current.every((h) => h.now >= h.min && h.now <= h.max));
 export const resizable_panels_sum_to_100 = always(() => groups.current.every((g) => g.count === 0 || Math.abs(g.total - 100) < 0.5));
+
+const grips = extract((s: State) => [...s.document.querySelectorAll(".ds-resizable__grip")].map((g) => {
+  const r = g.getBoundingClientRect();
+  return { w: r.width, h: r.height };
+}));
+// A grip inside a 1px handle must not shrink to the handle's width: both axes keep their designed size.
+export const resizable_grip_not_squashed = always(() => grips.current.every((g) => g.w >= 14 && g.h >= 14));

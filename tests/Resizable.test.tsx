@@ -2,12 +2,13 @@ import { describe, it, expect, vi } from "vitest";
 import { mount, settle } from "./helpers";
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../src/components/Resizable";
 
-function setup(opts: { direction?: "horizontal" | "vertical"; onLayout?: (s: number[]) => void; disabled?: boolean } = {}) {
+function setup(opts: { direction?: "horizontal" | "vertical"; onLayout?: (s: number[]) => void; disabled?: boolean;
+  secondDefault?: number; secondMin?: number; secondMax?: number } = {}) {
   const m = mount(() => (
     <ResizablePanelGroup direction={opts.direction} onLayout={opts.onLayout}>
       <ResizablePanel defaultSize={30} minSize={20} maxSize={70}>A</ResizablePanel>
       <ResizableHandle withHandle disabled={opts.disabled} />
-      <ResizablePanel>B</ResizablePanel>
+      <ResizablePanel defaultSize={opts.secondDefault} minSize={opts.secondMin} maxSize={opts.secondMax}>B</ResizablePanel>
     </ResizablePanelGroup>
   ));
   const group = m.container.querySelector(".ds-resizable") as HTMLElement;
@@ -31,6 +32,15 @@ describe("Resizable", () => {
     expect(grows()).toEqual(["30", "70"]);
     expect(handle.getAttribute("aria-valuenow")).toBe("30");
     expect(handle.querySelector(".ds-resizable__grip")).not.toBeNull();
+    // Defaults that do not total 100 are scaled to 100, not left as a 30/30 that renders 50/50.
+    const scaled = setup({ secondDefault: 30 });
+    await scaled.settle();
+    expect(scaled.grows()).toEqual(["50", "50"]);
+    expect(scaled.handle.getAttribute("aria-valuenow")).toBe("50");
+    const clamped = setup({ secondDefault: 120 });
+    await clamped.settle();
+    expect(clamped.grows().reduce((a, g) => a + Number(g), 0)).toBeCloseTo(100);
+    expect(clamped.handle.getAttribute("aria-valuenow")).toBe("23");
   });
   it("separator ARIA", async () => {
     const { handle, settle } = setup();
@@ -40,12 +50,10 @@ describe("Resizable", () => {
     expect(handle.getAttribute("aria-valuemin")).toBe("20");
     expect(handle.getAttribute("aria-valuemax")).toBe("70");
     expect(handle.tabIndex).toBe(0);
-  });
-  it("vertical group flips orientation", async () => {
-    const { group, handle, settle } = setup({ direction: "vertical" });
-    await settle();
-    expect(group.classList.contains("ds-resizable--vertical")).toBe(true);
-    expect(handle.getAttribute("aria-orientation")).toBe("horizontal");
+    // The floor is raised by what the next panel's max leaves for this one: 100 - 60 = 40, not the panel's own 20.
+    const capped = setup({ secondMax: 60 });
+    await capped.settle();
+    expect(capped.handle.getAttribute("aria-valuemin")).toBe("40");
   });
   it("arrow keys resize and call onLayout", async () => {
     const onLayout = vi.fn();
@@ -58,8 +66,10 @@ describe("Resizable", () => {
     key(handle, "ArrowLeft"); await settle();
     expect(handle.getAttribute("aria-valuenow")).toBe("30");
   });
-  it("vertical uses up/down keys", async () => {
-    const { handle, settle } = setup({ direction: "vertical" });
+  it("vertical group flips orientation and uses up/down keys", async () => {
+    const { group, handle, settle } = setup({ direction: "vertical" });
+    expect(group.classList.contains("ds-resizable--vertical")).toBe(true);
+    expect(handle.getAttribute("aria-orientation")).toBe("horizontal");
     await settle();
     key(handle, "ArrowRight"); await settle();
     expect(handle.getAttribute("aria-valuenow")).toBe("30");
