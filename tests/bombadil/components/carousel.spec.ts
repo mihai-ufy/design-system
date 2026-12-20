@@ -97,6 +97,8 @@ const cs = extract((s: State) => {
         && items.every((i) => i.getAttribute("role") === "group" && i.getAttribute("aria-roledescription") === "slide")
         && prev.getAttribute("aria-label") === "Previous slide" && next.getAttribute("aria-label") === "Next slide",
       slides: items.length,
+      // No slide's content spills past its own box (a long unbreakable word used to reach over the next slide).
+      fits: items.every((i) => (i as HTMLElement).scrollWidth <= (i as HTMLElement).clientWidth + 1 && (i as HTMLElement).scrollHeight <= (i as HTMLElement).clientHeight + 1),
       firstSlides: (w.__car.slides[label] ??= items.length) as number,
       // disabled or aria-disabled (the latter keeps focus on the button)
       prevDis: prev.disabled || prev.getAttribute("aria-disabled") === "true",
@@ -118,6 +120,7 @@ const onPage = extract((s: State) => s.window.location.hash === "#/components/ca
 const focusIn = extract((s: State) => !!s.document.activeElement?.closest(".ds-carousel"));
 
 export const carousel_aria = always(() => cs.current.every((c) => c.aria));
+export const carousel_slides_fit_inside_their_slide = always(() => cs.current.every((c) => c.fits));
 export const carousel_slide_count_constant = always(() => cs.current.every((c) => c.slides === c.firstSlides));
 export const carousel_buttons_match_position = always(() => cs.current.every((c) =>
   !c.settled || (c.prevDis === c.pos <= 2 && c.nextDis === c.pos >= c.max - 2)));
