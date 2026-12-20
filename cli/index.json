@@ -807,7 +807,8 @@
           "name": "width",
           "type": "number",
           "required": false,
-          "description": "Cover width in px."
+          "default": "180",
+          "description": "Cover width in px. Default 180; a non-finite or non-positive value falls back to 180 and values below 96 clamp up to 96."
         }
       ],
       "tokens": [
