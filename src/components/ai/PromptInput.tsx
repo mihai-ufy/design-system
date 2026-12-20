@@ -92,6 +92,12 @@ function formatSize(n: number) {
   return `${(n / 1024 / 1024).toFixed(1)} MB`;
 }
 
+/** The extension of a file name ("gz" for "a.tar.gz"), or "" when there is none: a leading dot (".gitignore") or a trailing one ("archive.") is part of the name, not an extension. */
+function fileExtension(name: string) {
+  const dot = name.lastIndexOf(".");
+  return dot > 0 && dot < name.length - 1 ? name.slice(dot + 1) : "";
+}
+
 /** Screen-reader announcement per status. */
 const STATUS_TEXT: Record<PromptInputStatus, string> = { ready: "", submitted: "Sending", streaming: "Responding", error: "Something went wrong" };
 
@@ -162,14 +168,14 @@ export function PromptInput(props: PromptInputProps) {
       aria-busy={pending() ? "true" : undefined}
       onSubmit={(e) => { e.preventDefault(); if (busy()) props.onStop?.(); else void submit(); }}
       onDragOver={(e) => { if (e.dataTransfer?.types.includes("Files")) { e.preventDefault(); setDragging(true); } }}
-      onDragLeave={() => setDragging(false)}
+      onDragLeave={(e) => { if (!e.relatedTarget || !e.currentTarget.contains(e.relatedTarget as Node)) setDragging(false); }}
       onDrop={(e) => { e.preventDefault(); setDragging(false); addFiles(e.dataTransfer?.files); }}
     >
       <Show when={files().length > 0}>
         <ul class="ds-pi__files" aria-label="Attachments">
           <For each={files()}>{(f) => (
             <li class="ds-pi__file">
-              <Badge tone="neutral" mono>{f.name.split(".").pop()!.slice(0, 4).toUpperCase()}</Badge>
+              <Show when={fileExtension(f.name)}>{(ext) => <Badge tone="neutral" mono>{ext().slice(0, 4).toUpperCase()}</Badge>}</Show>
               <span class="ds-pi__file-name" title={f.name}>{f.name}</span>
               <span class="ds-pi__file-size">{formatSize(f.size)}</span>
               <button type="button" class="ds-pi__file-remove" aria-label={`Remove ${f.name}`} disabled={pending()}
