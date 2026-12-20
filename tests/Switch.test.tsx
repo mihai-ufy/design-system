@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Switch, type SwitchProps } from "../src/components/Switch";
 
 const input = (c: HTMLElement) => c.querySelector("input")!;
@@ -89,6 +89,17 @@ describe("Switch", () => {
     expect([input(container).checked, drawn(container)]).toEqual([true, [true, true, true]]);
     await user.click(labels(container)[0]); await settle();
     expect([fn.mock.calls.at(-1), input(container).checked, drawn(container)]).toEqual([[false], true, [true, true, true]]);
+  });
+
+  it("a long label breaks inside a narrow container, and the track's hit area reaches 24px at sm", () => {
+    useStyles("src/components/Switch.css");
+    const { container } = mount(() => <Switch size="sm" label="x" />);
+    // The label gives up width first, and breaks a long word instead of pushing the track out.
+    expect(getComputedStyle(container.querySelector(".ds-switch")!).minWidth).toBe("0px");
+    const label = container.querySelector(".ds-switch__label")!;
+    expect([getComputedStyle(label).minWidth, getComputedStyle(label).overflowWrap]).toEqual(["0px", "anywhere"]);
+    // The sm track renders 22px tall (18px + padding): the hit strip grows 2px past it on every side.
+    expect(getComputedStyle(container.querySelector(".ds-switch__control")!, "::before").inset).toBe("-2px");
   });
 
   it("posts name=on while on; a reset returns an uncontrolled one to defaultChecked (reported through onChange) and a controlled one keeps its prop", async () => {
