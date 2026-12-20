@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { ButtonGroup, ButtonGroupSeparator } from "../src/components/ButtonGroup";
 import { Button } from "../src/components/Button";
 
@@ -10,15 +10,13 @@ describe("ButtonGroup", () => {
     expect(el(container).getAttribute("role")).toBe("group");
     expect(el(container).querySelectorAll("button.ds-btn").length).toBe(2);
   });
-  it("defaults to horizontal", () => {
-    const { container } = mount(() => <ButtonGroup><Button>A</Button></ButtonGroup>);
-    expect(el(container).getAttribute("data-orientation")).toBe("horizontal");
-    expect(el(container).className.trim()).toBe("ds-btn-group ds-btn-group--horizontal");
-  });
-  it("vertical orientation", () => {
-    const { container } = mount(() => <ButtonGroup orientation="vertical"><Button>A</Button></ButtonGroup>);
-    expect(el(container).getAttribute("data-orientation")).toBe("vertical");
-    expect(el(container).classList.contains("ds-btn-group--vertical")).toBe(true);
+  it("defaults to horizontal and vertical sets data-orientation and class", () => {
+    const h = mount(() => <ButtonGroup><Button>A</Button></ButtonGroup>);
+    expect(el(h.container).getAttribute("data-orientation")).toBe("horizontal");
+    expect(el(h.container).className.trim()).toBe("ds-btn-group ds-btn-group--horizontal");
+    const v = mount(() => <ButtonGroup orientation="vertical"><Button>A</Button></ButtonGroup>);
+    expect(el(v.container).getAttribute("data-orientation")).toBe("vertical");
+    expect(el(v.container).classList.contains("ds-btn-group--vertical")).toBe(true);
   });
   it("label becomes aria-label and is not leaked as attribute", () => {
     const { container } = mount(() => <ButtonGroup label="Text style"><Button>A</Button></ButtonGroup>);
@@ -37,14 +35,37 @@ describe("ButtonGroup", () => {
     expect(s.getAttribute("role")).toBe("separator");
     expect(s.getAttribute("aria-orientation")).toBe("vertical");
   });
-  it("separator inside vertical group is horizontal", () => {
-    const { container } = mount(() => <ButtonGroup orientation="vertical"><Button>A</Button><ButtonGroupSeparator orientation="horizontal" /></ButtonGroup>);
-    expect(container.querySelector(".ds-btn-group__separator")!.getAttribute("aria-orientation")).toBe("horizontal");
+  it("a separator with no orientation takes the enclosing group's direction", () => {
+    const v = mount(() => <ButtonGroup orientation="vertical"><Button>A</Button><ButtonGroupSeparator /></ButtonGroup>);
+    expect(v.container.querySelector(".ds-btn-group__separator")!.getAttribute("aria-orientation")).toBe("horizontal");
+    // An explicit orientation still wins over the group.
+    const e = mount(() => <ButtonGroup orientation="vertical"><Button>A</Button><ButtonGroupSeparator orientation="horizontal" /></ButtonGroup>);
+    expect(e.container.querySelector(".ds-btn-group__separator")!.getAttribute("aria-orientation")).toBe("horizontal");
   });
   it("clicks on buttons still work", () => {
     let n = 0;
     const { container } = mount(() => <ButtonGroup><Button onClick={() => n++}>A</Button></ButtonGroup>);
     (container.querySelector("button") as HTMLButtonElement).click();
     expect(n).toBe(1);
+  });
+  it("buttons shrink below their longest word and keep only their size's control-height floor", () => {
+    useStyles("src/components/Button.css", "src/components/ButtonGroup.css");
+    const { container } = mount(() => <ButtonGroup>
+      <Button size="sm">A</Button><Button>B</Button><Button size="lg">C</Button>
+    </ButtonGroup>);
+    const [sm, md, lg] = [...container.querySelectorAll(".ds-btn")];
+    const style = (b: Element) => getComputedStyle(b);
+    // min-width: 0 / white-space: normal / overflow-wrap: anywhere let a long unbreakable label wrap
+    // inside the button instead of pushing the group past its container (measured: 534px in a 200px host).
+    for (const b of [sm, md, lg]) {
+      expect(style(b).minWidth).toBe("0px");
+      expect(style(b).whiteSpace).toBe("normal");
+      expect(style(b).overflowWrap).toBe("anywhere");
+      // height: auto (not the fixed control height) lets align-items: stretch equalise mixed sizes.
+      expect(style(b).height).toBe("auto");
+    }
+    // Each size keeps its control height as a floor, so a wrapped label grows instead of clipping.
+    expect([style(sm).minHeight, style(md).minHeight, style(lg).minHeight]).toEqual(["32px", "40px", "48px"]);
+    expect(style(md.querySelector(".ds-btn__label")!).minWidth).toBe("0px");
   });
 });
