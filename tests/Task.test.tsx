@@ -160,7 +160,7 @@ describe("TaskItem", () => {
     expect(pending.color).toBe(done.color);
     expect(pending.borderInlineStartStyle || pending.borderLeftStyle).toBe("dashed");
     expect(done.borderInlineStartStyle || done.borderLeftStyle).toBe("solid");
-    expect(error.color).toBe("rgb(220, 38, 38)"); // --ds-danger-text: 4.8:1 on white, where --ds-danger is 3.8:1
+    expect(error.color).toBe("rgb(185, 28, 28)"); // --ds-danger-text: 6.5:1 on white, where --ds-danger is 3.8:1
     expect([done.color, running.color]).toEqual(["rgb(107, 107, 107)", "rgb(10, 10, 10)"]); // --ds-text-secondary, --ds-text
     const sr = getComputedStyle(container.querySelector(".ds-task__sr")!);
     expect(sr.position).toBe("absolute");

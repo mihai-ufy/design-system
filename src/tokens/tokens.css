@@ -19,6 +19,9 @@
   --ds-neutral: #9c9c9c;
   --ds-primary: var(--ds-indigo-500);
   --ds-primary-hover: var(--ds-indigo-600);
+  /* Darker than --ds-primary, theme-stable (unlike --ds-primary-hover, which lightens in dark): white text on it
+     holds 4.5:1 in both themes, where white on --ds-primary gives 4.47:1. For fills that carry text. */
+  --ds-primary-strong: var(--ds-indigo-600);
   --ds-primary-soft: var(--ds-indigo-100);
   --ds-secondary: #20970b;
   --ds-danger: var(--ds-red-500);
@@ -32,7 +35,7 @@
   /* text on soft tinted fills (status chips); darker than the base hue for contrast */
   --ds-success-text: #047857;
   --ds-warning-text: #b45309;
-  --ds-danger-text: #dc2626;
+  --ds-danger-text: #b91c1c;
 
   /* type */
   --ds-font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
