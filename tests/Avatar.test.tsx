@@ -28,10 +28,13 @@ describe("Avatar", () => {
   });
   it("defaults to md circle; size and square shape apply", () => {
     useStyles("src/components/Avatar.css");
-    const fallback = getComputedStyle(mount(() => <Avatar name="Ada Lovelace" />).container.querySelector(".ds-avatar__fallback")!);
+    const { container } = mount(() => <Avatar name="Ada Lovelace" />);
+    const fallback = getComputedStyle(container.querySelector(".ds-avatar__fallback")!);
     expect(fallback.overflowWrap).toBe("anywhere"); // a long custom fallback breaks inside its box
     expect(fallback.minWidth).toBe("0px");
     expect(fallback.overflow).toBe("hidden");
+    // Derived initials stay on one line: at xs in a group the cover padding shrank the box below two letters and stacked them.
+    expect(getComputedStyle(container.querySelector(".ds-avatar__initials")!).whiteSpace).toBe("nowrap");
     const a = mount(() => <Avatar name="A" />);
     const c = a.container.querySelector(".ds-avatar")!.className;
     expect(c).toContain("ds-avatar--md");
@@ -64,6 +67,47 @@ describe("Avatar", () => {
   it("exact class names without extras", () => {
     expect(mount(() => <Avatar name="A" />).container.querySelector(".ds-avatar")!.className).toBe("ds-avatar ds-avatar--md");
     expect(mount(() => <Avatar name="A" shape="square" size="sm" />).container.querySelector(".ds-avatar")!.className).toBe("ds-avatar ds-avatar--sm ds-avatar--square");
+  });
+  // Degenerate props read as their documented defaults / draw nothing, as in Modal: a non-string name used to
+  // throw in initials(), an unknown size drew a class with no stylesheet, and numeric class/src/title leaked.
+  // One test for the whole table: each case is a separate mount, checked in turn.
+  it("degenerate props read as defaults and draw nothing extra", async () => {
+    for (const name of [42, null, undefined, {}] as never[]) {
+      const { container } = mount(() => <Avatar name={name} />);
+      await settle();
+      expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("");
+      expect(container.querySelector(".ds-avatar")!.hasAttribute("aria-label")).toBe(false);
+    }
+    for (const ui of [
+      () => <Avatar name="Ada" size={"huge" as never} />,
+      () => <Avatar name="Ada" size={32 as never} />,
+    ]) {
+      const { container } = mount(ui);
+      expect(container.querySelector(".ds-avatar")!.className).toBe("ds-avatar ds-avatar--md");
+    }
+    const badClass = mount(() => <Avatar name="Ada" class={123 as never} />);
+    expect(badClass.container.querySelector(".ds-avatar")!.className).toBe("ds-avatar ds-avatar--md");
+    for (const src of ["   ", 123] as never[]) {
+      const { container } = mount(() => <Avatar name="Ada Lovelace" src={src} />);
+      await settle();
+      expect(container.querySelector(".ds-avatar__image")).toBeNull();
+      expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("AL");
+    }
+    const badTitle = mount(() => <Avatar name="Ada" title={5 as never} />);
+    expect(badTitle.container.querySelector(".ds-avatar")!.hasAttribute("title")).toBe(false);
+    for (const fallback of ["", false] as never[]) {
+      const { container } = mount(() => <Avatar name="Ada Lovelace" fallback={fallback} />);
+      await settle();
+      expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("AL");
+    }
+    expect(mount(() => <Avatar name="Ada" shape={"round" as never} />).container.querySelector(".ds-avatar")!.className).not.toContain("square");
+    const group = mount(() => <AvatarGroup class={9 as never} aria-label={3 as never}><Avatar name="A" /></AvatarGroup>);
+    expect(group.container.querySelector(".ds-avatar-group")!.className).toBe("ds-avatar-group");
+    expect(group.container.querySelector(".ds-avatar-group")!.hasAttribute("aria-label")).toBe(false);
+    const blankGroup = mount(() => <AvatarGroup aria-label="  "><Avatar name="A" /></AvatarGroup>);
+    expect(blankGroup.container.querySelector(".ds-avatar-group")!.hasAttribute("aria-label")).toBe(false);
+    const emptyGroup = mount(() => <AvatarGroup>{false as never}</AvatarGroup>);
+    expect(emptyGroup.container.querySelector(".ds-avatar-group")).toBeNull();
   });
 });
 

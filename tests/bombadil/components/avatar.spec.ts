@@ -29,3 +29,12 @@ const covered = extract((s: State) => {
   return out;
 });
 export const group_initials_not_covered = always(() => covered.current.length === 0);
+
+// Root classes are only ds-avatar tokens (a numeric class or an unknown size used to land a bare
+// `123` / `ds-avatar--huge` class).
+const roots = extract((s: State) => [...s.document.querySelectorAll(".ds-avatar")].map((a) => a.className));
+export const avatar_roots_carry_only_ds_classes = always(() => roots.current.every((c) =>
+  c.split(/\s+/).every((tok) => tok === "ds-avatar" || tok === "ds-avatar--square" || /^ds-avatar--(xs|sm|md|lg|xl)$/.test(tok))));
+const initialsRects = extract((s: State) => [...s.document.querySelectorAll(".ds-avatar__initials")]
+  .map((el) => (el as HTMLElement).getClientRects().length));
+export const initials_stay_on_one_line = always(() => initialsRects.current.every((n) => n === 1));
