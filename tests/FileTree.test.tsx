@@ -161,6 +161,39 @@ describe("FileTree", () => {
     },
   );
 
+  it("degenerate inputs draw nothing or fall back: bad files/status/expansion/label, file-folder collisions, deep indent", async () => {
+    // buildFileTree: non-arrays, bad entries, blank segments and unknown statuses drop out; duplicates keep the first.
+    expect(buildFileTree(undefined as never)).toEqual([]);
+    expect(buildFileTree(null as never)).toEqual([]);
+    expect(buildFileTree([null, { path: 42 }, {}, { path: "  " }, { path: "a/ /b" }, { path: "a.ts", status: "weird" as never }] as never)).toEqual([
+      { name: "a", path: "a", folder: true, status: undefined, children: [{ name: "b", path: "a/b", folder: false, status: undefined, children: [] }] },
+      { name: "a.ts", path: "a.ts", folder: false, status: undefined, children: [] },
+    ]);
+    expect(buildFileTree([{ path: "a.ts", status: "added" as const }, { path: "a.ts", status: "deleted" as const }])[0].status).toBe("added");
+    // A path with children is a folder in either entry order, and keeps no badge.
+    for (const order of [[{ path: "src" }, { path: "src/a.ts" }], [{ path: "src/a.ts" }, { path: "src", status: "deleted" as const }]] as const) {
+      const t = buildFileTree(order as never);
+      expect([t[0].folder, t[0].status, t[0].children.map((c) => c.path)]).toEqual([true, undefined, ["src/a.ts"]]);
+    }
+
+    // Mounted: a non-array defaultExpanded reads as none (a string must not open folders by substring), a blank
+    // label falls back, and a deep path's indent stops at six steps so its name keeps room.
+    const deep = "a/b/c/d/e/f/g/h/i/file.ts";
+    const { container } = mount(() => <FileTree files={[{ path: deep, status: "added" as const }]} defaultExpanded={"a" as never} aria-label="  " />);
+    const tree = container.querySelector<HTMLElement>("[role=tree]")!;
+    expect(tree.getAttribute("aria-label")).toBe("Changed files");
+    expect(names(container)).toEqual(["a"]);
+    expect(item(container, "a").getAttribute("aria-expanded")).toBe("false");
+    const chain = deep.split("/").slice(0, -1).map((_, i, a) => a.slice(0, i + 1).join("/"));
+    const expandedAll = mount(() => <FileTree files={[{ path: deep }]} defaultExpanded={["a", ...chain, "a", 42, "nope"] as never} />);
+    const leaf = item(expandedAll.container, deep);
+    expect(leaf.getAttribute("aria-level")).toBe("10");
+    expect(leaf.getAttribute("style")).toContain("6 * var(--ds-space-4)");
+    expect(leaf.querySelector(".ds-filetree__name")!.textContent).toBe("file.ts");
+    // A string defaultExpanded must not open the "a" folder above by substring match either.
+    expect(container.querySelector(".ds-filetree__badge")).toBeNull();
+  });
+
   it("Enter and Space select a file, also when it is already selected, and open or close a folder; a focused row becomes the tab stop", async () => {
     const fn = vi.fn();
     const { container, user } = mount(() => <FileTree files={files} onSelect={fn} />);
