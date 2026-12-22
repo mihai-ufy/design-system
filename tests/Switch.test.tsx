@@ -46,6 +46,17 @@ describe("Switch", () => {
     [{ disabled: true }, { input: { ...base.input, disabled: "" }, root: { ...base.root, ...on("disabled") }, control: { ...base.control, ...on("disabled") }, thumb: { ...base.thumb, ...on("disabled") } }],
     [{ name: "dark" }, { input: { ...base.input, name: "dark" } }],
     [{ label: "Wi-Fi", class: "mine", title: "Turns Wi-Fi on" }, { root: { class: "ds-switch ds-switch--md mine", title: "Turns Wi-Fi on" }, labels: ["Wi-Fi"] }],
+    // Degenerate props read as the defaults: no unstyled size class, no truthy-string state, no blank attrs.
+    [{ size: "xl" as any }, {}],
+    [{ checked: "false" as any }, {}],
+    [{ checked: "true" as any }, {}],
+    [{ defaultChecked: "true" as any }, {}],
+    [{ disabled: "false" as any }, {}],
+    [{ name: "   " }, {}],
+    [{ name: 123 as any }, {}],
+    [{ title: "   " }, {}],
+    [{ class: 123 as any }, {}],
+    [{ label: "   " }, { input: { type: "checkbox", role: "switch", class: "ds-switch__input", id: "ID" }, labels: ["   "] }],
   ])("renders %j", (props, expected) => {
     const { container } = mount(() => <Switch label="x" {...props} />);
     expect(look(container)).toEqual({ ...base, ...expected });
@@ -79,6 +90,12 @@ describe("Switch", () => {
     expect([fnDisabled.mock.calls, c.checked, drawn(container, 2)]).toEqual([[], false, [false, false, false]]);
   });
 
+  it("a non-function onChange does not throw on a press, and the switch still toggles", async () => {
+    const { container, user } = mount(() => <Switch label="x" onChange={"nope" as any} />);
+    await user.click(controls(container)[0]); await settle();
+    expect([input(container).checked, drawn(container)]).toEqual([true, [true, true, true]]);
+  });
+
   it("controlled: a press only reports onChange, and the input follows the prop", async () => {
     const [checked, setChecked] = createSignal(false);
     const fn = vi.fn();
@@ -98,8 +115,11 @@ describe("Switch", () => {
     expect(getComputedStyle(container.querySelector(".ds-switch")!).minWidth).toBe("0px");
     const label = container.querySelector(".ds-switch__label")!;
     expect([getComputedStyle(label).minWidth, getComputedStyle(label).overflowWrap]).toEqual(["0px", "anywhere"]);
-    // The sm track renders 22px tall (18px + padding): the hit strip grows 2px past it on every side.
-    expect(getComputedStyle(container.querySelector(".ds-switch__control")!, "::before").inset).toBe("-2px");
+    // The track is border-box, so its declared 32x18 is the rendered box (padding stays inside);
+    // the sm hit strip grows 3px past it on every side, reaching 24px tall.
+    const control = container.querySelector(".ds-switch__control")!;
+    expect([getComputedStyle(control).boxSizing, getComputedStyle(control).width, getComputedStyle(control).height]).toEqual(["border-box", "32px", "18px"]);
+    expect(getComputedStyle(control, "::before").inset).toBe("-3px");
   });
 
   it("posts name=on while on; a reset returns an uncontrolled one to defaultChecked (reported through onChange) and a controlled one keeps its prop", async () => {

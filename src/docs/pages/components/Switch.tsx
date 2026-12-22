@@ -5,14 +5,14 @@ import { Switch } from "../../../components/Switch";
 
 const props: PropRow[] = [
   ["label", "JSX.Element", "-", "Required. Visible label in a <label for>, also the accessible name; clicking it toggles the switch."],
-  ["checked", "boolean", "-", "Controlled state: a press only calls onChange, and the input keeps this value until you update it."],
-  ["defaultChecked", "boolean", "false", "Initial state when uncontrolled, and the state a form reset returns to."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "Track, thumb and label text size."],
-  ["disabled", "boolean", "false", "Disables the input (it leaves the tab order) and dims the whole control."],
-  ["name", "string", "-", "Form field name: the form posts name=on while the switch is on, nothing while it is off."],
-  ["onChange", "(checked: boolean) => void", "-", "Called with the new state when the user toggles the switch, and when a form reset changes an uncontrolled one."],
+  ["checked", "boolean", "-", "Controlled state: a press only calls onChange, and the input keeps this value until you update it. Only boolean true/false count; any other value reads as uncontrolled."],
+  ["defaultChecked", "boolean", "false", "Initial state when uncontrolled, and the state a form reset returns to. Only boolean true counts."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Track, thumb and label text size. Any other value reads as \"md\"."],
+  ["disabled", "boolean", "false", "Disables the input (it leaves the tab order) and dims the whole control. Only boolean true counts."],
+  ["name", "string", "-", "Form field name: the form posts name=on while the switch is on, nothing while it is off. A blank name draws no name attribute."],
+  ["onChange", "(checked: boolean) => void", "-", "Called with the new state when the user toggles the switch, and when a form reset changes an uncontrolled one. Only a function counts."],
   ["class", "string", "-", "Class for the root element."],
-  ["title", "string", "-", "Tooltip text for the whole control (title attribute on the root)."],
+  ["title", "string", "-", "Tooltip text for the whole control (title attribute on the root). A blank title draws no attribute."],
 ];
 
 export default function SwitchPage() {
