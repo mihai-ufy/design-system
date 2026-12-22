@@ -9790,7 +9790,69 @@
         "List",
         "MobileStepper"
       ]
+    },
+    {
+      "name": "Toolbar",
+      "status": "available",
+      "category": "layout",
+      "description": "The inner bar of an app bar or drawer, and a sized action row on its own (MUI-style): a flex row centred on a 56px line (64px from the 640px breakpoint), or a flat 48px when dense, with horizontal gutters that disableGutters drops. It draws no surface, shadow or border of its own; the host supplies those.",
+      "keywords": [
+        "toolbar",
+        "app bar",
+        "drawer",
+        "header",
+        "action bar",
+        "gutters",
+        "dense"
+      ],
+      "import": "Toolbar",
+      "exports": [
+        "Toolbar"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"regular\" | \"dense\"",
+          "default": "\"regular\"",
+          "description": "Height: regular is 56px (64px from the 640px breakpoint), dense is a flat 48px. Any other value reads as \"regular\"."
+        },
+        {
+          "name": "disableGutters",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts. Drops the horizontal gutter padding (16px, 24px from 640px), so the content runs edge to edge."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Leading content, a spacer and trailing actions, aligned on one centre line. Blank or empty children draw nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <div>: id, data-*, aria-*, etc."
+        }
+      ],
+      "example": "<Toolbar><IconButton aria-label=\"Menu\"><Icon name=\"menu\" fallback={menu} /></IconButton><span>Settings</span><div style={{ flex: \"1 1 auto\" }} aria-hidden=\"true\" /><Button>Save</Button></Toolbar>",
+      "useWhen": [
+        "the inner row of an AppBar or Drawer, so every bar keeps one height and gutter",
+        "a sized action row that must line up with app bars and drawers"
+      ],
+      "avoidWhen": [
+        "a plain action row with no height contract (use Stack or ButtonGroup)",
+        "a top bar with its own surface, title and actions (use AppBar)"
+      ],
+      "related": [
+        "AppBar",
+        "Drawer",
+        "Stack",
+        "ButtonGroup"
+      ]
     }
-
   ]
 }

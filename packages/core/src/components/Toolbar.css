@@ -1,0 +1,18 @@
+@layer ds {
+/* Toolbar: a flex row centred on a fixed height line, with horizontal gutters. Regular is
+   56px and grows to 64px from the 640px (sm) breakpoint — the same line AppBar uses — and
+   dense is a flat 48px. Gutters are 16px, 24px from the same breakpoint, dropped entirely
+   by --no-gutters. No surface, shadow or border: the host supplies those. Children give up
+   width before the row overflows, as in Stack. */
+.ds-toolbar { box-sizing: border-box; display: flex; align-items: center; gap: var(--ds-space-3);
+  min-width: 0; max-width: 100%; min-height: 56px; padding: 0 var(--ds-space-4);
+  overflow-wrap: break-word; font-family: var(--ds-font); font-size: var(--ds-text-md);
+  line-height: var(--ds-leading-normal, 1.5); }
+@media (min-width: 640px) {
+  .ds-toolbar--regular { min-height: 64px; }
+  .ds-toolbar { padding-inline: var(--ds-space-6); }
+}
+.ds-toolbar--dense { min-height: 48px; }
+.ds-toolbar--no-gutters { padding-inline: 0; }
+.ds-toolbar > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+}
