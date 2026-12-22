@@ -518,7 +518,7 @@
           "name": "ratio",
           "type": "number",
           "required": false,
-          "description": "Width / height ratio, e.g. 16 / 9."
+          "description": "Width / height ratio, e.g. 16 / 9. A non-finite, non-positive or non-number value reads as 1, and the ratio clamps to 1/16…16."
         }
       ],
       "tokens": [
