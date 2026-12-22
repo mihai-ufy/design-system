@@ -2,6 +2,9 @@
 /* Capped at its host and laid out on fluid columns, so the grid shrinks into a narrow host instead of pushing past it
    (the fixed 7 x 36px grid was 278px wide whatever the host). */
 .ds-calendar { display: inline-block; box-sizing: border-box; width: calc(7 * 36px + 2 * var(--ds-space-3) + 2px); min-width: 0; max-width: 100%; padding: var(--ds-space-3); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg);
+  /* container-type: the shrinking below keys off this calendar's own width, not the viewport, so a 120px host on a
+     desktop shrinks the same way it does on a phone. */
+  container-type: inline-size; container-name: ds-calendar;
   background: var(--ds-surface); color: var(--ds-text); font-size: var(--ds-text-sm); }
 .ds-calendar__header { display: flex; align-items: center; justify-content: space-between; gap: var(--ds-space-2); min-width: 0; margin-bottom: var(--ds-space-2); }
 .ds-calendar__title { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -18,4 +21,18 @@
 .ds-calendar__day[aria-selected="true"] { background: var(--ds-primary); color: var(--ds-on-primary); opacity: 1; }
 .ds-calendar__day:disabled { opacity: 0.35; cursor: not-allowed; }
 .ds-calendar__day:focus-visible, .ds-calendar__nav:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 1px; }
+}
+
+/* Below the declared 278px the columns shrink (above); the day digits do not, so two-digit days clipped
+   (`overflow: hidden`) once a column dropped under ~14px. Digit size (and the header gap) step down with the
+   calendar's own width instead; at 100px a column is still 11px with 9px digits, and below that the type
+   needed to fit a column is not legible, so 100px is the floor. */
+@container ds-calendar (max-width: 140px) {
+  /* The header is a descendant, so its gap can shrink; the root's own padding cannot (a container is not
+     selected by its own query), so the 12px padding stands and the day column is what gives way. */
+  .ds-calendar__header { gap: var(--ds-space-1); }
+  .ds-calendar__day { font-size: var(--ds-text-xs); }
+}
+@container ds-calendar (max-width: 110px) {
+  .ds-calendar__day { font-size: 0.5625rem; }
 }
