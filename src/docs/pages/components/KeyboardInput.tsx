@@ -31,6 +31,16 @@ export default function KeyboardInputPage() {
         </Example>
       </Section>
 
+      <Section title="Long keys and narrow hosts" description="A keycap stays on one line and a combo wraps inside its host instead of pushing past it.">
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <KeyboardInput keys={["Control", "Shift", "Option", "Command", "Print Screen"]} />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <KeyboardInput keys={["Control", "Shift", "Option", "Command", "Print Screen"]} />
+          </div>
+        </Example>
+      </Section>
+
       <Section title="In text" description="Keycaps sit on the text baseline, so they can be used inline in hints and tooltips.">
         <Example code={`<p>Press <KeyboardInput size="sm" keys={["⌘", "K"]} /> to open the command menu.</p>`}>
           <p>Press <KeyboardInput size="sm" keys={["⌘", "K"]} /> to open the command menu.</p>
