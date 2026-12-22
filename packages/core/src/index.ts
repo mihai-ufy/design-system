@@ -3,6 +3,7 @@ export { Button, ButtonLink, type ButtonProps, type ButtonLinkProps } from "./co
 export { TextField, type TextFieldProps } from "./components/TextField";
 export { Card, type CardProps } from "./components/Card";
 export { Badge, type BadgeProps } from "./components/Badge";
+export { Chip, type ChipProps, type ChipTone, type ChipSize } from "./components/Chip";
 export { Switch, type SwitchProps } from "./components/Switch";
 export { Avatar, AvatarGroup, type AvatarProps, type AvatarGroupProps } from "./components/Avatar";
 export { Checkbox, type CheckboxProps } from "./components/Checkbox";

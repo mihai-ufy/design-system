@@ -60,6 +60,7 @@ export const NAV: NavSection[] = [
       { title: "Carousel", path: "/components/carousel", component: lazy(() => import("./pages/components/Carousel")) },
       { title: "Chart", path: "/components/chart", component: lazy(() => import("./pages/components/Chart")) },
       { title: "Checkbox", path: "/components/checkbox", component: lazy(() => import("./pages/components/Checkbox")) },
+      { title: "Chip", path: "/components/chip", component: lazy(() => import("./pages/components/Chip")) },
       { title: "Choicebox", path: "/components/choicebox", component: lazy(() => import("./pages/components/Choicebox")) },
       { title: "Code block", path: "/components/code-block", component: lazy(() => import("./pages/components/CodeBlock")) },
       { title: "Collapse", path: "/components/collapse", component: lazy(() => import("./pages/components/Collapse")) },

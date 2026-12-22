@@ -553,6 +553,115 @@
       ]
     },
     {
+      "name": "Chip",
+      "status": "available",
+      "category": "data-display",
+      "import": "Chip",
+      "description": "Interactive, deletable label: a Badge that can be clicked, selected (aria-pressed) and removed, with an optional leading icon or avatar.",
+      "useWhen": [
+        "filter or tag selection the user can act on",
+        "removable items (tags, recipients, filters)",
+        "toggleable labels in a row"
+      ],
+      "avoidWhen": [
+        "display-only status (use Badge)",
+        "primary actions (use Button)",
+        "transient feedback (use Toast)"
+      ],
+      "keywords": [
+        "chip",
+        "tag",
+        "pill",
+        "removable",
+        "selectable",
+        "filter"
+      ],
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"info\" | \"success\" | \"warning\" | \"danger\" | \"solid\" | \"outline\"",
+          "default": "neutral",
+          "description": "Color treatment; pick it by meaning and use it consistently."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "md",
+          "description": "Padding and font size."
+        },
+        {
+          "name": "icon",
+          "type": "JSX.Element",
+          "description": "Leading icon element; `avatar` wins when both are given."
+        },
+        {
+          "name": "avatar",
+          "type": "JSX.Element",
+          "description": "Leading avatar element (usually an Avatar); wins over `icon`."
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts: the label becomes a button that toggles `selected` (aria-pressed)."
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "description": "Selected state; setting it makes the chip controlled."
+        },
+        {
+          "name": "defaultSelected",
+          "type": "boolean",
+          "default": "false",
+          "description": "Initial selected state when uncontrolled."
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(selected: boolean) => void",
+          "description": "Called with the new selected state when a selectable chip is pressed, also when controlled."
+        },
+        {
+          "name": "onClick",
+          "type": "JSX.EventHandler<HTMLButtonElement, MouseEvent>",
+          "description": "Pressing the label; its presence (or `selectable`) makes the label a button."
+        },
+        {
+          "name": "onDelete",
+          "type": "() => void",
+          "description": "Renders a delete button that calls this."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts; disables the label and delete buttons."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": true,
+          "description": "Chip label. A blank one draws nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root span: id, title, aria-*, data-*, etc."
+        }
+      ],
+      "example": "<Chip tone=\"info\" selectable onDelete={() => remove(tag)}>{tag}</Chip>",
+      "related": [
+        "Badge",
+        "Avatar",
+        "Button"
+      ]
+    },
+    {
       "name": "Avatar",
       "status": "available",
       "category": "data-display",
