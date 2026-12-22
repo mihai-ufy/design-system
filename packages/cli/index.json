@@ -950,6 +950,96 @@
       ]
     },
     {
+      "name": "BottomNavigation",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "bottom-navigation",
+      "import": {
+        "name": "BottomNavigation",
+        "from": "@neaguio/design-system/bottom-navigation"
+      },
+      "file": "packages/core/src/components/BottomNavigation.tsx",
+      "description": null,
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLElement>, \"onChange\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "BottomNavigationItem[]",
+          "required": true,
+          "description": "Destinations to draw. Non-arrays read as no destinations, and a bar with none draws nothing."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Selected destination (controlled). Non-strings, blank values and unknown values fall back to the first enabled item."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "Initially selected destination when uncontrolled. Cleaned the same way as `value`. Default: the first enabled item."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) = void",
+          "required": false,
+          "description": "Called with the new value when a destination is pressed, also when controlled. Only a function counts."
+        },
+        {
+          "name": "showLabels",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts: show every label. Default false — only the selected destination shows its label (as in MUI)."
+        },
+        {
+          "name": "position",
+          "type": "\"static\" | \"fixed\"",
+          "required": false,
+          "default": "\"static\"",
+          "values": [
+            "static",
+            "fixed"
+          ],
+          "description": "\"static\" stays in flow; \"fixed\" pins the bar to the bottom edge of the viewport. Default \"static\"; any other value reads as \"static\"."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-duration-fast",
+        "--ds-ease-standard",
+        "--ds-focus",
+        "--ds-font",
+        "--ds-primary",
+        "--ds-primary-text",
+        "--ds-radius-full",
+        "--ds-ring",
+        "--ds-shadow-md",
+        "--ds-space-1",
+        "--ds-space-2",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-secondary",
+        "--ds-text-sm",
+        "--ds-weight-medium"
+      ]
+    },
+    {
       "name": "Breadcrumb",
       "package": "@neaguio/design-system",
       "kind": "component",
