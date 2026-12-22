@@ -120,3 +120,4 @@ export { Container, type ContainerProps } from "./components/Container";
 export { Grid, GridItem, type GridProps, type GridItemProps } from "./components/Grid";
 export { Paper, type PaperProps, type PaperVariant } from "./components/Paper";
 export { MobileStepper, type MobileStepperProps, type MobileStepperVariant } from "./components/MobileStepper";
+export { Fab, type FabProps, type FabVariant, type FabColor, type FabSize } from "./components/Fab";

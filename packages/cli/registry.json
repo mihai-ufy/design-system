@@ -9603,6 +9603,91 @@
         "Progress",
         "Pagination"
       ]
+    },
+    {
+      "name": "Fab",
+      "status": "available",
+      "category": "actions",
+      "description": "Floating action button (MUI-style): a prominent, elevated filled action at 40px, 56px or 64px, circular, rounded or extended with a label, primary, secondary or default coloured, with a disableElevation option. A plain action only; SpeedDial expands into actions, IconButton is the small tonal icon-only button.",
+      "keywords": [
+        "fab",
+        "floating action button",
+        "floating",
+        "primary action",
+        "action",
+        "compose",
+        "create"
+      ],
+      "import": "Fab",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"circular\" | \"rounded\" | \"extended\"",
+          "default": "\"circular\"",
+          "description": "Shape: circular is a round icon button, rounded the same with soft corners, extended a pill that also carries a label. Any other value reads as \"circular\"."
+        },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"secondary\" | \"default\"",
+          "default": "\"primary\"",
+          "description": "Colour treatment. Any other value reads as \"primary\"."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "\"md\"",
+          "description": "Square hit area for circular/rounded (40px, 56px or 64px), and the height for extended. Any other value reads as \"md\"."
+        },
+        {
+          "name": "disableElevation",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts. Drops the elevation shadow."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts."
+        },
+        {
+          "name": "onClick",
+          "type": "JSX.EventHandler<HTMLButtonElement, MouseEvent>",
+          "description": "Pressing the button."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "The icon, usually an <Icon>, plus a label span for variant=\"extended\". Blank or empty children draw nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root. Placement (for example position: fixed in a corner) is done with class or style."
+        },
+        {
+          "name": "...JSX.ButtonHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <button>: aria-label, aria-labelledby, title, id, data-*, etc. type is always \"button\"."
+        }
+      ],
+      "example": "<Fab aria-label=\"Compose\"><Icon name=\"pencil\" fallback={pencil} /></Fab>",
+      "useWhen": [
+        "one prominent action that sits above the content it acts on, such as compose or create",
+        "an icon-only action that must stand out more than a toolbar IconButton"
+      ],
+      "avoidWhen": [
+        "a labelled action in a form or toolbar (use Button)",
+        "an action that expands into several actions (use SpeedDial)",
+        "a quiet icon-only action (use IconButton)",
+        "a link (use ButtonLink or Link)"
+      ],
+      "related": [
+        "SpeedDial",
+        "IconButton",
+        "Button",
+        "ButtonLink"
+      ]
     }
   ]
 }
