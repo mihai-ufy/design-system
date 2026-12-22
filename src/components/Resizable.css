@@ -1,5 +1,6 @@
 @layer ds {
-.ds-resizable { display: flex; width: 100%; height: 100%; }
+/* min/max keep the group inside a narrow (or flex-row/column) host instead of pushing past it; panels already give up width via min-width: 0. */
+.ds-resizable { display: flex; width: 100%; height: 100%; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; box-sizing: border-box; }
 .ds-resizable--vertical { flex-direction: column; }
 .ds-resizable__panel { flex-basis: 0; flex-shrink: 1; min-width: 0; min-height: 0; overflow: auto; overflow-wrap: anywhere; }
 .ds-resizable__handle { position: relative; flex: none; display: flex; align-items: center; justify-content: center;

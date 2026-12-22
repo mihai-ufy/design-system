@@ -5,19 +5,19 @@ import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../../../c
 import "./Resizable.css";
 
 const groupProps: PropRow[] = [
-  ["direction", '"horizontal" | "vertical"', '"horizontal"', "Layout axis of the panels."],
-  ["onLayout", "(sizes: number[]) => void", "-", "Called with all panel sizes (percent) after each change."],
+  ["direction", '"horizontal" | "vertical"', '"horizontal"', "Layout axis of the panels. Any other value reads as \"horizontal\"."],
+  ["onLayout", "(sizes: number[]) => void", "-", "Called with all panel sizes (percent) after each change. A non-function reads as no handler."],
   ["class", "string", "-", "Extra class names."],
 ];
 const panelProps: PropRow[] = [
   ["defaultSize", "number", "-", "Initial size in percent. Panels without one share the remainder equally; sizes that do not total 100 are scaled to 100."],
-  ["minSize", "number", "0", "Minimum size in percent."],
-  ["maxSize", "number", "100", "Maximum size in percent."],
+  ["minSize", "number", "0", "Minimum size in percent, clamped to 0..100."],
+  ["maxSize", "number", "100", "Maximum size in percent, clamped to 0..100 and never below minSize."],
   ["class", "string", "-", "Extra class names."],
 ];
 const handleProps: PropRow[] = [
-  ["withHandle", "boolean", "false", "Show a visible grip on the divider."],
-  ["disabled", "boolean", "false", "Prevent resizing and remove it from the tab order."],
+  ["withHandle", "boolean", "false", "Show a visible grip on the divider. Only boolean true counts."],
+  ["disabled", "boolean", "false", "Prevent resizing and remove it from the tab order. Only boolean true counts."],
   ["aria-label", "string", "-", "Describes what the handle resizes."],
   ["class", "string", "-", "Extra class names."],
 ];
@@ -92,6 +92,24 @@ export default function ResizablePage() {
               </ResizablePanel>
             </ResizablePanelGroup>
           </Card>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="Panels give up width first: in a 160px host the group stays inside the host and long unbreakable words break inside their panel instead of pushing the page sideways.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <ResizablePanelGroup direction="horizontal" style={{ height: "160px" }}>
+    <ResizablePanel defaultSize={50} minSize={20}>Supercalifragilisticexpialidocious</ResizablePanel>
+    <ResizableHandle aria-label="Resize panels in 160px" />
+    <ResizablePanel defaultSize={50} minSize={20}>Two</ResizablePanel>
+  </ResizablePanelGroup>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <ResizablePanelGroup direction="horizontal" style={{ height: "160px" }}>
+              <ResizablePanel defaultSize={50} minSize={20}><Cell>Supercalifragilisticexpialidocious</Cell></ResizablePanel>
+              <ResizableHandle aria-label="Resize panels in 160px" />
+              <ResizablePanel defaultSize={50} minSize={20}><Cell>Two</Cell></ResizablePanel>
+            </ResizablePanelGroup>
+          </div>
         </Example>
       </Section>
 
