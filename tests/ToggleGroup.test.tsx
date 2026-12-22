@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { ToggleGroup } from "../src/components/ToggleGroup";
 
 const items = [
@@ -13,16 +13,20 @@ const pressed = (c: HTMLElement) => btns(c).map((b) => b.getAttribute("aria-pres
 
 describe("ToggleGroup", () => {
   it.each([
-    ["defaults", {}, ["ds-togglegroup--default", "ds-togglegroup--horizontal"], "horizontal", ["ds-toggle--default", "ds-toggle--md"]],
+    ["defaults", {}, ["ds-togglegroup--default", "ds-togglegroup--horizontal"], "horizontal", "single", ["ds-toggle--default", "ds-toggle--md"]],
     ["given props", { type: "multiple", variant: "outline", size: "sm", orientation: "vertical", class: "zz" },
-      ["ds-togglegroup--outline", "ds-togglegroup--vertical", "zz"], "vertical", ["ds-toggle--outline", "ds-toggle--sm"]],
-  ] as const)("renders a group of items with the %s' classes and no leaked props", (_, props, groupClasses, orientation, itemClasses) => {
+      ["ds-togglegroup--outline", "ds-togglegroup--vertical", "zz"], "vertical", "multiple", ["ds-toggle--outline", "ds-toggle--sm"]],
+    ["unknown props", { type: "many" as never, variant: "filled" as never, size: "xl" as never, orientation: "diagonal" as never },
+      ["ds-togglegroup--default", "ds-togglegroup--horizontal"], "horizontal", "single", ["ds-toggle--default", "ds-toggle--md"]],
+  ] as const)("renders a group of items with the %s' classes and no leaked props", (_, props, groupClasses, orientation, type, itemClasses) => {
     const { container } = mount(() => <ToggleGroup items={items} aria-label="Format" {...props} />);
     const g = container.querySelector(".ds-togglegroup")!;
     expect(g.getAttribute("role")).toBe("group");
     expect(g.getAttribute("aria-label")).toBe("Format");
     for (const c of groupClasses) expect(g.classList.contains(c)).toBe(true);
     expect(g.getAttribute("data-orientation")).toBe(orientation);
+    expect(g.getAttribute("data-type")).toBe(type);
+    expect(btns(container)[0].getAttribute("data-value")).toBe("bold");
     expect(btns(container)).toHaveLength(3);
     for (const c of itemClasses) expect(btns(container)[0].classList.contains(c)).toBe(true);
     for (const a of ["items", "variant", "size", "type", "orientation"]) expect(g.hasAttribute(a)).toBe(false);
@@ -120,5 +124,64 @@ describe("ToggleGroup", () => {
     await user.click(btns(container)[1]); await settle();
     expect(v()).toBe(undefined);
     expect(pressed(container)).toEqual(["false", "false", "false"]);
+  });
+
+  it.each([
+    ["non-array and junk entries drop, duplicate values keep the first",
+      () => <ToggleGroup aria-label="Format" items={[null, "x", { value: "", label: "Empty" }, { value: "bold", label: "B" }, { value: "bold", label: "B2" }, { value: "italic", label: "I" }] as never} />,
+      ["bold", "italic"], [false, false], "Format"],
+    ["blank labels drop without a name and keep with one; a blank aria-label draws none",
+      () => <ToggleGroup aria-label="Format" items={[{ value: "a", label: "  " }, { value: "b", label: "  ", "aria-label": "Bee" }, { value: "c", label: "C", "aria-label": "  " }] as never} />,
+      ["b", "c"], [false, false], "Format"],
+    ["non-boolean disabled counts as enabled, on items and on the group",
+      () => <ToggleGroup aria-label="Format" disabled={1 as never} items={[{ value: "a", label: "A", disabled: "false" as never }, { value: "b", label: "B", disabled: 1 as never }] as never} />,
+      ["a", "b"], [false, false], "Format"],
+    ["a non-array items draws an empty group, not a crash",
+      () => <ToggleGroup aria-label="Format" items={undefined as never} />, [], [], "Format"],
+    ["a blank group aria-label draws none",
+      () => <ToggleGroup aria-label="  " items={items} />, ["bold", "italic", "underline"], [false, false, false], null],
+  ] as const)("degenerate items: %s", (_, render, values, disabled, ariaLabel) => {
+    const { container } = mount(render);
+    expect(btns(container).map((b) => b.getAttribute("data-value"))).toEqual(values);
+    expect(btns(container).map((b) => b.disabled)).toEqual(disabled);
+    const g = container.querySelector(".ds-togglegroup")!;
+    expect(g.hasAttribute("aria-label")).toBe(ariaLabel !== null);
+    if (ariaLabel) expect(g.getAttribute("aria-label")).toBe(ariaLabel);
+    const byValue = (v: string) => btns(container).find((b) => b.getAttribute("data-value") === v);
+    if (byValue("b") && byValue("c")) expect(byValue("b")!.getAttribute("aria-label")).toBe("Bee");
+    if (byValue("c")) expect(byValue("c")!.hasAttribute("aria-label")).toBe(false);
+  });
+  it.each([
+    ["single keeps the first known value",
+      (fn) => <ToggleGroup items={items} defaultValue={["italic", "bold"] as never} onChange={fn} />, ["false", "true", "false"], undefined],
+    ["controlled unknown value presses none and a click does not leak it in",
+      (fn) => <ToggleGroup items={items} value={"nope" as never} onChange={fn} />, ["false", "false", "false"], [0, ["false", "false", "false"], "bold"]],
+    ["multiple drops duplicates and unknowns, then toggles from what is left",
+      (fn) => <ToggleGroup type="multiple" items={items} defaultValue={["bold", "bold", "nope", 42] as never} onChange={fn} />, ["true", "false", "false"], [1, ["true", "true", "false"], ["bold", "italic"]]],
+    ["multiple bare string wraps",
+      (fn) => <ToggleGroup type="multiple" items={items} defaultValue={"underline" as never} onChange={fn} />, ["false", "false", "true"], undefined],
+  ] as const)("degenerate values: %s", async (_, render, before, step) => {
+    const fn = vi.fn();
+    const { container, user } = mount(() => render(fn));
+    expect(pressed(container)).toEqual(before);
+    if (step) {
+      const [i, after, value] = step;
+      await user.click(btns(container)[i]); await settle();
+      expect(pressed(container)).toEqual(after);
+      expect(fn).toHaveBeenLastCalledWith(value);
+    }
+  });
+  it("fits a narrow host: group and items are capped and shrinkable, long labels break", () => {
+    useStyles("src/components/Toggle.css", "src/components/ToggleGroup.css");
+    const { container } = mount(() => <ToggleGroup items={items} aria-label="Format" />);
+    const g = getComputedStyle(container.querySelector(".ds-togglegroup")!);
+    expect(g.maxWidth).toBe("100%");
+    expect(g.minWidth).toBe("0px");
+    const b = getComputedStyle(btns(container)[0]);
+    expect(b.flexShrink).toBe("1");
+    expect(b.minWidth).toBe("40px"); // the control-height floor survives shrinking
+    expect(b.maxWidth).toBe("100%");
+    expect(b.overflowWrap).toBe("anywhere");
+    expect(b.minHeight).toBe("40px");
   });
 });

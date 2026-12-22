@@ -4,15 +4,15 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { ToggleGroup } from "../../../components/ToggleGroup";
 
 const props: PropRow[] = [
-  ["items", "{ value, label, disabled?, aria-label? }[]", "required", "The toggle buttons."],
-  ["type", '"single" | "multiple"', '"single"', "One pressed item at a time, or any number."],
-  ["value", "string | string[]", "-", "Pressed value (controlled); an array when multiple. Passing it, even as undefined (nothing pressed), makes the group controlled."],
-  ["defaultValue", "string | string[]", "-", "Initial pressed value when uncontrolled."],
+  ["items", "{ value, label, disabled?, aria-label? }[]", "required", "The toggle buttons. Entries without a non-blank value or a usable label (or name) and duplicate values draw nothing."],
+  ["type", '"single" | "multiple"', '"single"', "One pressed item at a time, or any number. Any other value reads as \"single\"."],
+  ["value", "string | string[]", "-", "Pressed value (controlled); an array when multiple. Passing it, even as undefined (nothing pressed), makes the group controlled. Only values naming an item count."],
+  ["defaultValue", "string | string[]", "-", "Initial pressed value when uncontrolled. Only values naming an item count."],
   ["onChange", "(value: string | string[] | undefined) => void", "-", "string (undefined when cleared) for single, string[] for multiple."],
-  ["variant", '"default" | "outline"', '"default"', "Outline adds borders."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "Item height, padding and font size."],
-  ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Layout and arrow-key axis."],
-  ["disabled", "boolean", "false", "Disables every item."],
+  ["variant", '"default" | "outline"', '"default"', "Outline adds borders. Any other value reads as \"default\"."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Item height, padding and font size. Any other value reads as \"md\"."],
+  ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Layout and arrow-key axis. Any other value reads as \"horizontal\"."],
+  ["disabled", "boolean", "false", "Disables every item. Only boolean true counts."],
   ["...rest", "div attributes", "-", "aria-label, class, style and so on, on the group."],
 ];
 
@@ -84,6 +84,18 @@ const [fmt, setFmt] = createSignal<string[]>(["bold"]);
 <ToggleGroup size="md" items={align} defaultValue="center" variant="outline" aria-label="Alignment md" />
 <ToggleGroup size="lg" items={align} defaultValue="center" variant="outline" aria-label="Alignment lg" />`}>
           <For each={["sm", "md", "lg"] as const}>{(s) => <ToggleGroup size={s} items={align} defaultValue="center" variant="outline" aria-label={`Alignment ${s}`} />}</For>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="Items give up width and break long words inside a 160px host instead of pushing past it.">
+        <Example code={`<div style={{ width: "160px" }}>
+  <ToggleGroup items={align} defaultValue="left" aria-label="Alignment in 160px" />
+  <ToggleGroup items={[{ value: "long", label: "Supercalifragilisticexpialidocious" }, { value: "other", label: "Other" }]} defaultValue="long" aria-label="Long label in 160px" />
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%", display: "flex", "flex-direction": "column", gap: "8px" }}>
+            <ToggleGroup items={align} defaultValue="left" aria-label="Alignment in 160px" />
+            <ToggleGroup items={[{ value: "long", label: "Supercalifragilisticexpialidocious" }, { value: "other", label: "Other" }]} defaultValue="long" aria-label="Long label in 160px" />
+          </div>
         </Example>
       </Section>
 

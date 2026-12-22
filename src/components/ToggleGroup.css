@@ -1,8 +1,12 @@
 @layer ds {
-.ds-togglegroup { display: inline-flex; align-items: center; gap: 1px; }
+/* min-width: 0 / max-width: 100% keep the group inside a narrow (or flex-row) host instead of pushing past it;
+   items give up width first and break long words (see .ds-toggle) instead of widening the group. */
+.ds-togglegroup { display: inline-flex; align-items: center; gap: 1px; min-width: 0; max-width: 100%; }
 .ds-togglegroup--vertical { flex-direction: column; align-items: stretch; }
 .ds-togglegroup--outline { gap: 0; }
-.ds-togglegroup .ds-toggle { border-radius: 0; }
+/* flex: 0 1 auto lets items give up width in a capped host (long labels wrap via .ds-toggle) while the
+   control-height floor on .ds-toggle keeps icon items at touch size when there is room. */
+.ds-togglegroup .ds-toggle { border-radius: 0; flex: 0 1 auto; max-width: 100%; }
 .ds-togglegroup:not(.ds-togglegroup--vertical) .ds-toggle:first-child { border-start-start-radius: var(--ds-radius-md); border-end-start-radius: var(--ds-radius-md); }
 .ds-togglegroup:not(.ds-togglegroup--vertical) .ds-toggle:last-child { border-start-end-radius: var(--ds-radius-md); border-end-end-radius: var(--ds-radius-md); }
 .ds-togglegroup--vertical .ds-toggle:first-child { border-start-start-radius: var(--ds-radius-md); border-start-end-radius: var(--ds-radius-md); }
