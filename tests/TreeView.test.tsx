@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeAll } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { TreeView } from "../src/components/TreeView";
 
 const nodes = [
@@ -170,5 +170,43 @@ describe("TreeView", () => {
     expect(document.activeElement).toBe(item(container, "Beta"));
     await user.keyboard("{Enter}"); await settle();
     expect(fn).toHaveBeenLastCalledWith("b");
+  });
+
+  it.each([
+    // A non-array nodes reads as no nodes, not as its characters.
+    [{ nodes: "ab" as any }, [], [], null],
+    [{ nodes: undefined as any }, [], [], null],
+    // Non-objects, blank/non-string ids and blank labels draw nothing (first id wins); a string `children` is a leaf.
+    [{ nodes: [null, "x", 42, { id: "a", label: "Alpha", children: [{ id: "a1", label: "Alpha 1" }] }, { id: "a", label: "Duplicate" }, { id: "  ", label: "Blank id" }, { id: 42 as any, label: "Number" }, { id: "blank", label: "   " }, { id: "leaf", label: "Leaf", children: "xy" as any }] }, ["Alpha", "Leaf"], ["false", null], null],
+    // A duplicate id inside a branch is dropped, so expanding the branch opens only the first claim.
+    [{ nodes: [{ id: "a", label: "A", children: [{ id: "a", label: "A-child" }, { id: "a1", label: "A 1" }] }], defaultExpanded: ["a"] }, ["A", "A 1"], ["true", null], null],
+    // A string defaultExpanded must not match character-wise; blank/duplicate/unknown entries drop.
+    [{ nodes: [{ id: "a", label: "A", children: [{ id: "a1", label: "A 1" }] }, { id: "b", label: "B", children: [{ id: "b1", label: "B 1" }] }], defaultExpanded: "ab" as any }, ["A", "B"], ["false", "false"], null],
+    [{ nodes: [{ id: "a", label: "A", children: [{ id: "a1", label: "A 1" }] }, { id: "b", label: "B", children: [{ id: "b1", label: "B 1" }] }], defaultExpanded: ["a", "a", "zzz", "", 42] as any }, ["A", "A 1", "B"], ["true", null, "false"], null],
+    // A blank tree label draws no aria-label; a node without an id is not selected by an unselected tree.
+    [{ nodes: [{ id: "a", label: "A" }], label: "  " }, ["A"], [null], null],
+    [{ nodes: [{ label: "No id" } as any, { id: "b", label: "Beta" }] }, ["Beta"], [null], null],
+    [{ nodes: [{ id: "a", label: "A" }], label: "L" }, ["A"], [null], "L"],
+  ])("degenerate nodes %j sanitize to %j / %j", (props, labels, expanded, ariaLabel) => {
+    const { container } = mount(() => <TreeView {...props} />);
+    const items = [...container.querySelectorAll<HTMLElement>('[role="treeitem"]')];
+    expect(items.map((e) => e.querySelector(".ds-tree__row")!.textContent!.trim())).toEqual(labels);
+    expect(items.map((e) => e.getAttribute("aria-expanded"))).toEqual(expanded);
+    expect(container.querySelectorAll('[aria-selected="true"]').length).toBeLessThanOrEqual(1);
+    expect(container.querySelector(".ds-tree")!.getAttribute("aria-label")).toBe(ariaLabel);
+  });
+
+  it("long words break inside the label instead of pushing the chevron out", () => {
+    useStyles("src/components/TreeView.css");
+    const { container } = mount(() => (
+      <TreeView nodes={[{ id: "a", label: "averylongunbreakablewordthatmustbreak" }]} />
+    ));
+    const label = getComputedStyle(container.querySelector(".ds-tree__label")!);
+    expect(label.minWidth).toBe("0px");
+    expect(label.overflowWrap).toBe("anywhere");
+    const row = getComputedStyle(container.querySelector(".ds-tree__row")!);
+    expect(row.minWidth).toBe("0px");
+    expect(row.maxWidth).toBe("100%");
+    expect(getComputedStyle(container.querySelector(".ds-tree__chevron")!).flexShrink).toBe("0");
   });
 });
