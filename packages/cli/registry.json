@@ -10073,6 +10073,116 @@
         "InputGroup",
         "Field"
       ]
+    },
+    {
+      "name": "SwipeableDrawer",
+      "status": "available",
+      "category": "overlay",
+      "description": "A Drawer a touch or pen drag can close, and drag from an edge strip can open: the panel follows the drag towards its edge and snaps back, or closes past a third of the panel or on a flick. Mouse drags never swipe, and the body still scrolls vertically. MUI's SwipeableDrawer; Drawer is the non-swipeable one.",
+      "keywords": [
+        "drawer",
+        "swipe",
+        "touch",
+        "gesture",
+        "panel",
+        "side",
+        "dialog",
+        "navigation"
+      ],
+      "import": "SwipeableDrawer",
+      "exports": [
+        "SwipeableDrawer"
+      ],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Controlled open."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "description": "Initially open."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Open change handler, including by a swipe."
+        },
+        {
+          "name": "trigger",
+          "type": "JSX.Element",
+          "description": "Trigger element."
+        },
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "description": "Title."
+        },
+        {
+          "name": "description",
+          "type": "JSX.Element",
+          "description": "Description."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Body."
+        },
+        {
+          "name": "actions",
+          "type": "JSX.Element",
+          "description": "Footer actions."
+        },
+        {
+          "name": "side",
+          "type": "\"start\" | \"end\" | \"left\" | \"right\" | \"bottom\"",
+          "default": "\"end\"",
+          "description": "Edge to attach to; start/end follow the text direction. Any other value reads as \"end\"."
+        },
+        {
+          "name": "disableSwipeToOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts. The closed drawer cannot be dragged open from its edge strip."
+        },
+        {
+          "name": "disableSwipeToClose",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts. An open panel does not follow a drag towards its edge."
+        },
+        {
+          "name": "swipeAreaWidth",
+          "type": "number",
+          "default": "20",
+          "description": "Width (or, for a bottom drawer, height) of the invisible strip along the edge that drags the drawer open. A non-finite or negative value reads as 20."
+        },
+        {
+          "name": "onOpenAutoFocus",
+          "type": "(event: Event) => void",
+          "description": "Runs before focus moves in on open; preventDefault() to place focus yourself."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Class for the drawer panel."
+        }
+      ],
+      "example": "<SwipeableDrawer trigger={<Button>Open</Button>} title=\"Filters\">Drag towards the edge to close.</SwipeableDrawer>",
+      "useWhen": [
+        "touch-first navigation or sheets that a drag should dismiss",
+        "a drawer that should also open from a swipe along its edge"
+      ],
+      "avoidWhen": [
+        "the drawer must stay open until a decision is made (use Modal)",
+        "no touch gesture is wanted (use Drawer)"
+      ],
+      "related": [
+        "Drawer",
+        "Modal",
+        "Popover"
+      ]
     }
   ]
 }
