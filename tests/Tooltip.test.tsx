@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, painted, settle, tap, useStyles } from "./helpers";
@@ -46,10 +47,14 @@ describe("Tooltip", () => {
     const trig = document.querySelector(".ds-tooltip-trigger")!;
     expect(trig.getAttribute("aria-describedby")).toBe(tip()!.id);
   });
-  it("inverted class toggles", async () => {
-    mount(() => <Tooltip content="Tip" defaultOpen inverted><button>B</button></Tooltip>);
+  it.each([
+    ["default", undefined, "ds-tooltip"],
+    ["inverted", true, "ds-tooltip ds-tooltip--inverted"],
+    ["inverted as a truthy string", "yes" as unknown as boolean, "ds-tooltip"],
+  ])("inverted=%s draws exactly %s", async (_name, inverted, expected) => {
+    mount(() => <Tooltip content="Tip" defaultOpen inverted={inverted}><button>B</button></Tooltip>);
     await settle();
-    expect(tip()!.className).toContain("ds-tooltip--inverted");
+    expect(tip()!.className.trim()).toBe(expected);
   });
   it("inverted looks different from the default", async () => {
     useStyles("src/components/Tooltip.css");
@@ -60,12 +65,6 @@ describe("Tooltip", () => {
     expect(inverted.backgroundColor).not.toBe(plain.backgroundColor);
     expect(inverted.color).not.toBe(plain.color);
     expect(plain.overflowWrap).toBe("break-word"); // a long unbreakable word breaks inside the 260px bubble
-  });
-  it("non-inverted by default", async () => {
-    mount(() => <Tooltip content="Tip" defaultOpen><button>B</button></Tooltip>);
-    await settle();
-    expect(tip()!.className).toContain("ds-tooltip");
-    expect(tip()!.className).not.toContain("inverted");
   });
   it("disabled never shows, and disabling an open one closes it", async () => {
     const [disabled, setDisabled] = createSignal(true);
@@ -97,11 +96,6 @@ describe("Tooltip", () => {
     expect(tip()).not.toBeNull();
     await user.tab(); await settle(); await wait(20);
     expect(tip()).toBeNull();
-  });
-  it("non-inverted class is exactly ds-tooltip", async () => {
-    mount(() => <Tooltip content="Tip" defaultOpen><button>B</button></Tooltip>);
-    await settle();
-    expect(tip()!.className.trim()).toBe("ds-tooltip");
   });
 });
 
@@ -225,6 +219,14 @@ describe("Tooltip (in-house hover overlay)", () => {
     it("without toggle, a tap shows nothing: the click closes what the tap's focus opened", async () => {
       const { container } = mount(() => <Tooltip content="Tip"><button>B</button></Tooltip>);
       await tap(container.querySelector("button")!);
+      expect(tip()).toBeNull();
+    });
+    it("a truthy non-boolean toggle does not pin: a click closes what the hover opened", async () => {
+      const { container, user } = mount(() => <Tooltip content="Tip" toggle={"yes" as unknown as boolean} openDelay={0}><button>B</button></Tooltip>);
+      const b = container.querySelector("button")!;
+      await user.hover(b); await settle();
+      expect(tip()).not.toBeNull();
+      await user.click(b); await settle();
       expect(tip()).toBeNull();
     });
     it("Enter on the focused trigger toggles it; Escape and Tab away close it", async () => {
@@ -359,5 +361,65 @@ describe("Tooltip (in-house hover overlay)", () => {
     expect(tip()).toBeNull();
     await user.hover(b); await settle();
     expect(tip()!.textContent).toBe("Two");
+  });
+
+  it.each([
+    ["top", "bottom center"], ["bottom", "top center"], ["left", "right center"], ["right", "left center"],
+    ["start", "right center"], ["end", "left center"],
+    // Unknown placements have no side in floating (they drew "undefined center"); read as "top".
+    ["diagonal", "bottom center"], ["top-middle", "bottom center"], ["TOP", "bottom center"], ["", "bottom center"], [42, "bottom center"],
+  ])("placement %s grows from %s", async (placement, origin) => {
+    mount(() => <Tooltip content="Tip" defaultOpen placement={placement as never}><button>B</button></Tooltip>);
+    await settle(); await wait(0);
+    expect(tip()!.style.getPropertyValue("--ds-floating-transform-origin")).toBe(origin);
+  });
+  it.each([[NaN], [Infinity], ["100" as never]])("openDelay %s reads as the 300ms default", async (openDelay) => {
+    await wait(450); // let any skip-delay window left by an earlier test expire
+    const { container, user } = mount(() => <Tooltip content="Tip" openDelay={openDelay}><button>B</button></Tooltip>);
+    await user.hover(container.querySelector("button")!); await settle();
+    expect(tip()).toBeNull();
+    await wait(400); await settle();
+    expect(tip()).not.toBeNull();
+  });
+  it("a negative openDelay opens at once", async () => {
+    const { container, user } = mount(() => <Tooltip content="Tip" openDelay={-5}><button>B</button></Tooltip>);
+    await user.hover(container.querySelector("button")!); await settle();
+    expect(tip()).not.toBeNull();
+  });
+  it.each([
+    ["open", { open: "yes" }, false],
+    ["defaultOpen", { defaultOpen: "yes" }, false],
+    ["disabled", { defaultOpen: true, disabled: "false" }, true],
+  ])("only a boolean %s counts", async (_name, props, drawn) => {
+    mount(() => <Tooltip content="Tip" {...(props as never)}><button>B</button></Tooltip>);
+    await settle();
+    expect(tip() === null).toBe(!drawn);
+  });
+  it("a non-function onOpenChange does not throw", async () => {
+    const { user } = mount(() => <Tooltip content="Tip" onOpenChange={"x" as never}><button>B</button></Tooltip>);
+    await user.tab(); await settle();
+    expect(tip()).not.toBeNull();
+  });
+  it.each([
+    ["blank content draws nothing", "content", "", false],
+    ["whitespace content draws nothing", "content", "   ", false],
+    ["null content draws nothing", "content", null, false],
+    ["blank children draw nothing", "children", "", false],
+    ["null children draw nothing", "children", null, false],
+    ["number content draws", "content", 0, true],
+  ])("%s", async (_name, which, value, drawn) => {
+    const { container } = mount(() =>
+      which === "content"
+        ? <Tooltip content={value as never} defaultOpen><button>B</button></Tooltip>
+        : <Tooltip content="Tip" defaultOpen>{value as never}</Tooltip>);
+    await settle();
+    expect(tip() === null).toBe(!drawn);
+    if (!drawn) expect(container.querySelector(".ds-tooltip-trigger")).toBeNull();
+    else expect(tip()!.textContent).toBe("0");
+  });
+  it("the bubble is border-box at its declared 260px, capped at the viewport", () => {
+    const css = readFileSync("src/components/Tooltip.css", "utf8");
+    expect(css).toMatch(/\.ds-tooltip \{[^}]*box-sizing: border-box[^}]*max-width: min\(260px, calc\(100vw - 2 \* var\(--ds-space-2\)\)\)/);
+    expect(css).toMatch(/\.ds-tooltip-trigger \{ min-width: 0; max-width: 100%; \}/);
   });
 });
