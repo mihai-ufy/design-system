@@ -4560,7 +4560,7 @@
           "name": "sources",
           "type": "CitationSource[]",
           "required": true,
-          "description": "At least one. The badge shows the first source's host (a URL that doesn't parse, such as a relative one, as is) plus `+N` for the others, and links to it."
+          "description": "At least one usable one (a non-blank, non-dangerous URL); sources without one are dropped, and if none remain the card draws nothing. The badge shows the first source's host (a URL that doesn't parse, such as a relative one, as is) plus `+N` for the others, and links to it."
         },
         {
           "name": "children",
@@ -4572,7 +4572,7 @@
           "name": "openDelay",
           "type": "number",
           "required": false,
-          "description": "Milliseconds the pointer or focus rests on the badge before the card opens (default 150). It closes 150 ms after both have left; Escape and a press outside close it at once."
+          "description": "Milliseconds the pointer or focus rests on the badge before the card opens (default 150). A non-finite value reads as the default, a negative one opens at once. It closes 150 ms after both have left; Escape and a press outside close it at once."
         }
       ],
       "tokens": [

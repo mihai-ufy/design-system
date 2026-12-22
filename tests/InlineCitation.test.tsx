@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { DirectionProvider } from "../src/components/Direction";
+import { createSignal } from "solid-js";
 import { InlineCitation, InlineCitationText, InlineCitationCard, InlineCitationSource, type CitationSource } from "../src/components/ai/InlineCitation";
 
 const sources: CitationSource[] = [
@@ -159,5 +160,69 @@ describe("InlineCitation", () => {
     expect(document.activeElement).toBe(after);
     await wait(200); await settle();
     expect(card()).toBeNull();
+  });
+
+  it("degenerate sources sanitize: unusable entries drop, blank parts draw nothing, the card is border-box and breaks long words", () => {
+    useStyles("src/components/ai/InlineCitation.css");
+    // No usable source at all: no badge, no card, nothing focusable.
+    for (const list of [[], [{ title: "X", url: "javascript:alert(1)" }], [{ title: "X", url: "java\tscript:alert(1)" }], [{ title: "X", url: "   " }], null as unknown as CitationSource[]]) {
+      const { container } = mount(() => <InlineCitationCard sources={list} />);
+      expect(container.querySelector("a")).toBeNull();
+    }
+    // Mixed: only the usable entries count, in order; a blank title reads as its host.
+    const { container } = mount(() => <InlineCitationCard sources={[{ title: "", url: "https://www.example.com/a" }, { title: "Bad", url: "data:text/html,x" }, sources[1]]} />);
+    const a = container.querySelector("a")!;
+    expect(a.getAttribute("href")).toBe("https://www.example.com/a");
+    expect(a.textContent).toContain("example.com +1");
+    expect(a.getAttribute("aria-label")).toBe("Source: example.com and 1 more");
+    // Standalone source block: unusable URL draws nothing; blank description/meta draw no empty lines.
+    expect(mount(() => <InlineCitationSource title="T" url="vbscript:x" />).container.innerHTML).toBe("");
+    const lone = mount(() => <InlineCitationSource title="  " url="https://x.y/a" description="  " meta="" />).container;
+    expect(lone.querySelector(".ds-icite__title")!.textContent).toBe("x.y");
+    expect(lone.querySelector(".ds-icite__desc")).toBeNull();
+    expect(lone.querySelector(".ds-icite__meta")).toBeNull();
+    // Blank wrappers draw nothing.
+    expect(mount(() => <InlineCitation>  </InlineCitation>).container.innerHTML).toBe("");
+    expect(mount(() => <InlineCitationText> </InlineCitationText>).container.innerHTML).toBe("");
+    // Pixel: the 320px width includes its padding (was 352px in a 390px phone), and long words break inside.
+    const probe = document.createElement("div");
+    probe.className = "ds-icite__card"; probe.innerHTML = '<div class="ds-icite__title">x</div>';
+    document.body.append(probe);
+    expect(getComputedStyle(probe).boxSizing).toBe("border-box");
+    expect(getComputedStyle(probe.querySelector(".ds-icite__title")!).overflowWrap).toBe("anywhere");
+    probe.remove();
+  });
+
+  it("a degenerate openDelay reads as the default (non-finite) or at once (negative)", async () => {
+    for (const d of [NaN, Infinity]) {
+      const { container } = mount(() => <InlineCitationCard sources={sources} openDelay={d} />);
+      const a = container.querySelector("a")!;
+      a.focus(); await wait(60); await settle();
+      expect(card()).toBeNull();
+      await wait(150); await settle();
+      expect(card()).not.toBeNull();
+      a.blur(); await wait(200); await settle();
+    }
+    const { container } = mount(() => <InlineCitationCard sources={sources} openDelay={-5} />);
+    const a = container.querySelector("a")!;
+    a.focus(); await wait(20); await settle();
+    expect(card()).not.toBeNull();
+  });
+
+  it("shrinking the source list under the current index stays on the last drawn source", async () => {
+    let setList!: (v: CitationSource[]) => void;
+    const { container } = mount(() => {
+      const [list, set] = createSignal<CitationSource[]>(sources);
+      setList = set;
+      return <InlineCitationCard sources={list()} openDelay={0} />;
+    });
+    const a = container.querySelector("a")!;
+    a.focus(); await wait(30); await settle();
+    await document.querySelector<HTMLElement>("[aria-label='Next source']")!.click(); await settle();
+    expect(card()!.querySelector(".ds-icite__count")!.textContent).toBe("2/2");
+    setList([sources[0]]); await settle();
+    // One source left: no counter, and the clamped index shows the remaining source, not a blank card.
+    expect(card()!.querySelector(".ds-icite__count")).toBeNull();
+    expect(card()!.querySelector(".ds-icite__title")!.textContent).toBe("One");
   });
 });
