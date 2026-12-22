@@ -1,0 +1,22 @@
+@layer ds {
+/* Grid: equal tracks of --ds-grid-columns (12 by the token; a Grid's `columns` overrides it inline),
+   with --ds-grid-gap from `spacing`. Items span via --ds-grid-span-* variables: the media queries
+   below mirror the --ds-bp-* token values literally, as the foundations Grid page notes, and each
+   level falls back to the previous one, so an unset breakpoint inherits the smaller span. */
+.ds-grid { display: grid; box-sizing: border-box; grid-template-columns: repeat(var(--ds-grid-columns, 12), minmax(0, 1fr)); gap: var(--ds-grid-gap, var(--ds-grid-gutter)); min-width: 0; max-width: 100%; }
+.ds-grid--justify-start { justify-content: start; }
+.ds-grid--justify-center { justify-content: center; }
+.ds-grid--justify-end { justify-content: end; }
+.ds-grid--justify-between { justify-content: space-between; }
+.ds-grid--justify-around { justify-content: space-around; }
+.ds-grid--justify-evenly { justify-content: space-evenly; }
+.ds-grid--align-start { align-items: start; }
+.ds-grid--align-center { align-items: center; }
+.ds-grid--align-end { align-items: end; }
+.ds-grid--align-stretch { align-items: stretch; }
+.ds-grid-item { box-sizing: border-box; min-width: 0; max-width: 100%; overflow-wrap: anywhere; grid-column: span var(--ds-grid-span-xs, var(--ds-grid-columns, 12)); }
+@media (min-width: 640px) { .ds-grid-item { grid-column: span var(--ds-grid-span-sm, var(--ds-grid-span-xs, var(--ds-grid-columns, 12))); } }
+@media (min-width: 768px) { .ds-grid-item { grid-column: span var(--ds-grid-span-md, var(--ds-grid-span-sm, var(--ds-grid-span-xs, var(--ds-grid-columns, 12)))); } }
+@media (min-width: 1024px) { .ds-grid-item { grid-column: span var(--ds-grid-span-lg, var(--ds-grid-span-md, var(--ds-grid-span-sm, var(--ds-grid-span-xs, var(--ds-grid-columns, 12))))); } }
+@media (min-width: 1280px) { .ds-grid-item { grid-column: span var(--ds-grid-span-xl, var(--ds-grid-span-lg, var(--ds-grid-span-md, var(--ds-grid-span-sm, var(--ds-grid-span-xs, var(--ds-grid-columns, 12)))))); } }
+}

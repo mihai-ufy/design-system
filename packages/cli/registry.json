@@ -9255,6 +9255,152 @@
         "Avatar",
         "IconButton"
       ]
-    }
-  ]
+    },
+    {
+      "name": "Container",
+      "status": "available",
+      "category": "layout",
+      "description": "Page-width wrapper (MUI-style): fills its parent with a --ds-grid-gutter gutter on both sides, and when maxWidth names a breakpoint (sm/md/lg/xl) stops growing and centers itself at that width; false (the default) is fluid. disableGutters removes the padding. The library counterpart of MUI's Container.",
+      "keywords": [
+        "container",
+        "layout",
+        "max-width",
+        "gutter",
+        "page",
+        "width"
+      ],
+      "import": "Container",
+      "props": [
+        {
+          "name": "maxWidth",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | false",
+          "default": "false",
+          "description": "Cap the width at a breakpoint and center the container. false is fluid: full width with gutters only. Any other value reads as false. This system has no xs width token, so the smallest cap is sm."
+        },
+        {
+          "name": "disableGutters",
+          "type": "boolean",
+          "default": "false",
+          "description": "No horizontal gutter padding. Only boolean true counts."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, data-*, and event handlers, etc."
+        }
+      ],
+      "example": "<Container maxWidth=\"lg\"><p>Page content</p></Container>",
+      "useWhen": [
+        "page content that should not stretch full-bleed on wide screens",
+        "centering a section with consistent side gutters"
+      ],
+      "avoidWhen": [
+        "a single-axis row or column (use Stack)",
+        "a 12-column arrangement (use Grid inside the Container)"
+      ],
+      "related": [
+        "Grid",
+        "Stack",
+        "Card"
+      ]
+    },
+    {
+      "name": "Grid",
+      "status": "available",
+      "category": "layout",
+      "description": "12-column CSS grid (MUI-style): a Grid container of equal minmax(0, 1fr) tracks with a spacing gap, and GridItem cells that span whole columns mobile-first (xs below sm, then sm/md/lg/xl from 640/768/1024/1280px up until a larger breakpoint overrides). The library counterpart of MUI's Grid.",
+      "keywords": [
+        "grid",
+        "layout",
+        "columns",
+        "span",
+        "responsive",
+        "breakpoints"
+      ],
+      "import": "Grid",
+      "exports": [
+        "Grid",
+        "GridItem"
+      ],
+      "props": [
+        {
+          "name": "columns",
+          "type": "number",
+          "default": "12",
+          "description": "Number of equal columns in the track list. A non-integer or a value outside 1...24 reads as 12."
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "default": "0",
+          "description": "Gap between tracks, a whole number of --ds-space-2 (8px) steps (spacing 2 is the --ds-grid-gutter). A non-integer or a value outside 0...12 reads as 0."
+        },
+        {
+          "name": "justify",
+          "type": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
+          "default": "\"start\"",
+          "description": "Track alignment across the row (justify-content). Any other value reads as \"start\"."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+          "default": "\"stretch\"",
+          "description": "Cross-axis alignment of items (align-items). Any other value reads as \"stretch\"."
+        },
+        {
+          "name": "xs",
+          "type": "number",
+          "description": "GridItem only: columns spanned below sm. A whole 1...12; anything else leaves the item full-width at this level."
+        },
+        {
+          "name": "sm",
+          "type": "number",
+          "description": "GridItem only: columns spanned from sm (640px) up, until a larger breakpoint overrides it. A whole 1...12; anything else leaves this level unset."
+        },
+        {
+          "name": "md",
+          "type": "number",
+          "description": "GridItem only: columns spanned from md (768px) up, until a larger breakpoint overrides it. A whole 1...12; anything else leaves this level unset."
+        },
+        {
+          "name": "lg",
+          "type": "number",
+          "description": "GridItem only: columns spanned from lg (1024px) up, until a larger breakpoint overrides it. A whole 1...12; anything else leaves this level unset."
+        },
+        {
+          "name": "xl",
+          "type": "number",
+          "description": "GridItem only: columns spanned from xl (1280px) up. A whole 1...12; anything else leaves this level unset."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, data-*, and event handlers, etc."
+        }
+      ],
+      "example": "<Grid spacing={2}><GridItem xs={12} md={6}>Left</GridItem><GridItem xs={12} md={6}>Right</GridItem></Grid>",
+      "useWhen": [
+        "two-dimensional layouts whose items line up in rows and columns",
+        "responsive splits that stack on phones and divide on wider screens"
+      ],
+      "avoidWhen": [
+        "a single row or column (use Stack)",
+        "a photo gallery (use ImageList) or sequential steps (use Stepper)"
+      ],
+      "related": [
+        "Container",
+        "Stack",
+        "Card"
+      ]
+    }  ]
 }

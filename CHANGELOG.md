@@ -6,6 +6,9 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Added
 
+- `Container` and `Grid`: layout primitives (MUI-style) — `Container` fills its parent with a `--ds-grid-gutter` gutter and, with `maxWidth`, caps and centers at a breakpoint (sm/md/lg/xl; fluid by default, no `xs` width token exists), `disableGutters` removes the padding; `Grid`/`GridItem` give 12 equal CSS-grid tracks with a `spacing` gap and mobile-first spans (`xs` below 640px, then `sm`/`md`/`lg`/`xl` up to 1280px), with degenerate-prop guards. Eleventh component from `docs/components-list-to-be-implemented.md` (built, not closed as Covered: `Stack` is flex-only and has no 12-column or max-width behaviour).
+
+
 - `Chip`: an interactive, deletable label (MUI-style) — clickable, selectable with `aria-pressed`, removable with a named delete button, with `tone`, `size`, leading `icon`/`avatar` and `disabled` guards. Display-only labels stay `Badge`. First component from `docs/components-list-to-be-implemented.md`, the shadcn/MUI gap inventory (shadcn is essentially covered; the remaining gaps are MUI-only, ordered there).
 
 - `Rating`: a star rating input (MUI-style) — one `role="radio"` button per step in a `radiogroup` (arrow keys move it, Home/End jump, checked star is the single tab stop), optional `precision={0.5}` half stars, `max` capped at 10, `size`, `readOnly`/`disabled` and controlled-or-uncontrolled `value` with degenerate-prop guards. Second component from `docs/components-list-to-be-implemented.md`.
