@@ -2771,31 +2771,31 @@
           "name": "code",
           "type": "string",
           "required": true,
-          "description": "Code to show and copy. One trailing newline is not shown as an empty line; the copy keeps it."
+          "description": "Code to show and copy. One trailing newline is not shown as an empty line; the copy keeps it. Any non-string reads as empty."
         },
         {
           "name": "language",
           "type": "string",
           "required": false,
-          "description": "Label shown in the header (e.g. \"tsx\") when there is no `filename`; it applies no syntax highlighting."
+          "description": "Label shown in the header (e.g. \"tsx\") when there is no usable `filename`; it applies no syntax highlighting."
         },
         {
           "name": "filename",
           "type": "string",
           "required": false,
-          "description": "File name shown in the header, in place of `language`."
+          "description": "File name shown in the header, in place of a usable `language`."
         },
         {
           "name": "lineNumbers",
           "type": "boolean",
           "required": false,
-          "description": "Numbers each line (default false); the numbers are CSS-generated, so they are not selected or copied."
+          "description": "Numbers each line (default false); the numbers are CSS-generated, so they are not selected or copied. Only boolean `true` counts."
         },
         {
           "name": "maxHeight",
           "type": "number | string",
           "required": false,
-          "description": "Caps the height of the code area, which then scrolls (px number or CSS length such as \"50vh\"). Default: no cap."
+          "description": "Caps the height of the code area, which then scrolls (px number or CSS length such as \"50vh\"). Default: no cap. A value that is not a positive height reads as no cap."
         }
       ],
       "tokens": [
