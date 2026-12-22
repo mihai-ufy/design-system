@@ -1,14 +1,19 @@
 @layer ds {
-.ds-feedback { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-3); max-width: 360px; padding: var(--ds-space-4);
+/* border-box + min-width: 0: a host narrower than the natural width caps the card instead of overflowing it. */
+.ds-feedback { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ds-space-3); box-sizing: border-box; min-width: 0; max-width: min(360px, 100%); padding: var(--ds-space-4);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
-.ds-feedback__title { font-size: var(--ds-text-sm); font-weight: 600; color: var(--ds-text); }
-.ds-feedback__ratings { display: flex; gap: var(--ds-space-1); }
-.ds-feedback__rating { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; color: var(--ds-text); cursor: pointer; border: 1px solid var(--ds-border);
+.ds-feedback__title { min-width: 0; overflow-wrap: anywhere; font-size: var(--ds-text-sm); font-weight: 600; color: var(--ds-text); }
+/* The row wraps, so a narrow host gets two rows of 40px faces instead of a 216px row pushing past it. */
+.ds-feedback__ratings { display: flex; flex-wrap: wrap; max-width: 100%; gap: var(--ds-space-1); }
+.ds-feedback__rating { display: inline-flex; flex: none; box-sizing: border-box; align-items: center; justify-content: center; width: 40px; height: 40px; color: var(--ds-text); cursor: pointer; border: 1px solid var(--ds-border);
   border-radius: var(--ds-radius-md); background: var(--ds-surface); touch-action: manipulation; }
 .ds-feedback__rating:hover { background: var(--ds-bg); }
 .ds-feedback__rating--on { border-color: var(--ds-primary); background: var(--ds-primary-soft); }
 .ds-feedback__rating:focus-visible, .ds-feedback__text:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
 .ds-feedback__text { width: 100%; box-sizing: border-box; resize: vertical; padding: var(--ds-space-2); font: inherit; font-size: max(var(--ds-text-sm), var(--ds-text-control-min));
   color: var(--ds-text); background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
-.ds-feedback__thanks { margin: 0; font-size: var(--ds-text-sm); color: var(--ds-text); }
+.ds-feedback__thanks { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: var(--ds-text-sm); color: var(--ds-text); }
+/* The Send button gives up width before it pushes past a narrow host; its label breaks instead of staying one nowrap word. */
+.ds-feedback > .ds-btn { min-width: 0; max-width: 100%; }
+.ds-feedback .ds-btn__label { min-width: 0; overflow-wrap: anywhere; }
 }

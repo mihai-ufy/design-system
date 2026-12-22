@@ -17,8 +17,14 @@ const forms = extract((s: State) => [...s.document.querySelectorAll(".ds-feedbac
     on: radios.filter((r) => r.classList.contains("ds-feedback__rating--on")).length,
     submitDisabled: submit?.disabled ?? null,
     labelled: !!group && !!s.document.getElementById(group.getAttribute("aria-labelledby") ?? ""),
+    titleText: f.querySelector(".ds-feedback__title")?.textContent.trim() ?? "",
+    overflow: f.scrollWidth - f.clientWidth,
+    w: f.getBoundingClientRect().width,
+    parentW: f.parentElement?.getBoundingClientRect().width ?? Infinity,
   };
 }));
 export const single_rating_and_roving_tabindex = always(() => forms.current.every((f) => f.sent || (f.radios === 5 && f.checked <= 1 && f.on === f.checked && f.tabStops === 1)));
 export const submit_enabled_iff_rated = always(() => forms.current.every((f) => f.sent || f.submitDisabled === (f.checked === 0)));
 export const group_labelled = always(() => forms.current.every((f) => f.sent || f.labelled));
+// A blank label would leave the radiogroup unnamed, and a narrow host must cap the card instead of overflowing it.
+export const title_non_blank_and_fits_host = always(() => forms.current.every((f) => f.sent || (f.titleText.length > 0 && f.overflow <= 1 && f.w <= f.parentW + 1)));
