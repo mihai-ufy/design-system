@@ -4305,7 +4305,7 @@
           "name": "defaultExpanded",
           "type": "string[]",
           "required": false,
-          "description": "Folder paths open at first. Default: every folder. Read once at mount, so a folder that only appears in a later `files` starts closed."
+          "description": "Folder paths open at first. Default: every folder. A non-array reads as none; blank, non-string, duplicate and unknown paths drop out. Read once at mount, so a folder that only appears in a later `files` starts closed."
         },
         {
           "name": "aria-label",
@@ -10428,21 +10428,21 @@
             "md",
             "lg"
           ],
-          "description": "Cell padding density. Default \"md\"."
+          "description": "Cell padding density. Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "striped",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Alternate row backgrounds. Default false."
+          "description": "Alternate row backgrounds. Default false; only a real boolean turns it on."
         },
         {
           "name": "hoverable",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Highlight the row under the pointer. Default false."
+          "description": "Highlight the row under the pointer. Default false; only a real boolean turns it on."
         },
         {
           "name": "caption",
@@ -10455,7 +10455,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Let text in every cell wrap onto several lines, between words (a longer word makes the table scroll sideways). By default cells stay on one line and the table scrolls sideways. Default false."
+          "description": "Let text in every cell wrap onto several lines, between words (a longer word makes the table scroll sideways). By default cells stay on one line and the table scrolls sideways. Default false; only a real boolean turns it on."
         },
         {
           "name": "fullWidth",
@@ -10468,7 +10468,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Header cells show their text as written, at the cells' text size, instead of as small uppercase labels: for headers such as file names or code (`file.ts`, not `FILE.TS`), e.g. in a table rendered from Markdown. Default false."
+          "description": "Header cells show their text as written, at the cells' text size, instead of as small uppercase labels: for headers such as file names or code (`file.ts`, not `FILE.TS`), e.g. in a table rendered from Markdown. Default false; only a real boolean turns it on."
         }
       ],
       "tokens": [
@@ -10548,14 +10548,14 @@
           "type": "Align",
           "required": false,
           "default": "\"start\"",
-          "description": "Text alignment. Default \"start\"."
+          "description": "Text alignment. Default \"start\"; any other value reads as \"start\"."
         },
         {
           "name": "wrap",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Let this cell's text wrap onto several lines (cells stay on one line by default). Default false."
+          "description": "Let this cell's text wrap onto several lines (cells stay on one line by default). Default false; only a real boolean turns it on."
         }
       ],
       "tokens": [
@@ -10661,7 +10661,7 @@
         "from": "@neaguio/design-system/table"
       },
       "file": "src/components/Table.tsx",
-      "description": "A `<th>` with `scope=\"col\"` unless you pass `scope` (e.g. \"row\" for a header at the start of a body row).",
+      "description": "A `<th>` with `scope=\"col\"` unless you pass a valid `scope` (e.g. \"row\" for a header at the start of a body row); any other value reads as \"col\".",
       "inherits": [
         "Omit<JSX.ThHTMLAttributes<HTMLTableCellElement>, \"align\">"
       ],
@@ -10671,14 +10671,14 @@
           "type": "Align",
           "required": false,
           "default": "\"start\"",
-          "description": "Text alignment. Default \"start\"."
+          "description": "Text alignment. Default \"start\"; any other value reads as \"start\"."
         },
         {
           "name": "wrap",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Let this header's text wrap onto several lines (headers stay on one line by default). Default false."
+          "description": "Let this header's text wrap onto several lines (headers stay on one line by default). Default false; only a real boolean turns it on."
         }
       ],
       "tokens": [
@@ -12899,7 +12899,7 @@
         "from": "@neaguio/design-system/file-tree"
       },
       "file": "src/components/ai/FileTree.tsx",
-      "description": "Build a nested, folders-first sorted tree from flat paths.",
+      "description": "Build a nested, folders-first sorted tree from flat paths. A non-array `files` reads as no files; entries that are not objects, have a non-string path, or have no segment left draw nothing, and a duplicate path keeps the first entry. A path with children is a folder in either entry order: it keeps no status badge.",
       "inherits": [],
       "props": [],
       "tokens": [

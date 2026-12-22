@@ -1,5 +1,5 @@
 @layer ds {
-.ds-table-wrap { overflow-x: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-panel); background: var(--ds-surface); }
+.ds-table-wrap { box-sizing: border-box; min-width: 0; max-width: 100%; overflow-x: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-panel); background: var(--ds-surface); }
 .ds-table { width: 100%; border-collapse: collapse; font-family: var(--ds-font); font-size: var(--ds-text-input); color: var(--ds-text); text-align: start; }
 .ds-table__caption { padding: var(--ds-space-3) var(--ds-space-4); color: var(--ds-text-secondary); text-align: start; caption-side: bottom; font-size: var(--ds-text-xs); }
 .ds-table__th, .ds-table__td { padding: var(--ds-space-3) var(--ds-space-4); border-bottom: 1px solid var(--ds-border); vertical-align: middle; }

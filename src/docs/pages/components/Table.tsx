@@ -101,21 +101,21 @@ function PaginatedDemo() {
 }
 
 const props: PropRow[] = [
-  ["size", '"sm" | "md" | "lg"', '"md"', "Cell padding density."],
-  ["striped", "boolean", "false", "Alternate row backgrounds."],
-  ["hoverable", "boolean", "false", "Highlight the row under the pointer."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Cell padding density. Any other value reads as \"md\"."],
+  ["striped", "boolean", "false", "Alternate row backgrounds. Only a real boolean turns it on."],
+  ["hoverable", "boolean", "false", "Highlight the row under the pointer. Only a real boolean turns it on."],
   ["caption", "JSX.Element", "-", "Visible caption below the table. It names the table only when there is no aria-label, and never the scroll region."],
-  ["wrap", "boolean", "false", "Let text in every cell wrap onto several lines, between words; by default cells stay on one line and the table scrolls sideways."],
+  ["wrap", "boolean", "false", "Let text in every cell wrap onto several lines, between words; by default cells stay on one line and the table scrolls sideways. Only a real boolean turns it on."],
   ["fullWidth", "boolean", "true", "Fill the container's width; false sizes the table to its content, up to the container's width."],
-  ["plainHeaders", "boolean", "false", "Header cells show their text as written, at the cells' text size, instead of small uppercase labels."],
-  ["aria-label", "string", '"Scrollable table"', "Accessible name of the scroll region; also set on the table (the default only names the region)."],
+  ["plainHeaders", "boolean", "false", "Header cells show their text as written, at the cells' text size, instead of small uppercase labels. Only a real boolean turns it on."],
+  ["aria-label", "string", '"Scrollable table"', "Accessible name of the scroll region; also set on the table (the default only names the region). A blank value reads as the default."],
   ["class", "string", "-", "Extra class names on the table, not the scroll region."],
 ];
 
 const cellProps: PropRow[] = [
-  ["align", '"start" | "center" | "end"', '"start"', "Text alignment; use end for numbers."],
-  ["wrap", "boolean", "false", "Let this cell's text wrap onto several lines."],
-  ["scope", '"col" | "row" | "colgroup" | "rowgroup"', '"col"', 'TableHeaderCell only: pass "row" for a header at the start of a body row.'],
+  ["align", '"start" | "center" | "end"', '"start"', "Text alignment; use end for numbers. Any other value reads as \"start\"."],
+  ["wrap", "boolean", "false", "Let this cell's text wrap onto several lines. Only a real boolean turns it on."],
+  ["scope", '"col" | "row" | "colgroup" | "rowgroup"', '"col"', 'TableHeaderCell only: pass "row" for a header at the start of a body row. Any other value reads as "col".'],
 ];
 
 const tableCode = (attrs = "") => `<Table aria-label="Deployments"${attrs}>
@@ -231,6 +231,14 @@ export default function TablePage() {
               </TableBody>
             </Table>
           </div>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="The scroll region caps at its host: a table wider than a 160px host scrolls inside the region, never past the host or the page.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Table aria-label="Deployments">…</Table>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}><Demo /></div>
         </Example>
       </Section>
 
