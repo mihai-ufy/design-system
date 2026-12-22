@@ -19,6 +19,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 - `BottomNavigation`: a bottom tab bar (MUI-style) — a `<nav>` of equal-width icon+label destinations with `aria-current="page"` and a top indicator on the selected one, arrows/Home/End moving focus only (activation on press), a single tab stop, `showLabels` (active only by default), `position` static/fixed and controlled-or-uncontrolled `value`, with degenerate-prop guards. Seventh component from `docs/components-list-to-be-implemented.md`.
 
+- `SpeedDial`: a floating action button (MUI-style) — expands into labelled action buttons in flow beside it (`direction` up/down/left/right, first action nearest the button; no portal, the actions are ordinary buttons in a flex stack), disclosure semantics (`aria-expanded`/`aria-controls`, Escape closes and returns focus, an action press runs it, closes and returns focus), controlled-or-uncontrolled `open` with custom `icon`/`openIcon`, and degenerate-prop guards. Eighth component from `docs/components-list-to-be-implemented.md` (chosen in-flow rather than portaled like `Menu`: nothing to flip against the viewport).
+
 - `AppBar`: a top app bar (MUI-style) — a `<header>` with a leading start slot, a `title` span (not a heading) and right-hand `actions`, with `position` (static/sticky/fixed/absolute), `color` (default/primary/secondary/inherit), `variant` (elevation/outlined) and `elevation` clamped to 0–24 onto the shadow steps, with degenerate-prop guards. Sixth component from `docs/components-list-to-be-implemented.md` (checked first: the docs navbar is site chrome, not a library component).
 
 ## [0.6.1] - 2026-12-22

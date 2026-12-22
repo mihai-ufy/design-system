@@ -8932,7 +8932,7 @@
         "TraceCollapsibleContent",
         "TraceLink"
       ]
-    }    ,
+    },
     {
       "name": "BottomNavigation",
       "status": "available",
@@ -9011,7 +9011,98 @@
         "Sidebar",
         "IconButton"
       ]
+    },
+    {
+      "name": "SpeedDial",
+      "status": "available",
+      "category": "actions",
+      "description": "Floating action button that expands, in flow beside it, into a row or column of labelled action buttons (direction up/down/left/right). The main button is a disclosure trigger: aria-expanded/aria-controls, Escape closes and returns focus, pressing an action runs it, closes and returns focus. The library counterpart of MUI's SpeedDial.",
+      "keywords": [
+        "speed-dial",
+        "speed dial",
+        "floating action button",
+        "fab",
+        "actions",
+        "expand"
+      ],
+      "import": "SpeedDial",
+      "props": [
+        {
+          "name": "actions",
+          "type": "SpeedDialAction[]",
+          "description": "Actions revealed by the main button: each needs a non-blank label, with an optional icon, onClick and disabled. Non-arrays read as no actions, and a dial with no usable actions draws nothing."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Accessible name of the main button. A blank or non-string name reads as \"Actions\"."
+        },
+        {
+          "name": "icon",
+          "type": "JSX.Element",
+          "description": "Icon of the main button when closed. Defaults to a plus; blank or empty values draw the default."
+        },
+        {
+          "name": "openIcon",
+          "type": "JSX.Element",
+          "description": "Icon of the main button when open. Defaults to a cross; blank or empty values draw the default."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Open state (controlled). Only boolean true counts as open; leave undefined for uncontrolled."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "default": "false",
+          "description": "Initially open when uncontrolled. Only boolean true counts."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": "Called with the new open state on toggle, Escape or an action press, also when controlled. Only a function counts."
+        },
+        {
+          "name": "direction",
+          "type": "\"up\" | \"down\" | \"left\" | \"right\"",
+          "default": "up",
+          "description": "Side the actions expand towards. Any other value reads as \"up\"."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts: the main button and every action are disabled."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root <div>: id, data-*, and event handlers, etc."
+        }
+      ],
+      "example": "<SpeedDial label=\"Actions\" direction=\"up\" actions={[{ label: \"Edit\", onClick: () => edit() }, { label: \"Delete\", onClick: () => remove() }]} />",
+      "useWhen": [
+        "a small set of related actions behind one primary floating button",
+        "replacing a row of icon-only buttons that would crowd a card or page corner"
+      ],
+      "avoidWhen": [
+        "actions that need to stay visible (use ButtonGroup or a toolbar)",
+        "navigation destinations (use BottomNavigation or AppBar)",
+        "rich content behind the button (use Popover or Menu)"
+      ],
+      "related": [
+        "IconButton",
+        "Button",
+        "Menu",
+        "Popover",
+        "BottomNavigation"
+      ]
     }
-
   ]
 }

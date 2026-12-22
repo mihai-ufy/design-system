@@ -1,0 +1,33 @@
+@layer ds {
+/* Speed dial: a 56px primary action button that expands into action buttons in flow beside it, laid out
+   by direction (first action nearest the button). Actions are ordinary buttons with visible labels, so
+   they need no portal, flipping or focus trap — Tab moves through them in order. */
+.ds-speed-dial { display: inline-flex; align-items: center; gap: var(--ds-space-2); font-family: var(--ds-font); }
+.ds-speed-dial--up { flex-direction: column-reverse; }
+.ds-speed-dial--down { flex-direction: column; }
+.ds-speed-dial--left { flex-direction: row-reverse; }
+.ds-speed-dial--right { flex-direction: row; }
+.ds-speed-dial__fab { box-sizing: border-box; display: inline-grid; place-items: center; flex: none; width: 56px; height: 56px;
+  margin: 0; padding: 0; border: 0; border-radius: var(--ds-radius-full); background: var(--ds-primary); color: var(--ds-on-primary);
+  cursor: pointer; box-shadow: var(--ds-shadow-md);
+  transition: background var(--ds-duration-fast) var(--ds-ease-standard), box-shadow var(--ds-duration-fast) var(--ds-ease-standard); }
+.ds-speed-dial__fab:hover:not(:disabled) { background: var(--ds-primary-hover); }
+.ds-speed-dial__fab:active:not(:disabled) { box-shadow: var(--ds-shadow-sm); }
+.ds-speed-dial__fab:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 2px; box-shadow: var(--ds-ring); }
+.ds-speed-dial__fab:disabled { opacity: 0.55; cursor: default; }
+.ds-speed-dial__icon { display: inline-flex; flex: none; align-items: center; justify-content: center; }
+.ds-speed-dial__actions { display: flex; gap: var(--ds-space-2); }
+.ds-speed-dial--up .ds-speed-dial__actions { flex-direction: column-reverse; }
+.ds-speed-dial--down .ds-speed-dial__actions { flex-direction: column; }
+.ds-speed-dial--left .ds-speed-dial__actions { flex-direction: row-reverse; }
+.ds-speed-dial--right .ds-speed-dial__actions { flex-direction: row; }
+.ds-speed-dial__action { box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--ds-space-2);
+  min-height: var(--ds-control-height-lg); margin: 0; padding: 0 var(--ds-space-4); border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-full); background: var(--ds-surface); color: var(--ds-text);
+  font: inherit; font-size: var(--ds-text-sm); font-weight: var(--ds-weight-medium); cursor: pointer; white-space: nowrap;
+  box-shadow: var(--ds-shadow-sm);
+  transition: background var(--ds-duration-fast) var(--ds-ease-standard), color var(--ds-duration-fast) var(--ds-ease-standard); }
+.ds-speed-dial__action:hover:not(:disabled) { background: var(--ds-bg-alt); color: var(--ds-primary-text); }
+.ds-speed-dial__action:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 2px; box-shadow: var(--ds-ring); }
+.ds-speed-dial__action:disabled { opacity: 0.55; cursor: default; }
+}
