@@ -12583,20 +12583,20 @@
           "name": "open",
           "type": "boolean",
           "required": false,
-          "description": "Controlled expanded state."
+          "description": "Controlled expanded state. Only a boolean counts; any other value reads as uncontrolled."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Initial expanded state when uncontrolled. Default false."
+          "description": "Initial expanded state when uncontrolled. Only boolean `true` counts. Default false."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) = void",
           "required": false,
-          "description": "Called with the new state when the trigger is pressed, also when controlled."
+          "description": "Called with the new state when the trigger is pressed, also when controlled. Only a function counts."
         },
         {
           "name": "class",
@@ -12647,7 +12647,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Keep content mounted (with the hidden attribute) while closed, preserving nested row state. It then opens and closes without the height animation. Default false."
+          "description": "Keep content mounted (with the hidden attribute) while closed, preserving nested row state. It then opens and closes without the height animation. Only boolean `true` counts. Default false."
         },
         {
           "name": "class",
@@ -12718,7 +12718,7 @@
         "from": "@neaguio/design-system/trace"
       },
       "file": "src/components/ai/Trace.tsx",
-      "description": "Secondary text such as a count or duration. Does not truncate.",
+      "description": "Secondary text such as a count or duration. Does not truncate; in a narrow host it drops to its own line and breaks a word longer than the host instead.",
       "inherits": [],
       "props": [],
       "tokens": [
@@ -12793,7 +12793,7 @@
           "name": "status",
           "type": "TraceStatus",
           "required": false,
-          "description": "No status means the work is done. \"running\" sets aria-busy and shimmers the title; \"error\" (red) and \"pending\" (dimmed) only change the row's look, so say them in the title too."
+          "description": "No status means the work is done. \"running\" sets aria-busy and shimmers the title; \"error\" (red) and \"pending\" (dimmed) only change the row's look, so say them in the title too. Any other value reads as no status."
         }
       ],
       "tokens": [
@@ -12826,7 +12826,7 @@
         "from": "@neaguio/design-system/trace"
       },
       "file": "src/components/ai/Trace.tsx",
-      "description": "Anchor wrapping a TraceLine. With target=\"_blank\" it gets rel=\"noopener noreferrer\" (replacing any rel passed), an arrow and \"(opens in a new tab)\" for screen readers.",
+      "description": "Anchor wrapping a TraceLine. With target=\"_blank\" it gets rel=\"noopener noreferrer\" (replacing any rel passed), an arrow and \"(opens in a new tab)\" for screen readers. A blank or dangerous (`javascript:`/`data:`/`vbscript:`) href draws no `href`, so it navigates nowhere.",
       "inherits": [
         "Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, \"children\">"
       ],

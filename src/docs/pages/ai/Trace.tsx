@@ -12,7 +12,7 @@ import "./Trace.css";
 
 const props: PropRow[] = [
   ["Trace: class / …", "string / div attributes", "-", "The list; other attributes go on the <div>. Also styles any trigger or link wrapping a TraceLine."],
-  ["TraceLine: status", '"running" | "error" | "pending"', "-", "No status means done. Running sets aria-busy and shimmers the title; error turns the row red and pending dims it."],
+  ["TraceLine: status", '"running" | "error" | "pending"', "-", "No (or unknown) status means done. Running sets aria-busy and shimmers the title; error turns the row red and pending dims it."],
   ["TraceLine: class / …", "string / span attributes", "-", "Extra class names; other attributes go on the <span>."],
   ["TraceIcon", "children", "-", "Decorative, hidden from assistive tech. Before the title it names the action; after it, it is an indicator."],
   ["TraceTitle", "children", "-", "One line; truncates."],
@@ -216,6 +216,28 @@ export default function TracePage() {
             <TraceLine status="error"><TraceIcon><Icon name="terminal" size="xs" /></TraceIcon><TraceTitle>Failed to run pnpm lint</TraceTitle></TraceLine>
             <TraceLine status="pending"><TraceIcon><Icon name="terminal" size="xs" /></TraceIcon><TraceTitle>Waiting to run pnpm deploy</TraceTitle></TraceLine>
           </Trace>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="In a 160px host the description drops to its own line and breaks a word longer than the host instead of pushing the row past it, and triggers and links keep a 24px hit area.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Trace>
+    <TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Searched for session refresh</TraceTitle><TraceDescription>Supercalifragilisticexpialidocious</TraceDescription></TraceLine>
+    <TraceCollapsible>
+      <TraceCollapsibleTrigger><TraceLine><TraceIcon><Icon name="file" size="xs" /></TraceIcon><TraceTitle>Read auth/session.ts</TraceTitle></TraceLine></TraceCollapsibleTrigger>
+      <TraceCollapsibleContent>212 lines</TraceCollapsibleContent>
+    </TraceCollapsible>
+  </Trace>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Trace>
+              <TraceLine><TraceIcon><Icon name="search" size="xs" /></TraceIcon><TraceTitle>Searched for session refresh</TraceTitle><TraceDescription>Supercalifragilisticexpialidocious</TraceDescription></TraceLine>
+              <TraceCollapsible>
+                <TraceCollapsibleTrigger><TraceLine><TraceIcon><Icon name="file" size="xs" /></TraceIcon><TraceTitle>Read auth/session.ts</TraceTitle></TraceLine></TraceCollapsibleTrigger>
+                <TraceCollapsibleContent>212 lines</TraceCollapsibleContent>
+              </TraceCollapsible>
+            </Trace>
+          </div>
         </Example>
       </Section>
 
