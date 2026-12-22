@@ -12,6 +12,11 @@ describe("Table", () => {
     ["wrap", { wrap: true }, "ds-table ds-table--md ds-table--wrap", "ds-table-wrap"],
     ["fullWidth={false}", { fullWidth: false }, "ds-table ds-table--md ds-table--fit", "ds-table-wrap ds-table-wrap--fit"],
     ["plainHeaders", { plainHeaders: true }, "ds-table ds-table--md ds-table--plain-headers", "ds-table-wrap"],
+    ["unknown size reads as md", { size: "xl" as never }, "ds-table ds-table--md", "ds-table-wrap"],
+    ["non-boolean flags read as off", { striped: "false" as never, hoverable: 1 as never, plainHeaders: "yes" as never }, "ds-table ds-table--md", "ds-table-wrap"],
+    ["string fullWidth reads as full", { fullWidth: "false" as never }, "ds-table ds-table--md", "ds-table-wrap"],
+    ["blank aria-label names only the region, by default", { "aria-label": "   " }, "ds-table ds-table--md", "ds-table-wrap"],
+    ["non-string aria-label names only the region, by default", { "aria-label": 42 as never }, "ds-table ds-table--md", "ds-table-wrap"],
   ])("%s: exact classes on the table and its focusable region, no own prop on the DOM", (_, props, table, wrap) => {
     const { container } = mount(() => <Table {...props} />);
     const w = container.querySelector(".ds-table-wrap")!;
@@ -60,6 +65,9 @@ describe("Table", () => {
     [{ align: "center", class: "y" }, "ds-table__td ds-table__td--center y", "ds-table__th ds-table__th--center y"],
     [{ align: "end", class: "k" }, "ds-table__td ds-table__td--end k", "ds-table__th ds-table__th--end k"],
     [{ wrap: true }, "ds-table__td ds-table__td--wrap", "ds-table__th ds-table__th--wrap"],
+    [{ align: "left" as never }, "ds-table__td", "ds-table__th"],
+    [{ align: "middle" as never, wrap: "false" as never }, "ds-table__td", "ds-table__th"],
+    [{ wrap: 1 as never }, "ds-table__td", "ds-table__th"],
   ])("cells %o: exact classes, header cells get scope=\"col\", align and wrap are not passed to the DOM", (props, td, th) => {
     const { container } = mount(() => (
       <Table>
@@ -69,6 +77,16 @@ describe("Table", () => {
     ));
     expect(attrs(container.querySelector("th")!)).toEqual({ class: th, scope: "col" });
     expect(attrs(container.querySelector("td")!)).toEqual({ class: td });
+  });
+  it("header scope: valid values pass through, anything else reads as col", () => {
+    const { container } = mount(() => (
+      <Table><TableBody><TableRow>
+        <TableHeaderCell scope={"bogus" as never}>a</TableHeaderCell>
+        <TableHeaderCell scope="rowgroup">b</TableHeaderCell>
+        <TableHeaderCell scope={"" as never}>c</TableHeaderCell>
+      </TableRow></TableBody></Table>
+    ));
+    expect([...container.querySelectorAll("th")].map((th) => th.getAttribute("scope"))).toEqual(["col", "rowgroup", "col"]);
   });
   it("caption renders below the table only when provided", () => {
     useStyles("src/components/Table.css");
