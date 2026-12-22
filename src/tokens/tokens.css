@@ -39,6 +39,9 @@
   --ds-success-text: #047857;
   --ds-warning-text: #b45309;
   --ds-danger-text: #b91c1c;
+  /* Text on a soft/info fill or in terminal output: AA on the light surfaces (4.83:1 and 5.14:1 on --ds-bg-alt). */
+  --ds-info-text: #0e7490;
+  --ds-accent-text: #7c3aed;
 
   /* type */
   --ds-font: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -65,6 +68,7 @@
   --ds-secondary: #34c11c;
   --ds-danger-soft: rgb(239 68 68 / 0.16); --ds-success-soft: rgb(16 185 129 / 0.16); --ds-warning-soft: rgb(245 158 11 / 0.16);
   --ds-success-text: #34d399; --ds-warning-text: #fbbf24; --ds-danger-text: #f87171;
+  --ds-info-text: #67e8f9; --ds-accent-text: #c4b5fd;
   --ds-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --ds-shadow-md: 0 8px 30px rgb(0 0 0 / 0.45);
   --ds-shadow-lg: 0 12px 40px rgb(0 0 0 / 0.6);
