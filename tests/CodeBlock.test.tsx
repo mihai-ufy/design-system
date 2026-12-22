@@ -20,7 +20,7 @@ describe("CodeBlock", () => {
     expect(lines(numbered).map((l) => l.getAttribute("data-line"))).toEqual(expected.map((_, i) => String(i + 1)));
   });
   it("header label, an ltr focusable code area capped by maxHeight, class and attributes: with every prop, language only, and none", () => {
-    useStyles("src/components/CodeBlock.css");
+    useStyles("src/components/CodeBlock.css", "src/components/Snippet.css");
     const pre = (c: HTMLElement) => c.querySelector(".ds-codeblock__pre") as HTMLElement;
     const title = (c: HTMLElement) => c.querySelector(".ds-codeblock__title")!.textContent;
     const full = mount(() => <CodeBlock code="x" filename="a.ts" language="ts" lineNumbers maxHeight={240} class="k" id="z" />).container;
@@ -44,7 +44,7 @@ describe("CodeBlock", () => {
     expect(pre(none).hasAttribute("maxheight")).toBe(false);
     expect(getComputedStyle(pre(none)).overflowY).toBe("auto");
     // A long unbreakable title shrinks below its longest word (so it breaks inside the header instead of pushing
-    // the copy button out), and the copy button takes the control-height token, not the Snippet strip's 28px.
+    // the copy button out), and the copy button takes the control-height token from the shared Snippet.css rule.
     const titleStyle = getComputedStyle(full.querySelector(".ds-codeblock__title")!);
     expect(titleStyle.minWidth).toBe("0px");
     expect(titleStyle.overflowWrap).toBe("anywhere");
