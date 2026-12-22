@@ -108,6 +108,7 @@
     "@testing-library/dom": "^10.4.2",
     "@testing-library/user-event": "^14.6.13",
     "ajv": "^8.20.0",
+    "esbuild": "^0.28.2",
     "jsdom": "^31.0.1",
     "lightningcss": "^1.33.0",
     "publint": "^0.3.25",

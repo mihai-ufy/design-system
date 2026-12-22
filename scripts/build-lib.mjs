@@ -18,6 +18,7 @@
 // types resolve under `moduleResolution: "nodenext"` and the solid tree works in any bundler.
 import { execFileSync } from "node:child_process";
 import { transform as minifyCss } from "lightningcss";
+import { transformSync as minifyJs } from "esbuild";
 import { cpSync, existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -117,6 +118,20 @@ for (const [solid, names] of plain) {
   const missing = (names.has("*") ? own : [...names]).filter((n) => !available.includes(n));
   if (missing.length) throw new Error(`${relative(root, shared)} lacks ${missing.join(", ")}, which lib/solid/ imports`);
   writeFileSync(solid, `export * from "${relative(dirname(solid), shared).split(sep).join("/")}";\n`);
+}
+
+// Minify the JSX-preserving tree last (after the plain-module dedup above reads its exports): esbuild with
+// jsx: "preserve" minifies the JavaScript and drops comments but leaves JSX for Solid-aware bundlers, and
+// keeps the side-effect stylesheet imports and fully specified relative specifiers.
+for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: root })) {
+  const abs = join(root, file);
+  const { code } = minifyJs(readFileSync(abs, "utf8"), {
+    loader: file.endsWith(".jsx") ? "jsx" : "js",
+    jsx: "preserve",
+    target: "es2022",
+    minify: true,
+  });
+  writeFileSync(abs, code);
 }
 
 console.log(`lib/ built (${css.length} stylesheets, ${entries.length} component entry points)`);
