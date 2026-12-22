@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { mount, settle, painted } from "./helpers";
+import { mount, settle, painted, useStyles } from "./helpers";
 import { ThemeSwitcher, ThemeToggle, type Theme, type ThemeSwitcherProps, type ThemeToggleProps } from "../src/components/ThemeSwitcher";
 
 const html = document.documentElement;
@@ -46,7 +46,13 @@ describe("ThemeSwitcher", () => {
     [{ "aria-label": "Mode", class: "c", id: "t", "data-x": "y" }, undefined, "system", { "aria-label": "Mode", class: "ds-theme c", id: "t", "data-x": "y" }],
   ])("renders %j with <html data-theme=%s>: three labelled radios with %s checked and tabbable; mounting leaves data-theme alone", (props, theme, on, group = {}) => {
     if (theme) html.dataset.theme = theme;
+    useStyles("src/components/ThemeSwitcher.css");
     const { container } = mount(() => <ThemeSwitcher {...props} />);
+    // No UA button padding (it would floor every option at 12px and shrink the icon's box), and the icon
+    // caps at the option instead of spilling past a squeezed one.
+    const first = radios(container)[0];
+    expect(getComputedStyle(first).padding).toBe("0px");
+    expect(getComputedStyle(first.querySelector("svg")!).width).toContain("16px");
     const g = container.firstElementChild!;
     expect({
       group: attrs(g),
@@ -127,7 +133,11 @@ describe("ThemeToggle", () => {
     ["dark", { "aria-label": "Theme" }, { type: "button", class: "ds-theme-toggle", "aria-label": "Theme", title: "Theme" }, "sun"],
   ])("with <html data-theme=%s>, renders %j: an icon button labelled with the theme a tap switches to", (theme, props, expected, icon) => {
     if (theme) html.dataset.theme = theme;
+    useStyles("src/components/ThemeSwitcher.css");
     const b = btn(mount(() => <ThemeToggle {...props} />).container);
+    // Gives up width to a narrower host (min-width: min(36px, 100%)) instead of pushing past it.
+    expect(getComputedStyle(b).minWidth).toContain("36px");
+    expect(getComputedStyle(b.querySelector("svg")!).width).toContain("18px");
     const svg = b.querySelector("svg")!;
     expect([attrs(b), svg.getAttribute("data-icon"), svg.getAttribute("aria-hidden"), html.dataset.theme]).toEqual([expected, icon, "true", theme]);
   });
