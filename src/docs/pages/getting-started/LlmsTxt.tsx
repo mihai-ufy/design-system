@@ -27,7 +27,7 @@ export default function LlmsTxtPage() {
     >
       <Section
         title="Where it comes from"
-        description={<>Generated from <code>src/docs/nav.ts</code> and <code>cli/registry.json</code>, so it always matches the pages and components.</>}
+        description={<>Generated from <code>src/docs/nav.ts</code> and <code>packages/cli/registry.json</code>, so it always matches the pages and components.</>}
       >
         <p>
           It is published at <a href="./llms.txt"><code>/llms.txt</code></a> on the deployed site and served by the dev server. Components with

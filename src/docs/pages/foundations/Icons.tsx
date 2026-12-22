@@ -42,7 +42,7 @@ export default function IconsPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Icon } from "@neaguio/design-system";
+        <Code code={`import { Icon } from "@neaguio/design-system-icons";
 
 <Icon name="search" />
 <Icon name="triangle-alert" size="sm" label="Warning" />`} />
@@ -94,8 +94,8 @@ export default function IconsPage() {
       </Section>
 
       <Section title="Swap the library" description={<>Wrap the app in <code>IconProvider</code> with another set; every <code>Icon</code> and component below it follows.</>}>
-        <Code code={`import { IconProvider } from "@neaguio/design-system";
-import { tabler } from "@neaguio/design-system/icons/tabler";
+        <Code code={`import { IconProvider } from "@neaguio/design-system-icons";
+import { tabler } from "@neaguio/design-system-icons/sets/tabler";
 
 <IconProvider set={tabler}>
   <App />
@@ -104,20 +104,20 @@ import { tabler } from "@neaguio/design-system/icons/tabler";
           <For each={ICON_LIBRARIES}>{(l) => (
             <tr>
               <td><a href={l.homepage} target="_blank" rel="noreferrer">{l.name}</a></td>
-              <td><code>{l.id === "lucide" ? `lucide from "@neaguio/design-system"` : `${l.id} from "@neaguio/design-system/icons/${l.id}"`}</code></td>
+              <td><code>{l.id === "lucide" ? `lucide from "@neaguio/design-system-icons"` : `${l.id} from "@neaguio/design-system-icons/sets/${l.id}"`}</code></td>
               <td>{l.license}</td>
               <td><code>{l.pkg}</code></td>
             </tr>
           )}</For>
         </DocTable>
         <p>
-          Lucide is the default and ships with the main entry; each other set is a separate module of a few KB with the same
+          Lucide is the default and ships with the icons package; each other set is a separate module of a few KB with the same
           names, so only the one you import ends up in your bundle. Compare them side by side in the <a href={href(ICONS_PATH)}>icon gallery</a>.
         </p>
       </Section>
 
       <Section title="Override single icons" description={<>Pass <code>icons</code> to patch a few glyphs on top of the current set, as SVG markup or Solid components.</>}>
-        <Example class="icons__ctx" minHeight={160} code={`import { Icon, IconProvider, type IconRenderProps } from "@neaguio/design-system";
+        <Example class="icons__ctx" minHeight={160} code={`import { Icon, IconProvider, type IconRenderProps } from "@neaguio/design-system-icons";
 
 function SparkX(p: IconRenderProps) {
   return (
@@ -146,7 +146,7 @@ function SparkX(p: IconRenderProps) {
       </Section>
 
       <Section title="Use any Solid icon components" description="Map semantic names to components from your own package or any Solid 2 icon library.">
-        <Code code={`import { IconProvider, type IconDef, type IconName, type IconRenderProps } from "@neaguio/design-system";
+        <Code code={`import { IconProvider, type IconDef, type IconName, type IconRenderProps } from "@neaguio/design-system-icons";
 import { SearchIcon, CloseIcon } from "./my-icons";
 
 // A renderer gets { class, size?, aria-hidden?, aria-label?, role? }.
@@ -166,7 +166,7 @@ const mine: Partial<Record<IconName, IconDef>> = {
       </Section>
 
       <Section title="Build a custom set" description={<>An <code>IconSet</code> is plain data; names you leave out fall back to Lucide.</>}>
-        <Code code={`import type { IconSet } from "@neaguio/design-system";
+        <Code code={`import type { IconSet } from "@neaguio/design-system-icons";
 
 export const brand: IconSet = {
   id: "brand",
@@ -242,7 +242,7 @@ export const brand: IconSet = {
         </SubSection>
         <SubSection title="IconProvider">
           <PropsTable label="IconProvider props" rows={[
-            ["set", "IconSet", "parent set", <>A whole set, e.g. <code>tabler</code> from <code>@neaguio/design-system/icons/tabler</code>. Lucide at the root.</>],
+            ["set", "IconSet", "parent set", <>A whole set, e.g. <code>tabler</code> from <code>@neaguio/design-system-icons/sets/tabler</code>. Lucide is in the icons package root.</>],
             ["icons", "Partial<Record<IconName, IconDef>>", "-", "Per-icon overrides layered on the set: SVG markup strings or Solid components."],
             ["children", "JSX.Element", "-", "The subtree that draws with this set."],
           ]} />

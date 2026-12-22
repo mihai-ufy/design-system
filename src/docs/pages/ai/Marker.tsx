@@ -38,7 +38,8 @@ export default function MarkerPage() {
       </Example>
 
       <Section title="Usage">
-        <Code code={`import { Icon, Marker, MarkerIcon, MarkerContent } from "@neaguio/design-system";
+        <Code code={`import { Marker, MarkerIcon, MarkerContent } from "@neaguio/design-system";
+import { Icon } from "@neaguio/design-system-icons";
 
 <Marker>
   <MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon>

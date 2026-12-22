@@ -24,7 +24,7 @@ export default function ThemingPage() {
     >
       <Section
         title="How tokens are loaded"
-        description={<><code>src/index.ts</code> imports the stylesheets in <code>src/tokens/</code>, so importing the library brings the tokens in.</>}
+        description={<><code>packages/core/src/index.ts</code> imports the stylesheets in <code>packages/core/src/tokens/</code>, so importing the library brings the tokens in.</>}
       >
         <p>
           <code>tokens.css</code> defines defaults on <code>:root</code> in two layers: color primitives such as{" "}

@@ -12,6 +12,14 @@ npm install @neaguio/design-system solid-js @solidjs/web
 
 `solid-js` and `@solidjs/web` (Solid **2.0**) are peer dependencies; Solid 1.x is not supported.
 
+The system is published as three packages:
+
+| Package | What it contains |
+| --- | --- |
+| `@neaguio/design-system` | Components, hooks, tokens and theme. It depends on `@neaguio/design-system-icons`, so installing it is enough for normal use. |
+| `@neaguio/design-system-icons` | `Icon`, `IconProvider`, `ICON_NAMES`, the default Lucide set, individual icon sets, and the `glyphs` helpers. Install it directly when you only need icons. |
+| `@neaguio/design-system-cli` | The `ds` command, installed as a dev dependency: `npm install -D @neaguio/design-system-cli`. |
+
 
 The library is built and tested with Vite 8 and `vite-plugin-solid`; if you use TypeScript, 5.7 or newer is required:
 
@@ -54,8 +62,8 @@ export function Subscribe() {
 Components draw icons through `<Icon name="search" />`, using Lucide names. Lucide is bundled; swap the whole app to another set with a provider:
 
 ```tsx
-import { IconProvider } from "@neaguio/design-system";
-import { tabler } from "@neaguio/design-system/icons/tabler"; // also: phosphor, remix, hugeicons
+import { IconProvider } from "@neaguio/design-system-icons";
+import { tabler } from "@neaguio/design-system-icons/sets/tabler"; // also: phosphor, remix, hugeicons
 
 <IconProvider set={tabler}><App /></IconProvider>;
 ```
@@ -64,10 +72,12 @@ import { tabler } from "@neaguio/design-system/icons/tabler"; // also: phosphor,
 
 | Import | Contents |
 | --- | --- |
-| `@neaguio/design-system` | Every component, hook and type, plus the Lucide icon set |
+| `@neaguio/design-system` | Every component, hook and type |
 | `@neaguio/design-system/<component>` | One component module, e.g. `button`, `data-table`, `prompt-input`: the same exports (and types) as the root, under the same names |
-| `@neaguio/design-system/icons` | The icon layer only (`Icon`, `IconProvider`, `ICON_NAMES`, `lucide`) |
-| `@neaguio/design-system/icons/<set>` | One extra icon set: `tabler`, `phosphor`, `remix`, `hugeicons` |
+| `@neaguio/design-system-icons` | The icon layer: `Icon`, `IconProvider`, `ICON_NAMES`, `ICON_LIBRARIES`, `lucide`, and the icon types |
+| `@neaguio/design-system-icons/sets/<set>` | One extra icon set: `tabler`, `phosphor`, `remix`, `hugeicons` |
+| `@neaguio/design-system-icons/glyphs` | Individual Lucide glyph strings used by components and custom `Icon` fallbacks |
+| `@neaguio/design-system-icons/Icon` | The lean fallback-aware `Icon` used inside components; most apps should use the root export instead |
 
 A component subpath is the component's file name in kebab-case; components that come in parts export all of them (`Table`, `TableRow`, … from `/table`; `Toaster` and `toast` from `/toast`). Production builds tree-shake the root import just as well, so use the subpaths when the dev server matters: Vite's dev server pre-bundles each import path it sees, without tree-shaking, so importing `Button` from the root loads the whole library (one pre-bundled file of about 380 KB) and all of its stylesheets (about 120), where `@neaguio/design-system/button` loads about 3 KB and a dozen stylesheets. They also help bundlers that ignore `sideEffects`. Both import styles can be mixed; they share the same modules.
 
@@ -78,7 +88,7 @@ import { PromptInput, type PromptInputMessage } from "@neaguio/design-system/pro
 
 ## The `ds` CLI (for you and your agents)
 
-The package installs a zero-dependency `ds` command that answers "which component, and how?" without reading source or scraping docs:
+The separate CLI package provides a zero-dependency `ds` command that answers "which component, and how?" without reading source or scraping docs. Install it as a dev dependency, then run `npx ds`:
 
 ```bash
 npx ds template login-01 --json     # the components a template is built from, in order, required or optional
@@ -89,13 +99,13 @@ npx ds docs list --category forms
 npx ds tokens primary
 ```
 
-An agent working in an app that uses this package runs the first two. `ds template` and `ds component` (aliases: `ds block`, `ds templates`, `ds docs template`, `ds docs component`) read `cli/index.json`, generated from the components' source and the docs' block examples and committed with the package, so the answer never depends on parsing anything at run time; `--json` output is described by [`cli/schema.json`](cli/schema.json). `ds list` and `ds search <term>` find the right name first, and cover templates as well as components.
+An agent working in an app that uses this package runs the first two. `ds template` and `ds component` (aliases: `ds block`, `ds templates`, `ds docs template`, `ds docs component`) read `packages/cli/index.json`, generated from the components' source and the docs' block examples and committed with the CLI package, so the answer never depends on parsing anything at run time; `--json` output is described by [`packages/cli/schema.json`](packages/cli/schema.json). `ds list` and `ds search <term>` find the right name first, and cover templates as well as components.
 
 The docs site also serves an [`llms.txt`](https://design-system.sentimentbox.workers.dev/llms.txt).
 
 ## Versioning
 
-The package follows [semantic versioning](https://semver.org). While it is `0.x`, a minor release may contain breaking changes; they are listed in the [changelog](CHANGELOG.md).
+The packages follow [semantic versioning](https://semver.org) and share a version. While they are `0.x`, a minor release may contain breaking changes; they are listed in the [changelog](CHANGELOG.md).
 
 ## Contributing
 

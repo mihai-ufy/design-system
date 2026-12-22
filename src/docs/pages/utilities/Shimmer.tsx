@@ -27,7 +27,7 @@ export default function ShimmerPage() {
 import "./theme/shimmer.css";
 
 <span class="ds-shimmer">Thinking...</span>`} />
-        <p>Import <code>src/theme/shimmer.css</code> once, then add <code>ds-shimmer</code> to an inline text element. Override the variables on the element or any ancestor to tune speed and colour.</p>
+        <p>Import <code>packages/core/src/theme/shimmer.css</code> once, then add <code>ds-shimmer</code> to an inline text element. Override the variables on the element or any ancestor to tune speed and colour.</p>
       </Section>
 
       <Section title="Custom duration" description={<>Set <code>--ds-shimmer-duration</code> to speed up or slow down the sweep.</>}>

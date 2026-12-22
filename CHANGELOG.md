@@ -6,6 +6,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ### Changed
 
+- The published packages are now split into a workspace: `@neaguio/design-system` (components, tokens and theme), `@neaguio/design-system-icons` (the icon layer and icon sets), and `@neaguio/design-system-cli` (the `ds` command). Icon imports move from `@neaguio/design-system/icons/<set>` to `@neaguio/design-system-icons/sets/<set>`, and `Icon`/`IconProvider` come from `@neaguio/design-system-icons`; install the CLI separately as a dev dependency. The `ds` data files live in `packages/cli/`, and the generated index is built from both the core and icons barrels.
+
 - The published library is minified: the compiled `lib/` tree via Vite, the JSX-preserving `lib/solid/` tree via esbuild with `jsx: "preserve"`, and each shipped stylesheet via lightningcss (source files stay readable). Unpacked `lib/` drops from 2,359 KB to 1,822 KB (gzip 770 KB to 614 KB); no API or behaviour change, and the package smoke test still builds both export conditions, SSR and per-component entry points.
 - The degenerate-prop guards that the 0.6 hardening repeated across 41 components (`cleanClass`, `cleanClassList`, `nonBlank`, `cleanString`) now live in one shared `src/components/sanitize.ts`, shipped once (the Solid tree re-exports it from the compiled tree). `.d.ts` JSDoc is stripped at build time (`removeComments` in `tsconfig.build.json`): the source JSDoc is unchanged, and agents get the same prop contract from the generated `cli/index.json` / `ds component`.
 

@@ -47,7 +47,7 @@ export function Example() {
 
       <Section
         title="Built for agents"
-        description={<>The <code>ds</code> CLI reads <code>cli/registry.json</code> and <code>tokens.css</code>, so agents get props, guidance and examples without scraping pages.</>}
+        description={<>The <code>ds</code> CLI (from <code>@neaguio/design-system-cli</code>) reads <code>packages/cli/registry.json</code> and the core package's <code>tokens.css</code>, so agents get props, guidance and examples without scraping pages.</>}
       >
         <Code lang="bash" code={`npx ds docs suggest "settings page with email field and save"
 npx ds docs lookup Button --json

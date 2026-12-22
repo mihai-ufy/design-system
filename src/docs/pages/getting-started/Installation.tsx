@@ -48,10 +48,10 @@ export default defineConfig({
 
       <Section
         title="Import the library"
-        description={<>Components, hooks and the default Lucide icons come from <code>@neaguio/design-system</code>; other icon sets from <code>@neaguio/design-system/icons/&lt;set&gt;</code>.</>}
+        description={<>Components and hooks come from <code>@neaguio/design-system</code>; icons come from <code>@neaguio/design-system-icons</code> (pulled in as a dependency), with other icon sets under <code>@neaguio/design-system-icons/sets/&lt;set&gt;</code>.</>}
       >
         <Code code={`import { Button, Card, TextField } from "@neaguio/design-system";
-import { tabler } from "@neaguio/design-system/icons/tabler";`} />
+import { tabler } from "@neaguio/design-system-icons/sets/tabler";`} />
         <p>
           There is no separate CSS import: the entry point loads the tokens and base styles, and each component
           loads its own stylesheet, so your bundle only carries the CSS of the components you use.
@@ -103,9 +103,10 @@ export function Subscribe() {
 
       <Section
         title="The ds CLI"
-        description={<>The package installs <code>ds</code>, a zero-dependency CLI that reads the component registry and the token file, so you and your agents get props, guidance and examples from the terminal.</>}
+        description={<>The separate <code>@neaguio/design-system-cli</code> package installs <code>ds</code>, a zero-dependency CLI that reads the component registry and the token file, so you and your agents get props, guidance and examples from the terminal.</>}
       >
-        <Code lang="bash" code={`npx ds docs suggest "settings page with email field and save"
+        <Code lang="bash" code={`npm install -D @neaguio/design-system-cli
+npx ds docs suggest "settings page with email field and save"
 npx ds docs search button
 npx ds docs list --category forms
 npx ds docs categories
@@ -124,12 +125,12 @@ npx ds tokens color`} />
           rows={[
             [<code>npm run dev</code>, <>Starts this docs site (<code>vite --host 0.0.0.0</code>)</>],
             [<code>npm run build</code>, <>Builds the docs site</>],
-            [<code>npm run build:lib</code>, <>Builds the publishable package into <code>lib/</code></>],
+            [<code>npm run build:lib</code>, <>Builds the publishable packages into their own <code>lib/</code> directories</>],
             [<code>npm test</code>, <>Runs the component tests</>],
             [<code>npm run test:cli</code>, <>Runs the <code>ds</code> CLI tests</>],
             [<code>npm run test:package</code>, <>Packs the package and builds a throwaway app against it</>],
             [<code>npm run typecheck</code>, <>Runs <code>tsc --noEmit</code></>],
-            [<code>npm run ds -- validate</code>, <>Fails if the exports in <code>src/index.ts</code> and the registry drift apart</>],
+            [<code>npm run ds -- validate</code>, <>Fails if the exports in <code>packages/core/src/index.ts</code> and <code>packages/icons/src/icons/index.ts</code> and the registry drift apart</>],
           ]}
         />
       </Section>
