@@ -8258,6 +8258,106 @@
       ]
     },
     {
+      "name": "MobileStepper",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "mobile-stepper",
+      "import": {
+        "name": "MobileStepper",
+        "from": "@neaguio/design-system/mobile-stepper"
+      },
+      "file": "packages/core/src/components/MobileStepper.tsx",
+      "description": "A compact stepper for narrow hosts: a Back/Next pair around an indicator — dots, a \"n of steps\" text or a progress bar — where `Stepper`'s labelled markers would not fit. The default buttons are disabled at the first/last step, so the active index only ever moves one step at a time; a custom `backButton`/`nextButton` replaces a default wholesale and is the caller's to disable. Controlled-or-uncontrolled via `activeStep`/`defaultActiveStep`, like `Stepper`. Degenerate props read as defaults: an unknown `variant` is \"dots\", non-numbers are 0, out-of-range indexes clamp, and only functions and boolean `true` count for callbacks and `disabled`.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLDivElement>, \"onChange\">"
+      ],
+      "props": [
+        {
+          "name": "steps",
+          "type": "number",
+          "required": true,
+          "description": "Number of steps. Non-numbers and non-finite values read as 0, non-integers floor, negatives clamp to 0; 0 steps draw nothing."
+        },
+        {
+          "name": "activeStep",
+          "type": "number",
+          "required": false,
+          "description": "Active step index (controlled). Non-numbers read as 0; out-of-range values clamp to the first/last step."
+        },
+        {
+          "name": "defaultActiveStep",
+          "type": "number",
+          "required": false,
+          "default": "0",
+          "description": "Initially active step when uncontrolled. Cleaned the same way as `activeStep`. Default 0."
+        },
+        {
+          "name": "variant",
+          "type": "MobileStepperVariant",
+          "required": false,
+          "default": "\"dots\"",
+          "description": "Indicator: one dot per step, a visible \"n of steps\" text, or a progress bar with that text. Default \"dots\"; any other value reads as \"dots\"."
+        },
+        {
+          "name": "backButton",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Replacement for the default Back button, rendered as-is. Only content draws it; boundary disabling is the caller's."
+        },
+        {
+          "name": "nextButton",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Replacement for the default Next button, rendered as-is. Only content draws it; boundary disabling is the caller's."
+        },
+        {
+          "name": "onBack",
+          "type": "() = void",
+          "required": false,
+          "description": "Only a function counts: called when Back is pressed, also when controlled, after `onChange`."
+        },
+        {
+          "name": "onNext",
+          "type": "() = void",
+          "required": false,
+          "description": "Only a function counts: called when Next is pressed, also when controlled, after `onChange`."
+        },
+        {
+          "name": "onChange",
+          "type": "(activeStep: number) = void",
+          "required": false,
+          "description": "Called with the new active index when Back or Next is pressed, also when controlled. Only a function counts."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Only boolean `true` counts: the default Back/Next buttons are disabled. Custom buttons are rendered as-is."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-border",
+        "--ds-control-height-md",
+        "--ds-primary",
+        "--ds-primary-soft",
+        "--ds-radius-full",
+        "--ds-radius-md",
+        "--ds-space-2",
+        "--ds-space-3",
+        "--ds-space-6",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-md",
+        "--ds-text-muted"
+      ]
+    },
+    {
       "name": "Modal",
       "package": "@neaguio/design-system",
       "kind": "component",

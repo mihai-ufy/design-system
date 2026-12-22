@@ -9506,6 +9506,103 @@
         "Container",
         "Stack"
       ]
+    },
+    {
+      "name": "MobileStepper",
+      "status": "available",
+      "category": "navigation",
+      "description": "Compact stepper for narrow hosts: Back/Next buttons around a dots, text or progress indicator. Default buttons are disabled at the first/last step, custom backButton/nextButton replace them wholesale, controlled-or-uncontrolled via activeStep/defaultActiveStep like Stepper.",
+      "keywords": [
+        "mobile stepper",
+        "stepper",
+        "steps",
+        "wizard",
+        "progress",
+        "dots",
+        "mobile",
+        "navigation"
+      ],
+      "import": "MobileStepper",
+      "props": [
+        {
+          "name": "steps",
+          "type": "number",
+          "description": "Number of steps. Non-numbers and non-finite values read as 0, non-integers floor, negatives clamp to 0; 0 steps draw nothing."
+        },
+        {
+          "name": "activeStep",
+          "type": "number",
+          "description": "Active step index (controlled). Non-numbers read as 0; out-of-range values clamp to the first/last step."
+        },
+        {
+          "name": "defaultActiveStep",
+          "type": "number",
+          "default": "0",
+          "description": "Initially active step when uncontrolled; cleaned the same way as activeStep."
+        },
+        {
+          "name": "variant",
+          "type": "\"dots\" | \"text\" | \"progress\"",
+          "default": "\"dots\"",
+          "description": "Indicator: one dot per step, a visible \"n of steps\" text, or a progress bar with that text. Any other value reads as \"dots\"."
+        },
+        {
+          "name": "backButton",
+          "type": "JSX.Element",
+          "description": "Replacement for the default Back button, rendered as-is. Only content draws it; boundary disabling is the caller's."
+        },
+        {
+          "name": "nextButton",
+          "type": "JSX.Element",
+          "description": "Replacement for the default Next button, rendered as-is. Only content draws it; boundary disabling is the caller's."
+        },
+        {
+          "name": "onBack",
+          "type": "() => void",
+          "description": "Called when Back is pressed, also when controlled, after onChange. Only a function counts."
+        },
+        {
+          "name": "onNext",
+          "type": "() => void",
+          "description": "Called when Next is pressed, also when controlled, after onChange. Only a function counts."
+        },
+        {
+          "name": "onChange",
+          "type": "(activeStep: number) => void",
+          "description": "Called with the new active index when Back or Next is pressed, also when controlled. Only a function counts."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts: the default Back/Next buttons are disabled. Custom buttons are rendered as-is."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.DivHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, data-*, and aria attributes."
+        }
+      ],
+      "example": "<MobileStepper steps={3} defaultActiveStep={0} onChange={(step) => save(step)} />",
+      "useWhen": [
+        "a multi-step flow in a narrow host (phone, dialog, card) where Stepper's labelled markers do not fit",
+        "showing progress through a short sequence the user moves through one step at a time"
+      ],
+      "avoidWhen": [
+        "labelled steps with descriptions or active-step content (use Stepper)",
+        "content tabs (use Tabs)",
+        "a single value's progress (use Progress or Gauge)"
+      ],
+      "related": [
+        "Stepper",
+        "Progress",
+        "Pagination"
+      ]
     }
   ]
 }
