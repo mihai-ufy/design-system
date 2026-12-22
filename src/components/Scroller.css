@@ -1,14 +1,17 @@
 @layer ds {
-.ds-scroller { --ds-scroller-fade: 24px; overflow: auto; border-radius: var(--ds-radius-md); scrollbar-width: thin; }
+/* Each fade is capped at a quarter of the box, so a short or narrow box still leaves its middle opaque. */
+/* The box gives up width and height first (a flex/grid host shrinks it instead of pushing it out), and long words
+   break inside instead of being clipped by the hidden cross axis. */
+.ds-scroller { --ds-scroller-fade: 24px; overflow: auto; border-radius: var(--ds-radius-md); scrollbar-width: thin; min-width: 0; min-height: 0; max-width: 100%; overflow-wrap: anywhere; }
 .ds-scroller--vertical { overflow-x: hidden; max-height: 100%; }
 .ds-scroller--horizontal { overflow-y: hidden; }
-.ds-scroller--vertical[data-start]:not([data-end]) { mask-image: linear-gradient(to bottom, transparent, #000 var(--ds-scroller-fade)); }
-.ds-scroller--vertical[data-end]:not([data-start]) { mask-image: linear-gradient(to top, transparent, #000 var(--ds-scroller-fade)); }
-.ds-scroller--vertical[data-start][data-end] { mask-image: linear-gradient(to bottom, transparent, #000 var(--ds-scroller-fade), #000 calc(100% - var(--ds-scroller-fade)), transparent); }
-.ds-scroller--horizontal[data-start]:not([data-end]) { mask-image: linear-gradient(to right, transparent, #000 var(--ds-scroller-fade)); }
-.ds-scroller--horizontal[data-end]:not([data-start]) { mask-image: linear-gradient(to left, transparent, #000 var(--ds-scroller-fade)); }
-.ds-scroller--horizontal[data-start][data-end] { mask-image: linear-gradient(to right, transparent, #000 var(--ds-scroller-fade), #000 calc(100% - var(--ds-scroller-fade)), transparent); }
+.ds-scroller--vertical[data-start]:not([data-end]) { mask-image: linear-gradient(to bottom, transparent, #000 min(var(--ds-scroller-fade), 25%)); }
+.ds-scroller--vertical[data-end]:not([data-start]) { mask-image: linear-gradient(to top, transparent, #000 min(var(--ds-scroller-fade), 25%)); }
+.ds-scroller--vertical[data-start][data-end] { mask-image: linear-gradient(to bottom, transparent, #000 min(var(--ds-scroller-fade), 25%), #000 calc(100% - min(var(--ds-scroller-fade), 25%)), transparent); }
+.ds-scroller--horizontal[data-start]:not([data-end]) { mask-image: linear-gradient(to right, transparent, #000 min(var(--ds-scroller-fade), 25%)); }
+.ds-scroller--horizontal[data-end]:not([data-start]) { mask-image: linear-gradient(to left, transparent, #000 min(var(--ds-scroller-fade), 25%)); }
+.ds-scroller--horizontal[data-start][data-end] { mask-image: linear-gradient(to right, transparent, #000 min(var(--ds-scroller-fade), 25%), #000 calc(100% - min(var(--ds-scroller-fade), 25%)), transparent); }
 .ds-scroller:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
-[dir="rtl"] .ds-scroller--horizontal[data-start]:not([data-end]) { mask-image: linear-gradient(to left, transparent, #000 var(--ds-scroller-fade)); }
-[dir="rtl"] .ds-scroller--horizontal[data-end]:not([data-start]) { mask-image: linear-gradient(to right, transparent, #000 var(--ds-scroller-fade)); }
+[dir="rtl"] .ds-scroller--horizontal[data-start]:not([data-end]) { mask-image: linear-gradient(to left, transparent, #000 min(var(--ds-scroller-fade), 25%)); }
+[dir="rtl"] .ds-scroller--horizontal[data-end]:not([data-start]) { mask-image: linear-gradient(to right, transparent, #000 min(var(--ds-scroller-fade), 25%)); }
 }
