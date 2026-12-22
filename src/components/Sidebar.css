@@ -26,7 +26,7 @@
 .ds-sidebar__label { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
 /* Separator is width: 100%; auto keeps the inline margins inside the sidebar. */
 .ds-separator.ds-sidebar__separator { width: auto; margin-inline: var(--ds-space-2); }
-.ds-sidebar__trigger { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0;
+.ds-sidebar__trigger { display: inline-flex; flex: none; box-sizing: border-box; align-items: center; justify-content: center; width: 32px; height: 32px; min-width: 32px; min-height: 32px; padding: 0; border: 0;
   border-radius: var(--ds-radius-md); background: transparent; color: var(--ds-text-secondary); cursor: pointer; }
 .ds-sidebar__trigger:hover { background: var(--ds-bg-alt); color: var(--ds-text); }
 .ds-sidebar__inset { flex: 1; min-width: 0; overflow: auto; background: var(--ds-bg); }

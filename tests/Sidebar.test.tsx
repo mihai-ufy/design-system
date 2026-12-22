@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import {
   SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel,
   SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, SidebarInset, SidebarSeparator, useSidebar,
@@ -80,14 +80,29 @@ describe("Sidebar", () => {
     expect(calls).toEqual([false]);
     expect(sb(container).getAttribute("data-state")).toBe("expanded");
   });
-  it("useSidebar exposes state and throws outside provider", () => {
+  it("useSidebar exposes state and throws outside provider; setOpen(false) with focus inside rescues focus to the trigger", async () => {
     let ctx: ReturnType<typeof useSidebar> | undefined;
     const C = () => { ctx = useSidebar(); return <span />; };
     mount(() => <SidebarProvider defaultOpen={false}><C /></SidebarProvider>);
     expect(ctx!.open()).toBe(false);
     expect(() => mount(() => <C />)).toThrow();
+    // Closing through the context (not a trigger, key or scrim) must rescue focus the same way: the sidebar turns
+    // inert, so a focused menu button would otherwise drop focus to the top of the page.
+    const { container, settle } = mount(() => (
+      <SidebarProvider>
+        <Sidebar><SidebarContent><SidebarMenu><SidebarMenuItem><SidebarMenuButton>Home</SidebarMenuButton></SidebarMenuItem></SidebarMenu></SidebarContent></Sidebar>
+        <SidebarInset><SidebarTrigger /><C /></SidebarInset>
+      </SidebarProvider>
+    ));
+    container.querySelector<HTMLElement>(".ds-sidebar__button")!.focus();
+    expect(document.activeElement).toBe(container.querySelector(".ds-sidebar__button"));
+    ctx!.setOpen(false);
+    await settle();
+    expect(sb(container).getAttribute("data-state")).toBe("collapsed");
+    expect(document.activeElement).toBe(container.querySelector(".ds-sidebar__trigger"));
   });
   it("merges class and attributes on parts; a trigger onClick that calls preventDefault() stops the toggle", async () => {
+    useStyles("src/components/Sidebar.css");
     const { container, user, settle } = mount(() => (
       <SidebarProvider class="p" data-a="1">
         <Sidebar class="s"><SidebarContent class="c" /></Sidebar>
@@ -98,6 +113,8 @@ describe("Sidebar", () => {
     expect(sb(container).classList.contains("s")).toBe(true);
     expect(container.querySelector(".ds-sidebar__content.c")).toBeTruthy();
     const t = container.querySelector(".ds-sidebar__trigger")!;
+    // A fixed 32px control: it must not shrink in a flex bar beside a long label (measured 16px wide in Chrome).
+    expect([getComputedStyle(t).flexShrink, getComputedStyle(t).minWidth, getComputedStyle(t).width]).toEqual(["0", "32px", "32px"]);
     expect(t.getAttribute("aria-label")).toBe("Menu");
     await user.click(t);
     await settle();

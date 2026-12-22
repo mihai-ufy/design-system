@@ -105,7 +105,7 @@ export function SidebarProvider(props: SidebarProviderProps) {
   }
 
   return (
-    <SidebarContext value={{ open, setOpen, toggle }}>
+    <SidebarContext value={{ open, setOpen: set, toggle }}>
       <div {...rest} class={["ds-sidebar-provider", props.class]} data-state={open() ? "expanded" : "collapsed"} data-narrow={narrow() ? "" : undefined}
         ref={(el: HTMLDivElement) => { root = el; if (typeof ResizeObserver !== "undefined") { ro = new ResizeObserver(() => measure(el)); ro.observe(el); } }}>
         {props.children}
