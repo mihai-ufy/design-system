@@ -3,8 +3,8 @@ import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } 
 import { DirectionProvider, useDirection } from "../../../components/Direction";
 
 const props: PropRow[] = [
-  ["direction", '"ltr" | "rtl"', 'inherited, else "ltr"', "Text direction for the subtree: the wrapper's dir and what useDirection() returns inside. Without it, a parent provider's direction (an ancestor's dir attribute isn't read), else \"ltr\"."],
-  ["class", "string", "-", "Extra class names on the wrapper. It is display: contents, so it draws no box of its own."],
+  ["direction", '"ltr" | "rtl"', 'inherited, else "ltr"', "Text direction for the subtree: the wrapper's dir and what useDirection() returns inside. Without it (or with any other value), a parent provider's direction (an ancestor's dir attribute isn't read), else \"ltr\"."],
+  ["class", "string", "-", "Extra class names on the wrapper (a non-string class draws none). It is display: contents, so it draws no box of its own."],
   ["children", "JSX.Element", "-", "Content rendered inside the wrapper."],
   ["...rest", "div attributes", "-", "lang, id, data-* and so on go on the wrapper; dir always comes from direction."],
 ];
