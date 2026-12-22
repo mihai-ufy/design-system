@@ -13286,7 +13286,7 @@
       "props": [
         {
           "name": "as",
-          "type": "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"label\" | \"strong\" | \"em\"",
+          "type": "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"label\" | \"strong\" | \"em\"",
           "required": false,
           "values": [
             "p",
@@ -13296,6 +13296,8 @@
             "h2",
             "h3",
             "h4",
+            "h5",
+            "h6",
             "label",
             "strong",
             "em"
@@ -13304,7 +13306,7 @@
         },
         {
           "name": "size",
-          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"inherit\"",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"inherit\"",
           "required": false,
           "values": [
             "xs",
@@ -13312,9 +13314,10 @@
             "md",
             "lg",
             "xl",
+            "2xl",
             "inherit"
           ],
-          "description": "Font size token (default \"md\"). \"inherit\" keeps the size and line height of the surrounding text. Any other value reads as \"md\"."
+          "description": "Font size token (default \"md\"). \"inherit\" keeps the size and line height of the surrounding text. A heading with no valid size takes its scale size instead (h1 \"2xl\", h2 \"xl\", h3 \"lg\", h4 \"md\", h5 \"sm\", h6 \"xs\"); an explicit size always wins. Any other value on a non-heading reads as \"md\"."
         },
         {
           "name": "weight",
@@ -13327,7 +13330,7 @@
             "semibold",
             "inherit"
           ],
-          "description": "Default \"regular\". \"inherit\" keeps the weight of the surrounding text. Any other value reads as \"regular\"."
+          "description": "Default \"regular\". \"inherit\" keeps the weight of the surrounding text. A heading with no valid weight is bold; an explicit weight always wins. Any other value on a non-heading reads as \"regular\"."
         },
         {
           "name": "color",
@@ -13365,11 +13368,14 @@
       ],
       "tokens": [
         "--ds-danger-text",
+        "--ds-font-display",
         "--ds-font-mono",
+        "--ds-leading-tight",
         "--ds-primary",
         "--ds-primary-text",
         "--ds-success-text",
         "--ds-text",
+        "--ds-text-2xl",
         "--ds-text-lg",
         "--ds-text-lines",
         "--ds-text-md",
@@ -13377,7 +13383,9 @@
         "--ds-text-sm",
         "--ds-text-xl",
         "--ds-text-xs",
+        "--ds-tracking-tight",
         "--ds-warning-text",
+        "--ds-weight-bold",
         "--ds-weight-medium",
         "--ds-weight-regular",
         "--ds-weight-semibold"

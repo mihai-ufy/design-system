@@ -7,17 +7,21 @@ import { Dynamic, type JSX } from "@solidjs/web";
 const oneOf = <T extends readonly string[]>(list: T, value: unknown, fallback: T[number]): T[number] =>
   typeof value !== "string" ? fallback : (list as readonly string[]).includes(value) ? (value as T[number]) : fallback;
 
-const elements = ["p", "span", "div", "h1", "h2", "h3", "h4", "label", "strong", "em"] as const;
-const sizes = ["xs", "sm", "md", "lg", "xl", "inherit"] as const;
+const elements = ["p", "span", "div", "h1", "h2", "h3", "h4", "h5", "h6", "label", "strong", "em"] as const;
+const sizes = ["xs", "sm", "md", "lg", "xl", "2xl", "inherit"] as const;
 const weights = ["regular", "medium", "semibold", "inherit"] as const;
 const colors = ["default", "muted", "primary", "danger", "success", "warning"] as const;
+/** Scale size for a heading whose size is omitted or degenerate: h1 down to h6, largest to smallest. */
+const headingSizes: Partial<Record<(typeof elements)[number], (typeof sizes)[number]>> = {
+  h1: "2xl", h2: "xl", h3: "lg", h4: "md", h5: "sm", h6: "xs",
+};
 
 export interface TextProps extends JSX.HTMLAttributes<HTMLElement> {
   /** Rendered element. Any other value reads as "p". */
-  as?: "p" | "span" | "div" | "h1" | "h2" | "h3" | "h4" | "label" | "strong" | "em";
-  /** Font size token (default "md"). "inherit" keeps the size and line height of the surrounding text. Any other value reads as "md". */
-  size?: "xs" | "sm" | "md" | "lg" | "xl" | "inherit";
-  /** Default "regular". "inherit" keeps the weight of the surrounding text. Any other value reads as "regular". */
+  as?: "p" | "span" | "div" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "label" | "strong" | "em";
+  /** Font size token (default "md"). "inherit" keeps the size and line height of the surrounding text. A heading with no valid size takes its scale size instead (h1 "2xl", h2 "xl", h3 "lg", h4 "md", h5 "sm", h6 "xs"); an explicit size always wins. Any other value on a non-heading reads as "md". */
+  size?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "inherit";
+  /** Default "regular". "inherit" keeps the weight of the surrounding text. A heading with no valid weight is bold; an explicit weight always wins. Any other value on a non-heading reads as "regular". */
   weight?: "regular" | "medium" | "semibold" | "inherit";
   /** Default "default". The colored variants use the `--ds-*-text` tokens, readable on light and dark backgrounds. Any other value reads as "default". */
   color?: "default" | "muted" | "primary" | "danger" | "success" | "warning";
@@ -33,8 +37,15 @@ export interface TextProps extends JSX.HTMLAttributes<HTMLElement> {
 export function Text(props: TextProps) {
   const rest = omit(props, "as", "size", "weight", "color", "truncate", "lines", "mono", "class", "children", "style");
   const as = () => oneOf(elements, props.as, "p");
-  const size = () => oneOf(sizes, props.size, "md");
-  const weight = () => oneOf(weights, props.weight, "regular");
+  const isHeading = () => as() in headingSizes;
+  // The caller's size/weight, or undefined when omitted or degenerate: a heading then falls back to
+  // its scale instead of to the body defaults, and an explicit value always wins over the scale.
+  const givenSize = () => (typeof props.size === "string" && (sizes as readonly string[]).includes(props.size) ? (props.size as (typeof sizes)[number]) : undefined);
+  const givenWeight = () => (typeof props.weight === "string" && (weights as readonly string[]).includes(props.weight) ? (props.weight as (typeof weights)[number]) : undefined);
+  const size = () => givenSize() ?? headingSizes[as()] ?? "md";
+  // undefined for a bare heading: the ds-text--heading rule supplies the bold weight, so a weight
+  // class would only override it.
+  const weight = () => givenWeight() ?? (isHeading() ? undefined : "regular");
   const color = () => oneOf(colors, props.color, "default");
   const isTruncate = () => props.truncate === true;
   const isMono = () => props.mono === true;
@@ -56,7 +67,7 @@ export function Text(props: TextProps) {
       component={as()}
       {...rest}
       style={style()}
-      class={["ds-text", size() === "inherit" ? "ds-text--size-inherit" : `ds-text--${size()}`, weight() === "inherit" ? "ds-text--weight-inherit" : `ds-text--${weight()}`, `ds-text--${color()}`, isTruncate() && "ds-text--truncate", clamped() !== undefined && "ds-text--clamp", isMono() && "ds-text--mono", props.class]}
+      class={["ds-text", size() === "inherit" ? "ds-text--size-inherit" : `ds-text--${size()}`, isHeading() && "ds-text--heading", weight() !== undefined && (weight() === "inherit" ? "ds-text--weight-inherit" : `ds-text--${weight()}`), `ds-text--${color()}`, isTruncate() && "ds-text--truncate", clamped() !== undefined && "ds-text--clamp", isMono() && "ds-text--mono", props.class]}
     >
       {props.children}
     </Dynamic>
