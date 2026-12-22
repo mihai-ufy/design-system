@@ -8775,20 +8775,20 @@
           "type": "number",
           "required": false,
           "default": "80",
-          "description": "Collapsed height in px. Default 80."
+          "description": "Collapsed height in px. Default 80. A non-finite or non-positive height reads as 80."
         },
         {
           "name": "expanded",
           "type": "boolean",
           "required": false,
-          "description": "Controlled state."
+          "description": "Controlled state. Only boolean `true` counts."
         },
         {
           "name": "defaultExpanded",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Initial state when uncontrolled. Default false."
+          "description": "Initial state when uncontrolled. Default false. Only boolean `true` counts."
         },
         {
           "name": "onChange",
@@ -8801,19 +8801,20 @@
           "type": "string",
           "required": false,
           "default": "\"Show",
-          "description": "Toggle text while collapsed. Default \"Show more\"."
+          "description": "Toggle text while collapsed. Default \"Show more\". A blank or non-string label reads as the default."
         },
         {
           "name": "lessLabel",
           "type": "string",
           "required": false,
           "default": "\"Show",
-          "description": "Toggle text while expanded. Default \"Show less\"."
+          "description": "Toggle text while expanded. Default \"Show less\". A blank or non-string label reads as the default."
         }
       ],
       "tokens": [
         "--ds-focus",
         "--ds-primary",
+        "--ds-primary-text",
         "--ds-radius-sm",
         "--ds-showmore-fade",
         "--ds-showmore-height",
