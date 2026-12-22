@@ -1,5 +1,5 @@
 @layer ds {
-.ds-input-group { position: relative; display: flex; align-items: center; width: 100%; min-width: 0;
+.ds-input-group { position: relative; display: flex; align-items: center; width: 100%; min-width: 0; max-width: 100%;
   box-sizing: border-box; min-height: var(--ds-control-height-md); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);
   background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font);
   transition: border-color var(--ds-duration-fast) var(--ds-ease-standard), box-shadow var(--ds-duration-fast) var(--ds-ease-standard); }
@@ -10,7 +10,7 @@
 .ds-input-group[data-disabled] { opacity: 0.5; cursor: not-allowed; }
 .ds-input-group[data-disabled] .ds-input-group__addon { pointer-events: none; }
 
-.ds-input-group__control { flex: 1 1 0; /* A floor, so a long addon shrinks instead of crushing the control to nothing. */ min-width: min(64px, 100%); border: 0; outline: 0; background: transparent; color: inherit;
+.ds-input-group__control { box-sizing: border-box; flex: 1 1 0; /* A floor, so a long addon shrinks instead of crushing the control to nothing. border-box keeps it an outer 64px, not 64px + padding. */ min-width: min(64px, 100%); border: 0; outline: 0; background: transparent; color: inherit;
   font: inherit; font-size: max(var(--ds-text-md), var(--ds-text-control-min)); padding: 6px var(--ds-space-3); box-shadow: none; }
 .ds-input-group__control::placeholder { color: var(--ds-text-muted); }
 .ds-input-group__control:disabled { cursor: not-allowed; }
