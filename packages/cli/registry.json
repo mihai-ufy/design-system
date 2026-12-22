@@ -1270,17 +1270,20 @@
       "name": "Spinner",
       "status": "available",
       "category": "feedback",
-      "description": "Indeterminate loading indicator.",
+      "description": "Loading indicator: indeterminate spinner, or a determinate progress ring (CircularProgress) with a `value` 0-100, a track and a percentage label.",
       "useWhen": [
         "show loading indicator",
         "button or small area pending",
-        "unknown duration"
+        "unknown duration",
+        "known progress 0-100 (value)"
       ],
       "keywords": [
         "loading",
         "progress",
         "busy",
-        "pending"
+        "pending",
+        "determinate",
+        "circular"
       ],
       "related": [
         "Skeleton",
@@ -1304,6 +1307,17 @@
           "type": "string",
           "description": "Accessible label.",
           "default": "Loading"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Determinate progress, 0-100 (CircularProgress). Presence switches to a track with a fixed arc and a percentage label; clamped to 0-100, NaN reads as 0. Omit for indeterminate."
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "description": "Show the percentage label beside the ring in determinate mode. Default true; only an explicit false hides it.",
+          "default": "true"
         }
       ],
       "import": "Spinner"

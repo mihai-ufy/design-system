@@ -12,6 +12,13 @@
 .ds-spinner__svg { display: block; width: 100%; height: 100%; animation: ds-spinner-rotate 800ms var(--ds-ease-linear) infinite; }
 .ds-spinner__track { opacity: 0.2; }
 .ds-spinner__arc { stroke-dasharray: 15 45; }
+/* Determinate (CircularProgress): the ring is fixed, sized on its own, and the arc starts at the top
+   and fills to the value instead of rotating; the percentage sits beside it (too wide to fit inside
+   a 14–32px ring), announced by aria-valuenow rather than as text. */
+.ds-spinner--determinate { display: inline-flex; align-items: center; gap: var(--ds-space-2); width: auto; height: auto; }
+.ds-spinner--determinate .ds-spinner__svg { flex: none; width: var(--ds-spinner-size, 20px); height: var(--ds-spinner-size, 20px); animation: none; transform: rotate(-90deg); }
+.ds-spinner--determinate .ds-spinner__arc { transition: stroke-dasharray var(--ds-duration-base) var(--ds-ease-standard); }
+.ds-spinner__value { flex: none; min-width: 3ch; text-align: end; font-size: var(--ds-text-sm); color: var(--ds-text-muted); font-variant-numeric: tabular-nums; }
 @keyframes ds-spinner-rotate { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .ds-spinner__svg { animation-duration: 3s; }
