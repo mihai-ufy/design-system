@@ -17,9 +17,19 @@ const switches = extract((s: State) =>
     const rect = r.getBoundingClientRect();
     const parentRect = r.parentElement?.getBoundingClientRect();
     const fitsParent = !parentRect || (rect.left >= parentRect.left - 1 && rect.right <= parentRect.right + 1);
+    const size = ["sm", "md", "lg"].find((s) => r.classList.contains(`ds-switch--${s}`));
+    const declared = { sm: [32, 18], md: [40, 22], lg: [48, 26] }[size ?? "md"];
+    const ctlSize = [Math.round(ctlRect.width), Math.round(ctlRect.height)];
+    // At sm the hit strip reaches 3px past the 18px track: a point 2px above it must still land on the track.
+    const smHitAbove2 = size === "sm" && ctlRect.top > 48 && ctlRect.bottom < s.window.innerHeight - 8
+      ? s.document.elementFromPoint(ctlRect.left + ctlRect.width / 2, ctlRect.top - 2) === ctl
+      : true;
     return {
       fitsParent,
       hitStrip: hitAbove,
+      smHitStrip: smHitAbove2,
+      knownSize: !!size && ["sm", "md", "lg"].filter((x) => r.classList.contains(`ds-switch--${x}`)).length === 1,
+      declaredSize: ctlSize[0] === declared[0] && ctlSize[1] === declared[1],
       checked: input.checked,
       aria: input.getAttribute("aria-checked"),
       role: input.getAttribute("role"),
@@ -30,8 +40,12 @@ const switches = extract((s: State) =>
 // The long-label demo (a 200px container) must break inside it, not push the track past the container.
 // Eventually: a row can be mid-resize when the viewport width switches.
 export const switch_fits_its_container = always(eventually(() => switches.current.every((x) => x.fitsParent)).within(1, "seconds"));
-// The sm track renders 22px tall: a point 1px above it still lands on the track's hit strip.
+// A point 1px above any track still lands on its hit strip.
 export const switch_track_hit_strip = always(eventually(() => switches.current.every((x) => x.hitStrip)).within(1, "seconds"));
+// The sm track is 18px tall: its hit strip must reach 24px, so 2px above the track still lands on it.
+export const switch_sm_hit_strip = always(eventually(() => switches.current.every((x) => x.smHitStrip)).within(1, "seconds"));
+// Unknown sizes read as md, and the rendered track is exactly its declared size (border-box).
+export const switch_known_declared_size = always(() => switches.current.every((x) => x.knownSize && x.declaredSize));
 export const switch_aria_matches_checked = always(() =>
   switches.current.every((x) => x.aria === null || x.aria === String(x.checked)));
 export const switch_visual_matches_checked = always(() => switches.current.every((x) => x.data === x.checked));
