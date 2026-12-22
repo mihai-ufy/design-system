@@ -4,16 +4,16 @@ import { Button } from "../../../components/Button";
 import { Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemSeparator } from "../../../components/Item";
 
 const itemProps: PropRow[] = [
-  ["variant", '"default" | "outline" | "muted"', '"default"', "Visual style: transparent, bordered, or filled."],
-  ["size", '"default" | "sm"', '"default"', "Padding and gap density."],
-  ["href", "string", "-", "Renders the item as an <a> link. Also accepts target and rel."],
+  ["variant", '"default" | "outline" | "muted"', '"default"', "Visual style: transparent, bordered, or filled. An unknown variant reads as \"default\"."],
+  ["size", '"default" | "sm"', '"default"', "Padding and gap density. An unknown size reads as \"default\"."],
+  ["href", "string", "-", "Renders the item as an <a> link. Also accepts target and rel. A blank or dangerous (javascript:/data:/vbscript:) target renders no link."],
   ["target / rel", "string", "-", "Native link attributes, used when href is set; target=\"_blank\" defaults rel to noopener noreferrer."],
-  ["as", '"div" | "li" | "button" | "section"', '"div"', "Element to render when no href is set. Use button for clickable rows."],
-  ["type", '"button" | "submit" | "reset"', '"button"', "Button type when rendered as a button."],
-  ["disabled", "boolean", "false", "Dims the item and removes interaction; a disabled link renders as a non-link."],
+  ["as", '"div" | "li" | "button" | "section"', '"div"', "Element to render when no href is set. Use button for clickable rows. An unknown element reads as \"div\"."],
+  ["type", '"button" | "submit" | "reset"', '"button"', "Button type when rendered as a button. An unknown type reads as \"button\"."],
+  ["disabled", "boolean", "false", "Dims the item and removes interaction; a disabled link renders as a non-link. Only the boolean true disables."],
 ];
 const mediaProps: PropRow[] = [
-  ["variant", '"default" | "icon" | "image"', '"default"', "Icon gives a bordered square; image crops to a rounded thumbnail."],
+  ["variant", '"default" | "icon" | "image"', '"default"', "Icon gives a bordered square; image crops to a rounded thumbnail. An unknown variant reads as \"default\"."],
 ];
 const partProps: PropRow[] = [
   ["ItemGroup", "div attributes", "-", "List container (role=\"list\")."],
@@ -111,6 +111,30 @@ export default function ItemPage() {
         </Example>
       </Section>
 
+      <Section title="Narrow hosts and long words" description={<>Title, description and actions break unbreakable words inside themselves instead of spilling past a narrow host.</>}>
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <Item variant="outline">
+    <ItemMedia variant="icon"><ShieldIcon /></ItemMedia>
+    <ItemContent>
+      <ItemTitle>averylongunbreakablewordthatmustbreak</ItemTitle>
+      <ItemDescription>https://example.com/very-long-unbreakable-token-1234567890</ItemDescription>
+    </ItemContent>
+    <ItemActions><Button variant="secondary" size="sm">Review this alert</Button></ItemActions>
+  </Item>
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Item variant="outline">
+              <ItemMedia variant="icon"><ShieldIcon /></ItemMedia>
+              <ItemContent>
+                <ItemTitle>averylongunbreakablewordthatmustbreak</ItemTitle>
+                <ItemDescription>https://example.com/very-long-unbreakable-token-1234567890</ItemDescription>
+              </ItemContent>
+              <ItemActions><Button variant="secondary" size="sm">Review this alert</Button></ItemActions>
+            </Item>
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={[<>Use <code>href</code> or <code>as="button"</code> for rows that navigate or act as a whole.</>, "Wrap related items in ItemGroup and divide them with ItemSeparator."]}
@@ -124,6 +148,7 @@ export default function ItemPage() {
           <li>ItemGroup has <code>role="list"</code>; use <code>as="li"</code> on children inside a real list.</li>
           <li>Inside an ItemGroup, a link or button item sits in a <code>role="listitem"</code> wrapper and keeps its own role, so the list contains only list items.</li>
           <li>Disabled items set <code>aria-disabled</code> (or native disabled for buttons) and drop the href.</li>
+          <li>Blank media, content, title, description or actions draw nothing.</li>
           <li>ItemSeparator is decorative (<code>role="none"</code>).</li>
         </ul>
       </Section>
