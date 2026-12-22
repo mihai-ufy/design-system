@@ -9,12 +9,6 @@
 .ds-cmd__input:focus-visible { box-shadow: inset 0 -2px 0 var(--ds-focus); }
 .ds-cmd__list { flex: 1 1 auto; min-height: 0; min-width: 0; overflow-y: auto; padding: var(--ds-space-1); }
 .ds-cmd__item { cursor: pointer; }
-/* The label gives up width first so a long unbreakable word breaks inside the item; the icon and shortcut keep
-   their size and stay inside the panel instead of pushing the label out of it. */
-.ds-cmd__item .ds-menu__label { min-width: 0; overflow-wrap: anywhere; }
-.ds-cmd__item .ds-menu__icon { flex: none; }
-.ds-cmd__item .ds-menu__shortcut { flex: none; white-space: nowrap; }
-.ds-cmd .ds-menu__group-label { min-width: 0; overflow-wrap: anywhere; }
 .ds-cmd__item[data-active] { background: var(--ds-primary-soft); }
 .ds-cmd__empty { padding: var(--ds-space-5); text-align: center; color: var(--ds-text-muted); font-size: var(--ds-text-sm); min-width: 0; overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .ds-cmd { animation: none !important; } }

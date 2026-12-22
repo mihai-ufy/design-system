@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
-import { flush } from "solid-js";
-import { mount, settle, painted } from "./helpers";
+import { createSignal, flush } from "solid-js";
+import { mount, settle, painted, useStyles } from "./helpers";
 import { ContextMenu } from "../src/components/ContextMenu";
 import { DirectionProvider } from "../src/components/Direction";
 
@@ -109,6 +109,67 @@ describe("ContextMenu", () => {
     expect(area(container).hasAttribute("data-expanded")).toBe(false);
     expect(one).toHaveBeenCalledTimes(1);
   });
+  // Degenerate input used to crash (a null entry), draw phantom/unnamed items (a string reads as its
+  // characters, a blank label), keep javascript: hrefs, honour truthy non-boolean disabled, or open an
+  // empty menu that stranded focus while suppressing the browser's menu. Cleaned entries now open only
+  // when something is selectable, and only boolean true disables.
+  it.each<{
+    name: string; items: unknown; disabled?: unknown; native: boolean; texts: string[] | null;
+    hrefs?: (string | null)[]; ariaDisabled?: (string | null)[]; clickFirst?: boolean;
+  }>([
+    { name: "undefined items", items: undefined, native: true, texts: null },
+    { name: "string items", items: "Copy", native: true, texts: null },
+    { name: "non-object entries", items: [null, "x", 42], native: true, texts: null },
+    { name: "group without items", items: [{ type: "group", label: "G" }], native: true, texts: null },
+    { name: "blank label only", items: [{ label: "   " }], native: true, texts: null },
+    { name: "only disabled items", items: [{ label: "X", disabled: true }], native: true, texts: null },
+    { name: "only separators", items: [{ type: "separator" }], native: true, texts: null },
+    { name: "group of only disabled items", items: [{ type: "group", label: "G", items: [{ label: "X", disabled: true }] }], native: true, texts: null },
+    { name: "javascript: href stays as a plain item", items: [{ label: "Evil", href: "javascript:alert(1)" }], native: false, texts: ["Evil"], hrefs: [null] },
+    { name: "non-function onSelect clicks without throwing and closes", items: [{ label: "X", onSelect: "yes" }], native: false, texts: ["X"], clickFirst: true },
+    { name: "disabled:'false' item is enabled", items: [{ label: "X", disabled: "false" }], native: false, texts: ["X"], ariaDisabled: [null] },
+    { name: "usable entries survive among unusable ones", items: [{ label: "Copy" }, null, { label: " " }, { label: "Paste", disabled: "false" }], native: false, texts: ["Copy", "Paste"], ariaDisabled: [null, null] },
+    { name: "disabled:'false' does not disable the area", items: [{ label: "One" }], disabled: "false", native: false, texts: ["One"] },
+    { name: "disabled area leaves the native menu", items: [{ label: "One" }], disabled: true, native: true, texts: null },
+  ])("degenerate: %s", async ({ items: propItems, disabled, native, texts, hrefs, ariaDisabled, clickFirst }) => {
+    const { container, user } = mount(() => <ContextMenu items={propItems as never} disabled={disabled as never}>Area</ContextMenu>);
+    const a = area(container);
+    expect(a.getAttribute("data-disabled")).toBe(disabled === true ? "" : null);
+    expect(await rightClick(a)).toBe(native);
+    expect(!!menu()).toBe(!native);
+    if (texts === null) return;
+    expect(items().map((i) => i.querySelector(".ds-menu__label")!.textContent)).toEqual(texts);
+    if (hrefs) expect(items().map((i) => i.getAttribute("href"))).toEqual(hrefs);
+    if (ariaDisabled) expect(items().map((i) => i.getAttribute("aria-disabled"))).toEqual(ariaDisabled);
+    if (clickFirst) { await user.click(items()[0]); await settle(); expect(menu()).toBeNull(); }
+  });
+
+  it("disabling while open closes the menu", async () => {
+    let setDisabled!: (v: boolean) => void;
+    const { container } = mount(() => {
+      const [d, set] = createSignal(false); setDisabled = set;
+      return <ContextMenu disabled={d()} items={[{ label: "One" }]}>Area</ContextMenu>;
+    });
+    await rightClick(area(container));
+    expect(menu()).not.toBeNull();
+    setDisabled(true); flush();
+    expect(menu()).toBeNull();
+    expect(area(container).getAttribute("data-disabled")).toBe("");
+  });
+
+  it("trigger and menu stay inside narrow hosts: box-sizing, viewport caps and breaking labels", async () => {
+    useStyles("src/components/Menu.css", "src/components/ContextMenu.css");
+    const { container } = mount(() => <ContextMenu items={[{ label: "UnbreakableLabel" }]}>UnbreakableWord</ContextMenu>);
+    const trigger = getComputedStyle(area(container));
+    expect([trigger.boxSizing, trigger.maxWidth, trigger.minWidth, trigger.overflowWrap]).toEqual(["border-box", "100%", "0px", "anywhere"]);
+    await rightClick(area(container));
+    const panel = getComputedStyle(menu()!);
+    // jsdom resolves calc(100vw - 16px) against its 1024x768 viewport: the cap is the viewport minus 8px a side.
+    expect([panel.boxSizing, panel.maxWidth, panel.maxHeight, panel.overflowY]).toEqual(["border-box", `${window.innerWidth - 16}px`, `${window.innerHeight - 16}px`, "auto"]);
+    const label = getComputedStyle(items()[0].querySelector(".ds-menu__label")!);
+    expect([label.minWidth, label.overflowWrap]).toEqual(["0px", "anywhere"]);
+  });
+
   it("a touch or pen press held 700 ms opens it there; a mouse press, or moving, lifting or a right-click first, doesn't; disabled leaves the native menu and ignores presses; triggerClass replaces the class", () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     try {

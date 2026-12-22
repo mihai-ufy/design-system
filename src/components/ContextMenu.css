@@ -1,11 +1,15 @@
 @layer ds {
 .ds-context-menu__trigger {
+  /* border-box and capped at the host, so the padding and dashed border never push the area past a narrow host;
+     overflow-wrap breaks a long unbreakable word inside instead of spilling it sideways. */
   display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0; overflow-wrap: anywhere;
   min-height: 120px; padding: var(--ds-space-4);
   font-size: var(--ds-text-input); color: var(--ds-text-muted);
   border: 1px dashed var(--ds-border); border-radius: var(--ds-radius-md);
   user-select: none;
 }
+.ds-context-menu__trigger > * { min-width: 0; overflow-wrap: anywhere; }
 .ds-context-menu__trigger[data-expanded] { background: var(--ds-bg-alt); }
 .ds-context-menu__trigger[data-disabled] { opacity: 0.5; }
 }
