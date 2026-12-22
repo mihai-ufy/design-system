@@ -35,6 +35,7 @@ export { Entity, type EntityProps } from "./components/Entity";
 export { ErrorMessage, type ErrorMessageProps } from "./components/ErrorMessage";
 export { Feedback, type FeedbackProps } from "./components/Feedback";
 export { Gauge, type GaugeProps } from "./components/Gauge";
+export { IconButton, type IconButtonProps, type IconButtonVariant, type IconButtonSize, type IconButtonShape } from "./components/IconButton";
 export { KeyboardInput, type KeyboardInputProps } from "./components/KeyboardInput";
 export { LoadingDots, type LoadingDotsProps } from "./components/LoadingDots";
 export { MultiSelect, type MultiSelectProps } from "./components/MultiSelect";

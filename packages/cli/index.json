@@ -4709,6 +4709,82 @@
       ]
     },
     {
+      "name": "IconButton",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "icon-button",
+      "import": {
+        "name": "IconButton",
+        "from": "@neaguio/design-system/icon-button"
+      },
+      "file": "packages/core/src/components/IconButton.tsx",
+      "description": "An icon-only button with a guaranteed square hit area, instead of wrapping an `<Icon>` in a `Button` and hoping its padding fits. Give it an accessible name with `aria-label` (or `aria-labelledby` / `title`) — an icon alone names nothing. Every native button attribute is forwarded; `type` is always \"button\" and only boolean `true` disables it, so a stray string cannot submit a form or disable it. For a filled, labelled action use `Button` with `shape=\"circle\"`.",
+      "inherits": [
+        "JSX.ButtonHTMLAttributes<HTMLButtonElement>"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "IconButtonVariant",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Colour treatment. Default \"default\"; any other value reads as \"default\"."
+        },
+        {
+          "name": "size",
+          "type": "IconButtonSize",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Square hit area: 32px, 40px or 48px. Default \"md\"; any other value reads as \"md\"."
+        },
+        {
+          "name": "shape",
+          "type": "IconButtonShape",
+          "required": false,
+          "default": "\"circle\"",
+          "description": "\"circle\" is fully rounded; \"square\" is a rounded rectangle. Default \"circle\"; any other value reads as \"circle\"."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts. Default false."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "The icon (usually an `<Icon>`). Blank or empty children draw nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-bg",
+        "--ds-bg-alt",
+        "--ds-control-height",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
+        "--ds-danger-soft",
+        "--ds-danger-text",
+        "--ds-duration-fast",
+        "--ds-ease-standard",
+        "--ds-primary",
+        "--ds-primary-soft",
+        "--ds-primary-text",
+        "--ds-radius-full",
+        "--ds-radius-md",
+        "--ds-text",
+        "--ds-text-secondary"
+      ]
+    },
+    {
       "name": "IconProvider",
       "package": "@neaguio/design-system-icons",
       "kind": "component",

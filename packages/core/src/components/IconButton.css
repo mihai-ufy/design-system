@@ -1,0 +1,22 @@
+@layer ds {
+/* Icon-only button: a fixed square hit area (the --ds-control-height-* steps) so the icon never
+   decides how big the target is. Tonal variants only — a filled icon button is Button shape="circle". */
+.ds-icon-button { box-sizing: border-box; display: inline-grid; place-items: center; flex: none; margin: 0; padding: 0;
+  border: 0; background: transparent; font: inherit; cursor: pointer;
+  transition: background var(--ds-duration-fast) var(--ds-ease-standard), color var(--ds-duration-fast) var(--ds-ease-standard),
+    box-shadow var(--ds-duration-fast) var(--ds-ease-standard); }
+.ds-icon-button--sm { width: var(--ds-control-height-sm); height: var(--ds-control-height-sm); }
+.ds-icon-button--md { width: var(--ds-control-height-md); height: var(--ds-control-height-md); }
+.ds-icon-button--lg { width: var(--ds-control-height-lg); height: var(--ds-control-height-lg); }
+.ds-icon-button--circle { border-radius: var(--ds-radius-full); }
+.ds-icon-button--square { border-radius: var(--ds-radius-md); }
+.ds-icon-button--default { color: var(--ds-text-secondary); }
+.ds-icon-button--default:hover:not(:disabled) { background: var(--ds-bg-alt); color: var(--ds-text); }
+.ds-icon-button--default:active:not(:disabled) { background: var(--ds-bg-alt); }
+.ds-icon-button--primary { color: var(--ds-primary-text); }
+.ds-icon-button--primary:hover:not(:disabled) { background: var(--ds-primary-soft); }
+.ds-icon-button--danger { color: var(--ds-danger-text); }
+.ds-icon-button--danger:hover:not(:disabled) { background: var(--ds-danger-soft); }
+.ds-icon-button:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ds-bg), 0 0 0 4px var(--ds-primary); }
+.ds-icon-button:disabled { opacity: 0.55; cursor: default; }
+}
