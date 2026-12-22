@@ -27,6 +27,21 @@ export const hint_is_a_named_button = always(() => items.current.every((d) => d.
 // WCAG 2.5.8: a 24px target, though the icon is 16px.
 export const hint_target_24px = always(() => items.current.every((d) => d.hints.every((h) => h.size[0] === 0 || (h.size[0] >= 24 && h.size[1] >= 24))));
 
+// The title row and content break long unbreakable words inside a narrow host, and the hint's 24px box stays
+// inside its host: its inline-end margin used to be -4px, so the button's right edge sat 4px past the root
+// (scrollWidth past clientWidth) on every hinted demo, wide or narrow.
+const overflow = extract((s: State) => [...s.document.querySelectorAll(".ds-description")].flatMap((d) => {
+  const r = d.getBoundingClientRect(); const out: string[] = [];
+  if (d.scrollWidth > d.clientWidth) out.push(`a Description overflows itself (${d.scrollWidth} > ${d.clientWidth})`);
+  for (const sel of [".ds-description__title", ".ds-description__content", ".ds-description__hint"]) {
+    const e = d.querySelector(sel); if (!e) continue;
+    const b = e.getBoundingClientRect();
+    if (b.left < r.left - 0.5 || b.right > r.right + 0.5) out.push(`its ${sel.slice(2)} sits ${Math.round(b.left - r.left)}..${Math.round(b.right - r.right)}px against the host`);
+  }
+  return out;
+}));
+export const fits_its_host = always(() => overflow.current.length === 0);
+
 // A press (click, tap, Enter or Space) on a hint that is not showing shows it: it is a toggletip, the only way touch
 // screens can read the hint. It used to be a plain tooltip, which a click closes, so pressing the "?" showed nothing.
 const missed = extract((s: State) => {
