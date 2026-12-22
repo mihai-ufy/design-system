@@ -1,5 +1,6 @@
 @layer ds {
-.ds-separator { flex: none; background: var(--ds-border); }
+/* Horizontal by default, so even a hand-written `ds-separator` with no orientation class draws a line. */
+.ds-separator { flex: none; width: 100%; height: 1px; background: var(--ds-border); }
 .ds-separator--horizontal { width: 100%; height: 1px; }
-.ds-separator--vertical { align-self: stretch; width: 1px; min-height: 1em; }
+.ds-separator--vertical { align-self: stretch; width: 1px; height: auto; min-height: 1em; }
 }
