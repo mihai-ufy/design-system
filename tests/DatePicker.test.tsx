@@ -63,12 +63,14 @@ describe("DatePicker", () => {
       expect(t.closest('[aria-hidden="true"]')).not.toBeNull();
       expect(document.documentElement.style.overflow).toBe("");
       const focusedDay = document.activeElement;
+      // A nav whose month is entirely outside min/max is disabled, so Tab skips it (e.g. the rtl case, whose min
+      // is in the focused month): Tab walks the enabled navs in DOM order, then wraps back to the day.
+      const navs = [...content.querySelectorAll<HTMLButtonElement>(".ds-calendar__nav")].filter((b) => !b.disabled);
       await user.tab();
-      expect(document.activeElement!.getAttribute("aria-label")).toBe("Previous month");
+      expect(document.activeElement).toBe(navs[0] ?? focusedDay);
       await user.tab();
-      expect(document.activeElement!.getAttribute("aria-label")).toBe("Next month");
-      await user.tab();
-      expect(document.activeElement).toBe(focusedDay);
+      expect(document.activeElement).toBe(navs[1] ?? focusedDay);
+      if (navs.length > 1) { await user.tab(); expect(document.activeElement).toBe(focusedDay); }
       if (close === "click") await user.click(t);
       else await user.keyboard(close);
       await settle();

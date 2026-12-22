@@ -1,5 +1,5 @@
 import "./Calendar.css";
-import { createSignal, For, omit, untrack } from "solid-js";
+import { createEffect, createSignal, For, omit, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { Icon } from "../icons/Icon";
@@ -26,7 +26,7 @@ const add = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.ge
 
 export function Calendar(props: CalendarProps) {
   const rest = omit(props, "value", "defaultValue", "onChange", "min", "max", "weekStart", "locale", "class");
-  const [selected, select] = useControllable<Date | null>(() => props.value, props.defaultValue ?? null, (d) => d && props.onChange?.(d));
+  const [selected, select] = useControllable<Date | null>(() => props.value, props.defaultValue ?? null, (d) => { if (d && typeof props.onChange === "function") props.onChange(d); });
   const selectedDate = () => (validDate(selected()) ? selected()! : null);
   // A max before the min is an empty range that would disable every day; keep min and drop max.
   const min = () => (validDate(props.min) ? day(props.min) : undefined);
@@ -38,6 +38,7 @@ export function Calendar(props: CalendarProps) {
   const [focus, setFocusRaw] = createSignal(untrack(() => clamp(selectedDate() ?? new Date())));
   /** Keeps the roving tab stop on an enabled day. */
   const setFocus = (d: Date) => setFocusRaw(clamp(d));
+  createEffect(() => selectedDate()?.getTime(), (t) => { const d = selectedDate(); if (d && t) setFocusRaw(clamp(d)); });
   /** Only 0 (Sunday) and 1 (Monday) are first days; anything else reads as Sunday. */
   const ws = () => (props.weekStart === 1 ? 1 : 0);
   /** An unusable locale or option falls back to the runtime locale and plain options instead of throwing. */
@@ -58,6 +59,8 @@ export function Calendar(props: CalendarProps) {
       short: fmt(d, { weekday: "narrow" }),
       long: fmt(d, { weekday: "long" }),
     }));
+  const prevDisabled = () => { const m = min(); return !!m && new Date(focus().getFullYear(), focus().getMonth(), 0) < m; };
+  const nextDisabled = () => { const x = max(); return !!x && new Date(focus().getFullYear(), focus().getMonth() + 1, 1) > x; };
   const shiftMonth = (n: number) => { const f = focus(); setFocus(new Date(f.getFullYear(), f.getMonth() + n, 1)); };
   const shift = (d: Date, months: number, years = 0) => {
     const target = new Date(d.getFullYear() + years, d.getMonth() + months, 1);
@@ -99,11 +102,11 @@ export function Calendar(props: CalendarProps) {
   return (
     <div {...rest} class={["ds-calendar", props.class]}>
       <div class="ds-calendar__header">
-        <button type="button" class="ds-calendar__nav" aria-label="Previous month" onClick={() => shiftMonth(-1)}><Icon name="chevron-left" fallback={chevronLeft} size="sm" class="ds-calendar__nav-icon" /></button>
+        <button type="button" class="ds-calendar__nav" aria-label="Previous month" disabled={prevDisabled()} onClick={() => shiftMonth(-1)}><Icon name="chevron-left" fallback={chevronLeft} size="sm" class="ds-calendar__nav-icon" /></button>
         <div class="ds-calendar__title" aria-live="polite">
           {fmt(focus(), { month: "long", year: "numeric" })}
         </div>
-        <button type="button" class="ds-calendar__nav" aria-label="Next month" onClick={() => shiftMonth(1)}><Icon name="chevron-right" fallback={chevronRight} size="sm" class="ds-calendar__nav-icon" /></button>
+        <button type="button" class="ds-calendar__nav" aria-label="Next month" disabled={nextDisabled()} onClick={() => shiftMonth(1)}><Icon name="chevron-right" fallback={chevronRight} size="sm" class="ds-calendar__nav-icon" /></button>
       </div>
       <div ref={grid} class="ds-calendar__grid" role="grid" aria-label="Calendar" onKeyDown={onKey}>
         <div role="row" class="ds-calendar__row">
