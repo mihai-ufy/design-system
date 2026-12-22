@@ -4,8 +4,8 @@ import { NavigationMenu } from "../../../components/NavigationMenu";
 import "./NavigationMenu.css";
 
 const props: PropRow[] = [
-  ["items", "NavigationMenuItem[]", "-", "Top-level entries: { value, label, href?, content?, disabled?, active? }. Items with content become disclosure triggers; others are links."],
-  ["aria-label", "string", '"Main"', "Accessible name of the nav landmark."],
+  ["items", "NavigationMenuItem[]", "-", "Top-level entries: { value, label, href?, content?, disabled?, active? }. Items with usable content become disclosure triggers; others are links. An item with a blank or dangerous (`javascript:`/`data:`/`vbscript:`) href, a blank label, or a duplicate value draws nothing."],
+  ["aria-label", "string", '"Main"', "Accessible name of the nav landmark. A blank one reads as \"Main\"."],
   ["class", "string", "-", "Extra class names on the nav element."],
 ];
 
@@ -51,6 +51,24 @@ export default function NavigationMenuPage() {
             { value: "a", label: "Available", href: "#/components/navigation-menu" },
             { value: "b", label: "Unavailable", content: "Hidden", disabled: true },
           ]} />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="In a 160px host the list wraps and long labels break inside their control; an open panel anchors to the inline-end when a start anchor would run past the viewport.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <NavigationMenu aria-label="Narrow" items={[
+    { value: "home", label: "Home", href: "#/components/navigation-menu", active: true },
+    { value: "very-long-unbreakable-section-name", label: "very-long-unbreakable-section-name", content: <span>Panel body</span> },
+    { value: "docs", label: "Docs", href: "#/getting-started/introduction" },
+  ]} />
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <NavigationMenu aria-label="Narrow" items={[
+              { value: "home", label: "Home", href: "#/components/navigation-menu", active: true },
+              { value: "very-long-unbreakable-section-name", label: "very-long-unbreakable-section-name", content: <span>Panel body</span> },
+              { value: "docs", label: "Docs", href: "#/getting-started/introduction" },
+            ]} />
+          </div>
         </Example>
       </Section>
 

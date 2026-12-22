@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
 import { NavigationMenu } from "../src/components/NavigationMenu";
@@ -82,5 +83,55 @@ describe("NavigationMenu", () => {
     const { container, user, settle } = mount(() => <NavigationMenu items={[{ value: "a", label: "A", content: "x", disabled: true }]} />);
     await user.click(trig(container, "a")); await settle();
     expect(trig(container, "a").getAttribute("aria-expanded")).toBe("false");
+  });
+  it("degenerate items sanitize into usable, unique controls", () => {
+    const { container } = mount(() => <NavigationMenu items={[
+      { value: "ok", label: "OK", href: "/ok" },
+      { value: "js", label: "JS", href: "javascript:alert(1)" },
+      { value: "tab", label: "Tab", href: "java\tscript:alert(1)" },
+      { value: "dead", label: "Dead" },
+      { value: "blank-label", label: "   ", href: "/b" },
+      { value: "blank-content", label: "Blank panel", content: "", href: "/fallback" },
+      { value: "ok", label: "Duplicate", content: "second" },
+      { value: "", label: "Blank value", href: "/x" },
+      { value: 42 as never, label: "Numeric value", href: "/y" },
+      { label: "No value", href: "/z" } as never,
+      null as never, "junk" as never,
+      { value: "stringy", label: "Stringy", href: "/s", disabled: "false" as never, active: "yes" as never },
+      { value: "panel", label: "Panel", content: "body", href: "javascript:alert(1)" },
+    ]} />);
+    const values = [...container.querySelectorAll("[data-value]")].map((e) => e.getAttribute("data-value"));
+    expect(values).toEqual(["ok", "blank-content", "stringy", "panel"]);
+    expect([...container.querySelectorAll("[id]")].map((e) => e.id)).toEqual([...new Set([...container.querySelectorAll("[id]")].map((e) => e.id))]);
+    const links = [...container.querySelectorAll(".ds-navigation-menu__link")];
+    expect(links.map((l) => l.getAttribute("href"))).toEqual(["/ok", "/fallback", "/s"]);
+    // Only boolean true disables or marks current; a blank panel falls back to its href, content wins over a dangerous href.
+    expect(links[2].hasAttribute("aria-disabled")).toBe(false);
+    expect(container.querySelectorAll("[aria-current]").length).toBe(0);
+    expect(trig(container, "panel").getAttribute("aria-expanded")).toBe("false");
+    expect(panel(container, "panel").textContent).toBe("body");
+  });
+  it("non-array or empty items draw no landmark, and a blank aria-label reads as Main", () => {
+    for (const bad of [undefined, null, "x", {}, []] as never[])
+      expect(mount(() => <NavigationMenu items={bad} />).container.querySelector("nav")).toBeNull();
+    const { container } = mount(() => <NavigationMenu aria-label="   " items={[{ value: "a", label: "A", href: "/a" }]} />);
+    expect(container.querySelector("nav")!.getAttribute("aria-label")).toBe("Main");
+  });
+  it("Escape returns focus for a value that is not a selector", async () => {
+    const { container, user, settle } = mount(() => <NavigationMenu items={[{ value: 'a" ] x[', label: "Q", content: "panel" }]} />);
+    const t = container.querySelector(".ds-navigation-menu__trigger") as HTMLElement;
+    await user.click(t); await settle();
+    await user.keyboard("{Escape}"); await settle();
+    expect(t.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(t);
+  });
+});
+
+describe("NavigationMenu CSS", () => {
+  it("caps the panel at the viewport, anchors it to the inline-end when aligned, and breaks long labels", () => {
+    const css = readFileSync("src/components/NavigationMenu.css", "utf8");
+    expect(css).toMatch(/\.ds-navigation-menu__panel \{[^}]*box-sizing: border-box[^}]*min-width: min\(240px, calc\(100vw - 16px\)\)[^}]*max-width: calc\(100vw - 16px\)/);
+    expect(css).toMatch(/\.ds-navigation-menu__panel\[data-align="end"\] \{ inset-inline-start: auto; inset-inline-end: 0; \}/);
+    expect(css).toMatch(/\.ds-navigation-menu__trigger, \.ds-navigation-menu__link \{[^}]*min-width: 0[^}]*max-width: 100%[^}]*overflow-wrap: anywhere/);
   });
 });
