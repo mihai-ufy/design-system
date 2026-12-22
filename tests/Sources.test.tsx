@@ -9,23 +9,51 @@ const links = (c: HTMLElement) => c.querySelector(".ds-sources__list") && [...c.
   .map((a) => [a.getAttribute("href"), a.textContent, a.getAttribute("target"), a.getAttribute("rel"), !!a.querySelector(".ds-sources__icon")]);
 const mdn = { href: "https://developer.mozilla.org/", title: "MDN" };
 const solid = { href: "https://docs.solidjs.com/", title: "SolidJS" };
+const shownLink = (s: { href: string; title?: string }) => [s.href, s.title ?? s.href, "_blank", "noreferrer noopener", true];
 
 // No test renders Sources yet; the closest, tests/Reasoning.test.tsx (another disclosure panel), mounts only Reasoning.
 describe("Sources", () => {
   it.each([
-    { sources: [mdn], defaultOpen: undefined, label: "Used 1 source" },
-    { sources: [mdn, solid], defaultOpen: true, label: "Used 2 sources" },
-  ])("SourcesList: the trigger counts the links ($label), closed unless defaultOpen; a press toggles links that open in a new tab", async ({ sources, defaultOpen, label }) => {
+    { sources: [mdn], defaultOpen: undefined, label: "Used 1 source", shown: [shownLink(mdn)] },
+    { sources: [mdn, solid], defaultOpen: true, label: "Used 2 sources", shown: [shownLink(mdn), shownLink(solid)] },
+    // Degenerate items drop out and the trigger counts what is drawn: a scriptable href, a blank href, a null entry,
+    // a blank title (reads as the href) and a repeat of the first href.
+    {
+      sources: [
+        { href: "javascript:alert(1)", title: "Bad" },
+        { href: "  ", title: "Blank" },
+        null as never,
+        { href: mdn.href, title: "  " },
+        { href: mdn.href, title: "MDN again" },
+        solid,
+      ],
+      defaultOpen: true, label: "Used 2 sources", shown: [shownLink({ href: mdn.href }), shownLink(solid)],
+    },
+    // A non-array reads as empty, not a crash.
+    { sources: "https://example.com/" as never, defaultOpen: undefined, label: "Used 0 sources", shown: [] as never[][] },
+  ])("SourcesList: the trigger counts the links ($label), closed unless defaultOpen; a press toggles links that open in a new tab", async ({ sources, defaultOpen, label, shown }) => {
     const { container, user, settle } = mount(() => <SourcesList sources={sources} defaultOpen={defaultOpen} />);
     expect(trigger(container).textContent).toBe(label);
     expect(trigger(container).querySelector("svg")!.getAttribute("aria-hidden")).toBe("true");
-    const shown = sources.map((s) => [s.href, s.title, "_blank", "noreferrer noopener", true]);
     for (const open of [!!defaultOpen, !defaultOpen, !!defaultOpen]) {
       expect(trigger(container).getAttribute("aria-expanded")).toBe(String(open));
       expect(links(container)).toEqual(open ? shown : null);
       await user.click(trigger(container));
       await settle();
     }
+  });
+
+  it.each([
+    { count: Number.NaN, label: "Used 0 sources" },
+    { count: -3, label: "Used 0 sources" },
+    { count: Number.POSITIVE_INFINITY, label: "Used 0 sources" },
+    { count: 0, label: "Used 0 sources" },
+    { count: 1.5, label: "Used 1 source" },
+    { count: 1, label: "Used 1 source" },
+    { count: 2.9, label: "Used 2 sources" },
+  ])("SourcesTrigger: count $count reads as $label", ({ count, label }) => {
+    const { container } = mount(() => <Sources><SourcesTrigger count={count} /></Sources>);
+    expect(trigger(container).textContent).toBe(label);
   });
 
   it("composed and controlled: a press only reports; custom trigger label, a title defaulting to the href, custom link content", async () => {
@@ -37,6 +65,10 @@ describe("Sources", () => {
         <SourcesContent>
           <Source href={mdn.href} />
           <Source href={solid.href} title="ignored"><em>Solid docs</em></Source>
+          <Source href={solid.href} title="   " />
+          <Source href="javascript:alert(1)" title="Bad" />
+          <Source href={"java\tscript:alert(1)"} title="Tab" />
+          <Source href="  " title="Blank" />
         </SourcesContent>
       </Sources>
     ));
@@ -53,6 +85,7 @@ describe("Sources", () => {
     expect(links(container)).toEqual([
       [mdn.href, mdn.href, "_blank", "noreferrer noopener", true],
       [solid.href, "Solid docs", "_blank", "noreferrer noopener", false],
+      [solid.href, solid.href, "_blank", "noreferrer noopener", true],
     ]);
     await user.click(trigger(container));
     await settle();

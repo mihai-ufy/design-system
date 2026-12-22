@@ -9487,21 +9487,21 @@
         "from": "@neaguio/design-system/sources"
       },
       "file": "src/components/ai/Sources.tsx",
-      "description": "One <li> with a link that opens in a new tab (rel=\"noreferrer noopener\").",
+      "description": "One <li> with a link that opens in a new tab (rel=\"noreferrer noopener\"). A blank or dangerous href renders nothing, and a blank title reads as the href.",
       "inherits": [],
       "props": [
         {
           "name": "href",
           "type": "string",
           "required": true,
-          "description": "Link target; opens in a new tab."
+          "description": "Link target; opens in a new tab. A blank or dangerous (`javascript:`/`data:`/`vbscript:`) target renders nothing."
         },
         {
           "name": "title",
           "type": "string",
           "required": false,
           "default": "the",
-          "description": "Link text, after a book icon. Default the href."
+          "description": "Link text, after a book icon. Default the href; a blank title reads as the href too."
         },
         {
           "name": "children",
@@ -9522,6 +9522,7 @@
         "--ds-ring",
         "--ds-space-1",
         "--ds-space-2",
+        "--ds-space-4",
         "--ds-text",
         "--ds-text-secondary",
         "--ds-text-sm",
@@ -9585,6 +9586,7 @@
         "--ds-ring",
         "--ds-space-1",
         "--ds-space-2",
+        "--ds-space-4",
         "--ds-text",
         "--ds-text-secondary",
         "--ds-text-sm",
@@ -9621,6 +9623,7 @@
         "--ds-ring",
         "--ds-space-1",
         "--ds-space-2",
+        "--ds-space-4",
         "--ds-text",
         "--ds-text-secondary",
         "--ds-text-sm",
@@ -9636,7 +9639,7 @@
         "from": "@neaguio/design-system/sources"
       },
       "file": "src/components/ai/Sources.tsx",
-      "description": "Convenience: a Sources (closed unless defaultOpen) with a counting trigger and one Source per item.",
+      "description": "Convenience: a Sources (closed unless defaultOpen) with a counting trigger and one Source per item. Items without a usable href (blank, dangerous or not an object) are dropped, as are repeats of an href already listed, so the trigger counts the links actually drawn; a non-array reads as empty.",
       "inherits": [],
       "props": [],
       "tokens": [
@@ -9651,6 +9654,7 @@
         "--ds-ring",
         "--ds-space-1",
         "--ds-space-2",
+        "--ds-space-4",
         "--ds-text",
         "--ds-text-secondary",
         "--ds-text-sm",
@@ -9673,7 +9677,7 @@
           "name": "count",
           "type": "number",
           "required": true,
-          "description": "Number of sources, for the default label (\"Used 1 source\", \"Used N sources\"). Required even with children."
+          "description": "Number of sources, for the default label (\"Used 1 source\", \"Used N sources\"). Fractions round down and negatives read as 0, as do NaN and infinities. Required even with children."
         },
         {
           "name": "children",
@@ -9695,6 +9699,7 @@
         "--ds-ring",
         "--ds-space-1",
         "--ds-space-2",
+        "--ds-space-4",
         "--ds-text",
         "--ds-text-secondary",
         "--ds-text-sm",
