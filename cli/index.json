@@ -4765,14 +4765,14 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disables the InputGroupInput, InputGroupTextarea and InputGroupButton inside (not other controls) and dims the group. Default false."
+          "description": "Disables the InputGroupInput, InputGroupTextarea and InputGroupButton inside (not other controls) and dims the group. Default false; only boolean `true` counts."
         },
         {
           "name": "invalid",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Danger border and focus ring; sets aria-invalid=\"true\" on the InputGroupInput and InputGroupTextarea inside, in place of their own. Default false."
+          "description": "Danger border and focus ring; sets aria-invalid=\"true\" on the InputGroupInput and InputGroupTextarea inside, in place of their own. Default false; only boolean `true` counts."
         }
       ],
       "tokens": [
@@ -4821,7 +4821,7 @@
             "start",
             "end"
           ],
-          "description": "Side of the control the addon sits on. With a textarea, addons are full-width rows instead: start above it, end below. Default \"start\"."
+          "description": "Side of the control the addon sits on. With a textarea, addons are full-width rows instead: start above it, end below. Default \"start\"; any other value reads as \"start\"."
         }
       ],
       "tokens": [
@@ -4856,7 +4856,7 @@
         "from": "@neaguio/design-system/input-group"
       },
       "file": "src/components/InputGroup.tsx",
-      "description": "A Button for an addon: variant \"ghost\" and size \"sm\" unless you pass others; disabled when it or the group is.",
+      "description": "A Button for an addon: variant \"ghost\" and size \"sm\" unless you pass others (unknown values read as those defaults, not Button's); disabled when it or the group is; only boolean `true` counts for `disabled`.",
       "inherits": [
         "ButtonProps"
       ],

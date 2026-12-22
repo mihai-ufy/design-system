@@ -4,18 +4,23 @@ import { Button, type ButtonProps } from "./Button";
 import { callHandler } from "./callHandler";
 import "./InputGroup.css";
 
+/** A known member of `known`, else the first (the default) one: unknown enum props draw no unstyled class. */
+const oneOf = <T extends string>(value: unknown, known: readonly T[]): T => known.includes(value as T) ? (value as T) : known[0];
+/** A non-blank string, else nothing: a blank or non-string `class` draws no class. */
+const cleanClass = (value: unknown): string | undefined => (typeof value === "string" && value.trim() ? value : undefined);
+
 const GroupContext = /* @__PURE__ */ createContext<{ disabled: () => boolean; invalid: () => boolean }>();
 const useGroup = () => useContext(GroupContext);
 
 export interface InputGroupProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /**
    * Disables the InputGroupInput, InputGroupTextarea and InputGroupButton inside (not other controls) and dims the
-   * group. Default false.
+   * group. Default false; only boolean `true` counts.
    */
   disabled?: boolean;
   /**
    * Danger border and focus ring; sets aria-invalid="true" on the InputGroupInput and InputGroupTextarea inside, in
-   * place of their own. Default false.
+   * place of their own. Default false; only boolean `true` counts.
    */
   invalid?: boolean;
 }
@@ -27,13 +32,13 @@ export interface InputGroupProps extends JSX.HTMLAttributes<HTMLDivElement> {
 export function InputGroup(props: InputGroupProps) {
   const rest = omit(props, "disabled", "invalid", "class", "children");
   return (
-    <GroupContext value={{ disabled: () => !!props.disabled, invalid: () => !!props.invalid }}>
+    <GroupContext value={{ disabled: () => props.disabled === true, invalid: () => props.invalid === true }}>
       <div
         role="group"
         {...rest}
-        data-disabled={props.disabled ? "" : undefined}
-        data-invalid={props.invalid ? "" : undefined}
-        class={["ds-input-group", props.class]}
+        data-disabled={props.disabled === true ? "" : undefined}
+        data-invalid={props.invalid === true ? "" : undefined}
+        class={["ds-input-group", cleanClass(props.class)]}
       >
         {props.children}
       </div>
@@ -44,7 +49,7 @@ export function InputGroup(props: InputGroupProps) {
 export interface InputGroupAddonProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /**
    * Side of the control the addon sits on. With a textarea, addons are full-width rows instead: start above it, end
-   * below. Default "start".
+   * below. Default "start"; any other value reads as "start".
    */
   align?: "start" | "end";
 }
@@ -56,7 +61,7 @@ export interface InputGroupAddonProps extends JSX.HTMLAttributes<HTMLDivElement>
  */
 export function InputGroupAddon(props: InputGroupAddonProps) {
   const rest = omit(props, "align", "class", "children", "onClick");
-  const align = () => props.align ?? "start";
+  const align = () => oneOf(props.align, ["start", "end"] as const);
   const onClick: JSX.EventHandler<HTMLDivElement, MouseEvent> = (e) => {
     if (!e.target.closest("button, a, input, textarea")) e.currentTarget.parentElement?.querySelector<HTMLElement>("input, textarea")?.focus();
     callHandler(props.onClick, e);
@@ -65,7 +70,7 @@ export function InputGroupAddon(props: InputGroupAddonProps) {
     <div
       {...rest}
       data-align={align()}
-      class={["ds-input-group__addon", `ds-input-group__addon--${align()}`, props.class]}
+      class={["ds-input-group__addon", `ds-input-group__addon--${align()}`, cleanClass(props.class)]}
       onClick={onClick}
     >
       {props.children}
@@ -85,9 +90,9 @@ export function InputGroupInput(props: InputGroupInputProps) {
   return (
     <input
       {...rest}
-      disabled={props.disabled || g?.disabled()}
+      disabled={props.disabled === true || g?.disabled()}
       aria-invalid={g?.invalid() ? "true" : props["aria-invalid"]}
-      class={["ds-input-group__control", props.class]}
+      class={["ds-input-group__control", cleanClass(props.class)]}
     />
   );
 }
@@ -104,9 +109,9 @@ export function InputGroupTextarea(props: InputGroupTextareaProps) {
   return (
     <textarea
       {...rest}
-      disabled={props.disabled || g?.disabled()}
+      disabled={props.disabled === true || g?.disabled()}
       aria-invalid={g?.invalid() ? "true" : props["aria-invalid"]}
-      class={["ds-input-group__control ds-input-group__textarea", props.class]}
+      class={["ds-input-group__control ds-input-group__textarea", cleanClass(props.class)]}
     />
   );
 }
@@ -116,22 +121,23 @@ export interface InputGroupTextProps extends JSX.HTMLAttributes<HTMLSpanElement>
 /** Muted text for an addon: a prefix, unit or character count. Stays on one line unless the group is too narrow, then it breaks inside the addon. Other attributes go on the span. */
 export function InputGroupText(props: InputGroupTextProps) {
   const rest = omit(props, "class");
-  return <span {...rest} class={["ds-input-group__text", props.class]} />;
+  return <span {...rest} class={["ds-input-group__text", cleanClass(props.class)]} />;
 }
 
 export type InputGroupButtonProps = ButtonProps;
 
-/** A Button for an addon: variant "ghost" and size "sm" unless you pass others; disabled when it or the group is. */
+/** A Button for an addon: variant "ghost" and size "sm" unless you pass others (unknown values read as those
+ * defaults, not Button's); disabled when it or the group is; only boolean `true` counts for `disabled`. */
 export function InputGroupButton(props: InputGroupButtonProps) {
   const rest = omit(props, "variant", "size", "class", "disabled");
   const g = useGroup();
   return (
     <Button
       {...rest}
-      variant={props.variant ?? "ghost"}
-      size={props.size ?? "sm"}
-      disabled={props.disabled || g?.disabled()}
-      class={["ds-input-group__button", props.class]}
+      variant={oneOf(props.variant, ["ghost", "primary", "secondary", "danger"] as const)}
+      size={oneOf(props.size, ["sm", "md", "lg"] as const)}
+      disabled={props.disabled === true || g?.disabled()}
+      class={["ds-input-group__button", cleanClass(props.class)]}
     />
   );
 }

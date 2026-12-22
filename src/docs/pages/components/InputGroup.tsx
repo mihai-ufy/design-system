@@ -4,20 +4,20 @@ import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } 
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "../../../components/InputGroup";
 
 const groupProps: PropRow[] = [
-  ["disabled", "boolean", "false", "Disables the InputGroupInput, InputGroupTextarea and InputGroupButton inside (not other controls) and dims the group."],
-  ["invalid", "boolean", "false", 'Danger border and focus ring; sets aria-invalid="true" on the InputGroupInput and InputGroupTextarea inside, in place of their own.'],
+  ["disabled", "boolean", "false", "Disables the InputGroupInput, InputGroupTextarea and InputGroupButton inside (not other controls) and dims the group. Only boolean `true` counts."],
+  ["invalid", "boolean", "false", 'Danger border and focus ring; sets aria-invalid="true" on the InputGroupInput and InputGroupTextarea inside, in place of their own. Only boolean `true` counts.'],
   ["role", "string", '"group"', "Replaces the group role."],
   ["class / …", "string / div attributes", "-", "Extra class names; other attributes (aria-label…) go on the <div>."],
 ];
 const addonProps: PropRow[] = [
-  ["align", '"start" | "end"', '"start"', "Side of the control the addon sits on. With a textarea, addons are full-width rows instead: start above it, end below."],
+  ["align", '"start" | "end"', '"start"', "Side of the control the addon sits on. With a textarea, addons are full-width rows instead: start above it, end below. Any other value reads as \"start\"."],
   ["onClick", "(e: MouseEvent) => void", "-", "Runs on every click in the addon. A click that isn't on a button, link, input or textarea inside first focuses the group's first input or textarea."],
   ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the <div>."],
 ];
 const partProps: PropRow[] = [
   ["InputGroupInput / InputGroupTextarea", "native attributes", "-", 'Borderless control that fills the group (the textarea is at least 64px tall and resizes vertically). Disabled when it or the group is; aria-invalid="true" when the group is invalid, otherwise its own.'],
   ["InputGroupText", "span attributes", "-", "Muted text, such as a prefix, unit or character count: on one line, breaking inside the addon only when the group is too narrow."],
-  ["InputGroupButton", "ButtonProps", 'variant "ghost", size "sm"', "Compact Button for use inside an addon; disabled when it or the group is."],
+  ["InputGroupButton", "ButtonProps", 'variant "ghost", size "sm"', "Compact Button for use inside an addon; disabled when it or the group is. Unknown `variant`/`size` read as \"ghost\"/\"sm\" (not Button's defaults)."],
 ];
 
 export default function InputGroupPage() {
