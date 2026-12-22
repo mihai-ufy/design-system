@@ -5,6 +5,7 @@ import { Icon } from "../icons/Icon";
 import { angry, frown, laugh, meh, smile } from "../icons/glyphs";
 import { isRtl } from "./roving";
 import "./Feedback.css";
+import { nonBlank as usableText } from "./sanitize";
 
 const RATINGS = [
   ["Very unhappy", "angry", angry],
@@ -22,9 +23,6 @@ export interface FeedbackProps extends Omit<JSX.HTMLAttributes<HTMLFormElement>,
   /** Placeholder of the comment field. Default "Tell us more (optional)"; a blank or non-string one reads as the default. */
   placeholder?: string;
 }
-
-/** A non-blank string as given, or undefined: a blank or non-string value reads as the default. */
-const usableText = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
 
 /**
  * A 1-5 rating (five face icons in a radiogroup) with an optional comment. "Send feedback" stays disabled until a

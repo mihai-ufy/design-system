@@ -7,6 +7,7 @@ import { Badge } from "../Badge";
 import { useOverlayDir } from "../overlayDir";
 import { createMenu, menuButtonProps, MenuContent, MenuGroup, MenuItem } from "../menuBase";
 import "./ModelSelector.css";
+import { nonBlank as textOrUndefined } from "../sanitize";
 
 export interface ModelOption {
   /** Value passed to onChange and matched against value / defaultValue. */
@@ -71,8 +72,7 @@ const EFFORT_HINT: Record<ReasoningEffort, string> = {
 };
 const cap = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : "");
 const isEffort = (v: unknown): v is ReasoningEffort => typeof v === "string" && (ALL_EFFORTS as string[]).includes(v);
-/** Non-blank text, or `undefined` so the part draws nothing. */
-const textOrUndefined = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
+
 /** A non-blank `aria-label`, or the default when it is blank or not a string. */
 const labelOr = (v: unknown, fallback: string) => textOrUndefined(v) ?? fallback;
 

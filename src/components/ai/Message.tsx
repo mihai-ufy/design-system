@@ -8,6 +8,7 @@ import { Button } from "../Button";
 import { Tooltip } from "../Tooltip";
 import "./Message.css";
 import { isRtl } from "../roving";
+import { cleanString as textOf } from "../sanitize";
 
 /** Content that draws nothing: blank text, an empty array of blank text, or no content at all. */
 function hasContent(children: unknown): boolean {
@@ -16,9 +17,6 @@ function hasContent(children: unknown): boolean {
   if (Array.isArray(children)) return children.some(hasContent);
   return true;
 }
-
-/** A non-blank string, trimmed; anything else reads as no value. */
-const textOf = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v.trim() : undefined);
 
 /** A finite number truncated toward zero; anything else reads as `fallback`. */
 const whole = (v: unknown, fallback: number): number => (typeof v === "number" && Number.isFinite(v) ? Math.trunc(v) : fallback);

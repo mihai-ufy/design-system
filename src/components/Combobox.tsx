@@ -5,6 +5,7 @@ import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { Icon } from "../icons/Icon";
 import { check, x } from "../icons/glyphs";
+import { cleanClassList as cleanClass, nonBlank as usableText } from "./sanitize";
 
 export interface ComboboxOption {
   value: string;
@@ -51,27 +52,6 @@ function cleanOptions(raw: unknown): CleanOption[] {
     out.push({ value, label: r.label, disabled: r.disabled === true ? true : undefined });
   }
   return out;
-}
-
-/** A string with something in it, as given; anything else (blank, non-string) reads as none. */
-const usableText = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
-
-/**
- * A class value with no degenerate entries: a non-blank string, or an array with its non-string/blank entries
- * dropped. A number such as `class={123}` (or an object, whose keys Solid would turn into classes) draws no class.
- */
-function cleanClass(value: unknown): string | string[] | undefined {
-  if (typeof value === "string") return value.trim() ? value : undefined;
-  if (Array.isArray(value)) {
-    const cleaned: string[] = [];
-    for (const entry of value) {
-      const c = cleanClass(entry);
-      if (typeof c === "string") cleaned.push(c);
-      else if (c) cleaned.push(...c);
-    }
-    return cleaned.length ? cleaned : undefined;
-  }
-  return undefined;
 }
 
 /** Selected values as drawn: an array of non-empty strings only, so a stray entry draws no blank chip or hidden input. */

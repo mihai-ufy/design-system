@@ -3,10 +3,7 @@ import type { JSX } from "@solidjs/web";
 import "./field-base.css";
 import "./input-base.css";
 import "./TextField.css";
-
-/** A non-blank string, or undefined: a blank or non-string value would draw an empty label, a blank
- *  description, or an unnamed input instead of nothing. As in Menubar and ToggleGroup. */
-const named = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
+import { nonBlank as named } from "./sanitize";
 
 /** A known size, or "md": an unknown size has no stylesheet rule, so it would draw unstyled. As in Button. */
 const sizeOf = (v: unknown): "sm" | "md" | "lg" => (v === "sm" || v === "lg" ? v : "md");

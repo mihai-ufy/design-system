@@ -1,15 +1,7 @@
 import "./Browser.css";
 import { omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-
-/** A usable address: a non-blank string, trimmed. Anything else draws no pill: a blank `url` used to draw an
- * empty pill and a non-string one rendered as text. */
-const cleanUrl = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value.trim() : undefined;
-
-/** A non-blank string class, or undefined: a non-string class stringified into the class list (`class={123}` drew a `123` class). */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
+import { cleanClass, cleanString as cleanUrl } from "./sanitize";
 
 export interface BrowserProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Address shown in the toolbar; without it the toolbar shows only the dots. Like the whole toolbar, it is aria-hidden.

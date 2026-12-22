@@ -8,9 +8,7 @@ import { createMenu, MenuContent, MenuItem, SubMenuTrigger, useMenu, type MenuSt
 import { useOverlayDir } from "./overlayDir";
 import type { Placement } from "./floating";
 import { useControllable } from "./useControllable";
-
-/** A non-blank string, or undefined: blank and non-string values read as absent. */
-const named = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
+import { nonBlank as named } from "./sanitize";
 
 /** Content that draws nothing: blank text, an empty array of blank text, or no content at all. */
 function hasContent(children: unknown): boolean {

@@ -1,26 +1,9 @@
 import "./Direction.css";
 import { createContext, omit, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { cleanClassList as cleanClass, nonBlank as usable } from "./sanitize";
 
 export type Direction = "ltr" | "rtl";
-
-/** A class value with no degenerate entries: only non-blank strings count (string or array, as in `Separator`). A number such as `class={123}` draws no class at all. */
-function cleanClass(value: unknown): string | string[] | undefined {
-  if (typeof value === "string") return value.trim() ? value : undefined;
-  if (Array.isArray(value)) {
-    const cleaned: string[] = [];
-    for (const entry of value) {
-      const c = cleanClass(entry);
-      if (typeof c === "string") cleaned.push(c);
-      else if (c) cleaned.push(...c);
-    }
-    return cleaned.length ? cleaned : undefined;
-  }
-  return undefined;
-}
-/** A non-blank string, or undefined: a blank or non-string `id`, `title` or `aria-label` draws nothing. */
-const usable = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 
 const DirectionContext = /* @__PURE__ */ createContext<() => Direction>(() => "ltr");
 

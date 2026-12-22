@@ -1,29 +1,7 @@
 import "./Separator.css";
 import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
-
-/**
- * A class value with no degenerate entries: a non-blank string, or an array (the form
- * ItemSeparator and SidebarSeparator pass) with its non-string/blank entries dropped.
- * A number such as `class={123}` draws no class at all.
- */
-function cleanClass(value: unknown): string | string[] | undefined {
-  if (typeof value === "string") return value.trim() ? value : undefined;
-  if (Array.isArray(value)) {
-    const cleaned: string[] = [];
-    for (const entry of value) {
-      const c = cleanClass(entry);
-      if (typeof c === "string") cleaned.push(c);
-      else if (c) cleaned.push(...c);
-    }
-    return cleaned.length ? cleaned : undefined;
-  }
-  return undefined;
-}
-
-/** A non-blank string, or undefined: blank/non-string `id`, `title` and `aria-label` draw nothing. */
-const usable = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
+import { cleanClassList as cleanClass, nonBlank as usable } from "./sanitize";
 
 /** `class` is merged; other div attributes (aria-label, id, style, data-*) are passed on; children are not rendered. */
 export interface SeparatorProps extends JSX.HTMLAttributes<HTMLDivElement> {

@@ -6,16 +6,13 @@ import { check, chevronDown, circle, file as fileGlyph, x } from "../../icons/gl
 import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import "./Task.css";
+import { cleanClass } from "../sanitize";
 
 export type TaskStatus = "pending" | "running" | "done" | "error";
 
 /** A usable status, else the part's default: an unknown value used to draw no icon and read "(undefined)". */
 const cleanStatus = (value: unknown, fallback: TaskStatus): TaskStatus =>
   value === "pending" || value === "running" || value === "done" || value === "error" ? value : fallback;
-
-/** A non-blank string class, or undefined: a non-string class stringified into the class list. */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 
 /** Content that draws something: blank text, an empty array of blank text, or no content at all draws nothing. */
 function hasContent(children: unknown): boolean {

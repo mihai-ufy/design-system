@@ -5,13 +5,7 @@ import { Icon } from "../icons/Icon";
 import { chevronDown, chevronLeft, chevronRight, chevronUp } from "../icons/glyphs";
 import { callHandler } from "./callHandler";
 import { isRtl } from "./roving";
-
-/** A class value with no degenerate entries: only a non-blank string counts. A number such as `class={123}` draws no class at all. */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
-/** A non-blank string, or undefined: a blank or non-string `id`, `title` or `aria-label` draws nothing. */
-const usable = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
+import { cleanClass, nonBlank as usable } from "./sanitize";
 
 type Orientation = "horizontal" | "vertical";
 

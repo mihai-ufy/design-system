@@ -5,13 +5,8 @@ import { Icon } from "../../icons/Icon";
 import { arrowUpRight, chevronRight } from "../../icons/glyphs";
 import { useControllable } from "../useControllable";
 import "./Trace.css";
+import { cleanClass, nonBlank as usable } from "../sanitize";
 
-/** A class value with no degenerate entries: only a non-blank string counts. A number such as `class={123}` draws no class at all. */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
-/** A non-blank string, or undefined: a blank or non-string `id`, `title` or `aria-label` draws nothing. */
-const usable = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 /**
  * A usable link target, or undefined: blank targets and the schemes a URL parser would still run
  * (`javascript:`, `data:`, `vbscript:`) are dropped. Tabs and newlines are stripped and leading C0

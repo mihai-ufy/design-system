@@ -5,6 +5,7 @@ import "./Menu.css";
 import "./CommandMenu.css";
 import { createDialog, DialogContent, DialogOverlay, DialogPortal } from "./dialog";
 import { useOverlayDir } from "./overlayDir";
+import { nonBlank as usableText } from "./sanitize";
 
 export interface CommandItem {
   /** Unique among the items; the option's element id is `ds-cmd-<id>`. */
@@ -66,9 +67,6 @@ function cleanItems(raw: unknown): CommandItem[] {
   }
   return out;
 }
-
-/** A string with something in it, as given; anything else (blank, non-string) reads as none. */
-const usableText = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
 
 /** Searchable command palette. Type to filter, arrows to move, Enter to run, Esc to close. */
 export function CommandMenu(props: CommandMenuProps) {

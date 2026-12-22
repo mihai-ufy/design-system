@@ -8,6 +8,7 @@ import { Progress } from "../Progress";
 import { Spinner } from "../Spinner";
 import { Badge } from "../Badge";
 import "./Plan.css";
+import { cleanClass, cleanString } from "../sanitize";
 
 export type PlanStepStatus = "pending" | "active" | "done" | "error" | "skipped";
 
@@ -56,14 +57,6 @@ function hasContent(children: unknown): boolean {
   if (Array.isArray(children)) return children.some(hasContent);
   return true;
 }
-
-/** A non-blank string, trimmed. Anything else (a number, a blank, `"   "`) draws nothing. */
-const cleanString = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value.trim() : undefined;
-
-/** A non-blank string class, or undefined: a non-string class stringified into the class list (`class={123}`). */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 
 /** A known status, else "pending": an unknown one drew no icon and announced "(undefined)". */
 const cleanStatus = (value: unknown): PlanStepStatus =>

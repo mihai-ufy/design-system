@@ -5,6 +5,7 @@ import { Icon } from "../icons/Icon";
 import { x } from "../icons/glyphs";
 import { createDialog, DialogContent, DialogOverlay, DialogPortal, DialogTrigger } from "./dialog";
 import { useOverlayDir } from "./overlayDir";
+import { cleanClass } from "./sanitize";
 
 /** Content that draws nothing: blank text, an empty array of blank text, or no content at all. */
 function hasContent(children: unknown): boolean {
@@ -13,10 +14,6 @@ function hasContent(children: unknown): boolean {
   if (Array.isArray(children)) return children.some(hasContent);
   return true;
 }
-
-/** A non-blank string class, or undefined: a non-string class stringified into the class list (`class={123}`). */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 
 const SIZES = ["sm", "md", "lg"] as const;
 

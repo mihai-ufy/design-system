@@ -1,6 +1,7 @@
 import "./Stack.css";
 import { omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { nonBlank as classOf } from "./sanitize";
 
 /** A value that is one of `known`, else the first (the default) one: unknown enum props draw no unstyled class. */
 const oneOf = <T extends string>(value: unknown, known: readonly T[]): T =>
@@ -9,10 +10,6 @@ const oneOf = <T extends string>(value: unknown, known: readonly T[]): T =>
 /** A gap step on the --ds-space-* scale: a whole 1…6, else the default 3 (an out-of-range step names no token). */
 const gapStep = (v: unknown): number =>
   typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= 6 ? v : 3;
-
-/** A non-blank string, else nothing: a blank or non-string `class` draws no class. */
-const classOf = (v: unknown): string | undefined =>
-  typeof v === "string" && v.trim() ? v : undefined;
 
 /**
  * A flex div with a gap. `class` is merged; a string or object `style` is merged with the `--ds-stack-gap`

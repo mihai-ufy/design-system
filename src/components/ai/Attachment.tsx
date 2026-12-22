@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
 import { file as fileGlyph, x } from "../../icons/glyphs";
 import "./Attachment.css";
+import { nonBlank as text } from "../sanitize";
 
 export interface AttachmentProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onClick"> {
   /** File name, on one line with an ellipsis; also the root's aria-label (unless one is passed) and in the remove label. A blank or non-string name draws nothing. */
@@ -23,9 +24,6 @@ export interface AttachmentProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>
   /** Accessible label for the remove button. Default "Remove <name>"; a blank one reads as the default. */
   removeLabel?: string;
 }
-
-/** A non-blank string, as given; anything else reads as absent. */
-const text = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
 
 /** MIME types are case-insensitive, and may carry parameters ("image/png; charset=..."). */
 const isImageType = (t?: string) => (text(t)?.trim().toLowerCase().startsWith("image/") ?? false);

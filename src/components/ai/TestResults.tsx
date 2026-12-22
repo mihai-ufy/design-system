@@ -7,6 +7,7 @@ import { Badge } from "../Badge";
 import { Progress } from "../Progress";
 import { Collapse } from "../Collapse";
 import "./TestResults.css";
+import { nonBlank as usableText } from "../sanitize";
 
 export type TestStatus = "passed" | "failed" | "skipped" | "running";
 
@@ -53,8 +54,7 @@ const STATUS_ICON: Record<TestStatus, [IconName, string]> = {
 const STATUSES: readonly TestStatus[] = ["passed", "failed", "skipped", "running"];
 
 const isStatus = (v: unknown): v is TestStatus => (STATUSES as readonly unknown[]).includes(v);
-/** A string with something in it, as given; anything else (blank, non-string) reads as absent. */
-const usableText = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
+
 /** A finite, non-negative duration; anything else (NaN, Infinity, negative, non-number) reads as no duration. */
 const usableDuration = (v: unknown): number | undefined =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : undefined;

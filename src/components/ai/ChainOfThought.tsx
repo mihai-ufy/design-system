@@ -7,16 +7,13 @@ import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import { StatusDot } from "../StatusDot";
 import "./ChainOfThought.css";
+import { cleanClass } from "../sanitize";
 
 export type ChainOfThoughtStatus = "complete" | "active" | "pending";
 
 /** A usable status, else the part's default: an unknown value used to draw an unstyled marker and read "(undefined)". */
 const cleanStatus = (value: unknown, fallback: ChainOfThoughtStatus): ChainOfThoughtStatus =>
   value === "complete" || value === "active" || value === "pending" ? value : fallback;
-
-/** A non-blank string class, or undefined: a non-string class stringified into the class list. */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 
 /** The summary: a blank string title reads as the default, any other title (element or text) is kept. */
 const cleanTitle = (value: unknown): JSX.Element =>

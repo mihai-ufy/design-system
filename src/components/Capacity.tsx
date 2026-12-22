@@ -1,6 +1,7 @@
 import "./Capacity.css";
 import { omit, For } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { cleanClass } from "./sanitize";
 
 export interface CapacityProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Used amount, 0 to max; clamped into that range for `aria-valuenow` and the filled segments. NaN reads as 0, infinities clamp to the ends. */
@@ -12,10 +13,6 @@ export interface CapacityProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Accessible name of the meter: its `aria-label`, which an `aria-label` attribute can't override. Default "Capacity"; a blank or non-string name reads as "Capacity". */
   label?: string;
 }
-
-/** A non-blank string class, or undefined: a non-string class stringified into the class list (`class={123}`). As in Modal. */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 
 /**
  * A `role="meter"` row of segments (a `role` attribute can't override it; children are ignored), primary below 70%

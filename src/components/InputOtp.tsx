@@ -2,16 +2,12 @@ import "./InputOtp.css";
 import { For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
+import { cleanClass, cleanString as cleanName } from "./sanitize";
 
 /** A usable accessible name: a string with something in it. Anything else (blank, a number, null) reads as none. */
 const usableName = (value: unknown): string | undefined =>
   typeof value === "string" && value.trim().length > 0 ? value : undefined;
-/** A non-blank string class, or nothing: a non-string class stringified into the class list (`class={123}` drew a `123` class). */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
-/** A form field name: a non-blank string, trimmed. Anything else draws no hidden input. */
-const cleanName = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value.trim() : undefined;
+
 /** A code value: a string as given, a finite number coerced, anything else empty: a numeric `value` used to throw on `.replace`. */
 const asText = (value: unknown): string =>
   typeof value === "string" ? value : typeof value === "number" && Number.isFinite(value) ? String(value) : "";

@@ -5,6 +5,7 @@ import { useControllable } from "./useControllable";
 import { Icon } from "../icons/Icon";
 import { chevronLeft, chevronRight } from "../icons/glyphs";
 import { isRtl } from "./roving";
+import { cleanClassList as cleanClass, nonBlank as usable } from "./sanitize";
 
 export interface CalendarProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Selected date (controlled). */
@@ -18,23 +19,6 @@ export interface CalendarProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 
   locale?: string;
 }
 
-/** A class value with no degenerate entries: a non-blank string, or an array with its non-string/blank entries dropped. A number such as `class={123}` draws no class at all. */
-function cleanClass(value: unknown): string | string[] | undefined {
-  if (typeof value === "string") return value.trim() ? value : undefined;
-  if (Array.isArray(value)) {
-    const cleaned: string[] = [];
-    for (const entry of value) {
-      const c = cleanClass(entry);
-      if (typeof c === "string") cleaned.push(c);
-      else if (c) cleaned.push(...c);
-    }
-    return cleaned.length ? cleaned : undefined;
-  }
-  return undefined;
-}
-/** A non-blank string, or undefined: a blank or non-string `id`, `title` or `aria-label` draws nothing. */
-const usable = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 /** A real date: a non-Date or an invalid Date reads as unset, so it can never disable every day or crash formatting. */
 const validDate = (d: unknown): d is Date => d instanceof Date && Number.isFinite(d.getTime());

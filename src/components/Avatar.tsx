@@ -1,6 +1,7 @@
 import { createEffect, createSignal, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Avatar.css";
+import { cleanClass, nonBlank as usableText } from "./sanitize";
 
 /** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in Modal. */
 function hasContent(children: unknown): boolean {
@@ -9,14 +10,6 @@ function hasContent(children: unknown): boolean {
   if (Array.isArray(children)) return children.some(hasContent);
   return true;
 }
-
-/** A non-blank string class, or undefined: a non-string class stringified into the class list (`class={123}`). As in Modal. */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
-
-/** A non-blank string, or undefined: a whitespace-only or non-string value names nothing. As in ButtonGroup. */
-const usableText = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 
 const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 /** A known size, or "md": an unknown size drew a class with no stylesheet. As in Text. */

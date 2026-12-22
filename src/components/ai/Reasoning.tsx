@@ -6,6 +6,7 @@ import { brain, chevronDown } from "../../icons/glyphs";
 import { Spinner } from "../Spinner";
 import { useControllable } from "../useControllable";
 import "./Reasoning.css";
+import { cleanClass } from "../sanitize";
 
 export interface ReasoningProps {
   /** True while the model is still thinking. Opens the panel automatically. Only boolean `true` counts. */
@@ -28,10 +29,6 @@ export interface ReasoningProps {
 }
 
 const AUTO_CLOSE_MS = 1000;
-
-/** Only a non-blank string counts as `class`, so `class={123}` draws nothing instead of a `123` class. */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 
 /** A finite, positive number of seconds, or undefined: NaN, Infinity, zero, negative and non-number durations are not durations. */
 const cleanDuration = (value: unknown): number | undefined =>

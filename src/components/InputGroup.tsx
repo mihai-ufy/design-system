@@ -3,11 +3,10 @@ import type { JSX } from "@solidjs/web";
 import { Button, type ButtonProps } from "./Button";
 import { callHandler } from "./callHandler";
 import "./InputGroup.css";
+import { cleanClass } from "./sanitize";
 
 /** A known member of `known`, else the first (the default) one: unknown enum props draw no unstyled class. */
 const oneOf = <T extends string>(value: unknown, known: readonly T[]): T => known.includes(value as T) ? (value as T) : known[0];
-/** A non-blank string, else nothing: a blank or non-string `class` draws no class. */
-const cleanClass = (value: unknown): string | undefined => (typeof value === "string" && value.trim() ? value : undefined);
 
 const GroupContext = /* @__PURE__ */ createContext<{ disabled: () => boolean; invalid: () => boolean }>();
 const useGroup = () => useContext(GroupContext);

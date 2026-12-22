@@ -3,6 +3,7 @@ import "./Switch.css";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { onFormReset } from "./formReset";
+import { cleanClass } from "./sanitize";
 
 export interface SwitchProps {
   /** Visible text in a `<label for>` (also the input's aria-labelledby): the accessible name; clicking it toggles the switch. */
@@ -24,10 +25,6 @@ export interface SwitchProps {
   /** Tooltip text for the whole control (the `title` attribute of the root element). A blank title draws no attribute. */
   title?: string;
 }
-
-/** A non-blank string class, or undefined: a non-string class stringified into the class list (`class={123}`). */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 
 /** Content that draws nothing: blank text, an empty array of blank text, or no content at all. */
 function hasContent(children: unknown): boolean {

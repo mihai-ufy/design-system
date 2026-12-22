@@ -6,6 +6,7 @@ import { Button, type ButtonProps } from "../Button";
 import { callHandler } from "../callHandler";
 import { createLastFocus } from "../lastFocus";
 import "./Confirmation.css";
+import { cleanClass } from "../sanitize";
 
 export type ConfirmationState = "approval-requested" | "approved" | "denied";
 
@@ -15,9 +16,6 @@ export interface ConfirmationProps extends JSX.HTMLAttributes<HTMLDivElement> {
 }
 
 const states = ["approval-requested", "approved", "denied"] as const;
-
-/** Only a non-blank string counts as `class`, so `class={123}` draws nothing instead of a `123` class. */
-const cleanClass = (value: unknown): string | undefined => (typeof value === "string" && value.trim() ? value : undefined);
 
 /** The part each state shows (the stylesheet hides the others). */
 const SHOWN: Record<ConfirmationState, string> = {

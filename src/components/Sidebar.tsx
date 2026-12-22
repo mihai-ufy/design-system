@@ -6,6 +6,7 @@ import { panelLeft } from "../icons/glyphs";
 import { callHandler } from "./callHandler";
 import { Separator } from "./Separator";
 import { useControllable } from "./useControllable";
+import { nonBlank as usableText } from "./sanitize";
 
 interface SidebarContextValue {
   open: () => boolean;
@@ -15,9 +16,6 @@ interface SidebarContextValue {
 /** A known member of `list`, or `fallback`: unknown values have no stylesheet rule, so they would draw under a class nothing styles. */
 const oneOf = <T extends readonly string[]>(list: T, value: string | undefined, fallback: T[number]): T[number] =>
   (list as readonly string[]).includes(value ?? "") ? (value as T[number]) : fallback;
-
-/** A non-blank string as given, or undefined: a blank or non-string name reads as the default. */
-const usableText = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
 
 /**
  * A usable link target, or undefined: blank targets and the schemes a URL parser would still run

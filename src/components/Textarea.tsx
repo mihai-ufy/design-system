@@ -4,6 +4,7 @@ import "./Textarea.css";
 import { createEffect, createMemo, createUniqueId, omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
+import { nonBlank as named } from "./sanitize";
 
 interface TextareaBaseProps extends Omit<JSX.TextareaHTMLAttributes<HTMLTextAreaElement>, "value" | "onChange" | "aria-label" | "aria-labelledby"> {
   /** Helper text under the field, linked with aria-describedby; error replaces it. */
@@ -23,10 +24,6 @@ interface TextareaBaseProps extends Omit<JSX.TextareaHTMLAttributes<HTMLTextArea
   /** Called with the new text on every input event, before onInput; not on blur, not when value changes. */
   onChange?: (value: string) => void;
 }
-
-/** A non-blank string, or undefined: a blank or non-string value would draw an empty label, a blank
- *  description, or an unnamed field instead of nothing. As in TextField. */
-const named = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
 
 /** A visible `label` is required unless the textarea is named via `aria-label` or `aria-labelledby`. */
 export type TextareaProps = TextareaBaseProps & (

@@ -7,6 +7,7 @@ import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import { StatusDot } from "../StatusDot";
 import "./Subagent.css";
+import { nonBlank } from "../sanitize";
 
 export type SubagentStatus = "pending" | "running" | "completed" | "error";
 export type SubagentToolStatus = "running" | "completed" | "error";
@@ -62,9 +63,6 @@ const cleanToolStatus = (value: unknown): SubagentToolStatus =>
 
 /** A non-blank string, else the fallback: a blank name would leave the header unnamed. */
 const named = (value: unknown, fallback: string): string => (typeof value === "string" && value.trim() ? value : fallback);
-
-/** A non-blank string, or undefined: a blank class, error or tool name draws nothing. */
-const nonBlank = (value: unknown): string | undefined => (typeof value === "string" && value.trim() ? value : undefined);
 
 /** A finite, non-negative number, or undefined: NaN, Infinity and negative run times are not durations. */
 const cleanDuration = (value: unknown): number | undefined =>

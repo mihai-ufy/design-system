@@ -3,24 +3,7 @@ import "./Snippet.css";
 import { omit, For } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { createCopy } from "./createCopy";
-
-/** A class value with no degenerate entries: a non-blank string, or an array with its non-string/blank entries dropped. A number such as `class={123}` draws no class at all. */
-function cleanClass(value: unknown): string | string[] | undefined {
-  if (typeof value === "string") return value.trim() ? value : undefined;
-  if (Array.isArray(value)) {
-    const cleaned: string[] = [];
-    for (const entry of value) {
-      const c = cleanClass(entry);
-      if (typeof c === "string") cleaned.push(c);
-      else if (c) cleaned.push(...c);
-    }
-    return cleaned.length ? cleaned : undefined;
-  }
-  return undefined;
-}
-/** A non-blank string, trimmed, or undefined: a blank or non-string header label falls back to the next one. */
-const labelOf = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value.trim() : undefined;
+import { cleanClassList as cleanClass, cleanString as labelOf } from "./sanitize";
 
 /**
  * A height the pre can actually take: a finite positive number (px), or a CSS length/percentage/function such as

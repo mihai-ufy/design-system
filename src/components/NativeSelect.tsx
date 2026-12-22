@@ -3,6 +3,7 @@ import { For, Show, omit } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons/Icon";
 import { chevronDown } from "../icons/glyphs";
+import { cleanString as cleanId, nonBlank as named } from "./sanitize";
 
 export interface NativeSelectOption {
   value: string;
@@ -14,11 +15,6 @@ export interface NativeSelectGroup {
   disabled?: boolean;
   options: NativeSelectOption[];
 }
-
-/** A non-blank string, or undefined: a blank or non-string name would leave the select unnamed. As in TextField. */
-const named = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
-/** A non-blank string identifier (id, name, class), trimmed, or undefined: `id="  "`/`class={123}` leak verbatim. */
-const cleanId = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v.trim() : undefined);
 
 export interface NativeSelectProps extends Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, "size" | "multiple"> {
   /** Control height and font size. Default "md"; any other value reads as "md". */

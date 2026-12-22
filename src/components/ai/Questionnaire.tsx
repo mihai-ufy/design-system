@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import { Button } from "../Button";
 import { createLastFocus } from "../lastFocus";
 import "./Questionnaire.css";
+import { cleanClass, cleanString } from "../sanitize";
 
 export interface QuestionnaireChoice { value: string; label: JSX.Element; disabled?: boolean }
 export interface QuestionnaireItem {
@@ -30,14 +31,6 @@ export type QuestionnaireAnswers = Record<string, string | string[]>;
 const isBlank = (value: unknown): boolean =>
   value == null || typeof value === "boolean" || (typeof value === "string" && !value.trim()) ||
   (Array.isArray(value) && value.every(isBlank));
-
-/** A non-blank string, trimmed. Anything else (a number, a blank, `"   "`) draws nothing. */
-const cleanString = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value.trim() : undefined;
-
-/** A non-blank string class, or undefined: a non-string class stringified into the class list (`class={123}` drew a `123` class). */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 
 interface CleanChoice { value: string; label: JSX.Element; disabled?: boolean }
 type CleanItem = Omit<QuestionnaireItem, "required" | "multiple" | "choices" | "input" | "description"> & {

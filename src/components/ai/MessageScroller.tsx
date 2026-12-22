@@ -4,13 +4,10 @@ import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
 import { arrowDown } from "../../icons/glyphs";
 import { callHandler } from "../callHandler";
+import { cleanClass } from "../sanitize";
 
 /** A non-blank string, else the fallback: a blank or non-string name would leave the log or the button unnamed. */
 const named = (v: unknown, fallback: string): string => (typeof v === "string" && v.trim() ? v : fallback);
-
-/** A non-blank string class, or undefined: a blank or non-string class stringified into the class list (`class={123}`). */
-const cleanClass = (value: unknown): string | undefined =>
-  typeof value === "string" && value.trim() ? value : undefined;
 
 export interface MessageScrollerProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /**

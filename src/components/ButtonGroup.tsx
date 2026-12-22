@@ -1,6 +1,7 @@
 import "./ButtonGroup.css";
 import { createContext, omit, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
+import { cleanString as usableName } from "./sanitize";
 
 /** The group's orientation, so a separator with no orientation of its own divides along the group (a vertical
     line in a horizontal group, a horizontal line in a vertical one) instead of always claiming "vertical".
@@ -10,10 +11,6 @@ const ButtonGroupContext = /* @__PURE__ */ createContext<() => "horizontal" | "v
 /** Only "vertical" is vertical: any other value (an unknown string, an empty string, a non-string) reads as the
     default, so no class or `data-orientation` with no stylesheet is ever drawn. */
 const orientationOf = (value: unknown): "horizontal" | "vertical" => (value === "vertical" ? "vertical" : "horizontal");
-
-/** A usable accessible name: a string with non-blank text, trimmed. Anything else (blank, a number, null) reads as none. */
-const usableName = (value: unknown): string | undefined =>
-  (typeof value === "string" && value.trim() ? value.trim() : undefined);
 
 export interface ButtonGroupProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Layout direction. Any other value reads as "horizontal". Default "horizontal". */

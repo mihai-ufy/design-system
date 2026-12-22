@@ -4,6 +4,7 @@ import type { JSX } from "@solidjs/web";
 import "./Collapse.css";
 import { Icon } from "../icons/Icon";
 import { chevronDown } from "../icons/glyphs";
+import { cleanClass } from "./sanitize";
 
 export type CollapseSize = "sm" | "md" | "lg";
 
@@ -59,9 +60,6 @@ function hasContent(children: unknown): boolean {
 }
 
 const sizeOf = (v: unknown): CollapseSize => (v === "sm" || v === "lg" ? v : "md");
-
-/** A non-blank string, else nothing: a blank or non-string `class` draws no class. */
-const cleanClass = (value: unknown): string | undefined => (typeof value === "string" && value.trim() ? value : undefined);
 
 /** Only values that name a usable item, de-duplicated, first occurrence wins. */
 function cleanValues(raw: unknown, known: ReadonlySet<string>): string[] {

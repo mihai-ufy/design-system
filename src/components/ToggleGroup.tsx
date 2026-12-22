@@ -5,6 +5,7 @@ import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { callHandler } from "./callHandler";
 import { focusable, isRtl, rovingKeydown } from "./roving";
+import { nonBlank as named } from "./sanitize";
 
 export interface ToggleGroupItem {
   value: string;
@@ -43,9 +44,6 @@ function hasContent(children: unknown): boolean {
   if (Array.isArray(children)) return children.some(hasContent);
   return true;
 }
-
-/** A non-blank string, or undefined: a whitespace-only name would name nothing. */
-const named = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
 
 /**
  * A set of toggle buttons sharing one selection model. The group is one tab stop (the last focused item, else the

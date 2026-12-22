@@ -7,6 +7,7 @@ import { Badge } from "../Badge";
 import { useControllable } from "../useControllable";
 import { onWidthChange } from "../onWidthChange";
 import "./PromptInput.css";
+import { nonBlank as usableName } from "../sanitize";
 
 export type PromptInputStatus = "ready" | "submitted" | "streaming" | "error";
 
@@ -85,9 +86,6 @@ export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElemen
 }
 
 let uid = 0;
-
-/** A usable name: a string with something in it, as given; anything else (blank, non-string) reads as undefined. */
-const usableName = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
 
 /** A known status; anything else (including a mistyped string) reads as "ready", which has no announcement. */
 const statusOf = (v: unknown): PromptInputStatus => (v === "submitted" || v === "streaming" || v === "error" ? v : "ready");
