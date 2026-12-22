@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { EmptyState } from "../src/components/EmptyState";
 
 describe("EmptyState", () => {
@@ -36,5 +36,23 @@ describe("EmptyState", () => {
     expect(e.classList.contains("x")).toBe(true);
     expect(e.getAttribute("data-a")).toBe("1");
     for (const a of ["title", "description", "icon", "action"]) expect(e.hasAttribute(a)).toBe(false);
+    // Long words break inside the state instead of spilling past a narrow host: the root and every item
+    // give up width first (min-width: 0, max-width: 100%) and break unbreakable words.
+    useStyles("src/components/EmptyState.css");
+    expect(getComputedStyle(e).overflowWrap).toBe("anywhere");
+    expect(getComputedStyle(e).minWidth).toBe("0px");
+    expect(getComputedStyle(e).maxWidth).toBe("100%");
+    expect(getComputedStyle(container.querySelector(".ds-empty-state__title")!).overflowWrap).toBe("anywhere");
+  });
+
+  // A blank string is not content: it draws no empty heading, icon box, description or action row.
+  it.each([
+    ["blank title", { title: "   " }, "h3"],
+    ["blank description", { title: "t", description: "  " }, ".ds-empty-state__desc"],
+    ["blank icon", { title: "t", icon: " " }, ".ds-empty-state__icon"],
+    ["blank action", { title: "t", action: "" }, ".ds-empty-state__action"],
+  ] as const)("%s draws nothing", (_name, props, selector) => {
+    const { container } = mount(() => <EmptyState {...props} />);
+    expect(container.querySelector(selector)).toBeNull();
   });
 });
