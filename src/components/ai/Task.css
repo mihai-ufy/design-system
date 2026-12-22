@@ -1,11 +1,11 @@
 @layer ds {
-.ds-task { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font); overflow: hidden; }
-.ds-task__trigger { display: flex; align-items: center; gap: var(--ds-space-3); width: 100%; padding: var(--ds-space-3) var(--ds-space-4);
+.ds-task { box-sizing: border-box; min-width: 0; max-width: 100%; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-text); font-family: var(--ds-font); overflow: hidden; }
+.ds-task__trigger { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); box-sizing: border-box; width: 100%; padding: var(--ds-space-3) var(--ds-space-4);
   background: none; border: 0; color: inherit; cursor: pointer; font: inherit; font-size: var(--ds-text-md); font-weight: var(--ds-weight-medium); text-align: start; }
 .ds-task__trigger:hover { background: var(--ds-bg-alt); }
 .ds-task__trigger:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: -1px; box-shadow: var(--ds-ring); }
-.ds-task__title { flex: 1; min-width: 0; }
-.ds-task__meta { color: var(--ds-text-secondary); font-size: var(--ds-text-sm); font-weight: var(--ds-weight-regular); }
+.ds-task__title { flex: 1 1 6rem; min-width: 0; overflow-wrap: anywhere; }
+.ds-task__meta { flex: 0 0 auto; min-width: 0; overflow-wrap: anywhere; color: var(--ds-text-secondary); font-size: var(--ds-text-sm); font-weight: var(--ds-weight-regular); }
 .ds-task__chevron { flex: none; color: var(--ds-text-secondary); transition: transform var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-task__trigger[data-expanded] .ds-task__chevron { transform: rotate(180deg); }
 .ds-task__status { display: inline-flex; flex: none; color: var(--ds-text-secondary); }
@@ -16,7 +16,7 @@
 .ds-task__content[data-expanded] { animation: ds-collapse-down var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-task__content[data-closed] { animation: ds-collapse-up var(--ds-duration-base) var(--ds-ease-exit); }
 .ds-task__list { list-style: none; margin: 0; padding: var(--ds-space-1) var(--ds-space-4) var(--ds-space-4); }
-.ds-task__item { position: relative; margin-inline-start: var(--ds-space-2); padding: var(--ds-space-1) 0; padding-inline: var(--ds-space-5) 0;
+.ds-task__item { position: relative; margin-inline-start: var(--ds-space-2); padding: var(--ds-space-1) 0; padding-inline: var(--ds-space-5) 0; overflow-wrap: anywhere;
   border-inline-start: 1px solid var(--ds-border); font-size: var(--ds-text-sm); line-height: var(--ds-leading-relaxed); color: var(--ds-text-secondary); }
 .ds-task__item--running { color: var(--ds-text); }
 /* Steps not reached yet continue the timeline dashed; their text stays at the secondary color, which is readable. */

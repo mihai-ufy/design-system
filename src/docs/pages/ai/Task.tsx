@@ -134,6 +134,34 @@ export default function TaskPage() {
         </Example>
       </Section>
 
+      <Section title="Narrow host" description="The trigger and steps stay inside a 160px host: the title and meta share the room and break long words instead of squeezing the title away.">
+        <Example
+          layout="column"
+          align="stretch"
+          class="tsk__demo"
+          code={`<div style="width: 160px">
+  <Task>
+    <TaskTrigger title="Fix the token refresh bug" status="running" meta="3/5 steps" />
+    <TaskContent>
+      <TaskItem status="done">Searching the codebase for <TaskItemFile>auth/session.ts</TaskItemFile></TaskItem>
+      <TaskItem status="running">Patching refresh logic to rotate tokens</TaskItem>
+      <TaskItem status="pending">Running the test suite</TaskItem>
+    </TaskContent>
+  </Task>
+</div>`}
+        >
+          <div class="tsk__narrow">
+            <Task>
+              <TaskTrigger title="Fix the token refresh bug" status="running" meta="3/5 steps" />
+              <TaskContent>
+                <TaskItem status="done">Searching the codebase for <TaskItemFile>auth/session.ts</TaskItemFile></TaskItem>
+                <TaskItem status="running">Patching refresh logic to rotate tokens</TaskItem>
+                <TaskItem status="pending">Running the test suite</TaskItem>
+              </TaskContent>
+            </Task>
+          </div>
+        </Example>
+      </Section>
       <Section title="Guidelines">
         <DoDont
           do={[
