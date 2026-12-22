@@ -1,4 +1,4 @@
-import { createContext, createEffect, createMemo, createSignal, createUniqueId, omit, Show, untrack, useContext } from "solid-js";
+import { createContext, createEffect, createMemo, createSignal, createUniqueId, omit, onCleanup, Show, untrack, useContext } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { callHandler } from "./callHandler";
 import { useControllable } from "./useControllable";
@@ -164,6 +164,18 @@ interface DisclosureGroupContextValue {
   isOpen: (value: string) => boolean;
   setOpen: (value: string, open: boolean) => void;
   locked: (value: string) => boolean;
+  /** First item to claim a non-blank string value wins; duplicates and blank/non-string values claim nothing. */
+  claim: (value: unknown) => boolean;
+  unclaim: (value: string) => void;
+}
+
+/** Only usable open values: a non-array reads as none, blank/non-string entries drop, duplicates keep their first. */
+function cleanOpenValues(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const v of raw) if (typeof v === "string" && v.trim() && !seen.has(v)) { seen.add(v); out.push(v); }
+  return out;
 }
 
 const DisclosureGroupContext = /* @__PURE__ */ createContext<DisclosureGroupContextValue>();
@@ -184,15 +196,21 @@ export interface DisclosureGroupProps extends Omit<JSX.HTMLAttributes<HTMLDivEle
  */
 export function DisclosureGroup(props: DisclosureGroupProps) {
   const rest = omit(props, "multiple", "collapsible", "value", "defaultValue", "onChange", "onKeyDown", "children");
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? [], (v) => props.onChange?.(v));
+  const [rawValue, setValue] = useControllable(() => props.value, cleanOpenValues(props.defaultValue), (v) => props.onChange?.(v));
+  const value = () => cleanOpenValues(rawValue());
   const canClose = () => props.multiple || props.collapsible !== false;
+  // Values claimed by a mounted item, so a toggle never emits an unknown, blank or duplicate value.
+  const claimed = new Set<string>();
   const ctx: DisclosureGroupContextValue = {
     isOpen: (v) => value().includes(v),
     setOpen: (v, open) => {
-      if (open) setValue(props.multiple ? [...value().filter((x) => x !== v), v] : [v]);
-      else if (canClose()) setValue(value().filter((x) => x !== v));
+      const known = value().filter((x) => claimed.has(x));
+      if (open) setValue(props.multiple ? [...known.filter((x) => x !== v), v] : [v]);
+      else if (canClose()) setValue(known.filter((x) => x !== v));
     },
     locked: (v) => !canClose() && value().includes(v),
+    claim: (v) => { if (typeof v !== "string" || !v.trim() || claimed.has(v)) return false; claimed.add(v); return true; },
+    unclaim: (v) => { claimed.delete(v); },
   };
   let root!: HTMLDivElement;
   const onKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {
@@ -217,6 +235,12 @@ export interface DisclosureGroupItemProps extends Omit<DisclosureProps, "open" |
 export function DisclosureGroupItem(props: DisclosureGroupItemProps) {
   const group = useContext(DisclosureGroupContext);
   if (!group) throw new Error("DisclosureGroupItem must be rendered inside <DisclosureGroup>");
+  // Blank/non-string values and duplicates of an earlier item draw nothing, so a group never opens two
+  // sections for one value (single mode would otherwise close both at once). Claimed once, on first render.
+  let mine = false;
+  if (!group.claim(props.value)) return null;
+  mine = true;
+  onCleanup(() => { if (mine) group.unclaim(props.value); });
   const rest = omit(props, "value");
   const Root = Disclosure as (p: DisclosureProps & GroupedProps) => JSX.Element;
   return (
