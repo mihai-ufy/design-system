@@ -12431,13 +12431,13 @@
           "name": "content",
           "type": "JSX.Element",
           "required": true,
-          "description": "Tooltip content."
+          "description": "Tooltip content. A blank one draws nothing."
         },
         {
           "name": "children",
           "type": "JSX.Element",
           "required": true,
-          "description": "The element that triggers the tooltip (should be focusable)."
+          "description": "The element that triggers the tooltip (should be focusable). A blank one draws nothing."
         },
         {
           "name": "placement",
@@ -12450,29 +12450,32 @@
             "right",
             "start",
             "end"
-          ]
+          ],
+          "description": "Preferred side; flips if there is no room. `start`/`end` follow the text direction. An unknown one reads as `\"top\"`."
         },
         {
           "name": "openDelay",
           "type": "number",
           "required": false,
-          "description": "Delay before opening, in ms."
+          "description": "Delay before opening, in ms. A non-finite value reads as the default, a negative one opens at once."
         },
         {
           "name": "closeDelay",
           "type": "number",
-          "required": false
+          "required": false,
+          "description": "Delay before closing, in ms. A non-finite value reads as the default, a negative one closes at once."
         },
         {
           "name": "inverted",
           "type": "boolean",
           "required": false,
-          "description": "Surface colours (dark on dark, light on light, with a border) instead of the default contrasting fill."
+          "description": "Surface colours (dark on dark, light on light, with a border) instead of the default contrasting fill. Only boolean `true` counts."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Prevents the tooltip from opening. Only boolean `true` counts."
         },
         {
           "name": "toggle",

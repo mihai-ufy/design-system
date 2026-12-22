@@ -1,5 +1,7 @@
 @layer ds {
-.ds-tooltip { z-index: 50; max-width: 260px; overflow-wrap: break-word; padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-md);
+.ds-tooltip-trigger { min-width: 0; max-width: 100%; }
+/* border-box: the declared 260px is the outer width (padding stays inside it, as in ContextCard); capped at the viewport minus its 8px padding each side, so a long bubble never exceeds a narrow screen. */
+.ds-tooltip { z-index: 50; box-sizing: border-box; max-width: min(260px, calc(100vw - 2 * var(--ds-space-2))); overflow-wrap: break-word; padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-md);
   background: var(--ds-text); color: var(--ds-bg); font-size: var(--ds-text-xs); line-height: var(--ds-leading-normal);
   box-shadow: var(--ds-shadow-lg); transform-origin: var(--ds-floating-transform-origin);
   animation: ds-tooltip-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
