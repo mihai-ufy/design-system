@@ -1,10 +1,19 @@
 @layer ds {
-.ds-description { display: flex; flex-direction: column; gap: var(--ds-space-1); font-size: var(--ds-text-sm); }
-.ds-description__title { display: inline-flex; align-items: center; gap: var(--ds-space-1); color: var(--ds-text-muted); font-weight: var(--ds-weight-medium); }
-.ds-description__content { color: var(--ds-text); }
-/* A 24px target (WCAG 2.5.8) around the 16px icon; the negative margins keep the row's height and the icon 6px from the title. */
-.ds-description__hint { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 24px; height: 24px;
-  margin-block: -4px; margin-inline: -2px -4px; padding: 0; border: 0; border-radius: var(--ds-radius-full); background: none; color: inherit; font: inherit; cursor: help; }
+.ds-description { display: flex; flex-direction: column; gap: var(--ds-space-1); font-size: var(--ds-text-sm); box-sizing: border-box; min-width: 0; max-width: 100%; }
+/* A full-width flex row, not inline-flex: in a narrow host the title span gives up width first (min-width: 0,
+   overflow-wrap) and the hint keeps its 24px target. A fit-content row would not: Chrome lays its items out at
+   max-content and lets them overflow the capped box instead of shrinking the span. As in Accordion's trigger. */
+.ds-description__title { display: flex; align-items: center; gap: var(--ds-space-1); width: 100%; max-width: 100%; min-width: 0; color: var(--ds-text-muted); font-weight: var(--ds-weight-medium); }
+.ds-description__title > span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+/* The hint button sits inside Tooltip's wrapper span, which is the actual flex item: pin it, or the row shrinks
+   the wrapper (and the button overflows it) instead of the title. */
+.ds-description__title .ds-tooltip-trigger { flex: 0 0 auto; }
+.ds-description__content { min-width: 0; overflow-wrap: anywhere; color: var(--ds-text); }
+/* A 24px target (WCAG 2.5.8) around the 16px icon; the negative block margins keep the row's height, and the
+   -2px inline-start margin leaves the icon 6px from the title. The inline-end margin stays 0: a negative one pushed
+   the button's box 4px past its host (scrollWidth past clientWidth on every hinted demo). */
+.ds-description__hint { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; box-sizing: border-box; width: 24px; height: 24px;
+  margin-block: -4px; margin-inline-start: -2px; padding: 0; border: 0; border-radius: var(--ds-radius-full); background: none; color: inherit; font: inherit; cursor: help; }
 /* Darker while its hint shows: Tooltip sets aria-describedby on the button then. */
 .ds-description__hint[aria-describedby] { color: var(--ds-text); }
 @media (hover: hover) { .ds-description__hint:hover { color: var(--ds-text); } }

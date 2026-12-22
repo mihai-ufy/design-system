@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import { mount, settle, tap, useStyles } from "./helpers";
 import { Description } from "../src/components/Description";
+import type { JSX } from "@solidjs/web";
 
 const tip = () => document.querySelector('[role="tooltip"]') as HTMLElement | null;
 describe("Description", () => {
@@ -64,5 +65,44 @@ describe("Description", () => {
     expect(tip()).not.toBeNull();
     await user.keyboard(" "); await settle();
     expect(tip()).toBeNull();
+  });
+});
+
+describe("Description degenerate props", () => {
+  // Blank parts draw nothing (as in Collapse/Card): a blank title takes its hint button with it, since the button
+  // is named after the title, and a blank hint would open an empty tooltip.
+  it.each<[string, () => JSX.Element, { title: boolean; hint: boolean; content: boolean }]>([
+    ["blank title draws no title row or hint; content stays", () => <Description title={"   "} hint="Help">x</Description>, { title: false, hint: false, content: true }],
+    ["empty title draws no title row", () => <Description title="">x</Description>, { title: false, hint: false, content: true }],
+    ["null title draws no title row", () => <Description title={null as never}>x</Description>, { title: false, hint: false, content: true }],
+    ["whitespace hint draws no button", () => <Description title="T" hint={"   "}>x</Description>, { title: true, hint: false, content: true }],
+    ["empty hint draws no button", () => <Description title="T" hint="">x</Description>, { title: true, hint: false, content: true }],
+    ["blank children draw no content box", () => <Description title="T">{"   "}</Description>, { title: true, hint: false, content: false }],
+    ["no children draw no content box", () => <Description title="T" />, { title: true, hint: false, content: false }],
+    ["all blank draws only the root", () => <Description title=" " hint=" ">{""}</Description>, { title: false, hint: false, content: false }],
+    ["usable parts all draw", () => <Description title="T" hint="h">x</Description>, { title: true, hint: true, content: true }],
+  ])("%s", (_, ui, want) => {
+    const { container } = mount(ui);
+    expect(!!container.querySelector(".ds-description__title")).toBe(want.title);
+    expect(!!container.querySelector(".ds-description__hint")).toBe(want.hint);
+    expect(!!container.querySelector(".ds-description__content")).toBe(want.content);
+  });
+
+  it("title and content break long words inside a narrow host; the hint keeps its target inside it", () => {
+    useStyles("src/components/Description.css");
+    const { container } = mount(() => <Description title="LongTitle" hint="Help">LongContent</Description>);
+    const root = container.querySelector(".ds-description")!;
+    const row = container.querySelector(".ds-description__title")!;
+    const span = row.querySelector("span")!;
+    const hint = container.querySelector(".ds-description__hint")!;
+    const content = container.querySelector(".ds-description__content")!;
+    // The title row is full width but capped, and the title span shrinks below its longest word; the hint does
+    // not shrink, and no negative inline-end margin pushes its box past the host.
+    expect([getComputedStyle(root).minWidth, getComputedStyle(root).maxWidth]).toEqual(["0px", "100%"]);
+    expect([getComputedStyle(row).display, getComputedStyle(row).maxWidth]).toEqual(["flex", "100%"]);
+    expect([getComputedStyle(span).minWidth, getComputedStyle(span).overflowWrap]).toEqual(["0px", "anywhere"]);
+    expect([getComputedStyle(row.querySelector(".ds-tooltip-trigger")!).flexShrink, getComputedStyle(row.querySelector(".ds-tooltip-trigger")!).flexBasis]).toEqual(["0", "auto"]);
+    expect([getComputedStyle(hint).flexShrink, getComputedStyle(hint).marginRight]).toEqual(["0", "0px"]);
+    expect(getComputedStyle(content).overflowWrap).toBe("anywhere");
   });
 });
