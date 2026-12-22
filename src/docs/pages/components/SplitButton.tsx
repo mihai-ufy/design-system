@@ -13,12 +13,12 @@ const itemsCode = `const items: MenuEntry[] = [
 ];`;
 
 const props: PropRow[] = [
-  ["items", "MenuEntry[]", "-", "Required. Dropdown entries, same shape as Menu items."],
-  ["menuLabel", "string", '"More actions"', "Accessible name of the dropdown toggle, which also names the menu it opens."],
+  ["items", "MenuEntry[]", "-", "Required. Dropdown entries, same shape as Menu items. Non-arrays read as no items; unusable entries drop out."],
+  ["menuLabel", "string", '"More actions"', "Accessible name of the dropdown toggle, which also names the menu it opens. A blank one reads as the default."],
   ["children", "JSX.Element", "-", "Label of the main button."],
-  ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "Button style, shared by both halves."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "Button size, shared by both halves."],
-  ["disabled", "boolean", "false", "Disables the main button and the toggle."],
+  ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "Button style, shared by both halves. Any other value reads as \"primary\"."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Button size, shared by both halves. Any other value reads as \"md\"."],
+  ["disabled", "boolean", "false", "Disables the main button and the toggle together. Only boolean true disables; the toggle also disables itself when no item is selectable."],
   ["loading", "boolean", "false", "Shows a spinner and aria-busy on the main button, which ignores presses."],
   ["prefix", "JSX.Element", "-", "Content before the main button's label."],
   ["fullWidth", "boolean", "false", "Stretches the wrapper to the container; the main button takes what the toggle leaves."],
@@ -73,6 +73,16 @@ export default function SplitButtonPage() {
           <SplitButton size="sm" items={items}>Small</SplitButton>
           <SplitButton size="md" items={items}>Medium</SplitButton>
           <SplitButton size="lg" items={items}>Large</SplitButton>
+        </Example>
+      </Section>
+
+      <Section title="Narrow host" description="In a 160px host the main button gives up width and breaks a long unbreakable label inside; the toggle stays inside the host.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <SplitButton fullWidth items={items}>PublishUnbreakableQuarterlyReport</SplitButton>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <SplitButton fullWidth items={items}>PublishUnbreakableQuarterlyReport</SplitButton>
+          </div>
         </Example>
       </Section>
 
