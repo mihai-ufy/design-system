@@ -17,6 +17,11 @@ describe("Item", () => {
     expect(el(container).getAttribute("data-variant")).toBe("outline");
     const m = mount(() => <Item variant="muted" />);
     expect(el(m.container).classList.contains("ds-item--muted")).toBe(true);
+    // Unknown variant/size have no stylesheet: they read as the defaults.
+    const bogus = mount(() => <Item variant={"danger" as never} size={"xl" as never} />);
+    expect(el(bogus.container).classList.contains("ds-item--default")).toBe(true);
+    expect(el(bogus.container).getAttribute("data-variant")).toBe("default");
+    expect(el(bogus.container).getAttribute("data-size")).toBe("default");
   });
   it("renders a link with href", () => {
     const { container } = mount(() => <Item href="/x" target="_blank">Go</Item>);
@@ -83,10 +88,25 @@ describe("Item parts", () => {
     expect(container.querySelector(".ds-item__separator")!.getAttribute("role")).toBe("none");
   });
   it("media defaults and image variant", () => {
-    const { container } = mount(() => <><ItemMedia /><ItemMedia variant="image" /></>);
+    const { container } = mount(() => <><ItemMedia>i</ItemMedia><ItemMedia variant="image">x</ItemMedia></>);
     const m = container.querySelectorAll(".ds-item__media");
     expect(m[0].classList.contains("ds-item__media--default")).toBe(true);
     expect(m[1].getAttribute("data-variant")).toBe("image");
+    // An unknown media variant has no stylesheet: it reads as "default".
+    const bogus = mount(() => <ItemMedia variant={"hero" as never}>i</ItemMedia>);
+    expect(bogus.container.querySelector(".ds-item__media")!.classList.contains("ds-item__media--default")).toBe(true);
+    expect(bogus.container.querySelector(".ds-item__media")!.getAttribute("data-variant")).toBe("default");
+  });
+  // Blank parts draw only an empty box (a bare icon square, an empty title); they draw nothing.
+  it.each([
+    ["media", <ItemMedia variant="icon">{"   "}</ItemMedia>, ".ds-item__media"],
+    ["content", <ItemContent>{" "}</ItemContent>, ".ds-item__content"],
+    ["title", <ItemTitle>{"  "}</ItemTitle>, ".ds-item__title"],
+    ["description", <ItemDescription></ItemDescription>, ".ds-item__description"],
+    ["actions", <ItemActions> </ItemActions>, ".ds-item__actions"],
+  ] as const)("blank %s draws nothing", (_name, part, sel) => {
+    const { container } = mount(() => part);
+    expect(container.querySelector(sel)).toBeNull();
   });
 });
 
@@ -133,6 +153,24 @@ describe("Item inside ItemGroup", () => {
     const { container, user } = mount(() => <form onSubmit={onSubmit}><Item as="button">Open</Item></form>);
     await user.click(el(container));
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+  // Degenerate props must not leak: unknown as/type read as the defaults, blank or dangerous
+  // hrefs draw no link, and only boolean true disables.
+  it.each([
+    ["unknown as", <Item as={"span" as never}>x</Item>, (c: HTMLElement) => expect(el(c).tagName).toBe("DIV")],
+    ["as=a without href", <Item as={"a" as never}>x</Item>, (c: HTMLElement) => expect(el(c).tagName).toBe("DIV")],
+    ["unknown type", <Item as="button" type={"bogus" as never}>x</Item>, (c: HTMLElement) => expect((el(c) as HTMLButtonElement).type).toBe("button")],
+    ["blank href", <Item href="">x</Item>, (c: HTMLElement) => expect(el(c).tagName).toBe("DIV")],
+    ["whitespace href", <Item href={"   "}>x</Item>, (c: HTMLElement) => expect(el(c).tagName).toBe("DIV")],
+    ["javascript: href", <Item href="javascript:alert(1)">x</Item>, (c: HTMLElement) => expect(el(c).tagName).toBe("DIV")],
+    ["tab-embedded javascript: href", <Item href={"  java\tscript:alert(1)"}>x</Item>, (c: HTMLElement) => expect(el(c).tagName).toBe("DIV")],
+    ["data: href", <Item href="data:text/html,x">x</Item>, (c: HTMLElement) => expect(el(c).tagName).toBe("DIV")],
+    ["padded href", <Item href={" /x "}>x</Item>, (c: HTMLElement) => { expect(el(c).tagName).toBe("A"); expect(el(c).getAttribute("href")).toBe("/x"); }],
+    ["string disabled on button", <Item as="button" disabled={"false" as never}>x</Item>, (c: HTMLElement) => expect((el(c) as HTMLButtonElement).disabled).toBe(false)],
+    ["string disabled on div", <Item disabled={"false" as never}>x</Item>, (c: HTMLElement) => { expect(el(c).hasAttribute("data-disabled")).toBe(false); expect(el(c).getAttribute("aria-disabled")).toBeNull(); }],
+  ] as const)("degenerate %s sanitizes", (_name, node, check) => {
+    const { container } = mount(() => node);
+    check(container);
   });
   it("type is ignored when not rendered as a button", () => {
     const { container } = mount(() => <Item type="submit">x</Item>);
