@@ -51,6 +51,7 @@ export { ShowMore, type ShowMoreProps } from "./components/ShowMore";
 export { Slider, type SliderProps } from "./components/Slider";
 export { Snippet, type SnippetProps } from "./components/Snippet";
 export { SplitButton, type SplitButtonProps } from "./components/SplitButton";
+export { Stepper, type StepperProps, type StepperStep } from "./components/Stepper";
 export { Stack, type StackProps } from "./components/Stack";
 export { StatusDot, type StatusDotProps } from "./components/StatusDot";
 export { Text, type TextProps } from "./components/Text";

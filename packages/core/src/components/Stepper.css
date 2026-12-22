@@ -1,0 +1,32 @@
+@layer ds {
+/* Multi-step progress: marker + label rows joined by connectors. Horizontal items share the
+   width and carry a flex connector; vertical items hang their connector off the row, so it
+   reaches from one marker to the next. */
+.ds-stepper { --ds-stepper-marker: 28px; margin: 0; padding: 0; list-style: none; }
+.ds-stepper--horizontal { display: flex; }
+.ds-stepper--vertical { display: flex; flex-direction: column; }
+.ds-stepper--horizontal .ds-stepper__item { display: flex; align-items: center; gap: var(--ds-space-3); flex: 1 1 0; min-width: 0; }
+.ds-stepper--vertical .ds-stepper__item { position: relative; display: flex; align-items: flex-start; padding-bottom: var(--ds-space-6); }
+.ds-stepper--vertical .ds-stepper__item:last-child { padding-bottom: 0; }
+.ds-stepper--vertical .ds-stepper__item:not(:last-child)::before { content: ""; position: absolute; top: calc(var(--ds-stepper-marker) + var(--ds-space-2));
+  bottom: var(--ds-space-2); inset-inline-start: calc(var(--ds-stepper-marker) / 2 - 1px); width: 2px; background: var(--ds-border); }
+.ds-stepper--vertical .ds-stepper__item--completed:not(:last-child)::before { background: var(--ds-primary); }
+.ds-stepper__step { display: flex; align-items: flex-start; gap: var(--ds-space-3); margin: 0; padding: var(--ds-space-1) 0;
+  border: 0; background: none; font: inherit; color: var(--ds-text); text-align: start; cursor: pointer; }
+.ds-stepper--horizontal .ds-stepper__step { flex: none; }
+.ds-stepper--alternative .ds-stepper__step { flex-direction: column; align-items: center; text-align: center; }
+.ds-stepper__step:disabled { cursor: default; opacity: 0.55; }
+.ds-stepper__step:focus-visible { outline: none; border-radius: var(--ds-radius-sm); box-shadow: 0 0 0 3px var(--ds-primary-soft); }
+.ds-stepper__marker { display: grid; place-items: center; flex: none; width: var(--ds-stepper-marker); height: var(--ds-stepper-marker);
+  border: 2px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-surface);
+  font-size: var(--ds-text-sm); line-height: 1; color: var(--ds-text-muted); }
+.ds-stepper__item--active .ds-stepper__marker { border-color: var(--ds-primary); color: var(--ds-primary); box-shadow: 0 0 0 3px var(--ds-primary-soft); }
+.ds-stepper__item--completed .ds-stepper__marker { border-color: var(--ds-primary); background: var(--ds-primary); color: var(--ds-on-primary); }
+.ds-stepper__text { display: flex; flex-direction: column; gap: var(--ds-space-1); min-width: 0; padding-top: 4px; }
+.ds-stepper--alternative .ds-stepper__text { align-items: center; padding-top: 0; }
+.ds-stepper__label { font-size: var(--ds-text-md); line-height: var(--ds-leading-normal); }
+.ds-stepper__description { font-size: var(--ds-text-sm); line-height: var(--ds-leading-normal); color: var(--ds-text-muted); }
+.ds-stepper__connector { flex: 1 1 0; height: 2px; min-width: var(--ds-space-2); background: var(--ds-border); }
+.ds-stepper__connector--done { background: var(--ds-primary); }
+.ds-stepper__content { padding-top: var(--ds-space-2); padding-inline-start: calc(var(--ds-stepper-marker) + var(--ds-space-3)); }
+}
