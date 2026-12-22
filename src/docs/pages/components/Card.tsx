@@ -6,13 +6,13 @@ import { Button } from "../../../components/Button";
 import "./Card.css";
 
 const props: PropRow[] = [
-  ["title", "string", "-", "Heading at the top, an h3; not set as the title attribute."],
-  ["variant", '"default" | "muted" | "flat"', '"default"', "Background: muted is --ds-bg-alt, flat is transparent. Every variant keeps the border and has no shadow."],
-  ["padding", '"none" | "sm" | "md" | "lg"', '"md"', "Inner padding: 0, 12, 16 or 24px. Use none for edge-to-edge media."],
-  ["interactive", "boolean", "false", "Adds a pointer cursor, a lift on hover and a focus ring while the card or anything in it has focus."],
-  ["footer", "JSX.Element", "-", "Footer under a divider; its children sit in a row, spaced apart."],
-  ["href", "string", "-", "Renders the whole card as a link (<a>) with the interactive styles. An empty href renders a <section> instead."],
-  ["target / rel", "string", "-", "Link attributes, for use with href. target=\"_blank\" gets rel=\"noopener noreferrer\" unless you pass rel."],
+  ["title", "string", "-", "Heading at the top, an h3; not set as the title attribute. A blank title draws no heading."],
+  ["variant", '"default" | "muted" | "flat"', '"default"', "Background: muted is --ds-bg-alt, flat is transparent. Every variant keeps the border and has no shadow. Any other value reads as \"default\"."],
+  ["padding", '"none" | "sm" | "md" | "lg"', '"md"', "Inner padding: 0, 12, 16 or 24px. Use none for edge-to-edge media. Any other value reads as \"md\"."],
+  ["interactive", "boolean", "false", "Adds a pointer cursor, a lift on hover and a focus ring while the card or anything in it has focus. Only boolean true counts."],
+  ["footer", "JSX.Element", "-", "Footer under a divider; its children sit in a row, spaced apart, wrapping in a narrow host. A blank footer draws no divider."],
+  ["href", "string", "-", "Renders the whole card as a link (<a>) with the interactive styles. A blank or dangerous (javascript:, data:, vbscript:) href renders a <section> instead."],
+  ["target / rel", "string", "-", "Link attributes, for use with href. target=\"_blank\" gets rel=\"noopener noreferrer\" unless you pass a non-blank rel."],
   ["children", "JSX.Element", "-", "Card body, between the title and the footer."],
   ["class", "string", "-", "Extra class names."],
   ["...rest", "section or a attributes", "-", "Forwarded to the root: id, tabindex, aria-*, event handlers and so on."],
@@ -88,6 +88,20 @@ export default function CardPage() {
       <Section title="Long words" description="A word that does not fit (a URL in a title or body) breaks inside the card instead of spilling past its border.">
         <Example class="cardp__demo" code={`<Card title="https://example.com/very/long/project-name">Body with a https://example.com/very/long/path word.</Card>`}>
           <Card title="https://example.com/very/long/project-name" footer="https://example.com/very/long/project-name">Body with a https://example.com/very/long/path word.</Card>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A width:100% card stays inside its host (padding and border come out of the width), and the footer wraps instead of spilling.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Card style={{ width: "100%" }} footer={<><span>Updated 2 minutes ago</span><Button size="sm">Redeploy</Button></>}>
+    Production is live and healthy.
+  </Card>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Card style={{ width: "100%" }} footer={<><span>Updated 2 minutes ago</span><Button size="sm">Redeploy</Button></>}>
+              Production is live and healthy.
+            </Card>
+          </div>
         </Example>
       </Section>
 

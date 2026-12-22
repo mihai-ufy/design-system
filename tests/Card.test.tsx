@@ -12,6 +12,16 @@ describe("Card", () => {
     [{ variant: "flat", padding: "none" }, "ds-card ds-card--flat ds-card--pad-none", "rgba(0, 0, 0, 0)", "0px", "auto"],
     [{ variant: "default", padding: "sm", interactive: false }, "ds-card ds-card--default ds-card--pad-sm", "rgb(255, 255, 255)", "12px", "auto"],
     [{ href: "", target: "_blank", rel: "noopener" }, "ds-card ds-card--default ds-card--pad-md", "rgb(255, 255, 255)", "16px", "auto"],
+    // Degenerate inputs read as the defaults: unknown variant/padding have no stylesheet rule, a
+    // truthy-string interactive is not boolean true, blank title/footer draw nothing, and a blank or
+    // dangerous href is a section (the table body asserts no h3, footer, link, href/target/rel).
+    [{ variant: "xl" as never, padding: "xl" as never }, "ds-card ds-card--default ds-card--pad-md", "rgb(255, 255, 255)", "16px", "auto"],
+    [{ variant: "DEFAULT" as never, padding: "SM" as never }, "ds-card ds-card--default ds-card--pad-md", "rgb(255, 255, 255)", "16px", "auto"],
+    [{ interactive: "yes" as never }, "ds-card ds-card--default ds-card--pad-md", "rgb(255, 255, 255)", "16px", "auto"],
+    [{ title: "   ", footer: "   " }, "ds-card ds-card--default ds-card--pad-md", "rgb(255, 255, 255)", "16px", "auto"],
+    [{ href: "   " }, "ds-card ds-card--default ds-card--pad-md", "rgb(255, 255, 255)", "16px", "auto"],
+    [{ href: "javascript:alert(1)" }, "ds-card ds-card--default ds-card--pad-md", "rgb(255, 255, 255)", "16px", "auto"],
+    [{ href: "java\tscript:alert(1)" }, "ds-card ds-card--default ds-card--pad-md", "rgb(255, 255, 255)", "16px", "auto"],
   ] as const)("%o renders a section of class %s: background %s, padding %s, cursor %s, a border and no shadow", (props, className, background, padding, cursor) => {
     useStyles("src/components/Card.css");
     const { container } = mount(() => <Card {...props}>body</Card>);
@@ -37,7 +47,9 @@ describe("Card", () => {
     expect(f.className).toBe("ds-card__footer");
     expect(f.querySelector("button")!.textContent).toBe("Go");
     const fs = getComputedStyle(f);
-    expect([fs.borderTopStyle, fs.display, fs.justifyContent]).toEqual(["solid", "flex", "space-between"]);
+    expect([fs.borderTopStyle, fs.display, fs.justifyContent, fs.flexWrap]).toEqual(["solid", "flex", "space-between", "wrap"]);
+    // border-box keeps a width:100% card inside its host; the footer wraps instead of spilling.
+    expect([getComputedStyle(r).boxSizing, getComputedStyle(r).maxWidth]).toEqual(["border-box", "100%"]);
     expect(r.textContent).toBe("HelloxGo");
     expect(r.hasAttribute("title")).toBe(false);
     expect([...r.attributes].map((a) => a.name)).toEqual(["class"]);
@@ -70,5 +82,14 @@ describe("Card", () => {
     expect(l.className).toBe("ds-card ds-card--muted ds-card--pad-sm ds-card--interactive k");
     const blank = mount(() => <Card href="/x" target="_blank">y</Card>);
     expect(getByRole(blank.container, "link").getAttribute("rel")).toBe("noopener noreferrer");
+    // Padded hrefs trim; a padded _blank still gets the guard; a blank rel never defeats it.
+    expect(getByRole(mount(() => <Card href="  /x  ">y</Card>).container, "link").getAttribute("href")).toBe("/x");
+    const padded = getByRole(mount(() => <Card href="/x" target=" _blank ">y</Card>).container, "link");
+    expect([padded.getAttribute("target"), padded.getAttribute("rel")]).toEqual(["_blank", "noopener noreferrer"]);
+    for (const rel of ["", "   "])
+      expect(getByRole(mount(() => <Card href="/x" target="_blank" rel={rel}>y</Card>).container, "link").getAttribute("rel")).toBe("noopener noreferrer");
+    const noTarget = mount(() => <Card href="/x" target="  ">y</Card>);
+    expect(getByRole(noTarget.container, "link").hasAttribute("target")).toBe(false);
+    expect(getByRole(noTarget.container, "link").hasAttribute("rel")).toBe(false);
   });
 });
