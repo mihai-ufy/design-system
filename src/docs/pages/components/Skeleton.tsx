@@ -4,10 +4,10 @@ import { Skeleton } from "../../../components/Skeleton";
 import "./Skeleton.css";
 
 const props: PropRow[] = [
-  ["shape", '"text" | "rect" | "circle"', '"text"', "text: a line, 1em tall with small block margins; rect: a block with panel corners; circle: round."],
-  ["width", "string | number", "100% (circle: 40)", "CSS width; numbers are px."],
-  ["height", "string | number", "1em (rect: 80; circle: the width)", "CSS height; numbers are px."],
-  ["static", "boolean", "false", "Turns off the shimmer, leaving a flat placeholder."],
+  ["shape", '"text" | "rect" | "circle"', '"text"', "text: a line, 1em tall with small block margins; rect: a block with panel corners; circle: round. Any other value reads as \"text\"."],
+  ["width", "string | number", "100% (circle: 40)", "CSS width; numbers are px. A non-finite or negative number, or a blank or unusable string, reads as the default."],
+  ["height", "string | number", "1em (rect: 80; circle: the width)", "CSS height; numbers are px. A non-finite or negative number, or a blank or unusable string, reads as the default."],
+  ["static", "boolean", "false", "Turns off the shimmer, leaving a flat placeholder. Only a real boolean turns it off."],
   ["class", "string", "-", "Extra class names on the <span>. No other attributes are passed on: wrap it to add an id or data-*."],
 ];
 
@@ -51,6 +51,18 @@ export default function SkeletonPage() {
 <Skeleton static shape="circle" width={32} />`}>
           <Skeleton static width={200} />
           <Skeleton static shape="circle" width={32} />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A fixed width never pushes past its host, and a circle with a percentage width stays round instead of collapsing to 0px tall.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Skeleton width={200} />
+  <Skeleton shape="circle" width="50%" />
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Skeleton width={200} />
+            <Skeleton shape="circle" width="50%" />
+          </div>
         </Example>
       </Section>
 

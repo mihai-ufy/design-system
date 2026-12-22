@@ -9377,28 +9377,28 @@
             "rect",
             "circle"
           ],
-          "description": "\"text\": a line (1em tall, small block margins); \"rect\": a block (80px tall); \"circle\": round (40px). Default \"text\"."
+          "description": "\"text\": a line (1em tall, small block margins); \"rect\": a block (80px tall); \"circle\": round (40px). Default \"text\"; any other value reads as \"text\"."
         },
         {
           "name": "width",
           "type": "string | number",
           "required": false,
           "default": "100%",
-          "description": "CSS width or number (px). Default 100% (circle: 40px)."
+          "description": "CSS width or number (px). Default 100% (circle: 40px). A non-finite or negative number, a blank or unusable string, reads as the default."
         },
         {
           "name": "height",
           "type": "string | number",
           "required": false,
           "default": "1em",
-          "description": "CSS height or number (px). Default 1em (rect: 80px; circle: its width)."
+          "description": "CSS height or number (px). Default 1em (rect: 80px; circle: its width). A non-finite or negative number, a blank or unusable string, reads as the default."
         },
         {
           "name": "static",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Turns off the shimmer, leaving a flat placeholder (as under reduced motion). Default false."
+          "description": "Turns off the shimmer, leaving a flat placeholder (as under reduced motion). Default false; only a real boolean turns it off."
         },
         {
           "name": "class",
