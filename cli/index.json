@@ -249,29 +249,31 @@
           "name": "usedTokens",
           "type": "number",
           "required": true,
-          "description": "Tokens currently in the context window."
+          "description": "Tokens currently in the context window. A non-finite or negative value reads as 0."
         },
         {
           "name": "maxTokens",
           "type": "number",
           "required": true,
-          "description": "Size of the model's context window."
+          "description": "Size of the model's context window. A non-finite or negative value reads as 0, so the percentage reads as 0%."
         },
         {
           "name": "usage",
           "type": "AiContextUsage",
-          "required": false
-        },
-        {
-          "name": "modelId",
-          "type": "string",
-          "required": false
+          "required": false,
+          "description": "Per-category token counts; a row whose value is non-finite or negative draws nothing."
         },
         {
           "name": "pricing",
           "type": "{ input: number; output: number }",
           "required": false,
-          "description": "Cost per million tokens (USD) for input/output; enables a cost row."
+          "description": "Cost per million tokens (USD) for input/output; enables a cost row. A non-finite or negative price draws no cost row."
+        },
+        {
+          "name": "modelId",
+          "type": "string",
+          "required": false,
+          "description": "Model name shown in the footer; a blank one draws nothing."
         },
         {
           "name": "placement",
@@ -320,29 +322,31 @@
           "name": "usedTokens",
           "type": "number",
           "required": true,
-          "description": "Tokens currently in the context window."
+          "description": "Tokens currently in the context window. A non-finite or negative value reads as 0."
         },
         {
           "name": "maxTokens",
           "type": "number",
           "required": true,
-          "description": "Size of the model's context window."
+          "description": "Size of the model's context window. A non-finite or negative value reads as 0, so the percentage reads as 0%."
         },
         {
           "name": "usage",
           "type": "AiContextUsage",
-          "required": false
-        },
-        {
-          "name": "modelId",
-          "type": "string",
-          "required": false
+          "required": false,
+          "description": "Per-category token counts; a row whose value is non-finite or negative draws nothing."
         },
         {
           "name": "pricing",
           "type": "{ input: number; output: number }",
           "required": false,
-          "description": "Cost per million tokens (USD) for input/output; enables a cost row."
+          "description": "Cost per million tokens (USD) for input/output; enables a cost row. A non-finite or negative price draws no cost row."
+        },
+        {
+          "name": "modelId",
+          "type": "string",
+          "required": false,
+          "description": "Model name shown in the footer; a blank one draws nothing."
         },
         {
           "name": "placement",
