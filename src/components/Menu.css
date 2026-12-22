@@ -3,7 +3,8 @@
 .ds-menu {
   /* Capped at the viewport and scrollable, so a menu wider or taller than the window (a phone, a long list)
      stays reachable instead of being cut off; floating.ts shifts it inside, this is the last resort. */
-  box-sizing: border-box; min-width: 200px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overflow-y: auto;
+  /* min-width is capped by the max-width: below 216px the bare 200px would win and end 8px past a 200px viewport. */
+  box-sizing: border-box; min-width: min(200px, calc(100vw - 16px)); max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overflow-y: auto;
   padding: var(--ds-space-1);
   background: var(--ds-material-base); color: var(--ds-text);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-panel); box-shadow: var(--ds-shadow-lg);
