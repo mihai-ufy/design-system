@@ -134,6 +134,21 @@ export default function ModalPage() {
         </Example>
       </Section>
 
+
+      <Section title="Many actions" description="The footer wraps, so long action labels stack inside a small panel instead of crushing each other.">
+        <Example code={`<Modal size="sm" trigger={<Button variant="secondary">Open</Button>} title="Publish changes"
+  actions={<>
+    <Button variant="secondary">Save as a draft for later</Button>
+    <Button>Publish this change now</Button>
+  </>} />`}>
+          <Modal size="sm" trigger={<Button variant="secondary">Many actions</Button>} title="Publish changes"
+            actions={<>
+              <Button variant="secondary">Save as a draft for later</Button>
+              <Button>Publish this change now</Button>
+            </>} />
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Keep modals short, with one primary action and a clear Cancel.", "Label destructive confirmations with the exact action, such as Delete."]}
