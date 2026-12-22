@@ -91,8 +91,8 @@ Each run, following `CONTRIBUTING.md`:
 
 - **Form** (shadcn): React Hook Form binding. No form library exists here; `Field`
   covers labelled-field layout. Revisit only if a form-state library is adopted.
-- **Colour picker / range slider / sonner extras** (shadcn, newer): no need yet;
-  `Slider` is single-thumb. Revisit after the Missing table is cleared.
+- **Range slider** (shadcn): ✅ **Run 18 (this run).** Extended `Slider`, no new component: a `[low, high]` tuple in `value`/`defaultValue` draws two native range inputs stacked on one track (`ds-slider__track`, filled low…high span), each labelled "minimum"/"maximum", with `onChange` getting the new tuple. Thumbs snap/clamp like the single thumb, never cross (equal allowed), inverted pairs read sorted, a malformed tuple reads as the full range, and `showValue` reads "low – high". Single-thumb behaviour and its `onChange` are unchanged apart from the widened tuple type. This was the first deferred bullet whose revisit condition (Missing table cleared) was met.
+- **Colour picker / sonner extras** (shadcn, newer): no need yet. `Slider` now covers the range case above; colour picker and Toast extras stay deferred until asked for.
 - **MUI X (Pro/Premium)**: Data Grid, Date/Time pickers, Tree View, charts — out of
   scope for the core catalog; `DataTable`, `DatePicker` and `TreeView` already cover
   the free-tier equivalents. Do not chase MUI X.
