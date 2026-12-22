@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { Chat, ChatMessage, ChatInput } from "../src/components/ai/Chat";
 
 /** Captures ResizeObserver callbacks so a test can report a size change. Undo with vi.unstubAllGlobals(). */
@@ -177,5 +177,73 @@ describe("ChatInput", () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+});
+
+describe("Chat degenerate props", () => {
+  it("blank, unusable or non-boolean props read as their defaults in Chat, ChatMessage and ChatInput", async () => {
+    stubResizeObserver();
+    const scrollTo = vi.spyOn(Element.prototype, "scrollTo");
+    try {
+      // NaN threshold would never count as "at bottom" (distance <= NaN is false), so Jump would stick;
+      // an unusable height would collapse the viewport to auto. Both read as defaults, and a number height is px.
+      const badMount = mount(() => <Chat label="  " height="abc" threshold={NaN} class={42 as never}>hi</Chat>);
+      const bad = badMount.container;
+      const badLog = bad.querySelector<HTMLElement>("[role=log]")!;
+      const badRoot = bad.querySelector<HTMLElement>(".ds-chat")!;
+      expect(badLog.getAttribute("aria-label")).toBe("Conversation");
+      expect(badRoot.getAttribute("class")).toBe("ds-chat");
+      expect(badRoot.style.getPropertyValue("--ds-chat-height")).toBe("28rem");
+      expect(mount(() => <Chat height="0">hi</Chat>).container.querySelector<HTMLElement>(".ds-chat")!.style.getPropertyValue("--ds-chat-height")).toBe("28rem");
+      expect(mount(() => <Chat height={200 as never}>hi</Chat>).container.querySelector<HTMLElement>(".ds-chat")!.style.getPropertyValue("--ds-chat-height")).toBe("200px");
+      expect(mount(() => <Chat height="calc(100% - 2rem)">hi</Chat>).container.querySelector<HTMLElement>(".ds-chat")!.style.getPropertyValue("--ds-chat-height")).toBe("calc(100% - 2rem)");
+      Object.defineProperty(badLog, "scrollHeight", { configurable: true, get: () => 1000 });
+      Object.defineProperty(badLog, "clientHeight", { configurable: true, get: () => 400 });
+      Object.defineProperty(badLog, "scrollTop", { configurable: true, get: () => 600 });
+      badLog.dispatchEvent(new Event("scroll"));
+      await badMount.settle();
+      expect(bad.querySelector(".ds-chat__jump")).toBeNull();
+
+      const msgs = mount(() => (<>
+        <ChatMessage role={"bot" as never}>hello</ChatMessage>
+        <ChatMessage role="user" name="  ">hello</ChatMessage>
+        <ChatMessage role="assistant" streaming={"yes" as never}>hello</ChatMessage>
+      </>)).container;
+      const arts = [...msgs.querySelectorAll("article")];
+      expect(arts[0].getAttribute("class")).toContain("ds-chat-msg--assistant");
+      expect(arts[0].getAttribute("aria-label")).toBe("Assistant message");
+      expect(arts[1].getAttribute("aria-label")).toBe("You message");
+      expect(arts[2].getAttribute("aria-busy")).toBeNull();
+      expect(arts[2].querySelector(".ds-chat-msg__caret")).toBeNull();
+
+      const { container, user } = mount(() => <ChatInput label=" " placeholder=" " busy={"yes" as never} onSend={"nope" as never} />);
+      const ta = container.querySelector("textarea")!;
+      expect(ta.getAttribute("aria-label")).toBe("Message");
+      expect(ta.placeholder).toBe("Send a message...");
+      expect(container.querySelector("button")!.textContent).toBe("Send");
+      await user.type(ta, "hi{Enter}");
+      expect(ta.value).toBe("hi");
+      const stopOnly = mount(() => <ChatInput busy onSend={() => {}} />).container;
+      await user.click(stopOnly.querySelector("button")!); // no onStop: must not throw
+    } finally {
+      vi.unstubAllGlobals();
+      scrollTo.mockRestore();
+    }
+  });
+
+  it("caps the root at its host and breaks long meta, system notes and the composer instead of spilling", () => {
+    useStyles("src/components/ai/Chat.css");
+    const { container } = mount(() => (
+      <Chat footer={<ChatInput onSend={() => {}} />}>
+        <ChatMessage role="assistant" meta="2026-12-22T06:00:00Z">hi</ChatMessage>
+        <ChatMessage role="system">SystemNotice</ChatMessage>
+      </Chat>
+    ));
+    const root = getComputedStyle(container.querySelector(".ds-chat")!);
+    expect([root.minWidth, root.maxWidth, root.boxSizing]).toEqual(["0px", "100%", "border-box"]);
+    expect(getComputedStyle(container.querySelector(".ds-chat-msg__meta")!).overflowWrap).toBe("anywhere");
+    const system = getComputedStyle(container.querySelector(".ds-chat-msg--system")!);
+    expect([system.overflowWrap, system.maxWidth]).toEqual(["anywhere", "100%"]);
+    expect(getComputedStyle(container.querySelector(".ds-chat-input__field")!).minWidth).toBe("0px");
   });
 });

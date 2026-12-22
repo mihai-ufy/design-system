@@ -34,3 +34,18 @@ const threads = extract((s: State) => [...s.document.querySelectorAll(".ds-chat"
 const settles = (p: () => boolean) => always(eventually(p).within(1, "seconds"));
 export const jump_button_iff_away_from_latest = settles(() => threads.current.every((t) => t.jump === t.away));
 export const chat_input_fits_its_text = settles(() => threads.current.every((t) => t.fits));
+
+const hostFit = extract((s: State) => [...s.document.querySelectorAll(".ds-chat")].map((c) => {
+  const v = c.querySelector(".ds-chat__viewport") as HTMLElement | null;
+  const inside = (el: Element, box: DOMRect) => { const r = el.getBoundingClientRect(); return r.left >= box.left - 1 && r.right <= box.right + 1; };
+  const rows = v ? [...v.querySelectorAll(".ds-chat-msg")].every((m) => inside(m, v.getBoundingClientRect())) : true;
+  const field = c.querySelector(".ds-chat-input__field") as HTMLTextAreaElement | null;
+  return {
+    inWindow: c.getBoundingClientRect().left >= -1 && c.getBoundingClientRect().right <= s.window.innerWidth + 1,
+    rowsInside: rows,
+    fieldShrinks: !field || getComputedStyle(field).minWidth === "0px",
+    metaBreaks: [...c.querySelectorAll(".ds-chat-msg__meta")].every((m) => getComputedStyle(m).overflowWrap === "anywhere"),
+  };
+}));
+/** Holds within a second (smooth scrolling, a resize settling). */
+export const chat_fits_its_host = settles(() => hostFit.current.every((h) => h.inWindow && h.rowsInside && h.fieldShrinks && h.metaBreaks));
