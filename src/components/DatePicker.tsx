@@ -50,7 +50,7 @@ export interface DatePickerProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButto
 
 const pad = (n: number) => String(n).padStart(2, "0");
 /** Local calendar date as `YYYY-MM-DD` (the `<input type="date">` value format); "" for null or undefined. */
-export const toISODate = (d: Date | null | undefined) => (d ? `${String(d.getFullYear()).padStart(4, "0")}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : "");
+export const toISODate = (d: Date | null | undefined) => (d instanceof Date && Number.isFinite(d.getTime()) ? `${String(d.getFullYear()).padStart(4, "0")}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : "");
 /** Parses `YYYY-MM-DD` as a local date; null for empty or malformed input and for days that don't exist (2024-02-30). */
 export const fromISODate = (s: string) => {
   const m = /^(\d{4,})-(\d{2})-(\d{2})$/.exec(s);
@@ -59,6 +59,10 @@ export const fromISODate = (s: string) => {
   d.setFullYear(+m[1]); // years 0-99 would otherwise map to 1900-1999
   return d.getMonth() === +m[2] - 1 ? d : null;
 };
+
+/** A real date: a non-Date or an invalid Date reads as unset, so it shows the placeholder instead of "Invalid Date". */
+const validDate = (d: unknown): d is Date => d instanceof Date && Number.isFinite(d.getTime());
+const dayOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 
 /** True while the primary pointer is coarse (touch). Follows changes, e.g. a tablet docking a trackpad. */
 function useCoarsePointer() {
@@ -77,9 +81,17 @@ const CalendarIcon = () => <Icon name="calendar" fallback={calendarGlyph} size="
 export function DatePicker(props: DatePickerProps) {
   const rest = omit(props, "value", "defaultValue", "onChange", "placeholder", "disabled", "min", "max", "locale", "weekStart", "formatOptions", "clearable", "native", "name", "class", "id", "aria-labelledby");
   const [value, setValue] = useControllable<Date | null>(() => props.value, props.defaultValue ?? null, (d) => props.onChange?.(d));
+  const current = () => (validDate(value()) ? value()! : null);
+  // A max before the min is an empty range that would reject every date; keep min and drop max.
+  const min = () => (validDate(props.min) ? props.min : undefined);
+  const max = () => (validDate(props.max) && (!min() || dayOf(props.max) >= dayOf(min()!)) ? props.max : undefined);
   const popup = createDialog({ open: () => undefined });
   const [panel, setPanel] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
-  const text = () => value() ? value()!.toLocaleDateString(props.locale, props.formatOptions ?? { dateStyle: "long" }) : (props.placeholder ?? "Pick a date");
+  const formatValue = (d: Date) => {
+    try { return d.toLocaleDateString(props.locale, props.formatOptions ?? { dateStyle: "long" }); }
+    catch { try { return d.toLocaleDateString(props.locale, { dateStyle: "long" }); } catch { return d.toLocaleDateString(undefined, { dateStyle: "long" }); } }
+  };
+  const text = () => (current() ? formatValue(current()!) : props.placeholder?.trim() ? props.placeholder : "Pick a date");
   const select = (d: Date) => { setValue(d); popup.setOpen(false); };
   const dir = useOverlayDir();
   createFloating(popup.trigger, panel, () => ({ placement: "bottom-start", gutter: 6, dir: dir() }));
@@ -114,10 +126,10 @@ export function DatePicker(props: DatePickerProps) {
   const onNativeChange = (e: Event) => {
     const input = e.currentTarget as HTMLInputElement;
     const d = fromISODate(input.value);
-    const outOfRange = d && ((props.min && toISODate(d) < toISODate(props.min)) || (props.max && toISODate(d) > toISODate(props.max)));
-    if (!outOfRange && toISODate(d) !== toISODate(value())) setValue(d);
+    const outOfRange = !!d && ((min() && toISODate(d) < toISODate(min())) || (max() && toISODate(d) > toISODate(max())));
+    if (!outOfRange && toISODate(d) !== toISODate(current())) setValue(d);
     // Keep the input in sync when the change is rejected (out of range, or a controlled parent that ignores it).
-    queueMicrotask(() => { if (input.value !== toISODate(value())) input.value = toISODate(value()); });
+    queueMicrotask(() => { if (input.value !== toISODate(current())) input.value = toISODate(current()); });
   };
   const openNativePicker = (e: MouseEvent) => {
     // Desktop browsers only open the picker from the small calendar icon; open it from anywhere on the field.
@@ -147,7 +159,7 @@ export function DatePicker(props: DatePickerProps) {
               aria-labelledby={labelledBy()}
               disabled={props.disabled}
               class="ds-datepicker__trigger"
-              data-placeholder={value() ? undefined : ""}
+              data-placeholder={current() ? undefined : ""}
               {...popup.triggerState()}
             >
               <Face />
@@ -162,7 +174,7 @@ export function DatePicker(props: DatePickerProps) {
                 dir={dir()}
                 onOpenAutoFocus={focusDay}
               >
-                <Calendar value={value()} min={props.min} max={props.max} locale={props.locale} weekStart={props.weekStart} onChange={select} />
+                <Calendar value={current()} min={min()} max={max()} locale={props.locale} weekStart={props.weekStart} onChange={select} />
               </DialogContent>
             </DialogPortal>
           </>
@@ -179,20 +191,20 @@ export function DatePicker(props: DatePickerProps) {
             aria-labelledby={props["aria-labelledby"]}
             name={props.name}
             class="ds-datepicker__native"
-            value={toISODate(value())}
-            min={toISODate(props.min) || undefined}
-            max={toISODate(props.max) || undefined}
+            value={toISODate(current())}
+            min={toISODate(min()) || undefined}
+            max={toISODate(max()) || undefined}
             disabled={props.disabled}
             onChange={onNativeChange}
             onClick={openNativePicker}
           />
-          <span class="ds-datepicker__face" aria-hidden="true" data-placeholder={value() ? undefined : ""}><Face /></span>
+          <span class="ds-datepicker__face" aria-hidden="true" data-placeholder={current() ? undefined : ""}><Face /></span>
         </span>
       </Show>
       <Show when={props.name && !isNative()}>
-        <input type="hidden" name={props.name} value={toISODate(value())} />
+        <input type="hidden" name={props.name} value={toISODate(current())} />
       </Show>
-      <Show when={props.clearable && value() && !props.disabled}>
+      <Show when={props.clearable && current() && !props.disabled}>
         <button type="button" class="ds-datepicker__clear" aria-label="Clear date" onClick={clear}><Icon name="x" fallback={x} size="xs" /></button>
       </Show>
     </span>

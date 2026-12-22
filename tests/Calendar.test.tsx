@@ -153,6 +153,21 @@ describe("Calendar", () => {
     await key(user, container, "{End}", settle);
     expect(container.querySelector("[role=gridcell][tabindex='0']")!.textContent).toBe("16");
   });
+  it.each([
+    // PageUp/PageDown keep the day within the target month instead of rolling into the next one (Jan 31 -> Feb 29, not Mar 2).
+    { start: new Date(2024, 0, 31), press: "{PageDown}", day: "29", title: "February 2024" },
+    { start: new Date(2024, 2, 31), press: "{PageUp}", day: "29", title: "February 2024" },
+    { start: new Date(2023, 0, 31), press: "{PageDown}", day: "28", title: "February 2023" },
+    // Shift changes the year, on the same day (APG), not the month.
+    { start: new Date(2024, 0, 31), press: "{Shift>}{PageDown}{/Shift}", day: "31", title: "January 2025" },
+    { start: new Date(2024, 0, 31), press: "{Shift>}{PageUp}{/Shift}", day: "31", title: "January 2023" },
+  ])("month-end %s %s keeps the day in the target month", async ({ start, press, day, title: expected }) => {
+    const { container, user, settle } = mount(() => <Calendar defaultValue={start} locale="en-US" />);
+    await key(user, container, press, settle);
+    expect(container.querySelector("[role=gridcell][tabindex='0']")!.textContent).toBe(day);
+    expect(title(container)).toBe(expected);
+  });
+
   it("ignores unrelated keys", async () => {
     const { container, user, settle } = mount(() => <Calendar defaultValue={jun} locale="en-US" />);
     await key(user, container, "a", settle);
@@ -225,5 +240,25 @@ describe("Calendar", () => {
     await user.click(cell(container, 30, true)); await settle();
     expect(title(container)).toBe("May 2024");
     expect(document.activeElement!.getAttribute("aria-label")).toBe("Thursday, May 30, 2024");
+  });
+
+  it("degenerate props sanitize: bad weekStart/locale/value read as Sunday-first, the runtime locale and today; a max before min is dropped", () => {
+    const badWeek = mount(() => <Calendar defaultValue={jun} locale="not-a-locale!!" weekStart={2 as 0 | 1} />);
+    const heads = Array.from(badWeek.container.querySelectorAll("[role=columnheader]"));
+    expect(heads.map((h) => h.getAttribute("aria-label"))).toEqual(["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]);
+    expect(title(badWeek.container)).toBe("June 2024");
+    expect(Array.from(badWeek.container.querySelectorAll("[role=gridcell]"))[0].getAttribute("aria-label")).toContain("May 26, 2024");
+
+    const today = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    const badValue = mount(() => <Calendar defaultValue={new Date(Number.NaN)} locale="en-US" />);
+    expect(title(badValue.container)).toBe(today);
+    expect((badValue.container.querySelector("[role=gridcell][tabindex='0']") as HTMLButtonElement).disabled).toBe(false);
+
+    // min wins over an earlier max: June 15 is enabled, June 9 is before min.
+    const inverted = mount(() => <Calendar defaultValue={jun} locale="en-US" min={new Date(2024, 5, 10)} max={new Date(2024, 5, 5)} />);
+    expect(cell(inverted.container, 9).disabled).toBe(true);
+    expect(cell(inverted.container, 15).disabled).toBe(false);
+    const invalid = mount(() => <Calendar defaultValue={jun} locale="en-US" min={new Date(Number.NaN)} max={new Date(Number.NaN)} />);
+    expect(cell(invalid.container, 9).disabled).toBe(false);
   });
 });
