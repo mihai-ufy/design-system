@@ -7221,16 +7221,19 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "required": false,
+          "default": "\"md\"",
           "values": [
             "sm",
             "md",
             "lg"
-          ]
+          ],
+          "description": "Control height and font size. Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "invalid",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Danger border and `aria-invalid`. Only boolean `true` counts."
         },
         {
           "name": "options",
