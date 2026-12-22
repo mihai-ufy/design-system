@@ -9,8 +9,17 @@ export interface MultiSelectProps extends Omit<ComboboxBaseProps, "selected" | "
   onChange?: (value: string[]) => void;
 }
 
-/** Duplicates would render doubled chips and one remove would clear them all: keep first occurrence only. */
-const unique = (vs: string[]) => [...new Set(vs)];
+/**
+ * Usable values only: a non-array reads as no selection (a bare string must not split into one-letter values),
+ * entries that are not non-empty strings drop out, and duplicates keep their first occurrence (doubled chips
+ * would draw twice and one remove would clear them all).
+ */
+const cleanValues = (raw: unknown): string[] => {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>(), out: string[] = [];
+  for (const v of raw) if (typeof v === "string" && v && !seen.has(v)) { seen.add(v); out.push(v); }
+  return out;
+};
 
 /** Searchable multi select: chosen options appear as removable chips; Backspace removes the last one. */
 export function MultiSelect(props: MultiSelectProps) {
@@ -19,9 +28,9 @@ export function MultiSelect(props: MultiSelectProps) {
     <ComboboxBase
       {...props}
       multiple
-      selected={unique(value())}
-      onSelect={(v) => { const cur = unique(value()); setValue(cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]); }}
-      onRemoveLast={() => { const cur = unique(value()); if (cur.length) setValue(cur.slice(0, -1)); }}
+      selected={cleanValues(value())}
+      onSelect={(v) => { const cur = cleanValues(value()); setValue(cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]); }}
+      onRemoveLast={() => { const cur = cleanValues(value()); if (cur.length) setValue(cur.slice(0, -1)); }}
     />
   );
 }

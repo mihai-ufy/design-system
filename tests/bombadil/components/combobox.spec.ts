@@ -20,4 +20,11 @@ export const activedescendant_resolves = always(() => boxes.current.every((b) =>
 export const inputs_labelled = always(() => boxes.current.every((b) => b.labelled));
 
 const active = extract((s: State) => [...s.document.querySelectorAll(".ds-combobox__option[data-active]")].map((e) => e.getAttribute("aria-disabled")));
+const listRects = extract((s: State) => [...s.document.querySelectorAll("[role=listbox]")].map((e) => {
+  const r = e.getBoundingClientRect();
+  return { bottom: r.bottom, vh: s.window.innerHeight };
+}));
+/** Near the viewport bottom the list opens above the control, so its bottom is never cut off by the edge. */
+export const listbox_inside_viewport = always(() => listRects.current.every((r) => r.bottom <= r.vh + 1));
+
 export const active_option_never_disabled = always(() => active.current.every((d) => d !== "true"));
