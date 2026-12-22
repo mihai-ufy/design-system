@@ -124,3 +124,4 @@ export { Fab, type FabProps, type FabVariant, type FabColor, type FabSize } from
 export { Timeline, TimelineItem, TimelineSeparator, TimelineDot, TimelineConnector, TimelineContent, TimelineOppositeContent, type TimelineProps, type TimelineItemProps, type TimelineSeparatorProps, type TimelineDotProps, type TimelineConnectorProps, type TimelineContentProps, type TimelineOppositeContentProps, type TimelinePosition, type TimelineSize, type TimelineDotVariant, type TimelineDotColor } from "./components/Timeline";
 export { Toolbar, type ToolbarProps, type ToolbarVariant } from "./components/Toolbar";
 export { FormGroup, type FormGroupProps } from "./components/FormGroup";
+export { NumberField, type NumberFieldProps } from "./components/NumberField";

@@ -1,0 +1,33 @@
+@layer ds {
+/* NumberField: a TextField-shaped control with a two-row stepper on the right. The control keeps the
+   TextField border, radius and focus ring; the stepper buttons split the control height, so the control
+   is at least 48px tall — two 24px rows — whatever size the font takes. */
+.ds-numberfield { box-sizing: border-box; min-width: 0; max-width: 100%; }
+.ds-numberfield .ds-field__label, .ds-numberfield .ds-field__hint, .ds-numberfield .ds-field__error { min-width: 0; overflow-wrap: anywhere; }
+.ds-numberfield__control { display: flex; align-items: stretch; gap: var(--ds-space-2); background: var(--ds-surface); color: var(--ds-text);
+  border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); box-sizing: border-box; min-width: 0; max-width: 100%;
+  min-height: max(var(--ds-control-height-md), 48px); padding-block: 0; padding-inline-start: 14px;
+  font-size: max(var(--ds-text-input), var(--ds-text-control-min));
+  transition: border-color var(--ds-duration-fast), box-shadow var(--ds-duration-fast); }
+.ds-numberfield__control:hover:not(.ds-numberfield__control--disabled) { border-color: var(--ds-neutral); }
+.ds-numberfield__control:focus-within { border-color: var(--ds-primary); box-shadow: var(--ds-ring); }
+.ds-numberfield__control--invalid, .ds-numberfield__control--invalid:hover { border-color: var(--ds-danger); }
+.ds-numberfield__control--disabled { opacity: .5; cursor: not-allowed; background: var(--ds-bg); }
+.ds-numberfield__input { flex: 1; align-self: stretch; min-width: 0; min-height: 0; border: 0; background: transparent; outline: none;
+  padding: 0; border-radius: 0; font: inherit; color: inherit; text-align: right; }
+.ds-numberfield__input::placeholder { color: var(--ds-neutral); }
+.ds-numberfield__input:disabled { cursor: not-allowed; }
+.ds-numberfield__affix { display: inline-flex; align-items: center; color: var(--ds-neutral); white-space: nowrap; flex: 0 1 auto; min-width: 0; overflow: hidden; }
+.ds-numberfield__stepper { display: flex; flex-direction: column; flex: 0 0 auto; margin-inline-end: -1px; border-inline-start: 1px solid var(--ds-border); }
+.ds-numberfield__step { display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-height: 24px; padding: 0 var(--ds-space-1);
+  border: 0; background: transparent; color: var(--ds-text-secondary); cursor: pointer; font: inherit; }
+.ds-numberfield__step:first-child { border-bottom: 1px solid var(--ds-border); border-start-end-radius: var(--ds-radius-md); }
+.ds-numberfield__step:last-child { border-end-end-radius: var(--ds-radius-md); }
+.ds-numberfield__step:hover:not(:disabled) { color: var(--ds-primary); background: var(--ds-bg-alt); }
+.ds-numberfield__step:focus-visible { outline: none; box-shadow: var(--ds-ring); }
+.ds-numberfield__step:disabled { opacity: .4; cursor: not-allowed; }
+.ds-numberfield--sm .ds-numberfield__control .ds-numberfield__input { font-size: max(var(--ds-text-sm), var(--ds-text-control-min)); }
+.ds-numberfield--sm .ds-numberfield__control { padding-inline-start: var(--ds-space-2); }
+.ds-numberfield--lg .ds-numberfield__control .ds-numberfield__input { font-size: max(var(--ds-text-md), var(--ds-text-control-min)); }
+.ds-numberfield--lg .ds-numberfield__control { padding-inline-start: var(--ds-space-4); }
+}
