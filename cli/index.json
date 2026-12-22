@@ -6627,29 +6627,31 @@
             "user",
             "assistant"
           ],
-          "description": "Who authored the turn; user messages align right in a filled bubble."
+          "description": "Who authored the turn; user messages align right in a filled bubble. An unknown value reads as \"assistant\"."
         },
         {
           "name": "name",
           "type": "string",
           "required": false,
-          "description": "Display name, used for the avatar and accessible label."
+          "description": "Display name, used for the avatar and accessible label. A blank one reads as \"You\" or \"Assistant\"."
         },
         {
           "name": "avatar",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "Avatar image URL. A blank one reads as no image (initials only)."
         },
         {
           "name": "showAvatar",
           "type": "boolean",
           "required": false,
-          "description": "Show an avatar beside the message."
+          "description": "Show an avatar beside the message. Only boolean `true` counts."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "required": false
+          "required": false,
+          "description": "Message content. Blank content draws nothing."
         },
         {
           "name": "class",
@@ -6691,7 +6693,7 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": "Accessible name and tooltip text."
+          "description": "Accessible name and tooltip text. A blank one draws nothing."
         },
         {
           "name": "children",
@@ -6707,12 +6709,14 @@
         {
           "name": "pressed",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Only boolean `true` counts as pressed."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Only boolean `true` disables."
         }
       ],
       "tokens": [
@@ -6779,18 +6783,20 @@
           "name": "count",
           "type": "number",
           "required": true,
-          "description": "Number of alternative responses."
+          "description": "Number of alternative responses; hidden when fewer than 2. A non-finite or fractional value reads as a whole count."
         },
         {
           "name": "index",
           "type": "number",
           "required": false,
-          "description": "Controlled index (0-based)."
+          "description": "Controlled index (0-based), clamped to the drawn versions."
         },
         {
           "name": "defaultIndex",
           "type": "number",
-          "required": false
+          "required": false,
+          "default": "0",
+          "description": "Initial version when uncontrolled (0-based), clamped to the drawn versions. Default 0."
         },
         {
           "name": "onIndexChange",
