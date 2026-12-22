@@ -23,3 +23,10 @@ export const toolbars_labelled = always(() => act.current.toolbars.every(Boolean
 export const action_buttons_named = always(() => act.current.btns.every(Boolean));
 export const messages_labelled = always(() => act.current.arts.every(Boolean));
 export const pressed_state_is_boolean = always(() => act.current.pressed.every(Boolean));
+// Blank parts draw nothing on the page: every bubble has text, every avatar a name, every toolbar a button.
+const parts = extract((s: State) => ({
+  contents: [...s.document.querySelectorAll(".ds-msg__content")].map((c) => (c.textContent ?? "").trim().length > 0),
+  avatars: [...s.document.querySelectorAll(".ds-msg .ds-avatar")].map((a) => !!a.getAttribute("aria-label")?.trim()),
+  toolbars: [...s.document.querySelectorAll(".ds-msg__actions")].map((t) => t.querySelector("button") !== null),
+}));
+export const no_blank_parts = always(() => parts.current.contents.every(Boolean) && parts.current.avatars.every(Boolean) && parts.current.toolbars.every(Boolean));
