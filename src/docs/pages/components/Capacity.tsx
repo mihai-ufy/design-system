@@ -3,10 +3,10 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Capacity } from "../../../components/Capacity";
 
 const props: PropRow[] = [
-  ["value", "number", "required", "Used amount, clamped to 0…max; NaN reads as 0 and infinities clamp to the ends."],
+  ["value", "number", "required", "Used amount, clamped to 0…max; NaN or a non-number reads as 0 and infinities clamp to the ends."],
   ["max", "number", "100", "Total capacity; a non-finite or non-positive value falls back to 100."],
-  ["segments", "number", "10", "Number of segments; value / max of them are filled, rounded to the nearest. A non-finite value below 1 falls back to 10, fractional values round down."],
-  ["label", "string", '"Capacity"', "Accessible name; an aria-label attribute can't override it."],
+  ["segments", "number", "10", "Number of segments; value / max of them are filled, rounded to the nearest. A non-finite value below 1 falls back to 10, fractional values round down, and more than 100 reads as 100."],
+  ["label", "string", '"Capacity"', "Accessible name; an aria-label attribute can't override it. A blank or non-string name reads as \"Capacity\"."],
   ["class", "string", "-", "Extra class names on the root."],
   ["...rest", "div attributes", "-", "id, style, data-* and so on go to the root; role is always meter and children are ignored."],
 ];
