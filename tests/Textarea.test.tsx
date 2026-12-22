@@ -68,15 +68,33 @@ describe("Textarea", () => {
       { label: "Bio", hint: "h", error: "Bad", id: "u", resize: "both", autoResize: true, defaultValue: "d", "aria-describedby": "t", "aria-invalid": "false" }, "Bio",
       {
         attrs: ["aria-describedby", "aria-invalid", "class", "id", "rows", "style"], class: "ds-input ds-textarea__input ds-textarea__input--none", resize: "none",
-        id: "u", describedby: ["u-desc", "ds-field__error", "Bad"], invalid: "true", footer: true, value: "d", height: "120px",
+        id: "u", describedby: ["u-desc", "ds-field__error", "Bad"], invalid: "true", footer: true, value: "d", height: "100px",
       },
-      { value: "dz", height: "200px" },
+      { value: "dz", height: "180px" },
     ],
     [
       { label: "Bio", maxLength: 10, defaultValue: "abc", resize: "vertical" }, "Bio",
       { attrs: ["class", "id", "maxlength", "rows"], footer: true, counter: "3/10", value: "abc" },
       { value: "abcz", counter: "4/10" },
     ],
+    [{ label: "Bio", rows: 2.7 }, "Bio", { rows: 2 }, { value: "z" }],
+    [{ label: "Bio", rows: Infinity }, "Bio", {}, { value: "z" }],
+    [{ label: "Bio", rows: -3 }, "Bio", {}, { value: "z" }],
+    [{ label: "Bio", maxLength: -1 }, "Bio", {}, { value: "z" }],
+    [{ label: "Bio", maxLength: NaN }, "Bio", {}, { value: "z" }],
+    [{ label: "Bio", maxLength: Infinity }, "Bio", {}, { value: "z" }],
+    [
+      { label: "Bio", maxLength: 10.5, defaultValue: "abc" }, "Bio",
+      { attrs: ["class", "id", "maxlength", "rows"], footer: true, counter: "3/10", value: "abc" },
+      { value: "abcz", counter: "4/10" },
+    ],
+    [
+      { label: "Bio", maxLength: 0 }, "Bio",
+      { attrs: ["class", "id", "maxlength", "rows"], footer: true, counter: "0/0" },
+      { value: "", counter: "0/0" },
+    ],
+    [{ label: "Bio", resize: "horizontal" as never }, "Bio", {}, { value: "z" }],
+    [{ label: "Bio", resize: "" as never }, "Bio", {}, { value: "z" }],
     [
       { label: "Bio", disabled: true, required: true, "aria-describedby": "t" }, "Bio",
       { attrs: ["class", "disabled", "id", "required", "rows"] },
@@ -87,6 +105,7 @@ describe("Textarea", () => {
     const sh = vi.spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get").mockReturnValue(120);
     onTestFinished(() => sh.mockRestore());
     const { container, user } = mount(() => <><h2 id="t">Release notes</h2><Textarea {...props} /></>);
+    await settle();
     expect(getByRole(container, "textbox", { name })).toBe(ta(container));
     expect(look(container)).toEqual({ ...base, ...expected });
     sh.mockReturnValue(200);
@@ -122,5 +141,18 @@ describe("Textarea", () => {
     await user.type(ta(container), "!"); await settle();
     expect(fn.mock.calls).toEqual([["three!"]]);
     expect([ta(container).value, counter.textContent]).toEqual(["three!", "6/10"]);
+  });
+
+  it("autoResize fits initial text and refits when a controlled value changes from outside", async () => {
+    useStyles("src/components/input-base.css", "src/components/Textarea.css");
+    const sh = vi.spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get").mockReturnValue(139);
+    onTestFinished(() => sh.mockRestore());
+    const [v, setV] = createSignal("line one\nline two\nline three\nline four\nline five");
+    const { container } = mount(() => <Textarea label="x" autoResize value={v()} onChange={setV} />);
+    await settle();
+    expect(ta(container).style.height).toBe("119px"); // 139 less the 20px of vertical padding
+    sh.mockReturnValue(200);
+    setV("a longer value set from outside"); await settle();
+    expect(ta(container).style.height).toBe("180px");
   });
 });

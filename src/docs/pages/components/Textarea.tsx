@@ -11,11 +11,11 @@ const props: PropRow[] = [
   ["error", "string", "-", "Error message; marks the field invalid and replaces the hint."],
   ["value", "string", "-", "Text (controlled)."],
   ["defaultValue", "string", '""', "Initial text when uncontrolled."],
-  ["resize", '"none" | "vertical" | "both"', '"vertical"', "User resize handle; ignored with autoResize."],
-  ["autoResize", "boolean", "false", "Fits the height to the text as the user types instead of scrolling; turns the resize handle off."],
-  ["maxLength", "number", "-", "Native limit plus a live length/maxLength counter."],
+  ["resize", '"none" | "vertical" | "both"', '"vertical"', "User resize handle; ignored with autoResize. An unknown value reads as \"vertical\"."],
+  ["autoResize", "boolean", "false", "Fits the height to the text as it changes, including an initial or externally set value, instead of scrolling; turns the resize handle off."],
+  ["maxLength", "number", "-", "Native limit plus a live length/maxLength counter. Fractions round down; a negative, non-finite or non-numeric value sets no limit, and 0 still shows its counter."],
   ["onChange", "(value: string) => void", "-", "Called on every edit with the new text, before onInput; not on blur."],
-  ["rows", "number", "3", "Initial height in lines. The field is never shorter than three lines (min-height 4.5em), so fewer rows change nothing."],
+  ["rows", "number", "3", "Initial height in lines. Fractions round down; below 1 or non-finite falls back to 3."],
   ["id", "string", "generated", "Id of the textarea; the label points at it and the hint or error gets id-desc."],
   ["class", "string", "-", "Extra class names on the wrapper div, not the textarea."],
   ["...rest", "textarea attributes", "-", "Forwarded to the textarea: placeholder, disabled, name, onInput and so on. aria-invalid and aria-describedby come from error and hint; your own are dropped."],
@@ -43,6 +43,20 @@ export default function TextareaPage() {
 <Textarea label="Notes" autoResize placeholder="Grows as you type" />`}>
           <Textarea label="Bio" maxLength={120} hint="Keep it short." />
           <Textarea label="Notes" autoResize placeholder="Grows as you type" />
+        </Example>
+      </Section>
+
+      <Section title="In a narrow host" description={<>The footer keeps its shape at 200px: a lone hint stays at the start, a long word breaks instead of pushing past the host, and the counter stays at the end.</>}>
+        <Example class="tap__demo" align="stretch" code={`<div style="width: min(100%, 200px)">
+  <Textarea label="Hint only" hint="Hint" />
+  <Textarea label="Long hint" hint="Supercalifragilisticexpialidociousunbreakableword" />
+  <Textarea label="Counter" maxLength={10} hint="Keep it short." />
+</div>`}>
+          <div style="width: min(100%, 200px); display: flex; flex-direction: column; gap: var(--ds-space-4)">
+            <Textarea label="Hint only" hint="Hint" />
+            <Textarea label="Long hint" hint="Supercalifragilisticexpialidociousunbreakableword" />
+            <Textarea label="Counter" maxLength={10} hint="Keep it short." />
+          </div>
         </Example>
       </Section>
 
