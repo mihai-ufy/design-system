@@ -2,6 +2,7 @@ import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Phone } from "../../../components/Phone";
 import { Skeleton } from "../../../components/Skeleton";
+import { Text } from "../../../components/Text";
 import "./Phone.css";
 
 const Row = () => (
@@ -12,7 +13,7 @@ const Row = () => (
 );
 
 const props: PropRow[] = [
-  ["width", "number", "240", "Frame width in px; the height follows a 9:19 ratio, and the frame shrinks to fit a narrower container."],
+  ["width", "number", "240", "Frame width in px; the height follows a 9:19 ratio, and the frame shrinks to fit a narrower container. A non-finite or non-positive value reads as 240; below 120 clamps up to 120 and above 480 clamps down to 480."],
   ["children", "JSX.Element", "-", "Content of the screen, which scrolls when it is taller than the frame."],
   ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the root <div>, and an object style is merged with the width."],
 ];
@@ -48,6 +49,20 @@ export default function PhonePage() {
       <Section title="Width" description={<>Set <code>width</code> in px; the height follows a 9:19 ratio.</>}>
         <Example code={`<Phone width={180}>Smaller</Phone>`}>
           <Phone width={180}>Smaller</Phone>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A 240px frame in a 160px host shrinks to the host instead of pushing past it, and a long unbreakable word breaks inside the screen instead of scrolling it sideways.">
+        <Example code={`<div style={{ width: "160px" }}>
+  <Phone>
+    <Text>supercalifragilisticexpialidocioussupercalifragilisticexpialidocious</Text>
+  </Phone>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Phone>
+              <Text>supercalifragilisticexpialidocioussupercalifragilisticexpialidocious</Text>
+            </Phone>
+          </div>
         </Example>
       </Section>
 
