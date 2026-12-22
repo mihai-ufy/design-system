@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { Questionnaire, type QuestionnaireItem } from "../src/components/ai/Questionnaire";
 
 const items: QuestionnaireItem[] = [
@@ -215,5 +215,94 @@ describe("Questionnaire locking and actions", () => {
     expect(onSubmit).toHaveBeenLastCalledWith({ dir: "Because" });
     expect(container.querySelector("form")!.getAttribute("aria-busy")).toBe("true");
     expect(document.activeElement).toBe(btn(container, "Submit"));
+  });
+});
+
+describe("Questionnaire degenerate props", () => {
+  // Degenerate items fold into one table: each row must render (never throw) and keep only the usable parts.
+  it.each([
+    { name: "items undefined", items: undefined, legend: null, radios: 0, checkboxes: 0, skip: false, input: false, firstValue: null },
+    { name: "items null", items: null, legend: null, radios: 0, checkboxes: 0, skip: false, input: false, firstValue: null },
+    { name: "items is a string (walked by character before)", items: "ab", legend: null, radios: 0, checkboxes: 0, skip: false, input: false, firstValue: null },
+    { name: "items is a number", items: 42, legend: null, radios: 0, checkboxes: 0, skip: false, input: false, firstValue: null },
+    { name: "a null entry", items: [null], legend: null, radios: 0, checkboxes: 0, skip: false, input: false, firstValue: null },
+    { name: "an entry without a name", items: [{ prompt: "Q?", choices: [{ value: "a", label: "A" }] }], legend: null, radios: 0, checkboxes: 0, skip: false, input: false, firstValue: null },
+    { name: "a blank prompt", items: [{ name: "a", prompt: "  ", choices: [{ value: "a", label: "A" }] }], legend: null, radios: 0, checkboxes: 0, skip: false, input: false, firstValue: null },
+    { name: "choices is a string (drew empty radios before)", items: [{ name: "a", prompt: "Q?", choices: "ab" }], legend: "Q?", radios: 0, checkboxes: 0, skip: true, input: false, firstValue: null },
+    { name: "bad and duplicate choices keep only the first usable one", items: [{ name: "a", prompt: "Q?", choices: [{ value: 123, label: "" }, { value: "a", label: "A" }, { value: "a", label: "Dup" }, null] }], legend: "Q?", radios: 1, checkboxes: 0, skip: true, input: false, firstValue: "a" },
+    { name: "a padded choice value is trimmed", items: [{ name: "a", prompt: "Q?", choices: [{ value: "  a  ", label: "A" }] }], legend: "Q?", radios: 1, checkboxes: 0, skip: true, input: false, firstValue: "a" },
+    { name: "required is a string, so Skip stays", items: [{ name: "a", prompt: "Q?", required: "false" as never, choices: [{ value: "a", label: "A" }] }], legend: "Q?", radios: 1, checkboxes: 0, skip: true, input: false, firstValue: "a" },
+    { name: "multiple is a string, so radios not checkboxes", items: [{ name: "a", prompt: "Q?", multiple: "false" as never, choices: [{ value: "a", label: "A" }] }], legend: "Q?", radios: 1, checkboxes: 0, skip: true, input: false, firstValue: "a" },
+    { name: "a disabled choice is a string, so it stays enabled", items: [{ name: "a", prompt: "Q?", choices: [{ value: "a", label: "A", disabled: "false" as never }] }], legend: "Q?", radios: 1, checkboxes: 0, skip: true, input: false, firstValue: "a" },
+    { name: "an input with a blank label draws no text field", items: [{ name: "a", prompt: "Q?", choices: [], input: { label: "  " } }], legend: "Q?", radios: 0, checkboxes: 0, skip: true, input: false, firstValue: null },
+    { name: "a non-object input draws no text field", items: [{ name: "a", prompt: "Q?", choices: [], input: true as never }], legend: "Q?", radios: 0, checkboxes: 0, skip: true, input: false, firstValue: null },
+    { name: "duplicate names keep the first question", items: [{ name: "a", prompt: "One?", choices: [{ value: "1", label: "1" }] }, { name: "a", prompt: "Two?", choices: [{ value: "2", label: "2" }] }], legend: "One?", radios: 1, checkboxes: 0, skip: true, input: false, firstValue: "1" },
+  ] as const)("degenerate items: $name", ({ items, legend, radios, checkboxes, skip, input, firstValue }) => {
+    const { container } = mount(() => <Questionnaire items={items as QuestionnaireItem[]} />);
+    const form = container.querySelector("form.ds-questionnaire")!;
+    expect(form).toBeTruthy();
+    expect(container.querySelector("legend")?.textContent ?? null).toBe(legend);
+    expect(container.querySelectorAll("input[type=radio]").length).toBe(radios);
+    expect(container.querySelectorAll("input[type=checkbox]").length).toBe(checkboxes);
+    expect(!!btn(container, "Skip")).toBe(skip);
+    expect(!!container.querySelector(".ds-questionnaire__input")).toBe(input);
+    expect(container.querySelector<HTMLInputElement>("input[type=radio], input[type=checkbox]")?.value ?? null).toBe(firstValue);
+  });
+
+  it.each([
+    { name: "non-string label reads as the default", props: { label: 123 as never }, ariaLabel: "Questionnaire", className: "ds-questionnaire", busy: null, submitDisabled: false },
+    { name: "padded label is trimmed", props: { label: "  Setup  " }, ariaLabel: "Setup", className: "ds-questionnaire", busy: null, submitDisabled: false },
+    { name: "blank label reads as the default", props: { label: "   " }, ariaLabel: "Questionnaire", className: "ds-questionnaire", busy: null, submitDisabled: false },
+    { name: "non-string class draws none", props: { class: 123 as never }, ariaLabel: "Questionnaire", className: "ds-questionnaire", busy: null, submitDisabled: false },
+    { name: "busy is a string, so the form stays unlocked", props: { busy: "false" as never }, ariaLabel: "Questionnaire", className: "ds-questionnaire", busy: null, submitDisabled: false },
+    { name: "disabled is a number, so Submit stays enabled", props: { disabled: 1 as never }, ariaLabel: "Questionnaire", className: "ds-questionnaire", busy: null, submitDisabled: false },
+  ] as const)("degenerate props: $name", ({ props, ariaLabel, className, busy, submitDisabled }) => {
+    const { container } = mount(() => <Questionnaire items={one} {...props} />);
+    const form = container.querySelector("form")!;
+    expect(form.getAttribute("aria-label")).toBe(ariaLabel);
+    expect(form.className).toBe(className);
+    expect(form.getAttribute("aria-busy")).toBe(busy);
+    expect(btn(container, "Submit").disabled).toBe(submitDisabled);
+  });
+
+  it("non-function callbacks do not throw, and items shrinking under the step lands on the last question", async () => {
+    const { container, user, settle } = mount(() => (
+      <Questionnaire items={items} onSubmit={"nope" as never} onStepChange={42 as never} />
+    ));
+    await user.click(btn(container, "Next")); // no answer yet: required, so it stays put without throwing
+    await settle();
+    await user.click(radios(container)[0]);
+    await user.click(btn(container, "Next"));
+    await settle();
+    expect(legend(container)).toBe("Tags?");
+    await user.click(btn(container, "Submit"));
+    await settle(); // onSubmit is not a function: nothing is sent, nothing throws
+
+    const [many, setMany] = createSignal<QuestionnaireItem[]>(items);
+    const shrunk = mount(() => <Questionnaire items={many()} />);
+    await user.click(radios(shrunk.container)[0]);
+    await user.click(btn(shrunk.container, "Next"));
+    await settle();
+    expect(legend(shrunk.container)).toBe("Tags?");
+    setMany([items[0]]);
+    await settle();
+    expect(legend(shrunk.container)).toBe("Direction?");
+    expect(shrunk.container.querySelector("[role=progressbar]")).toBeNull();
+  });
+
+  it("narrow-host CSS: border-box cap, labels break, the action row wraps", () => {
+    useStyles("src/components/ai/Questionnaire.css");
+    const { container } = mount(() => (
+      <Questionnaire items={[{ name: "a", prompt: "Q?", choices: [{ value: "a", label: "A longword" }], input: { label: "Other" } }]} />
+    ));
+    const q = (sel: string) => getComputedStyle(container.querySelector(sel)!);
+    expect(q(".ds-questionnaire").boxSizing).toBe("border-box");
+    expect(q(".ds-questionnaire").maxWidth).toBe("min(480px, 100%)");
+    expect(q(".ds-questionnaire__choice").boxSizing).toBe("border-box");
+    expect(q(".ds-questionnaire__label").minWidth).toBe("0px");
+    expect(q(".ds-questionnaire__label").overflowWrap).toBe("anywhere");
+    expect(q(".ds-questionnaire__title").overflowWrap).toBe("anywhere");
+    expect(q(".ds-questionnaire__actions").flexWrap).toBe("wrap");
+    expect(q(".ds-questionnaire__spacer").minWidth).toBe("0px");
   });
 });
