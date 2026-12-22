@@ -7,13 +7,13 @@ import { Button } from "../../../components/Button";
 const img = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#8b5cf6"/><circle cx="40" cy="40" r="20" fill="#fff" opacity=".7"/></svg>');
 
 const props: PropRow[] = [
-  ["name", "string", "-", "Required. File name, on one line with an ellipsis. Also the default aria-label and part of the default remove label."],
-  ["mediaType", "string", "-", "Media type; image/* with a url shows a thumbnail, anything else a file icon."],
-  ["url", "string", "-", "Image source for the thumbnail, used only with an image/* mediaType. Not a link."],
+  ["name", "string", "-", "Required. File name, on one line with an ellipsis. Also the default aria-label and part of the default remove label. A blank name draws nothing."],
+  ["mediaType", "string", "-", "Media type; image/* with a url shows a thumbnail (case-insensitive), anything else a file icon."],
+  ["url", "string", "-", "Image source for the thumbnail, used only with an image/* mediaType. Not a link. A blank, scriptable or non-image data: url shows the file icon; a thumbnail that fails to load does too."],
   ["description", "string", "-", "Secondary text under the name, such as the file size."],
-  ["variant", '"chip" | "card"', '"chip"', "Compact inline chip, or a 120px tile with a larger preview and the remove button in its corner."],
-  ["onRemove", "() => void", "-", "When set, renders a remove button that calls it."],
-  ["removeLabel", "string", '"Remove <name>"', "Accessible label of the remove button."],
+  ["variant", '"chip" | "card"', '"chip"', "Compact inline chip, or a 120px tile with a larger preview and the remove button in its corner. An unknown variant reads as chip."],
+  ["onRemove", "() => void", "-", "When set to a function, renders a remove button that calls it."],
+  ["removeLabel", "string", '"Remove <name>"', "Accessible label of the remove button. A blank one reads as the default."],
   ["children", "JSX.Element", "-", "Extra content after the name and description, before the remove button."],
   ["class", "string", "-", "Extra class names."],
   ["...rest", "div attributes", "-", "Forwarded to the root: id, data-*, event handlers (onClick is not in the type); role and aria-label replace the defaults."],
@@ -62,6 +62,18 @@ export default function AttachmentPage() {
 <Attachment variant="card" name="spec.pdf" mediaType="application/pdf" description="2 MB" />`}>
           <Attachment variant="card" name="photo.png" mediaType="image/png" url={img} description="80 KB" onRemove={() => {}} />
           <Attachment variant="card" name="spec.pdf" mediaType="application/pdf" description="2 MB" />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A long unbreakable name ellipsizes inside the chip and the card stays 120px wide (or narrower), so a 200px host keeps the preview and the remove button inside.">
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <Attachment name="averylongunbreakablefilename-that-must-fit.pdf" description="1.2 MB" onRemove={() => {}} />
+  <Attachment variant="card" name="averylongunbreakablefilename-that-must-fit.png" mediaType="image/png" url={url} description="80 KB" onRemove={() => {}} />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%", display: "flex", "flex-direction": "column", gap: "8px" }}>
+            <Attachment name="averylongunbreakablefilename-that-must-fit.pdf" description="1.2 MB" onRemove={() => {}} />
+            <Attachment variant="card" name="averylongunbreakablefilename-that-must-fit.png" mediaType="image/png" url={img} description="80 KB" onRemove={() => {}} />
+          </div>
         </Example>
       </Section>
 
