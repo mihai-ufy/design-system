@@ -9853,7 +9853,7 @@
         "from": "@neaguio/design-system/split-button"
       },
       "file": "src/components/SplitButton.tsx",
-      "description": "Primary action button joined to a dropdown of related actions. `variant`, `size` and `disabled` apply to both halves and `class` to the wrapper; every other Button prop (`onClick`, `loading`, `style`…) goes to the main button. `fullWidth` stretches the wrapper (the main button takes what the toggle leaves); with no selectable `items`, the toggle is disabled and the main button still works.",
+      "description": "Primary action button joined to a dropdown of related actions. `variant`, `size` and `disabled` apply to both halves and `class` to the wrapper; every other Button prop (`onClick`, `loading`, `style`…) goes to the main button. Unknown `variant`/`size` read as `\"primary\"`/`\"md\"` and only boolean `true` disables or stretches (`fullWidth`). `fullWidth` stretches the wrapper (the main button takes what the toggle leaves); with no selectable `items`, the toggle is disabled and the main button still works.",
       "inherits": [
         "Omit<ButtonProps, \"shape\" | \"suffix\">"
       ],
@@ -9862,13 +9862,13 @@
           "name": "items",
           "type": "MenuEntry[]",
           "required": true,
-          "description": "Secondary actions shown in the dropdown."
+          "description": "Secondary actions shown in the dropdown. Non-arrays read as no items; unusable entries drop out."
         },
         {
           "name": "menuLabel",
           "type": "string",
           "required": false,
-          "description": "Accessible name of the dropdown toggle, which also names the menu it opens (default \"More actions\")."
+          "description": "Accessible name of the dropdown toggle, which also names the menu it opens (default \"More actions\"). A blank one reads as the default."
         },
         {
           "name": "children",
