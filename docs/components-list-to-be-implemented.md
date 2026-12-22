@@ -147,6 +147,21 @@ scroll region, `PaginationItem` is `Pagination`'s own button). `Masonry`, `Box` 
 and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or
 an equivalent under another name.
 
+## Re-audit after run 25 (run 26)
+
+Run 25 cleared the tables, but its re-audit still left one MUI entry dismissed on a
+conflation: `Masonry` was called "a second home for the column layout `ImageList`'s
+masonry variant already draws". Re-checking against the exports found `ImageList` only
+lays out *image tiles* — an `items` array with `src`, captions and link behaviour — and
+`Grid` is a fixed-track grid whose rows stretch to the tallest cell, so a wall of
+cards, articles or media blocks at their natural heights had no home:
+
+| # | Component | Source | Why |
+|---|---|---|---|
+| 26 | **Masonry** | MUI | ✅ **Run 26 (this run).** Children flow top-to-bottom through CSS columns at their natural heights (never split across a column break, DOM order kept), with mobile-first column counts — `cols` as the base, `xs`/`sm`/`md`/`lg`/`xl` overriding it from 640/768/1024/1280px up, defaulting to 1/2/3/4/5 — and a pixel `spacing` gap. It draws no surface, border or padding; degenerate counts leave their level unset and a bad `spacing` reads as 12. |
+
+What was checked and left alone: `Box` stays a plain `div` (Stack/Grid/Container/Paper/Masonry cover layout), `Hidden` stays out (hiding by breakpoint is a layout concern the breakpoint props here and in `Grid` answer per item, and MUI deprecated it), `TransferList` stays a composition demo (MUI itself builds it from `List`, `ListItemButton` and `Checkbox`), and `Backdrop`/`Portal`/`Popper`/`ClickAwayListener` stay internal (the `floating`/`layer` helpers own them). `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
