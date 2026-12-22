@@ -7304,13 +7304,13 @@
           "name": "total",
           "type": "number",
           "required": true,
-          "description": "Total number of pages. A total below 1 shows the two arrows only, both disabled."
+          "description": "Total number of pages. A total below 1 shows the two arrows only, both disabled. Fractions round down; a non-finite total reads as below 1."
         },
         {
           "name": "page",
           "type": "number",
           "required": false,
-          "description": "Current page, 1-based (controlled)."
+          "description": "Current page, 1-based (controlled), shown clamped to 1…total. Fractions round down; infinities clamp to the ends, NaN to 1."
         },
         {
           "name": "defaultPage",
@@ -7326,7 +7326,7 @@
           "name": "siblings",
           "type": "number",
           "required": false,
-          "description": "Pages shown on each side of the current page."
+          "description": "Pages shown on each side of the current page. Fractions round down; a negative or non-finite count reads as 0."
         },
         {
           "name": "showLabels",
@@ -7336,6 +7336,7 @@
         }
       ],
       "tokens": [
+        "--ds-control-height-sm",
         "--ds-focus",
         "--ds-on-primary",
         "--ds-primary",

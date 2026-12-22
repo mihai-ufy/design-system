@@ -1,6 +1,11 @@
 @layer ds {
 .ds-pagination { display: inline-flex; flex-wrap: wrap; align-items: center; max-width: 100%; gap: var(--ds-space-1); font-size: var(--ds-text-sm); }
-.ds-pagination__item { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 32px; padding: 0 var(--ds-space-2); border: 1px solid transparent; border-radius: var(--ds-radius-md);
+/* border-box, and the height/min-width from the control-height token (as Button --sm), so a change to
+   --ds-control-height-sm moves the whole nav and the 1px border stays inside the box. Padding is one step
+   smaller than before: at --ds-space-2 a "20" measured 34px and a "30" 35px against 32px for a single digit,
+   so the row's squares were not squares. At --ds-space-1 one- and two-digit pages both sit in the 32px box. */
+.ds-pagination__item { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-width: var(--ds-control-height-sm); height: var(--ds-control-height-sm); padding: 0 var(--ds-space-1); border: 1px solid transparent; border-radius: var(--ds-radius-md);
   background: transparent; color: var(--ds-text); font: inherit; cursor: pointer; touch-action: manipulation; }
 /* The current page is out of the hover wash: it is already the highlighted item (and pressing it does nothing), and
    the wash would leave --ds-on-primary text on --ds-primary-soft — white on #eef0ff, 1.13:1 in the light theme. */

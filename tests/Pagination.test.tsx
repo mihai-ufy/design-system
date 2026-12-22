@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Pagination } from "../src/components/Pagination";
 
 const labels = (c: HTMLElement) => Array.from(c.querySelectorAll("button")).map((b) => b.getAttribute("aria-label"));
@@ -18,6 +18,11 @@ describe("Pagination", () => {
     expect(container.querySelectorAll("[aria-current]").length).toBe(1);
     // Arrows are icon-only unless showLabels: the label lives in aria-label, not in the text.
     expect(container.querySelector("[aria-label='Previous page']")!.textContent).toBe("");
+    // Pixel geometry: every item is the control-height square, border inside the box, so a two-digit page
+    // does not bulge past a one-digit one (the 8px padding made "20" 34px against "1"'s 32px).
+    useStyles("src/components/Pagination.css");
+    const item = getComputedStyle(container.querySelector(".ds-pagination__item")!);
+    expect([item.boxSizing, item.height, item.minWidth, item.paddingLeft]).toEqual(["border-box", "32px", "32px", "4px"]);
   });
   it("disables prev on first and next on last page (aria-disabled: they keep focus and ignore presses)", async () => {
     const fn = vi.fn();
@@ -67,7 +72,22 @@ describe("Pagination", () => {
     expect(cur(a.container)).toBe("3");
     const b = mount(() => <Pagination total={3} page={-4} />);
     expect(cur(b.container)).toBe("1");
-    for (const total of [0, -3]) {
+    // Degenerate numbers are sanitised on the same line, not just clamped: fractions round down and
+    // non-finite values fall back, so no fractional, NaN or Infinity page button is ever rendered.
+    const cases: Array<[string, { total: number; page?: number; defaultPage?: number; siblings?: number }, string[], string]> = [
+      ["total 5.5, page 2.7, siblings 1.5", { total: 5.5, page: 2.7, siblings: 1.5 }, ["Previous page", "Page 1", "Page 2", "Page 3", "Page 4", "Page 5", "Next page"], "2"],
+      ["page NaN", { total: 5, page: Number.NaN }, ["Previous page", "Page 1", "Page 2", "Page 5", "Next page"], "1"],
+      ["page Infinity", { total: 5, page: Number.POSITIVE_INFINITY }, ["Previous page", "Page 1", "Page 4", "Page 5", "Next page"], "5"],
+      ["siblings -2 (reads as 0)", { total: 20, defaultPage: 10, siblings: -2 }, ["Previous page", "Page 1", "Page 10", "Page 20", "Next page"], "10"],
+      ["siblings NaN (reads as 0)", { total: 20, defaultPage: 10, siblings: Number.NaN }, ["Previous page", "Page 1", "Page 10", "Page 20", "Next page"], "10"],
+      ["siblings Infinity (clipped to the total, not looped)", { total: 5, defaultPage: 3, siblings: Number.POSITIVE_INFINITY }, ["Previous page", "Page 1", "Page 2", "Page 3", "Page 4", "Page 5", "Next page"], "3"],
+    ];
+    for (const [, props, expected, current] of cases) {
+      const c = mount(() => <Pagination {...props} />);
+      expect(labels(c.container)).toEqual(expected);
+      expect(cur(c.container)).toBe(current);
+    }
+    for (const total of [0, -3, Number.NaN, Number.POSITIVE_INFINITY]) {
       const c = mount(() => <Pagination total={total} />);
       expect(labels(c.container)).toEqual(["Previous page", "Next page"]); // no "Page 1", no stray ellipsis
       expect(c.container.querySelectorAll("button[aria-disabled='true']").length).toBe(2);
