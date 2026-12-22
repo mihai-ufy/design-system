@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Toggle } from "../src/components/Toggle";
 
 const btn = (c: HTMLElement) => c.querySelector("button")!;
@@ -23,6 +23,23 @@ describe("Toggle", () => {
     expect(o.type).toBe("submit");
     expect(o.getAttribute("aria-pressed")).toBe("true");
     expect(btn(mount(() => <Toggle size="sm">B</Toggle>).container).className).toBe("ds-toggle ds-toggle--default ds-toggle--sm");
+    // Unknown variant/size read as the default they draw as, instead of a class with no stylesheet.
+    expect(btn(mount(() => <Toggle variant="filled" size="xl">B</Toggle>).container).className).toBe("ds-toggle ds-toggle--default ds-toggle--md");
+  });
+  it("pressed text uses the AA primary-text token, sizes use the control heights, and a long label breaks inside", () => {
+    useStyles("src/components/Toggle.css");
+    const { container } = mount(() => <Toggle defaultPressed>supercalifragilisticexpialidocioussupercalifragilisticexpialidocious</Toggle>);
+    const b = btn(container);
+    const cs = getComputedStyle(b);
+    expect(cs.color).toBe("rgb(79, 70, 229)"); // --ds-primary-text (light), not --ds-primary, which is under AA on the soft fill
+    expect(cs.backgroundColor).toBe("rgb(238, 240, 255)"); // --ds-primary-soft
+    expect(cs.boxSizing).toBe("border-box");
+    expect(cs.minHeight).toBe("40px"); // --ds-control-height-md
+    expect(cs.minWidth).toBe("40px");
+    expect(cs.maxWidth).toBe("100%");
+    expect(cs.overflowWrap).toBe("anywhere");
+    expect(getComputedStyle(btn(mount(() => <Toggle size="sm">B</Toggle>).container)).minHeight).toBe("32px");
+    expect(getComputedStyle(btn(mount(() => <Toggle size="lg">B</Toggle>).container)).minHeight).toBe("48px");
   });
   it("uncontrolled: a click, Enter or Space flips it and reports the new state; onClick runs first and can't cancel it; disabled does nothing", async () => {
     const fn = vi.fn();

@@ -11806,7 +11806,7 @@
             "default",
             "outline"
           ],
-          "description": "\"outline\" adds a border. Default \"default\"."
+          "description": "\"outline\" adds a border. Default \"default\"; any other value reads as \"default\"."
         },
         {
           "name": "size",
@@ -11818,7 +11818,7 @@
             "md",
             "lg"
           ],
-          "description": "Height and padding; sm and lg also set the font size (md inherits it). Default \"md\"."
+          "description": "Height and padding; sm and lg also set the font size (md inherits it). Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "onChange",
@@ -11830,11 +11830,14 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-duration-fast",
         "--ds-ease-standard",
         "--ds-focus",
-        "--ds-primary",
         "--ds-primary-soft",
+        "--ds-primary-text",
         "--ds-radius-md",
         "--ds-space-2",
         "--ds-space-3",
@@ -11934,11 +11937,14 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-duration-fast",
         "--ds-ease-standard",
         "--ds-focus",
-        "--ds-primary",
         "--ds-primary-soft",
+        "--ds-primary-text",
         "--ds-radius-md",
         "--ds-space-2",
         "--ds-space-3",
