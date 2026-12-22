@@ -3,11 +3,11 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Gauge } from "../../../components/Gauge";
 
 const props: PropRow[] = [
-  ["value", "number", "required", "Value from 0 to max; values outside are clamped (also in aria-valuenow)."],
-  ["max", "number", "100", "Upper bound (aria-valuemax). The lower bound is always 0."],
-  ["tone", '"primary" | "success" | "danger"', '"primary"', "Arc color."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "40px, 64px or 96px; the number's font size follows."],
-  ["label", "string", '"Gauge"', "Accessible name (aria-label); not shown. An aria-label you pass is ignored."],
+  ["value", "number", "required", "Value from 0 to max; values outside are clamped (also in aria-valuenow). NaN reads as 0."],
+  ["max", "number", "100", "Upper bound (aria-valuemax). The lower bound is always 0. A non-finite or non-positive value falls back to 100."],
+  ["tone", '"primary" | "success" | "danger"', '"primary"', "Arc color. Any other value reads as \"primary\"."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "40px, 64px or 96px; the number's font size follows. Any other value reads as md."],
+  ["label", "string", '"Gauge"', "Accessible name (aria-label); not shown. A blank name reads as \"Gauge\". An aria-label you pass is ignored."],
   ["showValue", "boolean", "true", "Show the percentage of max, rounded and without a % sign, in the center."],
   ["class", "string", "-", "Added to the root's classes."],
   ["...rest", "div attributes", "-", "Forwarded to the meter div (id, title, data-* and so on). Children are not rendered."],

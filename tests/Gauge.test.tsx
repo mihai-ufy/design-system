@@ -31,6 +31,18 @@ describe("Gauge", () => {
     [{ value: 150 }, { meter: meter("100"), dash: "100 100", shown: "100" }],
     [{ value: -10 }, { meter: meter("0"), dash: "0 100", shown: "0" }],
     [{ value: 15, max: 10 }, { meter: meter("10", { "aria-valuemax": "10" }), dash: "100 100", shown: "100" }],
+    // Degenerate values: NaN reads as 0, infinities clamp to the ends.
+    [{ value: NaN }, { meter: meter("0"), dash: "0 100", shown: "0" }],
+    [{ value: Infinity }, { meter: meter("100"), dash: "100 100", shown: "100" }],
+    // A non-finite or non-positive max falls back to 100, so the ratio and aria-valuemax stay readable.
+    [{ value: 50, max: 0 }, { meter: meter("50"), dash: "50 100", shown: "50" }],
+    [{ value: 50, max: -5 }, { meter: meter("50"), dash: "50 100", shown: "50" }],
+    [{ value: 50, max: NaN }, { meter: meter("50"), dash: "50 100", shown: "50" }],
+    [{ value: 50, max: Infinity }, { meter: meter("50"), dash: "50 100", shown: "50" }],
+    // Unknown tones/sizes have no stylesheet rule (an uncoloured arc); blank labels would unname the meter.
+    [{ value: 50, tone: "bogus" as never, size: "huge" as never }, { meter: meter("50"), dash: "50 100", shown: "50" }],
+    [{ value: 50, label: "" }, { meter: meter("50"), dash: "50 100", shown: "50" }],
+    [{ value: 50, label: "   " }, { meter: meter("50"), dash: "50 100", shown: "50" }],
     // An own aria-label is dropped: label (default "Gauge") names the meter.
     [{ value: 30, "aria-label": "CPU" }, {}],
     [{ value: 1, size: "lg", tone: "success", class: "z" }, { meter: meter("1", { class: "ds-gauge ds-gauge--lg ds-gauge--success z" }), dash: "1 100", shown: "1" }],
