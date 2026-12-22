@@ -1,9 +1,13 @@
 @layer ds {
+/* min-height is the content box, so a 3-row field still draws its full three lines. */
 .ds-textarea__input { min-height: 4.5em; line-height: var(--ds-leading-normal); }
 .ds-textarea__input--none { resize: none; }
 .ds-textarea__input--vertical { resize: vertical; }
 .ds-textarea__input--both { resize: both; }
 .ds-textarea__input:disabled { background: var(--ds-bg); }
 .ds-textarea__footer { display: flex; justify-content: space-between; gap: var(--ds-space-3); }
-.ds-textarea__footer > :last-child { margin-inline-start: auto; }
+/* A lone hint or error stays at the start (space-between only spreads two children); each footer child may shrink
+   and break a long word instead of pushing past its host, and the counter never gives its width up. */
+.ds-textarea__footer > * { min-width: 0; overflow-wrap: anywhere; }
+.ds-textarea__counter { flex: none; }
 }
