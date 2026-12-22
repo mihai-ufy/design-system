@@ -2708,6 +2708,133 @@
       ]
     },
     {
+      "name": "Chip",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "chip",
+      "import": {
+        "name": "Chip",
+        "from": "@neaguio/design-system/chip"
+      },
+      "file": "packages/core/src/components/Chip.tsx",
+      "description": "An interactive chip: a label that can be clicked, selected and deleted, unlike the display-only `Badge`.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLSpanElement>, \"onClick\">"
+      ],
+      "props": [
+        {
+          "name": "tone",
+          "type": "ChipTone",
+          "required": false,
+          "default": "\"neutral\"",
+          "description": "Color treatment. Default \"neutral\"; any other value reads as \"neutral\"."
+        },
+        {
+          "name": "size",
+          "type": "ChipSize",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Padding and font size. Default \"md\"; any other value reads as \"md\"."
+        },
+        {
+          "name": "icon",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Leading icon element. `avatar` wins when both are given."
+        },
+        {
+          "name": "avatar",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Leading avatar element (usually an `Avatar`). Wins over `icon`."
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts: the label becomes a button that toggles `selected`. Default false."
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Selected state; setting it makes the chip controlled. Default false."
+        },
+        {
+          "name": "defaultSelected",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Initial selected state when uncontrolled. Only boolean `true` counts. Default false."
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(selected: boolean) = void",
+          "required": false,
+          "description": "Called with the new selected state when a selectable chip is pressed, also when controlled. Only a function counts."
+        },
+        {
+          "name": "onClick",
+          "type": "JSX.EventHandler<HTMLButtonElement, MouseEvent>",
+          "required": false,
+          "description": "Pressing the label; its presence (or `selectable`) makes the label a button."
+        },
+        {
+          "name": "onDelete",
+          "type": "() = void",
+          "required": false,
+          "description": "Renders a delete button that calls this. Only a function counts."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts; disables the label and delete buttons. Default false."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Label. A blank one draws nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-bg",
+        "--ds-bg-alt",
+        "--ds-border",
+        "--ds-danger-soft",
+        "--ds-danger-text",
+        "--ds-on-primary",
+        "--ds-primary",
+        "--ds-primary-soft",
+        "--ds-primary-text",
+        "--ds-radius-full",
+        "--ds-space-1",
+        "--ds-space-2",
+        "--ds-space-3",
+        "--ds-space-4",
+        "--ds-success-soft",
+        "--ds-success-text",
+        "--ds-text-overline",
+        "--ds-text-secondary",
+        "--ds-text-sm",
+        "--ds-text-xs",
+        "--ds-warning-soft",
+        "--ds-warning-text",
+        "--ds-weight-medium",
+        "--ds-weight-semibold"
+      ]
+    },
+    {
       "name": "Choicebox",
       "package": "@neaguio/design-system",
       "kind": "component",
