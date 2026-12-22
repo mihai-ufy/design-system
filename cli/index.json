@@ -5826,13 +5826,13 @@
           "name": "value",
           "type": "string | null",
           "required": false,
-          "description": "Value of the open menu (controlled); null closes every menu."
+          "description": "Value of the open menu (controlled); null closes every menu. A blank or non-string value reads as uncontrolled."
         },
         {
           "name": "defaultValue",
           "type": "string",
           "required": false,
-          "description": "Menu open at mount when uncontrolled; it takes focus."
+          "description": "Menu open at mount when uncontrolled; it takes focus. A blank or non-string value opens nothing."
         },
         {
           "name": "onValueChange",
@@ -5892,7 +5892,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Initial state when uncontrolled. Default false."
+          "description": "Initial state when uncontrolled. Default false; only a real boolean turns it on."
         },
         {
           "name": "onChange",
@@ -6016,21 +6016,27 @@
           "name": "onSelect",
           "type": "() = void",
           "required": false,
-          "description": "Called on click, Enter or Space; then every menu closes."
+          "description": "Called on click, Enter or Space; then every menu closes. Only a function counts."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Render a link. A blank or dangerous (`javascript:`, `data:`, `vbscript:`) href draws no `href`."
         },
         {
           "name": "inset",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Start padding that lines the text up with checkbox and radio items. Default false."
+          "description": "Start padding that lines the text up with checkbox and radio items. Default false; only a real boolean turns it on."
         },
         {
           "name": "danger",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Danger text color. Default false."
+          "description": "Danger text color. Default false; only a real boolean turns it on."
         },
         {
           "name": "class",
@@ -6132,7 +6138,7 @@
           "name": "value",
           "type": "string",
           "required": false,
-          "description": "Unique value within the menubar, for Menubar's value (auto-generated when omitted)."
+          "description": "Unique value within the menubar, for Menubar's value. A blank or non-string value, or a duplicate of an earlier menu's, auto-generates instead, so two menus never open for one value."
         },
         {
           "name": "children",
@@ -6255,7 +6261,8 @@
         {
           "name": "value",
           "type": "string",
-          "required": true
+          "required": true,
+          "description": "The item's value; a blank or non-string value, or a duplicate of an earlier item's, draws nothing."
         },
         {
           "name": "class",
