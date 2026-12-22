@@ -179,10 +179,11 @@ describe("Calendar", () => {
     expect((fn.mock.calls[0][0] as Date).getDate()).toBe(16);
   });
   it("merges class and forwards attributes", () => {
-    const { container } = mount(() => <Calendar class="mine" data-x="1" defaultValue={jun} />);
+    const { container } = mount(() => <Calendar class="mine" data-x="1" id="cal-1" defaultValue={jun} />);
     const root = container.firstElementChild!;
     expect(root.classList.contains("mine")).toBe(true);
     expect(root.getAttribute("data-x")).toBe("1");
+    expect(root.getAttribute("id")).toBe("cal-1");
   });
   it("uses the locale for month title", () => {
     const { container } = mount(() => <Calendar defaultValue={jun} locale="de-DE" />);
@@ -255,6 +256,16 @@ describe("Calendar", () => {
     expect(cell(inverted.container, 15).disabled).toBe(false);
     const invalid = mount(() => <Calendar defaultValue={jun} locale="en-US" min={new Date(Number.NaN)} max={new Date(Number.NaN)} />);
     expect(cell(invalid.container, 9).disabled).toBe(false);
+
+    // Degenerate class/id/title/aria-label draw nothing extra (class={123} landed a `123` class, a blank id or
+    // aria-label landed an empty attribute); array class entries keep only non-blank strings.
+    const badClass = mount(() => <Calendar defaultValue={jun} locale="en-US" class={123 as never} id="   " title="" aria-label="  " />);
+    expect(badClass.container.firstElementChild!.getAttribute("class")).toBe("ds-calendar");
+    expect(badClass.container.firstElementChild!.hasAttribute("id")).toBe(false);
+    expect(badClass.container.firstElementChild!.hasAttribute("title")).toBe(false);
+    expect(badClass.container.firstElementChild!.hasAttribute("aria-label")).toBe(false);
+    const arrClass = mount(() => <Calendar defaultValue={jun} locale="en-US" class={["mine", 42, ""] as never} />);
+    expect(arrClass.container.firstElementChild!.getAttribute("class")).toBe("ds-calendar mine");
   });
   it.each([
     ["previous is disabled when the previous month ends before min", new Date(2024, 5, 15), { min: new Date(2024, 5, 10) }, true, false],
@@ -299,5 +310,8 @@ describe("Calendar", () => {
     const nav = getComputedStyle(container.querySelector(".ds-calendar__nav")!);
     expect(nav.height).toBe("32px");
     expect(nav.width).toBe("32px");
+    // The narrow digit/header scaling keys off the calendar's own width (container queries), not the viewport.
+    expect(root.containerType).toBe("inline-size");
+    expect(root.containerName).toBe("ds-calendar");
   });
 });
