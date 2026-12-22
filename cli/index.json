@@ -539,7 +539,7 @@
           "name": "name",
           "type": "string",
           "required": true,
-          "description": "File name, on one line with an ellipsis; also the root's aria-label (unless one is passed) and in the remove label."
+          "description": "File name, on one line with an ellipsis; also the root's aria-label (unless one is passed) and in the remove label. A blank or non-string name draws nothing."
         },
         {
           "name": "mediaType",
@@ -555,7 +555,7 @@
           "name": "description",
           "type": "string",
           "required": false,
-          "description": "Secondary text under the name, such as a file size."
+          "description": "Secondary text under the name, such as a file size. A blank one draws nothing."
         },
         {
           "name": "variant",
@@ -566,20 +566,20 @@
             "chip",
             "card"
           ],
-          "description": "\"chip\" is a compact inline row; \"card\" is a 120px tile with a larger preview and the remove button in its corner. Default \"chip\"."
+          "description": "\"chip\" is a compact inline row; \"card\" is a 120px tile with a larger preview and the remove button in its corner. Default \"chip\". An unknown variant reads as \"chip\"."
         },
         {
           "name": "onRemove",
           "type": "() = void",
           "required": false,
-          "description": "Shows a remove button, which calls it (with no arguments) when pressed."
+          "description": "Shows a remove button, which calls it (with no arguments) when pressed. Only a function shows one."
         },
         {
           "name": "removeLabel",
           "type": "string",
           "required": false,
           "default": "\"Remove",
-          "description": "Accessible label for the remove button. Default \"Remove <name>\"."
+          "description": "Accessible label for the remove button. Default \"Remove <name>\"; a blank one reads as the default."
         }
       ],
       "tokens": [
