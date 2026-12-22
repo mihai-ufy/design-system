@@ -3369,7 +3369,7 @@
         "from": "@neaguio/design-system/combobox"
       },
       "file": "packages/core/src/components/Combobox.tsx",
-      "description": "Searchable single select: type to filter, arrows to move, Enter to choose.",
+      "description": "Searchable single select: type to filter, arrows to move, Enter to choose; with `allowCustomValue`, free text is accepted as the value (Autocomplete).",
       "inherits": [
         "Omit<ComboboxBaseProps, \"selected\" | \"multiple\" | \"onSelect\" | \"onRemoveLast\">"
       ],
@@ -8496,7 +8496,7 @@
         "from": "@neaguio/design-system/multi-select"
       },
       "file": "packages/core/src/components/MultiSelect.tsx",
-      "description": "Searchable multi select: chosen options appear as removable chips; Backspace removes the last one.",
+      "description": "Searchable multi select: chosen options appear as removable chips; Backspace removes the last one. With `allowCustomValue`, typed text becomes a chip of its own.",
       "inherits": [
         "Omit<ComboboxBaseProps, \"selected\" | \"multiple\" | \"onSelect\" | \"onRemoveLast\">"
       ],

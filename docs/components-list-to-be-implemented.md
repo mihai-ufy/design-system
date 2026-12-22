@@ -46,7 +46,7 @@ rather than assume.
 | Component | Source | Existing | Missing behaviour |
 |---|---|---|---|
 | Alert | shadcn, MUI | `Note` (tone, title, action), `ErrorMessage` | ✅ **Run 13 (this run).** Extended `Note`, no new `Alert`: its tone/title/body already covered the shadcn title + description, and it now takes a leading `icon` slot (tone-coloured, blank draws nothing) and `onClose` (a named "Dismiss" button, 32px hit area, only a function counts; the caller removes the note). `ErrorMessage` stays the inline field error. |
-| Autocomplete | MUI | `Combobox` | Free-solo text entry that filters while typing. `Combobox` is a pick-from-list; a free-text variant may need an `allowCustomValue` flag, not a new component. |
+| Autocomplete | MUI | `Combobox` | ✅ **Run 14 (this run).** Extended `Combobox`, no new component: `allowCustomValue` (boolean `true` only) makes it free-solo — typed text that matches no option is committed as its own value on Enter or blur (trimmed; text spelling an enabled option's label normalises to that option's value, Enter still picks the active option), a blank field clears a single value, and `MultiSelect` chips the typed text. Without it, behaviour is unchanged. |
 | CircularProgress | MUI | `Spinner` | Determinate value (0–100) with a percentage label and a track. `Spinner` is indeterminate-only. Add a determinate mode to `Spinner` rather than a second progress ring. |
 | InputAdornment | MUI | `InputGroup` | Start/end adornments inside a field. Check `InputGroup` coverage first; likely Covered. |
 | Typography | shadcn, MUI | `Text` (`as`, size, weight, colour, truncate, clamp) | Heading scale h1–h6 as semantic elements. `Text` already takes `as`; confirm the heading mapping, likely Covered. |
