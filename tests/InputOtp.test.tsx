@@ -54,6 +54,25 @@ describe("InputOtp", () => {
     const over = mount(() => <InputOtp length={4} defaultValue="1a234" name="code" />).container;
     expect(values(over)).toEqual(["1", "2", "3", "4"]);
     expect(over.querySelector<HTMLInputElement>("input[type=hidden]")!.value).toBe("1234");
+
+    // Degenerate props read as the defaults instead of crashing or drawing an unusable group: a 0/negative/NaN/Infinity
+    // or non-numeric length used to draw no slots or throw, and a fraction left every slot out of the tab order.
+    for (const bad of [0, -3, NaN, Infinity, "4"]) expect(slots(mount(() => <InputOtp length={bad as any} />).container).length).toBe(6);
+    const frac = mount(() => <InputOtp length={2.7} defaultValue="123" />).container;
+    expect(values(frac)).toEqual(["1", "2"]);
+    expect(slots(frac).map((el) => el.tabIndex)).toEqual([-1, 0]); // the floored length still has one tab stop, on the full code
+    expect(mount(() => <InputOtp label="  " />).container.querySelector("[role=group]")!.getAttribute("aria-label")).toBe("One-time code");
+    expect(mount(() => <InputOtp label={123 as any} />).container.querySelector("[role=group]")!.getAttribute("aria-label")).toBe("One-time code");
+    expect(mount(() => <InputOtp label="  " aria-label="Upload" />).container.querySelector("[role=group]")!.getAttribute("aria-label")).toBe("Upload");
+    expect(mount(() => <InputOtp type={"pin" as any} />).container.querySelector<HTMLInputElement>(".ds-input-otp__slot")!.getAttribute("inputmode")).toBe("numeric");
+    const truthy = mount(() => <InputOtp disabled={"false" as any} invalid={1 as any} />).container;
+    expect(slots(truthy).every((el) => !el.disabled && !el.hasAttribute("aria-invalid"))).toBe(true);
+    expect(truthy.querySelector(".ds-input-otp")!.classList.contains("ds-input-otp--invalid")).toBe(false);
+    expect(mount(() => <InputOtp class={123 as any} />).container.querySelector(".ds-input-otp")!.className.trim()).toBe("ds-input-otp");
+    expect(mount(() => <InputOtp name="  " />).container.querySelector("input[type=hidden]")).toBeNull();
+    expect(mount(() => <InputOtp name=" code " />).container.querySelector<HTMLInputElement>("input[type=hidden]")!.name).toBe("code");
+    expect(values(mount(() => <InputOtp defaultValue={1234 as any} />).container)).toEqual(["1", "2", "3", "4", "", ""]);
+    expect(values(mount(() => <InputOtp value={123 as any} />).container)).toEqual(["1", "2", "3", "", "", ""]);
   });
   it("typing skips rejected characters, auto-advances, and fires onComplete each time the code becomes complete", async () => {
     const onComplete = vi.fn();
@@ -73,6 +92,14 @@ describe("InputOtp", () => {
     expect(document.activeElement).toBe(s[3]);
     await user.keyboard("5");
     expect(onComplete.mock.calls).toEqual([["1234"], ["1235"]]);
+
+    // Non-function callbacks are ignored, not thrown on: the slots still fill and advance.
+    const bad = mount(() => <InputOtp length={2} onChange={"nope" as any} onComplete={42 as any} />);
+    const bs = slots(bad.container);
+    await user.click(bs[0]);
+    await user.keyboard("12");
+    expect(values(bad.container)).toEqual(["1", "2"]);
+    expect(document.activeElement).toBe(bs[1]);
   });
   it("is a single tab stop on the slot where input goes next; arrows stop there; Backspace on an empty slot clears the one before", async () => {
     const onChange = vi.fn();
