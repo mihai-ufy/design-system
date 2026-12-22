@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { CommandMenu } from "../src/components/CommandMenu";
 
 const mk = (over: Partial<Record<string, any>> = {}) => [
@@ -93,7 +93,8 @@ describe("CommandMenu", () => {
   it("arrow keys move the active item with wrap-around and scroll it into view; pointer move and typing set it", async () => {
     const spy = vi.spyOn(Element.prototype, "scrollIntoView");
     const n = vi.fn();
-    const { user, settle } = mount(() => <CommandMenu items={mk({ n })} defaultOpen />);
+    const [list, setList] = createSignal(mk({ n }));
+    const { user, settle } = mount(() => <CommandMenu items={list()} defaultOpen />);
     await settle(); await ready();
     const active =() => items().findIndex((i) => i.hasAttribute("data-active"));
     spy.mockClear();
@@ -109,6 +110,12 @@ describe("CommandMenu", () => {
     // Up from the first wraps to the last (a Down would give 1).
     await user.keyboard("{ArrowUp}"); await settle();
     expect(active()).toBe(3);
+    // Shrinking the list under the active index clamps it to the last drawn item instead of leaving no active option.
+    setList([{ id: "only", label: "Only" }]); await settle();
+    expect(names()).toEqual(["Only"]);
+    expect(items()[0].hasAttribute("data-active")).toBe(true);
+    expect(input().getAttribute("aria-activedescendant")).toBe("ds-cmd-only");
+    setList(mk({ n })); await settle();
     spy.mockRestore();
     items()[2].dispatchEvent(new PointerEvent("pointermove", { bubbles: true })); await settle();
     expect(active()).toBe(2);
@@ -146,5 +153,46 @@ describe("CommandMenu", () => {
     await user.keyboard("{Escape}"); await settle();
     expect(input()).toBeNull();
     expect(log.slice(5)).toEqual(["open true", "open false", "open true", "open false"]);
+  });
+
+  it.each([
+    ["non-array items", { items: "nope" as never }, [], "Type a command or search...", "No results found.", [], 0],
+    ["null items", { items: null as never }, [], "Type a command or search...", "No results found.", [], 0],
+    ["non-object and blank entries", { items: [null, "x", 42, { label: "No id" }, { id: "noid-label" }, { id: "", label: "Blank id" }, { id: "blank", label: "   " }, { id: "num", label: 42 }, { id: "ok", label: "Kept" }] as never }, ["Kept"], "Type a command or search...", "No results found.", [], 0],
+    ["duplicate ids keep the first", { items: [{ id: "a", label: "First" }, { id: "a", label: "Second" }] }, ["First"], "Type a command or search...", "No results found.", [], 0],
+    ["numeric id draws its string id", { items: [{ id: 7, label: "Seven" }] as never }, ["Seven"], "Type a command or search...", "No results found.", [], 0],
+    ["blank group and shortcut draw nothing, numeric keywords match nothing", { items: [{ id: "a", label: "Alpha", group: "   ", shortcut: "  ", keywords: 42 }] as never }, ["Alpha"], "Type a command or search...", "No results found.", [], 0],
+    ["blank placeholder and empty text read as the defaults", { items: [], placeholder: "   ", emptyText: "" }, [], "Type a command or search...", "No results found.", [], 0],
+    ["non-string placeholder and empty text read as the defaults", { items: [], placeholder: 42, emptyText: null } as never, [], "Type a command or search...", "No results found.", [], 0],
+  ] as const)("degenerate %s: only usable items draw, texts fall back", async (_name, props, expectedNames, placeholder, emptyText, groups, shortcutCount) => {
+    const { user, settle } = mount(() => <CommandMenu defaultOpen hotkey={false} {...props} />);
+    await settle();
+    expect(input().placeholder).toBe(placeholder);
+    expect(names()).toEqual(expectedNames);
+    expect(Array.from(document.querySelectorAll(".ds-menu__group-label")).map((g) => g.textContent)).toEqual(groups);
+    expect(document.querySelectorAll(".ds-menu__shortcut").length).toBe(shortcutCount);
+    if (!expectedNames.length) expect(document.querySelector(".ds-cmd__empty")!.textContent).toBe(emptyText);
+    // A non-function onSelect closes instead of throwing.
+    if (expectedNames.length) {
+      await user.click(items()[0]); await settle();
+      expect(input()).toBeNull();
+    }
+  });
+  it("a non-function onSelect closes the menu instead of throwing", async () => {
+    const { user, settle } = mount(() => <CommandMenu defaultOpen hotkey={false} items={[{ id: "a", label: "Alpha", onSelect: "run" as never }]} />);
+    await settle();
+    await user.click(items()[0]); await settle();
+    expect(input()).toBeNull();
+  });
+  it("panel and items give up width first: long labels break, shortcuts and icons stay inside", async () => {
+    useStyles("src/components/CommandMenu.css");
+    const { settle } = mount(() => <CommandMenu defaultOpen hotkey={false} items={[{ id: "a", label: "averylongunbreakablelabel", shortcut: "Ctrl+Shift+P" }]} />);
+    await settle();
+    const panel = getComputedStyle(document.querySelector(".ds-cmd")!);
+    expect([panel.boxSizing, panel.maxWidth]).toEqual(["border-box", "min(560px, 100%)"]);
+    const label = getComputedStyle(items()[0].querySelector(".ds-menu__label")!);
+    expect([label.minWidth, label.overflowWrap]).toEqual(["0px", "anywhere"]);
+    const shortcut = getComputedStyle(document.querySelector(".ds-menu__shortcut")!);
+    expect([shortcut.flexShrink, shortcut.whiteSpace]).toEqual(["0", "nowrap"]);
   });
 });
