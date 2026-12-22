@@ -24,3 +24,14 @@ export const chart_single_tooltip = always(() => charts.current.every((c) => c.t
 export const chart_table_complete = always(() => charts.current.every((c) => c.cells === c.rows * c.cols));
 export const chart_no_nan_geometry = always(() => charts.current.every((c) => !c.nan));
 export const chart_tooltip_inside = always(() => charts.current.every((c) => c.tooltipInside));
+// Degenerate-input guarantees: known kinds only, no NaN/undefined text anywhere, and a chart never spills past its host.
+const chartClean = extract((s: State) => [...s.document.querySelectorAll(".ds-chart")].map((c) => ({
+  type: (c.className.match(/ds-chart--(\S+)/)?.[1] ?? null) as string | null,
+  badText: [...c.querySelectorAll("svg text, tbody, caption")].some((e) => /NaN|Infinity|undefined/.test(e.textContent ?? "")),
+  badGeom: [...c.querySelectorAll("svg [height]")].some((e) => Number(e.getAttribute("height")) < 0)
+    || [...c.querySelectorAll("svg path")].some((e) => /NaN|Infinity/.test(e.getAttribute("d") ?? "")),
+  fits: c.scrollWidth <= c.clientWidth + 1,
+})));
+export const chart_known_type = always(() => chartClean.current.every((c) => c.type === "line" || c.type === "area" || c.type === "bar"));
+export const chart_no_bad_text_or_geometry = always(() => chartClean.current.every((c) => !c.badText && !c.badGeom));
+export const chart_fits_host = always(() => chartClean.current.every((c) => c.fits));
