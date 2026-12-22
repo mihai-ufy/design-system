@@ -1,0 +1,7 @@
+@layer ds {
+/* CardMedia: a width-filling image at a fixed height (inline style, from `height`/`objectFit`).
+   No surface, border or padding of its own: it sits flush against the card's top edge when the
+   card uses padding="none", as in MUI. A linked media block is a plain block link, no underline. */
+.ds-card-media { display: block; width: 100%; max-width: 100%; margin: 0; border: 0; vertical-align: middle; }
+.ds-card-media__link { display: block; color: inherit; text-decoration: none; }
+}
