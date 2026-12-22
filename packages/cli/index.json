@@ -3752,6 +3752,50 @@
       ]
     },
     {
+      "name": "Container",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "container",
+      "import": {
+        "name": "Container",
+        "from": "@neaguio/design-system/container"
+      },
+      "file": "packages/core/src/components/Container.tsx",
+      "description": "A page-width wrapper, MUI's Container in this system: a `<div>` that fills its parent, keeps a `--ds-grid-gutter` gutter on both sides and — when `maxWidth` names a breakpoint — stops growing and centers itself at that width. Degenerate props read as defaults: an unknown `maxWidth` is fluid and only boolean `true` counts for `disableGutters`.",
+      "inherits": [
+        "JSX.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "maxWidth",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | false",
+          "required": false,
+          "description": "Cap the width at a breakpoint and center the container. `false` (the default) is fluid: full width with gutters only. Any other value reads as `false`. This system has no `xs` width token (breakpoints start at `sm`)."
+        },
+        {
+          "name": "disableGutters",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "No horizontal gutter padding. Only boolean `true` counts. Default false."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-bp",
+        "--ds-bp-lg",
+        "--ds-bp-md",
+        "--ds-bp-sm",
+        "--ds-bp-xl",
+        "--ds-grid-gutter"
+      ]
+    },
+    {
       "name": "ContextCard",
       "package": "@neaguio/design-system",
       "kind": "component",
@@ -4811,6 +4855,148 @@
         "--ds-text-lg",
         "--ds-text-sm",
         "--ds-text-xs"
+      ]
+    },
+    {
+      "name": "Grid",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "grid",
+      "import": {
+        "name": "Grid",
+        "from": "@neaguio/design-system/grid"
+      },
+      "file": "packages/core/src/components/Grid.tsx",
+      "description": "A 12-column CSS grid, MUI's Grid container in this system: equal `minmax(0, 1fr)` tracks, a `spacing` gap and optional track/item alignment. Items are `GridItem`s; `Stack` is the one-axis flex alternative and stays the right tool for a single row or column. Degenerate props read as defaults: bad `columns`/`spacing` fall back to 12/0 and unknown `justify`/`align` read as \"start\"/\"stretch\".",
+      "inherits": [
+        "JSX.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "columns",
+          "type": "number",
+          "required": false,
+          "description": "Number of equal columns in the track list. Default 12 (the `--ds-grid-columns` token); a non-integer or a value outside 1…24 reads as 12."
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "required": false,
+          "description": "Gap between tracks, a whole number of `--ds-space-2` (8px) steps, the way MUI `spacing` multiplies the theme unit. Default 0 (spacing 2 is the `--ds-grid-gutter`); a non-integer or a value outside 0…12 reads as 0."
+        },
+        {
+          "name": "justify",
+          "type": "\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\"",
+          "required": false,
+          "default": "\"start\"",
+          "values": [
+            "start",
+            "center",
+            "end",
+            "between",
+            "around",
+            "evenly"
+          ],
+          "description": "Track alignment across the row (justify-content). Default \"start\"; an unknown value reads as \"start\"."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+          "required": false,
+          "default": "\"stretch\"",
+          "values": [
+            "start",
+            "center",
+            "end",
+            "stretch"
+          ],
+          "description": "Cross-axis alignment of items (align-items). Default \"stretch\"; an unknown value reads as \"stretch\"."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-bp",
+        "--ds-grid-columns",
+        "--ds-grid-gap",
+        "--ds-grid-gutter",
+        "--ds-grid-span",
+        "--ds-grid-span-lg",
+        "--ds-grid-span-md",
+        "--ds-grid-span-sm",
+        "--ds-grid-span-xl",
+        "--ds-grid-span-xs",
+        "--ds-space-2"
+      ]
+    },
+    {
+      "name": "GridItem",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "grid",
+      "import": {
+        "name": "GridItem",
+        "from": "@neaguio/design-system/grid"
+      },
+      "file": "packages/core/src/components/Grid.tsx",
+      "description": "One cell of a `Grid`, mobile-first: a level spans from its breakpoint up until a larger one overrides it, and below the first level set it spans all columns, so an item with only `md={6}` stacks full-width on phones and halves on tablets and up. Spans reach the CSS as `--ds-grid-span-*` variables (see Grid.css), which a media query can read. Degenerate spans are ignored per level rather than clamping, so `md={13}` does not silently become `md={12}`.",
+      "inherits": [
+        "JSX.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "xs",
+          "type": "number",
+          "required": false,
+          "description": "Columns spanned below `sm`. A whole 1…12; anything else leaves the item full-width at this level."
+        },
+        {
+          "name": "sm",
+          "type": "number",
+          "required": false,
+          "description": "Columns spanned from `sm` (640px) up, until a larger breakpoint overrides it. A whole 1…12; anything else leaves this level unset."
+        },
+        {
+          "name": "md",
+          "type": "number",
+          "required": false,
+          "description": "Columns spanned from `md` (768px) up, until a larger breakpoint overrides it. A whole 1…12; anything else leaves this level unset."
+        },
+        {
+          "name": "lg",
+          "type": "number",
+          "required": false,
+          "description": "Columns spanned from `lg` (1024px) up, until a larger breakpoint overrides it. A whole 1…12; anything else leaves this level unset."
+        },
+        {
+          "name": "xl",
+          "type": "number",
+          "required": false,
+          "description": "Columns spanned from `xl` (1280px) up. A whole 1…12; anything else leaves this level unset."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-bp",
+        "--ds-grid-columns",
+        "--ds-grid-gap",
+        "--ds-grid-gutter",
+        "--ds-grid-span",
+        "--ds-grid-span-lg",
+        "--ds-grid-span-md",
+        "--ds-grid-span-sm",
+        "--ds-grid-span-xl",
+        "--ds-grid-span-xs",
+        "--ds-space-2"
       ]
     },
     {

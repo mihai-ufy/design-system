@@ -1,0 +1,11 @@
+@layer ds {
+/* Container: full width with a gutter on both sides, capped and centered at the named breakpoint.
+   Widths come from the --ds-bp-* tokens (the foundations Grid page documents them); there is no xs
+   width token, so the smallest cap is sm. border-box keeps padding inside the cap. */
+.ds-container { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; margin-inline: auto; padding-inline: var(--ds-grid-gutter); }
+.ds-container--max-sm { max-width: var(--ds-bp-sm); }
+.ds-container--max-md { max-width: var(--ds-bp-md); }
+.ds-container--max-lg { max-width: var(--ds-bp-lg); }
+.ds-container--max-xl { max-width: var(--ds-bp-xl); }
+.ds-container--no-gutters { padding-inline: 0; }
+}
