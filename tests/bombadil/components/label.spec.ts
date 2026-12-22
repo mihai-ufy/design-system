@@ -11,3 +11,9 @@ const labels = extract((s: State) => [...s.document.querySelectorAll("label.ds-l
 export const label_for_resolves = always(() => labels.current.every((l) => l.resolves));
 export const required_marker_hidden_from_at = always(() => labels.current.every((l) => l.star));
 export const label_class_clean = always(() => labels.current.every((l) => !/undefined|null/.test(l.cls) && l.cls === l.cls.trim()));
+const boxes = extract((s: State) => [...s.document.querySelectorAll("label.ds-label")].map((l) => {
+  const r = l.getBoundingClientRect(), p = l.parentElement?.getBoundingClientRect();
+  return { fitsParent: !p || (r.left >= p.left - 1 && r.right <= p.right + 1), noInnerScroll: l.scrollWidth <= l.clientWidth + 1 };
+}));
+// The narrow-hosts demo is a 160px host: a long unbreakable label must break inside it, not push past it.
+export const label_fits_its_parent = always(() => boxes.current.every((x) => x.fitsParent && x.noInnerScroll));

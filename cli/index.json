@@ -5508,19 +5508,19 @@
           "name": "for",
           "type": "string",
           "required": false,
-          "description": "Id of the control this label describes (native `for`)."
+          "description": "Id of the control this label describes (native `for`). A blank or non-string value draws no `for`."
         },
         {
           "name": "required",
           "type": "boolean",
           "required": false,
-          "description": "Shows a visual required indicator (asterisk, hidden from assistive tech)."
+          "description": "Shows a visual required indicator (asterisk, hidden from assistive tech). Only boolean `true` counts."
         },
         {
           "name": "disabled",
           "type": "boolean",
           "required": false,
-          "description": "Dims the label and sets cursor not-allowed. A sibling disabled control right after the label does the same."
+          "description": "Dims the label and sets cursor not-allowed. A sibling disabled control right after the label does the same. Only boolean `true` counts."
         }
       ],
       "tokens": [
