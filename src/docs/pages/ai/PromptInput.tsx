@@ -18,14 +18,14 @@ const props: PropRow[] = [
   ["onFilesChange", "(files) => void", "-", "Called when the user attaches or removes files, and with [] after a successful send."],
   ["onFilesRejected", '(files: File[], reason: "max-files") => void', "-", "Files that were picked, dropped or pasted but not attached because maxFiles was reached."],
   ["onStop", "() => void", "-", "Called when the Stop button is pressed while status is \"streaming\". While \"submitted\" the button shows a spinner and ignores presses; Enter never stops."],
-  ["status", '"ready" | "submitted" | "streaming" | "error"', '"ready"', "Submitted: spinner on the button (named \"Stop generating\", ignores presses). Streaming: Stop button. Error leaves Send. While submitted or streaming Enter does not send. Announced in a polite live region."],
-  ["placeholder", "string", '"Send a message..."', "Textarea placeholder."],
-  ["maxFiles", "number", "5", "Most attachments the user can add; the rest go to onFilesRejected."],
+  ["status", '"ready" | "submitted" | "streaming" | "error"', '"ready"', "Submitted: spinner on the button (named \"Stop generating\", ignores presses). Streaming: Stop button. Error leaves Send. While submitted or streaming Enter does not send. Announced in a polite live region. Any other value reads as \"ready\"."],
+  ["placeholder", "string", '"Send a message..."', "Textarea placeholder. A blank or non-string placeholder reads as the default."],
+  ["maxFiles", "number", "5", "Most attachments the user can add; the rest go to onFilesRejected. A non-finite or non-number limit reads as 5; a negative one as 0 and a fractional one rounds down."],
   ["accept", "string", "-", "Accepted file types for the picker (the file input's accept). Dropped and pasted files are not filtered."],
   ["tools", "JSX.Element", "-", "Extra controls at the start of the footer, after the attach button (model picker, toggles)."],
   ["actions", "JSX.Element | ((api) => JSX.Element)", "-", "Extra actions right before the submit button. A function receives { submit(handler?), canSend() } to send the draft another way."],
-  ["disabled", "boolean", "false", "Disables the text field and the Attach and Send buttons, and ignores dropped and pasted files."],
-  ["aria-label", "string", "\"Message\"", "Accessible name of the form; the textarea is always named \"Message\"."],
+  ["disabled", "boolean", "false", "Disables the text field and the Attach and Send buttons, and ignores dropped and pasted files. Only boolean true counts."],
+  ["aria-label", "string", "\"Message\"", "Accessible name of the form; the textarea is always named \"Message\". A blank or non-string name reads as the default."],
   ["class / …", "string / form attributes", "-", "Extra class names; other attributes go on the <form>."],
 ];
 
@@ -174,6 +174,16 @@ const onPageDrop = (e: DragEvent) => {
     return api.send(text, files); // pending: the field is busy; resolved: the draft is cleared
   }}
 />`} />
+      </Section>
+
+      <Section title="Narrow hosts" description="In a 200px host the form keeps its declared width (border-box) and the footer wraps instead of pushing tools or Send past the host.">
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <PromptInput placeholder="Ask anything..." tools={<Button variant="ghost" size="sm">Clear chat</Button>} />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <PromptInput placeholder="Ask anything..." tools={<Button variant="ghost" size="sm">Clear chat</Button>} />
+          </div>
+        </Example>
       </Section>
 
       <Section title="Disabled" description="Use it when the user cannot chat yet, for example before signing in.">
