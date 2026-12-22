@@ -9942,6 +9942,137 @@
         "Switch",
         "Label"
       ]
+    },
+    {
+      "name": "NumberField",
+      "status": "available",
+      "category": "forms",
+      "description": "A numeric field with stepper buttons: type a number, or move it by step with the up/down buttons, ArrowUp/ArrowDown, PageUp/PageDown, Home and End. Typing keeps partial text until blur commits the clamped, rounded value. MUI's NumberField; TextField is free text and Slider is a track.",
+      "keywords": [
+        "number",
+        "numeric",
+        "quantity",
+        "stepper",
+        "input",
+        "min",
+        "max",
+        "step",
+        "decimal",
+        "price"
+      ],
+      "import": "NumberField",
+      "exports": [
+        "NumberField"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Visible label, bound to the input. Required unless aria-label or aria-labelledby names it."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current value (controlled). Typing calls onChange only; the readout keeps this value until you change it."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "default": "min",
+          "description": "Initial value when uncontrolled. A non-finite value reads as min."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": "0",
+          "description": "Lower bound. A non-finite value reads as 0."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": "Upper bound. A non-finite value, or one below min, reads as no upper bound."
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "default": "1",
+          "description": "Amount the stepper buttons, ArrowUp/ArrowDown, PageUp/PageDown (ten steps) and Home/End move by. A non-finite or non-positive value reads as 1."
+        },
+        {
+          "name": "decimalScale",
+          "type": "number",
+          "description": "Maximum fractional digits a committed value keeps. Default: derived from step (0.5 keeps one, 0.25 keeps two). A negative or non-finite value reads as derived."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "\"md\"",
+          "description": "Control height and font size. Any other value reads as \"md\"."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": "Helper text below the field, linked with aria-describedby. A blank or non-string value draws nothing."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": "Marks the field invalid and replaces the hint. A blank or non-string value draws nothing."
+        },
+        {
+          "name": "prefix",
+          "type": "JSX.Element",
+          "description": "Content before the input, such as a unit or icon. Blank content draws no affix."
+        },
+        {
+          "name": "suffix",
+          "type": "JSX.Element",
+          "description": "Content after the input, such as a unit. Blank content draws no affix."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts. Disables the input and both stepper buttons."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts. The input is read-only and the stepper buttons do nothing."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) => void",
+          "description": "The parsed value as typed, and the clamped, rounded value on blur and on a step. Only a function counts."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.InputHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <input>: name, placeholder, data-*, aria-*, event handlers."
+        }
+      ],
+      "example": "<NumberField label=\"Quantity\" defaultValue={2} min={1} max={10} />",
+      "useWhen": [
+        "a bounded number the user may type or step (quantity, age, price)",
+        "a number with a step and bounds the buttons must not walk past"
+      ],
+      "avoidWhen": [
+        "free text (use TextField)",
+        "a continuous or visual value (use Slider or Progress)",
+        "a single choice from an options array (use Radio or Select)"
+      ],
+      "related": [
+        "TextField",
+        "Slider",
+        "InputGroup",
+        "Field"
+      ]
     }
   ]
 }
