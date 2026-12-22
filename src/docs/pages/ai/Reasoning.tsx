@@ -6,14 +6,14 @@ import { Button } from "../../../components/Button";
 import "./Reasoning.css";
 
 const props: PropRow[] = [
-  ["streaming", "boolean", "false", "True while the model is thinking. Opens the panel and shows a spinner and shimmer."],
-  ["duration", "number", "measured", "Seconds spent thinking. If omitted, measured from the streaming flag; when neither is known (a replayed log) the label is \"Reasoning\"."],
-  ["open / defaultOpen", "boolean", "-", "Controlled or initial open state. Defaults to open when streaming."],
-  ["autoClose", "boolean", "true", "Collapse about a second after streaming finishes."],
-  ["label", "JSX.Element", "-", "Replace the trigger label."],
-  ["onOpenChange", "(open: boolean) => void", "-", "Called when the panel opens or closes."],
+  ["streaming", "boolean", "false", "True while the model is thinking. Opens the panel and shows a spinner and shimmer. Only boolean true counts."],
+  ["duration", "number", "measured", "Seconds spent thinking. A finite, positive number; any other value reads as omitted. If omitted, measured from the streaming flag; when neither is known (a replayed log) the label is \"Reasoning\"."],
+  ["open / defaultOpen", "boolean", "-", "Controlled or initial open state. Only booleans count. Defaults to open when streaming."],
+  ["autoClose", "boolean", "true", "Collapse about a second after streaming finishes. Only boolean false disables it."],
+  ["label", "JSX.Element", "-", "Replace the trigger label. A blank label falls back to the generated label."],
+  ["onOpenChange", "(open: boolean) => void", "-", "Called when the panel opens or closes. Only a function counts."],
   ["children", "JSX.Element", "-", "The reasoning text."],
-  ["class", "string", "-", "Extra class names."],
+  ["class", "string", "-", "Extra class names. A non-string value draws none. Blank children draw no panel."],
 ];
 
 const THOUGHT = "The user wants to know why the build fails only in CI.\n\nLocal Node is 22, CI pins 18. The failing import uses a top-level await, which Node 18 handles in ESM only.\n\nCheck the package type field: it is missing, so the file is treated as CommonJS in CI.\n\nBest fix: set \"type\": \"module\" and align the Node version in the workflow.";
@@ -74,6 +74,20 @@ export default function ReasoningPage() {
         >
           <Reasoning duration={12} defaultOpen>{"Compared three caching strategies and picked stale-while-revalidate for its simplicity."}</Reasoning>
           <Reasoning duration={4}>{"Hidden until expanded."}</Reasoning>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts and long words" description={<>The trigger and body break unbreakable words inside themselves instead of spilling past a narrow host.</>}>
+        <Example layout="column" align="stretch" code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <Reasoning duration={12} defaultOpen label="averylongunbreakablelabelthatmustbreak">
+    averylongunbreakabletokenthatmustbreaktoo that the model repeated verbatim
+  </Reasoning>
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Reasoning duration={12} defaultOpen label="averylongunbreakablelabelthatmustbreak">
+              {"averylongunbreakabletokenthatmustbreaktoo that the model repeated verbatim"}
+            </Reasoning>
+          </div>
         </Example>
       </Section>
 

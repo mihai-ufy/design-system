@@ -8291,48 +8291,50 @@
           "name": "streaming",
           "type": "boolean",
           "required": false,
-          "description": "True while the model is still thinking. Opens the panel automatically."
+          "description": "True while the model is still thinking. Opens the panel automatically. Only boolean `true` counts."
         },
         {
           "name": "duration",
           "type": "number",
           "required": false,
-          "description": "Seconds spent thinking. When omitted it is measured from the streaming flag; if neither is known the label reads \"Reasoning\"."
+          "description": "Seconds spent thinking. A finite, positive number. Any other value reads as omitted: measured from the streaming flag, and if neither is known the label reads \"Reasoning\"."
         },
         {
           "name": "open",
           "type": "boolean",
           "required": false,
-          "description": "Controlled open state."
+          "description": "Controlled open state. Only a boolean counts; any other value reads as uncontrolled."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
-          "description": "Initial open state when uncontrolled. Defaults to open when `streaming` is true on mount."
+          "description": "Initial open state when uncontrolled. Only boolean `true` counts; otherwise it defaults to open when `streaming` is true on mount."
         },
         {
           "name": "autoClose",
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Collapse automatically shortly after streaming ends. Default true."
+          "description": "Collapse automatically shortly after streaming ends. Default true; only boolean `false` disables it."
         },
         {
           "name": "label",
           "type": "JSX.Element",
           "required": false,
-          "description": "Override the trigger label."
+          "description": "Override the trigger label. A blank string, `false` or no label falls back to the generated label."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) = void",
-          "required": false
+          "required": false,
+          "description": "Only a function counts."
         },
         {
           "name": "class",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "A non-string value draws no extra class."
         },
         {
           "name": "children",
