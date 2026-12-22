@@ -1,12 +1,13 @@
 @layer ds {
 .ds-menubar {
-  display: inline-flex; align-items: center; gap: var(--ds-space-1);
-  height: 40px; padding: var(--ds-space-1);
+  box-sizing: border-box; display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1);
+  min-height: 40px; max-width: 100%; min-width: 0; padding: var(--ds-space-1);
   background: var(--ds-surface); color: var(--ds-text);
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md);
   font-family: var(--ds-font);
 }
 .ds-menubar__trigger {
+  flex: 0 1 auto; min-width: 0; max-width: 100%; min-height: 32px; overflow-wrap: anywhere;
   display: inline-flex; align-items: center; padding: var(--ds-space-1) var(--ds-space-3);
   font: inherit; font-size: var(--ds-text-input); font-weight: var(--ds-weight-medium); color: inherit;
   background: transparent; border: 0; border-radius: var(--ds-radius-sm); cursor: pointer; outline: none; user-select: none;
@@ -14,7 +15,8 @@
 .ds-menubar__trigger:hover, .ds-menubar__trigger[data-highlighted], .ds-menubar__trigger[data-expanded] { background: var(--ds-bg-alt); }
 .ds-menubar__trigger:focus-visible { outline: 1px solid var(--ds-focus); box-shadow: var(--ds-ring); }
 .ds-menubar__trigger[data-disabled] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
-.ds-menubar__content { min-width: 12rem; }
+.ds-menubar__content { min-width: min(12rem, calc(100vw - 16px)); }
+.ds-menubar__content .ds-menu__item { overflow-wrap: anywhere; }
 .ds-menubar__item--inset { padding-inline-start: calc(var(--ds-space-3) + 22px); }
 .ds-menubar__check-item { padding-inline-start: var(--ds-space-2); }
 .ds-menubar__indicator { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
