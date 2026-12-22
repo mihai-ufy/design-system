@@ -1,6 +1,7 @@
 @layer ds {
-.ds-theme { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-surface); }
-.ds-theme__option { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: var(--ds-radius-full);
+/* Options shrink instead of pushing past a narrow host (as InputOtp slots do), keeping their 28px height. */
+.ds-theme { display: inline-flex; padding: 2px; gap: 2px; box-sizing: border-box; max-width: 100%; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-surface); }
+.ds-theme__option { flex: 0 1 28px; min-width: 0; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: var(--ds-radius-full);
   background: transparent; color: var(--ds-text-muted); cursor: pointer; touch-action: manipulation; }
 .ds-theme__option:hover { color: var(--ds-text); }
 .ds-theme__option[aria-checked="true"] { background: var(--ds-primary-soft); color: var(--ds-text); }

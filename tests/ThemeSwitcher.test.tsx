@@ -38,6 +38,11 @@ describe("ThemeSwitcher", () => {
     [{ defaultValue: "system" }, "dark", "system"],
     // Only "light" and "dark" are read from <html>.
     [{}, "sepia", "system"],
+    // An unknown or empty defaultValue reads as unset: fall back to <html>, else "system", so exactly one radio is checked and tabbable.
+    [{ defaultValue: "sepia" as Theme }, "dark", "dark"],
+    [{ defaultValue: "" as Theme }, undefined, "system"],
+    // A blank group name falls back to "Theme".
+    [{ "aria-label": "  " }, undefined, "system"],
     [{ "aria-label": "Mode", class: "c", id: "t", "data-x": "y" }, undefined, "system", { "aria-label": "Mode", class: "ds-theme c", id: "t", "data-x": "y" }],
   ])("renders %j with <html data-theme=%s>: three labelled radios with %s checked and tabbable; mounting leaves data-theme alone", (props, theme, on, group = {}) => {
     if (theme) html.dataset.theme = theme;
@@ -117,6 +122,9 @@ describe("ThemeToggle", () => {
     [undefined, {}, { type: "button", class: "ds-theme-toggle", "aria-label": "Switch to dark theme", title: "Switch to dark theme" }, "moon"],
     ["dark", {}, { type: "button", class: "ds-theme-toggle", "aria-label": "Switch to light theme", title: "Switch to light theme" }, "sun"],
     ["dark", { "aria-label": "Theme", title: "Change theme", class: "c", id: "t" }, { type: "button", class: "ds-theme-toggle c", "aria-label": "Theme", title: "Change theme", id: "t" }, "sun"],
+    // A blank name falls back to the dynamic one, and title follows a passed aria-label (docs: "Same as aria-label").
+    [undefined, { "aria-label": "  " }, { type: "button", class: "ds-theme-toggle", "aria-label": "Switch to dark theme", title: "Switch to dark theme" }, "moon"],
+    ["dark", { "aria-label": "Theme" }, { type: "button", class: "ds-theme-toggle", "aria-label": "Theme", title: "Theme" }, "sun"],
   ])("with <html data-theme=%s>, renders %j: an icon button labelled with the theme a tap switches to", (theme, props, expected, icon) => {
     if (theme) html.dataset.theme = theme;
     const b = btn(mount(() => <ThemeToggle {...props} />).container);
