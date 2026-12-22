@@ -23,3 +23,9 @@ export const group_buttons_named = always(() => groups.current.every((g) => g.bu
 // Eventually: a group can be mid-resize when the viewport width switches.
 export const group_fits_its_container = always(eventually(() => groups.current.every((g) => g.fitsParent)).within(1, "seconds"));
 export const group_control_keeps_width = always(eventually(() => groups.current.every((g) => g.controlWidth >= 64)).within(1, "seconds"));
+const addons = extract((s: State) => [...s.document.querySelectorAll(".ds-input-group__addon")].map((a) => ({
+  align: a.getAttribute("data-align"), cls: a.className,
+})));
+export const addon_align_known = always(() => addons.current.every((a) => (a.align === "start" || a.align === "end") && !/undefined|null/.test(a.cls) && a.cls === a.cls.trim()));
+const groupButtons = extract((s: State) => [...s.document.querySelectorAll(".ds-input-group__button")].map((b) => b.className));
+export const group_button_class_clean = always(() => groupButtons.current.every((c) => !/undefined|null/.test(c) && /(?:^| )ds-btn--(?:primary|secondary|ghost|danger)(?: |$)/.test(c) && /(?:^| )ds-btn--(?:sm|md|lg)(?: |$)/.test(c)));

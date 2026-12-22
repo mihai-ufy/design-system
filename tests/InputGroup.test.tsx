@@ -139,5 +139,37 @@ describe("InputGroup", () => {
     // A long button label wraps inside the button instead of pushing the control out.
     const button = container.querySelector(".ds-input-group__button")!;
     expect([getComputedStyle(button).whiteSpace, getComputedStyle(button.querySelector(".ds-btn__label")!).overflowWrap]).toEqual(["normal", "anywhere"]);
+    // The 64px floor is the outer box: content-box padding used to make it 88px and scroll a 96px host.
+    expect(getComputedStyle(container.querySelector("input")!).boxSizing).toBe("border-box");
+    expect([getComputedStyle(container.querySelector(".ds-input-group")!).minWidth, getComputedStyle(container.querySelector(".ds-input-group")!).maxWidth]).toEqual(["0px", "100%"]);
+  });
+
+  it("degenerate props read as their defaults: only boolean true disables/invalidates, unknown align/variant/size and non-string classes draw nothing extra", () => {
+    const { container } = mount(() => (
+      <>
+        <InputGroup disabled={"false" as never} invalid={1 as never} class={123 as never}>
+          <InputGroupAddon align={"middle" as never} class={"  " as never}><InputGroupText class={42 as never}>@</InputGroupText></InputGroupAddon>
+          <InputGroupInput disabled={"false" as never} />
+          <InputGroupTextarea disabled={1 as never} />
+          <InputGroupAddon align="end"><InputGroupButton variant={"bogus" as never} size={"huge" as never} disabled={"false" as never}>Go</InputGroupButton></InputGroupAddon>
+        </InputGroup>
+        <InputGroup>
+          <InputGroupAddon align="end"><InputGroupButton variant="primary" size="lg">Keep</InputGroupButton></InputGroupAddon>
+        </InputGroup>
+      </>
+    ));
+    const g = container.querySelector(".ds-input-group")!;
+    expect(g.className).toBe("ds-input-group");
+    expect(g.hasAttribute("data-disabled")).toBe(false);
+    expect(g.hasAttribute("data-invalid")).toBe(false);
+    const [start, end] = container.querySelectorAll(".ds-input-group__addon");
+    expect([start.className, start.getAttribute("data-align")]).toEqual(["ds-input-group__addon ds-input-group__addon--start", "start"]);
+    expect(container.querySelector(".ds-input-group__text")!.className).toBe("ds-input-group__text");
+    expect([container.querySelector("input")!.disabled, container.querySelector("textarea")!.disabled]).toEqual([false, false]);
+    const [go, keep] = container.querySelectorAll("button");
+    expect(go.className).toBe("ds-btn ds-btn--ghost ds-btn--sm ds-btn--square ds-input-group__button");
+    expect(go.disabled).toBe(false);
+    expect(keep.className).toBe("ds-btn ds-btn--primary ds-btn--lg ds-btn--square ds-input-group__button");
+    expect(end.className).toContain("ds-input-group__addon--end");
   });
 });
