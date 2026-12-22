@@ -16,7 +16,7 @@ const sample = [
 ];
 
 const suggestionsProps: PropRow[] = [
-  ["label", "string", '"Suggestions"', "Accessible name of the group; an aria-label attribute is ignored."],
+  ["label", "string", '"Suggestions"', "Accessible name of the group; a blank name reads as \"Suggestions\"; an aria-label attribute is ignored."],
   ["children", "JSX.Element", "-", "Suggestion buttons."],
   ["onKeyDown", "keydown handler", "-", "Runs before the arrow-key handling; preventDefault() in it skips the move."],
   ["class", "string", "-", "Extra class names."],
@@ -26,16 +26,17 @@ const suggestionsProps: PropRow[] = [
 const suggestionProps: PropRow[] = [
   ["suggestion", "string", "-", "Required. Prompt text; shown as the label when no children are given."],
   ["onSuggestionClick", "(suggestion: string) => void", "-", "Called with suggestion (not the children) on click, Enter or Space."],
-  ["variant", '"secondary" | "primary" | "ghost"', '"secondary"', "Button style."],
-  ["size", '"sm" | "md"', '"sm"', "Button height and padding."],
+  ["variant", '"secondary" | "primary" | "ghost"', '"secondary"', "Button style; any other value reads as \"secondary\"."],
+  ["size", '"sm" | "md"', '"sm"', "Button height and padding; any other value reads as \"sm\"."],
   ["disabled", "boolean", "false", "Disables the button; arrow keys skip it."],
   ["children", "JSX.Element", "suggestion", "Custom label."],
   ["class", "string", "-", "Extra class names."],
+  ["onClick", "click handler", "-", "Runs before onSuggestionClick; preventDefault() in it skips sending."],
   ["...rest", "button attributes", "-", 'Forwarded to the button (aria-label, title and so on); type defaults to "button".'],
 ];
 
 const listProps: PropRow[] = [
-  ["items", "string[]", "-", "Required. Prompts to render, one default Suggestion each."],
+  ["items", "string[]", "-", "Required. Prompts to render, one default Suggestion each; non-string, blank and duplicate entries drop."],
   ["onSelect", "(suggestion: string) => void", "-", "Called with the clicked prompt."],
   ["label", "string", '"Suggestions"', "Accessible name of the group."],
 ];
@@ -95,6 +96,19 @@ export default function SuggestionPage() {
             <Suggestion suggestion="Medium" size="md" />
             <Suggestion suggestion="Disabled" disabled />
           </Suggestions>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A chip wider than its host breaks inside the chip instead of pushing past the host; the row itself still scrolls.">
+        <Example
+          class="sgd__demo"
+          code={`<div style={{ width: "200px" }}>
+  <Suggestion suggestion="supercalifragilisticexpialidocioussupercalifragilisticexpialidocious" />
+</div>`}
+        >
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Suggestion suggestion="supercalifragilisticexpialidocioussupercalifragilisticexpialidocious" />
+          </div>
         </Example>
       </Section>
 
