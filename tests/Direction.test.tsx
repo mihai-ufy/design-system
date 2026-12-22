@@ -21,6 +21,15 @@ describe("DirectionProvider", () => {
       </DirectionProvider>
     ), ["rtl", "rtl", "ltr"], ["rtl", "ltr"]],
     ["ignores a dir attribute outside any provider", () => <div dir="rtl"><Show /><DirectionProvider><Show /></DirectionProvider></div>, ["ltr"], ["ltr", "ltr"]],
+    // Degenerate directions read as unset (inherit / "ltr"), never verbatim on dir or in the hook.
+    ["unknown direction reads as ltr", () => <DirectionProvider direction={"auto" as never}><Show /></DirectionProvider>, ["ltr"], ["ltr"]],
+    ["case and whitespace directions read as ltr", () => <DirectionProvider direction={"RTL" as never}><Show /></DirectionProvider>, ["ltr"], ["ltr"]],
+    ["blank and numeric directions read as ltr", () => <DirectionProvider direction={123 as never}><Show /></DirectionProvider>, ["ltr"], ["ltr"]],
+    ["degenerate nested direction inherits rtl instead of poisoning", () => (
+      <DirectionProvider direction="rtl">
+        <DirectionProvider direction={"bogus" as never}><Show /></DirectionProvider>
+      </DirectionProvider>
+    ), ["rtl", "rtl"], ["rtl"]],
   ])("%s", (_, ui, wrappers, hooks) => {
     const { container } = mount(ui);
     expect(dirs(container)).toEqual(wrappers);
@@ -42,5 +51,17 @@ describe("DirectionProvider", () => {
     expect([...el(o).attributes].map((a) => `${a.name}=${a.value}`).sort()).toEqual(["class=ds-direction x", "data-a=1", "dir=rtl", "lang=ar"]);
     expect(el(o).innerHTML).toBe("<b>child</b>");
     expect(getComputedStyle(el(o)).display).toBe("contents");
+
+    // Degenerate class/attrs draw the clean wrapper, not "123" classes or empty attributes:
+    // only non-blank string class entries count, blank/non-string id/title/aria-label draw
+    // nothing, and a forwarded role never lands on the display: contents wrapper.
+    const bad = mount(() => <DirectionProvider class={["x", 42, ""] as never} id="  " title={42 as never} aria-label=" " role="main" data-a="1" direction={"auto" as never}><b>child</b></DirectionProvider>).container;
+    const bel = el(bad);
+    expect(bel.className).toBe("ds-direction x");
+    expect(bel.getAttribute("dir")).toBe("ltr");
+    expect(bel.hasAttribute("role")).toBe(false);
+    expect([...bel.attributes].map((a) => `${a.name}=${a.value}`).sort()).toEqual(["class=ds-direction x", "data-a=1", "dir=ltr"]);
+    const num = mount(() => <DirectionProvider class={123 as never}><b>child</b></DirectionProvider>).container;
+    expect(el(num).className).toBe("ds-direction");
   });
 });

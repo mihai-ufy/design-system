@@ -1790,7 +1790,7 @@
           "type": "Orientation",
           "required": false,
           "default": "\"horizontal\"",
-          "description": "Scroll axis; also picks the arrow keys (Left/Right, mirrored in RTL, or Up/Down). Default \"horizontal\"."
+          "description": "Scroll axis; also picks the arrow keys (Left/Right, mirrored in RTL, or Up/Down). Default \"horizontal\"; any other value reads as \"horizontal\"."
         }
       ],
       "tokens": [
@@ -3870,7 +3870,7 @@
           "name": "direction",
           "type": "Direction",
           "required": false,
-          "description": "Text direction for the subtree. Default: a parent provider's direction (not an ancestor's `dir` attribute), else \"ltr\"."
+          "description": "Text direction for the subtree. Default: a parent provider's direction (not an ancestor's `dir` attribute), else \"ltr\". Any other value reads as unset, so it inherits the same way."
         }
       ],
       "tokens": []
