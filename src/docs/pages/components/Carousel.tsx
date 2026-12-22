@@ -17,13 +17,13 @@ import { Tooltip } from "../../../components/Tooltip";
 import "./Carousel.css";
 
 const props: PropRow[] = [
-  ["Carousel orientation", '"horizontal" | "vertical"', '"horizontal"', "Scroll axis; also selects which arrow keys navigate."],
-  ["Carousel class", "string", "-", "Extra class names on the root region."],
+  ["Carousel orientation", '"horizontal" | "vertical"', '"horizontal"', "Scroll axis; also selects which arrow keys navigate. Any other value reads as \"horizontal\"."],
+  ["Carousel class", "string", "-", "Extra class names on the root region. A non-string class draws none."],
   ["Carousel ...rest", "div attributes", "-", "aria-label (give every carousel one), id, style and so on go to the root. Your onKeyDown runs first; call preventDefault() to skip the built-in keys."],
   ["--ds-carousel-control-offset", "CSS length", "var(--ds-space-2)", "Inset of the prev/next buttons. Negative values (e.g. -44px) move them outside the slides."],
   ["CarouselContent", "div props", "-", "Scroll-snap viewport. Focusable (tabindex 0) so arrow keys, Home and End work; ref is forwarded. A vertical carousel needs a height on it."],
   ["CarouselItem", "div props", "-", "One slide (role=group, aria-roledescription=slide, labelled \"n of m\" unless you pass aria-label). Full width by default; set flex-basis for several per view."],
-  ["CarouselPrevious / CarouselNext", "button props", "-", "Page by one viewport and land on a slide; rapid clicks add up. aria-disabled at the ends so focus stays put. Children replace the default arrow icon; your onClick runs first, and preventDefault() skips the scroll."],
+  ["CarouselPrevious / CarouselNext", "button props", "-", "Page by one viewport and land on a slide; rapid clicks add up. aria-disabled at the ends so focus stays put. Always type=\"button\"; a blank aria-label keeps the default name, and only boolean true disables. Children replace the default arrow icon; your onClick runs first, and preventDefault() skips the scroll."],
 ];
 
 const slides = [1, 2, 3, 4, 5];

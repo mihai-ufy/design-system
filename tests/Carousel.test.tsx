@@ -110,6 +110,43 @@ describe("Carousel", () => {
     expect(vroot.hasAttribute("orientation")).toBe(false);
     expect([...v.container.querySelectorAll(".ds-carousel__item")].map((i) => i.getAttribute("aria-label"))).toEqual(["Cover", "2 of 2"]);
     expect(got).toBe(v.container.querySelector(".ds-carousel__viewport"));
+    // Degenerate props draw the defaults, not unstyled or unnamed markup: an unknown orientation reads as
+    // horizontal, non-string/blank class/id/title/aria-label draw nothing, a blank slide label still gets
+    // its "n of m" label, a button's `type` never becomes a submit and "false" (a string) does not disable it.
+    const bad = mount(() => (
+      <Carousel orientation={"diagonal" as never} class={123 as never} id="   " title="" aria-label="  " role="bogus">
+        <CarouselContent class={42 as never} id=" " aria-label=" ">
+          <CarouselItem class={{} as never} aria-label=" " id=" ">One</CarouselItem>
+          <CarouselItem>Two</CarouselItem>
+        </CarouselContent>
+        <CarouselPrevious class={123 as never} type="submit" aria-label=" " disabled={"false" as never} />
+        <CarouselNext />
+      </Carousel>
+    ));
+    await bad.settle();
+    const broot = bad.container.querySelector(".ds-carousel")!;
+    expect(broot.className).toBe("ds-carousel ds-carousel--horizontal");
+    expect(broot.getAttribute("data-orientation")).toBe("horizontal");
+    expect(broot.getAttribute("role")).toBe("region");
+    expect(broot.getAttribute("aria-roledescription")).toBe("carousel");
+    expect(broot.hasAttribute("id")).toBe(false);
+    expect(broot.hasAttribute("title")).toBe(false);
+    expect(broot.hasAttribute("aria-label")).toBe(false);
+    const bvp = bad.container.querySelector(".ds-carousel__viewport")!;
+    expect(bvp.className).toBe("ds-carousel__viewport");
+    expect(bvp.hasAttribute("id")).toBe(false);
+    expect(bvp.hasAttribute("aria-label")).toBe(false);
+    const bitems = [...bad.container.querySelectorAll(".ds-carousel__item")];
+    expect(bitems.map((i) => i.getAttribute("aria-label"))).toEqual(["1 of 2", "2 of 2"]);
+    expect(bitems[0].className).toBe("ds-carousel__item");
+    expect(bitems[0].hasAttribute("id")).toBe(false);
+    const [bprev, bnext] = btns(bad.container);
+    expect([bprev.type, bnext.type]).toEqual(["button", "button"]);
+    expect([bprev.getAttribute("aria-label"), bnext.getAttribute("aria-label")]).toEqual(["Previous slide", "Next slide"]);
+    expect(bprev.className).toBe("ds-carousel__btn ds-carousel__btn--prev");
+    expect(bprev.disabled).toBe(false);
+    // The base button rule carries the horizontal centring, so the pager is positioned even without an orientation class.
+    expect(getComputedStyle(bprev).top).toBe("50%");
   });
   it("buttons page to the neighbouring slide, rapid clicks step from the in-flight target, and a focused button keeps focus at the end", async () => {
     const { container, user } = mount(ui());
