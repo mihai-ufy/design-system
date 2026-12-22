@@ -6,15 +6,15 @@ import { Button } from "../../../components/Button";
 import "./Subagent.css";
 
 const props: PropRow[] = [
-  ["name", "string", "-", "Subagent name shown in the header."],
+  ["name", "string", "-", "Subagent name shown in the header. A blank or non-string value reads as \"Subagent\"."],
   ["task", "JSX.Element", "-", "Description of the delegated task."],
-  ["status", '"pending" | "running" | "completed" | "error"', '"completed"', "Run state, shown as a badge."],
-  ["tools", "SubagentToolCall[]", "-", "Tool calls with name, status, input, output, error."],
+  ["status", '"pending" | "running" | "completed" | "error"', '"completed"', "Run state, shown as a badge. Any other value reads as \"completed\"."],
+  ["tools", "SubagentToolCall[]", "-", "Tool calls with name, status, input, output, error. A non-array draws none; entries without a non-blank string name draw nothing and are not counted."],
   ["result", "JSX.Element", "-", "Final result of the run."],
-  ["error", "string", "-", "Error message when status is error."],
-  ["duration", "number", "-", "Run time in seconds."],
+  ["error", "string", "-", "Error message when status is error. A blank or non-string value draws nothing."],
+  ["duration", "number", "-", "Run time in seconds. A non-finite, negative or non-number value draws no duration."],
   ["open / defaultOpen", "boolean", "false", "Controlled / initial open state."],
-  ["onOpenChange", "(open: boolean) => void", "-", "Called when toggled."],
+  ["onOpenChange", "(open: boolean) => void", "-", "Called when toggled. Only a function counts."],
   ["children", "JSX.Element", "-", "Extra content rendered between tools and result."],
   ["class", "string", "-", "Extra class names."],
 ];
@@ -93,6 +93,22 @@ export default function SubagentPage() {
           <Subagent name="deployer" status="error" defaultOpen error="Deployment timed out after 30s."
             task="Deploy preview build."
             tools={[{ id: "b", name: "deploy", status: "error", input: { env: "preview" }, error: "ETIMEDOUT" }]} />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="In a 160px host the name and tool names break long unbreakable words inside the card, and the tool count moves to a second line instead of pushing the header sideways.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Subagent name="supercalifragilisticexpialidocious" status="completed" duration={12.4} defaultOpen
+    task="Find the supercalifragilisticexpialidocious session store."
+    tools={[{ id: "a", name: "supercalifragilisticexpialidocious_search", status: "completed", input: { q: "…" }, output: "12 results" }]}
+    result="No blocking issues." />
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Subagent name="supercalifragilisticexpialidocious" status="completed" duration={12.4} defaultOpen
+              task="Find the supercalifragilisticexpialidocious session store."
+              tools={[{ id: "a", name: "supercalifragilisticexpialidocious_search", status: "completed", input: { q: "…" }, output: "12 results" }]}
+              result="No blocking issues." />
+          </div>
         </Example>
       </Section>
 
