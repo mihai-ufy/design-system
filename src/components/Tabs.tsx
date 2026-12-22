@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, createUniqueId, For, onCleanup, Show, untrack } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { focusable, isRtl, rovingKeydown } from "./roving";
@@ -13,19 +13,36 @@ export interface TabItem {
 }
 
 export interface TabsProps {
+  /** Tabs to draw. Non-arrays read as no tabs; entries without a usable value or label, and duplicates, drop out (first wins). */
   items: TabItem[];
+  /** Selected tab (controlled). A non-string or blank value reads as uncontrolled. */
   value?: string;
+  /** Initially selected tab when uncontrolled. A non-string or blank value reads as the first tab. */
   defaultValue?: string;
+  /** Called when selection changes. Only a function counts. */
   onChange?: (value: string) => void;
+  /** Visual style. An unknown variant reads as "underline". */
   variant?: "underline" | "secondary";
+  /** Trigger size. An unknown size reads as "md". */
   size?: "sm" | "md" | "lg";
+  /** Layout and arrow-key axis. An unknown orientation reads as "horizontal". */
   orientation?: "horizontal" | "vertical";
+  /** Disables all tabs. Only boolean `true` counts. */
   disabled?: boolean;
+  /** Accessible name for the tab list. A blank or non-string name draws no attribute. */
   "aria-label"?: string;
+  /** Extra class on the root. Only a non-blank string counts. */
   class?: string;
 }
 
 const TABBABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable]:not([contenteditable="false"])';
+
+function hasContent(v: unknown): boolean {
+  if (v == null || typeof v === "boolean") return false;
+  if (typeof v === "string" || typeof v === "number") return String(v).trim().length > 0;
+  if (Array.isArray(v)) return v.some(hasContent);
+  return true;
+}
 
 /**
  * WAI-ARIA tabs with automatic activation: arrow keys (mirrored in RTL), Home and End move focus and select; only the
@@ -33,10 +50,34 @@ const TABBABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([ty
  */
 export function Tabs(props: TabsProps) {
   const uid = createUniqueId();
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? props.items[0]?.value, (v) => { if (v !== undefined) props.onChange?.(v); });
-  const orientation = () => props.orientation ?? "horizontal";
-  const isDisabled = (item: TabItem) => !!(props.disabled || item.disabled);
-  const hasPanels = () => props.items.some((item) => item.content != null);
+  // Clean once, in one place: a non-array or malformed entry must not throw (or draw a duplicate id),
+  // and only boolean `true` disables a tab.
+  const items = createMemo<TabItem[]>(() => {
+    if (!Array.isArray(props.items)) return [];
+    const seen = new Set<string>();
+    const out: TabItem[] = [];
+    for (const raw of props.items) {
+      if (!raw || typeof raw !== "object") continue;
+      const r = raw as Partial<TabItem> & { value?: unknown; disabled?: unknown };
+      const value = typeof r.value === "string" && r.value.trim() ? r.value
+        : typeof r.value === "number" && Number.isFinite(r.value) ? String(r.value) : undefined;
+      if (!value || seen.has(value) || !hasContent(r.label)) continue;
+      seen.add(value);
+      out.push({ value, label: r.label as JSX.Element, content: r.content, disabled: r.disabled === true });
+    }
+    return out;
+  });
+  const valueProp = () => (typeof props.value === "string" && props.value.trim() ? props.value : undefined);
+  const defaultProp = () => (typeof props.defaultValue === "string" && props.defaultValue.trim() ? props.defaultValue : undefined);
+  const initial = untrack(() => defaultProp() ?? items()[0]?.value ?? "");
+  const [value, setValue] = useControllable(valueProp, initial, (v) => { if (typeof props.onChange === "function") props.onChange(v); });
+  const variant = () => (props.variant === "secondary" ? "secondary" : "underline");
+  const size = () => (props.size === "sm" || props.size === "lg" ? props.size : "md");
+  const orientation = () => (props.orientation === "vertical" ? props.orientation : "horizontal");
+  const isDisabled = (item: TabItem) => props.disabled === true || item.disabled === true;
+  const ariaLabel = () => (typeof props["aria-label"] === "string" && props["aria-label"].trim() ? props["aria-label"] : undefined);
+  const rootClass = () => (typeof props.class === "string" && props.class.trim() ? props.class : undefined);
+  const hasPanels = () => items().some((item) => hasContent(item.content));
   // Values may hold characters that ids (space-separated in aria-controls/labelledby) cannot.
   const idPart = (v: string) => v.replace(/[^A-Za-z0-9-]/g, (c) => `_${c.charCodeAt(0).toString(16)}_`);
   const tabId = (v: string) => `ds-tabs-${uid}-tab-${idPart(v)}`;
@@ -44,9 +85,9 @@ export function Tabs(props: TabsProps) {
   // There is always a selected tab: the value when it names an enabled tab, else the first enabled tab (else, all
   // disabled, the value's tab or the first). It is also the tab stop.
   const selected = createMemo(() => {
-    const items = props.items;
-    const match = items.find((item) => item.value === value());
-    return (match && !isDisabled(match) ? match : items.find((item) => !isDisabled(item)) ?? match ?? items[0])?.value;
+    const list = items();
+    const match = list.find((item) => item.value === value());
+    return (match && !isDisabled(match) ? match : list.find((item) => !isDisabled(item)) ?? match ?? list[0])?.value;
   });
   // A value that cannot be selected (missing, or a disabled tab) is replaced and reported through onChange.
   createEffect(() => [selected(), value()] as const, ([sel, v]) => { if (sel !== undefined && sel !== v) setValue(sel); });
@@ -57,7 +98,7 @@ export function Tabs(props: TabsProps) {
   const tabs = () => focusable(list.querySelectorAll('[role="tab"]'));
   const onKeyDown = (e: KeyboardEvent) => {
     const target = rovingKeydown(e, tabs(), { orientation: orientation(), rtl: isRtl(list) });
-    const item = target && props.items.find((i) => tabId(i.value) === target.id);
+    const item = target && items().find((i) => tabId(i.value) === target.id);
     if (item) select(item);
     // rovingKeydown only focuses: in a strip that scrolls, the focused tab can land off-screen
     // (focus() does not scroll a scrollable ancestor reliably). Bring it into the strip's view.
@@ -80,10 +121,11 @@ export function Tabs(props: TabsProps) {
     indicator.style.setProperty("--ds-tabs-indicator-offset", `${offset}px`);
   };
   const dir = useOverlayDir();
-  createEffect(() => [selected(), orientation(), props.items, dir()], placeIndicator);
+  createEffect(() => [selected(), orientation(), items(), dir()], placeIndicator);
   if (typeof ResizeObserver !== "undefined") {
     const ro = new ResizeObserver(() => placeIndicator());
-    createEffect(() => props.items, () => {
+    createEffect(() => items(), () => {
+      if (!list) return;
       ro.disconnect();
       ro.observe(list);
       for (const tab of list.querySelectorAll('[role="tab"]')) ro.observe(tab);
@@ -102,19 +144,19 @@ export function Tabs(props: TabsProps) {
 
   return (
     <div
-      class={["ds-tabs", `ds-tabs--${props.variant ?? "underline"}`, `ds-tabs--${props.size ?? "md"}`, props.class]}
+      class={["ds-tabs", `ds-tabs--${variant()}`, `ds-tabs--${size()}`, rootClass()]}
       data-orientation={orientation()}
     >
       <div
         ref={list}
         role="tablist"
         class="ds-tabs__list"
-        aria-label={props["aria-label"]}
+        aria-label={ariaLabel()}
         aria-orientation={orientation()}
         data-orientation={orientation()}
         onKeyDown={onKeyDown}
       >
-        <For each={props.items}>{(item) => {
+        <For each={items()}>{(item) => {
           const isSelected = () => item.value === selected();
           return (
             <button
@@ -142,7 +184,7 @@ export function Tabs(props: TabsProps) {
           content the component is a plain tab strip: no empty panels (they would be tab stops). */}
       <Show when={hasPanels()}>
         <div class="ds-tabs__panels">
-          <For each={props.items}>{(item) => {
+          <For each={items()}>{(item) => {
             // The selected panel is a tab stop only when nothing inside it can take focus.
             const [hasTabbable, setHasTabbable] = createSignal(false);
             let panel!: HTMLDivElement;

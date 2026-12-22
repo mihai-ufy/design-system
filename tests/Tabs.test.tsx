@@ -23,11 +23,16 @@ describe("Tabs", () => {
     expect(container.textContent).toContain("B content"); // stays mounted, hidden via CSS
     expect(container.querySelector('[role="tabpanel"]')!.getAttribute("aria-labelledby")).toBe(tabs(container)[0].id);
   });
-  it("variant and size classes with defaults", () => {
-    const a = mount(() => <Tabs items={items} />);
+  it("variant, size and class on the root, with the strip structure", () => {
+    const a = mount(() => <Tabs items={items} class="mine" />);
     const root = a.container.querySelector(".ds-tabs")!;
     expect(root.className).toContain("ds-tabs--underline");
     expect(root.className).toContain("ds-tabs--md");
+    expect(root.classList.contains("mine")).toBe(true);
+    expect(a.container.querySelector(".ds-tabs__list")).toBeTruthy();
+    expect(a.container.querySelectorAll(".ds-tabs__trigger").length).toBe(3);
+    expect(a.container.querySelector(".ds-tabs__indicator")).toBeTruthy();
+    expect(a.container.querySelector(".ds-tabs__content")).toBeTruthy();
     const b = mount(() => <Tabs items={items} variant="secondary" size="lg" />);
     expect(b.container.querySelector(".ds-tabs")!.className).toContain("ds-tabs--secondary");
     expect(b.container.querySelector(".ds-tabs")!.className).toContain("ds-tabs--lg");
@@ -79,17 +84,6 @@ describe("Tabs", () => {
     const h = mount(() => <Tabs items={items} />);
     expect(h.container.querySelector('[role="tablist"]')!.getAttribute("aria-orientation")).not.toBe("vertical");
   });
-  it("empty items renders without crashing", () => {
-    const { container } = mount(() => <Tabs items={[]} />);
-    expect(tabs(container).length).toBe(0);
-  });
-  it("applies component classes", () => {
-    const { container } = mount(() => <Tabs items={items} />);
-    expect(container.querySelector(".ds-tabs__list")).toBeTruthy();
-    expect(container.querySelectorAll(".ds-tabs__trigger").length).toBe(3);
-    expect(container.querySelector(".ds-tabs__indicator")).toBeTruthy();
-    expect(container.querySelector(".ds-tabs__content")).toBeTruthy();
-  });
   it("a tab strip without content renders no panels, so the selected tab is the only tab stop", async () => {
     const { container, user } = mount(() => (
       <><Tabs items={[{ value: "a", label: "Alpha" }, { value: "b", label: "Beta" }]} /><button>after</button></>
@@ -106,9 +100,44 @@ describe("Tabs", () => {
     const { container } = mount(() => <Tabs items={[{ value: "a", label: "Alpha", content: "A" }, { value: "b", label: "Beta" }]} />);
     expect(container.querySelectorAll(".ds-tabs__content").length).toBe(2);
   });
-  it("passes class to the root", () => {
-    const { container } = mount(() => <Tabs items={items} class="mine" />);
-    expect(container.querySelector(".ds-tabs")!.classList.contains("mine")).toBe(true);
+});
+
+describe("Tabs degenerate props", () => {
+  // One table for every malformed-items shape: each row names the tabs that survive, and how many panels draw.
+  it.each([
+    ["undefined items", undefined, [], 0],
+    ["non-array items", "a", [], 0],
+    ["empty items", [], [], 0],
+    ["null and non-object entries", [null, 42, { value: "a", label: "A" }], ["A"], 0],
+    ["blank and non-string values", [{ value: "", label: "Blank" }, { value: "  ", label: "Space" }, { value: null, label: "Null" }, { value: "b", label: "B" }], ["B"], 0],
+    ["finite numeric values", [{ value: 42, label: "FortyTwo" }], ["FortyTwo"], 0],
+    ["blank labels", [{ value: "a", label: "  " }, { value: "b", label: "" }, { value: "c", label: "C" }], ["C"], 0],
+    ["duplicate values keep the first", [{ value: "a", label: "One" }, { value: "a", label: "Two" }, { value: "b", label: "Bee" }], ["One", "Bee"], 0],
+    ["only boolean true disables", [{ value: "a", label: "A", disabled: "false" as any }, { value: "b", label: "B", disabled: true }], ["A", "B"], 0],
+    ["blank content draws no panels", [{ value: "a", label: "A", content: "  " }], ["A"], 0],
+  ] as const)("items: %s", (_name, raw, labels, panels) => {
+    const { container } = mount(() => <Tabs items={raw as any} />);
+    expect(tabs(container).map((t) => t.textContent)).toEqual(labels);
+    expect(container.querySelectorAll('[role="tabpanel"]').length).toBe(panels);
+    const ids = tabs(container).map((t) => t.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+  it("unknown variant, size and orientation fall back; disabled, onChange, aria-label and class sanitize", async () => {
+    const { container, user } = mount(() => (
+      <Tabs items={[{ value: "a", label: "A" }, { value: "b", label: "B" }]} variant={"weird" as any} size={"xxl" as any}
+        orientation={"diagonal" as any} disabled={"false" as any} onChange={"nope" as any} aria-label={"  " as any} class={123 as any} />
+    ));
+    const root = container.querySelector(".ds-tabs")!;
+    expect(root.className).toContain("ds-tabs--underline");
+    expect(root.className).toContain("ds-tabs--md");
+    expect(root.className).not.toContain("123");
+    expect(root.className).not.toContain("weird");
+    expect(container.querySelector('[role="tablist"]')!.getAttribute("data-orientation")).toBe("horizontal");
+    expect(container.querySelector('[role="tablist"]')!.hasAttribute("aria-label")).toBe(false);
+    expect(tabs(container)[0].hasAttribute("disabled")).toBe(false);
+    // A non-function onChange must not throw on selection.
+    await user.click(tabs(container)[1]); await settle();
+    expect(tabs(container)[1].getAttribute("aria-selected")).toBe("true");
   });
 });
 
@@ -189,6 +218,18 @@ describe("Tabs keyboard", () => {
     expect(getComputedStyle(tabs(container)[0]).flexShrink).toBe("0");
     expect(getComputedStyle(container.querySelector(".ds-tabs")!).minWidth).toBe("0px");
     expect(getComputedStyle(container.querySelector(".ds-tabs__content")!).overflowWrap).toBe("break-word");
+    // Narrow hosts: root/list/panels/trigger cap at their host, and a vertical trigger wraps
+    // its label instead of clipping it past the list.
+    for (const el of [container.querySelector(".ds-tabs")!, list, container.querySelector(".ds-tabs__panels")!, tabs(container)[0]])
+      expect(getComputedStyle(el).boxSizing).toBe("border-box");
+    expect(getComputedStyle(container.querySelector(".ds-tabs")!).maxWidth).toBe("100%");
+    expect(getComputedStyle(list).maxWidth).toBe("100%");
+    const vertical = mount(() => <Tabs items={items} orientation="vertical" />);
+    const vTrigger = vertical.container.querySelector(".ds-tabs__trigger")!;
+    expect(getComputedStyle(vTrigger).whiteSpace).toBe("normal");
+    expect(getComputedStyle(vTrigger).overflowWrap).toBe("anywhere");
+    // The vertical list is capped so the panels keep width in a narrow host.
+    expect(getComputedStyle(vertical.container.querySelector(".ds-tabs__list")!).flexBasis).toBe("50%");
   });
 });
 

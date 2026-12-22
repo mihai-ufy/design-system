@@ -11,16 +11,16 @@ const items = [
 const withDisabled = [...items, { value: "beta", label: "Beta", content: "Beta features.", disabled: true }];
 
 const props: PropRow[] = [
-  ["items", "TabItem[]", "-", "Tabs: { value, label, content?, disabled? }. With no content on any item only the tab strip renders."],
-  ["value", "string", "-", "Selected tab (controlled)."],
-  ["defaultValue", "string", "first tab", "Initially selected tab when uncontrolled."],
-  ["onChange", "(value: string) => void", "-", "Called when selection changes."],
-  ["variant", '"underline" | "secondary"', '"underline"', "Visual style."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size."],
-  ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Layout and arrow-key axis."],
-  ["disabled", "boolean", "false", "Disables all tabs."],
-  ["aria-label", "string", "-", "Accessible name for the tab list."],
-  ["class", "string", "-", "Extra class on the root."],
+  ["items", "TabItem[]", "-", "Tabs: { value, label, content?, disabled? }. Non-arrays read as no tabs; entries without a usable value or label, and duplicates, drop out. With no content on any item only the tab strip renders."],
+  ["value", "string", "-", "Selected tab (controlled). A blank or non-string value reads as uncontrolled."],
+  ["defaultValue", "string", "first tab", "Initially selected tab when uncontrolled. A blank or non-string value reads as the first tab."],
+  ["onChange", "(value: string) => void", "-", "Called when selection changes. Only a function counts."],
+  ["variant", '"underline" | "secondary"', '"underline"', "Visual style. An unknown variant reads as \"underline\"."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size. An unknown size reads as \"md\"."],
+  ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Layout and arrow-key axis. An unknown orientation reads as \"horizontal\"."],
+  ["disabled", "boolean", "false", "Disables all tabs. Only boolean `true` counts."],
+  ["aria-label", "string", "-", "Accessible name for the tab list. A blank or non-string name draws no attribute."],
+  ["class", "string", "-", "Extra class on the root. Only a non-blank string counts."],
 ];
 
 const itemsCode = `const items = [
@@ -75,6 +75,30 @@ ${itemsCode}
             { value: "security", label: "Security policies", content: "Sessions, tokens and audit log." },
             { value: "webhooks", label: "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", content: "Open https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd for the delivery log." },
           ]} aria-label="Many tabs" />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="In a 160px host the horizontal strip scrolls inside itself and a vertical trigger wraps its label, instead of pushing the page sideways.">
+        <Example layout="column" align="stretch" code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Tabs items={[
+    { value: "overview", label: "Overview", content: "Traffic, deployments and alerts." },
+    { value: "supercalifragilisticexpialidocious", label: "supercalifragilisticexpialidocious", content: "Open https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa for the log." },
+  ]} aria-label="Narrow horizontal tabs" />
+  <Tabs items={[
+    { value: "overview", label: "Overview", content: "Traffic, deployments and alerts." },
+    { value: "supercalifragilisticexpialidocious", label: "supercalifragilisticexpialidocious", content: "Open https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa for the log." },
+  ]} orientation="vertical" aria-label="Narrow vertical tabs" />
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Tabs items={[
+              { value: "overview", label: "Overview", content: "Traffic, deployments and alerts." },
+              { value: "supercalifragilisticexpialidocious", label: "supercalifragilisticexpialidocious", content: "Open https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa for the log." },
+            ]} aria-label="Narrow horizontal tabs" />
+            <Tabs items={[
+              { value: "overview", label: "Overview", content: "Traffic, deployments and alerts." },
+              { value: "supercalifragilisticexpialidocious", label: "supercalifragilisticexpialidocious", content: "Open https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa for the log." },
+            ]} orientation="vertical" aria-label="Narrow vertical tabs" />
+          </div>
         </Example>
       </Section>
 
