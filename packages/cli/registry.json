@@ -3927,6 +3927,88 @@
       ]
     },
     {
+      "name": "Stepper",
+      "status": "available",
+      "category": "navigation",
+      "description": "Multi-step progress indicator: horizontal or vertical steps with numbers or check marks, linear by default, optional labels under markers and active-step content.",
+      "keywords": [
+        "stepper",
+        "steps",
+        "wizard",
+        "progress",
+        "multistep",
+        "flow",
+        "checkout"
+      ],
+      "import": "Stepper",
+      "props": [
+        {
+          "name": "steps",
+          "type": "StepperStep[]",
+          "description": "Steps to draw: label, optional description, icon, content, disabled and completed. Entries without a usable label drop out."
+        },
+        {
+          "name": "activeStep",
+          "type": "number",
+          "description": "Active step index (controlled). Non-numbers read as 0; out-of-range values clamp to the first/last step."
+        },
+        {
+          "name": "defaultActiveStep",
+          "type": "number",
+          "default": "0",
+          "description": "Initially active step when uncontrolled; cleaned the same way as activeStep."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "horizontal",
+          "description": "Layout; any other value reads as \"horizontal\"."
+        },
+        {
+          "name": "alternativeLabel",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts, and only horizontally: the label sits under its marker."
+        },
+        {
+          "name": "nonLinear",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts: every enabled step is selectable, not just completed steps and the next one."
+        },
+        {
+          "name": "onChange",
+          "type": "(activeStep: number) => void",
+          "description": "Called with the new active index when a step is pressed, also when controlled. Only a function counts."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.OlHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root ol: id, data-*, and aria-label."
+        }
+      ],
+      "example": "<Stepper steps={[{ label: \"Cart\" }, { label: \"Payment\" }, { label: \"Done\" }]} defaultActiveStep={1} onChange={(step) => save(step)} />",
+      "useWhen": [
+        "multi-step flows such as checkout, onboarding or wizards",
+        "showing progress through a sequence the user moves through step by step"
+      ],
+      "avoidWhen": [
+        "a single value's progress (use Progress or Gauge)",
+        "content tabs (use Tabs)",
+        "one-off navigation (use Pagination or Breadcrumb)"
+      ],
+      "related": [
+        "Progress",
+        "Tabs",
+        "Pagination"
+      ]
+    },
+    {
       "name": "Stack",
       "status": "available",
       "category": "layout",

@@ -10518,6 +10518,98 @@
       ]
     },
     {
+      "name": "Stepper",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "stepper",
+      "import": {
+        "name": "Stepper",
+        "from": "@neaguio/design-system/stepper"
+      },
+      "file": "packages/core/src/components/Stepper.tsx",
+      "description": "A multi-step progress indicator: an ordered list of steps, the active one marked with `aria-current=\"step\"`. Completed steps show a check, the rest their number (or a custom `icon`). Linear by default: pressing a step only moves to a completed step or the next one; `nonLinear` makes every enabled step selectable. Content renders under the active step.",
+      "inherits": [
+        "Omit<JSX.OlHTMLAttributes<HTMLOListElement>, \"onChange\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "steps",
+          "type": "StepperStep[]",
+          "required": true,
+          "description": "Steps to draw. Non-arrays read as no steps; entries without a usable label drop out."
+        },
+        {
+          "name": "activeStep",
+          "type": "number",
+          "required": false,
+          "description": "Active step index (controlled). Non-numbers read as 0; out-of-range values clamp to the first/last step."
+        },
+        {
+          "name": "defaultActiveStep",
+          "type": "number",
+          "required": false,
+          "default": "0",
+          "description": "Initially active step when uncontrolled. Cleaned the same way as `activeStep`. Default 0."
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false,
+          "default": "\"horizontal\"",
+          "values": [
+            "horizontal",
+            "vertical"
+          ],
+          "description": "Layout. Default \"horizontal\"; any other value reads as \"horizontal\"."
+        },
+        {
+          "name": "alternativeLabel",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts, and only horizontally: the label sits under its marker. Default false."
+        },
+        {
+          "name": "nonLinear",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts: every enabled step is selectable, not just completed steps and the next one. Default false."
+        },
+        {
+          "name": "onChange",
+          "type": "(activeStep: number) = void",
+          "required": false,
+          "description": "Called with the new active index when a step is pressed, also when controlled. Only a function counts."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-border",
+        "--ds-leading-normal",
+        "--ds-on-primary",
+        "--ds-primary",
+        "--ds-primary-soft",
+        "--ds-radius-full",
+        "--ds-radius-sm",
+        "--ds-space-1",
+        "--ds-space-2",
+        "--ds-space-3",
+        "--ds-space-6",
+        "--ds-stepper-marker",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-md",
+        "--ds-text-muted",
+        "--ds-text-sm"
+      ]
+    },
+    {
       "name": "Subagent",
       "package": "@neaguio/design-system",
       "kind": "component",

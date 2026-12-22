@@ -10,6 +10,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 - `Rating`: a star rating input (MUI-style) — one `role="radio"` button per step in a `radiogroup` (arrow keys move it, Home/End jump, checked star is the single tab stop), optional `precision={0.5}` half stars, `max` capped at 10, `size`, `readOnly`/`disabled` and controlled-or-uncontrolled `value` with degenerate-prop guards. Second component from `docs/components-list-to-be-implemented.md`.
 
+- `Stepper`: a multi-step progress indicator (MUI-style) — horizontal or vertical, numbered or check-marked completed steps, linear by default with `nonLinear` jumps, `alternativeLabel`, descriptions, custom icons and active-step content, controlled-or-uncontrolled `activeStep` with degenerate-prop guards. Third component from `docs/components-list-to-be-implemented.md`.
+
 
 ## [0.6.1] - 2026-12-22
 
