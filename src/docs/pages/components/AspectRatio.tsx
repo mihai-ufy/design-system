@@ -4,7 +4,7 @@ import { AspectRatio } from "../../../components/AspectRatio";
 import "./AspectRatio.css";
 
 const props: PropRow[] = [
-  ["ratio", "number", "1", "Width divided by height, e.g. 16 / 9."],
+  ["ratio", "number", "1", "Width divided by height, e.g. 16 / 9. Non-finite, non-positive or non-number values read as 1, and the ratio clamps to 1/16…16."],
   ["class", "string", "-", "Extra class names."],
   ["style", "JSX.CSSProperties", "-", "Extra inline styles (object form)."],
 ];
@@ -19,6 +19,16 @@ export default function AspectRatioPage() {
 </AspectRatio>`}>
         <div class="asr__cell asr__cell--hero"><AspectRatio ratio={16 / 9}><Box label="16 / 9" /></AspectRatio></div>
       </Example>
+
+      <Section title="Narrow hosts" description="The box gives up width first: in a 160px host it shrinks to the host and keeps its ratio instead of pushing the page sideways.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <AspectRatio ratio={16 / 9}>…</AspectRatio>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <AspectRatio ratio={16 / 9}><Box label="16 / 9 in 160px" /></AspectRatio>
+          </div>
+        </Example>
+      </Section>
 
       <Section title="Usage">
         <Code code={`import { AspectRatio } from "@neaguio/design-system";
