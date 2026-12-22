@@ -5710,37 +5710,37 @@
             "start-start",
             "end-start"
           ],
-          "description": "Where the menu opens (default \"bottom-start\"); start and end follow the text direction; it flips when there is no room."
+          "description": "Where the menu opens (default \"bottom-start\"); start and end follow the text direction; it flips when there is no room. An unknown placement reads as \"bottom-start\"."
         },
         {
           "name": "disabled",
           "type": "boolean",
           "required": false,
-          "description": "Disables the trigger button (native disabled), so the menu can't open (default false)."
+          "description": "Disables the trigger button (native disabled), so the menu can't open (default false). Only boolean `true` counts. With no selectable item the trigger disables itself."
         },
         {
           "name": "triggerVariant",
           "type": "ButtonProps[\"variant\"]",
           "required": false,
-          "description": "Button variant of the trigger (default \"secondary\")."
+          "description": "Button variant of the trigger (default \"secondary\"); an unknown variant reads as \"secondary\"."
         },
         {
           "name": "triggerSize",
           "type": "ButtonProps[\"size\"]",
           "required": false,
-          "description": "Button size of the trigger (default \"md\")."
+          "description": "Button size of the trigger (default \"md\"); an unknown size reads as \"md\"."
         },
         {
           "name": "triggerShape",
           "type": "ButtonProps[\"shape\"]",
           "required": false,
-          "description": "Button shape of the trigger (default \"square\"); \"circle\" for an icon-only trigger such as \"⋯\"."
+          "description": "Button shape of the trigger (default \"square\"); \"circle\" for an icon-only trigger such as \"⋯\". An unknown shape reads as \"square\"."
         },
         {
           "name": "triggerClass",
           "type": "string",
           "required": false,
-          "description": "Replaces the trigger's classes entirely, `ds-menu__trigger` included (overrides `triggerVariant` / `triggerSize` / `triggerShape`)."
+          "description": "Replaces the trigger's classes entirely, `ds-menu__trigger` included (overrides `triggerVariant` / `triggerSize` / `triggerShape`). A blank one reads as the generated classes."
         },
         {
           "name": "aria-label",

@@ -24,20 +24,30 @@ const menuItem = (extra: Record<string, string>, ...children: unknown[]) =>
 const label = (text: string) => ["span", { class: "ds-menu__label" }, text];
 const triggerClass = (variant: string, size: string, shape: string) => `ds-btn ds-btn--${variant} ds-btn--${size} ds-btn--${shape} ds-menu__trigger`;
 
-it.each<[Partial<MenuProps>, Record<string, string>]>([
+// A third element, when given, replaces the default single item: a menu with nothing selectable disables its
+// trigger instead of opening an empty panel. Unknown variants, sizes, shapes and placements, a blank
+// triggerClass and a non-boolean disabled all read as the defaults.
+it.each<[Partial<MenuProps>, Record<string, string>, MenuProps["items"]?]>([
   [{ "aria-label": "More" }, { class: triggerClass("secondary", "md", "square"), "aria-label": "More" }],
   [{ triggerVariant: "ghost", triggerSize: "sm" }, { class: triggerClass("ghost", "sm", "square") }],
   [{ triggerVariant: "ghost", triggerShape: "circle", "aria-label": "Row actions" }, { class: triggerClass("ghost", "md", "circle"), "aria-label": "Row actions" }],
   // triggerClass replaces every trigger class, ds-menu__trigger included, whatever triggerVariant says.
   [{ triggerClass: "x", triggerVariant: "ghost" }, { class: "x" }],
   [{ disabled: true }, { class: triggerClass("secondary", "md", "square"), disabled: "" }],
-])("trigger %j: a closed menu button with these attributes; a click opens it unless disabled", async (props, expected) => {
-  const { container, user } = mount(() => <Menu trigger="Actions" items={[{ label: "One" }]} {...props} />);
+  [{ triggerVariant: "bogus" as unknown as MenuProps["triggerVariant"], triggerSize: "xl" as unknown as MenuProps["triggerSize"], triggerShape: "round" as unknown as MenuProps["triggerShape"] }, { class: triggerClass("secondary", "md", "square") }],
+  [{ placement: "sideways" as unknown as MenuProps["placement"] }, { class: triggerClass("secondary", "md", "square") }],
+  [{ triggerClass: "   " }, { class: triggerClass("secondary", "md", "square") }],
+  [{ disabled: "false" as unknown as boolean }, { class: triggerClass("secondary", "md", "square") }],
+  [{}, { class: triggerClass("secondary", "md", "square"), disabled: "" }, []],
+  [{}, { class: triggerClass("secondary", "md", "square"), disabled: "" }, [{ type: "separator" }]],
+  [{}, { class: triggerClass("secondary", "md", "square"), disabled: "" }, [{ label: "Only", disabled: true }]],
+])("trigger %j with items %j: a closed menu button with these attributes; a click opens it unless disabled", async (props, expected, items) => {
+  const { container, user } = mount(() => <Menu trigger="Actions" items={items ?? [{ label: "One" }]} {...props} />);
   const t = container.querySelector("button")!;
   expect(attrs(t)).toEqual({ type: "button", id: expect.stringMatching(/^ds-menu-.+-trigger$/), "aria-haspopup": "true", "aria-expanded": "false", ...expected });
   expect([t.textContent, menu()]).toEqual(["Actions", null]);
   await user.click(t); await settle();
-  expect(!!menu()).toBe(!props.disabled);
+  expect(!!menu()).toBe(!("disabled" in expected));
 });
 
 it("a click opens a portaled menu labelled by its trigger, with every kind of entry; an item press selects and closes it, a disabled item does nothing; the trigger, an outside press and Escape close it", async () => {
@@ -46,9 +56,15 @@ it("a click opens a portaled menu labelled by its trigger, with every kind of en
     <button>outside</button>
     <Menu trigger="Actions" aria-label="More" items={[
       { label: "Copy", icon: "I", shortcut: "⌘C", onSelect: copy },
-      { label: "Docs", href: "/docs" },
+      { label: "Docs", href: "  /docs  " },
+      // Degenerate entries clean out of the same render: a blank label drops, and hrefs a URL parser
+      // would still run (tab-embedded or data:) render as plain items, never as links.
+      { label: "  " },
+      { label: "Scripted", href: "java\tscript:alert(1)" },
+      { label: "Payload", href: "data:text/html,x" },
       { type: "separator" },
       { type: "group", label: "Group A", items: [{ label: "Plain" }, { label: "Archived", disabled: true, onSelect: archived }] },
+      { type: "group", label: "   ", items: [{ label: "Orphan" }] },
       { label: "Delete", danger: true },
     ]} />
   </>);
@@ -57,12 +73,16 @@ it("a click opens a portaled menu labelled by its trigger, with every kind of en
   expect(tree(menu()!)).toEqual(["div", { role: "menu", tabindex: "-1", "data-expanded": "", dir: "ltr", class: "ds-menu" }, [
     menuItem({}, ["span", { class: "ds-menu__icon", "aria-hidden": "true" }, "I"], label("Copy"), ["kbd", { class: "ds-menu__shortcut" }, "⌘C"]),
     ["a", { href: "/docs", class: "ds-menu__item", role: "menuitem", tabindex: "-1", "data-menu-item": "" }, [label("Docs")]],
+    menuItem({}, label("Scripted")),
+    menuItem({}, label("Payload")),
     ["hr", { class: "ds-menu__separator" }, ""],
     ["div", { role: "group", class: "ds-menu__group" }, [
       ["div", { class: "ds-menu__group-label" }, "Group A"],
       menuItem({}, label("Plain")),
       menuItem({ "aria-disabled": "true", "data-disabled": "" }, label("Archived")),
     ]],
+    // A group with a blank label draws no label div (and no aria-labelledby on the group).
+    ["div", { role: "group", class: "ds-menu__group" }, [menuItem({}, label("Orphan"))]],
     menuItem({ class: "ds-menu__item ds-menu__item--danger" }, label("Delete")),
   ]]);
   const group = menu()!.querySelector('[role="group"]')!;
