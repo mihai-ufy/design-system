@@ -13,18 +13,37 @@ describe("Text", () => {
     expect(el.className).toContain("ds-text--default");
     expect(el.className).not.toContain("truncate");
     expect(el.className).not.toContain("mono");
+    expect(el.className.trim()).toBe("ds-text ds-text--md ds-text--regular ds-text--default");
+    expect(el.className).toBe(el.className.trim());
+    expect(el.className).not.toContain("undefined");
   });
   it.each(["span", "div", "h1", "h2", "h3", "h4", "label", "strong", "em"] as const)("as=%s", (as) => {
     const { container } = mount(() => <Text as={as}>x</Text>);
     expect(container.firstElementChild!.tagName).toBe(as.toUpperCase());
   });
-  it("applies size/weight/color", () => {
+  it("unknown, empty, non-string or missing `as` reads as a p instead of rendering another element or nothing", () => {
+    for (const as of ["script", "h5", "marquee", "", "P", 42, null, undefined] as const) {
+      const { container } = mount(() => <Text as={as as never}>x</Text>);
+      expect(container.firstElementChild!.tagName).toBe("P");
+      expect(container.firstElementChild!.textContent).toBe("x");
+    }
+  });
+  it("applies size/weight/color, and degenerate ones read as the defaults", () => {
+    useStyles("src/components/Text.css");
     const { container } = mount(() => <Text size="xl" weight="semibold" color="danger">x</Text>);
     const c = container.firstElementChild!.className;
     expect(c).toContain("ds-text--xl");
     expect(c).toContain("ds-text--semibold");
     expect(c).toContain("ds-text--danger");
     expect(c).not.toContain("ds-text--md");
+    // Unknown, empty, cased or non-string values draw no unstyled class: the defaults' declarations apply.
+    for (const props of [{ size: "huge" }, { size: "XL" }, { size: 42 }, { size: "" }, { weight: "black" }, { weight: 700 }, { color: "neon" }, { color: "DEFAULT" }, { color: null }] as const) {
+      const { container: d } = mount(() => <Text {...props as never}>x</Text>);
+      const el = d.firstElementChild!;
+      expect(el.className.trim()).toBe("ds-text ds-text--md ds-text--regular ds-text--default");
+      expect(getComputedStyle(el).fontSize).toBe("15px"); // 0.9375rem, --ds-text-md
+      expect(getComputedStyle(el).fontWeight).toBe("400");
+    }
   });
   it("truncate and mono flags", () => {
     useStyles("src/components/Text.css");
@@ -39,6 +58,12 @@ describe("Text", () => {
     expect(cs.overflow).toBe("hidden");
     expect(cs.whiteSpace).toBe("nowrap");
     expect(cs.textOverflow).toBe("ellipsis");
+    // Only boolean true counts: a truthy string or number (including "false") draws neither class.
+    for (const props of [{ truncate: "yes" }, { truncate: "false" }, { truncate: 1 }, { mono: 1 }, { mono: "true" }] as const) {
+      const { container: d } = mount(() => <Text {...props as never}>x</Text>);
+      expect(d.firstElementChild!.className).not.toContain("ds-text--truncate");
+      expect(d.firstElementChild!.className).not.toContain("ds-text--mono");
+    }
   });
   it("long words break and the text can give up width as a flex or grid item", () => {
     useStyles("src/components/Text.css");
@@ -86,6 +111,9 @@ describe("Text", () => {
     expect(both.className).toContain("ds-text--truncate");
     expect(both.className).not.toContain("ds-text--clamp");
     expect(both.hasAttribute("style")).toBe(false);
+    const stringTruncate = mount(() => <Text lines={2} truncate={"false" as never}>x</Text>);
+    expect(stringTruncate.container.firstElementChild!.className).toContain("ds-text--clamp");
+    expect(stringTruncate.container.firstElementChild!.className).not.toContain("ds-text--truncate");
   });
   it("merges custom class and forwards attributes without leaking props", () => {
     const { container } = mount(() => <Text class="extra" id="a" data-x="1" aria-label="L">x</Text>);
@@ -107,19 +135,10 @@ describe("Text", () => {
     const { container } = mount(() => <Text as="span" size="sm" weight="medium" color="muted" truncate mono class="k">x</Text>);
     const el = container.firstElementChild!;
     expect([...el.attributes].map((a) => a.name)).toEqual(["class"]);
-    const d = mount(() => <Text>x</Text>).container.firstElementChild!;
-    expect(d.className.trim()).toBe("ds-text ds-text--md ds-text--regular ds-text--default");
-    expect(d.className).not.toContain("undefined");
   });
 });
 
 describe("Text class", () => {
-  it("has no stray whitespace or 'undefined'", () => {
-    const { container } = mount(() => <Text>hi</Text>);
-    const c = container.firstElementChild!.getAttribute("class")!;
-    expect(c).toBe(c.trim());
-    expect(c).not.toContain("undefined");
-  });
   it("size and weight \"inherit\" set no token class and keep the surrounding size, line height and weight", () => {
     useStyles("src/components/Text.css");
     const { container } = mount(() => (

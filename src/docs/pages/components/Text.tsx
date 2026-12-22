@@ -4,13 +4,13 @@ import { Text } from "../../../components/Text";
 import { Stack } from "../../../components/Stack";
 
 const props: PropRow[] = [
-  ["as", "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"label\" | \"strong\" | \"em\"", "\"p\"", "Rendered element."],
-  ["size", "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"inherit\"", "\"md\"", "Font size token; \"inherit\" keeps the size and line height of the surrounding text."],
-  ["weight", "\"regular\" | \"medium\" | \"semibold\" | \"inherit\"", "\"regular\"", "Font weight; \"inherit\" keeps the surrounding weight."],
-  ["color", "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\" | \"warning\"", "\"default\"", "Text color token. Primary, danger, success and warning use the --ds-*-text tokens."],
-  ["truncate", "boolean", "false", "Single line with ellipsis."],
+  ["as", "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"label\" | \"strong\" | \"em\"", "\"p\"", "Rendered element. Any other value reads as \"p\"."],
+  ["size", "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"inherit\"", "\"md\"", "Font size token; \"inherit\" keeps the size and line height of the surrounding text. Any other value reads as \"md\"."],
+  ["weight", "\"regular\" | \"medium\" | \"semibold\" | \"inherit\"", "\"regular\"", "Font weight; \"inherit\" keeps the surrounding weight. Any other value reads as \"regular\"."],
+  ["color", "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\" | \"warning\"", "\"default\"", "Text color token. Primary, danger, success and warning use the --ds-*-text tokens. Any other value reads as \"default\"."],
+  ["truncate", "boolean", "false", "Single line with ellipsis. Only boolean `true` counts."],
   ["lines", "number", "-", "Wraps up to this many lines, then ends the last one with an ellipsis. Fractions round down; below 1 or non-finite does not clamp, and `truncate` wins when both are given."],
-  ["mono", "boolean", "false", "Monospace font."],
+  ["mono", "boolean", "false", "Monospace font. Only boolean `true` counts."],
   ["class", "string", "-", "Extra class names."],
 ];
 
