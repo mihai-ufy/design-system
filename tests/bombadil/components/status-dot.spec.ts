@@ -11,4 +11,4 @@ const dots = extract((s: State) =>
   })));
 // Either decorative (aria-hidden) or exposed as a labelled image, never both nor neither.
 export const dot_decorative_or_labelled = always(() =>
-  dots.current.every((x) => (x.hidden === "true" && x.role === null && x.label === "") || (x.hidden === null && x.role === "img" && x.label.length > 0)));
+  dots.current.every((x) => (x.hidden === "true" && x.role === null && x.label === "") || (x.hidden === null && x.role === "img" && x.label.trim().length > 0)));
