@@ -51,6 +51,7 @@ describe("Tool", () => {
     ["output-error", "Error", "danger"],
     ["output-denied", "Denied", "danger"],
     ["interrupted", "Interrupted", "neutral"],
+    ["bogus" as ToolState, "Unknown", "neutral"],
   ] as [ToolState, string, string][])("ToolStatus %s says %s in the %s tone; only a running call spins", (state, label, tone) => {
     const { container } = mount(() => <ToolStatus state={state} />);
     const badge = container.firstElementChild!;
@@ -60,6 +61,8 @@ describe("Tool", () => {
     expect(container.querySelector("[role=status]")?.getAttribute("aria-label") ?? null).toBe(state === "input-available" ? "Running" : null);
   });
 
+  const circular: Record<string, unknown> = {};
+  circular.self = circular;
   it.each<{ what: string; props: ToolOutputProps; heading: string | null; title?: string; code?: string; alert?: string }>([
     { what: "structured output is labelled json", props: { output: { ok: true } }, heading: "Result", title: "json", code: '{\n  "ok": true\n}\n' },
     { what: "a string is shown as is, labelled text", props: { output: "total 0" }, heading: "Result", title: "text", code: "total 0\n" },
@@ -68,6 +71,8 @@ describe("Tool", () => {
     { what: "an error replaces the output", props: { output: "x", errorText: "Boom" }, heading: "Error", alert: "Boom" },
     { what: "an error alone", props: { errorText: "Boom" }, heading: "Error", alert: "Boom" },
     { what: "nothing without output or error", props: {}, heading: null },
+    { what: "a circular output prints [Circular] instead of throwing", props: { output: circular }, heading: "Result", title: "json", code: '{\n  "self": "[Circular]"\n}\n' },
+    { what: "a BigInt output prints instead of throwing", props: { output: { n: 10n } }, heading: "Result", title: "json", code: '{\n  "n": 10\n}\n' },
   ])("ToolOutput: $what", ({ props, heading, title, code, alert }) => {
     const { container } = mount(() => <ToolOutput {...props} />);
     expect(container.querySelector(".ds-tool__heading")?.textContent ?? null).toBe(heading);
@@ -75,5 +80,18 @@ describe("Tool", () => {
     expect(container.querySelector("pre")?.textContent ?? null).toBe(code ?? null);
     expect(container.querySelector("[role=alert]")?.textContent ?? null).toBe(alert ?? null);
     expect(container.innerHTML === "").toBe(heading === null);
+  });
+});
+
+describe("ToolInput", () => {
+  const circular: Record<string, unknown> = {};
+  circular.self = circular;
+  it.each<{ what: string; input: unknown; code: string }>([
+    { what: "a circular input prints [Circular] instead of throwing", input: circular, code: '{\n  "self": "[Circular]"\n}\n' },
+    { what: "a BigInt input prints instead of throwing", input: { n: 10n }, code: '{\n  "n": 10\n}\n' },
+  ])("ToolInput: $what", ({ input, code }) => {
+    const { container } = mount(() => <ToolInput input={input} />);
+    expect(container.querySelector(".ds-tool__heading")?.textContent).toBe("Parameters");
+    expect(container.querySelector("pre")?.textContent).toBe(code);
   });
 });
