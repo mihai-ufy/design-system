@@ -5,20 +5,20 @@ import { Textarea } from "../../../components/Textarea";
 import "./Textarea.css";
 
 const props: PropRow[] = [
-  ["label", "string", "-", "Visible label, linked to the textarea. Required unless you pass aria-label or aria-labelledby."],
+  ["label", "string", "-", "Visible label, linked to the textarea. Required unless you pass aria-label or aria-labelledby. A blank or non-string value draws no label."],
   ["aria-label / aria-labelledby", "string", "-", "Accessible name when there is no visible label; one of label, aria-label or aria-labelledby is required."],
-  ["hint", "string", "-", "Helper text below the field."],
-  ["error", "string", "-", "Error message; marks the field invalid and replaces the hint."],
-  ["value", "string", "-", "Text (controlled)."],
-  ["defaultValue", "string", '""', "Initial text when uncontrolled."],
+  ["hint", "string", "-", "Helper text below the field. A blank or non-string value draws nothing."],
+  ["error", "string", "-", "Error message; marks the field invalid and replaces the hint. A blank or non-string value draws nothing and does not replace the hint."],
+  ["value", "string", "-", "Text (controlled). A non-string value reads as uncontrolled."],
+  ["defaultValue", "string", '""', "Initial text when uncontrolled. A non-string value reads as \"\"."],
   ["resize", '"none" | "vertical" | "both"', '"vertical"', "User resize handle; ignored with autoResize. An unknown value reads as \"vertical\"."],
-  ["autoResize", "boolean", "false", "Fits the height to the text as it changes, including an initial or externally set value, instead of scrolling; turns the resize handle off."],
+  ["autoResize", "boolean", "false", "Fits the height to the text as it changes, including an initial or externally set value, instead of scrolling; turns the resize handle off. Only boolean true counts."],
   ["maxLength", "number", "-", "Native limit plus a live length/maxLength counter. Fractions round down; a negative, non-finite or non-numeric value sets no limit, and 0 still shows its counter."],
   ["onChange", "(value: string) => void", "-", "Called on every edit with the new text, before onInput; not on blur."],
   ["rows", "number", "3", "Initial height in lines. Fractions round down; below 1 or non-finite falls back to 3."],
-  ["id", "string", "generated", "Id of the textarea; the label points at it and the hint or error gets id-desc."],
-  ["class", "string", "-", "Extra class names on the wrapper div, not the textarea."],
-  ["...rest", "textarea attributes", "-", "Forwarded to the textarea: placeholder, disabled, name, onInput and so on. aria-invalid and aria-describedby come from error and hint; your own are dropped."],
+  ["id", "string", "generated", "Id of the textarea; the label points at it and the hint or error gets id-desc. A blank, non-string or whitespace-containing value draws the generated id."],
+  ["class", "string", "-", "Extra class names on the wrapper div, not the textarea. Only a non-blank string counts."],
+  ["...rest", "textarea attributes", "-", "Forwarded to the textarea: placeholder, name, onInput and so on. Only boolean true counts for disabled and required, and only non-blank strings count for aria-label and aria-labelledby; aria-invalid and aria-describedby come from error and hint, your own are dropped."],
 ];
 
 export default function TextareaPage() {
@@ -56,6 +56,18 @@ export default function TextareaPage() {
             <Textarea label="Hint only" hint="Hint" />
             <Textarea label="Long hint" hint="Supercalifragilisticexpialidociousunbreakableword" />
             <Textarea label="Counter" maxLength={10} hint="Keep it short." />
+          </div>
+        </Example>
+      </Section>
+
+      <Section title="In a flex row" description={<>A field beside a sibling gives up width instead of keeping its 20-column min-content width and pushing the row sideways.</>}>
+        <Example class="tap__demo" align="stretch" code={`<div style="display: flex; gap: var(--ds-space-3); max-width: 420px">
+  <div style="flex: none; width: 80px">Aside</div>
+  <Textarea label="Notes" hint="Shrinks with the row." />
+</div>`}>
+          <div style="display: flex; gap: var(--ds-space-3); max-width: 420px">
+            <div style="flex: none; width: 80px">Aside</div>
+            <Textarea label="Notes" hint="Shrinks with the row." />
           </div>
         </Example>
       </Section>

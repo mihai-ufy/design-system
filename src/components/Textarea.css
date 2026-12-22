@@ -1,6 +1,10 @@
 @layer ds {
+/* Capped at its host, so a field in a flex row gives up width instead of pushing the row sideways (a textarea
+   otherwise keeps its 20-column min-content width). As in TextField. */
+.ds-textarea { box-sizing: border-box; min-width: 0; max-width: 100%; }
+.ds-textarea .ds-field__label { min-width: 0; overflow-wrap: anywhere; }
 /* min-height is the content box, so a 3-row field still draws its full three lines. */
-.ds-textarea__input { min-height: 4.5em; line-height: var(--ds-leading-normal); }
+.ds-textarea__input { min-width: 0; max-width: 100%; min-height: 4.5em; line-height: var(--ds-leading-normal); }
 .ds-textarea__input--none { resize: none; }
 .ds-textarea__input--vertical { resize: vertical; }
 .ds-textarea__input--both { resize: both; }
