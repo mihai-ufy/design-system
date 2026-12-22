@@ -38,6 +38,16 @@ export default function ThemeSwitcherPage() {
         </Example>
       </Section>
 
+      <Section title="Narrow hosts" description="A switcher in a 48px host shrinks its options to the host and scales the icons down instead of spilling them past the buttons; a toggle gives up width to its host the same way.">
+        <Example code={`<div style={{ width: "48px" }}>
+  <ThemeSwitcher />
+</div>`}>
+          <div style={{ width: "48px" }}>
+            <ThemeSwitcher />
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Browser bar colour" description="Add a theme-color meta tag and both components set it to the surface colour on each pick, so the phone's status and address bar switch with the page. They don't touch it at mount: give it the colour of the theme the page loads with.">
         <Code lang="text" code={`<meta name="theme-color" content="#ffffff" />`} />
       </Section>
