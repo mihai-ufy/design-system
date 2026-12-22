@@ -116,3 +116,14 @@ describe("MultiSelect", () => {
     expect(fn).toHaveBeenCalledWith(["a"]);
   });
 });
+
+describe("MultiSelect degenerate values", () => {
+  it.each([
+    ["a bare string", "ab" as unknown as string[], []],
+    ["non-strings, blanks and duplicates", [null, 42, "", "a", "a", "b"] as unknown as string[], ["Alpha", "Beta"]],
+    ["not an array", { 0: "a" } as unknown as string[], []],
+  ])("defaultValue as %s keeps only usable values once", (_name, bad, expected) => {
+    const { container } = mount(() => <MultiSelect label="L" options={opts} defaultValue={bad} />);
+    expect(chips(container)).toEqual(expected);
+  });
+});
