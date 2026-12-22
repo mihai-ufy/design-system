@@ -8506,13 +8506,13 @@
             "vertical",
             "horizontal"
           ],
-          "description": "Scroll axis. Default \"vertical\"."
+          "description": "Scroll axis. Default \"vertical\"; any other value reads as \"vertical\"."
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name (`aria-label`) of the region, which is keyboard-focusable so it can be scrolled. An `aria-label` of your own is dropped; `aria-labelledby` is passed on."
+          "description": "Accessible name (`aria-label`) of the region, which is keyboard-focusable so it can be scrolled. An `aria-label` of your own is dropped; `aria-labelledby` is passed on. A blank label drops the name too."
         }
       ],
       "tokens": [
