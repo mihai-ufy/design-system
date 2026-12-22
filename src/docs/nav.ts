@@ -128,6 +128,7 @@ export const NAV: NavSection[] = [
       { title: "Stack", path: "/components/stack", component: lazy(() => import("./pages/components/Stack")) },
       { title: "Status dot", path: "/components/status-dot", component: lazy(() => import("./pages/components/StatusDot")) },
       { title: "Switch", path: "/components/switch", component: lazy(() => import("./pages/components/Switch")) },
+      { title: "Swipeable drawer", path: "/components/swipeable-drawer", component: lazy(() => import("./pages/components/SwipeableDrawer")) },
       { title: "Table", path: "/components/table", component: lazy(() => import("./pages/components/Table")) },
       { title: "Table pagination", path: "/components/table-pagination", component: lazy(() => import("./pages/components/TablePagination")) },
       { title: "Tabs", path: "/components/tabs", component: lazy(() => import("./pages/components/Tabs")) },

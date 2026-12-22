@@ -125,3 +125,4 @@ export { Timeline, TimelineItem, TimelineSeparator, TimelineDot, TimelineConnect
 export { Toolbar, type ToolbarProps, type ToolbarVariant } from "./components/Toolbar";
 export { FormGroup, type FormGroupProps } from "./components/FormGroup";
 export { NumberField, type NumberFieldProps } from "./components/NumberField";
+export { SwipeableDrawer, type SwipeableDrawerProps } from "./components/SwipeableDrawer";

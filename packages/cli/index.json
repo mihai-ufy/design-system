@@ -12564,6 +12564,147 @@
       ]
     },
     {
+      "name": "SwipeableDrawer",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "swipeable-drawer",
+      "import": {
+        "name": "SwipeableDrawer",
+        "from": "@neaguio/design-system/swipeable-drawer"
+      },
+      "file": "packages/core/src/components/SwipeableDrawer.tsx",
+      "description": "A `Drawer` that a touch or pen drag can close (and, from a strip along its edge, open): the panel follows the drag towards its edge and snaps back, or closes once the drag passes a third of the panel, or a flick past `MIN_VELOCITY` px/ms; the strip opens once dragged past `OPEN_DISTANCE` or flicked. Mouse drags never swipe, so text selection and scrolling keep working; the vertical scroll of the panel body is untouched on side drawers. Keyboard and overlay behaviour are `Drawer`'s: Escape, the overlay press and the close button close it, and focus returns to the trigger. Only boolean `true` disables a swipe direction.",
+      "inherits": [],
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) = void",
+          "required": false
+        },
+        {
+          "name": "trigger",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Element that opens the drawer."
+        },
+        {
+          "name": "title",
+          "type": "JSX.Element",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "JSX.Element",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false
+        },
+        {
+          "name": "actions",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Action buttons, right-aligned in the footer."
+        },
+        {
+          "name": "side",
+          "type": "\"start\" | \"end\" | \"left\" | \"right\" | \"bottom\"",
+          "required": false,
+          "default": "\"end\"",
+          "values": [
+            "start",
+            "end",
+            "left",
+            "right",
+            "bottom"
+          ],
+          "description": "\"start\"/\"end\" follow the text direction; \"left\"/\"right\" are physical. Default \"end\"; any other value reads as \"end\"."
+        },
+        {
+          "name": "disableSwipeToOpen",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts: the closed drawer cannot be dragged open from its edge strip. Default false."
+        },
+        {
+          "name": "disableSwipeToClose",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts: an open panel does not follow a drag towards its edge. Default false."
+        },
+        {
+          "name": "swipeAreaWidth",
+          "type": "number",
+          "required": false,
+          "default": "20",
+          "description": "Width (or, for a bottom drawer, height) of the invisible strip along the edge that drags the drawer open. Default 20. A non-finite or negative value reads as 20."
+        },
+        {
+          "name": "onOpenAutoFocus",
+          "type": "(event: Event) = void",
+          "required": false,
+          "description": "Runs before focus moves into the drawer on open; call `event.preventDefault()` to place focus yourself."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Class for the drawer panel."
+        }
+      ],
+      "tokens": [
+        "--ds-bg-alt",
+        "--ds-border",
+        "--ds-drawer-from",
+        "--ds-duration-base",
+        "--ds-duration-fast",
+        "--ds-ease-enter",
+        "--ds-ease-exit",
+        "--ds-focus",
+        "--ds-font",
+        "--ds-font-display",
+        "--ds-leading-normal",
+        "--ds-leading-relaxed",
+        "--ds-leading-tight",
+        "--ds-material-modal",
+        "--ds-radius-lg",
+        "--ds-radius-md",
+        "--ds-radius-sm",
+        "--ds-ring",
+        "--ds-shadow-lg",
+        "--ds-space-1",
+        "--ds-space-12",
+        "--ds-space-2",
+        "--ds-space-3",
+        "--ds-space-4",
+        "--ds-space-5",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-md",
+        "--ds-text-muted",
+        "--ds-text-secondary",
+        "--ds-text-sm",
+        "--ds-text-xl",
+        "--ds-tracking-tight",
+        "--ds-weight-bold",
+        "--ds-weight-semibold"
+      ]
+    },
+    {
       "name": "Switch",
       "package": "@neaguio/design-system",
       "kind": "component",

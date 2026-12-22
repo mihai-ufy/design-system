@@ -126,6 +126,27 @@ against the exports found it:
 
 What was checked and left alone: `TransferList` stays a composition demo — MUI itself says transfer lists are built by composition from `List`, `ListItemButton` and `Checkbox`, all present here, so there is nothing to add but a wrapper for that arrangement; `Masonry` stays out — a generic CSS-columns wrapper would be a second home for the column layout `ImageList`'s `masonry` variant already draws, and `Grid` covers the fixed-track case; `TextareaAutosize` stays covered by `Textarea`, which already grows with its content; `Popper`, `Portal`, `Backdrop` and `ClickAwayListener` stay internal (the `floating`/`layer` helpers own them), and `NoSsr`, `CssBaseline`, `InitColorSchemeScript` and `useMediaQuery` are SSR/theme/hooks, not components. `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
 
+## Re-audit after run 24 (run 25)
+
+Run 24 cleared the tables, but its re-audit still left one MUI entry unaccounted for
+in the catalog check: `SwipeableDrawer` is absent from the original inventory entirely.
+Re-checking the MUI catalog against the exports found it:
+
+| # | Component | Source | Why |
+|---|---|---|---|
+| 25 | **SwipeableDrawer** | MUI | ✅ **Run 25 (this run).** `Drawer` is the non-swipeable panel: no drag closes or opens it. `SwipeableDrawer` follows a touch/pen drag of the panel towards its edge (snap back, or close past a third of the panel or on a flick past 0.3 px/ms) and opens from an invisible edge strip (`swipeAreaWidth`, default 20px); mouse drags never swipe and the body still scrolls vertically. `disableSwipeToOpen`/`disableSwipeToClose` (only boolean `true`) and `side` as on `Drawer`, with degenerate-prop guards. |
+
+What was checked and left alone: the remaining MUI top-level entries are internals
+(`Backdrop`, `Portal`, `Popper`, `ClickAwayListener`, `CssBaseline`, `NoSsr`,
+`useMediaQuery`) or utilities/hooks, and their sub-parts stay parts of their parents
+(`CardMedia`/`CardHeader`/`DialogTitle` and friends are `Card`/`Modal` children,
+`Tab`/`TabPanel` and `Step*` are array-driven, `TableContainer` is `Table`'s built-in
+scroll region, `PaginationItem` is `Pagination`'s own button). `Masonry`, `Box` and
+`TransferList` stay out for the reasons given in runs 20–24. `Form` stays deferred
+(no form-state library), colour picker / sonner extras stay deferred until asked for,
+and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or
+an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
