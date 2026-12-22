@@ -16,6 +16,13 @@ it.each<[StatusDotProps, Record<string, string>]>([
   }],
   // label is the only way to name it: an own aria-label, role or aria-hidden is replaced.
   [{ "aria-label": "own", role: "status", "aria-hidden": "false" }, decorative],
+  // Degenerate inputs never hide the dot or give it a blank name: an unknown tone reads as neutral
+  // (no --ds-dot-color rule would leave it transparent) and a blank label reads as decorative.
+  [{ tone: "bogus" as StatusDotProps["tone"] }, decorative],
+  [{ tone: "SUCCESS" as StatusDotProps["tone"] }, decorative],
+  [{ tone: "" as StatusDotProps["tone"] }, decorative],
+  [{ label: "   " }, decorative],
+  [{ label: "   ", tone: "warning" }, { ...decorative, class: "ds-status-dot ds-status-dot--warning" }],
   [{ label: "Up", "aria-hidden": "true" }, { role: "img", "aria-label": "Up", class: "ds-status-dot ds-status-dot--neutral" }],
 ])("renders %j as one empty span with exactly these attributes", (props, expected) => {
   const { container } = mount(() => <StatusDot {...props} />);
