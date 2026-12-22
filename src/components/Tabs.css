@@ -1,11 +1,12 @@
 @layer ds {
-.ds-tabs { display: flex; flex-direction: column; min-width: 0; color: var(--ds-text); font-family: var(--ds-font); }
+.ds-tabs { box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; max-width: 100%; color: var(--ds-text); font-family: var(--ds-font); }
 .ds-tabs[data-orientation="vertical"] { flex-direction: row; }
-.ds-tabs__list { position: relative; display: flex; gap: var(--ds-space-1); min-width: 0; min-height: 0;
+.ds-tabs__list { position: relative; box-sizing: border-box; display: flex; gap: var(--ds-space-1); min-width: 0; max-width: 100%; min-height: 0;
   overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
-.ds-tabs[data-orientation="vertical"] .ds-tabs__list { flex-direction: column; overflow-x: hidden; overflow-y: auto; }
-.ds-tabs[data-orientation="vertical"] .ds-tabs__trigger { text-align: start; }
-.ds-tabs__trigger { appearance: none; background: none; border: 0; font: inherit; cursor: pointer; flex: 0 0 auto; white-space: nowrap;
+.ds-tabs[data-orientation="vertical"] .ds-tabs__list { flex-direction: column; /* Cap the list's flex base size: uncapped, its max-content width absorbs the whole row and the panels are left 0px wide. */
+  flex-basis: 50%; overflow-x: hidden; overflow-y: auto; }
+.ds-tabs[data-orientation="vertical"] .ds-tabs__trigger { text-align: start; white-space: normal; overflow-wrap: anywhere; }
+.ds-tabs__trigger { appearance: none; background: none; border: 0; box-sizing: border-box; font: inherit; cursor: pointer; flex: 0 0 auto; min-width: 0; white-space: nowrap;
   color: var(--ds-text-secondary); font-weight: var(--ds-weight-medium); padding: var(--ds-space-2) var(--ds-space-3);
   transition: color var(--ds-duration-fast) var(--ds-ease-standard), background var(--ds-duration-fast) var(--ds-ease-standard); }
 .ds-tabs__trigger:hover:not([data-disabled]) { color: var(--ds-text); }
@@ -14,8 +15,8 @@
 .ds-tabs__trigger:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: -1px; box-shadow: var(--ds-ring); border-radius: var(--ds-radius-sm); }
 .ds-tabs__trigger[data-disabled] { opacity: 0.5; cursor: not-allowed; }
 .ds-tabs__indicator { position: absolute; pointer-events: none; transition: all var(--ds-duration-base) var(--ds-ease-standard); }
-.ds-tabs__panels { display: grid; flex: 1; min-width: 0; }
-.ds-tabs__content { grid-area: 1 / 1; min-width: 0; overflow-wrap: break-word; padding: var(--ds-space-4) 0; font-size: var(--ds-text-md); }
+.ds-tabs__panels { box-sizing: border-box; display: grid; flex: 1; min-width: 0; max-width: 100%; }
+.ds-tabs__content { box-sizing: border-box; grid-area: 1 / 1; min-width: 0; max-width: 100%; overflow-wrap: break-word; padding: var(--ds-space-4) 0; font-size: var(--ds-text-md); }
 .ds-tabs__content:not([data-selected]) { visibility: hidden; pointer-events: none; }
 .ds-tabs__content[data-selected] { animation: ds-tabs-fade var(--ds-duration-base) var(--ds-ease-standard); }
 @keyframes ds-tabs-fade { from { opacity: 0; } to { opacity: 1; } }
