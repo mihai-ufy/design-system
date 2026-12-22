@@ -144,6 +144,35 @@ describe("InputGroup", () => {
     expect([getComputedStyle(container.querySelector(".ds-input-group")!).minWidth, getComputedStyle(container.querySelector(".ds-input-group")!).maxWidth]).toEqual(["0px", "100%"]);
   });
 
+  it("disablePointerEvents makes an addon receive no pointer events: no focus, no onClick, pointer-events none; only boolean true counts", async () => {
+    useStyles("packages/core/src/components/InputGroup.css");
+    const clicks: string[] = [];
+    const { container, user } = mount(() => (
+      <>
+        <InputGroup>
+          <InputGroupAddon disablePointerEvents onClick={() => clicks.push("inert")}><InputGroupText>$</InputGroupText></InputGroupAddon>
+          <InputGroupInput aria-label="Amount" />
+        </InputGroup>
+        <InputGroup>
+          <InputGroupAddon disablePointerEvents={"true" as never} onClick={() => clicks.push("string")}><InputGroupText>@</InputGroupText></InputGroupAddon>
+          <InputGroupInput aria-label="Username" />
+        </InputGroup>
+      </>
+    ));
+    const [inert, stringy] = container.querySelectorAll(".ds-input-group__addon");
+    expect([inert.getAttribute("data-disable-pointer-events"), stringy.hasAttribute("data-disable-pointer-events")]).toEqual(["", false]);
+    expect(getComputedStyle(inert).pointerEvents).toBe("none");
+    expect(getComputedStyle(stringy).pointerEvents).toBe("auto");
+    // user-event refuses to click a pointer-events:none element at all (a browser would pass the click through),
+    // so dispatch the click directly to prove the handler guard itself also withholds focus and onClick.
+    inert.querySelector(".ds-input-group__text")!.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    expect(document.activeElement).not.toBe(container.querySelector("input"));
+    expect(clicks).toEqual([]);
+    await user.click(stringy.querySelector(".ds-input-group__text")!);
+    expect(document.activeElement).toBe(container.querySelectorAll("input")[1]);
+    expect(clicks).toEqual(["string"]);
+  });
+
   it("degenerate props read as their defaults: only boolean true disables/invalidates, unknown align/variant/size and non-string classes draw nothing extra", () => {
     const { container } = mount(() => (
       <>
