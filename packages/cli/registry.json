@@ -9186,6 +9186,75 @@
         "Avatar",
         "AspectRatio"
       ]
+    },
+    {
+      "name": "List",
+      "status": "available",
+      "category": "data-display",
+      "description": "List container (MUI-style): a ul of ListItem / ListItemButton rows with ListItemIcon, ListItemAvatar and ListItemText slots, ListSubheader headings and ListDivider rules between them; dense rows via context, disablePadding / disableGutters, secondaryAction slots, and a List may nest inside a ListItem. The library counterpart of MUI's List.",
+      "keywords": [
+        "list",
+        "rows",
+        "items",
+        "navigation",
+        "settings",
+        "menu"
+      ],
+      "import": "List",
+      "exports": [
+        "List",
+        "ListItem",
+        "ListItemButton",
+        "ListItemIcon",
+        "ListItemAvatar",
+        "ListItemText",
+        "ListSubheader",
+        "ListDivider"
+      ],
+      "props": [
+        {
+          "name": "dense",
+          "type": "boolean",
+          "default": "false",
+          "description": "Tighter rows: smaller item padding and icon/avatar columns. Only boolean true counts."
+        },
+        {
+          "name": "disablePadding",
+          "type": "boolean",
+          "default": "false",
+          "description": "No vertical padding on the list itself. Only boolean true counts."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name of the list. A blank or non-string name draws no attribute."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root ul: id, data-*, and event handlers, etc."
+        }
+      ],
+      "example": "<List dense aria-label=\"Settings\"><ListItem><ListItemIcon>Icon</ListItemIcon><ListItemText primary=\"Wi-Fi\" secondary=\"Connected\" /></ListItem></List>",
+      "useWhen": [
+        "a vertical stack of related rows: settings, navigation, messages",
+        "rows with a leading icon or avatar and primary/secondary text"
+      ],
+      "avoidWhen": [
+        "a single row on its own (use Item)",
+        "a grid of photos (use ImageList) or sequential steps (use Stepper)"
+      ],
+      "related": [
+        "Item",
+        "Separator",
+        "Avatar",
+        "IconButton"
+      ]
     }
   ]
 }

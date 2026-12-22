@@ -1,0 +1,33 @@
+@layer ds {
+/* List: a ul of rows. Rows are flex, icon/avatar slots keep a fixed column so text aligns, and the
+   secondary action pins to the right edge. Dense (from the List's context or a row's own flag) tightens
+   padding and columns; sizing arrives from --ds-* tokens only. */
+.ds-list { box-sizing: border-box; margin: 0; padding: var(--ds-space-2) 0; list-style: none; min-width: 0; max-width: 100%; }
+.ds-list--no-padding { padding: 0; }
+.ds-list-item, .ds-list-item-button__button { display: flex; align-items: center; gap: var(--ds-space-3); box-sizing: border-box; min-width: 0; max-width: 100%; padding: var(--ds-space-3) var(--ds-space-4); color: var(--ds-text); font: inherit; text-align: start; }
+.ds-list-item { list-style: none; }
+.ds-list-item--dense, .ds-list-item-button--dense { padding-block: var(--ds-space-2); }
+.ds-list-item--no-gutters, .ds-list-item-button--no-gutters { padding-inline: 0; }
+.ds-list-item[data-disabled] { opacity: 0.5; }
+.ds-list-item__action { display: flex; flex: none; align-items: center; margin-inline-start: auto; min-width: 0; }
+.ds-list-item__icon { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; min-width: 0; color: var(--ds-text-secondary); }
+.ds-list--dense .ds-list-item__icon, .ds-list-item[data-dense] .ds-list-item__icon, .ds-list-item-button__button[data-dense] .ds-list-item__icon { width: 32px; }
+.ds-list-item__avatar { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; min-width: 0; }
+.ds-list--dense .ds-list-item__avatar, .ds-list-item[data-dense] .ds-list-item__avatar, .ds-list-item-button__button[data-dense] .ds-list-item__avatar { width: 32px; height: 32px; }
+.ds-list-item__text { display: flex; flex: 1 1 0; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.ds-list-item__primary { font-size: var(--ds-text-md); line-height: 1.4; overflow-wrap: anywhere; }
+.ds-list-item__primary--nowrap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-list-item__secondary { font-size: var(--ds-text-sm); line-height: 1.4; color: var(--ds-text-secondary); overflow-wrap: anywhere; }
+.ds-list-item-button { list-style: none; }
+.ds-list-item-button__button { width: 100%; min-height: 48px; border: 0; border-radius: var(--ds-radius-md); background: transparent; cursor: pointer; transition: background-color var(--ds-ease-standard) 150ms; }
+.ds-list-item-button__button[data-dense] { min-height: 32px; }
+.ds-list-item-button__button:hover:not(:disabled) { background: var(--ds-bg-alt); }
+.ds-list-item-button__button:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+.ds-list-item-button__button:disabled { opacity: 0.5; cursor: not-allowed; }
+.ds-list-item-button--selected { background: var(--ds-bg-alt); font-weight: var(--ds-weight-medium); }
+.ds-list-subheader { box-sizing: border-box; margin: 0; padding: var(--ds-space-2) var(--ds-space-4); list-style: none; font-size: var(--ds-text-xs); font-weight: var(--ds-weight-medium); line-height: 1.4; color: var(--ds-text-secondary); overflow-wrap: anywhere; }
+.ds-list-subheader--sticky { position: sticky; top: 0; background: var(--ds-surface); }
+.ds-list-divider { height: 0; border-top: 1px solid var(--ds-border); list-style: none; }
+.ds-list-divider--middle { margin-inline-start: var(--ds-space-4); }
+.ds-list-divider--inset { margin-inline-start: 56px; }
+}
