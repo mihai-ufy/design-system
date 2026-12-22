@@ -4016,19 +4016,19 @@
           "name": "description",
           "type": "JSX.Element",
           "required": false,
-          "description": "Supporting text. A blank string draws nothing."
+          "description": "Supporting text. A blank one (or a boolean) draws nothing."
         },
         {
           "name": "icon",
           "type": "JSX.Element",
           "required": false,
-          "description": "Decorative icon or illustration. A blank string draws nothing."
+          "description": "Decorative icon or illustration. A blank one (or a boolean) draws nothing."
         },
         {
           "name": "action",
           "type": "JSX.Element",
           "required": false,
-          "description": "Call to action, usually a Button. A blank string draws nothing."
+          "description": "Call to action, usually a Button. A blank one (or a boolean) draws nothing."
         }
       ],
       "tokens": [
