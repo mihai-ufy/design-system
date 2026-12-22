@@ -11512,7 +11512,7 @@
             "strong",
             "em"
           ],
-          "description": "Rendered element."
+          "description": "Rendered element. Any other value reads as \"p\"."
         },
         {
           "name": "size",
@@ -11526,7 +11526,7 @@
             "xl",
             "inherit"
           ],
-          "description": "Font size token (default \"md\"). \"inherit\" keeps the size and line height of the surrounding text."
+          "description": "Font size token (default \"md\"). \"inherit\" keeps the size and line height of the surrounding text. Any other value reads as \"md\"."
         },
         {
           "name": "weight",
@@ -11539,7 +11539,7 @@
             "semibold",
             "inherit"
           ],
-          "description": "Default \"regular\". \"inherit\" keeps the weight of the surrounding text."
+          "description": "Default \"regular\". \"inherit\" keeps the weight of the surrounding text. Any other value reads as \"regular\"."
         },
         {
           "name": "color",
@@ -11554,13 +11554,13 @@
             "success",
             "warning"
           ],
-          "description": "Default \"default\". The colored variants use the `--ds-*-text` tokens, readable on light and dark backgrounds."
+          "description": "Default \"default\". The colored variants use the `--ds-*-text` tokens, readable on light and dark backgrounds. Any other value reads as \"default\"."
         },
         {
           "name": "truncate",
           "type": "boolean",
           "required": false,
-          "description": "Single line with ellipsis."
+          "description": "Single line with ellipsis. Only boolean `true` counts."
         },
         {
           "name": "lines",
@@ -11571,7 +11571,8 @@
         {
           "name": "mono",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Monospace font. Only boolean `true` counts."
         }
       ],
       "tokens": [
