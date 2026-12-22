@@ -5,13 +5,13 @@ import { NativeSelect } from "../../../components/NativeSelect";
 const props: PropRow[] = [
   ["options", "(NativeSelectOption | NativeSelectGroup)[]", "-", "Options as { value, label, disabled? } or groups as { label, options, disabled? }. Entries without a usable value or a non-blank label are dropped; an empty or unusable list falls back to <option> children."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Control height and text size. An unknown value reads as \"md\"."],
-  ["invalid", "boolean", "false", "Danger border and aria-invalid."],
+  ["invalid", "boolean", "false", "Danger border and aria-invalid. Only boolean `true` counts."],
   ["placeholder", "string", "-", "Disabled empty first option shown until a value is chosen. A blank one draws no placeholder option."],
   ["defaultValue", "string", "-", "Initially selected value. An unknown value reads as the first option."],
-  ["disabled", "boolean", "false", "Disables the control."],
+  ["disabled", "boolean", "false", "Disables the control. Only boolean `true` counts."],
   ["fullWidth", "boolean", "true", "Fills the container's width; false sizes the select to its options (e.g. in a toolbar)."],
-  ["class", "string", "-", "Extra class on the wrapper."],
-  ["...rest", "select attributes", "-", "name, value, onChange, aria-label, style, etc. go to the native select."],
+  ["class", "string", "-", "Extra class on the wrapper. A non-blank string only."],
+  ["...rest", "select attributes", "-", "name, value, onChange, aria-label, style, etc. go to the native select. Blank or non-string `id`, `name` and aria names draw nothing; only boolean `true` counts for `required`."],
 ];
 
 const fruit = [

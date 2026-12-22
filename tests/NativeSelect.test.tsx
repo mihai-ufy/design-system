@@ -51,22 +51,33 @@ describe("NativeSelect", () => {
     await settle();
     check();
   });
+type AttrCheck = { disabled?: boolean; required?: boolean; ariaLabel?: string | null; ariaLabelledby?: string | null; id?: string | null; name?: string | null; cls?: string; badClass?: string };
+
   // Degenerate props draw the nearest usable thing instead of crashing, leaking a bogus class or an empty select.
   // Each row: props, the drawn options as [value, text, disabled], selectedIndex, value, optgroup labels, size class.
   it.each([
-    ["options as given: md by default, not invalid", { options: opts }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md"],
-    ["an unknown size, md", { options: opts, size: "huge" as never }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md"],
-    ["a blank size, md", { options: opts, size: "" as never }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md"],
-    ["empty options, children instead", { options: [], children: <option value="kid">Kid</option> }, [["kid", "Kid", false]], 0, "kid", [], "md"],
-    ["non-array options, children instead", { options: "a" as never, children: <option value="kid">Kid</option> }, [["kid", "Kid", false]], 0, "kid", [], "md"],
-    ["null and string entries, only the usable option", { options: [null, "x", { value: "a", label: "Alpha" }] as never }, [["a", "Alpha", false]], 0, "a", [], "md"],
-    ["options without a value or with a blank label, dropped", { options: [{ label: "Only" }, { value: "b", label: "  " }, { value: "c", label: "Gamma" }] as never }, [["c", "Gamma", false]], 0, "c", [], "md"],
-    ["a numeric value, stringified", { options: [{ value: 42, label: "42" }] as never }, [["42", "42", false]], 0, "42", [], "md"],
-    ["an empty group, dropped", { options: [{ label: "G", options: [] }, { value: "a", label: "Alpha" }] }, [["a", "Alpha", false]], 0, "a", [], "md"],
-    ["a group without an options array, dropped", { options: [{ label: "G" }, { value: "a", label: "Alpha" }] as never }, [["a", "Alpha", false]], 0, "a", [], "md"],
-    ["a group with a blank label, flattened", { options: [{ label: "  ", options: [{ value: "a", label: "Alpha" }] }] }, [["a", "Alpha", false]], 0, "a", [], "md"],
-    ["multiple, dropped: a single select", { options: opts, multiple: true as never }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md"],
-  ] as const)("sanitizes %s", (_, props, drawn, index, value, groups, size) => {
+    ["options as given: md by default, not invalid", { options: opts }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", undefined],
+    ["an unknown size, md", { options: opts, size: "huge" as never }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", undefined],
+    ["a blank size, md", { options: opts, size: "" as never }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", undefined],
+    ["empty options, children instead", { options: [], children: <option value="kid">Kid</option> }, [["kid", "Kid", false]], 0, "kid", [], "md", undefined],
+    ["non-array options, children instead", { options: "a" as never, children: <option value="kid">Kid</option> }, [["kid", "Kid", false]], 0, "kid", [], "md", undefined],
+    ["null and string entries, only the usable option", { options: [null, "x", { value: "a", label: "Alpha" }] as never }, [["a", "Alpha", false]], 0, "a", [], "md", undefined],
+    ["options without a value or with a blank label, dropped", { options: [{ label: "Only" }, { value: "b", label: "  " }, { value: "c", label: "Gamma" }] as never }, [["c", "Gamma", false]], 0, "c", [], "md", undefined],
+    ["a numeric value, stringified", { options: [{ value: 42, label: "42" }] as never }, [["42", "42", false]], 0, "42", [], "md", undefined],
+    ["an empty group, dropped", { options: [{ label: "G", options: [] }, { value: "a", label: "Alpha" }] }, [["a", "Alpha", false]], 0, "a", [], "md", undefined],
+    ["a group without an options array, dropped", { options: [{ label: "G" }, { value: "a", label: "Alpha" }] as never }, [["a", "Alpha", false]], 0, "a", [], "md", undefined],
+    ["a group with a blank label, flattened", { options: [{ label: "  ", options: [{ value: "a", label: "Alpha" }] }] }, [["a", "Alpha", false]], 0, "a", [], "md", undefined],
+    ["multiple, dropped: a single select", { options: opts, multiple: true as never }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", undefined],
+    ["disabled and required as strings, neither counts", { options: opts, disabled: "false" as never, required: "false" as never }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", { disabled: false, required: false }],
+    ["disabled and required as 1, neither counts", { options: opts, disabled: 1 as never, required: 1 as never }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", { disabled: false, required: false }],
+    ["disabled and required as true, both count", { options: opts, disabled: true, required: true }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", { disabled: true, required: true }],
+    ["blank and non-string aria names, no aria name", { options: opts, "aria-label": "  ", "aria-labelledby": 42 as never }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", { ariaLabel: null, ariaLabelledby: null }],
+    ["usable aria names, passed through", { options: opts, "aria-label": "Pick", "aria-labelledby": "lbl" }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", { ariaLabel: "Pick", ariaLabelledby: "lbl" }],
+    ["blank id and name, none drawn", { options: opts, id: "  ", name: "  " }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", { id: null, name: null }],
+    ["usable id and name, passed through", { options: opts, id: "pick", name: "pick" }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", { id: "pick", name: "pick" }],
+    ["a numeric class, no 123 class", { options: opts, class: 123 as never }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", { badClass: "123" }],
+    ["a usable class, on the wrapper", { options: opts, class: "x" }, [["a", "Alpha", false], ["b", "Beta", true], ["c", "Gamma", false]], 0, "a", ["Group"], "md", { cls: "x" }],
+  ] as const)("sanitizes %s", (_, props, drawn, index, value, groups, size, attrs: AttrCheck | undefined) => {
     const { container } = mount(() => <NativeSelect aria-label="x" {...props} />);
     expect([...sel(container).options].map((o) => [o.value, o.textContent, o.disabled])).toEqual(drawn);
     expect(sel(container).selectedIndex).toBe(index);
@@ -74,6 +85,16 @@ describe("NativeSelect", () => {
     expect([...container.querySelectorAll("optgroup")].map((g) => g.getAttribute("label"))).toEqual(groups);
     expect(wrapper(container).classList.contains(`ds-native-select--${size}`)).toBe(true);
     if (props.multiple) expect(sel(container).multiple).toBe(false);
+    if (attrs) {
+      if ("disabled" in attrs) expect(sel(container).disabled).toBe(attrs.disabled);
+      if ("required" in attrs) expect(sel(container).required).toBe(attrs.required);
+      if ("ariaLabel" in attrs) expect(sel(container).getAttribute("aria-label")).toBe(attrs.ariaLabel);
+      if ("ariaLabelledby" in attrs) expect(sel(container).getAttribute("aria-labelledby")).toBe(attrs.ariaLabelledby);
+      if ("id" in attrs) expect(sel(container).getAttribute("id")).toBe(attrs.id);
+      if ("name" in attrs) expect(sel(container).getAttribute("name")).toBe(attrs.name);
+      if (attrs.cls) expect(wrapper(container).classList.contains(attrs.cls)).toBe(true);
+      if (attrs.badClass) expect(wrapper(container).classList.contains(attrs.badClass)).toBe(false);
+    }
     if (size === "md" && !("size" in props)) expect(wrapper(container).classList.contains("ds-native-select--md")).toBe(true);
   });
   it("fills its container by default, like the other form fields; fullWidth={false} sizes it to its content", () => {
@@ -84,5 +105,9 @@ describe("NativeSelect", () => {
     expect(width(() => <NativeSelect aria-label="x" options={opts} />)).toBe("100%");
     expect(width(() => <NativeSelect aria-label="x" options={opts} fullWidth />)).toBe("100%");
     expect(width(() => <NativeSelect aria-label="x" options={opts} fullWidth={false} />)).not.toBe("100%");
+    useStyles("src/components/NativeSelect.css");
+    const style = getComputedStyle(wrapper(mount(() => <NativeSelect aria-label="x" options={opts} />).container));
+    expect(style.minWidth).toBe("0px");
+    expect(style.maxWidth).toBe("100%");
   });
 });

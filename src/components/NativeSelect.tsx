@@ -15,8 +15,15 @@ export interface NativeSelectGroup {
   options: NativeSelectOption[];
 }
 
+/** A non-blank string, or undefined: a blank or non-string name would leave the select unnamed. As in TextField. */
+const named = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
+/** A non-blank string identifier (id, name, class), trimmed, or undefined: `id="  "`/`class={123}` leak verbatim. */
+const cleanId = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v.trim() : undefined);
+
 export interface NativeSelectProps extends Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, "size" | "multiple"> {
+  /** Control height and font size. Default "md"; any other value reads as "md". */
   size?: "sm" | "md" | "lg";
+  /** Danger border and `aria-invalid`. Only boolean `true` counts. */
   invalid?: boolean;
   /** Options and optgroups; alternatively pass <option> children. Entries without a usable value or a non-blank label are dropped, and an empty or unusable list falls back to children. */
   options?: (NativeSelectOption | NativeSelectGroup)[];
@@ -70,7 +77,10 @@ export function NativeSelect(props: NativeSelectProps) {
   // `multiple` is not part of the props (single choice only), but a JS caller can still pass it: drop it here so it never reaches the select.
   const { multiple: _multiple, ...own } = props as NativeSelectProps & { multiple?: unknown };
   void _multiple;
-  const rest = omit(own, "size", "invalid", "options", "placeholder", "class", "children", "defaultValue", "value", "fullWidth");
+  // `disabled`, `required`, `id`, `name` and the aria names are re-applied below, cleaned: as boolean attributes
+  // `disabled="false"` still disables (and `required="false"` still requires), and a blank or non-string
+  // `aria-label`/`id`/`name` would leave the select unnamed or break a `label[for]` lookup.
+  const rest = omit(own, "size", "invalid", "options", "placeholder", "class", "children", "defaultValue", "value", "fullWidth", "disabled", "required", "aria-label", "aria-labelledby", "id", "name");
   const cleaned = () => cleanOptions(props.options);
   const size = () => (props.size === "sm" || props.size === "lg" ? props.size : "md");
   const placeholder = () => (typeof props.placeholder === "string" && props.placeholder.trim() ? props.placeholder : undefined);
@@ -90,10 +100,16 @@ export function NativeSelect(props: NativeSelectProps) {
     return placeholder() ? { value: "" } : {};
   };
   return (
-    <span class={["ds-native-select", `ds-native-select--${size()}`, props.invalid === true && "ds-native-select--invalid", props.fullWidth !== false && "ds-native-select--full", props.class]}>
+    <span class={["ds-native-select", `ds-native-select--${size()}`, props.invalid === true && "ds-native-select--invalid", props.fullWidth !== false && "ds-native-select--full", cleanId(props.class)]}>
       <select
         {...rest}
         class="ds-native-select__select"
+        disabled={props.disabled === true}
+        required={props.required === true}
+        id={cleanId(props.id)}
+        name={cleanId(props.name)}
+        aria-label={named(props["aria-label"])}
+        aria-labelledby={named(props["aria-labelledby"])}
         aria-invalid={props.invalid === true ? "true" : undefined}
         {...initial()}
       >
