@@ -2449,42 +2449,42 @@
           "name": "checked",
           "type": "boolean",
           "required": false,
-          "description": "Checked state (controlled): a press only calls onChange, and the input keeps this value until you change it."
+          "description": "Checked state (controlled): a press only calls onChange, and the input keeps this value until you change it. Only boolean `true`/`false` count; any other value reads as uncontrolled."
         },
         {
           "name": "defaultChecked",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Checked state when uncontrolled, and the state a form reset returns to. Default false."
+          "description": "Checked state when uncontrolled, and the state a form reset returns to. Default false; only the boolean `true` counts."
         },
         {
           "name": "indeterminate",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Mixed state (the native `indeterminate` flag): shows a dash instead of the check. A click keeps it set while this is true. Default false."
+          "description": "Mixed state (the native `indeterminate` flag): shows a dash instead of the check. A click keeps it set while this is true. Default false; only the boolean `true` counts."
         },
         {
           "name": "disabled",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disables the input and dims the whole control. Default false."
+          "description": "Disables the input and dims the whole control. Default false; only the boolean `true` counts."
         },
         {
           "name": "required",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Native `required` on the input. Default false."
+          "description": "Native `required` on the input. Default false; only the boolean `true` counts."
         },
         {
           "name": "invalid",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Error style; sets aria-invalid on the input. Default false."
+          "description": "Error style; sets aria-invalid on the input. Default false; only the boolean `true` counts."
         },
         {
           "name": "size",
@@ -2495,20 +2495,20 @@
             "sm",
             "md"
           ],
-          "description": "Control and text size. Default \"md\"."
+          "description": "Control and text size. Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "name",
           "type": "string",
           "required": false,
-          "description": "Form field name."
+          "description": "Form field name. A blank name draws no `name` attribute."
         },
         {
           "name": "value",
           "type": "string",
           "required": false,
           "default": "\"on\"",
-          "description": "Value posted with the form when checked. Default \"on\"."
+          "description": "Value posted with the form when checked. Default \"on\"; a blank value reads as \"on\"."
         },
         {
           "name": "onChange",
@@ -2526,7 +2526,7 @@
           "name": "title",
           "type": "string",
           "required": false,
-          "description": "Tooltip text for the whole control (the `title` attribute of the root element)."
+          "description": "Tooltip text for the whole control (the `title` attribute of the root element). A blank title draws no attribute."
         }
       ],
       "tokens": [

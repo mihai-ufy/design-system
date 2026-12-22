@@ -1,9 +1,10 @@
 @layer ds {
-.ds-checkbox { position: relative; display: inline-flex; align-items: flex-start; gap: var(--ds-space-2); font-size: var(--ds-text-md); color: var(--ds-text); }
+.ds-checkbox { box-sizing: border-box; max-width: 100%; position: relative; display: inline-flex; align-items: flex-start; gap: var(--ds-space-2); font-size: var(--ds-text-md); color: var(--ds-text); }
 /* The text column gives up width first, so a long word breaks instead of pushing the control off a narrow container. */
 .ds-checkbox > div { min-width: 0; }
 .ds-checkbox--sm { font-size: var(--ds-text-sm); }
-.ds-checkbox__control { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; margin-top: 0;
+/* border-box: the declared 20px (16px at sm) is the outer size, the border inside; the ::before strip then reaches 28px (24px at sm). */
+.ds-checkbox__control { box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 20px; height: 20px; margin-top: 0;
   border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); background: var(--ds-surface); color: var(--ds-on-primary);
   cursor: pointer; transition: background 0.15s, border-color 0.15s; }
 .ds-checkbox--sm .ds-checkbox__control { width: 16px; height: 16px; margin-top: 1px; }

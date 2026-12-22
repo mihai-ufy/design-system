@@ -14,3 +14,15 @@ const controlShapes = extract((s: State) => [...s.document.querySelectorAll(".ds
   return { square: r.width === r.height, radius: s.window.getComputedStyle(c).borderTopLeftRadius };
 }));
 export const checkbox_control_is_a_square_box = always(() => controlShapes.current.every((c) => c.square && c.radius !== "9999px"));
+
+// Only size classes with a stylesheet, the drawn box at its declared outer size (border inside), and the root
+// inside its parent: unknown sizes read as md, and a long label breaks in a narrow host.
+const known = extract((s: State) => [...s.document.querySelectorAll(".ds-checkbox")].map((c) => {
+  const ctrl = c.querySelector(".ds-checkbox__control")!.getBoundingClientRect();
+  const r = c.getBoundingClientRect(), p = c.parentElement?.getBoundingClientRect();
+  const want = c.classList.contains("ds-checkbox--sm") ? 16 : 20;
+  return ["sm", "md"].filter((z) => c.classList.contains(`ds-checkbox--${z}`)).length === 1
+    && ctrl.width === want && ctrl.height === want
+    && (!p || (r.left >= p.left - 1 && r.right <= p.right + 1));
+}));
+export const checkbox_known_size_declared_box_and_fits = always(() => known.current.every(Boolean));
