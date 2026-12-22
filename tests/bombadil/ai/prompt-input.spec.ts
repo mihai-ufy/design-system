@@ -14,6 +14,7 @@ const forms = extract((s: State) => [...s.document.querySelectorAll("form.ds-pi"
     // The text is all in view: the field grew to fit it, up to its 200px cap (then it scrolls).
     fits: ta.scrollHeight <= ta.clientHeight + 1 || ta.getBoundingClientRect().height >= 199,
     busy: f.getAttribute("aria-busy") === "true",
+    overflow: f.scrollWidth - f.clientWidth, w: f.getBoundingClientRect().width, parentW: f.parentElement?.getBoundingClientRect().width ?? Infinity,
     // The "When the send fails" demo has maxFiles={2}; the others the default 5.
     max: ta.placeholder === "Type, then send" ? 2 : 5 };
 }));
@@ -30,3 +31,6 @@ export const prompt_remove_hit_area = always(() => removes.current.every((r) => 
 const chips = extract((s: State) => [...s.document.querySelectorAll(".ds-pi__file")].map((c) => c.getBoundingClientRect().height));
 // The name ellipsizes instead of wrapping the chip onto a second line at phone width.
 export const prompt_chips_one_line = always(() => chips.current.every((h) => h <= 33));
+
+// A declared width is the outer width and nothing inside (footer, tools) spills past the host: border-box, wrapping footer.
+export const prompt_fits_its_host = always(() => forms.current.every((f) => f.overflow <= 1 && f.w <= f.parentW + 1));

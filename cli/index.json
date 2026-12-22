@@ -6894,21 +6894,21 @@
           "type": "number",
           "required": false,
           "default": "24",
-          "description": "Pixels from the bottom still counted as \"at the end\". Default 24."
+          "description": "Pixels from the bottom still counted as \"at the end\". Default 24; a negative or non-finite value reads as the default."
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
           "default": "\"Messages\"",
-          "description": "Accessible name of the scrollable log; an aria-label attribute is used when label is unset. Default \"Messages\"."
+          "description": "Accessible name of the scrollable log; a blank value falls through to an aria-label attribute, then to the default. Default \"Messages\"."
         },
         {
           "name": "buttonLabel",
           "type": "string",
           "required": false,
           "default": "\"Scroll",
-          "description": "Accessible name of the jump button. Default \"Scroll to latest message\"."
+          "description": "Accessible name of the jump button; a blank value reads as the default. Default \"Scroll to latest message\"."
         },
         {
           "name": "busy",
@@ -7793,7 +7793,7 @@
           "type": "string",
           "required": false,
           "default": "\"\"",
-          "description": "Initial text when uncontrolled. Default \"\"."
+          "description": "Initial text when uncontrolled. Default \"\". A non-string value reads as \"\"."
         },
         {
           "name": "onValueChange",
@@ -7812,7 +7812,7 @@
           "type": "PromptInputAttachment[]",
           "required": false,
           "default": "[]",
-          "description": "Initial attachments when uncontrolled. Default []."
+          "description": "Initial attachments when uncontrolled. Default []. Non-array lists and entries without a non-blank name drop; duplicate ids keep their first."
         },
         {
           "name": "onFilesChange",
@@ -7850,20 +7850,20 @@
           "type": "string",
           "required": false,
           "default": "\"Send",
-          "description": "Textarea placeholder. Default \"Send a message...\"."
+          "description": "Textarea placeholder. Default \"Send a message...\". A blank or non-string placeholder reads as the default."
         },
         {
           "name": "disabled",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disables the text field and the Attach and Send buttons, and ignores dropped and pasted files. Default false."
+          "description": "Disables the text field and the Attach and Send buttons, and ignores dropped and pasted files. Default false. Only boolean `true` counts."
         },
         {
           "name": "maxFiles",
           "type": "number",
           "required": false,
-          "description": "Most attachments the user can add (default 5). Files beyond it are not attached and go to onFilesRejected."
+          "description": "Most attachments the user can add (default 5). Files beyond it are not attached and go to onFilesRejected. A non-finite or non-number limit reads as 5; a negative one as 0 and a fractional one rounds down."
         },
         {
           "name": "onFilesRejected",

@@ -74,6 +74,12 @@ describe("PromptInput", () => {
     // Send disabled itself under focus.
     expect(send(container).disabled).toBe(true);
     expect(document.activeElement).toBe(ta(container));
+    // Degenerate text and names: a non-string value reads as "", blank placeholder/aria-label as the defaults.
+    const { container: c2 } = mount(() => <PromptInput value={42 as never} placeholder="   " aria-label="  " />);
+    expect(ta(c2).value).toBe("");
+    expect(ta(c2).placeholder).toBe("Send a message...");
+    expect(c2.querySelector("form")!.getAttribute("aria-label")).toBe("Message");
+    expect(send(c2).disabled).toBe(true);
   });
 
   it("without onSubmit a send still clears the draft; a custom aria-label names the form, not the textarea; tools follow Attach and actions sit right before Send; a submit event never navigates", async () => {
@@ -135,6 +141,12 @@ describe("PromptInput", () => {
     await user.keyboard("{Enter}");
     await settle();
     expect(onSubmit).toHaveBeenCalledWith({ text: "x", attachments: [] });
+    // An unknown status reads as "ready": no announcement, Send with the arrow.
+    setStatus("bogus" as never);
+    await settle();
+    expect(live(container).textContent).toBe("");
+    expect(icon(container)).toBe("arrow-up");
+    expect(send(container).getAttribute("aria-label")).toBe("Send message");
   });
 
   it("disabled: the field, Attach and Send are disabled (even with a draft), drops and pastes are ignored, canSend() is false and nothing sends", async () => {
@@ -154,6 +166,10 @@ describe("PromptInput", () => {
     container.querySelector("form")!.requestSubmit();
     await settle();
     expect(onSubmit).not.toHaveBeenCalled();
+    // Only boolean true disables: a truthy string leaves the field usable.
+    const { container: c3 } = mount(() => <PromptInput disabled={"yes" as never} defaultValue="hi" />);
+    expect(ta(c3).disabled).toBe(false);
+    expect(send(c3).disabled).toBe(false);
   });
 
   it("attaches files from the picker (filtered by accept), a drop and a paste (not filtered), up to 5 by default: chips show type, name and compact size; Remove and Backspace remove them; a send takes them and clears the list", async () => {
@@ -236,6 +252,19 @@ describe("PromptInput", () => {
     await user.click(remove(container, "archive."));
     await settle();
     expect(document.activeElement).toBe(ta(container));
+    // Degenerate default files: null/blank entries drop, duplicate ids keep their first, bad sizes read as 0 B.
+    const { container: c4 } = mount(() => (
+      <PromptInput defaultFiles={[
+        null,
+        { id: "1", name: "  ", size: 10, type: "text/plain" },
+        { id: "1", name: "first.txt", size: Infinity, type: "text/plain" },
+        { id: "1", name: "dupe.txt", size: 20, type: "text/plain" },
+        { id: 7, name: "bad-size.bin", size: -3, type: "text/plain" },
+      ] as never} />
+    ));
+    expect(chips(c4)).toEqual(["first.txt", "bad-size.bin"]);
+    expect([...c4.querySelectorAll(".ds-pi__file-size")].map((e) => e.textContent)).toEqual(["0 B", "0 B"]);
+    expect([...c4.querySelectorAll(".ds-pi__file-remove")].map((e) => e.getAttribute("aria-label"))).toEqual(["Remove first.txt", "Remove bad-size.bin"]);
   });
 
   it("maxFiles: defaultFiles seed the list; files that don't fit go to onFilesRejected (once per batch, not when all fit) and leave a full list alone; Attach disables when full, giving focus to the field; onFilesChange reports attach and remove", async () => {
@@ -267,6 +296,14 @@ describe("PromptInput", () => {
     await settle();
     expect(chips(container)).toEqual(["b.txt", "f.txt"]);
     expect(onFilesRejected).toHaveBeenCalledTimes(2);
+    // Degenerate limits: NaN/Infinity/non-numbers read as 5, a negative as 0, a fraction rounds down.
+    const attachDisabled = (m: unknown) => { const { container: c } = mount(() => <PromptInput maxFiles={m as number} defaultFiles={[att("a.txt"), att("b.txt")]} />); return attach(c).disabled; };
+    expect(attachDisabled(NaN)).toBe(false);
+    expect(attachDisabled(Infinity)).toBe(false);
+    expect(attachDisabled("2" as never)).toBe(false);
+    expect(attachDisabled(-1)).toBe(true);
+    expect(attachDisabled(2.9)).toBe(true); // rounds to 2, already full
+    expect(attachDisabled(3)).toBe(false);
   });
 
   // The width part was found with Bombadil (prompt_textarea_fits_its_text in tests/bombadil/ai/prompt-input.spec.ts):
