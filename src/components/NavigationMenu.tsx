@@ -4,6 +4,7 @@ import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons/Icon";
 import { chevronDown } from "../icons/glyphs";
 import { isRtl, rovingIndex } from "./roving";
+import { hasContent } from "./sanitize";
 
 export interface NavigationMenuItem {
   /** Unique key for the item; the first item with a given value wins. */
@@ -34,14 +35,6 @@ const safeHref = (href: unknown): string | undefined => {
   const cleaned = href.replace(/[\t\r\n]/g, "").replace(/^[\x00-\x20]+/, "").trimEnd();
   return cleaned && !/^(javascript|data|vbscript):/i.test(cleaned) ? cleaned : undefined;
 };
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in Card. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
-}
 
 /**
  * Cleans `items` so a degenerate list can never crash render, draw an unnamed or duplicate control, strand

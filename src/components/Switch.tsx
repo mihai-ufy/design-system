@@ -3,7 +3,7 @@ import "./Switch.css";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { onFormReset } from "./formReset";
-import { cleanClass } from "./sanitize";
+import { cleanClass, hasContent} from "./sanitize";
 
 export interface SwitchProps {
   /** Visible text in a `<label for>` (also the input's aria-labelledby): the accessible name; clicking it toggles the switch. */
@@ -24,14 +24,6 @@ export interface SwitchProps {
   class?: string;
   /** Tooltip text for the whole control (the `title` attribute of the root element). A blank title draws no attribute. */
   title?: string;
-}
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
 }
 
 /**

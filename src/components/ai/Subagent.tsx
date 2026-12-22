@@ -7,7 +7,7 @@ import { Badge } from "../Badge";
 import { Spinner } from "../Spinner";
 import { StatusDot } from "../StatusDot";
 import "./Subagent.css";
-import { nonBlank } from "../sanitize";
+import { nonBlank, hasContent} from "../sanitize";
 
 export type SubagentStatus = "pending" | "running" | "completed" | "error";
 export type SubagentToolStatus = "running" | "completed" | "error";
@@ -67,14 +67,6 @@ const named = (value: unknown, fallback: string): string => (typeof value === "s
 /** A finite, non-negative number, or undefined: NaN, Infinity and negative run times are not durations. */
 const cleanDuration = (value: unknown): number | undefined =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : undefined;
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in Task. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
-}
 
 // Tool inputs/outputs come from the wire, so a value can be circular or hold a BigInt: both make JSON.stringify
 // throw and unmount the whole transcript. As in Tool: circular references print as "[Circular]", BigInts as plain

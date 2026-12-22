@@ -1,15 +1,7 @@
 import { createEffect, createSignal, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import "./Avatar.css";
-import { cleanClass, nonBlank as usableText } from "./sanitize";
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in Modal. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
-}
+import { cleanClass, nonBlank as usableText, hasContent} from "./sanitize";
 
 const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 /** A known size, or "md": an unknown size drew a class with no stylesheet. As in Text. */

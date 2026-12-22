@@ -5,6 +5,7 @@ import "./ContextCard.css";
 import { createHoverOverlay } from "./hoverOverlay";
 import { resolvePlacement, useOverlayDir } from "./overlayDir";
 import type { Placement } from "./floating";
+import { hasContent } from "./sanitize";
 
 export interface ContextCardProps {
   /** Trigger content, rendered inside the trigger that reveals the card on hover or focus. A blank one draws nothing. */
@@ -44,14 +45,6 @@ const safeHref = (href: unknown): string | undefined => {
 /** A delay in whole milliseconds: a non-finite value reads as the default, a negative one as at once. */
 const delay = (value: number | undefined, fallback: number): number =>
   (value !== undefined && Number.isFinite(value)) ? Math.max(0, Math.trunc(value)) : fallback;
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. */
-function hasContent(value: unknown): boolean {
-  if (value == null || typeof value === "boolean") return false;
-  if (typeof value === "string" || typeof value === "number") return String(value).trim().length > 0;
-  if (Array.isArray(value)) return value.some(hasContent);
-  return true;
-}
 
 /**
  * Hover/focus preview card. Supplementary only; never put essential actions inside.

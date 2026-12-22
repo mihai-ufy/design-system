@@ -5,15 +5,7 @@ import { bookmark } from "../../icons/glyphs";
 import { Button, type ButtonProps } from "../Button";
 import { Tooltip } from "../Tooltip";
 import "./Checkpoint.css";
-import { cleanString as nonBlank } from "../sanitize";
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in Collapse. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
-}
+import { cleanString as nonBlank, hasContent} from "../sanitize";
 
 export interface CheckpointProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /** Marks this checkpoint as the one currently restored/active. Default false; only boolean `true` counts. */

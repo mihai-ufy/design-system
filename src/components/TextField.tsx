@@ -3,18 +3,10 @@ import type { JSX } from "@solidjs/web";
 import "./field-base.css";
 import "./input-base.css";
 import "./TextField.css";
-import { nonBlank as named } from "./sanitize";
+import { nonBlank as named, hasContent} from "./sanitize";
 
 /** A known size, or "md": an unknown size has no stylesheet rule, so it would draw unstyled. As in Button. */
 const sizeOf = (v: unknown): "sm" | "md" | "lg" => (v === "sm" || v === "lg" ? v : "md");
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in Collapse. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
-}
 
 interface TextFieldBaseProps extends Omit<JSX.InputHTMLAttributes<HTMLInputElement>, "prefix" | "size" | "aria-label" | "aria-labelledby"> {
   /** Helper text shown below the field, linked with aria-describedby. A blank or non-string value draws nothing. */

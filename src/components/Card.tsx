@@ -1,6 +1,7 @@
 import { Show, omit } from "solid-js";
 import { Dynamic, type JSX } from "@solidjs/web";
 import "./Card.css";
+import { hasContent } from "./sanitize";
 
 export interface CardProps extends JSX.HTMLAttributes<HTMLElement> {
   /** Heading at the top, an `<h3 class="ds-card__title">`; not set as the title attribute. A blank title draws no heading. */
@@ -42,14 +43,6 @@ const safeHref = (href: unknown): string | undefined => {
   const cleaned = href.replace(/[\t\r\n]/g, "").replace(/^[\x00-\x20]+/, "").trimEnd();
   return cleaned && !/^(javascript|data|vbscript):/i.test(cleaned) ? cleaned : undefined;
 };
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in Collapse. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
-}
 
 /**
  * A bordered surface that groups related content: the title, the children, then the footer. Renders a `<section>`, or

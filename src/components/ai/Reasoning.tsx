@@ -6,7 +6,7 @@ import { brain, chevronDown } from "../../icons/glyphs";
 import { Spinner } from "../Spinner";
 import { useControllable } from "../useControllable";
 import "./Reasoning.css";
-import { cleanClass } from "../sanitize";
+import { cleanClass, hasContent} from "../sanitize";
 
 export interface ReasoningProps {
   /** True while the model is still thinking. Opens the panel automatically. Only boolean `true` counts. */
@@ -33,14 +33,6 @@ const AUTO_CLOSE_MS = 1000;
 /** A finite, positive number of seconds, or undefined: NaN, Infinity, zero, negative and non-number durations are not durations. */
 const cleanDuration = (value: unknown): number | undefined =>
   typeof value === "number" && Number.isFinite(value) && value > 0 ? value : undefined;
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in Task. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
-}
 
 /** A label that draws something: a blank string, `false` or no label would leave an unnamed trigger. */
 const usableLabel = (value: unknown): boolean => {

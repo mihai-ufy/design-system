@@ -4,6 +4,7 @@ import { useControllable } from "./useControllable";
 import { focusable, isRtl, rovingKeydown } from "./roving";
 import { useOverlayDir } from "./overlayDir";
 import "./Tabs.css";
+import { hasContent } from "./sanitize";
 
 export interface TabItem {
   value: string;
@@ -36,13 +37,6 @@ export interface TabsProps {
 }
 
 const TABBABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable]:not([contenteditable="false"])';
-
-function hasContent(v: unknown): boolean {
-  if (v == null || typeof v === "boolean") return false;
-  if (typeof v === "string" || typeof v === "number") return String(v).trim().length > 0;
-  if (Array.isArray(v)) return v.some(hasContent);
-  return true;
-}
 
 /**
  * WAI-ARIA tabs with automatic activation: arrow keys (mirrored in RTL), Home and End move focus and select; only the

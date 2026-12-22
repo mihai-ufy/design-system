@@ -5,7 +5,7 @@ import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { callHandler } from "./callHandler";
 import { focusable, isRtl, rovingKeydown } from "./roving";
-import { nonBlank as named } from "./sanitize";
+import { nonBlank as named, hasContent} from "./sanitize";
 
 export interface ToggleGroupItem {
   value: string;
@@ -35,14 +35,6 @@ export interface ToggleGroupProps extends Omit<JSX.HTMLAttributes<HTMLDivElement
   orientation?: "horizontal" | "vertical";
   /** Only boolean `true` disables every item (and, on an item, that item). */
   disabled?: boolean;
-}
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in Collapse. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
 }
 
 /**

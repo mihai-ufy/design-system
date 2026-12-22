@@ -2,6 +2,7 @@ import "./ShowMore.css";
 import { omit, createUniqueId, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
+import { hasContent } from "./sanitize";
 
 export interface ShowMoreProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /** Collapsed height in px. Default 80. A non-finite or non-positive height reads as 80. */
@@ -16,14 +17,6 @@ export interface ShowMoreProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 
   moreLabel?: string;
   /** Toggle text while expanded. Default "Show less". A blank or non-string label reads as the default. */
   lessLabel?: string;
-}
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
 }
 
 /** A string with something in it, as given; anything else (blank, non-string) reads as the default. */

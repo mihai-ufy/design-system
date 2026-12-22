@@ -4,14 +4,7 @@ import type { JSX } from "@solidjs/web";
 import { Icon } from "../icons/Icon";
 import { circleHelp } from "../icons/glyphs";
 import { Tooltip } from "./Tooltip";
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in Collapse. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
-}
+import { hasContent } from "./sanitize";
 
 export interface DescriptionProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "title"> {
   /** Label above the content; it also ends the hint button's name ("More information <title>"). A blank title draws no title row, and no hint button to be named after it. */

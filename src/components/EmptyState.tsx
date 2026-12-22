@@ -1,7 +1,7 @@
 import "./EmptyState.css";
 import { omit, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { cleanClassList as cleanClass, nonBlank as usable } from "./sanitize";
+import { cleanClassList as cleanClass, nonBlank as usable, hasContent} from "./sanitize";
 
 export interface EmptyStateProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "title"> {
   title: JSX.Element;
@@ -11,14 +11,6 @@ export interface EmptyStateProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>
   icon?: JSX.Element;
   /** Call to action, usually a Button. A blank one (or a boolean) draws nothing. */
   action?: JSX.Element;
-}
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all (including a boolean). As in Note. */
-function hasContent(value: unknown): boolean {
-  if (value == null || typeof value === "boolean") return false;
-  if (typeof value === "string" || typeof value === "number") return String(value).trim().length > 0;
-  if (Array.isArray(value)) return value.some(hasContent);
-  return true;
 }
 
 export function EmptyState(props: EmptyStateProps) {

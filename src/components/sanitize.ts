@@ -30,3 +30,11 @@ export function nonBlank(value: unknown): string | undefined {
 export function cleanString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
 }
+
+/** Content that draws something: blank text, an empty array of blank text, or no content draws nothing. */
+export function hasContent(children: unknown): boolean {
+  if (children == null || typeof children === "boolean") return false;
+  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
+  if (Array.isArray(children)) return children.some(hasContent);
+  return true;
+}

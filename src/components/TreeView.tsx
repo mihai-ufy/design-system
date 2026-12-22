@@ -5,6 +5,7 @@ import { Icon } from "../icons/Icon";
 import { chevronRight } from "../icons/glyphs";
 import { useControllable } from "./useControllable";
 import { isRtl } from "./roving";
+import { hasContent } from "./sanitize";
 
 export interface TreeNode {
   /** Unique across the whole tree: selection and expansion are kept by id. */
@@ -32,14 +33,6 @@ export interface TreeViewProps extends Omit<JSX.HTMLAttributes<HTMLUListElement>
   /** Accessible name of the tree; an `aria-label` attribute is ignored (`aria-labelledby` passes through). A blank
    * or non-string value draws no name. */
   label?: string;
-}
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
 }
 
 /** Clean `nodes` before rendering: only objects with a non-blank string id and content, first id wins, children

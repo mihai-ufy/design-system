@@ -5,6 +5,7 @@ import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { Icon } from "../icons/Icon";
 import { check } from "../icons/glyphs";
+import { hasContent } from "./sanitize";
 
 export interface ChoiceboxOption {
   /** Submitted with the form and reported by onChange. */
@@ -46,14 +47,6 @@ interface CleanOption {
   label: JSX.Element;
   description?: JSX.Element;
   disabled?: boolean;
-}
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in Select. */
-function hasContent(value: unknown): boolean {
-  if (value == null || typeof value === "boolean") return false;
-  if (typeof value === "string" || typeof value === "number") return String(value).trim().length > 0;
-  if (Array.isArray(value)) return value.some(hasContent);
-  return true;
 }
 
 /** A usable option value: a non-blank string, trimmed, or a finite number coerced to a string. As in Select. */

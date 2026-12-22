@@ -5,15 +5,7 @@ import { Icon } from "../icons/Icon";
 import { x } from "../icons/glyphs";
 import { createDialog, DialogContent, DialogOverlay, DialogPortal, DialogTrigger } from "./dialog";
 import { useOverlayDir } from "./overlayDir";
-import { cleanClass } from "./sanitize";
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
-}
+import { cleanClass, hasContent} from "./sanitize";
 
 const SIZES = ["sm", "md", "lg"] as const;
 

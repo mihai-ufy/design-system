@@ -6,7 +6,7 @@ import { panelLeft } from "../icons/glyphs";
 import { callHandler } from "./callHandler";
 import { Separator } from "./Separator";
 import { useControllable } from "./useControllable";
-import { nonBlank as usableText } from "./sanitize";
+import { nonBlank as usableText, hasContent} from "./sanitize";
 
 interface SidebarContextValue {
   open: () => boolean;
@@ -27,14 +27,6 @@ const safeHref = (href: unknown): string | undefined => {
   const cleaned = href.replace(/[\t\r\n]/g, "").replace(/^[\x00-\x20]+/, "").trimEnd();
   return cleaned && !/^(javascript|data|vbscript):/i.test(cleaned) ? cleaned : undefined;
 };
-
-/** Content that draws something: blank text, an empty array of blank text, or no content at all draws nothing. As in Card. */
-function hasContent(children: unknown): boolean {
-  if (children == null || typeof children === "boolean") return false;
-  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
-  if (Array.isArray(children)) return children.some(hasContent);
-  return true;
-}
 
 const SidebarContext = /* @__PURE__ */ createContext<SidebarContextValue>();
 

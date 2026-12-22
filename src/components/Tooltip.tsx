@@ -4,6 +4,7 @@ import "./Tooltip.css";
 import { createHoverOverlay } from "./hoverOverlay";
 import { resolvePlacement, useOverlayDir } from "./overlayDir";
 import type { Placement } from "./floating";
+import { hasContent } from "./sanitize";
 
 export interface TooltipProps {
   /** Tooltip content. A blank one draws nothing. */
@@ -44,14 +45,6 @@ const PLACEMENTS = ["top", "bottom", "left", "right", "start", "end"] as const;
 /** A delay in whole milliseconds: a non-finite value reads as the default, a negative one as at once. As in ContextCard. */
 const delay = (value: number | undefined, fallback: number): number =>
   (typeof value === "number" && Number.isFinite(value)) ? Math.max(0, Math.trunc(value)) : fallback;
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in ContextCard. */
-function hasContent(value: unknown): boolean {
-  if (value == null || typeof value === "boolean") return false;
-  if (typeof value === "string" || typeof value === "number") return String(value).trim().length > 0;
-  if (Array.isArray(value)) return value.some(hasContent);
-  return true;
-}
 
 /**
  * Text label shown on hover or keyboard focus of its child, after `openDelay`. Built on the in-house hover overlay

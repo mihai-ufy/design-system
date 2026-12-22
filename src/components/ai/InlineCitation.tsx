@@ -6,6 +6,7 @@ import { Badge } from "../Badge";
 import { createHoverOverlay } from "../hoverOverlay";
 import { useOverlayDir } from "../overlayDir";
 import "./InlineCitation.css";
+import { hasContent } from "../sanitize";
 
 export interface CitationSource {
   /** Bold first line of the source block. */
@@ -37,14 +38,6 @@ const safeHref = (href: unknown): string | undefined => {
 /** A delay in whole milliseconds: a non-finite value reads as the default, a negative one as at once. As in ContextCard. */
 const delay = (value: number | undefined, fallback: number): number =>
   (value !== undefined && Number.isFinite(value)) ? Math.max(0, Math.trunc(value)) : fallback;
-
-/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. As in ContextCard. */
-function hasContent(value: unknown): boolean {
-  if (value == null || typeof value === "boolean") return false;
-  if (typeof value === "string" || typeof value === "number") return String(value).trim().length > 0;
-  if (Array.isArray(value)) return value.some(hasContent);
-  return true;
-}
 
 /** A source worth drawing: an object with a usable URL. A blank title reads as its host (as in Sources). */
 function usableSource(s: unknown): { title: string; url: string; description?: string; meta?: string } | undefined {
