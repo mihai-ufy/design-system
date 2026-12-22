@@ -17,12 +17,12 @@ describe("Text", () => {
     expect(el.className).toBe(el.className.trim());
     expect(el.className).not.toContain("undefined");
   });
-  it.each(["span", "div", "h1", "h2", "h3", "h4", "label", "strong", "em"] as const)("as=%s", (as) => {
+  it.each(["span", "div", "h1", "h2", "h3", "h4", "h5", "h6", "label", "strong", "em"] as const)("as=%s", (as) => {
     const { container } = mount(() => <Text as={as}>x</Text>);
     expect(container.firstElementChild!.tagName).toBe(as.toUpperCase());
   });
   it("unknown, empty, non-string or missing `as` reads as a p instead of rendering another element or nothing", () => {
-    for (const as of ["script", "h5", "marquee", "", "P", 42, null, undefined] as const) {
+    for (const as of ["script", "h7", "marquee", "", "P", 42, null, undefined] as const) {
       const { container } = mount(() => <Text as={as as never}>x</Text>);
       expect(container.firstElementChild!.tagName).toBe("P");
       expect(container.firstElementChild!.textContent).toBe("x");
@@ -135,6 +135,48 @@ describe("Text", () => {
     const { container } = mount(() => <Text as="span" size="sm" weight="medium" color="muted" truncate mono class="k">x</Text>);
     const el = container.firstElementChild!;
     expect([...el.attributes].map((a) => a.name)).toEqual(["class"]);
+  });
+});
+
+describe("Text headings", () => {
+  it.each([
+    ["h1", "2xl", "32px"], ["h2", "xl", "24px"], ["h3", "lg", "20px"],
+    ["h4", "md", "15px"], ["h5", "sm", "13px"], ["h6", "xs", "12px"],
+  ] as const)("bare %s takes its scale size, bold display face and no weight class", (as, size, fontSize) => {
+    useStyles("packages/core/src/components/Text.css");
+    const { container } = mount(() => <Text as={as}>x</Text>);
+    const el = container.firstElementChild!;
+    expect(el.tagName).toBe(as.toUpperCase());
+    expect(el.className.trim()).toBe(`ds-text ds-text--${size} ds-text--heading ds-text--default`);
+    const cs = getComputedStyle(el);
+    expect(cs.fontSize).toBe(fontSize);
+    expect(cs.fontWeight).toBe("700");
+    expect(cs.fontFamily).toContain("General Sans");
+  });
+  it("an explicit size or weight wins over the heading scale", () => {
+    useStyles("packages/core/src/components/Text.css");
+    const { container } = mount(() => <Text as="h1" size="sm" weight="regular">x</Text>);
+    const el = container.firstElementChild!;
+    expect(el.className.trim()).toBe("ds-text ds-text--sm ds-text--heading ds-text--regular ds-text--default");
+    expect(getComputedStyle(el).fontSize).toBe("13px");
+    expect(getComputedStyle(el).fontWeight).toBe("400");
+  });
+  it("degenerate size/weight on a heading read as the heading scale, not the body defaults", () => {
+    useStyles("packages/core/src/components/Text.css");
+    const { container } = mount(() => <Text as="h2" size={"huge" as never} weight={"black" as never}>x</Text>);
+    const el = container.firstElementChild!;
+    expect(el.className.trim()).toBe("ds-text ds-text--xl ds-text--heading ds-text--default");
+    expect(getComputedStyle(el).fontSize).toBe("24px");
+    expect(getComputedStyle(el).fontWeight).toBe("700");
+    const { container: numeric } = mount(() => <Text as="h3" size={42 as never}>x</Text>);
+    expect(numeric.firstElementChild!.className).toContain("ds-text--lg");
+  });
+  it("size 2xl is available on non-headings too, without the heading class", () => {
+    useStyles("packages/core/src/components/Text.css");
+    const { container } = mount(() => <Text size="2xl">x</Text>);
+    const el = container.firstElementChild!;
+    expect(el.className.trim()).toBe("ds-text ds-text--2xl ds-text--regular ds-text--default");
+    expect(getComputedStyle(el).fontSize).toBe("32px");
   });
 });
 

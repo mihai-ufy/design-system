@@ -4,9 +4,9 @@ import { Text } from "../../../../packages/core/src/components/Text";
 import { Stack } from "../../../../packages/core/src/components/Stack";
 
 const props: PropRow[] = [
-  ["as", "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"label\" | \"strong\" | \"em\"", "\"p\"", "Rendered element. Any other value reads as \"p\"."],
-  ["size", "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"inherit\"", "\"md\"", "Font size token; \"inherit\" keeps the size and line height of the surrounding text. Any other value reads as \"md\"."],
-  ["weight", "\"regular\" | \"medium\" | \"semibold\" | \"inherit\"", "\"regular\"", "Font weight; \"inherit\" keeps the surrounding weight. Any other value reads as \"regular\"."],
+  ["as", "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"label\" | \"strong\" | \"em\"", "\"p\"", "Rendered element. Any other value reads as \"p\". Headings take their scale size and bold display face unless size or weight is set."],
+  ["size", "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"inherit\"", "\"md\"", "Font size token; \"inherit\" keeps the size and line height of the surrounding text. A heading with no valid size takes its scale size (h1 2xl down to h6 xs). Any other value on a non-heading reads as \"md\"."],
+  ["weight", "\"regular\" | \"medium\" | \"semibold\" | \"inherit\"", "\"regular\"", "Font weight; \"inherit\" keeps the surrounding weight. A heading with no valid weight is bold. Any other value on a non-heading reads as \"regular\"."],
   ["color", "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\" | \"warning\"", "\"default\"", "Text color token. Primary, danger, success and warning use the --ds-*-text tokens. Any other value reads as \"default\"."],
   ["truncate", "boolean", "false", "Single line with ellipsis. Only boolean `true` counts."],
   ["lines", "number", "-", "Wraps up to this many lines, then ends the last one with an ellipsis. Fractions round down; below 1 or non-finite does not clamp, and `truncate` wins when both are given."],
@@ -29,14 +29,35 @@ export default function TextPage() {
 <Text size="sm" color="muted">Last updated today</Text>`} />
       </Section>
 
-      <Section title="Sizes" description="Five size tokens from xs to xl.">
+      <Section title="Sizes" description="Six size tokens from xs to 2xl.">
         <Example layout="column" align="stretch" code={`<Text size="xs">Extra small</Text>
 <Text size="sm">Small</Text>
 <Text size="md">Medium</Text>
 <Text size="lg">Large</Text>
-<Text size="xl">Extra large</Text>`}>
+<Text size="xl">Extra large</Text>
+<Text size="2xl">Double extra large</Text>`}>
           <Stack gap={1}>
-            <Text size="xs">Extra small</Text><Text size="sm">Small</Text><Text size="md">Medium</Text><Text size="lg">Large</Text><Text size="xl">Extra large</Text>
+            <Text size="xs">Extra small</Text><Text size="sm">Small</Text><Text size="md">Medium</Text><Text size="lg">Large</Text><Text size="xl">Extra large</Text><Text size="2xl">Double extra large</Text>
+          </Stack>
+        </Example>
+      </Section>
+
+      <Section title="Headings" description="A heading with no size or weight takes its scale size (h1 2xl down to h6 xs) and a bold display face; set size or weight explicitly to override either.">
+        <Example layout="column" align="stretch" code={`<Text as="h1">Page title</Text>
+<Text as="h2">Section</Text>
+<Text as="h3">Subsection</Text>
+<Text as="h4">Detail</Text>
+<Text as="h5">Small detail</Text>
+<Text as="h6">Fine print</Text>
+<Text as="h2" size="lg" weight="semibold">Overridden h2</Text>`}>
+          <Stack gap={1}>
+            <Text as="h1">Page title</Text>
+            <Text as="h2">Section</Text>
+            <Text as="h3">Subsection</Text>
+            <Text as="h4">Detail</Text>
+            <Text as="h5">Small detail</Text>
+            <Text as="h6">Fine print</Text>
+            <Text as="h2" size="lg" weight="semibold">Overridden h2</Text>
           </Stack>
         </Example>
       </Section>
@@ -92,7 +113,7 @@ export default function TextPage() {
 
       <Section title="Guidelines">
         <DoDont
-          do={[<>Pick the element for meaning (<code>as="h3"</code>) and size separately.</>]}
+          do={[<>Pick the element for meaning (<code>as="h3"</code>); let a heading take its scale size, or set size separately.</>]}
           dont={["Convey meaning by color alone."]}
         />
       </Section>
