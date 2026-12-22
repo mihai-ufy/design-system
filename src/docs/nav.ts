@@ -80,6 +80,7 @@ export const NAV: NavSection[] = [
       { title: "Entity", path: "/components/entity", component: lazy(() => import("./pages/components/Entity")) },
       { title: "Error", path: "/components/error", component: lazy(() => import("./pages/components/ErrorMessage")) },
       { title: "Feedback", path: "/components/feedback", component: lazy(() => import("./pages/components/Feedback")) },
+      { title: "Form group", path: "/components/form-group", component: lazy(() => import("./pages/components/FormGroup")) },
       { title: "Field", path: "/components/field", component: lazy(() => import("./pages/components/Field")) },
       { title: "Fab", path: "/components/fab", component: lazy(() => import("./pages/components/Fab")) },
       { title: "Gauge", path: "/components/gauge", component: lazy(() => import("./pages/components/Gauge")) },
