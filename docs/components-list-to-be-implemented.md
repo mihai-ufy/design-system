@@ -33,7 +33,7 @@ rather than assume.
 | 3 | **Stepper** | MUI | ✅ **Run 3 (this run).** Multi-step progress: horizontal + vertical, `alternativeLabel`, linear by default (`nonLinear` to jump), completed checks, active-step `content`. No equivalent; `Progress`/`Gauge` are single-value meters. |
 | 4 | **IconButton** | MUI | ✅ **Run 4 (this run).** Icon-only button with a guaranteed square hit area (32/40/48px), `default`/`primary`/`danger` tonal variants and `circle`/`square` shapes, `aria-label` forwarded, `type` always `"button"`. No longer wrap an `<Icon>` in `Button` by hand. |
 | 5 | **Link** | MUI | ✅ **Run 5 (this run).** `ButtonLink` is button-styled (padding, fill, fixed height); `Link` is an inline text anchor — `color`/`underline`/`size` variants, no chrome, safe-`href` and `target="_blank"` guards as in `ButtonLink`. |
-| 6 | **AppBar** (Navbar) | MUI | Top app bar: title, actions, elevation. T-79 shipped a docs navbar, not a library component. |
+| 6 | **AppBar** (Navbar) | MUI | ✅ **Run 6 (this run).** `<header>` with start slot, `title` and right-hand `actions`; `position` static/sticky/fixed/absolute (static default), `color` default/primary/secondary/inherit, `variant` elevation/outlined, `elevation` clamped 0–24 onto the three shadow steps. T-79 shipped a docs navbar, not a library component. |
 | 7 | **BottomNavigation** | MUI | Mobile bottom tab bar with active indicator. No equivalent (`Tabs` is content, not navigation chrome). |
 | 8 | **SpeedDial** | MUI | Floating action button that expands into actions. Bigger: needs `layer`/`floating` work like `Menu`. |
 | 9 | **ImageList** | MUI | Responsive image grid (standard / masonry). No equivalent; `Carousel` is sequential, not a grid. |

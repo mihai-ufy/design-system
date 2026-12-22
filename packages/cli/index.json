@@ -508,6 +508,98 @@
       ]
     },
     {
+      "name": "AppBar",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "app-bar",
+      "import": {
+        "name": "AppBar",
+        "from": "@neaguio/design-system/app-bar"
+      },
+      "file": "packages/core/src/components/AppBar.tsx",
+      "description": "The top app bar: a `<header>` holding leading content, a title and right-hand actions, the library counterpart of MUI's AppBar (and of the docs site's own navbar, which is not a component). It draws nothing when it has no title, actions or leading content. The default `position=\"static\"` keeps it in flow; pin it with `position=\"sticky\"` (stays put while scrolling, no spacer needed) or `\"fixed\"`/`\"absolute\"` (out of flow — reserve the space yourself). For a bottom tab bar use `BottomNavigation` (planned); for a side bar, `Sidebar`.",
+      "inherits": [
+        "JSX.HTMLAttributes<HTMLElement>"
+      ],
+      "props": [
+        {
+          "name": "position",
+          "type": "AppBarPosition",
+          "required": false,
+          "default": "\"static\"",
+          "description": "Where the bar sits. Default \"static\" (in flow); \"sticky\"/\"fixed\"/\"absolute\" pin it to the top edge. Any other value reads as \"static\"."
+        },
+        {
+          "name": "color",
+          "type": "AppBarColor",
+          "required": false,
+          "default": "\"default\"",
+          "description": "Surface colour. Default \"default\" (the surface token); \"primary\" is a filled bar with on-primary text, \"secondary\" a muted surface, \"inherit\" transparent with the surrounding text colour. Any other value reads as \"default\"."
+        },
+        {
+          "name": "variant",
+          "type": "AppBarVariant",
+          "required": false,
+          "default": "\"elevation\"",
+          "description": "\"elevation\" shades the bar with a shadow (see `elevation`); \"outlined\" draws only a bottom border and ignores `elevation`. Default \"elevation\"; any other value reads as \"elevation\"."
+        },
+        {
+          "name": "elevation",
+          "type": "number",
+          "required": false,
+          "default": "4",
+          "description": "Shadow strength, 0–24 (MUI's scale). Default 4; non-numbers read as 4, non-integers floor, out-of-range values clamp. Ignored by `variant=\"outlined\"`."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Bar title, drawn as a plain span (not a heading, so it never steals the page's heading order). A blank or non-string title draws nothing."
+        },
+        {
+          "name": "actions",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Right-hand actions (buttons, menus, search): pushed to the right edge. Blank or empty actions draw no actions slot."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Leading content (menu button, logo, back link) in a start slot that takes the free width. Blank or empty children draw no start slot."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-bg-alt",
+        "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-font",
+        "--ds-font-display",
+        "--ds-leading-normal",
+        "--ds-on-primary",
+        "--ds-primary-strong",
+        "--ds-shadow",
+        "--ds-shadow-lg",
+        "--ds-shadow-md",
+        "--ds-shadow-sm",
+        "--ds-space-2",
+        "--ds-space-3",
+        "--ds-space-4",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-lg",
+        "--ds-text-md",
+        "--ds-tracking-tight",
+        "--ds-weight-bold"
+      ]
+    },
+    {
       "name": "AspectRatio",
       "package": "@neaguio/design-system",
       "kind": "component",
