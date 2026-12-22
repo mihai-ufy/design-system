@@ -96,6 +96,7 @@ export const NAV: NavSection[] = [
       { title: "Menu", path: "/components/menu", component: lazy(() => import("./pages/components/Menu")) },
       { title: "Menubar", path: "/components/menubar", component: lazy(() => import("./pages/components/Menubar")) },
       { title: "Modal", path: "/components/modal", component: lazy(() => import("./pages/components/Modal")) },
+      { title: "Mobile stepper", path: "/components/mobile-stepper", component: lazy(() => import("./pages/components/MobileStepper")) },
       { title: "Multi select", path: "/components/multi-select", component: lazy(() => import("./pages/components/MultiSelect")) },
       { title: "Native select", path: "/components/native-select", component: lazy(() => import("./pages/components/NativeSelect")) },
       { title: "Navigation Menu", path: "/components/navigation-menu", component: lazy(() => import("./pages/components/NavigationMenu")) },
