@@ -66,6 +66,35 @@ describe("Task", () => {
   });
 });
 
+it("degenerate statuses read as the part's default and blank meta/file draw nothing", () => {
+  for (const bad of ["bogus", "", 42, null] as unknown[]) {
+    const { container } = mount(() => (
+      <Task>
+        <TaskTrigger title="Build" status={bad as TaskStatus} meta={"   "} />
+        <TaskContent><TaskItem status={bad as TaskStatus}>Step <TaskItemFile>{"  "}</TaskItemFile></TaskItem></TaskContent>
+      </Task>
+    ));
+    const s = trigger(container).querySelector(".ds-task__status")!;
+    expect([s.getAttribute("data-status"), s.getAttribute("class"), s.querySelector("[aria-label]")?.getAttribute("aria-label")]).toEqual(["pending", "ds-task__status ds-task__status--pending", "Pending"]);
+    expect(container.querySelector(".ds-task__meta")).toBeNull();
+    const li = container.querySelector("li")!;
+    expect([li.getAttribute("class"), srText(li), li.getAttribute("aria-current"), li.textContent]).toEqual(["ds-task__item ds-task__item--done", "(Completed)", null, "Step  (Completed)"]); // the file chip draws nothing; the JSX space before it stays
+    expect(container.querySelector(".ds-task__file")).toBeNull();
+  }
+});
+
+it("a non-function onOpenChange and non-string classes do not throw or leak into the class lists", async () => {
+  const { container, user } = mount(() => (
+    <Task class={123 as never} onOpenChange={"nope" as never}>
+      <TaskTrigger title="T" />
+      <TaskContent><TaskItem class={42 as never}>Step</TaskItem></TaskContent>
+    </Task>
+  ));
+  expect([container.firstElementChild!.getAttribute("class"), container.querySelector("li")!.getAttribute("class")]).toEqual(["ds-task", "ds-task__item ds-task__item--done"]);
+  await user.click(trigger(container)); await settle();
+  expect(trigger(container).getAttribute("aria-expanded")).toBe("false");
+});
+
 describe("TaskTrigger", () => {
   const cases: [TaskStatus | undefined, string, string, string | null, string | undefined][] = [
     [undefined, "pending", "Pending", "circle", "2/5"],
@@ -155,6 +184,11 @@ describe("TaskItem", () => {
         </TaskContent>
       </Task>
     ));
+    const { container: trigContainer } = mount(() => <Task><TaskTrigger title="T" meta="1/2" /></Task>);
+    const trig = trigContainer.querySelector(".ds-task__trigger")!;
+    expect(getComputedStyle(trig).flexWrap).toBe("wrap");
+    expect(getComputedStyle(trig.querySelector(".ds-task__title")!).overflowWrap).toBe("anywhere");
+    expect(getComputedStyle(trig.querySelector(".ds-task__meta")!).overflowWrap).toBe("anywhere");
     const [done, pending, error, running] = [...container.querySelectorAll("li")].map((l) => getComputedStyle(l));
     expect(pending.opacity === "" || pending.opacity === "1").toBe(true);
     expect(pending.color).toBe(done.color);
@@ -162,6 +196,7 @@ describe("TaskItem", () => {
     expect(done.borderInlineStartStyle || done.borderLeftStyle).toBe("solid");
     expect(error.color).toBe("rgb(185, 28, 28)"); // --ds-danger-text: 6.5:1 on white, where --ds-danger is 3.8:1
     expect([done.color, running.color]).toEqual(["rgb(107, 107, 107)", "rgb(10, 10, 10)"]); // --ds-text-secondary, --ds-text
+    expect(getComputedStyle(container.querySelector(".ds-task__item")!).overflowWrap).toBe("anywhere");
     const sr = getComputedStyle(container.querySelector(".ds-task__sr")!);
     expect(sr.position).toBe("absolute");
     expect(sr.width).toBe("1px");

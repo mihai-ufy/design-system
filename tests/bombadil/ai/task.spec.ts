@@ -10,11 +10,18 @@ const tasks = extract((s: State) => [...s.document.querySelectorAll(".ds-task")]
   title: t.querySelector(".ds-task__title")?.textContent ?? "",
   // Every status icon has a label, the running spinner too ("In progress").
   statusLabelled: [...t.querySelectorAll(".ds-task__status")].every((x) => !!x.querySelector("[aria-label]")),
+  // A task never scrolls sideways inside its host, and the title keeps a readable width (at 160px it used to be 4px).
+  fitsHost: t.scrollWidth <= t.clientWidth + 1 && (t.querySelector(".ds-task__title")?.clientWidth ?? 0) >= 40,
+  statuses: [...t.querySelectorAll(".ds-task__status")].map((x) => x.getAttribute("data-status") ?? ""),
 })));
 // Content stays mounted while it animates closed: it follows aria-expanded within a second.
 export const task_expanded_matches_content = always(eventually(() => tasks.current.every((t) => (t.expanded === "true") === t.content)).within(1, "seconds"));
 export const task_has_title = always(() => tasks.current.every((t) => t.title.length > 0));
 export const task_status_icons_labelled = always(() => tasks.current.every((t) => t.statusLabelled));
+export const task_fits_host = always(() => tasks.current.every((t) => t.fitsHost));
+// Only the four known statuses draw: an unknown one used to leave an empty icon and an unstyled class.
+const KNOWN_STATUSES = ["pending", "running", "done", "error"];
+export const task_statuses_known = always(() => tasks.current.every((t) => t.statuses.every((s) => KNOWN_STATUSES.includes(s))));
 // Every step says its status to screen readers (color and the dashed timeline only show it), matching its class.
 const said: Record<string, string> = { pending: "(Pending)", running: "(In progress)", done: "(Completed)", error: "(Failed)" };
 const steps = extract((s: State) => [...s.document.querySelectorAll(".ds-task__item")].map((li) => ({
