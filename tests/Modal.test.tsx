@@ -58,6 +58,8 @@ describe("Modal", () => {
     { size: undefined, is: "ds-modal--md", isNot: "ds-modal--lg" },
     { size: "lg", is: "ds-modal--lg", isNot: "ds-modal--md" },
     { size: "sm", is: "ds-modal--sm", isNot: "ds-modal--md" },
+    { size: "xl", is: "ds-modal--md", isNot: "ds-modal--xl" },
+    { size: "", is: "ds-modal--md", isNot: "ds-modal--lg" },
   ] as const)("size defaults to md and applies sm/lg: $is", async ({ size, is, isNot }) => {
     mount(() => <Modal defaultOpen title="x" size={size} />);
     await settle();
@@ -190,5 +192,49 @@ describe("Modal", () => {
     mount(() => <Modal defaultOpen title="T" class="mine">x</Modal>);
     await settle();
     expect(document.querySelector('[role="dialog"]')!.classList.contains("mine")).toBe(true);
+  });
+
+  it.each([
+    ["open as a string", () => <Modal open={"yes" as never} title="x" />, () => expect(dlg()).toBeNull()],
+    ["defaultOpen as a string", () => <Modal defaultOpen={"true" as never} title="x" />, () => expect(dlg()).toBeNull()],
+    ["a numeric class", () => <Modal defaultOpen title="x" class={123 as never} />, () => expect(dlg()!.className).toBe("ds-modal ds-modal--md")],
+    ["a blank class", () => <Modal defaultOpen title="x" class="   " />, () => expect(dlg()!.className).toBe("ds-modal ds-modal--md")],
+  ])("degenerate props sanitize: %s", async (_, render, check) => {
+    mount(render); await settle(); check();
+  });
+  it("blank title, description, children and actions draw nothing", async () => {
+    mount(() => <Modal defaultOpen title={"   "} description={"  "} actions={"  "}>{"  "}</Modal>);
+    await settle();
+    expect(document.querySelector(".ds-modal__header")).toBeNull();
+    expect(document.querySelector(".ds-modal__title")).toBeNull();
+    expect(document.querySelector(".ds-modal__description")).toBeNull();
+    expect(document.querySelector(".ds-modal__body")).toBeNull();
+    expect(document.querySelector(".ds-modal__actions")).toBeNull();
+    expect(dlg()!.getAttribute("aria-labelledby")).toBeNull();
+    expect(dlg()!.getAttribute("aria-describedby")).toBeNull();
+  });
+  it("blank description only: title still labels, no describedby", async () => {
+    mount(() => <Modal defaultOpen title="T" description={"  "} />);
+    await settle();
+    expect(dlg()!.getAttribute("aria-labelledby")).toBe(document.querySelector(".ds-modal__title")!.id);
+    expect(dlg()!.getAttribute("aria-describedby")).toBeNull();
+    expect(document.querySelector(".ds-modal__description")).toBeNull();
+  });
+  it("non-function callbacks do not throw", async () => {
+    const { user } = mount(() => (
+      <Modal defaultOpen title="x" onOpenChange={"x" as never} onSubmit={"x" as never}
+        actions={<button type="submit">Save</button>}><input /></Modal>
+    ));
+    await settle();
+    expect(dlg()!.querySelector("form")).toBeNull(); // a non-function onSubmit draws no form
+    await user.keyboard("{Escape}"); await settle();
+    expect(dlg()).toBeNull();
+  });
+  it("actions wrap instead of crushing, and the panel uses border-box", async () => {
+    useStyles("src/components/Modal.css");
+    mount(() => <Modal defaultOpen title="x" actions={<button>Save</button>} />);
+    await settle();
+    expect(getComputedStyle(document.querySelector(".ds-modal__actions")!).flexWrap).toBe("wrap");
+    expect(getComputedStyle(dlg()!).boxSizing).toBe("border-box");
   });
 });

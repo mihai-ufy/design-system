@@ -10,7 +10,7 @@
   pointer-events: none; }
 .ds-modal__positioner > * { pointer-events: auto; }
 .ds-modal__overlay[data-closed], .ds-modal__positioner > [data-closed] { pointer-events: none; }
-.ds-modal { position: relative; display: flex; flex-direction: column; width: 100%; max-height: 100%; overflow-wrap: break-word; background: var(--ds-surface); color: var(--ds-text);
+.ds-modal { box-sizing: border-box; position: relative; display: flex; flex-direction: column; width: 100%; max-height: 100%; overflow-wrap: break-word; background: var(--ds-surface); color: var(--ds-text);
   border-radius: var(--ds-radius-lg); border: 1px solid var(--ds-border); box-shadow: var(--ds-shadow-lg); font-family: var(--ds-font); overflow: hidden;
   animation: ds-modal-in var(--ds-duration-base) var(--ds-ease-enter); }
 .ds-modal[data-closed] { animation: ds-modal-out var(--ds-duration-fast) var(--ds-ease-exit) forwards; }
@@ -23,7 +23,7 @@
 .ds-modal__title { margin: 0; font-family: var(--ds-font-display); font-size: var(--ds-text-xl); font-weight: var(--ds-weight-bold); letter-spacing: var(--ds-tracking-tight); line-height: var(--ds-leading-tight); }
 .ds-modal__description { margin: var(--ds-space-1) 0 0; color: var(--ds-text-secondary); font-size: var(--ds-text-sm); line-height: var(--ds-leading-normal); }
 .ds-modal__body { padding: var(--ds-space-4) var(--ds-space-5); overflow-y: auto; font-size: var(--ds-text-md); line-height: var(--ds-leading-relaxed); }
-.ds-modal__actions { display: flex; justify-content: flex-end; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-space-5);
+.ds-modal__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ds-space-2); padding: var(--ds-space-4) var(--ds-space-5);
   border-top: 1px solid var(--ds-border); }
 .ds-modal__close { position: absolute; top: var(--ds-space-3); inset-inline-end: var(--ds-space-3); width: 28px; height: 28px; display: grid; place-items: center;
   border: 0; border-radius: var(--ds-radius-md); background: transparent; color: var(--ds-text-secondary); cursor: pointer; }
@@ -34,6 +34,7 @@
 @keyframes ds-modal-fade-out { to { opacity: 0; } }
 @keyframes ds-modal-out { to { opacity: 0; transform: translateY(8px) scale(0.98); } }
 @media (prefers-reduced-motion: reduce) { .ds-modal, .ds-modal__overlay { animation: none !important; } }
+.ds-modal__actions > * { min-width: 0; }
 /* Body and actions stay flex children of .ds-modal, so the body keeps scrolling inside the form. */
 .ds-modal__form { display: contents; }
 /* A non-interactive trigger (text, an icon) is wrapped in a bare button that looks like its content. */
