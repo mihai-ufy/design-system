@@ -14,3 +14,12 @@ const LABELS: Record<string, string> = { "input-streaming": "Pending", "input-av
 export const tool_expanded_matches_content = always(eventually(() => tools.current.every((t) => (t.expanded === "true") === t.content)).within(1, "seconds"));
 export const tool_has_name_and_state = always(() => tools.current.every((t) => t.name.length > 0 && t.state in LABELS));
 export const tool_badge_matches_state = always(() => tools.current.every((t) => t.badge === LABELS[t.state]));
+
+// The header wraps in narrow hosts: it never overflows its host, and name/detail never collapse to nothing.
+const headerFit = extract((s: State) => [...s.document.querySelectorAll(".ds-tool__trigger")].map((t) => ({
+  overflow: t.scrollWidth - t.clientWidth,
+  nameW: t.querySelector(".ds-tool__name")?.getBoundingClientRect().width ?? 0,
+  detailW: t.querySelector(".ds-tool__detail")?.getBoundingClientRect().width ?? 0,
+  hasDetail: !!t.querySelector(".ds-tool__detail"),
+})));
+export const tool_header_fits_host = always(() => headerFit.current.every((h) => h.overflow <= 1 && h.nameW >= 40 && (!h.hasDetail || h.detailW >= 40)));

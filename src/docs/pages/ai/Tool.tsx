@@ -6,20 +6,20 @@ import { Button } from "../../../components/Button";
 import "./Tool.css";
 
 const props: PropRow[] = [
-  ["Tool: open", "boolean", "-", "Controlled expanded state: a press then only calls onOpenChange."],
-  ["Tool: defaultOpen", "boolean", "false", "Initial expanded state when uncontrolled."],
-  ["Tool: onOpenChange", "(open: boolean) => void", "-", "Called with the new state when the header is pressed, also when controlled."],
-  ["Tool: children / class", "JSX.Element / string", "-", "Tool content (ToolHeader, ToolContent) / extra class names on the root. Tool takes no other attributes."],
-  ["ToolHeader: name", "string", "-", "Tool identifier shown in monospace."],
-  ["ToolHeader: detail", "string", "-", "What the call does (command, file path), shown after the name in monospace and truncated; the full text is its tooltip."],
-  ["ToolHeader: state", "ToolState", "-", "Status badge: input-streaming \"Pending\", input-available \"Running\" (the only one with a spinner), approval-requested \"Awaiting approval\", output-available \"Completed\", output-error \"Error\", output-denied \"Denied\", interrupted \"Interrupted\" (never got a result)."],
-  ["ToolHeader: duration", "string", "-", "Optional elapsed time label."],
+  ["Tool: open", "boolean", "-", "Controlled expanded state: a press then only calls onOpenChange. Only a boolean counts."],
+  ["Tool: defaultOpen", "boolean", "false", "Initial expanded state when uncontrolled. Only boolean `true` counts."],
+  ["Tool: onOpenChange", "(open: boolean) => void", "-", "Called with the new state when the header is pressed, also when controlled. Only a function counts."],
+  ["Tool: children / class", "JSX.Element / string", "-", "Tool content (ToolHeader, ToolContent) / extra class names on the root. Tool takes no other attributes. Only a non-blank string counts as a class."],
+  ["ToolHeader: name", "string", "-", "Tool identifier shown in monospace. A blank one draws no name."],
+  ["ToolHeader: detail", "string", "-", "What the call does (command, file path), shown after the name in monospace and truncated; the full text is its tooltip. A blank one draws nothing."],
+  ["ToolHeader: state", "ToolState", "-", "Status badge: input-streaming \"Pending\", input-available \"Running\" (the only one with a spinner), approval-requested \"Awaiting approval\", output-available \"Completed\", output-error \"Error\", output-denied \"Denied\", interrupted \"Interrupted\" (never got a result). An unknown value draws an \"Unknown\" badge."],
+  ["ToolHeader: duration", "string", "-", "Optional elapsed time label. A blank one draws nothing."],
   ["ToolStatus: state", "ToolState", "-", "The header's status badge on its own, e.g. for a custom header."],
   ["ToolContent", "children", "-", "ToolInput and ToolOutput; collapses with animation."],
-  ["ToolInput: input", "unknown", "-", "Parameters, pretty-printed as JSON under a \"Parameters\" heading."],
+  ["ToolInput: input", "unknown", "-", "Parameters, pretty-printed as JSON under a \"Parameters\" heading. Undefined or unserializable input draws nothing."],
   ["ToolOutput: output", "unknown", "-", "Result under a \"Result\" heading; strings are shown as-is, other values pretty-printed as JSON. Without output or errorText, ToolOutput renders nothing."],
   ["ToolOutput: language", "string", "json / text", "Label above the result (no syntax highlighting). Defaults to text for strings and json for other values."],
-  ["ToolOutput: errorText", "string", "-", "Error message under an \"Error\" heading, announced with role=alert. Takes precedence over output."],
+  ["ToolOutput: errorText", "string", "-", "Error message under an \"Error\" heading, announced with role=alert. Takes precedence over output. A blank one reads as no error."],
 ];
 
 const input = { query: "solidjs 2.0 release notes", max_results: 3 };
@@ -101,6 +101,31 @@ export default function ToolPage() {
               <ToolOutput output={"export * from './components';"} language="ts" />
             </ToolContent>
           </Tool>
+        </Example>
+      </Section>
+
+      <Section title="Narrow host" description="The header wraps instead of crushing the name and detail to nothing or spilling past a 160px host: the status and duration move below when there is no room for them beside the name.">
+        <Example
+          layout="column"
+          align="stretch"
+          class="tlp__demo"
+          code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Tool defaultOpen>
+    <ToolHeader name="read_file" detail="src/components/ai/Tool.tsx" state="approval-requested" duration="1.2s" />
+    <ToolContent>
+      <ToolInput input={{ path: "src/components/ai/Tool.tsx" }} />
+    </ToolContent>
+  </Tool>
+</div>`}
+        >
+          <div class="tlp__narrow">
+            <Tool defaultOpen>
+              <ToolHeader name="read_file" detail="src/components/ai/Tool.tsx" state="approval-requested" duration="1.2s" />
+              <ToolContent>
+                <ToolInput input={{ path: "src/components/ai/Tool.tsx" }} />
+              </ToolContent>
+            </Tool>
+          </div>
         </Example>
       </Section>
 

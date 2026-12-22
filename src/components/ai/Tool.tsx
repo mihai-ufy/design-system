@@ -1,5 +1,5 @@
 import { Disclosure } from "../disclosure";
-import { Show } from "solid-js";
+import { createMemo, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { Icon } from "../../icons/Icon";
 import { chevronDown, wrench } from "../../icons/glyphs";
@@ -47,16 +47,20 @@ const json = (v: unknown): string => {
   }
 };
 
+/** A usable text value: a non-blank string (trimmed) or a finite number; anything else reads as no value. */
+const textOf = (v: unknown): string | undefined =>
+  typeof v === "string" && v.trim() ? v.trim() : typeof v === "number" && Number.isFinite(v) ? String(v) : undefined;
+
 export interface ToolProps {
   /** A ToolHeader and a ToolContent. */
   children?: JSX.Element;
-  /** Controlled expanded state: a press then only calls onOpenChange. Default undefined (uncontrolled). */
+  /** Controlled expanded state: a press then only calls onOpenChange. Default undefined (uncontrolled). Only a boolean counts. */
   open?: boolean;
-  /** Initial expanded state when uncontrolled. Default false. */
+  /** Initial expanded state when uncontrolled. Default false. Only boolean `true` counts. */
   defaultOpen?: boolean;
-  /** Called with the new state when the header is pressed, also when controlled. */
+  /** Called with the new state when the header is pressed, also when controlled. Only a function counts. */
   onOpenChange?: (open: boolean) => void;
-  /** Extra class names on the root <div>. */
+  /** Extra class names on the root <div>. Only a non-blank string counts. */
   class?: string;
 }
 
@@ -64,10 +68,10 @@ export interface ToolProps {
 export function Tool(props: ToolProps) {
   return (
     <Disclosure
-      class={["ds-tool", props.class]}
-      open={props.open}
-      defaultOpen={props.defaultOpen}
-      onOpenChange={props.onOpenChange}
+      class={["ds-tool", typeof props.class === "string" && props.class.trim() ? props.class : undefined]}
+      open={typeof props.open === "boolean" ? props.open : undefined}
+      defaultOpen={props.defaultOpen === true}
+      onOpenChange={typeof props.onOpenChange === "function" ? props.onOpenChange : undefined}
     >
       {props.children}
     </Disclosure>
@@ -75,13 +79,13 @@ export function Tool(props: ToolProps) {
 }
 
 export interface ToolHeaderProps {
-  /** Tool name, e.g. "web_search", in monospace. */
+  /** Tool name, e.g. "web_search", in monospace. A blank or non-string name draws no name. */
   name: string;
-  /** What the call does, e.g. the command or file path. Shown after the name, truncated, with the full text as a tooltip. Default none. */
+  /** What the call does, e.g. the command or file path. Shown after the name, truncated, with the full text as a tooltip. Default none. A blank one draws nothing. */
   detail?: string;
-  /** Shown as a ToolStatus badge. */
+  /** Shown as a ToolStatus badge. An unknown value draws an "Unknown" badge. */
   state: ToolState;
-  /** Duration text after the badge, e.g. "1.2s". Default none. */
+  /** Duration text after the badge, e.g. "1.2s". Default none. A blank one draws nothing. */
   duration?: string;
 }
 
@@ -102,13 +106,16 @@ export function ToolStatus(props: { state: ToolState }) {
 
 /** The button that toggles the call: wrench icon, name, detail, status badge, duration and a chevron. Takes no class or other attributes. */
 export function ToolHeader(props: ToolHeaderProps) {
+  const name = () => textOf(props.name);
+  const detail = () => textOf(props.detail);
+  const duration = () => textOf(props.duration);
   return (
     <Disclosure.Trigger class="ds-tool__trigger">
       <Icon name="wrench" fallback={wrench} size="sm" class="ds-tool__icon" />
-      <span class="ds-tool__name">{props.name}</span>
-      <Show when={props.detail}><span class="ds-tool__detail" title={props.detail}>{props.detail}</span></Show>
+      <Show when={name()}>{(n) => <span class="ds-tool__name">{n()}</span>}</Show>
+      <Show when={detail()}>{(d) => <span class="ds-tool__detail" title={d()}>{d()}</span>}</Show>
       <ToolStatus state={props.state} />
-      <Show when={props.duration}><span class="ds-tool__duration">{props.duration}</span></Show>
+      <Show when={duration()}>{(d) => <span class="ds-tool__duration">{d()}</span>}</Show>
       <Icon name="chevron-down" fallback={chevronDown} size="sm" class="ds-tool__chevron" />
     </Disclosure.Trigger>
   );
@@ -123,34 +130,38 @@ export function ToolContent(props: { children?: JSX.Element }) {
   );
 }
 
-/** The call's parameters under a "Parameters" heading, pretty-printed as JSON in a CodeBlock (with a Copy button). */
+/** The call's parameters under a "Parameters" heading, pretty-printed as JSON in a CodeBlock (with a Copy button). Renders nothing while `input` is undefined or not serializable (a function, a symbol). */
 export function ToolInput(props: { input: unknown }) {
+  const code = createMemo(() => json(props.input));
   return (
-    <section class="ds-tool__section">
-      <h4 class="ds-tool__heading">Parameters</h4>
-      <CodeBlock code={json(props.input)} language="json" />
-    </section>
+    <Show when={code()}>
+      <section class="ds-tool__section">
+        <h4 class="ds-tool__heading">Parameters</h4>
+        <CodeBlock code={code()} language="json" />
+      </section>
+    </Show>
   );
 }
 
 export interface ToolOutputProps {
-  /** Result, in a CodeBlock under a "Result" heading: strings as they are, other values pretty-printed as JSON. Default none. */
+  /** Result, in a CodeBlock under a "Result" heading: strings as they are, other values pretty-printed as JSON. Default none. A non-string value that is not serializable (a function, a symbol) draws nothing. */
   output?: unknown;
-  /** Error message under an "Error" heading, in a role="alert" box that replaces the output. Default none. */
+  /** Error message under an "Error" heading, in a role="alert" box that replaces the output. Default none. A blank one reads as no error. */
   errorText?: string;
-  /** Label shown above the result (no syntax highlighting). Default "json" for structured output, "text" for strings. */
+  /** Label shown above the result (no syntax highlighting). Default "json" for structured output, "text" for strings. A blank one reads as the default. */
   language?: string;
 }
 
 /** The call's result or error. Renders nothing while output is undefined and there is no errorText. */
 export function ToolOutput(props: ToolOutputProps) {
-  const code = () => (typeof props.output === "string" ? props.output : json(props.output));
+  const error = () => textOf(props.errorText);
+  const code = createMemo(() => (typeof props.output === "string" ? props.output : json(props.output)));
   return (
-    <Show when={props.errorText || props.output !== undefined}>
+    <Show when={error() || (props.output !== undefined && (typeof props.output === "string" || code() !== ""))}>
       <section class="ds-tool__section">
-        <h4 class="ds-tool__heading">{props.errorText ? "Error" : "Result"}</h4>
-        <Show when={props.errorText} fallback={<CodeBlock code={code()} language={props.language ?? (typeof props.output === "string" ? "text" : "json")} />}>
-          <div class="ds-tool__error" role="alert">{props.errorText}</div>
+        <h4 class="ds-tool__heading">{error() ? "Error" : "Result"}</h4>
+        <Show when={error()} fallback={<CodeBlock code={code()} language={textOf(props.language) ?? (typeof props.output === "string" ? "text" : "json")} />}>
+          <div class="ds-tool__error" role="alert">{error()}</div>
         </Show>
       </section>
     </Show>
