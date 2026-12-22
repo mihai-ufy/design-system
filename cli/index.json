@@ -11412,7 +11412,7 @@
           "name": "lines",
           "type": "number",
           "required": false,
-          "description": "Wraps up to this many lines, then ends the last one with an ellipsis (e.g. `lines={2}` for a two-line title)."
+          "description": "Wraps up to this many lines, then ends the last one with an ellipsis (e.g. `lines={2}` for a two-line title). Fractions round down; a value below 1 or non-finite does not clamp. `truncate` wins when both are given."
         },
         {
           "name": "mono",
