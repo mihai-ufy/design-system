@@ -12,7 +12,16 @@ const lists = extract((s: State) =>
     const selected = tabs.filter((t) => t.getAttribute("aria-selected") === "true");
     // a tab strip without content renders no panels at all; then there is nothing to link or show
     const strip = !l.parentElement?.querySelector('[role="tabpanel"]');
+    const root = l.parentElement as HTMLElement | null;
     return {
+      // Only classes with a stylesheet, one variant and one size, and a known orientation.
+      knownStyle: !!root && ["underline", "secondary"].filter((v) => root.classList.contains(`ds-tabs--${v}`)).length === 1
+        && ["sm", "md", "lg"].filter((v) => root.classList.contains(`ds-tabs--${v}`)).length === 1
+        && ["horizontal", "vertical"].includes(l.getAttribute("data-orientation") ?? ""),
+      // Duplicate values would draw duplicate ids, so no two tabs share one.
+      uniqueIds: new Set(tabs.map((t) => t.id)).size === tabs.length && tabs.every((t) => t.id),
+      labelsNonBlank: tabs.every((t) => t.textContent.trim().length > 0),
+      ariaLabelNonBlank: (() => { const a = l.getAttribute("aria-label"); return a === null || a.trim().length > 0; })(),
       strip,
       n: tabs.length,
       selected: selected.length,
@@ -59,6 +68,9 @@ const lists = extract((s: State) =>
     };
   }));
 export const one_selected_tab = always(() => lists.current.every((l) => l.n === 0 || l.selected === 1));
+export const known_style_and_orientation = always(() => lists.current.every((l) => l.knownStyle));
+export const unique_tab_ids = always(() => lists.current.every((l) => l.uniqueIds));
+export const nonblank_tab_labels = always(() => lists.current.every((l) => l.labelsNonBlank && l.ariaLabelNonBlank));
 export const tabs_panels_linked = always(() => lists.current.every((l) => l.linked));
 export const selected_panel_visible = always(() => lists.current.every((l) => l.strip || l.selected === 0 || l.visiblePanels === 1));
 export const roving_tabindex = always(() => lists.current.every((l) => l.n === 0 || l.tabbable <= 1));

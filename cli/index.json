@@ -10867,22 +10867,26 @@
         {
           "name": "items",
           "type": "TabItem[]",
-          "required": true
+          "required": true,
+          "description": "Tabs to draw. Non-arrays read as no tabs; entries without a usable value or label, and duplicates, drop out (first wins)."
         },
         {
           "name": "value",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "Selected tab (controlled). A non-string or blank value reads as uncontrolled."
         },
         {
           "name": "defaultValue",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "Initially selected tab when uncontrolled. A non-string or blank value reads as the first tab."
         },
         {
           "name": "onChange",
           "type": "(value: string) = void",
-          "required": false
+          "required": false,
+          "description": "Called when selection changes. Only a function counts."
         },
         {
           "name": "variant",
@@ -10891,7 +10895,8 @@
           "values": [
             "underline",
             "secondary"
-          ]
+          ],
+          "description": "Visual style. An unknown variant reads as \"underline\"."
         },
         {
           "name": "size",
@@ -10901,7 +10906,8 @@
             "sm",
             "md",
             "lg"
-          ]
+          ],
+          "description": "Trigger size. An unknown size reads as \"md\"."
         },
         {
           "name": "orientation",
@@ -10910,12 +10916,14 @@
           "values": [
             "horizontal",
             "vertical"
-          ]
+          ],
+          "description": "Layout and arrow-key axis. An unknown orientation reads as \"horizontal\"."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Disables all tabs. Only boolean `true` counts."
         },
         {
           "name": "aria-label",
@@ -10925,7 +10933,8 @@
         {
           "name": "class",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "Extra class on the root. Only a non-blank string counts."
         }
       ],
       "tokens": [
