@@ -8771,6 +8771,60 @@
       ]
     },
     {
+      "name": "Paper",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "paper",
+      "import": {
+        "name": "Paper",
+        "from": "@neaguio/design-system/paper"
+      },
+      "file": "packages/core/src/components/Paper.tsx",
+      "description": "A plain elevated surface: a `<div>` with the surface background and a shadow (or, `outlined`, a border), and nothing else — no title, footer, padding or link behaviour. The library counterpart of MUI's Paper, and the bare surface `Card` builds on: use `Card` for titled, grouped content, and `Paper` when the elevation itself is the point (dialog bodies, floating panels, grouped controls). Degenerate props read as defaults: an unknown `variant` is `\"elevation\"`, a non-number `elevation` is 1, and only boolean `true` counts for `square`.",
+      "inherits": [
+        "JSX.HTMLAttributes<HTMLDivElement>"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "PaperVariant",
+          "required": false,
+          "default": "\"elevation\"",
+          "description": "\"elevation\" shades the surface with a shadow (see `elevation`); \"outlined\" draws only a border and ignores `elevation`. Default \"elevation\"; any other value reads as \"elevation\"."
+        },
+        {
+          "name": "elevation",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "description": "Shadow strength, 0–24 (MUI's scale). Default 1; non-numbers read as 1, non-integers floor, out-of-range values clamp. Ignored by `variant=\"outlined\"`."
+        },
+        {
+          "name": "square",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Square corners instead of the `--ds-radius-lg` round. Default false; only boolean `true` counts."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-border",
+        "--ds-radius-lg",
+        "--ds-shadow",
+        "--ds-shadow-lg",
+        "--ds-shadow-md",
+        "--ds-shadow-sm",
+        "--ds-surface",
+        "--ds-text"
+      ]
+    },
+    {
       "name": "Phone",
       "package": "@neaguio/design-system",
       "kind": "component",

@@ -5,6 +5,8 @@ All notable changes to this package are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- `Paper`: a plain elevated surface (MUI-style) — a `<div>` with the `--ds-surface` background and an `elevation` 0–24 bucketed onto the three `--ds-shadow-*` shadow steps (default 1; 0 flat), `variant="outlined"` for a border-only surface and `square` corners, with degenerate-prop guards. Twelfth component from `docs/components-list-to-be-implemented.md` (built, not closed as Covered-by-Card: `Card` is flat and title/footer/link-specific, so it has no shadow or bare-surface behaviour).
+
 
 - `Container` and `Grid`: layout primitives (MUI-style) — `Container` fills its parent with a `--ds-grid-gutter` gutter and, with `maxWidth`, caps and centers at a breakpoint (sm/md/lg/xl; fluid by default, no `xs` width token exists), `disableGutters` removes the padding; `Grid`/`GridItem` give 12 equal CSS-grid tracks with a `spacing` gap and mobile-first spans (`xs` below 640px, then `sm`/`md`/`lg`/`xl` up to 1280px), with degenerate-prop guards. Eleventh component from `docs/components-list-to-be-implemented.md` (built, not closed as Covered: `Stack` is flex-only and has no 12-column or max-width behaviour).
 
