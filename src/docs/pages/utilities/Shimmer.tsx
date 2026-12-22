@@ -1,7 +1,7 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, DocTable, Example, Section } from "../../kit";
-import "../../../theme/shimmer.css";
+import "../../../../packages/core/src/theme/shimmer.css";
 import "./Shimmer.css";
 
 const rows = [

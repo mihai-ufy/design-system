@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Note } from "../../../components/Note";
-import { Button } from "../../../components/Button";
+import { Note } from "../../../../packages/core/src/components/Note";
+import { Button } from "../../../../packages/core/src/components/Button";
 
 const props: PropRow[] = [
   ["tone", '"neutral" | "info" | "success" | "warning" | "danger"', '"neutral"', "Color treatment. An unknown tone reads as \"neutral\"."],

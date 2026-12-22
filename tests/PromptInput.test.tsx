@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount } from "./helpers";
-import { PromptInput, type PromptInputActionsApi, type PromptInputAttachment, type PromptInputStatus } from "../src/components/ai/PromptInput";
+import { PromptInput, type PromptInputActionsApi, type PromptInputAttachment, type PromptInputStatus } from "../packages/core/src/components/ai/PromptInput";
 
 const ta = (c: HTMLElement) => c.querySelector<HTMLTextAreaElement>("textarea")!;
 const send = (c: HTMLElement) => c.querySelector<HTMLButtonElement>("button[type=submit]")!;

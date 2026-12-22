@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Button, Card, Checkbox, Select, Separator, Text, TextField } from "../../../../index";
+import { Button, Card, Checkbox, Select, Separator, Text, TextField } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Checkout with payment form", category: "Commerce", description: "Order summary beside a payment card form with billing details.", height: 700 };

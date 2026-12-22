@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../src/components/Accordion";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../packages/core/src/components/Accordion";
 
 const ui = (p: any = {}) => () => (
   <Accordion {...p}>
@@ -205,7 +205,7 @@ describe("Accordion degenerate props", () => {
   });
 
   it("long words break inside the title and body instead of pushing the chevron out", () => {
-    useStyles("src/components/Accordion.css");
+    useStyles("packages/core/src/components/Accordion.css");
     const { container } = mount(() => (
       <Accordion defaultValue={["a"]}>
         <AccordionItem value="a"><AccordionTrigger>https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</AccordionTrigger><AccordionContent>Body</AccordionContent></AccordionItem>

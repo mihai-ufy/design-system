@@ -1,7 +1,7 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Tabs } from "../../../components/Tabs";
+import { Tabs } from "../../../../packages/core/src/components/Tabs";
 
 const items = [
   { value: "overview", label: "Overview", content: "Traffic, deployments and alerts for this project at a glance." },

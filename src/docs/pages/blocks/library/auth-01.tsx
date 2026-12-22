@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Card, Checkbox, Separator, Text, TextField } from "../../../../index";
+import { Button, Card, Checkbox, Separator, Text, TextField } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Sign up", category: "Authentication", description: "Create-account card with name, email, password confirmation and terms.", height: 640 };

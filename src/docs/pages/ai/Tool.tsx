@@ -1,8 +1,8 @@
 import { For, createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput, type ToolState } from "../../../components/ai/Tool";
-import { Button } from "../../../components/Button";
+import { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput, type ToolState } from "../../../../packages/core/src/components/ai/Tool";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./Tool.css";
 
 const props: PropRow[] = [

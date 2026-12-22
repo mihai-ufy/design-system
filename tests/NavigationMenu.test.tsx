@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
-import { NavigationMenu } from "../src/components/NavigationMenu";
+import { NavigationMenu } from "../packages/core/src/components/NavigationMenu";
 
 const items = [
   { value: "docs", label: "Docs", href: "/docs", active: true },
@@ -129,7 +129,7 @@ describe("NavigationMenu", () => {
 
 describe("NavigationMenu CSS", () => {
   it("caps the panel at the viewport, anchors it to the inline-end when aligned, and breaks long labels", () => {
-    const css = readFileSync("src/components/NavigationMenu.css", "utf8");
+    const css = readFileSync("packages/core/src/components/NavigationMenu.css", "utf8");
     expect(css).toMatch(/\.ds-navigation-menu__panel \{[^}]*box-sizing: border-box[^}]*min-width: min\(240px, calc\(100vw - 16px\)\)[^}]*max-width: calc\(100vw - 16px\)/);
     expect(css).toMatch(/\.ds-navigation-menu__panel\[data-align="end"\] \{ inset-inline-start: auto; inset-inline-end: 0; \}/);
     expect(css).toMatch(/\.ds-navigation-menu__trigger, \.ds-navigation-menu__link \{[^}]*min-width: 0[^}]*max-width: 100%[^}]*overflow-wrap: anywhere/);

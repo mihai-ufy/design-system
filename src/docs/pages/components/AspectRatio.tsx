@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { AspectRatio } from "../../../components/AspectRatio";
+import { AspectRatio } from "../../../../packages/core/src/components/AspectRatio";
 import "./AspectRatio.css";
 
 const props: PropRow[] = [

@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { CommandMenu } from "../../../components/CommandMenu";
-import { Button } from "../../../components/Button";
+import { CommandMenu } from "../../../../packages/core/src/components/CommandMenu";
+import { Button } from "../../../../packages/core/src/components/Button";
 
 const props: PropRow[] = [
   ["items", "CommandItem[]", "required", "Commands in display order; typing filters them by label and keywords (case-insensitive). Entries without a usable id or a non-blank label, and duplicate ids (first wins), draw nothing; a non-array reads as no commands."],

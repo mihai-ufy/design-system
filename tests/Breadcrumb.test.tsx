@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
 import { getByRole, queryByRole } from "@testing-library/dom";
-import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "../src/components/Breadcrumb";
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "../packages/core/src/components/Breadcrumb";
 
 const full = () => (
   <Breadcrumb class="x" data-a="1">
@@ -99,7 +99,7 @@ describe("Breadcrumb", () => {
   });
 
   it("a long crumb breaks inside a narrow container, links keep a 24px hit area, and a disabled button link is visibly disabled", () => {
-    useStyles("src/components/Breadcrumb.css");
+    useStyles("packages/core/src/components/Breadcrumb.css");
     const { container } = mount(() => (
       <Breadcrumb><BreadcrumbList>
         <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>

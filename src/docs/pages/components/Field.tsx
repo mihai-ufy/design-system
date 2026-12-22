@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Field } from "../../../components/Field";
+import { Field } from "../../../../packages/core/src/components/Field";
 
 const props: PropRow[] = [
   ["label", "JSX.Element", "-", "Required. Visible label; its for attribute points at the control's id."],

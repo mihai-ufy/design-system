@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Chart } from "../../../components/Chart";
+import { Chart } from "../../../../packages/core/src/components/Chart";
 
 const data = [
   { label: "Jan", desktop: 186, mobile: 80 }, { label: "Feb", desktop: 305, mobile: 200 },

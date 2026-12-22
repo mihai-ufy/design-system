@@ -1,21 +1,21 @@
 import { createSignal, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { href } from "../router";
-import { Icon } from "../../icons";
-import { Button } from "../../components/Button";
-import { Plan, type PlanStep } from "../../components/ai/Plan";
-import { Task, TaskTrigger, TaskContent, TaskItem, TaskItemFile } from "../../components/ai/Task";
-import { Confirmation, ConfirmationTitle, ConfirmationRequest, ConfirmationAccepted, ConfirmationRejected, ConfirmationActions, ConfirmationAction, type ConfirmationState } from "../../components/ai/Confirmation";
-import { TestResults, type TestSuite } from "../../components/ai/TestResults";
-import { FileTree, type FileChange } from "../../components/ai/FileTree";
-import { ChainOfThought, ChainOfThoughtStep, ChainOfThoughtSearchResults } from "../../components/ai/ChainOfThought";
-import { Subagent } from "../../components/ai/Subagent";
-import { Terminal } from "../../components/ai/Terminal";
-import { AiContextContent } from "../../components/ai/AiContext";
-import { Questionnaire, type QuestionnaireItem } from "../../components/ai/Questionnaire";
-import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "../../components/ai/Checkpoint";
-import { Queue, type QueueItemData } from "../../components/ai/Queue";
-import { StackTrace } from "../../components/ai/StackTrace";
+import { Icon } from "../../../packages/icons/src/icons";
+import { Button } from "../../../packages/core/src/components/Button";
+import { Plan, type PlanStep } from "../../../packages/core/src/components/ai/Plan";
+import { Task, TaskTrigger, TaskContent, TaskItem, TaskItemFile } from "../../../packages/core/src/components/ai/Task";
+import { Confirmation, ConfirmationTitle, ConfirmationRequest, ConfirmationAccepted, ConfirmationRejected, ConfirmationActions, ConfirmationAction, type ConfirmationState } from "../../../packages/core/src/components/ai/Confirmation";
+import { TestResults, type TestSuite } from "../../../packages/core/src/components/ai/TestResults";
+import { FileTree, type FileChange } from "../../../packages/core/src/components/ai/FileTree";
+import { ChainOfThought, ChainOfThoughtStep, ChainOfThoughtSearchResults } from "../../../packages/core/src/components/ai/ChainOfThought";
+import { Subagent } from "../../../packages/core/src/components/ai/Subagent";
+import { Terminal } from "../../../packages/core/src/components/ai/Terminal";
+import { AiContextContent } from "../../../packages/core/src/components/ai/AiContext";
+import { Questionnaire, type QuestionnaireItem } from "../../../packages/core/src/components/ai/Questionnaire";
+import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "../../../packages/core/src/components/ai/Checkpoint";
+import { Queue, type QueueItemData } from "../../../packages/core/src/components/ai/Queue";
+import { StackTrace } from "../../../packages/core/src/components/ai/StackTrace";
 
 function Tile(props: { name: string; path: string; blurb: string; class?: string; children: JSX.Element }) {
   return (

@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Badge, Button, Card, Progress, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, Text } from "../../../../index";
+import { Badge, Button, Card, Progress, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Billing plan and invoices", category: "Settings", description: "Current plan with usage meters and an invoice history table.", height: 720 };

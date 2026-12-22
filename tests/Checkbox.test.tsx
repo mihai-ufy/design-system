@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Checkbox, type CheckboxProps } from "../src/components/Checkbox";
+import { Checkbox, type CheckboxProps } from "../packages/core/src/components/Checkbox";
 
 const input = (c: HTMLElement) => c.querySelector("input")!;
 const inputs = (c: HTMLElement) => Array.from(c.querySelectorAll("input"));
@@ -64,7 +64,7 @@ describe("Checkbox", () => {
   });
 
   it("the drawn box is border-box at its declared size, so the border stays inside the 20px (16px at sm) outer size", () => {
-    useStyles("src/components/Checkbox.css");
+    useStyles("packages/core/src/components/Checkbox.css");
     const md = getComputedStyle(controls(mount(() => <Checkbox label="x" />).container)[0]);
     expect([md.boxSizing, md.width, md.height]).toEqual(["border-box", "20px", "20px"]);
     const sm = getComputedStyle(controls(mount(() => <Checkbox label="x" size="sm" />).container)[0]);

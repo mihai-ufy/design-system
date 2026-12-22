@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createRoot, createSignal, flush } from "solid-js";
-import { useControllable } from "../src/components/useControllable";
+import { useControllable } from "../packages/core/src/components/useControllable";
 
 describe("useControllable", () => {
   it("is uncontrolled while get() is undefined: set() updates the value and reports it", () => {

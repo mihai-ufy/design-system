@@ -1,4 +1,5 @@
-import { Button, Card, EmptyState, Icon } from "../../../../index";
+import { Button, Card, EmptyState } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Empty state variants", category: "Data", description: "No data, no search results and first-run empty states.", height: 440 };

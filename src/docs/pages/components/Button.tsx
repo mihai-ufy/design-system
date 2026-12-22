@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Button, ButtonLink } from "../../../components/Button";
-import { Icon } from "../../../icons";
+import { Button, ButtonLink } from "../../../../packages/core/src/components/Button";
+import { Icon } from "../../../../packages/icons/src/icons";
 
 const props: PropRow[] = [
   ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "Visual emphasis. Any other value reads as \"primary\"."],

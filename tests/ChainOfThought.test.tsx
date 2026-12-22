@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, settle, useStyles } from "./helpers";
-import { ChainOfThought, ChainOfThoughtStep, ChainOfThoughtSearchResults } from "../src/components/ai/ChainOfThought";
+import { ChainOfThought, ChainOfThoughtStep, ChainOfThoughtSearchResults } from "../packages/core/src/components/ai/ChainOfThought";
 
 describe("ChainOfThought", () => {
   it("is collapsed by default and toggles via trigger", async () => {
@@ -44,7 +44,7 @@ describe("ChainOfThought", () => {
   });
 
   it("steps expose status to AT, mark the active one as current, sanitize an unknown status, and long text breaks inside", () => {
-    useStyles("src/components/ai/ChainOfThought.css");
+    useStyles("packages/core/src/components/ai/ChainOfThought.css");
     const { container } = mount(() => (
       <ChainOfThought defaultOpen title="SupercalifragilisticexpialidociousInternationalization">
         <ChainOfThoughtStep label="Done" />

@@ -1,8 +1,8 @@
 import { createSignal, onCleanup } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Terminal } from "../../../components/ai/Terminal";
-import { Button } from "../../../components/Button";
+import { Terminal } from "../../../../packages/core/src/components/ai/Terminal";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./Terminal.css";
 
 const props: PropRow[] = [

@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { createSignal } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { mount, settle, useStyles } from "./helpers";
-import { DirectionProvider, useDirection } from "../src/components/Direction";
+import { DirectionProvider, useDirection } from "../packages/core/src/components/Direction";
 
 const el = (c: HTMLElement) => c.querySelector(".ds-direction")!;
 function Show() { const d = useDirection(); return <span data-testid="d">{d()}</span>; }
@@ -45,7 +45,7 @@ describe("DirectionProvider", () => {
     expect(el(container).getAttribute("dir")).toBe("rtl");
     expect(container.querySelector("[data-testid=d]")!.textContent).toBe("rtl");
 
-    useStyles("src/components/Direction.css");
+    useStyles("packages/core/src/components/Direction.css");
     const o = mount(() => <DirectionProvider class="x" data-a="1" lang="ar" direction="rtl" {...({ dir: "ltr" } as object)}><b>child</b></DirectionProvider>).container;
     expect(el(o).className).toBe("ds-direction x");
     expect([...el(o).attributes].map((a) => `${a.name}=${a.value}`).sort()).toEqual(["class=ds-direction x", "data-a=1", "dir=rtl", "lang=ar"]);

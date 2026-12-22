@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { getByRole } from "@testing-library/dom";
 import { mount, settle, useStyles } from "./helpers";
-import { Task, TaskTrigger, TaskContent, TaskItem, TaskItemFile, type TaskStatus } from "../src/components/ai/Task";
+import { Task, TaskTrigger, TaskContent, TaskItem, TaskItemFile, type TaskStatus } from "../packages/core/src/components/ai/Task";
 
 const trigger = (c: Element) => c.querySelector<HTMLButtonElement>(".ds-task__trigger")!;
 const srText = (li: Element) => li.querySelector(".ds-task__sr")?.textContent?.trim();
@@ -104,7 +104,7 @@ describe("TaskTrigger", () => {
     ["running", "running", "In progress", null, "1/3"],
   ];
   it.each(cases)("status %s draws a labelled %s icon that names the button with the title and meta", (status, drawn, label, icon, meta) => {
-    useStyles("src/components/ai/Task.css"); // flex items, so the accessible name has spaces between the parts
+    useStyles("packages/core/src/components/ai/Task.css"); // flex items, so the accessible name has spaces between the parts
     const { container } = mount(() => <Task><TaskTrigger title="Build" status={status} meta={meta} /></Task>);
     const t = trigger(container);
     const s = t.querySelector(".ds-task__status")!;
@@ -173,7 +173,7 @@ describe("TaskItem", () => {
   });
 
   it("styles: pending steps keep full opacity and continue the timeline dashed; running steps use the main text color, error steps the danger text color", () => {
-    useStyles("src/components/ai/Task.css");
+    useStyles("packages/core/src/components/ai/Task.css");
     const { container } = mount(() => (
       <Task>
         <TaskContent>

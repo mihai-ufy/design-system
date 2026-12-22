@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Text } from "../../../components/Text";
-import { Stack } from "../../../components/Stack";
+import { Text } from "../../../../packages/core/src/components/Text";
+import { Stack } from "../../../../packages/core/src/components/Stack";
 
 const props: PropRow[] = [
   ["as", "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"label\" | \"strong\" | \"em\"", "\"p\"", "Rendered element. Any other value reads as \"p\"."],

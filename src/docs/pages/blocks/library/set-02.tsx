@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle, Separator, Switch } from "../../../../index";
+import { Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle, Separator, Switch } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Notification preferences", category: "Settings", description: "Grouped notification toggles per channel using Switches.", height: 600 };

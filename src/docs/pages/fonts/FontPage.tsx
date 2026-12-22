@@ -1,7 +1,7 @@
 import { For, Show, createEffect, createSignal, onSettled } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { href } from "../../router";
-import { Button, Card, CollapseGroup, Select, Slider, Tabs, Textarea, Toggle, KeyboardInput } from "../../../index";
+import { Button, Card, CollapseGroup, Select, Slider, Tabs, Textarea, Toggle, KeyboardInput } from "../../../../packages/core/src/index";
 import { Code, Section } from "../../kit";
 import { FONTS, GLYPH_GROUPS, WEIGHT_NAMES, familyStack, fontById, fontsourcePackage, googleFontsUrl, type FontFamily, type FontId, type FontSpec } from "./fonts";
 import "./fonts.css";

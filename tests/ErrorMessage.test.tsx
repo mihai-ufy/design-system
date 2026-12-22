@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { ErrorMessage, type ErrorMessageProps } from "../src/components/ErrorMessage";
+import { ErrorMessage, type ErrorMessageProps } from "../packages/core/src/components/ErrorMessage";
 
 /** The <p> as drawn (or null when blank children draw nothing): alert role, size class, forwarded id/class, hidden icon. */
 const look = (c: HTMLElement) => {
@@ -42,7 +42,7 @@ describe("ErrorMessage", () => {
   });
 
   it("danger-text color and breaking text in a narrow host", () => {
-    useStyles("src/components/ErrorMessage.css");
+    useStyles("packages/core/src/components/ErrorMessage.css");
     const { container } = mount(() => <ErrorMessage>Bad</ErrorMessage>);
     // --ds-danger-text (6.5:1 on white), where --ds-danger itself is 3.8:1 and fails AA.
     expect(getComputedStyle(container.querySelector("p")!).color).toBe("rgb(185, 28, 28)");

@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Button, Separator, Text, TextField } from "../../../../index";
+import { Button, Separator, Text, TextField } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "CTA banner with footer", category: "Marketing", description: "Call-to-action banner with newsletter signup above a multi-column footer.", height: 620 };

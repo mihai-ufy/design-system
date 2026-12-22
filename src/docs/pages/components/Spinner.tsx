@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Spinner } from "../../../components/Spinner";
-import { Button } from "../../../components/Button";
+import { Spinner } from "../../../../packages/core/src/components/Spinner";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./Spinner.css";
 
 const props: PropRow[] = [

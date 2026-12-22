@@ -1,8 +1,8 @@
 import { it, expect, vi } from "vitest";
 import { mount, settle, painted } from "./helpers";
 import { createSignal } from "solid-js";
-import { Menu, type MenuProps } from "../src/components/Menu";
-import { Modal } from "../src/components/Modal";
+import { Menu, type MenuProps } from "../packages/core/src/components/Menu";
+import { Modal } from "../packages/core/src/components/Modal";
 
 type User = ReturnType<typeof mount>["user"];
 const menu = () => document.querySelector('[role="menu"]') as HTMLElement | null;

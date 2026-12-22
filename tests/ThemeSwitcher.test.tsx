@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { mount, settle, painted, useStyles } from "./helpers";
-import { ThemeSwitcher, ThemeToggle, type Theme, type ThemeSwitcherProps, type ThemeToggleProps } from "../src/components/ThemeSwitcher";
+import { ThemeSwitcher, ThemeToggle, type Theme, type ThemeSwitcherProps, type ThemeToggleProps } from "../packages/core/src/components/ThemeSwitcher";
 
 const html = document.documentElement;
 const radios = (c: Element) => [...c.querySelectorAll<HTMLElement>('[role="radio"]')];
@@ -46,7 +46,7 @@ describe("ThemeSwitcher", () => {
     [{ "aria-label": "Mode", class: "c", id: "t", "data-x": "y" }, undefined, "system", { "aria-label": "Mode", class: "ds-theme c", id: "t", "data-x": "y" }],
   ])("renders %j with <html data-theme=%s>: three labelled radios with %s checked and tabbable; mounting leaves data-theme alone", (props, theme, on, group = {}) => {
     if (theme) html.dataset.theme = theme;
-    useStyles("src/components/ThemeSwitcher.css");
+    useStyles("packages/core/src/components/ThemeSwitcher.css");
     const { container } = mount(() => <ThemeSwitcher {...props} />);
     // No UA button padding (it would floor every option at 12px and shrink the icon's box), and the icon
     // caps at the option instead of spilling past a squeezed one.
@@ -133,7 +133,7 @@ describe("ThemeToggle", () => {
     ["dark", { "aria-label": "Theme" }, { type: "button", class: "ds-theme-toggle", "aria-label": "Theme", title: "Theme" }, "sun"],
   ])("with <html data-theme=%s>, renders %j: an icon button labelled with the theme a tap switches to", (theme, props, expected, icon) => {
     if (theme) html.dataset.theme = theme;
-    useStyles("src/components/ThemeSwitcher.css");
+    useStyles("packages/core/src/components/ThemeSwitcher.css");
     const b = btn(mount(() => <ThemeToggle {...props} />).container);
     // Gives up width to a narrower host (min-width: min(36px, 100%)) instead of pushing past it.
     expect(getComputedStyle(b).minWidth).toContain("36px");

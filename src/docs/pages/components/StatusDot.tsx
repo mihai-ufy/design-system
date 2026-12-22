@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { StatusDot } from "../../../components/StatusDot";
+import { StatusDot } from "../../../../packages/core/src/components/StatusDot";
 import "./StatusDot.css";
 
 const props: PropRow[] = [

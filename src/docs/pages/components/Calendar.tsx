@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Calendar } from "../../../components/Calendar";
+import { Calendar } from "../../../../packages/core/src/components/Calendar";
 
 const props: PropRow[] = [
   ["value", "Date | null", "-", "Selected date (controlled)."],

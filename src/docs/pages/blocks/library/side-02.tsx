@@ -1,5 +1,6 @@
 import { For, createSignal } from "solid-js";
-import { Icon, KeyboardInput, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarSeparator, SidebarTrigger, Text, type IconName } from "../../../../index";
+import { KeyboardInput, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarSeparator, SidebarTrigger, Text } from "../../../../../packages/core/src/index";
+import { Icon, type IconName } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Collapsible icon rail", category: "Sidebar", description: "Sidebar that shrinks to an icon rail; toggle with the trigger or Ctrl/Cmd+B.", height: 480 };

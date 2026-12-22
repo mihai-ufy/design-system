@@ -1,16 +1,16 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { DocTable, DoDont, Example, Section } from "../../kit";
-import { AlertDialog } from "../../../components/AlertDialog";
-import { Button } from "../../../components/Button";
-import { Drawer } from "../../../components/Drawer";
-import { Menu } from "../../../components/Menu";
-import { Modal } from "../../../components/Modal";
-import { Popover } from "../../../components/Popover";
-import { Select } from "../../../components/Select";
-import { TextField } from "../../../components/TextField";
-import { Tooltip } from "../../../components/Tooltip";
-import { Icon } from "../../../icons";
+import { AlertDialog } from "../../../../packages/core/src/components/AlertDialog";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Drawer } from "../../../../packages/core/src/components/Drawer";
+import { Menu } from "../../../../packages/core/src/components/Menu";
+import { Modal } from "../../../../packages/core/src/components/Modal";
+import { Popover } from "../../../../packages/core/src/components/Popover";
+import { Select } from "../../../../packages/core/src/components/Select";
+import { TextField } from "../../../../packages/core/src/components/TextField";
+import { Tooltip } from "../../../../packages/core/src/components/Tooltip";
+import { Icon } from "../../../../packages/icons/src/icons";
 import "./Layering.css";
 
 const visibility = [{ value: "private", label: "Private" }, { value: "team", label: "Team" }, { value: "public", label: "Public" }];

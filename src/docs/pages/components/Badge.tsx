@@ -1,7 +1,7 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Badge, type BadgeProps } from "../../../components/Badge";
+import { Badge, type BadgeProps } from "../../../../packages/core/src/components/Badge";
 
 const tones: NonNullable<BadgeProps["tone"]>[] = ["neutral", "info", "success", "warning", "danger", "solid", "outline"];
 const sizes: NonNullable<BadgeProps["size"]>[] = ["sm", "md", "lg"];

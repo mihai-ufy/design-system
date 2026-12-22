@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, settle, useStyles } from "./helpers";
-import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../src/components/Resizable";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../packages/core/src/components/Resizable";
 
 // Loosely typed on purpose: the degenerate rows below pass values the public props do not allow.
 function setup(opts: Record<string, unknown> = {}) {
@@ -149,7 +149,7 @@ describe("Resizable", () => {
   });
 
   it("group caps at its host and does not force a minimum size", () => {
-    useStyles("src/components/Resizable.css");
+    useStyles("packages/core/src/components/Resizable.css");
     const { group } = setup();
     expect(getComputedStyle(group).maxWidth).toBe("100%");
     expect(getComputedStyle(group).minWidth).toBe("0px");

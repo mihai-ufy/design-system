@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount } from "./helpers";
-import { Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemSeparator } from "../src/components/Item";
+import { Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemSeparator } from "../packages/core/src/components/Item";
 
 const el = (c: HTMLElement) => c.querySelector(".ds-item")!;
 describe("Item", () => {

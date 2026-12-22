@@ -1,6 +1,6 @@
 import { createSignal } from "solid-js";
-import { Badge, Card, Text, TreeView } from "../../../../index";
-import type { TreeNode } from "../../../../index";
+import { Badge, Card, Text, TreeView } from "../../../../../packages/core/src/index";
+import type { TreeNode } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "File browser tree", category: "Data", description: "Project file tree with a details pane for the selected item.", height: 440 };

@@ -1,5 +1,5 @@
 import { For, Show } from "solid-js";
-import { Skeleton } from "../components/Skeleton";
+import { Skeleton } from "../../packages/core/src/components/Skeleton";
 import { NAV, type NavItem } from "./nav";
 
 /**

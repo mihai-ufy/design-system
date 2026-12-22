@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
-import { Book } from "../src/components/Book";
+import { Book } from "../packages/core/src/components/Book";
 
 const root = (c: HTMLElement) => c.firstElementChild as HTMLElement;
 

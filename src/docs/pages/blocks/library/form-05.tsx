@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Card, Choicebox, Radio, Slider, Textarea } from "../../../../index";
+import { Button, Card, Choicebox, Radio, Slider, Textarea } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Feedback survey", category: "Forms", description: "Radio, choicebox and slider inputs for a product survey.", height: 780 };

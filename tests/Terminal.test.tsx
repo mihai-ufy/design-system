@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { createSignal } from "solid-js";
 import { describe, it, expect, vi } from "vitest";
 import { mount } from "./helpers";
-import { Terminal, parseAnsi } from "../src/components/ai/Terminal";
+import { Terminal, parseAnsi } from "../packages/core/src/components/ai/Terminal";
 
 describe("parseAnsi", () => {
   it("maps colours, bold and reset to classes", () => {
@@ -89,8 +89,8 @@ describe("Terminal", () => {
 
 describe("Terminal CSS", () => {
   it("ANSI colours use distinct live tokens and the header is a 40px wrapping row", () => {
-    const css = readFileSync("src/components/ai/Terminal.css", "utf8");
-    const tokens = readFileSync("src/tokens/tokens.css", "utf8");
+    const css = readFileSync("packages/core/src/components/ai/Terminal.css", "utf8");
+    const tokens = readFileSync("packages/core/src/tokens/tokens.css", "utf8");
     for (const [cls, token] of [
       ["ds-terminal__fg-blue", "--ds-primary-text"], ["ds-terminal__fg-cyan", "--ds-info-text"],
       ["ds-terminal__fg-magenta", "--ds-accent-text"], ["ds-terminal__fg-black", "--ds-text-secondary"],

@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Textarea } from "../../../components/Textarea";
+import { Textarea } from "../../../../packages/core/src/components/Textarea";
 import "./Textarea.css";
 
 const props: PropRow[] = [

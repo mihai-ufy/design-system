@@ -3,7 +3,7 @@ import { mount, settle, useStyles } from "./helpers";
 import {
   Trace, TraceLine, TraceIcon, TraceTitle, TraceDescription, TraceLink,
   TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent,
-} from "../src/components/ai/Trace";
+} from "../packages/core/src/components/ai/Trace";
 
 describe("Trace", () => {
   it("lines are non-interactive spans: running sets data-status and aria-busy, done sets neither; attributes pass through; degenerate status/class/id draw nothing", () => {
@@ -115,7 +115,7 @@ describe("Trace", () => {
 
 describe("Trace layout", () => {
   it("descriptions shrink and break instead of holding their longest word, and triggers and links keep a 24px hit area", () => {
-    useStyles("src/components/ai/Trace.css");
+    useStyles("packages/core/src/components/ai/Trace.css");
     const { container } = mount(() => (
       <Trace>
         <TraceLine><TraceIcon>i</TraceIcon><TraceTitle>Searched</TraceTitle><TraceDescription>Supercalifragilisticexpialidocious</TraceDescription></TraceLine>

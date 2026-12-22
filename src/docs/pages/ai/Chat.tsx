@@ -1,7 +1,7 @@
 import { createSignal, For, onCleanup } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Chat, ChatMessage, ChatInput } from "../../../components/ai/Chat";
+import { Chat, ChatMessage, ChatInput } from "../../../../packages/core/src/components/ai/Chat";
 
 interface Msg { id: number; role: "user" | "assistant" | "system"; text: string; streaming?: boolean }
 

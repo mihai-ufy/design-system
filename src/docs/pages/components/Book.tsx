@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Book } from "../../../components/Book";
+import { Book } from "../../../../packages/core/src/components/Book";
 
 const props: PropRow[] = [
   ["title", "string", "required", "Cover title."],

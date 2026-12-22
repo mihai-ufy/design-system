@@ -2,7 +2,7 @@ import { For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { PageShell } from "../../PageShell";
 import { Section, SubSection } from "../../kit";
-import { Badge } from "../../../components/Badge";
+import { Badge } from "../../../../packages/core/src/components/Badge";
 import changelog from "../../../../CHANGELOG.md?raw";
 
 export interface Release {

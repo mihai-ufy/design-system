@@ -1,7 +1,7 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Collapse, CollapseGroup } from "../../../components/Collapse";
+import { Collapse, CollapseGroup } from "../../../../packages/core/src/components/Collapse";
 
 const items = [
   { value: "a", title: "What is a design system?", content: "A shared set of tokens, components and guidelines." },

@@ -1,10 +1,10 @@
 import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { PromptInput, type PromptInputMessage, type PromptInputStatus } from "../../../components/ai/PromptInput";
-import { Bubble, BubbleContent } from "../../../components/ai/Bubble";
-import { Button } from "../../../components/Button";
-import { Text } from "../../../components/Text";
+import { PromptInput, type PromptInputMessage, type PromptInputStatus } from "../../../../packages/core/src/components/ai/PromptInput";
+import { Bubble, BubbleContent } from "../../../../packages/core/src/components/ai/Bubble";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Text } from "../../../../packages/core/src/components/Text";
 import "./PromptInput.css";
 
 const props: PropRow[] = [

@@ -2,7 +2,7 @@ import { describe, it, expect, vi, onTestFinished } from "vitest";
 import { createSignal } from "solid-js";
 import { getByRole } from "@testing-library/dom";
 import { mount, settle, useStyles } from "./helpers";
-import { Textarea, type TextareaProps } from "../src/components/Textarea";
+import { Textarea, type TextareaProps } from "../packages/core/src/components/Textarea";
 
 const ta = (c: HTMLElement) => c.querySelector("textarea")!;
 
@@ -142,7 +142,7 @@ describe("Textarea", () => {
       { value: "" },
     ],
   ])("%o is named %s; typing z", async (props, name, expected, typed) => {
-    useStyles("src/components/input-base.css", "src/components/Textarea.css");
+    useStyles("packages/core/src/components/input-base.css", "packages/core/src/components/Textarea.css");
     const sh = vi.spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get").mockReturnValue(120);
     onTestFinished(() => sh.mockRestore());
     const { container, user } = mount(() => <><h2 id="t">Release notes</h2><Textarea {...props} /></>);
@@ -185,7 +185,7 @@ describe("Textarea", () => {
   });
 
   it("autoResize fits initial text and refits when a controlled value changes from outside", async () => {
-    useStyles("src/components/input-base.css", "src/components/Textarea.css");
+    useStyles("packages/core/src/components/input-base.css", "packages/core/src/components/Textarea.css");
     const sh = vi.spyOn(HTMLTextAreaElement.prototype, "scrollHeight", "get").mockReturnValue(139);
     onTestFinished(() => sh.mockRestore());
     const [v, setV] = createSignal("line one\nline two\nline three\nline four\nline five");
@@ -212,7 +212,7 @@ describe("Textarea", () => {
   });
 
   it("caps at its host, so a flex row gives it up instead of pushing sideways", () => {
-    useStyles("src/components/Textarea.css");
+    useStyles("packages/core/src/components/Textarea.css");
     const { container } = mount(() => <Textarea label="Bio" />);
     const w = container.querySelector(".ds-textarea")!, t = ta(container);
     expect([

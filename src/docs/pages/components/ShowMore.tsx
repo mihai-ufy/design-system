@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { ShowMore } from "../../../components/ShowMore";
+import { ShowMore } from "../../../../packages/core/src/components/ShowMore";
 import "./ShowMore.css";
 
 const props: PropRow[] = [

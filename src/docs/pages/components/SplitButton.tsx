@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { SplitButton } from "../../../components/SplitButton";
-import type { MenuEntry } from "../../../components/Menu";
+import { SplitButton } from "../../../../packages/core/src/components/SplitButton";
+import type { MenuEntry } from "../../../../packages/core/src/components/Menu";
 
 const items: MenuEntry[] = [{ label: "Publish and share" }, { label: "Schedule…" }, { type: "separator" }, { label: "Save as draft" }];
 

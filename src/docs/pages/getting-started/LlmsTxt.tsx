@@ -1,10 +1,10 @@
 import { PageShell } from "../../PageShell";
 import { Code, Section } from "../../kit";
-import { Button } from "../../../components/Button";
-import { createCopy } from "../../../components/createCopy";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { createCopy } from "../../../../packages/core/src/components/createCopy";
 import { NAV } from "../../nav";
 import { generateLlmsTxt } from "../../llms";
-import registry from "../../../../cli/registry.json";
+import registry from "../../../../packages/cli/registry.json";
 import "./LlmsTxt.css";
 
 const text = generateLlmsTxt(NAV, registry.components);

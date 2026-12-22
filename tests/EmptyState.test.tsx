@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { EmptyState } from "../src/components/EmptyState";
+import { EmptyState } from "../packages/core/src/components/EmptyState";
 
 describe("EmptyState", () => {
   it("renders the title as an h3, with no optional parts or extra class by default", () => {
@@ -58,7 +58,7 @@ describe("EmptyState", () => {
     // give up width first (min-width: 0, max-width: 100%) and break unbreakable words. The description caps
     // at min(40ch, 100%) (its bare 40ch cap out-ranked the `> *` 100% cap and spilled at 128px) and the icon
     // box stays square by shrinking with the host.
-    useStyles("src/components/EmptyState.css");
+    useStyles("packages/core/src/components/EmptyState.css");
     expect(getComputedStyle(e).overflowWrap).toBe("anywhere");
     expect(getComputedStyle(e).minWidth).toBe("0px");
     expect(getComputedStyle(e).maxWidth).toBe("100%");

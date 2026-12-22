@@ -4,7 +4,7 @@ import { mount, settle, useStyles } from "./helpers";
 import {
   Confirmation, ConfirmationTitle, ConfirmationRequest, ConfirmationAccepted, ConfirmationRejected,
   ConfirmationActions, ConfirmationAction,
-} from "../src/components/ai/Confirmation";
+} from "../packages/core/src/components/ai/Confirmation";
 
 const ui = () => (
   <Confirmation>
@@ -18,7 +18,7 @@ const ui = () => (
 
 describe("Confirmation", () => {
   it("defaults to approval-requested, a group, clean class; outcomes are status regions, icons hidden", () => {
-    useStyles("src/components/ai/Confirmation.css");
+    useStyles("packages/core/src/components/ai/Confirmation.css");
     const { container } = mount(() => ui());
     const el = container.querySelector(".ds-confirmation")!;
     expect(el.getAttribute("data-state")).toBe("approval-requested");

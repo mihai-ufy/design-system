@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
-import { Spinner, type SpinnerProps } from "../src/components/Spinner";
+import { Spinner, type SpinnerProps } from "../packages/core/src/components/Spinner";
 
 const el = (c: HTMLElement) => c.querySelector(".ds-spinner")!;
 

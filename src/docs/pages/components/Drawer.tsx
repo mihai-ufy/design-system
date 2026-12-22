@@ -1,8 +1,8 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Drawer } from "../../../components/Drawer";
-import { Button } from "../../../components/Button";
+import { Drawer } from "../../../../packages/core/src/components/Drawer";
+import { Button } from "../../../../packages/core/src/components/Button";
 
 const props: PropRow[] = [
   ["open / defaultOpen", "boolean", "-", "Controlled / initial open state."],

@@ -1,5 +1,5 @@
 import { For, Show, createSignal } from "solid-js";
-import { Avatar, Badge, Button, ResizableHandle, ResizablePanel, ResizablePanelGroup, Separator, Text } from "../../../../index";
+import { Avatar, Badge, Button, ResizableHandle, ResizablePanel, ResizablePanelGroup, Separator, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Inbox with three resizable panes", category: "Application", description: "Mail layout: folders, message list and reading pane separated by draggable handles.", height: 560 };

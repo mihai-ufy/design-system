@@ -1,8 +1,8 @@
 import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Bubble, BubbleContent } from "../../../components/ai/Bubble";
-import { Suggestions, Suggestion } from "../../../components/ai/Suggestion";
+import { Bubble, BubbleContent } from "../../../../packages/core/src/components/ai/Bubble";
+import { Suggestions, Suggestion } from "../../../../packages/core/src/components/ai/Suggestion";
 import "./Suggestion.css";
 
 const sample = [

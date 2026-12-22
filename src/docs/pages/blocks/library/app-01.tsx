@@ -1,4 +1,5 @@
-import { Avatar, Button, Icon, Item, ItemContent, ItemDescription, ItemTitle, Menu, NavigationMenu, Text } from "../../../../index";
+import { Avatar, Button, Item, ItemContent, ItemDescription, ItemTitle, Menu, NavigationMenu, Text } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Top navbar with NavigationMenu", category: "Application", description: "Application header with logo, mega-menu navigation and account actions.", height: 420 };

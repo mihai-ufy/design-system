@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Marker, MarkerIcon, MarkerContent } from "../../../components/ai/Marker";
-import { Icon } from "../../../icons";
+import { Marker, MarkerIcon, MarkerContent } from "../../../../packages/core/src/components/ai/Marker";
+import { Icon } from "../../../../packages/icons/src/icons";
 
 const markerProps: PropRow[] = [
   ["variant", '"default" | "border" | "separator"', '"default"', "Inline note, note with bottom rule, or centred label between rules. An unknown variant reads as default; blank children draw nothing."],

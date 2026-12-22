@@ -1,7 +1,7 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Checkbox } from "../../../components/Checkbox";
+import { Checkbox } from "../../../../packages/core/src/components/Checkbox";
 
 const props: PropRow[] = [
   ["label", "JSX.Element", "required", "Visible label text, in a <label> tied to the input."],

@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { DataTable, type DataTableColumn } from "../../../components/DataTable";
+import { DataTable, type DataTableColumn } from "../../../../packages/core/src/components/DataTable";
 
 type Payment = { id: string; email: string; status: string; amount: number };
 const data: Payment[] = [

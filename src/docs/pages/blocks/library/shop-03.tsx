@@ -1,5 +1,6 @@
 import { createSignal, For } from "solid-js";
-import { Button, Card, Icon, Separator, Text } from "../../../../index";
+import { Button, Card, Separator, Text } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Shopping cart", category: "Commerce", description: "Cart line items with quantity steppers, remove and live subtotal.", height: 560 };

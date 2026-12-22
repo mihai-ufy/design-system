@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Progress } from "../../../components/Progress";
+import { Progress } from "../../../../packages/core/src/components/Progress";
 import "./Progress.css";
 
 const props: PropRow[] = [

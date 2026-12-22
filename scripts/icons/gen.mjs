@@ -93,7 +93,7 @@ ${meta}
 
 ${out.map(([name, body]) => `export const ${glyphName(name)}: string = ${JSON.stringify(body)};`).join("\n")}
 `;
-    if (!check) writeFileSync(new URL("src/icons/glyphs.ts", root), glyphs);
+    if (!check) writeFileSync(new URL("packages/icons/src/icons/glyphs.ts", root), glyphs);
   }
   const file = `${header}import type { IconSet } from "../types";
 
@@ -105,7 +105,7 @@ ${out.map(([name, body]) => `  ${JSON.stringify(name)}: ${JSON.stringify(body)},
   },
 };
 `;
-  if (!check) writeFileSync(new URL(`src/icons/sets/${lib.id}.ts`, root), file);
+  if (!check) writeFileSync(new URL(`packages/icons/src/icons/sets/${lib.id}.ts`, root), file);
 }
 
 const names = `${header}/** Semantic icon names the design system draws (Lucide vocabulary). Every set maps each of them. */
@@ -115,7 +115,7 @@ ${NAMES.map((n) => `  ${JSON.stringify(n)},`).join("\n")}
 
 export type IconName = (typeof ICON_NAMES)[number];
 `;
-if (!check) writeFileSync(new URL("src/icons/names.ts", root), names);
+if (!check) writeFileSync(new URL("packages/icons/src/icons/names.ts", root), names);
 
 if (problems.length) {
   console.error(problems.join("\n"));

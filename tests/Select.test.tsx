@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, painted, useStyles } from "./helpers";
-import { Select, type SelectProps } from "../src/components/Select";
-import { Modal } from "../src/components/Modal";
-import { Popover } from "../src/components/Popover";
+import { Select, type SelectProps } from "../packages/core/src/components/Select";
+import { Modal } from "../packages/core/src/components/Modal";
+import { Popover } from "../packages/core/src/components/Popover";
 
 const opts = [
   { value: "a", label: "Alpha" },
@@ -308,7 +308,7 @@ describe("Select", () => {
       if (want.native.length === 3) expect(options().map((o) => o.getAttribute("aria-disabled"))).toEqual(["false", "false", "true"]);
     });
   it("long values ellipsize in the trigger and long option labels break inside the listbox", async () => {
-    useStyles("src/components/Select.css");
+    useStyles("packages/core/src/components/Select.css");
     const { container, user, settle } = mount(() => (
       <Select options={[{ value: "long", label: "averylongunbreakablewordthatmustbreak" }]} defaultValue="long" />
     ));

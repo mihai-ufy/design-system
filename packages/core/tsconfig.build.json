@@ -1,0 +1,30 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "src",
+    "outDir": "lib/solid",
+    "declaration": true,
+    "declarationDir": "lib",
+    "types": [],
+    "noUncheckedSideEffectImports": false,
+    "removeComments": true,
+    "paths": {
+      "@neaguio/design-system-icons": [
+        "../icons/lib/icons/index.d.ts"
+      ],
+      "@neaguio/design-system-icons/glyphs": [
+        "../icons/lib/icons/glyphs.d.ts"
+      ],
+      "@neaguio/design-system-icons/types": [
+        "../icons/lib/icons/types.d.ts"
+      ],
+      "@neaguio/design-system-icons/Icon": [
+        "../icons/lib/icons/Icon.d.ts"
+      ]
+    }
+  },
+  "include": [
+    "src/index.ts"
+  ]
+}

@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { AlertDialog } from "../../../components/AlertDialog";
-import { Button } from "../../../components/Button";
+import { AlertDialog } from "../../../../packages/core/src/components/AlertDialog";
+import { Button } from "../../../../packages/core/src/components/Button";
 
 const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Dialog title (required). Labels the dialog."],

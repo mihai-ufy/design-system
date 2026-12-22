@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Skeleton, type SkeletonProps } from "../src/components/Skeleton";
+import { Skeleton, type SkeletonProps } from "../packages/core/src/components/Skeleton";
 
 describe("Skeleton", () => {
   it.each<[string, SkeletonProps & { id?: string }, string, string, string]>([
@@ -34,7 +34,7 @@ describe("Skeleton", () => {
   });
 
   it("caps its width at its host and keeps a circle square without an explicit height", () => {
-    useStyles("src/components/Skeleton.css");
+    useStyles("packages/core/src/components/Skeleton.css");
     const { container } = mount(() => <Skeleton shape="circle" width="50%" />);
     const el = container.firstElementChild as HTMLElement;
     expect(getComputedStyle(el).maxWidth).toBe("100%");

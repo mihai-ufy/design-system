@@ -1,6 +1,6 @@
-import { Card } from "../../../../index";
-import { InlineCitation, InlineCitationCard, InlineCitationText } from "../../../../components/ai/InlineCitation";
-import { Sources, SourcesContent, SourcesTrigger, Source } from "../../../../components/ai/Sources";
+import { Card } from "../../../../../packages/core/src/index";
+import { InlineCitation, InlineCitationCard, InlineCitationText } from "../../../../../packages/core/src/components/ai/InlineCitation";
+import { Sources, SourcesContent, SourcesTrigger, Source } from "../../../../../packages/core/src/components/ai/Sources";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Sources and citations answer", category: "AI", description: "Answer card with inline citation badges and a collapsible source list.", height: 480 };

@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Button } from "../../../components/Button";
-import { ChainOfThought, ChainOfThoughtStep, ChainOfThoughtSearchResults } from "../../../components/ai/ChainOfThought";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { ChainOfThought, ChainOfThoughtStep, ChainOfThoughtSearchResults } from "../../../../packages/core/src/components/ai/ChainOfThought";
 import "./ChainOfThought.css";
 
 const rootProps: PropRow[] = [

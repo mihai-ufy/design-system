@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Feedback } from "../../../components/Feedback";
+import { Feedback } from "../../../../packages/core/src/components/Feedback";
 
 const props: PropRow[] = [
   ["onSubmit", "(rating: number, comment: string) => void", "-", 'Called on send with the rating (1 "Very unhappy" to 5 "Very happy") and the comment ("" if empty).'],

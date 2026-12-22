@@ -1,5 +1,5 @@
 import { For, Show } from "solid-js";
-import { Avatar, Badge, Button, Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, Text } from "../../../../index";
+import { Avatar, Badge, Button, Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Activity feed", category: "Dashboard", description: "Recent activity timeline with avatars and event badges.", height: 520 };

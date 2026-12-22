@@ -1,7 +1,7 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { DocTable, Example, Section } from "../../kit";
-import { Button } from "../../../components/Button";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./Motion.css";
 
 const durations = [

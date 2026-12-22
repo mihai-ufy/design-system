@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { FileTree, type FileChange } from "../../../components/ai/FileTree";
+import { FileTree, type FileChange } from "../../../../packages/core/src/components/ai/FileTree";
 import "./FileTree.css";
 
 const files: FileChange[] = [

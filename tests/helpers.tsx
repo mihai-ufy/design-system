@@ -4,7 +4,7 @@ import { flush } from "solid-js";
 import userEvent from "@testing-library/user-event";
 import { afterEach } from "vitest";
 import type { JSX } from "@solidjs/web";
-import { lucide } from "../src/icons/sets/lucide";
+import { lucide } from "../packages/icons/src/icons/sets/lucide";
 
 const disposers: Array<() => void> = [];
 const styles: HTMLStyleElement[] = [];
@@ -40,8 +40,8 @@ function checkFallbackGlyphs() {
  */
 export function useStyles(...files: string[]) {
   const tokens = new Map<string, string>();
-  for (const f of readdirSync("src/tokens").filter((f) => f.endsWith(".css")))
-    for (const m of readFileSync(`src/tokens/${f}`, "utf8").matchAll(/(--ds-[\w-]+)\s*:\s*([^;]+);/g)) if (!tokens.has(m[1])) tokens.set(m[1], m[2].trim());
+  for (const f of readdirSync("packages/core/src/tokens").filter((f) => f.endsWith(".css")))
+    for (const m of readFileSync(`packages/core/src/tokens/${f}`, "utf8").matchAll(/(--ds-[\w-]+)\s*:\s*([^;]+);/g)) if (!tokens.has(m[1])) tokens.set(m[1], m[2].trim());
   const style = document.createElement("style");
   // Tokens may point at other tokens (`--ds-surface: var(--ds-gray-0)`): substitute until nothing is left to resolve.
   let css = files.map((f) => readFileSync(f, "utf8")).join("\n");

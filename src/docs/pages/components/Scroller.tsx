@@ -1,8 +1,8 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Badge } from "../../../components/Badge";
-import { Scroller } from "../../../components/Scroller";
+import { Badge } from "../../../../packages/core/src/components/Badge";
+import { Scroller } from "../../../../packages/core/src/components/Scroller";
 import "./Scroller.css";
 
 const props: PropRow[] = [

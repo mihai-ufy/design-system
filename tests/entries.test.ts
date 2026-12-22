@@ -7,7 +7,7 @@ type Entry = { name: string; module: string; values: string[]; types: string[] }
 
 // Per-component entry points (`@neaguio/design-system/button`) are generated from the root barrel by build:lib.
 describe("per-component entry points", () => {
-  const index = readFileSync("src/index.ts", "utf8");
+  const index = readFileSync("packages/core/src/index.ts", "utf8");
   const entries: Entry[] = componentEntries(index);
 
   it("names subpaths after the module file in kebab-case", () => {

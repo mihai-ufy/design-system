@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput, ToolStatus, type ToolOutputProps, type ToolState } from "../src/components/ai/Tool";
+import { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput, ToolStatus, type ToolOutputProps, type ToolState } from "../packages/core/src/components/ai/Tool";
 
 const trigger = (c: HTMLElement) => c.querySelector<HTMLButtonElement>(".ds-tool__trigger")!;
 const titles = (c: HTMLElement) => [...c.querySelectorAll(".ds-codeblock__title")].map((t) => t.textContent);
@@ -131,7 +131,7 @@ describe("ToolInput", () => {
   });
 
   it("the header wraps with a usable basis instead of crushing name/detail or overflowing", () => {
-    useStyles("src/components/ai/Tool.css");
+    useStyles("packages/core/src/components/ai/Tool.css");
     const { container } = mount(() => (
       <Tool><ToolHeader name="read_file" detail="src/index.ts" state="approval-requested" duration="1.2s" /><ToolContent /></Tool>
     ));

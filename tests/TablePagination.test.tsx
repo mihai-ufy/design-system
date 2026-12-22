@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount } from "./helpers";
-import { TablePagination } from "../src/components/TablePagination";
+import { TablePagination } from "../packages/core/src/components/TablePagination";
 
 const q = (c: HTMLElement, label: string) => c.querySelector<HTMLButtonElement>(`[aria-label='${label}']`)!;
 /** Out of pages: aria-disabled (it stays focusable), not disabled. */

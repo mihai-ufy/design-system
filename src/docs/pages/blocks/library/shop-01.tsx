@@ -1,5 +1,6 @@
 import { For } from "solid-js";
-import { Badge, Button, Card, Icon, Text } from "../../../../index";
+import { Badge, Button, Card, Text } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Product card grid", category: "Commerce", description: "Responsive grid of product cards with gradient imagery, price and add-to-cart.", height: 640 };

@@ -1,5 +1,5 @@
 import { createSignal, For, Show } from "solid-js";
-import { Badge, Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemSeparator, ItemTitle, Pagination, Text } from "../../../../index";
+import { Badge, Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemSeparator, ItemTitle, Pagination, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Paginated list", category: "Data", description: "Article list with page navigation and result count.", height: 560 };

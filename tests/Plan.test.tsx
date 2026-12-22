@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Plan, type PlanProps, type PlanStep } from "../src/components/ai/Plan";
+import { Plan, type PlanProps, type PlanStep } from "../packages/core/src/components/ai/Plan";
 
 const steps: PlanStep[] = [
   { id: "a", title: "Research", status: "done" },
@@ -69,7 +69,7 @@ describe("Plan", () => {
   });
 
   it("narrow-host CSS: border-box root, title and footer wrap, long words break, check buttons keep a 24px hit area", () => {
-    useStyles("src/components/ai/Plan.css");
+    useStyles("packages/core/src/components/ai/Plan.css");
     const { container } = mount(() => <Plan title="Plan" steps={steps} onStepToggle={() => {}} />);
     const root = container.querySelector(".ds-plan") as HTMLElement;
     const title = container.querySelector(".ds-plan__title") as HTMLElement;

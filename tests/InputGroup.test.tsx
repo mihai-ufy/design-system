@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "../src/components/InputGroup";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "../packages/core/src/components/InputGroup";
 
 describe("InputGroup", () => {
   it("renders a role=group div (or the role passed) and its parts with merged classes and forwarded attributes; addons default to start, InputGroupButton to ghost/sm; the input is typeable", async () => {
@@ -122,7 +122,7 @@ describe("InputGroup", () => {
     expect(clicks).toEqual(["start", "button", "end", "textarea addon"]);
   });
   it("long addons shrink and break inside the group instead of pushing the control out", () => {
-    useStyles("src/components/Button.css", "src/components/InputGroup.css"); // Button.css first, as Button is imported before InputGroup.css
+    useStyles("packages/core/src/components/Button.css", "packages/core/src/components/InputGroup.css"); // Button.css first, as Button is imported before InputGroup.css
     const { container } = mount(() => (
       <InputGroup aria-label="Endpoint">
         <InputGroupAddon><InputGroupText>https://subdomain.example-domain.com/api/v1/</InputGroupText></InputGroupAddon>

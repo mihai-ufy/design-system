@@ -1,8 +1,8 @@
 import { For, createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "../../../components/Table";
-import { TablePagination } from "../../../components/TablePagination";
+import { Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell } from "../../../../packages/core/src/components/Table";
+import { TablePagination } from "../../../../packages/core/src/components/TablePagination";
 import "./Table.css";
 
 const users = Array.from({ length: 57 }, (_, i) => ({

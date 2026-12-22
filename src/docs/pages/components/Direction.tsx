@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { DirectionProvider, useDirection } from "../../../components/Direction";
+import { DirectionProvider, useDirection } from "../../../../packages/core/src/components/Direction";
 
 const props: PropRow[] = [
   ["direction", '"ltr" | "rtl"', 'inherited, else "ltr"', "Text direction for the subtree: the wrapper's dir and what useDirection() returns inside. Without it (or with any other value), a parent provider's direction (an ancestor's dir attribute isn't read), else \"ltr\"."],

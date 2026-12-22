@@ -1,5 +1,6 @@
 import { For, createSignal } from "solid-js";
-import { Avatar, Icon, Menu, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, Text, type IconName } from "../../../../index";
+import { Avatar, Menu, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, Text } from "../../../../../packages/core/src/index";
+import { Icon, type IconName } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Sidebar with user footer menu", category: "Sidebar", description: "Navigation sidebar whose footer opens an account dropdown menu.", height: 480 };

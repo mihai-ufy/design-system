@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
-import { Gauge, type GaugeProps } from "../src/components/Gauge";
+import { Gauge, type GaugeProps } from "../packages/core/src/components/Gauge";
 
 const attrs = (e: Element) => Object.fromEntries([...e.attributes].map((a) => [a.name, a.value]));
 /** Every attribute of the meter, the arc's dash, the number shown and the meter's children (by class). */

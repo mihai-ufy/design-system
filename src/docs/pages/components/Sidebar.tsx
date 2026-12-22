@@ -4,8 +4,8 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import {
   SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel,
   SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, SidebarInset, SidebarSeparator,
-} from "../../../components/Sidebar";
-import { KeyboardInput } from "../../../components/KeyboardInput";
+} from "../../../../packages/core/src/components/Sidebar";
+import { KeyboardInput } from "../../../../packages/core/src/components/KeyboardInput";
 import "./Sidebar.css";
 
 const props: PropRow[] = [

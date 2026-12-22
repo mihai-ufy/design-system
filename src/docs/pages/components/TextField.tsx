@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { TextField } from "../../../components/TextField";
-import { Icon } from "../../../icons";
+import { TextField } from "../../../../packages/core/src/components/TextField";
+import { Icon } from "../../../../packages/icons/src/icons";
 import "./TextField.css";
 
 const props: PropRow[] = [

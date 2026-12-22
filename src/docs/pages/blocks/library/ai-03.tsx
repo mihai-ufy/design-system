@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
-import { Button } from "../../../../index";
-import { Plan, type PlanStep } from "../../../../components/ai/Plan";
-import { Queue, type QueueItemData } from "../../../../components/ai/Queue";
-import { Task, TaskContent, TaskItem, TaskItemFile, TaskTrigger } from "../../../../components/ai/Task";
+import { Button } from "../../../../../packages/core/src/index";
+import { Plan, type PlanStep } from "../../../../../packages/core/src/components/ai/Plan";
+import { Queue, type QueueItemData } from "../../../../../packages/core/src/components/ai/Queue";
+import { Task, TaskContent, TaskItem, TaskItemFile, TaskTrigger } from "../../../../../packages/core/src/components/ai/Task";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Agent plan and task progress", category: "AI", description: "Approvable plan, live task groups and a work queue for a coding agent.", height: 820 };

@@ -3,8 +3,8 @@ import type { JSX } from "@solidjs/web";
 import { ROUTES } from "./nav";
 import { href, path } from "./router";
 import { toMarkdown } from "./toMarkdown";
-import { Icon } from "../icons";
-import { createCopy } from "../components/createCopy";
+import { Icon } from "../../packages/icons/src/icons";
+import { createCopy } from "../../packages/core/src/components/createCopy";
 import "./kit/kit.css";
 
 /**

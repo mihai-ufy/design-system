@@ -1,13 +1,6 @@
 import type { JSX } from "@solidjs/web";
-import {
-  Button, Badge, Switch, Checkbox, Radio, TextField, Textarea, Select, Slider, Tabs, Progress, Gauge, Note,
-  Avatar, AvatarGroup, Tooltip, Modal, Pagination, StatusDot, Spinner, Skeleton, Toggle, Menu, Table, TableHead,
-  TableBody, TableRow, TableCell, TableHeaderCell, Collapse, toast, EmptyState, Text,
-  Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, ButtonGroup, Calendar, Capacity,
-  Choicebox, CodeBlock, Combobox, Description, Entity, Feedback, KeyboardInput, LoadingDots, MultiSelect, Snippet, SplitButton,
-  TreeView, InputOtp, ToggleGroup, Separator, Stack, Browser, ShowMore, Drawer, Popover, AlertDialog, NativeSelect, Field, ErrorMessage, Phone, Book,
-  Icon, useIconSet, type IconName,
-} from "../../../index";
+import { Button, Badge, Switch, Checkbox, Radio, TextField, Textarea, Select, Slider, Tabs, Progress, Gauge, Note, Avatar, AvatarGroup, Tooltip, Modal, Pagination, StatusDot, Spinner, Skeleton, Toggle, Menu, Table, TableHead, TableBody, TableRow, TableCell, TableHeaderCell, Collapse, toast, EmptyState, Text, Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, ButtonGroup, Calendar, Capacity, Choicebox, CodeBlock, Combobox, Description, Entity, Feedback, KeyboardInput, LoadingDots, MultiSelect, Snippet, SplitButton, TreeView, InputOtp, ToggleGroup, Separator, Stack, Browser, ShowMore, Drawer, Popover, AlertDialog, NativeSelect, Field, ErrorMessage, Phone, Book } from "../../../../packages/core/src/index";
+import { Icon, useIconSet, type IconName } from "../../../../packages/icons/src/icons/index";;
 import { AI_EXAMPLES } from "./AiExamples";
 
 export interface Example { title: string; padding: "none" | "md"; render: () => JSX.Element }

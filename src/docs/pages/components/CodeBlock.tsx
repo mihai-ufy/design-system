@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { CodeBlock } from "../../../components/CodeBlock";
+import { CodeBlock } from "../../../../packages/core/src/components/CodeBlock";
 
 const props: PropRow[] = [
   ["code", "string", "required", "Code to display and copy. One trailing newline is not shown as an empty line; the copy keeps it."],

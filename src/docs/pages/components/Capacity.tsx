@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Capacity } from "../../../components/Capacity";
+import { Capacity } from "../../../../packages/core/src/components/Capacity";
 
 const props: PropRow[] = [
   ["value", "number", "required", "Used amount, clamped to 0…max; NaN or a non-number reads as 0 and infinities clamp to the ends."],

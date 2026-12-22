@@ -1,5 +1,6 @@
 import { For } from "solid-js";
-import { Badge, Button, Icon, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../index";
+import { Badge, Button, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Table with badges and row actions", category: "Data", description: "Deployments table with status badges and inline actions.", height: 420 };

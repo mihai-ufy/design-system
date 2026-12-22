@@ -1,8 +1,8 @@
 import { createSignal, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "../../../components/Breadcrumb";
-import { Button } from "../../../components/Button";
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis } from "../../../../packages/core/src/components/Breadcrumb";
+import { Button } from "../../../../packages/core/src/components/Button";
 
 const props: PropRow[] = [
   ["Breadcrumb label", "string", '"Breadcrumb"', "Accessible name of the nav landmark; an aria-label attribute is ignored."],

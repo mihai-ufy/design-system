@@ -1,5 +1,6 @@
 import { For } from "solid-js";
-import { Avatar, Badge, Entity, Icon, Menu, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../index";
+import { Avatar, Badge, Entity, Menu, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Users table with actions menu", category: "Data", description: "Team members with avatar, role, status and a per-row menu.", height: 460 };

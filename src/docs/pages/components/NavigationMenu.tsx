@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { NavigationMenu } from "../../../components/NavigationMenu";
+import { NavigationMenu } from "../../../../packages/core/src/components/NavigationMenu";
 import "./NavigationMenu.css";
 
 const props: PropRow[] = [

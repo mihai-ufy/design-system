@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { InlineCitation, InlineCitationText, InlineCitationCard, type CitationSource } from "../../../components/ai/InlineCitation";
+import { InlineCitation, InlineCitationText, InlineCitationCard, type CitationSource } from "../../../../packages/core/src/components/ai/InlineCitation";
 import "./InlineCitation.css";
 
 const cardProps: PropRow[] = [

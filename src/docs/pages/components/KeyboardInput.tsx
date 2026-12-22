@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { KeyboardInput } from "../../../components/KeyboardInput";
+import { KeyboardInput } from "../../../../packages/core/src/components/KeyboardInput";
 
 const props: PropRow[] = [
   ["keys", "string[]", "-", "Renders one keycap per key; overrides children."],

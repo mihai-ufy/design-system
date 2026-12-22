@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Separator } from "../../../components/Separator";
+import { Separator } from "../../../../packages/core/src/components/Separator";
 import "./Separator.css";
 
 const props: PropRow[] = [

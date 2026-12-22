@@ -1,6 +1,7 @@
 import { For, Show, createMemo, createSignal, onSettled } from "solid-js";
-import { Badge, CodeBlock, Toggle, ToggleGroup, Button, Select, Text, ICON_LIBRARIES } from "../../../index";
-import { createCopy } from "../../../components/createCopy";
+import { Badge, CodeBlock, Toggle, ToggleGroup, Button, Select, Text } from "../../../../packages/core/src/index";
+import { ICON_LIBRARIES } from "../../../../packages/icons/src/icons/index";;
+import { createCopy } from "../../../../packages/core/src/components/createCopy";
 import { iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import { BLOCKS, CATEGORIES, type BlockEntry } from "./registry";
 import "./Blocks.css";

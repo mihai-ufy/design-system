@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, painted, settle, tap, useStyles } from "./helpers";
-import { Tooltip } from "../src/components/Tooltip";
-import { Modal } from "../src/components/Modal";
+import { Tooltip } from "../packages/core/src/components/Tooltip";
+import { Modal } from "../packages/core/src/components/Modal";
 
 const tip = () => document.querySelector('[role="tooltip"]') as HTMLElement | null;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -57,7 +57,7 @@ describe("Tooltip", () => {
     expect(tip()!.className.trim()).toBe(expected);
   });
   it("inverted looks different from the default", async () => {
-    useStyles("src/components/Tooltip.css");
+    useStyles("packages/core/src/components/Tooltip.css");
     mount(() => <><Tooltip content="A" defaultOpen><button>A</button></Tooltip><Tooltip content="B" defaultOpen inverted><button>B</button></Tooltip></>);
     await settle();
     const [plain, inverted] = [...document.querySelectorAll<HTMLElement>('[role="tooltip"]')].map((el) => getComputedStyle(el));
@@ -418,7 +418,7 @@ describe("Tooltip (in-house hover overlay)", () => {
     else expect(tip()!.textContent).toBe("0");
   });
   it("the bubble is border-box at its declared 260px, capped at the viewport", () => {
-    const css = readFileSync("src/components/Tooltip.css", "utf8");
+    const css = readFileSync("packages/core/src/components/Tooltip.css", "utf8");
     expect(css).toMatch(/\.ds-tooltip \{[^}]*box-sizing: border-box[^}]*max-width: min\(260px, calc\(100vw - 2 \* var\(--ds-space-2\)\)\)/);
     expect(css).toMatch(/\.ds-tooltip-trigger \{ min-width: 0; max-width: 100%; \}/);
   });

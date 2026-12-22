@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal, flush } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { InputOtp } from "../src/components/InputOtp";
+import { InputOtp } from "../packages/core/src/components/InputOtp";
 
 const slots = (c: HTMLElement) => Array.from(c.querySelectorAll<HTMLInputElement>("input.ds-input-otp__slot"));
 const values = (c: HTMLElement) => slots(c).map((s) => s.value);
@@ -48,7 +48,7 @@ describe("InputOtp", () => {
 
     // Slots shrink below 40px instead of overflowing a narrow host, and a raw initial value is cleaned and cut to length,
     // so the slots and the hidden input always agree.
-    useStyles("src/components/InputOtp.css");
+    useStyles("packages/core/src/components/InputOtp.css");
     const slotStyle = getComputedStyle(slots(plain)[0]);
     expect([slotStyle.flexShrink, slotStyle.minWidth, slotStyle.height]).toEqual(["1", "0px", "48px"]);
     const over = mount(() => <InputOtp length={4} defaultValue="1a234" name="code" />).container;

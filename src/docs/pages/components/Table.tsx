@@ -1,9 +1,9 @@
 import { For, createSignal, omit } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell } from "../../../components/Table";
-import { TablePagination } from "../../../components/TablePagination";
-import type { TableProps } from "../../../components/Table";
+import { Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell } from "../../../../packages/core/src/components/Table";
+import { TablePagination } from "../../../../packages/core/src/components/TablePagination";
+import type { TableProps } from "../../../../packages/core/src/components/Table";
 import "./Table.css";
 
 type Deployment = { name: string; status: string; region: string; requests: number };

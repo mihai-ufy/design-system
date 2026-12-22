@@ -1,9 +1,9 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Message, MessageContent, MessageActions, MessageAction, MessageBranch } from "../../../components/ai/Message";
-import { Icon } from "../../../icons";
-import { createCopy } from "../../../components/createCopy";
+import { Message, MessageContent, MessageActions, MessageAction, MessageBranch } from "../../../../packages/core/src/components/ai/Message";
+import { Icon } from "../../../../packages/icons/src/icons";
+import { createCopy } from "../../../../packages/core/src/components/createCopy";
 
 const versions = [
   "A signal is a reactive value: reading it inside an effect subscribes that effect, and writing it re-runs only the subscribers.",

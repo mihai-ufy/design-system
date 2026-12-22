@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, settle } from "./helpers";
-import { SplitButton, type SplitButtonProps } from "../src/components/SplitButton";
-import type { MenuEntry } from "../src/components/Menu";
+import { SplitButton, type SplitButtonProps } from "../packages/core/src/components/SplitButton";
+import type { MenuEntry } from "../packages/core/src/components/Menu";
 
 const mk = (onSel = vi.fn()) => ({
   onSel,

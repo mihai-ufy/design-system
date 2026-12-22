@@ -4,7 +4,7 @@ import { Code, DoDont, DocTable, Example, Section } from "../../kit";
 import {
   Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem, MenubarRadioGroup,
   MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubTrigger, MenubarSubContent, MenubarLabel,
-} from "../../../components/Menubar";
+} from "../../../../packages/core/src/components/Menubar";
 
 const props = [
   ["Menubar", "aria-label, class, children, value (string | null), defaultValue, onValueChange, loop (default true)", "The role=\"menubar\" div, with one tab stop. value is the open menu's (null: none); defaultValue opens one at mount, focused; onValueChange gets the value or null; loop={false} stops the arrows at the ends. A blank aria-label draws none; a blank or non-string value reads as uncontrolled."],

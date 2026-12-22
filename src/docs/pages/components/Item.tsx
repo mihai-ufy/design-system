@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Button } from "../../../components/Button";
-import { Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemSeparator } from "../../../components/Item";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Item, ItemGroup, ItemMedia, ItemContent, ItemTitle, ItemDescription, ItemActions, ItemSeparator } from "../../../../packages/core/src/components/Item";
 
 const itemProps: PropRow[] = [
   ["variant", '"default" | "outline" | "muted"', '"default"', "Visual style: transparent, bordered, or filled. An unknown variant reads as \"default\"."],

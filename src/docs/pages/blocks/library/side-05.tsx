@@ -1,5 +1,6 @@
 import { For, createSignal } from "solid-js";
-import { Badge, Button, Card, Icon, Progress, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, Text, type IconName } from "../../../../index";
+import { Badge, Button, Card, Progress, Sidebar, SidebarContent, SidebarGroup, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, Text } from "../../../../../packages/core/src/index";
+import { Icon, type IconName } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Floating inset sidebar", category: "Sidebar", description: "Inset layout: the content area is a rounded card floating beside the sidebar.", height: 520 };

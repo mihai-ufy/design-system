@@ -1,4 +1,4 @@
-import { Button, Card, Select, Text, Textarea, TextField } from "../../../../index";
+import { Button, Card, Select, Text, Textarea, TextField } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Contact form", category: "Forms", description: "Name, email, topic and message with submit.", height: 640 };

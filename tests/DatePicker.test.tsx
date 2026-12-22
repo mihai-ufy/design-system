@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { DatePicker, fromISODate, toISODate, type DatePickerProps } from "../src/components/DatePicker";
-import { DirectionProvider } from "../src/components/Direction";
-import { Field } from "../src/components/Field";
+import { DatePicker, fromISODate, toISODate, type DatePickerProps } from "../packages/core/src/components/DatePicker";
+import { DirectionProvider } from "../packages/core/src/components/Direction";
+import { Field } from "../packages/core/src/components/Field";
 
 const trigger = (c: HTMLElement) => c.querySelector<HTMLButtonElement>(".ds-datepicker__trigger")!;
 const input = (c: HTMLElement) => c.querySelector<HTMLInputElement>("input.ds-datepicker__native")!;
@@ -88,7 +88,7 @@ describe("DatePicker", () => {
   ])(
     "controlled $controlled: picking a day (Monday-first, within min/max) calls onChange and closes, then shows $shown; the closing calendar takes no presses",
     async ({ controlled, shown }) => {
-      useStyles("src/components/DatePicker.css");
+      useStyles("packages/core/src/components/DatePicker.css");
       const onChange = vi.fn();
       const [v, setV] = createSignal<Date | null>(d);
       const { container, user } = mount(() => (
@@ -122,7 +122,7 @@ describe("DatePicker", () => {
   // to what is under it. A press that landed moved the grid to another month under the focused day button and dropped
   // focus when that button became a disabled day (Bombadil: components/date-picker).
   it("picking a day of another month gives focus back to the trigger, not to the closing calendar", async () => {
-    useStyles("src/components/DatePicker.css");
+    useStyles("packages/core/src/components/DatePicker.css");
     const { container, user } = mount(() => <DatePicker defaultValue={new Date(2027, 0, 17)} min={new Date(2026, 11, 5)} weekStart={1} locale="en-US" />);
     await user.click(trigger(container));
     await settle();

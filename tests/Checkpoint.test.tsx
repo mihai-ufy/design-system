@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import type { JSX } from "@solidjs/web";
 import { mount, useStyles } from "./helpers";
-import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger, type CheckpointProps } from "../src/components/ai/Checkpoint";
+import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger, type CheckpointProps } from "../packages/core/src/components/ai/Checkpoint";
 
 describe("Checkpoint", () => {
   it("renders parts and a decorative rule; clean class", () => {
@@ -60,7 +60,7 @@ describe("Checkpoint", () => {
   });
 
   it("label gives up width and breaks words; icon, trigger and rule stay inside a narrow host", () => {
-    useStyles("src/components/ai/Checkpoint.css");
+    useStyles("packages/core/src/components/ai/Checkpoint.css");
     const { container } = mount(() => (
       <>
         <Checkpoint><CheckpointIcon /><CheckpointLabel>LongLabel</CheckpointLabel><CheckpointTrigger tooltip="Restore">Restore</CheckpointTrigger></Checkpoint>

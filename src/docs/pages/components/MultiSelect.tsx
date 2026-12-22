@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { MultiSelect } from "../../../components/MultiSelect";
+import { MultiSelect } from "../../../../packages/core/src/components/MultiSelect";
 
 const langs = ["TypeScript", "Rust", "Go", "Python", "Elixir", "Zig"].map((f) => ({ value: f.toLowerCase(), label: f }));
 

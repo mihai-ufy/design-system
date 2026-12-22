@@ -2,7 +2,7 @@ import { createSignal } from "solid-js";
 import { describe, it, expect, vi } from "vitest";
 import type { JSX } from "@solidjs/web";
 import { mount, useStyles } from "./helpers";
-import { Button, ButtonLink } from "../src/components/Button";
+import { Button, ButtonLink } from "../packages/core/src/components/Button";
 
 /** Every attribute of the rendered element (so nothing leaks unseen) and its parts in order. */
 const look = (c: HTMLElement) => {
@@ -126,7 +126,7 @@ describe("ButtonLink", () => {
 
 describe("Button styles", () => {
   it("a long label wraps inside a constrained button instead of spilling past it, and circle stays square", () => {
-    useStyles("src/components/Button.css");
+    useStyles("packages/core/src/components/Button.css");
     const { container } = mount(() => <>
       <Button>https://subdomain.example-domain.com/api/v1/</Button>
       <Button shape="circle" aria-label="Add">+</Button>

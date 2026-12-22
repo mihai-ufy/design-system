@@ -1,8 +1,8 @@
 import { createSignal, onCleanup, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Reasoning } from "../../../components/ai/Reasoning";
-import { Button } from "../../../components/Button";
+import { Reasoning } from "../../../../packages/core/src/components/ai/Reasoning";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./Reasoning.css";
 
 const props: PropRow[] = [

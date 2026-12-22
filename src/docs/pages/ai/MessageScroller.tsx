@@ -1,9 +1,9 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { MessageScroller } from "../../../components/ai/MessageScroller";
-import { Bubble, BubbleContent } from "../../../components/ai/Bubble";
-import { Button } from "../../../components/Button";
+import { MessageScroller } from "../../../../packages/core/src/components/ai/MessageScroller";
+import { Bubble, BubbleContent } from "../../../../packages/core/src/components/ai/Bubble";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./MessageScroller.css";
 
 const props: PropRow[] = [

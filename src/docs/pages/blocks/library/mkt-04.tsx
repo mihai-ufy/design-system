@@ -1,5 +1,6 @@
 import { For } from "solid-js";
-import { Avatar, Card, Icon, Text } from "../../../../index";
+import { Avatar, Card, Text } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Testimonials", category: "Marketing", description: "Customer quotes with avatars in a responsive grid.", height: 520 };

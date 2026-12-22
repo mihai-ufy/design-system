@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { LoadingDots, type LoadingDotsProps } from "../src/components/LoadingDots";
+import { LoadingDots, type LoadingDotsProps } from "../packages/core/src/components/LoadingDots";
 
 const el = (c: HTMLElement) => c.querySelector(".ds-loading-dots")!;
 describe("LoadingDots", () => {
@@ -34,7 +34,7 @@ describe("LoadingDots", () => {
     expect(e.hasAttribute("label")).toBe(false);
   });
   it("custom label and class, forwards attributes but not its own props; role and aria-label stay its own, children are ignored, and dots shrink inside a capped host", () => {
-    useStyles("src/components/LoadingDots.css");
+    useStyles("packages/core/src/components/LoadingDots.css");
     const e = el(mount(() => <LoadingDots size="sm" label="Thinking" class="c" data-z="1" role="alert" aria-label="Saving">text</LoadingDots>).container);
     expect(e.className.trim()).toBe("ds-loading-dots ds-loading-dots--sm c");
     expect(e.getAttribute("data-z")).toBe("1");

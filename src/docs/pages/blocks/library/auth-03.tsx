@@ -1,5 +1,5 @@
 import { createSignal, Show } from "solid-js";
-import { Button, Card, Note, Text, TextField } from "../../../../index";
+import { Button, Card, Note, Text, TextField } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Forgot password", category: "Authentication", description: "Request a reset link, then show a confirmation state.", height: 440 };

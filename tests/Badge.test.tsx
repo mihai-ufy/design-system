@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
-import { Badge } from "../src/components/Badge";
+import { Badge } from "../packages/core/src/components/Badge";
 
 const el = (c: HTMLElement) => c.querySelector<HTMLElement>(".ds-badge")!;
 describe("Badge", () => {

@@ -1,9 +1,9 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, DocTable, Example, PropsTable, Section, SubSection } from "../../kit";
-import { Button } from "../../../components/Button";
-import { ToggleGroup } from "../../../components/ToggleGroup";
-import { ICON_LIBRARIES, ICON_NAMES, Icon, IconProvider, type IconRenderProps } from "../../../icons";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { ToggleGroup } from "../../../../packages/core/src/components/ToggleGroup";
+import { ICON_LIBRARIES, ICON_NAMES, Icon, IconProvider, type IconRenderProps } from "../../../../packages/icons/src/icons";
 import { iconLibrary, iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import { href } from "../../router";
 import { CREATE_PATH, ICONS_PATH } from "../../nav";

@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Select } from "../../../components/Select";
+import { Select } from "../../../../packages/core/src/components/Select";
 import "./Select.css";
 
 const fruits = [

@@ -1,5 +1,5 @@
-import { Terminal } from "../../../../components/ai/Terminal";
-import { TestResults, type TestSuite } from "../../../../components/ai/TestResults";
+import { Terminal } from "../../../../../packages/core/src/components/ai/Terminal";
+import { TestResults, type TestSuite } from "../../../../../packages/core/src/components/ai/TestResults";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Terminal and test results", category: "AI", description: "Command output with ANSI colors beside a filterable test run.", height: 640 };

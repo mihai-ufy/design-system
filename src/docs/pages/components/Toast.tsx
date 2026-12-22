@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Button } from "../../../components/Button";
-import { Toaster, toast } from "../../../components/Toast";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Toaster, toast } from "../../../../packages/core/src/components/Toast";
 
 const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Short headline of the message."],

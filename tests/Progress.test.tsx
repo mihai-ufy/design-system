@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
-import { Progress } from "../src/components/Progress";
+import { Progress } from "../packages/core/src/components/Progress";
 
 const bar = (c: HTMLElement) => c.querySelector('[role="progressbar"]')!;
 const fill = (c: HTMLElement) => c.querySelector(".ds-progress__bar") as HTMLElement;

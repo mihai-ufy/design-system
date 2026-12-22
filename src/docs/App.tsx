@@ -2,10 +2,10 @@ import { Errored, For, Loading, Show, createMemo, createSignal, lazy } from "sol
 import { Dynamic } from "@solidjs/web";
 import { NAV, ROUTES, TOP_NAV } from "./nav";
 import { href, path } from "./router";
-import { ThemeSwitcher, ThemeToggle, type Theme } from "../components/ThemeSwitcher";
-import { CommandMenu } from "../components/CommandMenu";
+import { ThemeSwitcher, ThemeToggle, type Theme } from "../../packages/core/src/components/ThemeSwitcher";
+import { CommandMenu } from "../../packages/core/src/components/CommandMenu";
 import { PageLoading } from "./PageLoading";
-import { Icon, IconProvider } from "../icons";
+import { Icon, IconProvider } from "../../packages/icons/src/icons";
 import { iconSet } from "./iconLibrary";
 import "./docs.css";
 

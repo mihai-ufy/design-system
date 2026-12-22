@@ -3,7 +3,7 @@ import { mount, useStyles } from "./helpers";
 import {
   SidebarProvider, Sidebar, SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel,
   SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, SidebarInset, SidebarSeparator, useSidebar,
-} from "../src/components/Sidebar";
+} from "../packages/core/src/components/Sidebar";
 
 const demo = (p: { collapsible?: "offcanvas" | "icon" | "none"; side?: "left" | "right"; defaultOpen?: boolean; open?: boolean; onOpenChange?: (o: boolean) => void; shortcut?: boolean } = {}) => () => (
   <SidebarProvider defaultOpen={p.defaultOpen} open={p.open} onOpenChange={p.onOpenChange} shortcut={p.shortcut}>
@@ -102,7 +102,7 @@ describe("Sidebar", () => {
     expect(document.activeElement).toBe(container.querySelector(".ds-sidebar__trigger"));
   });
   it("merges class and attributes on parts; a trigger onClick that calls preventDefault() stops the toggle", async () => {
-    useStyles("src/components/Sidebar.css");
+    useStyles("packages/core/src/components/Sidebar.css");
     const { container, user, settle } = mount(() => (
       <SidebarProvider class="p" data-a="1">
         <Sidebar class="s"><SidebarContent class="c" /></Sidebar>

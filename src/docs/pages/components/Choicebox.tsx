@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Choicebox } from "../../../components/Choicebox";
+import { Choicebox } from "../../../../packages/core/src/components/Choicebox";
 
 const opts = [
   { value: "hobby", label: "Hobby", description: "For personal projects." },

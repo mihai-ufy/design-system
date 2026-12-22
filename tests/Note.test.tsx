@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
-import { Note } from "../src/components/Note";
+import { Note } from "../packages/core/src/components/Note";
 
 const n = (c: HTMLElement) => c.querySelector(".ds-note")!;
 describe("Note", () => {
@@ -70,7 +70,7 @@ describe("Note", () => {
 
 describe("Note CSS", () => {
   it("is border-box, capped at its host, and wraps the action below the body instead of crushing it", () => {
-    const css = readFileSync("src/components/Note.css", "utf8");
+    const css = readFileSync("packages/core/src/components/Note.css", "utf8");
     expect(css).toMatch(/\.ds-note \{[^}]*box-sizing: border-box[^}]*max-width: 100%[^}]*flex-wrap: wrap/);
     expect(css).toMatch(/\.ds-note__body \{[^}]*flex: 1 1 auto[^}]*min-width: 0/);
     expect(css).toMatch(/\.ds-note__action \{[^}]*flex: none[^}]*max-width: 100%/);

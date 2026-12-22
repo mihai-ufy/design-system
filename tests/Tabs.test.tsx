@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Tabs } from "../src/components/Tabs";
+import { Tabs } from "../packages/core/src/components/Tabs";
 
 const items = [
   { value: "a", label: "Alpha", content: <p>A content</p> },
@@ -204,7 +204,7 @@ describe("Tabs keyboard", () => {
     expect(panel.getAttribute("tabindex")).toBe("0");
   });
   it("positions the indicator under the selected tab", async () => {
-    useStyles("src/components/Tabs.css");
+    useStyles("packages/core/src/components/Tabs.css");
     const { container } = mount(() => <Tabs items={items} />);
     await settle();
     const ind = container.querySelector<HTMLElement>(".ds-tabs__indicator")!;

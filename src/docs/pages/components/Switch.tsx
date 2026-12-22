@@ -1,7 +1,7 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Switch } from "../../../components/Switch";
+import { Switch } from "../../../../packages/core/src/components/Switch";
 
 const props: PropRow[] = [
   ["label", "JSX.Element", "-", "Required. Visible label in a <label for>, also the accessible name; clicking it toggles the switch."],

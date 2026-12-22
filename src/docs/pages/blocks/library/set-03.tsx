@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Badge, Button, Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemSeparator, ItemTitle, Switch, Text, TextField } from "../../../../index";
+import { Badge, Button, Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemSeparator, ItemTitle, Switch, Text, TextField } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Security settings", category: "Settings", description: "Change password, two-factor authentication and active sessions.", height: 720 };

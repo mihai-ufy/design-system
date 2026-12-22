@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal, type JSX } from "solid-js";
 import { mount, settle, painted } from "./helpers";
-import { ModelSelector, ReasoningEffortSelector, ModelSelectorBar } from "../src/components/ai/ModelSelector";
+import { ModelSelector, ReasoningEffortSelector, ModelSelectorBar } from "../packages/core/src/components/ai/ModelSelector";
 
 // Zeta sits between the two Acme models: groups follow the provider's first appearance.
 const models = [

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Radio, type RadioProps } from "../src/components/Radio";
+import { Radio, type RadioProps } from "../packages/core/src/components/Radio";
 
 const opts = [
   { value: "a", label: "Alpha", description: "first" },
@@ -79,7 +79,7 @@ describe("Radio", () => {
     ],
     [{ disabled: true, defaultValue: "a" }, { disabled: [true, true, true], checked: [true, false, false], borders: [INDIGO, GRAY, GRAY] }],
   ])("renders %o", (props, expected) => {
-    useStyles("src/components/Radio.css");
+    useStyles("packages/core/src/components/Radio.css");
     const { container } = mount(() => <Radio options={opts} {...props} />);
     expect(look(container)).toEqual({ ...base, ...expected });
   });
@@ -108,7 +108,7 @@ describe("Radio", () => {
   });
 
   it("a long label or description breaks inside a narrow container, and the circle's hit area reaches 24px at both sizes", () => {
-    useStyles("src/components/Radio.css");
+    useStyles("packages/core/src/components/Radio.css");
     const { container } = mount(() => <>
       <Radio options={[{ value: "a", label: "A", description: "d" }]} />
       <Radio size="sm" options={[{ value: "a", label: "A", description: "d" }]} />

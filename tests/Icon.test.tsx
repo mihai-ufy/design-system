@@ -1,9 +1,9 @@
 import { readFileSync, globSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { Icon, IconProvider, lucide, resolveIcon, useIconSet, type IconSet } from "../src/icons";
-import { Icon as GlyphIcon } from "../src/icons/Icon";
-import * as glyphs from "../src/icons/glyphs";
-import { ICON_NAMES } from "../src/icons/names";
+import { Icon, IconProvider, lucide, resolveIcon, useIconSet, type IconSet } from "../packages/icons/src/icons";
+import { Icon as GlyphIcon } from "../packages/icons/src/icons/Icon";
+import * as glyphs from "../packages/icons/src/icons/glyphs";
+import { ICON_NAMES } from "../packages/icons/src/icons/names";
 import { mount } from "./helpers";
 
 const custom: IconSet = { id: "custom", name: "Custom", viewBox: "0 0 10 10", stroke: false, icons: { x: '<rect width="10" height="10"/>' } };
@@ -119,8 +119,8 @@ describe("per-glyph fallbacks", () => {
 
   // Tree-shaking guard: only the public API (src/icons/public.tsx) may reach the full Lucide map.
   it("keeps components and the icon runtime off the full Lucide map", () => {
-    const files = [...globSync("src/components/**/*.tsx"), "src/icons/Icon.tsx", "src/icons/context.tsx", "src/icons/glyphs.ts"];
-    const offenders = files.filter((f) => /from "(\.\.?\/)+(icons(\/index|\/public|\/sets\/lucide)?|index|public|sets\/lucide)"/.test(readFileSync(f, "utf8").replace(/^import type .*$/gm, "")));
+    const files = [...globSync("packages/core/src/components/**/*.tsx"), "packages/icons/src/icons/Icon.tsx", "packages/icons/src/icons/context.tsx", "packages/icons/src/icons/glyphs.ts"];
+    const offenders = files.filter((f) => /from\s*"(?:@neaguio\/design-system-icons(?:\/sets\/lucide)?|(\.\.?\/)+(?:icons(?:\/index|\/public|\/sets\/lucide)?|index|public|sets\/lucide))"/.test(readFileSync(f, "utf8").replace(/^import type .*$/gm, "")));
     expect(offenders).toEqual([]);
   });
 });

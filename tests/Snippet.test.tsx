@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { mount, settle, useStyles } from "./helpers";
-import { Snippet } from "../src/components/Snippet";
+import { Snippet } from "../packages/core/src/components/Snippet";
 
 let write: ReturnType<typeof vi.fn>;
 function stub() {
@@ -22,7 +22,7 @@ describe("Snippet", () => {
     expect(code.getAttribute("dir")).toBe("ltr");
   });
   it("merges class, forwards attributes and does not leak its own props; class has no stray text; copies without onCopy", async () => {
-    useStyles("src/components/Snippet.css");
+    useStyles("packages/core/src/components/Snippet.css");
     const { container } = mount(() => <Snippet text="t" prompt=">" onCopy={() => {}} class="c" id="i" />);
     // Pixel geometry: width/max-width are the whole strip (border-box), the strip gives up width first, the text
     // stays on one scrollable line, and the copy button is a control-height strip reserved for "Copy failed".

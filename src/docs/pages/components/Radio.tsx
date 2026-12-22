@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Radio } from "../../../components/Radio";
+import { Radio } from "../../../../packages/core/src/components/Radio";
 import "./Radio.css";
 
 const plans = [

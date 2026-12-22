@@ -1,8 +1,8 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Card } from "../../../components/Card";
-import { Button } from "../../../components/Button";
+import { Card } from "../../../../packages/core/src/components/Card";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./Card.css";
 
 const props: PropRow[] = [

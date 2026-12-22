@@ -1,98 +1,30 @@
 {
-  "name": "@neaguio/design-system",
+  "name": "@neaguio/design-system-monorepo",
   "version": "0.6.0",
-  "description": "SolidJS 2 design system: design tokens, themeable components (forms, overlays, data display, AI chat) and swappable icon sets.",
-  "keywords": [
-    "solid",
-    "solidjs",
-    "solid-js",
-    "design-system",
-    "components",
-    "ui",
-    "design-tokens",
-    "icons"
-  ],
-  "license": "MIT",
-  "homepage": "https://design-system.sentimentbox.workers.dev/",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/mihai-ufy/design-system.git"
-  },
-  "bugs": {
-    "url": "https://github.com/mihai-ufy/design-system/issues"
-  },
+  "private": true,
+  "description": "Workspace for the SolidJS 2 design system: core components, icon sets, and the ds CLI.",
   "type": "module",
-  "sideEffects": [
-    "**/*.css",
-    "./src/index.ts",
-    "./src/styles.ts",
-    "./lib/index.js",
-    "./lib/solid/index.js",
-    "./lib/styles.js",
-    "./lib/solid/styles.js",
-    "./lib/entries/*.js",
-    "./lib/solid/entries/*.js"
-  ],
-  "exports": {
-    ".": {
-      "types": "./lib/index.d.ts",
-      "solid": "./lib/solid/index.js",
-      "default": "./lib/index.js"
-    },
-    "./icons": {
-      "types": "./lib/icons/index.d.ts",
-      "solid": "./lib/solid/icons/index.js",
-      "default": "./lib/icons/index.js"
-    },
-    "./icons/*": {
-      "types": "./lib/icons/sets/*.d.ts",
-      "solid": "./lib/solid/icons/sets/*.js",
-      "default": "./lib/icons/sets/*.js"
-    },
-    "./*": {
-      "types": "./lib/entries/*.d.ts",
-      "solid": "./lib/solid/entries/*.js",
-      "default": "./lib/entries/*.js"
-    },
-    "./package.json": "./package.json"
-  },
-  "module": "./lib/index.js",
-  "types": "./lib/index.d.ts",
-  "bin": {
-    "ds": "cli/ds.mjs"
-  },
-  "files": [
-    "lib",
-    "cli/ds.mjs",
-    "CHANGELOG.md",
-    "THIRD_PARTY_NOTICES.md"
+  "workspaces": [
+    "packages/*"
   ],
   "engines": {
     "node": ">=20"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "ds": "node cli/ds.mjs",
-    "test:cli": "node --test cli/test/*.test.mjs",
+    "ds": "node packages/cli/ds.mjs",
+    "test:cli": "node --test packages/cli/test/*.test.mjs",
     "test": "vitest run",
     "test:mutation": "stryker run",
     "test:bombadil": "node tests/bombadil/run.mjs",
     "icons:gen": "node scripts/icons/gen.mjs",
     "index:gen": "node scripts/index/gen.mjs",
     "check:index": "node scripts/index/gen.mjs --check",
-    "build:lib": "node scripts/build-lib.mjs",
-    "check:package": "publint --strict && attw --pack . --profile esm-only --include-entrypoints ./button ./prompt-input ./icons/tabler",
-    "test:package": "node scripts/smoke-package.mjs",
-    "prepack": "npm run build:lib"
-  },
-  "peerDependencies": {
-    "@solidjs/web": "^2.0.0",
-    "solid-js": "^2.0.0"
+    "build:lib": "npm run build:lib --workspace @neaguio/design-system-icons && npm run build:lib --workspace @neaguio/design-system",
+    "check:package": "npm run check:package --workspace @neaguio/design-system-icons && npm run check:package --workspace @neaguio/design-system && npm run check:package --workspace @neaguio/design-system-cli",
+    "test:package": "node scripts/smoke-package.mjs"
   },
   "devDependencies": {
     "@antithesishq/bombadil": "^0.8.0",

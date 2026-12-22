@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Subagent } from "../src/components/ai/Subagent";
+import { Subagent } from "../packages/core/src/components/ai/Subagent";
 
 const tools = [
   { id: "1", name: "search", status: "completed" as const, input: { q: "x" }, output: "found" },
@@ -78,7 +78,7 @@ describe("Subagent", () => {
     expect(f.container.querySelector(".ds-subagent__trigger")!.getAttribute("aria-expanded")).toBe("true");
   });
   it("fits a narrow host: root is capped, long names and tool names break inside", () => {
-    useStyles("src/components/ai/Subagent.css");
+    useStyles("packages/core/src/components/ai/Subagent.css");
     const { container } = mount(() => <Subagent name="researcher" defaultOpen tools={[{ id: "1", name: "web_search", status: "completed", output: "ok" }]} />);
     const root = getComputedStyle(container.querySelector(".ds-subagent")!);
     expect([root.boxSizing, root.minWidth, root.maxWidth]).toEqual(["border-box", "0px", "100%"]);

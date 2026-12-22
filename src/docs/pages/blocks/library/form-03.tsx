@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Card, Progress, Radio, Tabs, TextField } from "../../../../index";
+import { Button, Card, Progress, Radio, Tabs, TextField } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Multi-step checkout", category: "Forms", description: "Shipping, delivery and payment steps with progress and back/next.", height: 620 };

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Builds the publishable package into lib/ (run via `npm run build:lib`; `npm pack`/`npm publish` run it first).
+// Builds one publishable workspace package into its lib/ (run via `npm run build:lib` in the package, which
+// calls this with the package directory; `npm pack`/`npm publish` run it first via prepack).
 //
 //   lib/**/*.js     compiled Solid output (the "default" export condition)
 //   lib/**/*.d.ts   type declarations
@@ -8,10 +9,8 @@
 //                   trees (scripts/plain-modules.mjs), so lib/solid/ has a one-line `export *` of their lib/ copy
 //   lib/**/*.css    every stylesheet next to the compiled module that imports it; the solid tree's
 //                   `./X.css` imports are rewritten to point at these, so each stylesheet ships once
-//   lib/registry.json  the `ds` CLI's registry (cli/registry.json), minified
-//   lib/index.json     the `ds` CLI's generated index (cli/index.json), minified: the contract of every export and
-//                      the parts of every template, so a consumer's `ds` answers the same as a clone's
-//   lib/entries/*    per-component entry points (`@neaguio/design-system/button`), see scripts/entries.mjs;
+//   lib/entries/*    per-component entry points (`@neaguio/design-system/button`, core only), see
+//                    scripts/entries.mjs;
 //                    lib/solid/entries/* is the same for the solid tree
 //
 // Relative imports in the tsc output are made fully specified ("./Button" -> "./Button.js"/".jsx") so the
@@ -20,31 +19,30 @@ import { execFileSync } from "node:child_process";
 import { transform as minifyCss } from "lightningcss";
 import { transformSync as minifyJs } from "esbuild";
 import { cpSync, existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, sep } from "node:path";
+import { dirname, join, relative, resolve as resolvePath, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { componentEntries, entrySource } from "./entries.mjs";
 import { plainModules } from "./plain-modules.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const lib = join(root, "lib");
+const pkgDir = resolvePath(dirname(fileURLToPath(import.meta.url)), "..", process.argv[2] ?? "packages/core");
+const root = join(pkgDir, "..", ".."); // the workspace root, where node_modules lives
+const srcDir = join(pkgDir, "src");
+const lib = join(pkgDir, "lib");
+const pkgName = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8")).name;
 const bin = (name) => join(root, "node_modules", ".bin", name);
-const run = (cmd, args) => execFileSync(cmd, args, { cwd: root, stdio: "inherit" });
+const run = (cmd, args) => execFileSync(cmd, args, { cwd: pkgDir, stdio: "inherit" });
 
 rmSync(lib, { recursive: true, force: true });
 run(bin("vite"), ["build", "--config", "vite.lib.config.ts", "--logLevel", "warn"]);
 run(bin("tsc"), ["-p", "tsconfig.build.json"]);
 
-const css = globSync("src/**/*.css", { cwd: root }).filter((f) => !f.startsWith(join("src", "docs")));
-for (const file of css) cpSync(join(root, file), join(lib, relative("src", file)));
+const css = globSync("**/*.css", { cwd: srcDir });
+for (const file of css) cpSync(join(srcDir, file), join(lib, file));
 // Minify the single shared copy of each stylesheet (the source stays readable); custom properties,
 // layers and container queries are preserved, and the smoke test renders against the result.
 for (const file of css) {
-  const target = join(lib, relative("src", file));
+  const target = join(lib, file);
   writeFileSync(target, Buffer.from(minifyCss({ filename: file, code: readFileSync(target), minify: true }).code));
-}
-for (const file of ["registry.json", "index.json"]) {
-  const data = JSON.parse(readFileSync(join(root, "cli", file), "utf8"));
-  writeFileSync(join(lib, file), JSON.stringify(data));
 }
 
 /** Points a stylesheet import from lib/solid/** at the single copy in lib/ (declarations drop theirs first). */
@@ -71,18 +69,18 @@ function specify(file, ext) {
   );
   writeFileSync(file, src);
 }
-for (const file of globSync("lib/**/*.d.ts", { cwd: root })) {
-  const abs = join(root, file);
+for (const file of globSync("lib/**/*.d.ts", { cwd: pkgDir })) {
+  const abs = join(pkgDir, file);
   writeFileSync(abs, readFileSync(abs, "utf8").replace(/^import\s+["'][^"']+\.css["'];\n/gm, ""));
   specify(abs, (base) => (existsSync(`${base}.d.ts`) ? `${base}.js` : undefined));
 }
-for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: root })) {
-  specify(join(root, file), (base) => [".js", ".jsx"].map((e) => base + e).find(existsSync));
+for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: pkgDir })) {
+  specify(join(pkgDir, file), (base) => [".js", ".jsx"].map((e) => base + e).find(existsSync));
 }
 
 // Written after `specify` so the entries' (already fully specified) imports are left alone.
-const entries = componentEntries(readFileSync(join(root, "src", "index.ts"), "utf8"));
-for (const dir of ["lib/entries", "lib/solid/entries"]) mkdirSync(join(root, dir), { recursive: true });
+const entries = pkgName === "@neaguio/design-system" ? componentEntries(readFileSync(join(srcDir, "index.ts"), "utf8")) : [];
+for (const dir of ["lib/entries", "lib/solid/entries"]) mkdirSync(join(pkgDir, dir), { recursive: true });
 for (const entry of entries) {
   const solidExt = [".jsx", ".js"].find((e) => existsSync(join(lib, "solid", entry.module + e)));
   if (!existsSync(join(lib, `${entry.module}.js`)) || !solidExt) throw new Error(`entry "${entry.name}": ${entry.module} was not built`);
@@ -99,8 +97,8 @@ const exportNames = (code) => [
   ...[...code.matchAll(/^export\s+(?:async\s+)?(?:function\*?|const|let|var|class)\s+([\w$]+)/gm)].map((m) => m[1]),
   ...[...code.matchAll(/^export\s*\{([^}]*)\}/gm)].flatMap((m) => m[1].split(",").map((s) => s.trim().split(/\s+as\s+/).pop()).filter(Boolean)),
 ];
-const plain = new Map(plainModules(root).map((m) => [join(lib, "solid", `${m}.js`), new Set()]));
-for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: root }).map((f) => join(root, f))) {
+const plain = new Map(plainModules(srcDir).map((m) => [join(lib, "solid", `${m}.js`), new Set()]));
+for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: pkgDir }).map((f) => join(root, f))) {
   for (const [, clause, spec] of readFileSync(file, "utf8").matchAll(/^\s*(?:import|export)\s*([^"';]*?)\s*from\s*["'](\.{1,2}\/[^"']+)["']/gm)) {
     const names = plain.get(join(dirname(file), spec));
     if (!names) continue;
@@ -123,8 +121,8 @@ for (const [solid, names] of plain) {
 // Minify the JSX-preserving tree last (after the plain-module dedup above reads its exports): esbuild with
 // jsx: "preserve" minifies the JavaScript and drops comments but leaves JSX for Solid-aware bundlers, and
 // keeps the side-effect stylesheet imports and fully specified relative specifiers.
-for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: root })) {
-  const abs = join(root, file);
+for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: pkgDir })) {
+  const abs = join(pkgDir, file);
   const { code } = minifyJs(readFileSync(abs, "utf8"), {
     loader: file.endsWith(".jsx") ? "jsx" : "js",
     jsx: "preserve",
@@ -134,4 +132,4 @@ for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: root })) {
   writeFileSync(abs, code);
 }
 
-console.log(`lib/ built (${css.length} stylesheets, ${entries.length} component entry points)`);
+console.log(`lib/ built for ${pkgName} (${css.length} stylesheets${entries.length ? `, ${entries.length} component entry points` : ""})`);

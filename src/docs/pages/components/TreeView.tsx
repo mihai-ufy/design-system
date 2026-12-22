@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { TreeView, type TreeNode } from "../../../components/TreeView";
+import { TreeView, type TreeNode } from "../../../../packages/core/src/components/TreeView";
 
 const props: PropRow[] = [
   ["nodes", "TreeNode[]", "-", "Root nodes: { id, label, children? }. Ids must be unique across the tree; a node with children is a branch. Non-array input, entries without a non-blank id or content, and duplicate ids draw nothing (the first wins); a non-array `children` reads as no children."],

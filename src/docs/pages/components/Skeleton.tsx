@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Skeleton } from "../../../components/Skeleton";
+import { Skeleton } from "../../../../packages/core/src/components/Skeleton";
 import "./Skeleton.css";
 
 const props: PropRow[] = [

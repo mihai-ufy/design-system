@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
 import { getByRole } from "@testing-library/dom";
-import { Card } from "../src/components/Card";
+import { Card } from "../packages/core/src/components/Card";
 
 const root = (c: HTMLElement) => c.querySelector("section")!;
 
@@ -23,7 +23,7 @@ describe("Card", () => {
     [{ href: "javascript:alert(1)" }, "ds-card ds-card--default ds-card--pad-md", "rgb(255, 255, 255)", "16px", "auto"],
     [{ href: "java\tscript:alert(1)" }, "ds-card ds-card--default ds-card--pad-md", "rgb(255, 255, 255)", "16px", "auto"],
   ] as const)("%o renders a section of class %s: background %s, padding %s, cursor %s, a border and no shadow", (props, className, background, padding, cursor) => {
-    useStyles("src/components/Card.css");
+    useStyles("packages/core/src/components/Card.css");
     const { container } = mount(() => <Card {...props}>body</Card>);
     const r = root(container), s = getComputedStyle(r);
     expect(r.className).toBe(className);
@@ -37,7 +37,7 @@ describe("Card", () => {
     expect(container.querySelector("a")).toBeNull();
   });
   it("title, children, footer in that order; own props stay off the section, other attributes and handlers are forwarded", async () => {
-    useStyles("src/components/Card.css");
+    useStyles("packages/core/src/components/Card.css");
     const { container } = mount(() => <Card title="Hello" variant="muted" padding="sm" interactive footer={<button>Go</button>} class="k">x</Card>);
     const r = root(container);
     const h = container.querySelector("h3")!;

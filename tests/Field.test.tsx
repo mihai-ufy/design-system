@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { TextField } from "../src/components/TextField";
-import { Field, type FieldProps } from "../src/components/Field";
+import { TextField } from "../packages/core/src/components/TextField";
+import { Field, type FieldProps } from "../packages/core/src/components/Field";
 
 const attrs = (e: Element | null, id?: string) => e && Object.fromEntries([...e.attributes].map((a) => [a.name, id ? a.value.replaceAll(id, "ID") : a.value]));
 /** Every attribute of the root, the label, its required marker, the control, the description and the error, plus the texts (a generated id reads "ID"). */
@@ -80,7 +80,7 @@ describe("Field", () => {
   });
 
   it("layout: vertical puts the label as close above the control as TextField's; horizontal puts it beside the control with a wider gap; long words break inside instead of pushing past the field", () => {
-    useStyles("src/components/field-base.css", "src/components/input-base.css", "src/components/Field.css", "src/components/TextField.css", "src/components/Label.css");
+    useStyles("packages/core/src/components/field-base.css", "packages/core/src/components/input-base.css", "packages/core/src/components/Field.css", "packages/core/src/components/TextField.css", "packages/core/src/components/Label.css");
     const { container } = mount(() => <>
       <Field label="Email" description="Help" error="Bad">{(a) => <input {...a} class="ds-input" />}</Field>
       <TextField label="Email" />

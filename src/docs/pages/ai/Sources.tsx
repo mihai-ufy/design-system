@@ -1,8 +1,8 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Sources, SourcesTrigger, SourcesContent, Source } from "../../../components/ai/Sources";
-import { Button } from "../../../components/Button";
+import { Sources, SourcesTrigger, SourcesContent, Source } from "../../../../packages/core/src/components/ai/Sources";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./Sources.css";
 
 const mock = [

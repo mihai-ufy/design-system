@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { ThemeSwitcher, ThemeToggle } from "../../../components/ThemeSwitcher";
+import { ThemeSwitcher, ThemeToggle } from "../../../../packages/core/src/components/ThemeSwitcher";
 
 const props: PropRow[] = [
   ["defaultValue", '"light" | "system" | "dark"', "-", "Option checked at mount. Defaults to the current data-theme on <html> when it is \"light\" or \"dark\", else \"system\"; an unknown value reads as unset. Mounting doesn't change data-theme: set a stored theme on <html> yourself before first paint."],

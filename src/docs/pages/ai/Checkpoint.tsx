@@ -1,9 +1,9 @@
 import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Button } from "../../../components/Button";
-import { Bubble, BubbleContent } from "../../../components/ai/Bubble";
-import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "../../../components/ai/Checkpoint";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Bubble, BubbleContent } from "../../../../packages/core/src/components/ai/Bubble";
+import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "../../../../packages/core/src/components/ai/Checkpoint";
 import "./Checkpoint.css";
 
 const checkpointProps: PropRow[] = [

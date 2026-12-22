@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Collapse, CollapseGroup } from "../src/components/Collapse";
+import { Collapse, CollapseGroup } from "../packages/core/src/components/Collapse";
 
 const trig = (c: HTMLElement) => [...c.querySelectorAll<HTMLElement>(".ds-collapse__trigger")];
 
@@ -22,7 +22,7 @@ describe("Collapse", () => {
     expect(fn).toHaveBeenLastCalledWith(false);
   });
   it("defaultOpen", async () => {
-    useStyles("src/components/Collapse.css");
+    useStyles("packages/core/src/components/Collapse.css");
     const { container } = mount(() => <Collapse title="T" defaultOpen>Body</Collapse>);
     expect(trig(container)[0].getAttribute("aria-expanded")).toBe("true");
     expect(container.querySelector(".ds-collapse__body")!.textContent).toBe("Body");
@@ -223,7 +223,7 @@ describe("Collapse content presence", () => {
 
 describe("Collapse aria-controls", () => {
   it("only points at content that is rendered", async () => {
-    const { Disclosure } = await import("../src/components/disclosure");
+    const { Disclosure } = await import("../packages/core/src/components/disclosure");
     const { container, user } = mount(() => <Disclosure><Disclosure.Trigger>T</Disclosure.Trigger></Disclosure>);
     const t = container.querySelector("button")!;
     await user.click(t); await settle();

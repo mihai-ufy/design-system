@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Suggestions, Suggestion, SuggestionList } from "../src/components/ai/Suggestion";
+import { Suggestions, Suggestion, SuggestionList } from "../packages/core/src/components/ai/Suggestion";
 
 const attrs = (el: Element) => [...el.attributes].map((a) => a.name).sort();
 
@@ -141,7 +141,7 @@ describe("Suggestion", () => {
   });
 
   it("chips cap at their row and break long words, keeping the size's control height as a floor", () => {
-    useStyles("src/components/ai/Suggestion.css");
+    useStyles("packages/core/src/components/ai/Suggestion.css");
     const { container } = mount(() => (
       <Suggestions><Suggestion suggestion="supercalifragilisticexpialidocioussupercalifragilisticexpialidocious" /></Suggestions>
     ));

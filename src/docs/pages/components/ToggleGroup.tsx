@@ -1,7 +1,7 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { ToggleGroup } from "../../../components/ToggleGroup";
+import { ToggleGroup } from "../../../../packages/core/src/components/ToggleGroup";
 
 const props: PropRow[] = [
   ["items", "{ value, label, disabled?, aria-label? }[]", "required", "The toggle buttons. Entries without a non-blank value or a usable label (or name) and duplicate values draw nothing."],

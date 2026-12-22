@@ -1,4 +1,5 @@
-import { Button, Checkbox, Icon, Text, TextField } from "../../../../index";
+import { Button, Checkbox, Text, TextField } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Split-screen login", category: "Authentication", description: "Login form beside a branded gradient panel with a testimonial.", height: 600 };

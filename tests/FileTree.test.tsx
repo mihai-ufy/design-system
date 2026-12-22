@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
-import { FileTree, buildFileTree, type FileChange } from "../src/components/ai/FileTree";
+import { FileTree, buildFileTree, type FileChange } from "../packages/core/src/components/ai/FileTree";
 
 const files = [
   { path: "src/b.ts", status: "modified" as const },

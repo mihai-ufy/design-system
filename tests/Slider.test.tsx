@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Slider, type SliderProps } from "../src/components/Slider";
+import { Slider, type SliderProps } from "../packages/core/src/components/Slider";
 
 const input = (c: HTMLElement) => c.querySelector("input")!;
 const change = (el: HTMLInputElement, v: string) => { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); };
@@ -74,7 +74,7 @@ describe("Slider", () => {
 
 describe("Slider layout", () => {
   it("long label and readout break inside the head, and the input is a control-height hit strip", () => {
-    useStyles("src/components/Slider.css");
+    useStyles("packages/core/src/components/Slider.css");
     const { container } = mount(() => <Slider label="Supercalifragilisticexpialidociousness" showValue defaultValue={123456} format={(n) => `${n} units`} />);
     const head = container.querySelector(".ds-slider__head")!;
     expect(getComputedStyle(head).gap).toBe("8px"); // --ds-space-2

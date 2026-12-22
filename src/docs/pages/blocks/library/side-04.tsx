@@ -1,5 +1,6 @@
 import { For, createSignal } from "solid-js";
-import { Icon, Select, Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, Text, TextField } from "../../../../index";
+import { Select, Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, Text, TextField } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Sidebar with search and switcher", category: "Sidebar", description: "Workspace switcher in the header and a live-filtered navigation list.", height: 480 };

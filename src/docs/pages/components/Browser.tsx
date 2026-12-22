@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Browser } from "../../../components/Browser";
-import { Text } from "../../../components/Text";
+import { Browser } from "../../../../packages/core/src/components/Browser";
+import { Text } from "../../../../packages/core/src/components/Text";
 
 const props: PropRow[] = [
   ["url", "string", "-", "Address shown in the toolbar; without it the toolbar shows only the dots. Only a non-blank string counts (trimmed); anything else draws no pill."],

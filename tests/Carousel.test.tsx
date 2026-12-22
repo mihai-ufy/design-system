@@ -2,7 +2,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render } from "@solidjs/web";
 import { flush } from "solid-js";
 import { mount, useStyles } from "./helpers";
-import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "../src/components/Carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "../packages/core/src/components/Carousel";
 
 const ui = (p: any = {}, extra?: () => any) => () => (
   <Carousel {...p}>
@@ -59,7 +59,7 @@ describe("Carousel", () => {
   afterEach(() => { vi.unstubAllGlobals(); });
 
   it("has region and slide ARIA, n-of-m slide labels (keeping an author's), labelled buttons and a focusable viewport; forwards class, attributes and ref", async () => {
-    useStyles("src/components/Carousel.css");
+    useStyles("packages/core/src/components/Carousel.css");
     const { container, settle } = mount(ui({ class: "x", "data-a": "1" }));
     // A long unbreakable word breaks inside its slide (not over the next), a padded
     // flex-basis % stays its border box, and the buttons take the control-height token.

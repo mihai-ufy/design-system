@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Text } from "../src/components/Text";
+import { Text } from "../packages/core/src/components/Text";
 
 describe("Text", () => {
   it("renders a p with default classes", () => {
@@ -29,7 +29,7 @@ describe("Text", () => {
     }
   });
   it("applies size/weight/color, and degenerate ones read as the defaults", () => {
-    useStyles("src/components/Text.css");
+    useStyles("packages/core/src/components/Text.css");
     const { container } = mount(() => <Text size="xl" weight="semibold" color="danger">x</Text>);
     const c = container.firstElementChild!.className;
     expect(c).toContain("ds-text--xl");
@@ -46,7 +46,7 @@ describe("Text", () => {
     }
   });
   it("truncate and mono flags", () => {
-    useStyles("src/components/Text.css");
+    useStyles("packages/core/src/components/Text.css");
     const { container } = mount(() => <Text truncate mono>x</Text>);
     const c = container.firstElementChild!.className;
     expect(c).toContain("ds-text--truncate");
@@ -66,14 +66,14 @@ describe("Text", () => {
     }
   });
   it("long words break and the text can give up width as a flex or grid item", () => {
-    useStyles("src/components/Text.css");
+    useStyles("packages/core/src/components/Text.css");
     const { container } = mount(() => <Text>x</Text>);
     const cs = getComputedStyle(container.firstElementChild!);
     expect(cs.overflowWrap).toBe("anywhere");
     expect(cs.minWidth).toBe("0px");
   });
   it("lines clamps to that many lines and keeps the caller's style", () => {
-    useStyles("src/components/Text.css");
+    useStyles("packages/core/src/components/Text.css");
     const { container } = mount(() => <>
       <Text lines={2} style={{ color: "red" }}>a</Text>
       <Text lines={3} style="color: blue">b</Text>
@@ -140,7 +140,7 @@ describe("Text", () => {
 
 describe("Text class", () => {
   it("size and weight \"inherit\" set no token class and keep the surrounding size, line height and weight", () => {
-    useStyles("src/components/Text.css");
+    useStyles("packages/core/src/components/Text.css");
     const { container } = mount(() => (
       <h2 style={{ "font-size": "22px", "line-height": "30px", "font-weight": "600" }}>
         Title <Text as="span" size="inherit" weight="inherit" color="muted">muted</Text>
@@ -154,7 +154,7 @@ describe("Text class", () => {
     expect(cs.fontWeight).toBe("600");
   });
   it("text colors use the --ds-*-text tokens, primary included", () => {
-    useStyles("src/components/Text.css");
+    useStyles("packages/core/src/components/Text.css");
     const color = (c: "primary" | "danger" | "success" | "warning") => getComputedStyle(mount(() => <Text color={c}>x</Text>).container.firstElementChild!).color;
     expect(color("primary")).toBe("rgb(79, 70, 229)"); // --ds-primary-strong: --ds-primary is 4.28:1 on the light background
     expect(color("danger")).toBe("rgb(185, 28, 28)");

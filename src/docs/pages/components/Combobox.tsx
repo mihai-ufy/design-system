@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Combobox } from "../../../components/Combobox";
-import { MultiSelect } from "../../../components/MultiSelect";
+import { Combobox } from "../../../../packages/core/src/components/Combobox";
+import { MultiSelect } from "../../../../packages/core/src/components/MultiSelect";
 import "./Combobox.css";
 
 const fruits = ["Apple", "Banana", "Cherry", "Grape", "Mango", "Orange", "Peach"].map((f) => ({ value: f.toLowerCase(), label: f }));

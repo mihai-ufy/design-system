@@ -1,6 +1,6 @@
 import { it, expect } from "vitest";
 import { mount } from "./helpers";
-import { StatusDot, type StatusDotProps } from "../src/components/StatusDot";
+import { StatusDot, type StatusDotProps } from "../packages/core/src/components/StatusDot";
 
 const decorative = { "aria-hidden": "true", class: "ds-status-dot ds-status-dot--neutral" };
 

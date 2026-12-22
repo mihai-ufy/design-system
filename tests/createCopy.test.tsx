@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { createRoot, flush } from "solid-js";
-import { createCopy } from "../src/index";
+import { createCopy } from "../packages/core/src/index";
 
 afterEach(() => vi.useRealTimers());
 

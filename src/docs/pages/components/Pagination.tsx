@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Pagination } from "../../../components/Pagination";
-import { Text } from "../../../components/Text";
+import { Pagination } from "../../../../packages/core/src/components/Pagination";
+import { Text } from "../../../../packages/core/src/components/Text";
 
 const props: PropRow[] = [
   ["total", "number", "required", "Total pages. A total below 1 shows the two arrows only, both disabled. Fractions round down; a non-finite total reads as below 1."],

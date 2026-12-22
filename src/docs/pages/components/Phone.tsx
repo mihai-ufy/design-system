@@ -1,8 +1,8 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Phone } from "../../../components/Phone";
-import { Skeleton } from "../../../components/Skeleton";
-import { Text } from "../../../components/Text";
+import { Phone } from "../../../../packages/core/src/components/Phone";
+import { Skeleton } from "../../../../packages/core/src/components/Skeleton";
+import { Text } from "../../../../packages/core/src/components/Text";
 import "./Phone.css";
 
 const Row = () => (

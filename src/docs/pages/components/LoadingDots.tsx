@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { LoadingDots } from "../../../components/LoadingDots";
-import { Button } from "../../../components/Button";
+import { LoadingDots } from "../../../../packages/core/src/components/LoadingDots";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./LoadingDots.css";
 
 const props: PropRow[] = [

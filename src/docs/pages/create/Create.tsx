@@ -1,14 +1,12 @@
 import { For, Show, createSignal, onCleanup, untrack } from "solid-js";
-import {
-  Button, Card, CodeBlock, Icon, IconProvider, ICON_LIBRARIES, DEFAULT_ICON_LIBRARY, Slider, Select, Text, Toaster, Toggle, ToggleGroup,
-  type IconName, type IconSet,
-} from "../../../index";
-import { createCopy } from "../../../components/createCopy";
+import { Button, Card, CodeBlock, Slider, Select, Text, Toaster, Toggle, ToggleGroup } from "../../../../packages/core/src/index";
+import { Icon, IconProvider, ICON_LIBRARIES, DEFAULT_ICON_LIBRARY, type IconName, type IconSet } from "../../../../packages/icons/src/icons/index";;
+import { createCopy } from "../../../../packages/core/src/components/createCopy";
 import { iconLibrary, iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import {
   ACCENTS, BASES, FONTS, PRESETS, DEFAULT_THEME, applyTheme, randomTheme, loadTheme, saveTheme, themeToCss, resetTheme,
   type ThemeConfig,
-} from "../../../theme/theme";
+} from "../../../../packages/core/src/theme/theme";
 import { EXAMPLES } from "./Examples";
 import "./Create.css";
 

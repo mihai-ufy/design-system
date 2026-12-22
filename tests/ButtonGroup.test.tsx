@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { ButtonGroup, ButtonGroupSeparator } from "../src/components/ButtonGroup";
-import { Button } from "../src/components/Button";
+import { ButtonGroup, ButtonGroupSeparator } from "../packages/core/src/components/ButtonGroup";
+import { Button } from "../packages/core/src/components/Button";
 
 const el = (c: HTMLElement) => c.querySelector(".ds-btn-group")!;
 describe("ButtonGroup", () => {
@@ -76,7 +76,7 @@ describe("ButtonGroup", () => {
     expect(n).toBe(1);
   });
   it("buttons shrink below their longest word and keep only their size's control-height floor", () => {
-    useStyles("src/components/Button.css", "src/components/ButtonGroup.css");
+    useStyles("packages/core/src/components/Button.css", "packages/core/src/components/ButtonGroup.css");
     const { container } = mount(() => <ButtonGroup>
       <Button size="sm">A</Button><Button>B</Button><Button size="lg">C</Button>
     </ButtonGroup>);
@@ -96,7 +96,7 @@ describe("ButtonGroup", () => {
     expect(style(md.querySelector(".ds-btn__label")!).minWidth).toBe("0px");
   });
   it("seam merging applies only between adjacent buttons; separators keep their own size", () => {
-    useStyles("src/components/Button.css", "src/components/ButtonGroup.css");
+    useStyles("packages/core/src/components/Button.css", "packages/core/src/components/ButtonGroup.css");
     const { container } = mount(() => <ButtonGroup>
       <Button>A</Button><ButtonGroupSeparator /><Button>B</Button><Button>C</Button>
     </ButtonGroup>);

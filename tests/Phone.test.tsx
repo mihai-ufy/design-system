@@ -1,12 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Phone } from "../src/components/Phone";
+import { Phone } from "../packages/core/src/components/Phone";
 
 const root = (c: HTMLElement) => c.firstElementChild as HTMLElement;
 
 describe("Phone", () => {
   it("renders children in a scrolling screen under a decorative notch, 240px wide by default at 9:19, shrinking to fit", () => {
-    useStyles("src/components/Phone.css");
+    useStyles("packages/core/src/components/Phone.css");
     const { container } = mount(() => <Phone><span class="kid" /></Phone>);
     const r = root(container);
     expect(container.querySelector(".ds-phone__screen .kid")).not.toBeNull();

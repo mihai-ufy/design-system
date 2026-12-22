@@ -1,7 +1,7 @@
 import { createSignal, createStore } from "solid-js";
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Queue, type QueueItemData } from "../src/components/ai/Queue";
+import { Queue, type QueueItemData } from "../packages/core/src/components/ai/Queue";
 
 const items: QueueItemData[] = [
   { id: "1", title: "Write docs", description: "soon", attachments: [{ name: "a.md" }] },
@@ -28,7 +28,7 @@ describe("Queue", () => {
     expect(document.body.textContent).toContain("Queue is empty.");
   });
   it("checkbox reflects completion and toggles, and its 16px circle keeps a 24px hit area", async () => {
-    useStyles("src/components/ai/Queue.css", "src/components/Collapse.css");
+    useStyles("packages/core/src/components/ai/Queue.css", "packages/core/src/components/Collapse.css");
     const onToggle = vi.fn();
     const { container, user } = mount(() => <Queue items={items} onToggle={onToggle} />);
     // ::before grows the hit area 4px past the drawn circle, as in Radio; long words break inside the row.

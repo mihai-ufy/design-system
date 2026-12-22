@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Attachment, type AttachmentProps } from "../src/components/ai/Attachment";
+import { Attachment, type AttachmentProps } from "../packages/core/src/components/ai/Attachment";
 
 const el = (c: HTMLElement) => c.querySelector<HTMLElement>(".ds-attachment")!;
 const attrs = (e: Element) => Object.fromEntries([...e.attributes].map((a) => [a.name, a.value]));
@@ -18,7 +18,7 @@ describe("Attachment", () => {
     ["a file icon for a url without a media type", { name: "p.png", url: "/p.png" }, { role: "group", "aria-label": "p.png", "data-variant": "chip", class: "ds-attachment ds-attachment--chip" }, null, null],
     ["role and aria-label passed in", { name: "a.pdf", role: "listitem", "aria-label": "Attached: a.pdf" }, { role: "listitem", "aria-label": "Attached: a.pdf", "data-variant": "chip", class: "ds-attachment ds-attachment--chip" }, null, null],
   ])("%s", (_, props, root, src, description) => {
-    useStyles("src/components/ai/Attachment.css");
+    useStyles("packages/core/src/components/ai/Attachment.css");
     const { container } = mount(() => <Attachment {...props} />);
     const e = el(container), preview = e.querySelector(".ds-attachment__preview")!, img = preview.querySelector("img");
     // Only the root's own attributes: name, mediaType, url, description and variant don't leak.
@@ -42,7 +42,7 @@ describe("Attachment", () => {
     ["clicked, with the default label, on a chip", {}, "Remove a.pdf", "static"],
     ["from the keyboard, with removeLabel, in the corner of a card", { removeLabel: "Delete", variant: "card" }, "Delete", "absolute"],
   ] as const)("the remove button calls onRemove when %s", async (how, props, label, position) => {
-    useStyles("src/components/ai/Attachment.css");
+    useStyles("packages/core/src/components/ai/Attachment.css");
     const fn = vi.fn(), keys = vi.fn();
     const { container, user } = mount(() => <Attachment name="a.pdf" onRemove={fn} onKeyDown={keys} {...props}><span class="extra">50%</span></Attachment>);
     const b = container.querySelector("button")!;
@@ -77,7 +77,7 @@ describe("Attachment", () => {
     ["a blank removeLabel reads as the default", { name: "a.pdf", onRemove: () => {}, removeLabel: " " }, { variant: "chip", aria: "a.pdf", name: "a.pdf", desc: null, img: null, icon: true, button: "Remove a.pdf" }],
     ["a non-function onRemove draws no button", { name: "a.pdf", onRemove: "yes" }, { variant: "chip", aria: "a.pdf", name: "a.pdf", desc: null, img: null, icon: true, button: null }],
   ] as const)("%s", async (_label, props, want) => {
-    useStyles("src/components/ai/Attachment.css");
+    useStyles("packages/core/src/components/ai/Attachment.css");
     const { container } = mount(() => <Attachment {...(props as AttachmentProps)} />);
     const e = container.querySelector(".ds-attachment");
     expect(e).toEqual(want === null ? null : expect.anything());
@@ -91,7 +91,7 @@ describe("Attachment", () => {
   });
 
   it("a thumbnail that fails to load falls back to the file icon", async () => {
-    useStyles("src/components/ai/Attachment.css");
+    useStyles("packages/core/src/components/ai/Attachment.css");
     const { container, settle } = mount(() => <Attachment name="p.png" mediaType="image/png" url="/missing.png" />);
     const img = container.querySelector("img")!;
     expect(img.getAttribute("src")).toBe("/missing.png");

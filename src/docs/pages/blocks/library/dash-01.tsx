@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Badge, Card, Text } from "../../../../index";
+import { Badge, Card, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "KPI stat cards", category: "Dashboard", description: "Row of metric cards with delta badges and sparklines.", height: 320 };

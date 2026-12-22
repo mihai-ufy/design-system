@@ -1,8 +1,8 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Bubble, BubbleContent, BubbleReactions, BubbleGroup } from "../../../components/ai/Bubble";
-import { Icon } from "../../../icons";
+import { Bubble, BubbleContent, BubbleReactions, BubbleGroup } from "../../../../packages/core/src/components/ai/Bubble";
+import { Icon } from "../../../../packages/icons/src/icons";
 
 const variants = ["default", "secondary", "muted", "tinted", "outline", "ghost", "destructive"] as const;
 

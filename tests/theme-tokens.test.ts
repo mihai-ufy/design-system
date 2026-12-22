@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 // Component CSS must use semantic tokens (--ds-surface, --ds-text, ...) which flip in
 // dark mode. Palette primitives (--ds-gray-*, --ds-indigo-*, ...) do not.
 describe("component CSS uses theme-aware tokens", () => {
-  const dir = "src/components";
+  const dir = "packages/core/src/components";
   for (const f of readdirSync(dir, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".css"))) {
     it(f, () => {
       const css = readFileSync(join(dir, f), "utf8");
@@ -17,7 +17,7 @@ describe("component CSS uses theme-aware tokens", () => {
 // iOS Safari zooms the page when a focused text control's font is under 16px. On touch screens every form control's
 // font-size is floored by --ds-text-control-min, which typography.css raises to 16px under (pointer: coarse).
 describe("form controls use 16px text on touch screens", () => {
-  const read = (f: string) => readFileSync(join("src", f), "utf8");
+  const read = (f: string) => readFileSync(join("packages/core/src", f), "utf8");
   const rules = (css: string) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ selector: m[1].trim(), body: m[2] }));
 
   it("--ds-text-control-min is 16px only on coarse pointers", () => {

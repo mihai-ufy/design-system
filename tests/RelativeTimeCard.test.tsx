@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal, flush } from "solid-js";
 import { mount, settle } from "./helpers";
-import { RelativeTimeCard, formatRelative } from "../src/components/RelativeTimeCard";
+import { RelativeTimeCard, formatRelative } from "../packages/core/src/components/RelativeTimeCard";
 
 const NOW = new Date("2024-06-15T12:00:00Z");
 const ago = (s: number) => new Date(+NOW - s * 1000);

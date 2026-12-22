@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { RelativeTimeCard } from "../../../components/RelativeTimeCard";
+import { RelativeTimeCard } from "../../../../packages/core/src/components/RelativeTimeCard";
 
 const props: PropRow[] = [
   ["date", "Date | string | number", "-", "Required. The moment to show: a Date, an ISO string or a timestamp in ms. Also the <time>'s datetime, in ISO form (UTC). An unparseable date, or one that is not a Date, string or number (e.g. null), renders nothing."],

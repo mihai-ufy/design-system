@@ -1,7 +1,7 @@
 import { createSignal, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { StackTrace } from "../../../components/ai/StackTrace";
+import { StackTrace } from "../../../../packages/core/src/components/ai/StackTrace";
 import "./StackTrace.css";
 
 const TRACE = `TypeError: Cannot read properties of undefined (reading 'id')

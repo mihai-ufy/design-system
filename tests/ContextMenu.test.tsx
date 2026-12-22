@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal, flush } from "solid-js";
 import { mount, settle, painted, useStyles } from "./helpers";
-import { ContextMenu } from "../src/components/ContextMenu";
-import { DirectionProvider } from "../src/components/Direction";
+import { ContextMenu } from "../packages/core/src/components/ContextMenu";
+import { DirectionProvider } from "../packages/core/src/components/Direction";
 
 const menu = () => document.querySelector('[role="menu"]') as HTMLElement | null;
 const items = () => Array.from(document.querySelectorAll('[role="menuitem"]')) as HTMLElement[];
@@ -158,7 +158,7 @@ describe("ContextMenu", () => {
   });
 
   it("trigger and menu stay inside narrow hosts: box-sizing, viewport caps and breaking labels", async () => {
-    useStyles("src/components/Menu.css", "src/components/ContextMenu.css");
+    useStyles("packages/core/src/components/Menu.css", "packages/core/src/components/ContextMenu.css");
     const { container } = mount(() => <ContextMenu items={[{ label: "UnbreakableLabel" }]}>UnbreakableWord</ContextMenu>);
     const trigger = getComputedStyle(area(container));
     expect([trigger.boxSizing, trigger.maxWidth, trigger.minWidth, trigger.overflowWrap]).toEqual(["border-box", "100%", "0px", "anywhere"]);

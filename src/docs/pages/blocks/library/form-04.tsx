@@ -1,4 +1,5 @@
-import { Avatar, Button, Card, Field, Icon, NativeSelect, Switch, Textarea, TextField } from "../../../../index";
+import { Avatar, Button, Card, Field, NativeSelect, Switch, Textarea, TextField } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Profile edit", category: "Forms", description: "Edit avatar, display name, role, bio and visibility.", height: 700 };

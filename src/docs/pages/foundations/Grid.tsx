@@ -1,7 +1,7 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { DocTable, Example, Section } from "../../kit";
-import "../../../tokens/grid.css";
+import "../../../../packages/core/src/tokens/grid.css";
 import "./Grid.css";
 
 const tokens = [

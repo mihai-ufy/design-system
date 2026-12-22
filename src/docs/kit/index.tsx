@@ -1,8 +1,8 @@
 import { For, Show, createSignal, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Popover } from "../../components/Popover";
-import { createCopy } from "../../components/createCopy";
-import { Icon } from "../../icons";
+import { Popover } from "../../../packages/core/src/components/Popover";
+import { createCopy } from "../../../packages/core/src/components/createCopy";
+import { Icon } from "../../../packages/icons/src/icons";
 import { highlight, type Lang } from "./highlight";
 import "./kit.css";
 

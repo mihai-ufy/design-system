@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { ShowMore } from "../src/components/ShowMore";
+import { ShowMore } from "../packages/core/src/components/ShowMore";
 
 const btn = (c: HTMLElement) => c.querySelector<HTMLButtonElement>(".ds-showmore__toggle")!;
 const content = (c: HTMLElement) => c.querySelector<HTMLElement>(".ds-showmore__content")!;
@@ -87,7 +87,7 @@ describe("ShowMore", () => {
     }
     expect(mount(() => <ShowMore><span>{" "}</span></ShowMore>).container.querySelector(".ds-showmore")).not.toBeNull();
     // The toggle keeps its 24px hit strip and AA text color (computed, not just declared).
-    useStyles("src/components/ShowMore.css");
+    useStyles("packages/core/src/components/ShowMore.css");
     const style = getComputedStyle(btn(mount(() => <ShowMore>Long</ShowMore>).container));
     expect(style.minHeight).toBe("24px");
     expect(style.color).toBe("rgb(79, 70, 229)");

@@ -1,5 +1,5 @@
 import { createSignal, For } from "solid-js";
-import { Avatar, Badge, Button, Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, ItemTitle, Select, TextField } from "../../../../index";
+import { Avatar, Badge, Button, Card, Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemSeparator, ItemTitle, Select, TextField } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Team members and roles", category: "Settings", description: "Invite teammates and manage roles with Select and Avatar.", height: 640 };

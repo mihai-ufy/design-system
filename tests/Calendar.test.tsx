@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Calendar } from "../src/components/Calendar";
+import { Calendar } from "../packages/core/src/components/Calendar";
 
 const cell = (c: HTMLElement, n: number, outside = false) =>
   Array.from(c.querySelectorAll<HTMLButtonElement>("[role=gridcell]")).find((b) => b.textContent === String(n) && (b.hasAttribute("data-outside") === outside))!;
@@ -296,7 +296,7 @@ describe("Calendar", () => {
   });
 
   it("fits a narrow host: fluid 7 columns, capped root, 32px navs, shrinkable cells", () => {
-    useStyles("src/components/Calendar.css");
+    useStyles("packages/core/src/components/Calendar.css");
     const { container } = mount(() => <Calendar defaultValue={jun} locale="en-US" />);
     const root = getComputedStyle(container.querySelector(".ds-calendar")!);
     expect(root.maxWidth).toBe("100%");

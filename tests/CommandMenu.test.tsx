@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, useStyles } from "./helpers";
-import { CommandMenu } from "../src/components/CommandMenu";
+import { CommandMenu } from "../packages/core/src/components/CommandMenu";
 
 const mk = (over: Partial<Record<string, any>> = {}) => [
   { id: "new", label: "New file", group: "File", shortcut: "N", onSelect: over.n },
@@ -185,7 +185,7 @@ describe("CommandMenu", () => {
     expect(input()).toBeNull();
   });
   it("panel and items give up width first: long labels break, shortcuts and icons stay inside", async () => {
-    useStyles("src/components/Menu.css", "src/components/CommandMenu.css");
+    useStyles("packages/core/src/components/Menu.css", "packages/core/src/components/CommandMenu.css");
     const { settle } = mount(() => <CommandMenu defaultOpen hotkey={false} items={[{ id: "a", label: "averylongunbreakablelabel", shortcut: "Ctrl+Shift+P" }]} />);
     await settle();
     const panel = getComputedStyle(document.querySelector(".ds-cmd")!);

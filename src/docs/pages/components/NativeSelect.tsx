@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { NativeSelect } from "../../../components/NativeSelect";
+import { NativeSelect } from "../../../../packages/core/src/components/NativeSelect";
 
 const props: PropRow[] = [
   ["options", "(NativeSelectOption | NativeSelectGroup)[]", "-", "Options as { value, label, disabled? } or groups as { label, options, disabled? }. Entries without a usable value or a non-blank label are dropped; an empty or unusable list falls back to <option> children."],

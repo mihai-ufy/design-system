@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
-import { AspectRatio } from "../src/components/AspectRatio";
+import { AspectRatio } from "../packages/core/src/components/AspectRatio";
 
 const el = (c: HTMLElement) => c.querySelector(".ds-aspect-ratio") as HTMLElement;
 describe("AspectRatio", () => {

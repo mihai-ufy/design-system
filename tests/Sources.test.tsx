@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount } from "./helpers";
-import { Sources, SourcesTrigger, SourcesContent, Source, SourcesList } from "../src/components/ai/Sources";
+import { Sources, SourcesTrigger, SourcesContent, Source, SourcesList } from "../packages/core/src/components/ai/Sources";
 
 const trigger = (c: HTMLElement) => c.querySelector<HTMLButtonElement>(".ds-sources__trigger")!;
 // [href, text, target, rel, has the book icon] per link; null while the list is closed.

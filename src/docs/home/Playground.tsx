@@ -1,21 +1,21 @@
 import { For, Show, createSignal, onCleanup, onSettled, type Accessor } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import { Switch } from "../../components/Switch";
-import { StatusDot } from "../../components/StatusDot";
+import { Switch } from "../../../packages/core/src/components/Switch";
+import { StatusDot } from "../../../packages/core/src/components/StatusDot";
 import { href } from "../router";
-import { createCopy } from "../../components/createCopy";
-import { Icon, type IconName } from "../../icons";
-import { Message, MessageContent, MessageActions, MessageAction } from "../../components/ai/Message";
-import { MessageScroller } from "../../components/ai/MessageScroller";
-import { PromptInput, type PromptInputStatus } from "../../components/ai/PromptInput";
-import { Suggestions, Suggestion } from "../../components/ai/Suggestion";
-import { Reasoning } from "../../components/ai/Reasoning";
-import { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput, type ToolState } from "../../components/ai/Tool";
-import { Plan, type PlanStep } from "../../components/ai/Plan";
-import { Sources, SourcesTrigger, SourcesContent, Source } from "../../components/ai/Sources";
-import { InlineCitation, InlineCitationText, InlineCitationCard, type CitationSource } from "../../components/ai/InlineCitation";
-import { ModelSelector, type ModelOption } from "../../components/ai/ModelSelector";
-import { AiContext } from "../../components/ai/AiContext";
+import { createCopy } from "../../../packages/core/src/components/createCopy";
+import { Icon, type IconName } from "../../../packages/icons/src/icons";
+import { Message, MessageContent, MessageActions, MessageAction } from "../../../packages/core/src/components/ai/Message";
+import { MessageScroller } from "../../../packages/core/src/components/ai/MessageScroller";
+import { PromptInput, type PromptInputStatus } from "../../../packages/core/src/components/ai/PromptInput";
+import { Suggestions, Suggestion } from "../../../packages/core/src/components/ai/Suggestion";
+import { Reasoning } from "../../../packages/core/src/components/ai/Reasoning";
+import { Tool, ToolHeader, ToolContent, ToolInput, ToolOutput, type ToolState } from "../../../packages/core/src/components/ai/Tool";
+import { Plan, type PlanStep } from "../../../packages/core/src/components/ai/Plan";
+import { Sources, SourcesTrigger, SourcesContent, Source } from "../../../packages/core/src/components/ai/Sources";
+import { InlineCitation, InlineCitationText, InlineCitationCard, type CitationSource } from "../../../packages/core/src/components/ai/InlineCitation";
+import { ModelSelector, type ModelOption } from "../../../packages/core/src/components/ai/ModelSelector";
+import { AiContext } from "../../../packages/core/src/components/ai/AiContext";
 
 /** One scripted agent reply: what it thinks, which tool (or plan) it uses, and what it answers. */
 interface Scenario {

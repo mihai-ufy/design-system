@@ -1,18 +1,18 @@
 import { For, Show } from "solid-js";
 import { NAV } from "../nav";
 import { href } from "../router";
-import { Badge } from "../../components/Badge";
-import { Snippet } from "../../components/Snippet";
-import { Button, ButtonLink } from "../../components/Button";
-import { Switch } from "../../components/Switch";
-import { Slider } from "../../components/Slider";
-import { Avatar, AvatarGroup } from "../../components/Avatar";
-import { Progress } from "../../components/Progress";
-import { KeyboardInput } from "../../components/KeyboardInput";
-import { Terminal } from "../../components/ai/Terminal";
+import { Badge } from "../../../packages/core/src/components/Badge";
+import { Snippet } from "../../../packages/core/src/components/Snippet";
+import { Button, ButtonLink } from "../../../packages/core/src/components/Button";
+import { Switch } from "../../../packages/core/src/components/Switch";
+import { Slider } from "../../../packages/core/src/components/Slider";
+import { Avatar, AvatarGroup } from "../../../packages/core/src/components/Avatar";
+import { Progress } from "../../../packages/core/src/components/Progress";
+import { KeyboardInput } from "../../../packages/core/src/components/KeyboardInput";
+import { Terminal } from "../../../packages/core/src/components/ai/Terminal";
 import { Playground } from "./Playground";
 import { Gallery } from "./Gallery";
-import { Icon } from "../../icons";
+import { Icon } from "../../../packages/icons/src/icons";
 import "./Home.css";
 
 const section = (id: string) => NAV.find((s) => s.id === id)!;

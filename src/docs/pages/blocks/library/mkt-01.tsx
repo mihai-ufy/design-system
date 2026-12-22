@@ -1,4 +1,5 @@
-import { Badge, Button, Icon, Text } from "../../../../index";
+import { Badge, Button, Text } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Hero with CTAs", category: "Marketing", description: "Centered hero with announcement badge, headline and two calls to action.", height: 520 };

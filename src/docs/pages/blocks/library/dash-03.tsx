@@ -1,4 +1,4 @@
-import { Badge, Card, Chart, Progress, Text } from "../../../../index";
+import { Badge, Card, Chart, Progress, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Analytics overview", category: "Dashboard", description: "Traffic line chart, signups bar chart and channel breakdown.", height: 640 };

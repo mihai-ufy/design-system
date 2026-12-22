@@ -1,5 +1,6 @@
 import { createSignal, For } from "solid-js";
-import { Badge, Button, Card, Icon, Switch, Text } from "../../../../index";
+import { Badge, Button, Card, Switch, Text } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Pricing tiers with billing toggle", category: "Marketing", description: "Three plan cards with a monthly/yearly Switch that updates prices.", height: 640 };

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { NativeSelect } from "../src/components/NativeSelect";
+import { NativeSelect } from "../packages/core/src/components/NativeSelect";
 
 const sel = (c: HTMLElement) => c.querySelector("select")!;
 const wrapper = (c: HTMLElement) => c.querySelector(".ds-native-select")!;
@@ -99,13 +99,13 @@ type AttrCheck = { disabled?: boolean; required?: boolean; ariaLabel?: string | 
   });
   it("fills its container by default, like the other form fields; fullWidth={false} sizes it to its content", () => {
     const width = (ui: () => any) => {
-      useStyles("src/components/NativeSelect.css");
+      useStyles("packages/core/src/components/NativeSelect.css");
       return getComputedStyle(wrapper(mount(ui).container)).width;
     };
     expect(width(() => <NativeSelect aria-label="x" options={opts} />)).toBe("100%");
     expect(width(() => <NativeSelect aria-label="x" options={opts} fullWidth />)).toBe("100%");
     expect(width(() => <NativeSelect aria-label="x" options={opts} fullWidth={false} />)).not.toBe("100%");
-    useStyles("src/components/NativeSelect.css");
+    useStyles("packages/core/src/components/NativeSelect.css");
     const style = getComputedStyle(wrapper(mount(() => <NativeSelect aria-label="x" options={opts} />).container));
     expect(style.minWidth).toBe("0px");
     expect(style.maxWidth).toBe("100%");

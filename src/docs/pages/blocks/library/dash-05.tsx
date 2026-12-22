@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Badge, Capacity, Card, Gauge, Progress, Text } from "../../../../index";
+import { Badge, Capacity, Card, Gauge, Progress, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Project status overview", category: "Dashboard", description: "Project progress bars, health gauges and capacity meters.", height: 520 };

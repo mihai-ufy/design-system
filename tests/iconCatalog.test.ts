@@ -4,8 +4,8 @@ import {
   VARIANT_FILTERS, applyTransform, buildCatalog, componentName, normalizeBody, resolveAlias, searchIcons, semanticIndex,
   toSolidComponent, toSvg, withSemantic, type CatalogIcon, type IconifyJSON,
 } from "../src/docs/pages/icons/catalog";
-import { ICON_LIBRARIES } from "../src/icons/libraries";
-import { ICON_NAMES } from "../src/icons/names";
+import { ICON_LIBRARIES } from "../packages/icons/src/icons/libraries";
+import { ICON_NAMES } from "../packages/icons/src/icons/names";
 
 const json: IconifyJSON = {
   prefix: "t",

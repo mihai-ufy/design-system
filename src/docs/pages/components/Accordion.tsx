@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../../../components/Accordion";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../../../../packages/core/src/components/Accordion";
 import "./Accordion.css";
 
 const accordionProps: PropRow[] = [

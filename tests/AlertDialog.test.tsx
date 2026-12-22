@@ -1,13 +1,13 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, settle, useStyles } from "./helpers";
-import { AlertDialog } from "../src/components/AlertDialog";
+import { AlertDialog } from "../packages/core/src/components/AlertDialog";
 
 const dlg = () => document.querySelector('[role="alertdialog"]') as HTMLElement | null;
 const btn = (cls: string) => document.querySelector(cls) as HTMLElement;
 
 describe("AlertDialog", () => {
   it("is closed by default; the trigger opens it and focuses Cancel (the safe choice)", async () => {
-    useStyles("src/components/Modal.css");
+    useStyles("packages/core/src/components/Modal.css");
     const { container, user } = mount(() => <AlertDialog trigger="Delete" title="Sure?" />);
     // Plain text is wrapped in the same bare button Modal uses, not a native-looking one.
     const t = container.querySelector(".ds-modal__trigger")!;
@@ -21,7 +21,7 @@ describe("AlertDialog", () => {
     await vi.waitFor(() => expect(document.activeElement).toBe(btn(".ds-alert-dialog__cancel")));
   });
   it("labels the dialog by title and description", async () => {
-    useStyles("src/components/Modal.css", "src/components/AlertDialog.css");
+    useStyles("packages/core/src/components/Modal.css", "packages/core/src/components/AlertDialog.css");
     mount(() => <AlertDialog defaultOpen title="Sure?" description="Cannot undo"><p>Body</p></AlertDialog>);
     await settle();
     const t = btn(".ds-alert-dialog__title"), d = btn(".ds-alert-dialog__description");

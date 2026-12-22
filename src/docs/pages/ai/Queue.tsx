@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Queue, type QueueItemData } from "../../../components/ai/Queue";
+import { Queue, type QueueItemData } from "../../../../packages/core/src/components/ai/Queue";
 
 const props: PropRow[] = [
   ["items", "QueueItemData[]", "-", "Items with id, title, description?, completed?, attachments?. Split by completed."],

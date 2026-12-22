@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { StackTrace, parseStackTrace } from "../src/components/ai/StackTrace";
+import { StackTrace, parseStackTrace } from "../packages/core/src/components/ai/StackTrace";
 
 const trace = `TypeError: x is not a function
     at run (/app/src/a.ts:10:5)
@@ -33,7 +33,7 @@ describe("parseStackTrace", () => {
 
 describe("StackTrace", () => {
   it("defaults: a group named Stack trace, open, internal frames hidden until the checkbox, frames disabled, copy, collapse", async () => {
-    useStyles("src/components/ai/StackTrace.css");
+    useStyles("packages/core/src/components/ai/StackTrace.css");
     const { container, user, settle } = mount(() => <StackTrace trace={trace} />);
     // Narrow-host fit: border-box root, header wraps, badge yields to the message, frame names break instead of overflowing.
     expect([getComputedStyle(container.firstElementChild!).boxSizing, getComputedStyle(container.querySelector(".ds-stacktrace__header")!).flexWrap,

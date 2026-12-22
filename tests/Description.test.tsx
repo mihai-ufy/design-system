@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { getByRole } from "@testing-library/dom";
 import { mount, settle, tap, useStyles } from "./helpers";
-import { Description } from "../src/components/Description";
+import { Description } from "../packages/core/src/components/Description";
 import type { JSX } from "@solidjs/web";
 
 const tip = () => document.querySelector('[role="tooltip"]') as HTMLElement | null;
@@ -21,7 +21,7 @@ describe("Description", () => {
     expect(r2.getAttribute("data-x")).toBe("1");
   });
   it("the hint is a 24px button named after its title, drawn with the circle-help icon; each Description has its own ids", () => {
-    useStyles("src/components/Description.css");
+    useStyles("packages/core/src/components/Description.css");
     const { container } = mount(() => <><Description title="Build time" hint="Help text">x</Description><Description title="B" hint="b" /></>);
     const [h, b] = container.querySelectorAll(".ds-description__hint");
     expect(getByRole(container, "button", { name: "More information Build time" })).toBe(h);
@@ -89,7 +89,7 @@ describe("Description degenerate props", () => {
   });
 
   it("title and content break long words inside a narrow host; the hint keeps its target inside it", () => {
-    useStyles("src/components/Description.css");
+    useStyles("packages/core/src/components/Description.css");
     const { container } = mount(() => <Description title="LongTitle" hint="Help">LongContent</Description>);
     const root = container.querySelector(".ds-description")!;
     const row = container.querySelector(".ds-description__title")!;

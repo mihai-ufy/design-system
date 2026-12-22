@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount } from "./helpers";
-import { Message, MessageContent, MessageActions, MessageAction, MessageBranch } from "../src/components/ai/Message";
+import { Message, MessageContent, MessageActions, MessageAction, MessageBranch } from "../packages/core/src/components/ai/Message";
 
 const prev = (c: HTMLElement) => c.querySelector<HTMLButtonElement>("[aria-label='Previous version']")!;
 const next = (c: HTMLElement) => c.querySelector<HTMLButtonElement>("[aria-label='Next version']")!;

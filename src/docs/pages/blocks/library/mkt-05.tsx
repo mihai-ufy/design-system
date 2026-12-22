@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Text } from "../../../../index";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "FAQ accordion", category: "Marketing", description: "Frequently asked questions in a single-open accordion.", height: 520 };

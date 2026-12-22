@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Switch, type SwitchProps } from "../src/components/Switch";
+import { Switch, type SwitchProps } from "../packages/core/src/components/Switch";
 
 const input = (c: HTMLElement) => c.querySelector("input")!;
 const inputs = (c: HTMLElement) => Array.from(c.querySelectorAll("input"));
@@ -109,7 +109,7 @@ describe("Switch", () => {
   });
 
   it("a long label breaks inside a narrow container, and the track's hit area reaches 24px at sm", () => {
-    useStyles("src/components/Switch.css");
+    useStyles("packages/core/src/components/Switch.css");
     const { container } = mount(() => <Switch size="sm" label="x" />);
     // The label gives up width first, and breaks a long word instead of pushing the track out.
     expect(getComputedStyle(container.querySelector(".ds-switch")!).minWidth).toBe("0px");

@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Card, InputOtp, Text } from "../../../../index";
+import { Button, Card, InputOtp, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "OTP verification", category: "Authentication", description: "Six-digit code entry with resend action.", height: 440 };

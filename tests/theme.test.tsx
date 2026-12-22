@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { themeToCss, applyTheme, resetTheme, onColor, randomTheme, BASES, FONTS, DEFAULT_THEME } from "../src/theme/theme";
+import { themeToCss, applyTheme, resetTheme, onColor, randomTheme, BASES, FONTS, DEFAULT_THEME } from "../packages/core/src/theme/theme";
 
 afterEach(() => resetTheme());
 

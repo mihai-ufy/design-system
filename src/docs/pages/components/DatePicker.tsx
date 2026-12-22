@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { DatePicker } from "../../../components/DatePicker";
+import { DatePicker } from "../../../../packages/core/src/components/DatePicker";
 
 const props: PropRow[] = [
   ["value", "Date | null", "-", "Selected date (controlled). null means no date. Picking or clearing only calls onChange; the field keeps this value until you update it."],

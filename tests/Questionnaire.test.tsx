@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, useStyles } from "./helpers";
-import { Questionnaire, type QuestionnaireItem } from "../src/components/ai/Questionnaire";
+import { Questionnaire, type QuestionnaireItem } from "../packages/core/src/components/ai/Questionnaire";
 
 const items: QuestionnaireItem[] = [
   { name: "dir", prompt: "Direction?", required: true, choices: [{ value: "a", label: "Alpha" }, { value: "b", label: "Beta" }], input: { label: "Other", placeholder: "Type" } },
@@ -291,7 +291,7 @@ describe("Questionnaire degenerate props", () => {
   });
 
   it("narrow-host CSS: border-box cap, labels break, the action row wraps", () => {
-    useStyles("src/components/ai/Questionnaire.css");
+    useStyles("packages/core/src/components/ai/Questionnaire.css");
     const { container } = mount(() => (
       <Questionnaire items={[{ name: "a", prompt: "Q?", choices: [{ value: "a", label: "A longword" }], input: { label: "Other" } }]} />
     ));

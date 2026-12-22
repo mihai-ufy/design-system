@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { TestResults, type TestSuite } from "../../../components/ai/TestResults";
+import { TestResults, type TestSuite } from "../../../../packages/core/src/components/ai/TestResults";
 
 const suites: TestSuite[] = [
   { name: "auth/session.test.ts", tests: [

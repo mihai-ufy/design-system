@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, settle, useStyles } from "./helpers";
-import { CodeBlock } from "../src/components/CodeBlock";
+import { CodeBlock } from "../packages/core/src/components/CodeBlock";
 
 const lines = (c: HTMLElement) => [...c.querySelectorAll(".ds-codeblock__line")] as HTMLElement[];
 
@@ -27,7 +27,7 @@ describe("CodeBlock", () => {
     expect(lines(numbered).map((l) => l.getAttribute("data-line"))).toEqual(expected.map((_, i) => String(i + 1)));
   });
   it("header label, an ltr focusable code area capped by maxHeight, class and attributes: with every prop, language only, and none", () => {
-    useStyles("src/components/CodeBlock.css", "src/components/Snippet.css");
+    useStyles("packages/core/src/components/CodeBlock.css", "packages/core/src/components/Snippet.css");
     const pre = (c: HTMLElement) => c.querySelector(".ds-codeblock__pre") as HTMLElement;
     const title = (c: HTMLElement) => c.querySelector(".ds-codeblock__title")!.textContent;
     const full = mount(() => <CodeBlock code="x" filename="a.ts" language="ts" lineNumbers maxHeight={240} class="k" id="z" />).container;

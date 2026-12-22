@@ -22,25 +22,35 @@ import solid from "vite-plugin-solid";
 import { JSDOM } from "jsdom";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+const corePkg = JSON.parse(readFileSync(join(root, "packages/core/package.json"), "utf8"));
+const iconsPkg = JSON.parse(readFileSync(join(root, "packages/icons/package.json"), "utf8"));
+const cliPkg = JSON.parse(readFileSync(join(root, "packages/cli/package.json"), "utf8"));
+const pkg = corePkg; // the smoke app's imports and `dependencies` key on the core package
 const app = join(root, ".smoke");
 const installed = join(app, "node_modules", ...pkg.name.split("/"));
+const installedIcons = join(app, "node_modules", ...iconsPkg.name.split("/"));
+const installedCli = join(app, "node_modules", ...cliPkg.name.split("/"));
 const write = (file, text, base = app) => { const to = join(base, file); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, text); };
 const step = (name) => console.log(`\n> ${name}`);
 
 rmSync(app, { recursive: true, force: true });
 mkdirSync(installed, { recursive: true });
+mkdirSync(installedIcons, { recursive: true });
+mkdirSync(installedCli, { recursive: true });
 
-step("build + npm pack");
+step("build + npm pack (core, icons, CLI)");
 execFileSync("npm", ["run", "build:lib"], { cwd: root, stdio: "inherit" });
-const packed = JSON.parse(execFileSync("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", app], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }));
-// npm 10 prints an array of packed packages; npm 12 (used by the release workflow) an object keyed by package name.
-const [{ filename }] = Array.isArray(packed) ? packed : Object.values(packed);
-execFileSync("tar", ["-xzf", join(app, filename), "-C", installed, "--strip-components=1"]);
+for (const [dir, dest] of [["packages/core", installed], ["packages/icons", installedIcons], ["packages/cli", installedCli]]) {
+  const packed = JSON.parse(execFileSync("npm", ["pack", "--ignore-scripts", "--json", "--pack-destination", app], { cwd: join(root, dir), encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }));
+  // npm 10 prints an array of packed packages; npm 12 (used by the release workflow) an object keyed by package name.
+  const [{ filename }] = Array.isArray(packed) ? packed : Object.values(packed);
+  execFileSync("tar", ["-xzf", join(app, filename), "-C", dest, "--strip-components=1"]);
+}
 
 // Consumer code: JSX (for the solid-plugin builds and tsc) and plain JS (for the compiled build).
-const imports = `import { Button, Card, Badge, Icon, IconProvider, ICON_NAMES, type ButtonProps } from "${pkg.name}";
-import { tabler } from "${pkg.name}/icons/tabler";`;
+const imports = `import { Button, Card, Badge, type ButtonProps } from "${pkg.name}";
+import { Icon, IconProvider, ICON_NAMES } from "${iconsPkg.name}";
+import { tabler } from "${iconsPkg.name}/sets/tabler";`;
 const appSource = `${imports}
 const props: ButtonProps = { variant: "primary" };
 export const App = () => (
@@ -54,8 +64,9 @@ write("src/App.tsx", appSource);
 write("src/main.tsx", mainSource);
 write("src/server.tsx", `import { renderToString } from "@solidjs/web";\nimport { App } from "./App.tsx";\nexport const html = () => renderToString(() => <App />);\n`);
 write("src/plain.js", `import { render, createComponent } from "@solidjs/web";
-import { Button, Icon, IconProvider } from "${pkg.name}";
-import { tabler } from "${pkg.name}/icons/tabler";
+import { Button } from "${pkg.name}";
+import { Icon, IconProvider } from "${iconsPkg.name}";
+import { tabler } from "${iconsPkg.name}/sets/tabler";
 render(() => createComponent(IconProvider, { set: tabler, get children() {
   return createComponent(Button, { variant: "primary", get children() { return [createComponent(Icon, { name: "search" }), "Smoke"]; } });
 } }), document.getElementById("root"));
@@ -65,8 +76,8 @@ render(() => createComponent(IconProvider, { set: tabler, get children() {
 write("src/subpath.tsx", `import { Button, type ButtonProps } from "${pkg.name}/button";
 import { Card } from "${pkg.name}/card";
 import { Tooltip } from "${pkg.name}/tooltip";
-import { Icon, IconProvider } from "${pkg.name}/icons";
-import { tabler } from "${pkg.name}/icons/tabler";
+import { Icon, IconProvider } from "${iconsPkg.name}";
+import { tabler } from "${iconsPkg.name}/sets/tabler";
 import { render } from "@solidjs/web";
 const props: ButtonProps = { variant: "primary" };
 render(() => (
@@ -76,7 +87,7 @@ render(() => (
 write("src/subpath.js", `import { render, createComponent } from "@solidjs/web";
 import { Button } from "${pkg.name}/button";
 import { Tooltip } from "${pkg.name}/tooltip";
-import { Icon } from "${pkg.name}/icons";
+import { Icon } from "${iconsPkg.name}";
 render(() => createComponent(Tooltip, { content: "Tip", get children() {
   return createComponent(Button, { variant: "primary", get children() { return [createComponent(Icon, { name: "search" }), "Smoke"]; } });
 } }), document.getElementById("root"));
@@ -94,7 +105,7 @@ write("tsconfig.json", JSON.stringify({
   include: ["src/App.tsx", "src/main.tsx", "src/server.tsx", "src/subpath.tsx"],
 }));
 // Listing the dependency matters: vite-plugin-solid reads it to bundle Solid libraries for SSR.
-write("package.json", JSON.stringify({ name: "smoke", private: true, type: "module", dependencies: { [pkg.name]: pkg.version } }));
+write("package.json", JSON.stringify({ name: "smoke", private: true, type: "module", dependencies: { [pkg.name]: pkg.version, [iconsPkg.name]: iconsPkg.version, [cliPkg.name]: cliPkg.version } }));
 
 step("tsc (nodenext) against the shipped types");
 execFileSync(join(root, "node_modules/.bin/tsc"), ["-p", join(app, "tsconfig.json")], { stdio: "inherit" });
@@ -157,7 +168,7 @@ step("ds CLI from the package");
 // executable bit of the bin is what the shell checks, and npm only chmods the bin of a package it installs.
 const packedBin = join(app, "node_modules", ".bin", "ds");
 mkdirSync(dirname(packedBin), { recursive: true });
-symlinkSync(join(installed, pkg.bin.ds), packedBin);
+symlinkSync(join(installedCli, cliPkg.bin.ds), packedBin);
 const ds = (...args) => JSON.parse(execFileSync(packedBin, [...args, "--json"], { encoding: "utf8" }));
 assert.equal(ds("docs", "lookup", "Button").name, "Button", "ds docs lookup Button");
 assert.ok(ds("tokens", "primary").length > 0, "ds tokens primary");
@@ -171,9 +182,12 @@ step("linked checkout (npm link): build and the ds CLI");
 const linked = join(app, "linked");
 const linkedNodeModules = join(linked, "node_modules", ...pkg.name.split("/"));
 mkdirSync(dirname(linkedNodeModules), { recursive: true });
-symlinkSync(root, linkedNodeModules, "dir");
+symlinkSync(join(root, "packages/core"), linkedNodeModules, "dir");
+const linkedIcons = join(linked, "node_modules", ...iconsPkg.name.split("/"));
+mkdirSync(dirname(linkedIcons), { recursive: true });
+symlinkSync(join(root, "packages/icons"), linkedIcons, "dir");
 // vite-plugin-solid reads the app's dependencies, so the linked app declares the package like any consumer.
-write("package.json", JSON.stringify({ name: "smoke-linked", private: true, type: "module", dependencies: { [pkg.name]: pkg.version } }), linked);
+write("package.json", JSON.stringify({ name: "smoke-linked", private: true, type: "module", dependencies: { [pkg.name]: pkg.version, [iconsPkg.name]: iconsPkg.version, [cliPkg.name]: cliPkg.version } }), linked);
 write("src/App.tsx", appSource, linked);
 write("src/main.tsx", mainSource, linked);
 write("index.html", page("main.tsx"), linked);
@@ -181,19 +195,20 @@ assertRendered(await client("linked", "index.html", [solid()], linked), "linked 
 // npm's own layout: node_modules/.bin/ds points at the bin inside the linked package.
 const linkedBin = join(linked, "node_modules", ".bin", "ds");
 mkdirSync(dirname(linkedBin), { recursive: true });
-symlinkSync(join(linkedNodeModules, pkg.bin.ds), linkedBin);
-assert.equal(execFileSync(linkedBin, ["-V"], { encoding: "utf8" }).trim(), pkg.version, "ds from a linked checkout");
+symlinkSync(join(root, "packages/cli", cliPkg.bin.ds), linkedBin);
+assert.equal(execFileSync(linkedBin, ["-V"], { encoding: "utf8" }).trim(), cliPkg.version, "ds from a linked checkout");
 console.log("  ok: a symlinked checkout builds, and ds runs from node_modules/.bin");
 
 step("only peer dependencies");
 // The package has no dependencies of its own: shipped modules import only solid-js and @solidjs/web.
-const peers = Object.keys(pkg.peerDependencies);
-assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [], "package.json lists dependencies");
-const foreign = globSync("lib/**/*.{js,jsx}", { cwd: installed }).flatMap((f) =>
-  [...readFileSync(join(installed, f), "utf8").matchAll(/^\s*(?:import|export)\s[^"';]*?\bfrom\s*["']([^"']+)["']|^\s*import\s*["']([^"']+)["']|\bimport\s*\(\s*["']([^"']+)["']/gm)]
-    .map((m) => m[1] ?? m[2] ?? m[3]).filter((spec) => !spec.startsWith(".") && !peers.some((p) => spec === p || spec.startsWith(`${p}/`)))
-    .map((spec) => `${f}: ${spec}`));
-assert.deepEqual(foreign, [], "shipped modules import packages other than the peer dependencies");
+const peers = [...Object.keys(pkg.peerDependencies), ...Object.keys(pkg.dependencies ?? {})];
+assert.deepEqual(Object.keys(pkg.dependencies ?? {}), [iconsPkg.name], "core depends only on the icons package");
+const foreign = [installed, installedIcons].flatMap((dir) =>
+  globSync("lib/**/*.{js,jsx}", { cwd: dir }).flatMap((f) =>
+    [...readFileSync(join(dir, f), "utf8").matchAll(/^\s*(?:import|export)\s[^"';]*?\bfrom\s*["']([^"']+)["']|^\s*import\s*["']([^"']+)["']|\bimport\s*\(\s*["']([^"']+)["']/gm)]
+      .map((m) => m[1] ?? m[2] ?? m[3]).filter((spec) => !spec.startsWith(".") && !peers.some((p) => spec === p || spec.startsWith(`${p}/`)))
+      .map((spec) => `${dir}/${f}: ${spec}`)));
+assert.deepEqual(foreign, [], "shipped modules import packages other than the peer/declared dependencies");
 console.log(`  ok: shipped modules import only ${peers.join(" and ")}`);
 
 rmSync(app, { recursive: true, force: true });

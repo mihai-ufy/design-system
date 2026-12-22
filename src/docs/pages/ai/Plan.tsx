@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Button } from "../../../components/Button";
-import { Plan, type PlanStep } from "../../../components/ai/Plan";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Plan, type PlanStep } from "../../../../packages/core/src/components/ai/Plan";
 import "./Plan.css";
 
 const props: PropRow[] = [

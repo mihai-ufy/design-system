@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Entity } from "../src/components/Entity";
+import { Entity } from "../packages/core/src/components/Entity";
 
 describe("Entity", () => {
   it("renders title and avatar with initials; omits subtitle and action when absent", () => {
@@ -25,7 +25,7 @@ describe("Entity", () => {
     expect(mount(() => <Entity title="x" />).container.querySelector(".ds-entity__media")).toBeNull();
   });
   it("a long action or custom media gives up width first, the text keeps a 64px floor, and an action button wraps", () => {
-    useStyles("src/components/Entity.css");
+    useStyles("packages/core/src/components/Entity.css");
     const { container } = mount(() => <Entity title="T" media={<i />} action={<button class="ds-btn ds-btn--sm">Go</button>} />);
     const cs = (s: string) => getComputedStyle(container.querySelector(s)!);
     expect([cs(".ds-entity__media").flexShrink, cs(".ds-entity__media").minWidth]).toEqual(["1", "0px"]);

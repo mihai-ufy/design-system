@@ -1,8 +1,36 @@
 {
   "compilerOptions": {
-    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler",
-    "jsx": "preserve", "jsxImportSource": "@solidjs/web",
-    "strict": true, "noUnusedLocals": true, "noUnusedParameters": true, "skipLibCheck": true, "noEmit": true, "types": ["vite/client"]
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": [
+      "vite/client"
+    ],
+    "paths": {
+      "@neaguio/design-system-icons": [
+        "./packages/icons/src/index.ts"
+      ],
+      "@neaguio/design-system-icons/glyphs": [
+        "./packages/icons/src/icons/glyphs.ts"
+      ],
+      "@neaguio/design-system-icons/types": [
+        "./packages/icons/src/icons/types.ts"
+      ],
+      "@neaguio/design-system-icons/Icon": [
+        "./packages/icons/src/icons/Icon.tsx"
+      ]
+    }
   },
-  "include": ["src"]
+  "include": [
+    "src",
+    "packages/core/src",
+    "packages/icons/src"
+  ]
 }

@@ -1,4 +1,4 @@
-import { Button, Card, Checkbox, Separator, Text, TextField } from "../../../../index";
+import { Button, Card, Checkbox, Separator, Text, TextField } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Login with social providers", category: "Authentication", description: "Centered card with email and password plus social sign-in.", height: 560 };

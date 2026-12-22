@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Card, Chart, Tabs, Text } from "../../../../index";
+import { Card, Chart, Tabs, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Revenue chart with range tabs", category: "Dashboard", description: "Area chart card with 7d / 30d / 12m range switcher.", height: 540 };

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, useStyles } from "./helpers";
-import { MultiSelect } from "../src/components/MultiSelect";
+import { MultiSelect } from "../packages/core/src/components/MultiSelect";
 
 const opts = [
   { value: "a", label: "Alpha" },
@@ -15,7 +15,7 @@ const chips = (c: HTMLElement) => Array.from(c.querySelectorAll(".ds-combobox__c
 
 describe("MultiSelect", () => {
   it("renders chips for default values and multiselectable listbox", async () => {
-    useStyles("src/components/Combobox.css"); // the input's 64px floor, so a 100px host keeps its padding on both sides
+    useStyles("packages/core/src/components/Combobox.css"); // the input's 64px floor, so a 100px host keeps its padding on both sides
     const { container, user, settle } = mount(() => <MultiSelect label="L" options={opts} defaultValue={["a", "d"]} placeholder="Pick" />);
     expect(getComputedStyle(input(container)).minWidth).toBe("64px");
     // Only non-blank string class entries count: a number, an object key or a non-string array entry draws nothing.

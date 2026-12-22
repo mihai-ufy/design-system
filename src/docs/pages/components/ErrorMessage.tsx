@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { ErrorMessage } from "../../../components/ErrorMessage";
+import { ErrorMessage } from "../../../../packages/core/src/components/ErrorMessage";
 
 const props: PropRow[] = [["size", '"sm" | "md"', '"sm"', "Text size."]];
 

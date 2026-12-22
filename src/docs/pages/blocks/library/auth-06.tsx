@@ -1,5 +1,6 @@
 import { createSignal } from "solid-js";
-import { Button, Card, Icon, Separator, Tabs, Text, TextField } from "../../../../index";
+import { Button, Card, Separator, Tabs, Text, TextField } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Magic link or passkey", category: "Authentication", description: "Passwordless sign-in with email link or device passkey.", height: 460 };

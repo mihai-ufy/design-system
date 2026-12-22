@@ -1,7 +1,7 @@
-import { Message, MessageContent } from "../../../../components/ai/Message";
-import { ChainOfThought, ChainOfThoughtStep } from "../../../../components/ai/ChainOfThought";
-import { Reasoning } from "../../../../components/ai/Reasoning";
-import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "../../../../components/ai/Tool";
+import { Message, MessageContent } from "../../../../../packages/core/src/components/ai/Message";
+import { ChainOfThought, ChainOfThoughtStep } from "../../../../../packages/core/src/components/ai/ChainOfThought";
+import { Reasoning } from "../../../../../packages/core/src/components/ai/Reasoning";
+import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "../../../../../packages/core/src/components/ai/Tool";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Tool calls and reasoning transcript", category: "AI", description: "Assistant turn showing reasoning, step trace and tool call states.", height: 720 };

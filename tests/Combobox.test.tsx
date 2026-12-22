@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, useStyles } from "./helpers";
-import { Combobox } from "../src/components/Combobox";
-import { MultiSelect } from "../src/components/MultiSelect";
+import { Combobox } from "../packages/core/src/components/Combobox";
+import { MultiSelect } from "../packages/core/src/components/MultiSelect";
 
 const opts = [
   { value: "apple", label: "Apple" },
@@ -227,7 +227,7 @@ describe("Combobox long labels", () => {
   it("options and chips break an unbreakable word instead of overflowing", async () => {
     const long = [{ value: "long", label: "Supercalifragilisticexpialidociouspneumonoultramicroscopicsilicavolcanoconiosis" }];
     const { container, user, settle } = mount(() => <MultiSelect label="F" options={long} defaultValue={["long"]} />);
-    useStyles("src/components/Combobox.css");
+    useStyles("packages/core/src/components/Combobox.css");
     const chip = container.querySelector(".ds-combobox__chip")!;
     expect([getComputedStyle(chip).overflowWrap, getComputedStyle(chip).maxWidth, getComputedStyle(chip.querySelector(".ds-combobox__chip-remove")!).flexShrink]).toEqual(["anywhere", "100%", "0"]);
     await user.click(input(container)); await settle();

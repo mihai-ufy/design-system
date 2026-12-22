@@ -1,7 +1,7 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Stack } from "../../../components/Stack";
+import { Stack } from "../../../../packages/core/src/components/Stack";
 import "./Stack.css";
 
 const props: PropRow[] = [

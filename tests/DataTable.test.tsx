@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { DataTable } from "../src/components/DataTable";
+import { DataTable } from "../packages/core/src/components/DataTable";
 
 const data = [
   { name: "Carol", age: 41 }, { name: "alice", age: 30 }, { name: "Bob", age: 25 },
@@ -216,7 +216,7 @@ describe("DataTable", () => {
     expect([...numeric.container.querySelectorAll("tbody input")].map((b: any) => b.checked)).toEqual([true, false, false, false, false]);
   });
   it("checkboxes keep a 24px hit area on a 16px box, and the filter caps at its host", () => {
-    useStyles("src/components/DataTable.css");
+    useStyles("packages/core/src/components/DataTable.css");
     const { container } = mount(() => <DataTable columns={columns} data={data} selectable filterable />);
     const check = container.querySelector(".ds-datatable__check")!;
     expect([getComputedStyle(check).width, getComputedStyle(check).height]).toEqual(["16px", "16px"]);

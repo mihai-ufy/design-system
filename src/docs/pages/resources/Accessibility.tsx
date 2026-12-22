@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
-import { Button } from "../../../components/Button";
-import { Note } from "../../../components/Note";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Note } from "../../../../packages/core/src/components/Note";
 import { DocTable, Example, Section } from "../../kit";
 
 const checklist = [

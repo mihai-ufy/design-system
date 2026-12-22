@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
-import { KeyboardInput } from "../src/components/KeyboardInput";
+import { KeyboardInput } from "../packages/core/src/components/KeyboardInput";
 
 describe("KeyboardInput", () => {
   it("renders children in a single kbd, md by default, passes attributes through and renders nothing when blank", () => {

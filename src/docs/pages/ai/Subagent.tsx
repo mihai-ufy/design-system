@@ -1,8 +1,8 @@
 import { createSignal, onCleanup } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Subagent, type SubagentToolCall } from "../../../components/ai/Subagent";
-import { Button } from "../../../components/Button";
+import { Subagent, type SubagentToolCall } from "../../../../packages/core/src/components/ai/Subagent";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./Subagent.css";
 
 const props: PropRow[] = [

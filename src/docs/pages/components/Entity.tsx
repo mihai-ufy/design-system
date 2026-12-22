@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Entity } from "../../../components/Entity";
-import { Button } from "../../../components/Button";
+import { Entity } from "../../../../packages/core/src/components/Entity";
+import { Button } from "../../../../packages/core/src/components/Button";
 
 const props: PropRow[] = [
   ["title", "string", "required", "Primary text; also the avatar name."],

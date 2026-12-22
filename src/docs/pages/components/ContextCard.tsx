@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { ContextCard } from "../../../components/ContextCard";
+import { ContextCard } from "../../../../packages/core/src/components/ContextCard";
 
 const props: PropRow[] = [
   ["children", "JSX.Element", "required", "Trigger content."],

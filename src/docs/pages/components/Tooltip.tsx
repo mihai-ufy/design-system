@@ -1,9 +1,9 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Tooltip } from "../../../components/Tooltip";
-import { Button } from "../../../components/Button";
-import { Icon } from "../../../icons";
+import { Tooltip } from "../../../../packages/core/src/components/Tooltip";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Icon } from "../../../../packages/icons/src/icons";
 
 const props: PropRow[] = [
   ["content", "JSX.Element", "required", "Content shown in the tooltip. A blank one draws nothing."],

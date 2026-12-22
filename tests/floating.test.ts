@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { float, type FloatOptions } from "../src/components/floating";
+import { float, type FloatOptions } from "../packages/core/src/components/floating";
 
 // jsdom has no layout: boxes are stubbed. Expected values follow Floating UI's offset, flip, shift, size and arrow
 // middleware (which ./floating replaced), in a 400 × 300 viewport that keeps 8px of padding.

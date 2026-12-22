@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Pagination } from "../src/components/Pagination";
+import { Pagination } from "../packages/core/src/components/Pagination";
 
 const labels = (c: HTMLElement) => Array.from(c.querySelectorAll("button")).map((b) => b.getAttribute("aria-label"));
 const cur = (c: HTMLElement) => c.querySelector("[aria-current='page']")?.textContent;
@@ -20,7 +20,7 @@ describe("Pagination", () => {
     expect(container.querySelector("[aria-label='Previous page']")!.textContent).toBe("");
     // Pixel geometry: every item is the control-height square, border inside the box, so a two-digit page
     // does not bulge past a one-digit one (the 8px padding made "20" 34px against "1"'s 32px).
-    useStyles("src/components/Pagination.css");
+    useStyles("packages/core/src/components/Pagination.css");
     const item = getComputedStyle(container.querySelector(".ds-pagination__item")!);
     expect([item.boxSizing, item.height, item.minWidth, item.paddingLeft]).toEqual(["border-box", "32px", "32px", "4px"]);
   });

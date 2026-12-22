@@ -1,7 +1,7 @@
 import { For, Show, createMemo, createSignal, onCleanup, onSettled, untrack } from "solid-js";
-import { Badge, Button, CodeBlock, Drawer, ToggleGroup } from "../../../index";
-import { ICON_LIBRARIES, ICON_NAMES, Icon, type IconLibrary } from "../../../icons";
-import { createCopy } from "../../../components/createCopy";
+import { Badge, Button, CodeBlock, Drawer, ToggleGroup } from "../../../../packages/core/src/index";
+import { ICON_LIBRARIES, ICON_NAMES, Icon, type IconLibrary } from "../../../../packages/icons/src/icons";
+import { createCopy } from "../../../../packages/core/src/components/createCopy";
 import { iconLibrary, iconLibraryId, setIconLibrary } from "../../iconLibrary";
 import { href } from "../../router";
 import { CREATE_PATH } from "../../nav";

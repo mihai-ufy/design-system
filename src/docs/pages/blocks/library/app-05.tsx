@@ -1,5 +1,5 @@
 import { For, createSignal } from "solid-js";
-import { Badge, Calendar, Card, Text } from "../../../../index";
+import { Badge, Calendar, Card, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Calendar with agenda", category: "Application", description: "Month calendar next to the agenda for the selected day.", height: 460 };

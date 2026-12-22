@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 
 import { mount, settle, tap, useStyles } from "./helpers";
-import { ContextCard } from "../src/components/ContextCard";
+import { ContextCard } from "../packages/core/src/components/ContextCard";
 import type { JSX } from "@solidjs/web";
 
 type User = ReturnType<typeof mount>["user"];
@@ -10,7 +10,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 describe("ContextCard", () => {
   it("renders a link trigger (a button without href); hover opens the card after the default 300ms, and the pointer can move onto it", async () => {
-    useStyles("src/components/ContextCard.css");
+    useStyles("packages/core/src/components/ContextCard.css");
     const { container, user } = mount(() => <ContextCard content="Card body" href="/u">Link</ContextCard>);
     const a = container.querySelector("a")!;
     expect(a.className).toBe("ds-contextcard__trigger");

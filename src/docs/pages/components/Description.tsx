@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Description } from "../../../components/Description";
+import { Description } from "../../../../packages/core/src/components/Description";
 
 const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Label above the content; also ends the hint button's name. A blank title draws no title row, and no hint button."],

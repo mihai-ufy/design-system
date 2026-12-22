@@ -13,8 +13,7 @@ const IMPORT = /^\s*(?:import|export)\s+(?!type\b)(?:[^"';]*?\sfrom\s*)?["'](\.{
 const hasCode = (text) => /^export\s+(?!type\b|interface\b|declare\b)/m.test(text) || /^import\s*["']/m.test(text);
 
 /** @returns {string[]} src-relative module paths without extension, e.g. "components/layer", "icons/sets/tabler". */
-export function plainModules(root) {
-  const src = join(root, "src");
+export function plainModules(src) {
   const read = (file) => readFileSync(join(src, file), "utf8");
   const resolve = (from, spec) => {
     const file = [".ts", ".tsx", "/index.ts", "/index.tsx"].map((ext) => join(dirname(from), spec + ext)).find((f) => existsSync(join(src, f)));

@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
-import { ModelSelector, ModelSelectorBar, ReasoningEffortSelector, type ModelOption, type ReasoningEffort } from "../../../../components/ai/ModelSelector";
-import { PromptInput } from "../../../../components/ai/PromptInput";
-import { Text } from "../../../../index";
+import { ModelSelector, ModelSelectorBar, ReasoningEffortSelector, type ModelOption, type ReasoningEffort } from "../../../../../packages/core/src/components/ai/ModelSelector";
+import { PromptInput } from "../../../../../packages/core/src/components/ai/PromptInput";
+import { Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Model selector with prompt input", category: "AI", description: "Composer with model and reasoning-effort pickers in the footer.", height: 420 };

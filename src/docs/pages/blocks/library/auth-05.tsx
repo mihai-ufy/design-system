@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Card, Choicebox, Text } from "../../../../index";
+import { Button, Card, Choicebox, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Choose two-factor method", category: "Authentication", description: "Pick how to receive a second-factor challenge.", height: 520 };

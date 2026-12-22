@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, useStyles } from "./helpers";
-import { Chat, ChatMessage, ChatInput } from "../src/components/ai/Chat";
+import { Chat, ChatMessage, ChatInput } from "../packages/core/src/components/ai/Chat";
 
 /** Captures ResizeObserver callbacks so a test can report a size change. Undo with vi.unstubAllGlobals(). */
 function stubResizeObserver() {
@@ -232,7 +232,7 @@ describe("Chat degenerate props", () => {
   });
 
   it("caps the root at its host and breaks long meta, system notes and the composer instead of spilling", () => {
-    useStyles("src/components/ai/Chat.css");
+    useStyles("packages/core/src/components/ai/Chat.css");
     const { container } = mount(() => (
       <Chat footer={<ChatInput onSend={() => {}} />}>
         <ChatMessage role="assistant" meta="2026-12-22T06:00:00Z">hi</ChatMessage>

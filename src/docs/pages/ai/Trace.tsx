@@ -1,13 +1,13 @@
 import { createSignal, onCleanup } from "solid-js";
-import { Icon } from "../../../icons";
+import { Icon } from "../../../../packages/icons/src/icons";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import {
   Trace, TraceLine, TraceIcon, TraceTitle, TraceDescription,
   TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent, TraceLink,
-} from "../../../components/ai/Trace";
-import { Popover } from "../../../components/Popover";
-import { Button } from "../../../components/Button";
+} from "../../../../packages/core/src/components/ai/Trace";
+import { Popover } from "../../../../packages/core/src/components/Popover";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./Trace.css";
 
 const props: PropRow[] = [

@@ -4,8 +4,8 @@ import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } 
 import {
   Confirmation, ConfirmationTitle, ConfirmationRequest, ConfirmationAccepted,
   ConfirmationRejected, ConfirmationActions, ConfirmationAction, type ConfirmationState,
-} from "../../../components/ai/Confirmation";
-import { Button } from "../../../components/Button";
+} from "../../../../packages/core/src/components/ai/Confirmation";
+import { Button } from "../../../../packages/core/src/components/Button";
 import "./Confirmation.css";
 
 const rootProps: PropRow[] = [

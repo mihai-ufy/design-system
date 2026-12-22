@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Slider } from "../../../components/Slider";
+import { Slider } from "../../../../packages/core/src/components/Slider";
 import "./Slider.css";
 
 const props: PropRow[] = [

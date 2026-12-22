@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Drawer } from "../src/components/Drawer";
-import { Button } from "../src/components/Button";
+import { Drawer } from "../packages/core/src/components/Drawer";
+import { Button } from "../packages/core/src/components/Button";
 
 const dlg = () => document.querySelector('[role="dialog"]') as HTMLElement | null;
 
@@ -30,7 +30,7 @@ describe("Drawer", () => {
         expect(dlg()!.className).not.toContain(other);
     });
   it("labels dialog by title and description; renders parts", async () => {
-    useStyles("src/components/Drawer.css");
+    useStyles("packages/core/src/components/Drawer.css");
     mount(() => <Drawer defaultOpen title="Ttl" description="Dsc" actions={<Button>Go</Button>}><p>Body</p></Drawer>);
     await settle();
     const t = document.querySelector(".ds-drawer__title")!;

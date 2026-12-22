@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Gauge } from "../../../components/Gauge";
+import { Gauge } from "../../../../packages/core/src/components/Gauge";
 
 const props: PropRow[] = [
   ["value", "number", "required", "Value from 0 to max; values outside are clamped (also in aria-valuenow). NaN reads as 0."],

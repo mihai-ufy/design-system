@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount } from "./helpers";
-import { Bubble, BubbleContent, BubbleReactions, BubbleGroup } from "../src/components/ai/Bubble";
+import { Bubble, BubbleContent, BubbleReactions, BubbleGroup } from "../packages/core/src/components/ai/Bubble";
 
 describe("Bubble", () => {
   it("defaults to default/start; each variant and align sets its class and data attribute; class and attributes pass through without leaking props; BubbleGroup is a named group", () => {

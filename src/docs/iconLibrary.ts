@@ -3,7 +3,7 @@
  * App.tsx wraps every page in `<IconProvider set={iconSet()}>`, so all docs pages draw with it.
  */
 import { createSignal } from "solid-js";
-import { DEFAULT_ICON_LIBRARY, ICON_LIBRARIES, lucide, type IconLibrary, type IconSet } from "../icons";
+import { DEFAULT_ICON_LIBRARY, ICON_LIBRARIES, lucide, type IconLibrary, type IconSet } from "../../packages/icons/src/icons";
 
 const KEY = "ds-icon-library";
 const byId = (id: string | null) => ICON_LIBRARIES.find((l) => l.id === id);

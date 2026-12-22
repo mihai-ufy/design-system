@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Menu, type MenuEntry } from "../../../components/Menu";
+import { Menu, type MenuEntry } from "../../../../packages/core/src/components/Menu";
 
 const basic: MenuEntry[] = [
   { label: "Profile" },

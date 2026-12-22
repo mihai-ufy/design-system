@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { ContextMenu } from "../../../components/ContextMenu";
-import type { MenuEntry } from "../../../components/Menu";
+import { ContextMenu } from "../../../../packages/core/src/components/ContextMenu";
+import type { MenuEntry } from "../../../../packages/core/src/components/Menu";
 
 const props: PropRow[] = [
   ["children", "JSX.Element", "required", "Content of the trigger area; a right-click on it, or a touch or pen press held for 700 ms, opens the menu at that point."],

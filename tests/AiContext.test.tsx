@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, settle } from "./helpers";
-import { AiContext, AiContextContent, AiContextRing } from "../src/components/ai/AiContext";
+import { AiContext, AiContextContent, AiContextRing } from "../packages/core/src/components/ai/AiContext";
 
 describe("AiContext", () => {
   it("trigger button has an accessible name with the percentage", () => {

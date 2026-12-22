@@ -1,8 +1,8 @@
 import { createSignal, For, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Attachment } from "../../../components/ai/Attachment";
-import { Button } from "../../../components/Button";
+import { Attachment } from "../../../../packages/core/src/components/ai/Attachment";
+import { Button } from "../../../../packages/core/src/components/Button";
 
 const img = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#8b5cf6"/><circle cx="40" cy="40" r="20" fill="#fff" opacity=".7"/></svg>');
 

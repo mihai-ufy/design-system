@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Label } from "../src/components/Label";
+import { Label } from "../packages/core/src/components/Label";
 
 const el = (c: HTMLElement) => c.querySelector(".ds-label") as HTMLLabelElement;
 
@@ -45,7 +45,7 @@ describe("Label", () => {
 
   describe("wrapping its control", () => {
     it("puts a text control on its own full-width row under the text, after the required mark", () => {
-      useStyles("src/components/Label.css");
+      useStyles("packages/core/src/components/Label.css");
       for (const control of [<input class="ds-input" />, <textarea />, <select />]) {
         const { container } = mount(() => <Label required>Email{control}</Label>);
         const c = container.querySelector("input, textarea, select")!;
@@ -57,7 +57,7 @@ describe("Label", () => {
       }
     });
     it("keeps a checkbox or radio inline next to its text", () => {
-      useStyles("src/components/Label.css");
+      useStyles("packages/core/src/components/Label.css");
       for (const type of ["checkbox", "radio"]) {
         const { container } = mount(() => <Label><input type={type} />Accept</Label>);
         const label = getComputedStyle(el(container));
@@ -67,7 +67,7 @@ describe("Label", () => {
       }
     });
     it("caps the label at its host and breaks long words (overflow-wrap, inherited by the anonymous text item)", () => {
-      useStyles("src/components/Label.css");
+      useStyles("packages/core/src/components/Label.css");
       const { container } = mount(() => <Label required>Supercalifragilisticexpialidocious</Label>);
       const cs = getComputedStyle(el(container));
       expect(cs.maxWidth).toBe("100%");

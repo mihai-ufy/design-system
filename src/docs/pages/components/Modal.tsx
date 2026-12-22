@@ -1,9 +1,9 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Modal } from "../../../components/Modal";
-import { Button } from "../../../components/Button";
-import { TextField } from "../../../components/TextField";
+import { Modal } from "../../../../packages/core/src/components/Modal";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { TextField } from "../../../../packages/core/src/components/TextField";
 
 const props: PropRow[] = [
   ["open", "boolean", "-", "Controlled open state."],

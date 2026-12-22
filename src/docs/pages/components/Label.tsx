@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Label } from "../../../components/Label";
+import { Label } from "../../../../packages/core/src/components/Label";
 import "./Label.css";
 
 const props: PropRow[] = [

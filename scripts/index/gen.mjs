@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Generates `cli/index.json`: what the `ds` CLI answers from, read out of the sources it documents.
+ * Generates `packages/cli/index.json`: what the `ds` CLI answers from, read out of the sources it documents.
  *
- *   components  every value export of the root barrel (src/index.ts, following `export * from`), each with its
+ *   components  every value export of the packages' barrels (packages/core/src/index.ts, packages/icons/src/icons/index.ts, following `export * from`), each with its
  *               kind, its import path and subpath, the props of its props interface (type, required, default and
  *               the JSDoc description) and the `--ds-*` tokens its own source and stylesheets use.
  *   templates   every block in src/docs/pages/blocks/library, each with the components it is composed of, in the
  *               order they first appear, marked required or optional (optional = it only ever renders in a branch:
  *               inside `<Show>`/`<For>` or behind `{cond && ...}` / a ternary).
  *
- *   node scripts/index/gen.mjs           # write cli/index.json
+ *   node scripts/index/gen.mjs           # write packages/cli/index.json
  *   node scripts/index/gen.mjs --check   # exit 1 when the committed index is stale (CI runs `npm run check:index`)
  *
  * The output is committed and the CLI only reads it: nothing here runs at `ds` time, so an agent never reads
@@ -35,7 +35,7 @@ function resolveSpecifier(from, spec) {
   return [".ts", ".tsx", "/index.ts", "/index.tsx"].map((ext) => base + ext).find(existsSync) ?? null;
 }
 
-/** `src/index.ts`'s value exports, following re-exports: name -> { file, local }. */
+/** A barrel's value exports, following re-exports: name -> { file, local }. */
 function publicExports(indexFile) {
   const out = new Map();
   const seen = new Set();
@@ -291,14 +291,17 @@ function entryOf(module, published) {
 }
 
 function components(root) {
-  const src = join(root, "src");
-  const indexFile = join(src, "index.ts");
-  const published = publishedEntries(read(indexFile));
-  const pkgName = PKG(read(join(root, "package.json")));
-  const exports = publicExports(indexFile);
+  // The core barrel (components, tokens, theme) and the icons barrel (Icon, sets, glyphs), both read from
+  // the workspace source so the index answers for both published packages.
+  const barrels = [
+    { src: join(root, "packages/core/src"), indexFile: join(root, "packages/core/src/index.ts"), pkg: PKG(read(join(root, "packages/core/package.json"))) },
+    { src: join(root, "packages/icons/src"), indexFile: join(root, "packages/icons/src/icons/index.ts"), pkg: PKG(read(join(root, "packages/icons/package.json"))) },
+  ];
   const list = [];
-  for (const [name, { file, local }] of exports) {
-    const info = facts(file);
+  for (const { src, indexFile, pkgName } of barrels.map((b) => ({ ...b, pkgName: b.pkg }))) {
+    const published = publishedEntries(read(indexFile));
+    for (const [name, { file, local }] of publicExports(indexFile)) {
+      const info = facts(file);
     const decl = info.declarations.get(local) ?? info.declarations.get(name);
     if (!decl) throw new Error(`${name}: no declaration found for "${local}" in ${relative(root, file)}`);
     const kind = kindOf(info, decl, name);
@@ -322,7 +325,8 @@ function components(root) {
         ...(p.mixed ? { note: "required in some forms, optional in others; see the type" } : {}),
       })),
       tokens: tokensOf(info),
-    });
+      });
+    }
   }
   return list.sort((a, b) => (a.name < b.name ? -1 : 1));
 }
@@ -394,7 +398,7 @@ export function buildIndex(root) {
   const list = components(root);
   const index = {
     version: VERSION,
-    package: PKG(read(join(root, "package.json"))),
+    package: PKG(read(join(root, "packages/core/package.json"))),
     generator: "scripts/index/gen.mjs",
     components: list,
     templates: templates(root, new Set(list.map((c) => c.name))),
@@ -407,7 +411,7 @@ export const render = (index) => `${JSON.stringify(index, null, 2)}\n`;
 
 /** Where the committed index and the sources disagree, per entry. Empty when they agree. */
 export function staleEntries(root, file, next = buildIndex(root)) {
-  if (!existsSync(file)) return ["cli/index.json is missing"];
+  if (!existsSync(file)) return ["packages/cli/index.json is missing"];
   const current = JSON.parse(read(file));
   const diff = [];
   const byName = (list) => new Map(list.map((x) => [x.name ?? x.id, JSON.stringify(x)]));
@@ -431,7 +435,7 @@ const valueOf = (name, fallback) => {
 
 if (resolvePath(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
   const root = resolvePath(valueOf("--root", join(dirname(fileURLToPath(import.meta.url)), "..", "..")));
-  const file = resolvePath(valueOf("--out", join(root, "cli", "index.json")));
+  const file = resolvePath(valueOf("--out", join(root, "packages/cli/index.json")));
   const index = buildIndex(root);
   if (flag("--check")) {
     const diff = staleEntries(root, file, index);

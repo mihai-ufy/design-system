@@ -1,5 +1,6 @@
 import { For, createSignal } from "solid-js";
-import { Avatar, Badge, Button, CommandMenu, Icon, Popover, Text } from "../../../../index";
+import { Avatar, Badge, Button, CommandMenu, Popover, Text } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Command palette and notifications bar", category: "Application", description: "Top bar with a search trigger opening a command palette and a notifications popover.", height: 420 };

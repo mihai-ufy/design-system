@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { ButtonGroup, ButtonGroupSeparator } from "../../../components/ButtonGroup";
-import { Button } from "../../../components/Button";
+import { ButtonGroup, ButtonGroupSeparator } from "../../../../packages/core/src/components/ButtonGroup";
+import { Button } from "../../../../packages/core/src/components/Button";
 
 const props: PropRow[] = [
   ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Layout direction; merges borders and radii along that axis. Any other value reads as \"horizontal\"."],

@@ -1,5 +1,6 @@
 import { For, createSignal } from "solid-js";
-import { Icon, Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, Text, type IconName } from "../../../../index";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger, Text } from "../../../../../packages/core/src/index";
+import { Icon, type IconName } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Sidebar with groups", category: "Sidebar", description: "Basic sidebar with labelled navigation groups, active state and a toggle trigger.", height: 480 };

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Choicebox } from "../src/components/Choicebox";
+import { Choicebox } from "../packages/core/src/components/Choicebox";
 
 const opts = [
   { value: "a", label: "Alpha", description: "first" },
@@ -46,7 +46,7 @@ describe("Choicebox", () => {
     { mode: "multiple: unknown and duplicate values drop out", props: { multiple: true, value: ["zzz", "a", "a"] }, role: "group", type: "checkbox", checks: 3, checked: [true, false, false], disabled: [false, false, true], cls: "ds-choicebox", titles: ["Alpha", "Beta", "Gamma"], descriptions: ["first"], values: ["a", "b", "c"] },
     { mode: "empty options draw nothing", props: { label: "Plan" }, options: [], empty: true },
   ])("$mode", ({ props, options, role, type, checks, checked: on, disabled, cls, titles, descriptions, values, empty }) => {
-    useStyles("src/components/Choicebox.css");
+    useStyles("packages/core/src/components/Choicebox.css");
     const { container } = mount(() => <Choicebox options={options ?? opts} {...props} />);
     if (empty) {
       expect(container.querySelector(".ds-choicebox")).toBeNull();

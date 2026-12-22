@@ -1,0 +1,72 @@
+{
+  "name": "@neaguio/design-system",
+  "version": "0.6.0",
+  "description": "SolidJS 2 design system: design tokens, themeable components (forms, overlays, data display, AI chat) and swappable icon sets.",
+  "keywords": [
+    "solid",
+    "solidjs",
+    "solid-js",
+    "design-system",
+    "components",
+    "ui",
+    "design-tokens",
+    "icons"
+  ],
+  "license": "MIT",
+  "homepage": "https://design-system.sentimentbox.workers.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mihai-ufy/design-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mihai-ufy/design-system/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "./src/index.ts",
+    "./src/styles.ts",
+    "./lib/index.js",
+    "./lib/solid/index.js",
+    "./lib/styles.js",
+    "./lib/solid/styles.js",
+    "./lib/entries/*.js",
+    "./lib/solid/entries/*.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "solid": "./lib/solid/index.js",
+      "default": "./lib/index.js"
+    },
+    "./*": {
+      "types": "./lib/entries/*.d.ts",
+      "solid": "./lib/solid/entries/*.js",
+      "default": "./lib/entries/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "module": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "dependencies": {
+    "@neaguio/design-system-icons": "*"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.0",
+    "solid-js": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "build:lib": "node ../../scripts/build-lib.mjs packages/core",
+    "prepack": "npm run build:lib",
+    "check:package": "publint --strict && attw --pack . --profile esm-only --include-entrypoints ./button ./prompt-input"
+  }
+}

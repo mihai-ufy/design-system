@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { Card } from "../../../components/Card";
-import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../../../components/Resizable";
+import { Card } from "../../../../packages/core/src/components/Card";
+import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "../../../../packages/core/src/components/Resizable";
 import "./Resizable.css";
 
 const groupProps: PropRow[] = [

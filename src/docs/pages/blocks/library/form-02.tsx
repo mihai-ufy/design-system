@@ -1,5 +1,5 @@
 import { createSignal, Show } from "solid-js";
-import { Button, Text, TextField } from "../../../../index";
+import { Button, Text, TextField } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Newsletter subscribe", category: "Forms", description: "Inline email capture with success state.", height: 320 };

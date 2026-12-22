@@ -1,5 +1,5 @@
 import { For, createSignal } from "solid-js";
-import { Avatar, Badge, Button, Card, Text } from "../../../../index";
+import { Avatar, Badge, Button, Card, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Kanban board", category: "Application", description: "Columns of task cards; move a card to the next column with one click.", height: 520 };

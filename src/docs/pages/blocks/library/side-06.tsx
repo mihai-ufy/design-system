@@ -1,4 +1,4 @@
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Badge, Collapse, Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, Text } from "../../../../index";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger, Badge, Collapse, Sidebar, SidebarContent, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, Text } from "../../../../../packages/core/src/index";
 import { For, createSignal } from "solid-js";
 import type { BlockMeta } from "../registry";
 

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, settle, useStyles } from "./helpers";
-import { Scroller, type ScrollerProps } from "../src/components/Scroller";
+import { Scroller, type ScrollerProps } from "../packages/core/src/components/Scroller";
 
 type Metrics = { top?: number; left?: number; sh?: number; ch?: number; sw?: number; cw?: number };
 function metrics(el: HTMLElement, m: Metrics) {
@@ -102,7 +102,7 @@ describe("Scroller", () => {
   });
 
   it("gives up width and height first and breaks long words inside instead of clipping them", () => {
-    useStyles("src/components/Scroller.css");
+    useStyles("packages/core/src/components/Scroller.css");
     const { container } = mount(() => <Scroller>hi</Scroller>);
     const style = getComputedStyle(root(container));
     expect(style.minWidth).toBe("0px");

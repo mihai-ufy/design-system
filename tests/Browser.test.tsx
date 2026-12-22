@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Browser } from "../src/components/Browser";
+import { Browser } from "../packages/core/src/components/Browser";
 
 describe("Browser", () => {
   // The url cases fold into the structure test: a blank, padded or non-string url draws no (or a trimmed) pill,
@@ -13,7 +13,7 @@ describe("Browser", () => {
     { url: 123 as unknown as string, pill: null },
     { url: 0 as unknown as string, pill: null },
   ])("url $url draws pill $pill over children in the body under an aria-hidden bar of 3 dots", ({ url, pill }) => {
-    useStyles("src/components/Browser.css");
+    useStyles("packages/core/src/components/Browser.css");
     const { container } = mount(() => <Browser url={url}><p class="kid">hi</p></Browser>);
     expect(container.querySelector(".ds-browser__body .kid")!.textContent).toBe("hi");
     const bar = container.querySelector(".ds-browser__bar")!;

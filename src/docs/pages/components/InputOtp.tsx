@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { InputOtp } from "../../../components/InputOtp";
+import { InputOtp } from "../../../../packages/core/src/components/InputOtp";
 
 const props: PropRow[] = [
   ["length", "number", "6", "Number of slots. A non-finite, non-numeric or sub-1 length reads as 6; fractions round down."],

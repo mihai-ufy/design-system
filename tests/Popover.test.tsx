@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, painted, settle } from "./helpers";
-import { Popover } from "../src/components/Popover";
-import { Modal } from "../src/components/Modal";
-import { DirectionProvider } from "../src/components/Direction";
+import { Popover } from "../packages/core/src/components/Popover";
+import { Modal } from "../packages/core/src/components/Modal";
+import { DirectionProvider } from "../packages/core/src/components/Direction";
 
 const pop = () => document.querySelector<HTMLElement>(".ds-popover");
 const attrs = (el: Element) => Object.fromEntries([...el.attributes].map((a) => [a.name, a.value]));

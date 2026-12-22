@@ -1,12 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, painted, settle, useStyles } from "./helpers";
-import { AlertDialog } from "../src/components/AlertDialog";
-import { Button } from "../src/components/Button";
-import { DatePicker } from "../src/components/DatePicker";
-import { Modal } from "../src/components/Modal";
-import { Select } from "../src/components/Select";
-import { Tooltip } from "../src/components/Tooltip";
+import { AlertDialog } from "../packages/core/src/components/AlertDialog";
+import { Button } from "../packages/core/src/components/Button";
+import { DatePicker } from "../packages/core/src/components/DatePicker";
+import { Modal } from "../packages/core/src/components/Modal";
+import { Select } from "../packages/core/src/components/Select";
+import { Tooltip } from "../packages/core/src/components/Tooltip";
 
 // Layers opened inside other layers (the #/foundations/layering page; tests/bombadil/foundations/layering.spec.ts).
 
@@ -16,7 +16,7 @@ const hover = (el: Element) => el.dispatchEvent(new PointerEvent("pointerenter",
 
 describe("layers", () => {
   it("every layer sits at the same z-index, so the one opened last (portaled last) is on top", () => {
-    useStyles(...["Modal", "Drawer", "Select", "Menu", "Popover", "Tooltip"].map((c) => `src/components/${c}.css`));
+    useStyles(...["Modal", "Drawer", "Select", "Menu", "Popover", "Tooltip"].map((c) => `packages/core/src/components/${c}.css`));
     // A Select's list or a Menu in a Modal, or a Drawer opened from one, used to sit under the Modal's panel (51).
     const roots = ["ds-modal__overlay", "ds-modal__positioner", "ds-drawer", "ds-select__content", "ds-menu", "ds-popover", "ds-tooltip"];
     const z = roots.map((c) => {
@@ -28,7 +28,7 @@ describe("layers", () => {
   });
 
   it("a dialog animating out takes no presses; around an open panel, presses reach the overlay", () => {
-    useStyles(...["Modal", "Drawer", "AlertDialog", "Popover", "Tooltip"].map((c) => `src/components/${c}.css`));
+    useStyles(...["Modal", "Drawer", "AlertDialog", "Popover", "Tooltip"].map((c) => `packages/core/src/components/${c}.css`));
     const el = (cls: string, closed: boolean, parent: Element = document.body) => {
       const e = parent.appendChild(document.createElement("div"));
       e.className = cls;

@@ -1,5 +1,5 @@
-import { Badge, Card, DataTable } from "../../../../index";
-import type { DataTableColumn } from "../../../../index";
+import { Badge, Card, DataTable } from "../../../../../packages/core/src/index";
+import type { DataTableColumn } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Sortable data table with search", category: "Data", description: "DataTable with filter, sortable columns, selection and pagination.", height: 600 };

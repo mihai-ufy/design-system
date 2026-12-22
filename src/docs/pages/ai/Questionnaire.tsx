@@ -1,8 +1,8 @@
 import { createSignal, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Button } from "../../../components/Button";
-import { Questionnaire, type QuestionnaireItem, type QuestionnaireAnswers } from "../../../components/ai/Questionnaire";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Questionnaire, type QuestionnaireItem, type QuestionnaireAnswers } from "../../../../packages/core/src/components/ai/Questionnaire";
 import "./Questionnaire.css";
 
 const props: PropRow[] = [

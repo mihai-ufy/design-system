@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeAll } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { TreeView } from "../src/components/TreeView";
+import { TreeView } from "../packages/core/src/components/TreeView";
 
 const nodes = [
   { id: "a", label: "Alpha", children: [{ id: "a1", label: "Alpha 1" }, { id: "a2", label: "Alpha 2" }] },
@@ -197,7 +197,7 @@ describe("TreeView", () => {
   });
 
   it("long words break inside the label instead of pushing the chevron out", () => {
-    useStyles("src/components/TreeView.css");
+    useStyles("packages/core/src/components/TreeView.css");
     const { container } = mount(() => (
       <TreeView nodes={[{ id: "a", label: "averylongunbreakablewordthatmustbreak" }]} />
     ));

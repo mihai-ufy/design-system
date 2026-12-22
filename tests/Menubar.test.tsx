@@ -5,7 +5,7 @@ import {
   Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem, MenubarCheckboxItem,
   MenubarRadioGroup, MenubarRadioItem, MenubarSeparator, MenubarShortcut, MenubarSub, MenubarSubTrigger, MenubarSubContent, MenubarLabel,
   type MenubarProps,
-} from "../src/components/Menubar";
+} from "../packages/core/src/components/Menubar";
 
 type DemoProps = Pick<MenubarProps, "loop" | "value" | "defaultValue" | "onValueChange"> & {
   onNew?: () => void; onCheck?: (c: boolean) => void; onRadio?: (v: string) => void; onSub?: (open: boolean) => void;

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { ToggleGroup } from "../src/components/ToggleGroup";
+import { ToggleGroup } from "../packages/core/src/components/ToggleGroup";
 
 const items = [
   { value: "bold", label: "B", "aria-label": "Bold" },
@@ -172,7 +172,7 @@ describe("ToggleGroup", () => {
     }
   });
   it("fits a narrow host: group and items are capped and shrinkable, long labels break", () => {
-    useStyles("src/components/Toggle.css", "src/components/ToggleGroup.css");
+    useStyles("packages/core/src/components/Toggle.css", "packages/core/src/components/ToggleGroup.css");
     const { container } = mount(() => <ToggleGroup items={items} aria-label="Format" />);
     const g = getComputedStyle(container.querySelector(".ds-togglegroup")!);
     expect(g.maxWidth).toBe("100%");

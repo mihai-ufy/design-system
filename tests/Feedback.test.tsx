@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Feedback } from "../src/components/Feedback";
+import { Feedback } from "../packages/core/src/components/Feedback";
 
 const attrs = (el: Element) => [...el.attributes].map((a) => a.name).sort();
 
@@ -143,7 +143,7 @@ describe("Feedback degenerate props", () => {
   });
 
   it("fits a narrow host: border-box capped at 100%, ratings wrap, faces stay 40px", async () => {
-    useStyles("src/components/Feedback.css");
+    useStyles("packages/core/src/components/Feedback.css");
     const { container, settle } = mount(() => <Feedback />);
     await settle();
     const form = getComputedStyle(container.querySelector(".ds-feedback")!);

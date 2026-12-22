@@ -1,5 +1,5 @@
 import { For } from "solid-js";
-import { Badge, Button, Card, Progress, Text } from "../../../../index";
+import { Badge, Button, Card, Progress, Text } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Usage and billing meters", category: "Dashboard", description: "Plan summary with metered usage and an upgrade prompt.", height: 520 };

@@ -1,7 +1,7 @@
 import { createSignal, For } from "solid-js";
-import { Message, MessageContent } from "../../../../components/ai/Message";
-import { PromptInput, type PromptInputStatus } from "../../../../components/ai/PromptInput";
-import { Suggestion, Suggestions } from "../../../../components/ai/Suggestion";
+import { Message, MessageContent } from "../../../../../packages/core/src/components/ai/Message";
+import { PromptInput, type PromptInputStatus } from "../../../../../packages/core/src/components/ai/PromptInput";
+import { Suggestion, Suggestions } from "../../../../../packages/core/src/components/ai/Suggestion";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Chat conversation", category: "AI", description: "Message thread with suggestions and a prompt input that simulates a reply.", height: 640 };

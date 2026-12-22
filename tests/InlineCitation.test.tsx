@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { mount, settle, useStyles } from "./helpers";
-import { DirectionProvider } from "../src/components/Direction";
+import { DirectionProvider } from "../packages/core/src/components/Direction";
 import { createSignal } from "solid-js";
-import { InlineCitation, InlineCitationText, InlineCitationCard, InlineCitationSource, type CitationSource } from "../src/components/ai/InlineCitation";
+import { InlineCitation, InlineCitationText, InlineCitationCard, InlineCitationSource, type CitationSource } from "../packages/core/src/components/ai/InlineCitation";
 
 const sources: CitationSource[] = [
   { title: "One", url: "https://www.example.com/a", description: "desc one" },
@@ -163,7 +163,7 @@ describe("InlineCitation", () => {
   });
 
   it("degenerate sources sanitize: unusable entries drop, blank parts draw nothing, the card is border-box and breaks long words", () => {
-    useStyles("src/components/ai/InlineCitation.css");
+    useStyles("packages/core/src/components/ai/InlineCitation.css");
     // No usable source at all: no badge, no card, nothing focusable.
     for (const list of [[], [{ title: "X", url: "javascript:alert(1)" }], [{ title: "X", url: "java\tscript:alert(1)" }], [{ title: "X", url: "   " }], null as unknown as CitationSource[]]) {
       const { container } = mount(() => <InlineCitationCard sources={list} />);

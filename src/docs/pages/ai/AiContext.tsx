@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Button } from "../../../components/Button";
-import { AiContext, AiContextContent } from "../../../components/ai/AiContext";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { AiContext, AiContextContent } from "../../../../packages/core/src/components/ai/AiContext";
 
 const props: PropRow[] = [
   ["usedTokens", "number", "-", "Tokens currently in the context window."],

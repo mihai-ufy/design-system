@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell, type TableProps, type TableCellProps } from "../src/components/Table";
+import { Table, TableHead, TableBody, TableFooter, TableRow, TableCell, TableHeaderCell, type TableProps, type TableCellProps } from "../packages/core/src/components/Table";
 
 const attrs = (el: Element) => Object.fromEntries([...el.attributes].map((a) => [a.name, a.value]));
 
@@ -89,7 +89,7 @@ describe("Table", () => {
     expect([...container.querySelectorAll("th")].map((th) => th.getAttribute("scope"))).toEqual(["col", "rowgroup", "col"]);
   });
   it("caption renders below the table only when provided", () => {
-    useStyles("src/components/Table.css");
+    useStyles("packages/core/src/components/Table.css");
     const a = mount(() => <Table />);
     expect(a.container.querySelector("caption")).toBeNull();
     const b = mount(() => <Table caption="My caption" />);
@@ -99,7 +99,7 @@ describe("Table", () => {
     expect(getComputedStyle(cap).captionSide).toBe("bottom");
   });
   it("cells stay on one line unless the table, the cell or the header cell has wrap", () => {
-    useStyles("src/components/Table.css");
+    useStyles("packages/core/src/components/Table.css");
     const { container } = mount(() => <>
       <Table class="t1"><TableHead><TableRow><TableHeaderCell>h</TableHeaderCell><TableHeaderCell wrap>hw</TableHeaderCell></TableRow></TableHead>
         <TableBody><TableRow><TableCell>a</TableCell><TableCell wrap>b</TableCell></TableRow></TableBody></Table>
@@ -116,7 +116,7 @@ describe("Table", () => {
     expect(getComputedStyle(container.querySelector(".t1 td:last-child")!).overflowWrap).toBe("break-word");
   });
   it("fills the container's width unless fullWidth={false}, which sizes the table and its wrapper to the content", () => {
-    useStyles("src/components/Table.css");
+    useStyles("packages/core/src/components/Table.css");
     const { container } = mount(() => <>
       <Table class="full"><TableBody><TableRow><TableCell>a</TableCell></TableRow></TableBody></Table>
       <Table class="fit" fullWidth={false}><TableBody><TableRow><TableCell>a</TableCell></TableRow></TableBody></Table>
@@ -129,7 +129,7 @@ describe("Table", () => {
     expect(wrap.maxWidth).toBe("100%");
   });
   it("headers are small uppercase labels unless plainHeaders, which keeps their text as written at the cells' size", () => {
-    useStyles("src/components/Table.css");
+    useStyles("packages/core/src/components/Table.css");
     const { container } = mount(() => <>
       <Table class="label"><TableHead><TableRow><TableHeaderCell>file.ts</TableHeaderCell></TableRow></TableHead></Table>
       <Table class="plain" plainHeaders><TableHead><TableRow><TableHeaderCell>file.ts</TableHeaderCell></TableRow></TableHead></Table>

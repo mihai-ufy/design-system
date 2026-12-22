@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount } from "./helpers";
-import { TestResults, countStatuses, formatDuration, type TestSuite } from "../src/components/ai/TestResults";
+import { TestResults, countStatuses, formatDuration, type TestSuite } from "../packages/core/src/components/ai/TestResults";
 
 const suites: TestSuite[] = [
   { name: "math", tests: [

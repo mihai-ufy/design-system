@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Toggle } from "../src/components/Toggle";
+import { Toggle } from "../packages/core/src/components/Toggle";
 
 const btn = (c: HTMLElement) => c.querySelector("button")!;
 const attrs = (b: HTMLElement) => [...b.attributes].map((a) => a.name).sort();
@@ -27,7 +27,7 @@ describe("Toggle", () => {
     expect(btn(mount(() => <Toggle variant="filled" size="xl">B</Toggle>).container).className).toBe("ds-toggle ds-toggle--default ds-toggle--md");
   });
   it("pressed text uses the AA primary-text token, sizes use the control heights, and a long label breaks inside", () => {
-    useStyles("src/components/Toggle.css");
+    useStyles("packages/core/src/components/Toggle.css");
     const { container } = mount(() => <Toggle defaultPressed>supercalifragilisticexpialidocioussupercalifragilisticexpialidocious</Toggle>);
     const b = btn(container);
     const cs = getComputedStyle(b);

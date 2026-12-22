@@ -10,7 +10,7 @@ function llmsTxt(): Plugin {
   const build = () =>
     generateLlmsTxt(
       parseNavSource(readFileSync("src/docs/nav.ts", "utf8")),
-      JSON.parse(readFileSync("cli/registry.json", "utf8")).components,
+      JSON.parse(readFileSync("packages/cli/registry.json", "utf8")).components,
     );
   return {
     name: "llms-txt",

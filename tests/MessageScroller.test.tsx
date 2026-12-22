@@ -2,7 +2,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render } from "@solidjs/web";
 import { mount, settle, useStyles } from "./helpers";
 import { flush } from "solid-js";
-import { MessageScroller } from "../src/components/ai/MessageScroller";
+import { MessageScroller } from "../packages/core/src/components/ai/MessageScroller";
 
 const vp = (c: HTMLElement) => c.querySelector(".ds-message-scroller__viewport") as HTMLElement;
 const btn = (c: HTMLElement) => c.querySelector(".ds-message-scroller__button") as HTMLButtonElement;
@@ -221,7 +221,7 @@ describe("MessageScroller", () => {
   });
 
   it("rows shrink and break long words inside the viewport instead of being clipped by overflow-x: hidden", async () => {
-    useStyles("src/components/ai/MessageScroller.css");
+    useStyles("packages/core/src/components/ai/MessageScroller.css");
     const { container } = mount(() => <MessageScroller><p>row</p></MessageScroller>);
     const row = container.querySelector(".ds-message-scroller__content > p")!;
     expect(getComputedStyle(row).minWidth).toBe("0px");

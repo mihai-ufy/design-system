@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle } from "./helpers";
-import { Capacity } from "../src/components/Capacity";
+import { Capacity } from "../packages/core/src/components/Capacity";
 
 const m = (c: HTMLElement) => c.querySelector<HTMLElement>('[role="meter"]')!;
 /** Segments in order, "1" filled and "0" empty. */

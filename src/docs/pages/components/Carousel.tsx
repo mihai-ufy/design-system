@@ -1,19 +1,19 @@
 import { For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "../../../components/Carousel";
-import { Avatar } from "../../../components/Avatar";
-import { Badge } from "../../../components/Badge";
-import { Button } from "../../../components/Button";
-import { Card } from "../../../components/Card";
-import { Checkbox } from "../../../components/Checkbox";
-import { Menu } from "../../../components/Menu";
-import { Progress } from "../../../components/Progress";
-import { Select } from "../../../components/Select";
-import { Slider } from "../../../components/Slider";
-import { Switch } from "../../../components/Switch";
-import { TextField } from "../../../components/TextField";
-import { Tooltip } from "../../../components/Tooltip";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "../../../../packages/core/src/components/Carousel";
+import { Avatar } from "../../../../packages/core/src/components/Avatar";
+import { Badge } from "../../../../packages/core/src/components/Badge";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Card } from "../../../../packages/core/src/components/Card";
+import { Checkbox } from "../../../../packages/core/src/components/Checkbox";
+import { Menu } from "../../../../packages/core/src/components/Menu";
+import { Progress } from "../../../../packages/core/src/components/Progress";
+import { Select } from "../../../../packages/core/src/components/Select";
+import { Slider } from "../../../../packages/core/src/components/Slider";
+import { Switch } from "../../../../packages/core/src/components/Switch";
+import { TextField } from "../../../../packages/core/src/components/TextField";
+import { Tooltip } from "../../../../packages/core/src/components/Tooltip";
 import "./Carousel.css";
 
 const props: PropRow[] = [

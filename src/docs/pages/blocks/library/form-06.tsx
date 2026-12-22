@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { Button, Card, Combobox, Field, NativeSelect, TextField } from "../../../../index";
+import { Button, Card, Combobox, Field, NativeSelect, TextField } from "../../../../../packages/core/src/index";
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Address form", category: "Forms", description: "Shipping address with country combobox and native state select.", height: 640 };

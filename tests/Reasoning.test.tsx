@@ -1,14 +1,14 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, useStyles } from "./helpers";
-import { Reasoning } from "../src/components/ai/Reasoning";
+import { Reasoning } from "../packages/core/src/components/ai/Reasoning";
 
 const trigger = (c: HTMLElement) => c.querySelector<HTMLButtonElement>(".ds-reasoning__trigger")!;
 const label = (c: HTMLElement) => c.querySelector(".ds-reasoning__label")!.textContent;
 
 describe("Reasoning", () => {
   it("is closed by default and toggles from the trigger; degenerate class, label, callback and blank children draw nothing", async () => {
-    useStyles("src/components/ai/Reasoning.css");
+    useStyles("packages/core/src/components/ai/Reasoning.css");
     const onOpenChange = vi.fn();
     const { container, user, settle } = mount(() => <Reasoning onOpenChange={onOpenChange}>why</Reasoning>);
     expect(trigger(container).getAttribute("aria-expanded")).toBe("false");

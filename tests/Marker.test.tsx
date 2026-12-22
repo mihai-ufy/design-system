@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Marker, MarkerIcon, MarkerContent, type MarkerProps, type MarkerContentProps } from "../src/components/ai/Marker";
+import { Marker, MarkerIcon, MarkerContent, type MarkerProps, type MarkerContentProps } from "../packages/core/src/components/ai/Marker";
 
 describe("Marker", () => {
   it("sets its variant's class and data-variant (default \"default\") and no role; forwards role, class and attributes without leaking variant; MarkerIcon is always aria-hidden; MarkerContent adds the shimmer class only with shimmer", () => {
@@ -56,7 +56,7 @@ describe("Marker", () => {
     expect(fakeShimmer.className).toBe("ds-marker__content");
     expect(fakeShimmer.textContent).toBe("C");
     // Long words break inside the marker instead of spilling past a narrow host.
-    useStyles("src/components/ai/Marker.css");
+    useStyles("packages/core/src/components/ai/Marker.css");
     expect(getComputedStyle(d).overflowWrap).toBe("anywhere");
     expect(getComputedStyle(d).minWidth).toBe("0px");
     expect(getComputedStyle(d).maxWidth).toBe("100%");

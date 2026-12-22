@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "../../../components/InputGroup";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "../../../../packages/core/src/components/InputGroup";
 
 const groupProps: PropRow[] = [
   ["disabled", "boolean", "false", "Disables the InputGroupInput, InputGroupTextarea and InputGroupButton inside (not other controls) and dims the group. Only boolean `true` counts."],

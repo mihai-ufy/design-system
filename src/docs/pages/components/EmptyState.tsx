@@ -1,8 +1,8 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { EmptyState } from "../../../components/EmptyState";
-import { Button } from "../../../components/Button";
-import { Icon } from "../../../icons";
+import { EmptyState } from "../../../../packages/core/src/components/EmptyState";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Icon } from "../../../../packages/icons/src/icons";
 
 const props: PropRow[] = [
   ["title", "JSX.Element", "required", "Heading. A blank one (or a boolean) draws no heading."],

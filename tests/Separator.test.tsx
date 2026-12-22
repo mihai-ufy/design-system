@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Separator, type SeparatorProps } from "../src/components/Separator";
+import { Separator, type SeparatorProps } from "../packages/core/src/components/Separator";
 
 const H = { role: "none", "data-orientation": "horizontal", class: "ds-separator ds-separator--horizontal" };
 const V = { role: "none", "data-orientation": "vertical", class: "ds-separator ds-separator--vertical" };
@@ -40,7 +40,7 @@ describe("Separator", () => {
     expect(Object.fromEntries([...el.attributes].map((a) => [a.name, a.value]))).toEqual(attrs);
     expect(el.childNodes.length).toBe(0);
     // Horizontal: a full-width 1px line; vertical: 1px wide, stretched to the height of a flex row.
-    useStyles("src/components/Separator.css");
+    useStyles("packages/core/src/components/Separator.css");
     const cs = getComputedStyle(el);
     expect([cs.width, cs.height, cs.alignSelf]).toEqual(attrs["data-orientation"] === "vertical" ? ["1px", "auto", "stretch"] : ["100%", "1px", "auto"]);
   });
@@ -48,7 +48,7 @@ describe("Separator", () => {
 
 describe("Separator CSS fallback", () => {
   it("a bare ds-separator with no orientation class still draws a horizontal line", () => {
-    useStyles("src/components/Separator.css");
+    useStyles("packages/core/src/components/Separator.css");
     const el = document.createElement("div");
     el.className = "ds-separator";
     document.body.append(el);

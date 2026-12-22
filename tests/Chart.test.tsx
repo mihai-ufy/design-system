@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Chart, type ChartProps } from "../src/components/Chart";
-import { DirectionProvider } from "../src/components/Direction";
+import { Chart, type ChartProps } from "../packages/core/src/components/Chart";
+import { DirectionProvider } from "../packages/core/src/components/Direction";
 
 const data = [{ label: "Jan", a: 10, b: 5 }, { label: "Feb", a: 20, b: 15 }, { label: "Mar", a: 15, b: 30 }];
 const series = [{ key: "a", label: "Alpha" }, { key: "b", label: "Beta", color: "red" }];
@@ -49,7 +49,7 @@ describe("Chart", () => {
   });
 
   it("options off, xKey, height, formatValue; class and attributes on the root; colors repeat after five; --ds-chart-N set on the root beats a parent's", () => {
-    useStyles("src/components/Chart.css");
+    useStyles("packages/core/src/components/Chart.css");
     const six = ["a", "b", "c", "d", "e", "f"].map((key) => ({ key }));
     const { container } = mount(() => (
       <div style={{ "--ds-chart-1": "red" }}>

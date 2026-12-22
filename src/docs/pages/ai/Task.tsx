@@ -1,9 +1,9 @@
 import { createSignal, For, onCleanup, Show } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Task, TaskTrigger, TaskContent, TaskItem, TaskItemFile, type TaskStatus } from "../../../components/ai/Task";
-import { Button } from "../../../components/Button";
-import { Badge } from "../../../components/Badge";
+import { Task, TaskTrigger, TaskContent, TaskItem, TaskItemFile, type TaskStatus } from "../../../../packages/core/src/components/ai/Task";
+import { Button } from "../../../../packages/core/src/components/Button";
+import { Badge } from "../../../../packages/core/src/components/Badge";
 import "./Task.css";
 
 const props: PropRow[] = [

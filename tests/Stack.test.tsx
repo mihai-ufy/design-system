@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Stack, type StackProps } from "../src/components/Stack";
+import { Stack, type StackProps } from "../packages/core/src/components/Stack";
 
 describe("Stack", () => {
   it.each([
@@ -13,7 +13,7 @@ describe("Stack", () => {
   ] as { name: string; props: StackProps; cls: string; gap: number; css: [string, string, string, boolean] }[])(
     "$name: exact classes and flex styles, the gap step as --ds-stack-gap next to an object style; children and other attributes pass through, its own props don't; children shrink and break inside the host",
     ({ props, cls, gap, css: [direction, align, justify, wrap] }) => {
-      useStyles("src/components/Stack.css");
+      useStyles("packages/core/src/components/Stack.css");
       const { container } = mount(() => <Stack style={{ color: "red" }} {...props} id="s" data-x="1"><div>hi</div></Stack>);
       const r = container.firstElementChild as HTMLElement;
       expect(r.className).toBe(cls);

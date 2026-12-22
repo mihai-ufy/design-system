@@ -1,10 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal, flush } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Modal } from "../src/components/Modal";
-import { Drawer } from "../src/components/Drawer";
-import { AlertDialog } from "../src/components/AlertDialog";
-import { Button } from "../src/components/Button";
+import { Modal } from "../packages/core/src/components/Modal";
+import { Drawer } from "../packages/core/src/components/Drawer";
+import { AlertDialog } from "../packages/core/src/components/AlertDialog";
+import { Button } from "../packages/core/src/components/Button";
 
 const dlg = () => document.querySelector('[role="dialog"]') as HTMLElement | null;
 type User = ReturnType<typeof mount>["user"];
@@ -24,7 +24,7 @@ describe("Modal", () => {
     expect([...container.querySelectorAll(".ds-modal__trigger")].map((t) => t.textContent)).toEqual(["Open"]);
   });
   it("labels dialog by title and description", async () => {
-    useStyles("src/components/Modal.css");
+    useStyles("packages/core/src/components/Modal.css");
     mount(() => <Modal defaultOpen title="My title" description="My desc" />);
     await settle();
     const d = dlg()!;
@@ -231,7 +231,7 @@ describe("Modal", () => {
     expect(dlg()).toBeNull();
   });
   it("actions wrap instead of crushing, and the panel uses border-box", async () => {
-    useStyles("src/components/Modal.css");
+    useStyles("packages/core/src/components/Modal.css");
     mount(() => <Modal defaultOpen title="x" actions={<button>Save</button>} />);
     await settle();
     expect(getComputedStyle(document.querySelector(".ds-modal__actions")!).flexWrap).toBe("wrap");

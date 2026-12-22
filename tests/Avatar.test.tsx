@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { createSignal } from "solid-js";
 import { mount, settle, useStyles } from "./helpers";
-import { Avatar, AvatarGroup } from "../src/components/Avatar";
+import { Avatar, AvatarGroup } from "../packages/core/src/components/Avatar";
 
 describe("Avatar", () => {
   it("exposes img role with accessible name", () => {
@@ -27,7 +27,7 @@ describe("Avatar", () => {
     expect(container.querySelector(".ds-avatar__fallback")!.textContent).toBe("??");
   });
   it("defaults to md circle; size and square shape apply", () => {
-    useStyles("src/components/Avatar.css");
+    useStyles("packages/core/src/components/Avatar.css");
     const { container } = mount(() => <Avatar name="Ada Lovelace" />);
     const fallback = getComputedStyle(container.querySelector(".ds-avatar__fallback")!);
     expect(fallback.overflowWrap).toBe("anywhere"); // a long custom fallback breaks inside its box
@@ -52,7 +52,7 @@ describe("Avatar", () => {
     expect(container.querySelector(".ds-avatar__fallback")).not.toBeNull();
   });
   it("AvatarGroup renders a group with children", () => {
-    useStyles("src/components/Avatar.css");
+    useStyles("packages/core/src/components/Avatar.css");
     const { container } = mount(() => <AvatarGroup><Avatar name="A B" /><Avatar name="C D" /></AvatarGroup>);
     const g = container.querySelector(".ds-avatar-group")!;
     expect(g.getAttribute("role")).toBe("group");

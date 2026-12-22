@@ -1,7 +1,7 @@
-import { Modal } from "../src/components/Modal";
+import { Modal } from "../packages/core/src/components/Modal";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { mount, settle } from "./helpers";
-import { Toaster, toast } from "../src/components/Toast";
+import { Toaster, toast } from "../packages/core/src/components/Toast";
 
 const toasts = () => Array.from(document.querySelectorAll(".ds-toast")) as HTMLElement[];
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));

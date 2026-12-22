@@ -1,7 +1,7 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Popover } from "../../../components/Popover";
-import { TextField } from "../../../components/TextField";
+import { Popover } from "../../../../packages/core/src/components/Popover";
+import { TextField } from "../../../../packages/core/src/components/TextField";
 
 const props: PropRow[] = [
   ["trigger", "JSX.Element", "-", "Required. Content of the trigger button: text or an icon, not a Button or another control (it would end up inside a button)."],

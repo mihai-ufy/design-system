@@ -1,5 +1,6 @@
 import { For } from "solid-js";
-import { Card, Icon, Text, type IconName } from "../../../../index";
+import { Card, Text } from "../../../../../packages/core/src/index";
+import { Icon, type IconName } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Feature grid", category: "Marketing", description: "Section heading with a responsive grid of icon feature cards.", height: 560 };

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { TextField } from "../src/components/TextField";
+import { TextField } from "../packages/core/src/components/TextField";
 
 const input = (c: HTMLElement) => c.querySelector("input")!;
 
@@ -163,7 +163,7 @@ describe("TextField", () => {
   });
 
   it("long label and hint break inside, and the control and affixes give up width in a narrow host", () => {
-    useStyles("src/components/TextField.css");
+    useStyles("packages/core/src/components/TextField.css");
     const { container } = mount(() => <TextField label="Supercalifragilisticexpialidocious" hint="Supercalifragilisticexpialidocious" prefix="https://" suffix=".com" />);
     const root = container.querySelector(".ds-textfield")!;
     const control = container.querySelector(".ds-textfield__control")!;

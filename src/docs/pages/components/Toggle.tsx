@@ -1,7 +1,7 @@
 import { createSignal, For } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Toggle } from "../../../components/Toggle";
+import { Toggle } from "../../../../packages/core/src/components/Toggle";
 
 const props: PropRow[] = [
   ["pressed", "boolean", "-", "Pressed state; setting it makes the toggle controlled."],

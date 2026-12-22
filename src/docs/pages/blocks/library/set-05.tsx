@@ -1,5 +1,6 @@
 import { createSignal, For } from "solid-js";
-import { AlertDialog, Badge, Button, Card, CodeBlock, Icon, Snippet, Text } from "../../../../index";
+import { AlertDialog, Badge, Button, Card, CodeBlock, Snippet, Text } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "API keys", category: "Settings", description: "Key list with copyable snippets, usage example and revoke confirmation.", height: 700 };

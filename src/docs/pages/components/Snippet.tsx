@@ -1,6 +1,6 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
-import { Snippet } from "../../../components/Snippet";
+import { Snippet } from "../../../../packages/core/src/components/Snippet";
 
 const props: PropRow[] = [
   ["text", "string", "-", "Text to display and copy (required). Shown on one line; the copy keeps the text as passed."],

@@ -1,5 +1,6 @@
 import { createSignal, For } from "solid-js";
-import { Badge, Button, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, Choicebox, Icon, Radio, Text } from "../../../../index";
+import { Badge, Button, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, Choicebox, Radio, Text } from "../../../../../packages/core/src/index";
+import { Icon } from "../../../../../packages/icons/src/icons/index";;
 import type { BlockMeta } from "../registry";
 
 export const meta: BlockMeta = { title: "Product detail with options", category: "Commerce", description: "Image carousel with size Choicebox, color Radio and add-to-cart.", height: 660 };
