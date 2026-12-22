@@ -1,5 +1,9 @@
 @layer ds {
-.ds-stack { display: flex; gap: var(--ds-stack-gap, var(--ds-space-3)); }
+.ds-stack { display: flex; gap: var(--ds-stack-gap, var(--ds-space-3)); box-sizing: border-box; min-width: 0; max-width: 100%; }
+/* A flex item keeps its min-content width unless told otherwise, so a long unbreakable word in a row (or a
+   column child wider than its host) pushed the stack past a 160px host (283px and 220px measured). Children
+   give up width first and break long words inside, so the stack stays inside its host. */
+.ds-stack > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .ds-stack--row { flex-direction: row; }
 .ds-stack--column { flex-direction: column; }
 .ds-stack--wrap { flex-wrap: wrap; }

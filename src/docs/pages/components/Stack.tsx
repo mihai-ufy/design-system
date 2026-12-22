@@ -5,13 +5,13 @@ import { Stack } from "../../../components/Stack";
 import "./Stack.css";
 
 const props: PropRow[] = [
-  ["direction", "\"row\" | \"column\"", "\"column\"", "Main axis."],
-  ["gap", "1 | 2 | 3 | 4 | 5 | 6", "3", "Space between children, a step of the --ds-space-* scale."],
-  ["align", "\"start\" | \"center\" | \"end\" | \"stretch\"", "\"stretch\"", "Cross-axis alignment (align-items)."],
-  ["justify", "\"start\" | \"center\" | \"end\" | \"between\"", "\"start\"", "Main-axis distribution (justify-content; between is space-between)."],
-  ["wrap", "boolean", "false", "Let children wrap onto new lines."],
-  ["class", "string", "-", "Extra class names."],
-  ["...rest", "div attributes", "-", "Forwarded to the div: id, role, aria-*, data-*, handlers. An object style is merged with the gap; a string style is dropped."],
+  ["direction", "\"row\" | \"column\"", "\"column\"", "Main axis. An unknown value reads as \"column\"."],
+  ["gap", "1 | 2 | 3 | 4 | 5 | 6", "3", "Space between children, a step of the --ds-space-* scale. A value that is not a whole 1…6 reads as 3."],
+  ["align", "\"start\" | \"center\" | \"end\" | \"stretch\"", "\"stretch\"", "Cross-axis alignment (align-items). An unknown value reads as \"stretch\"."],
+  ["justify", "\"start\" | \"center\" | \"end\" | \"between\"", "\"start\"", "Main-axis distribution (justify-content; between is space-between). An unknown value reads as \"start\"."],
+  ["wrap", "boolean", "false", "Let children wrap onto new lines. Only boolean `true` counts."],
+  ["class", "string", "-", "Extra class names. A blank or non-string class draws none."],
+  ["...rest", "div attributes", "-", "Forwarded to the div: id, role, aria-*, data-*, handlers. A string or object style is merged with the gap, and the gap step wins over a `--ds-stack-gap` in the caller's style."],
 ];
 
 export default function StackPage() {
@@ -45,6 +45,24 @@ export default function StackPage() {
   <For each={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}>{(n) => <div>Item {n}</div>}</For>
 </Stack>`}>
           <Stack direction="row" wrap gap={2} style={{ "max-width": "360px" }}><For each={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}>{(n) => <div class="stk__box">Item {n}</div>}</For></Stack>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="Children give up width and break long words inside, so a row or a column in a 160px host stays inside it instead of pushing the page sideways.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Stack direction="row" gap={2}>
+    <div>Supercalifragilisticexpialidocious</div>
+    <div>Second</div>
+  </Stack>
+  <Stack gap={2}>
+    <div>Supercalifragilisticexpialidocious</div>
+    <div>Second</div>
+  </Stack>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Stack direction="row" gap={2}><div class="stk__box">Supercalifragilisticexpialidocious</div><div class="stk__box">Second</div></Stack>
+            <Stack gap={2}><div class="stk__box">Supercalifragilisticexpialidocious</div><div class="stk__box">Second</div></Stack>
+          </div>
         </Example>
       </Section>
 
