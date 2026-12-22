@@ -23,3 +23,9 @@ export const testresults_never_empty_on_active_filter = always(() => trs.current
 export const testresults_pass_rate_in_bounds = always(() => trs.current.every((r) => r.now >= 0 && r.now <= 100));
 // Failure details aren't animated (unlike the suites): they are in the DOM exactly while their row is expanded.
 export const testresults_details_match_expanded = always(() => trs.current.every((r) => r.expandedOk));
+// The 200px narrow-host demo and the phone width keep every card inside its host, long words included.
+const fits = extract((s: State) => [...s.document.querySelectorAll(".ds-tr")].map((c) => c.scrollWidth <= c.clientWidth + 1));
+export const card_fits_its_host = always(() => fits.current.every(Boolean));
+// Degenerate durations must never leak NaN or Infinity into a meta line or a row time.
+const cleanText = extract((s: State) => [...s.document.querySelectorAll(".ds-tr")].map((c) => !/NaN|Infinity|undefined/.test(c.textContent ?? "")));
+export const no_nan_or_infinity_text = always(() => cleanText.current.every(Boolean));
