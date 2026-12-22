@@ -29,6 +29,16 @@ export default function ContextCardPage() {
         <span>Maintained by <ContextCard content={<><strong>Ada Lovelace</strong><br />Design systems engineer.</>}>@ada</ContextCard> (no link: the trigger is a button).</span>
       </Example>
 
+      <Example minHeight={120} code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <ContextCard href="/users/ada" content={<>Design systems engineer. <a href="/users/ada">https://example.com/users/ada-lovelace</a></>}>
+    @ada-lovelace-the-design-systems-engineer
+  </ContextCard>
+</div>`}>
+        <div style={{ width: "200px", "max-width": "100%" }}>
+          <ContextCard href="/users/ada" content={<>Design systems engineer. <a href="/users/ada">https://example.com/users/ada-lovelace</a></>}>@ada-lovelace-the-design-systems-engineer</ContextCard>
+        </div>
+      </Example>
+
       <Section title="Usage">
         <Code code={`import { ContextCard } from "@neaguio/design-system";
 

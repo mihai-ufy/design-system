@@ -3351,19 +3351,19 @@
           "name": "children",
           "type": "JSX.Element",
           "required": true,
-          "description": "Trigger content, rendered inside the trigger that reveals the card on hover or focus."
+          "description": "Trigger content, rendered inside the trigger that reveals the card on hover or focus. A blank one draws nothing."
         },
         {
           "name": "content",
           "type": "JSX.Element",
           "required": true,
-          "description": "Card content."
+          "description": "Card content. A blank one draws nothing."
         },
         {
           "name": "href",
           "type": "string",
           "required": false,
-          "description": "Link target for the trigger. Without it the trigger is a `<button>` instead of a link; it still takes keyboard focus, so hover and focus both open the card."
+          "description": "Link target for the trigger. Without it (or with a blank or dangerous one) the trigger is a `<button>` instead of a link; it still takes keyboard focus, so hover and focus both open the card."
         },
         {
           "name": "placement",
@@ -3381,19 +3381,19 @@
             "start",
             "end"
           ],
-          "description": "Preferred side (default `bottom-start`), flipped or shifted to stay in the viewport. `start`/`end` and the `-start`/`-end` alignments follow the text direction."
+          "description": "Preferred side (default `bottom-start`), flipped or shifted to stay in the viewport. `start`/`end` and the `-start`/`-end` alignments follow the text direction. An unknown one reads as `bottom-start`."
         },
         {
           "name": "openDelay",
           "type": "number",
           "required": false,
-          "description": "Milliseconds the pointer or focus rests on the trigger before the card opens (default 300)."
+          "description": "Milliseconds the pointer or focus rests on the trigger before the card opens (default 300). A non-finite value reads as the default, a negative one opens at once."
         },
         {
           "name": "closeDelay",
           "type": "number",
           "required": false,
-          "description": "Milliseconds after the pointer and focus leave the trigger and card before it closes (default 200); Escape and a press outside close it at once."
+          "description": "Milliseconds after the pointer and focus leave the trigger and card before it closes (default 200); Escape and a press outside close it at once. A non-finite value reads as the default, a negative one closes at once."
         }
       ],
       "tokens": [

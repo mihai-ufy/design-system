@@ -1,8 +1,8 @@
 @layer ds {
-.ds-contextcard__trigger { color: var(--ds-primary); text-decoration: underline; text-decoration-color: transparent; cursor: pointer; }
+.ds-contextcard__trigger { color: var(--ds-primary); text-decoration: underline; text-decoration-color: transparent; cursor: pointer; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 /* Without an href the trigger is a button: strip the button look, keep the link look. */
 button.ds-contextcard__trigger { background: none; border: 0; padding: 0; font: inherit; text-align: start; appearance: none; }
 .ds-contextcard__trigger:hover { text-decoration-color: currentColor; }
 .ds-contextcard__trigger:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; border-radius: var(--ds-radius-sm); }
-.ds-contextcard { max-width: 320px; overflow-wrap: break-word; transform-origin: var(--ds-floating-transform-origin); }
+.ds-contextcard { max-width: min(320px, calc(100vw - 2 * var(--ds-space-2))); overflow-wrap: break-word; transform-origin: var(--ds-floating-transform-origin); }
 }
