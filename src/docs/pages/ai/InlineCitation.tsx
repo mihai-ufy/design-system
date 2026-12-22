@@ -4,8 +4,8 @@ import { InlineCitation, InlineCitationText, InlineCitationCard, type CitationSo
 import "./InlineCitation.css";
 
 const cardProps: PropRow[] = [
-  ["sources", "CitationSource[]", "-", "Required, at least one. The badge shows the first source's host without www. (a URL that doesn't parse, such as a relative one, as is) plus +N for the others, and links to it in a new tab."],
-  ["openDelay", "number", "150", "Milliseconds the pointer or focus rests on the badge before the card opens. It closes 150 ms after both have left; Escape and a press outside close it at once."],
+  ["sources", "CitationSource[]", "-", "Required, at least one usable one (a non-blank, non-dangerous URL); sources without one are dropped, and if none remain the card draws nothing. The badge shows the first source's host without www. (a URL that doesn't parse, such as a relative one, as is) plus +N for the others, and links to it in a new tab."],
+  ["openDelay", "number", "150", "Milliseconds the pointer or focus rests on the badge before the card opens. A non-finite value reads as the default, a negative one opens at once. It closes 150 ms after both have left; Escape and a press outside close it at once."],
   ["children", "JSX.Element", "-", "Card content in place of the default arrows, counter and current source."],
 ];
 
@@ -85,6 +85,22 @@ const spec: CitationSource = { title: "Fetch Living Standard", url: "https://fet
               <InlineCitationCard sources={[web, mdn, spec]} />
             </InlineCitation>
           </p>
+        </Example>
+      </Section>
+
+      <Section title="In a narrow host" description="A long, unbreakable title or URL breaks inside the card instead of pushing the host sideways, and the card caps at the viewport.">
+        <Example minHeight={300} code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <InlineCitation>
+    <InlineCitationText>Backed by a long source name</InlineCitationText>
+    <InlineCitationCard sources={[{ title: "The-Extremely-Long-Unbreakable-Source-Title-Without-Spaces", url: "https://example.com/some/very/long/path/that/keeps/going/and/going", description: "A description with one unbreakablewordthatmustbreakinsideacard." }]} />
+  </InlineCitation>
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <InlineCitation>
+              <InlineCitationText>Backed by a long source name</InlineCitationText>
+              <InlineCitationCard sources={[{ title: "The-Extremely-Long-Unbreakable-Source-Title-Without-Spaces", url: "https://example.com/some/very/long/path/that/keeps/going/and/going", description: "A description with one unbreakablewordthatmustbreakinsideacard." }]} />
+            </InlineCitation>
+          </div>
         </Example>
       </Section>
 
