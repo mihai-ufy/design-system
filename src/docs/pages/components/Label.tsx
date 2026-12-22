@@ -56,6 +56,20 @@ export default function LabelPage() {
         </Example>
       </Section>
 
+      <Section title="Narrow hosts" description="In a 160px host a long unbreakable label breaks inside the host instead of pushing past it, and a wrapped control still goes on its own row under the text.">
+        <Example code={`<div style={{ width: "160px" }}>
+  <Label required>https://billing.example.com/invoices/very-long-unbreakable-token-1234567890
+    <input class="ds-input" type="text" required />
+  </Label>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Label required>https://billing.example.com/invoices/very-long-unbreakable-token-1234567890
+              <input class="ds-input" type="text" required />
+            </Label>
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={[<>Pair every input with a label via <code>for</code> and the input id.</>, "Place the label immediately before the control so peer-disabled styling applies."]}
