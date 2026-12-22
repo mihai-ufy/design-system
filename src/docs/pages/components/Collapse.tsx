@@ -13,10 +13,10 @@ const collapseProps: PropRow[] = [
   ["title", "JSX.Element", "required", "Trigger label."],
   ["children", "JSX.Element", "-", "Section content."],
   ["open / defaultOpen", "boolean", "-", "Controlled / initial state."],
-  ["onOpenChange", "(open: boolean) => void", "-", "Called on toggle."],
+  ["onOpenChange", "(open: boolean) => void", "-", "Called on toggle. Only a function counts."],
   ["disabled", "boolean", "false", "Prevents toggling."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size. Any other value reads as \"md\"."],
-  ["class", "string", "-", "Class for the root element."],
+  ["class", "string", "-", "Class for the root element. Blank or non-string values draw nothing."],
 ];
 
 const groupProps: PropRow[] = [
@@ -24,7 +24,7 @@ const groupProps: PropRow[] = [
   ["type", '"single" | "multiple"', '"single"', "Whether one or several items can be open."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size for every item."],
   ["value / defaultValue", "string[]", "-", "Open item values. Unknown, blank and duplicate values drop out."],
-  ["onChange", "(value: string[]) => void", "-", "Called when open items change."],
+  ["onChange", "(value: string[]) => void", "-", "Called when open items change. Only a function counts."],
   ["class", "string", "-", "Class for the root element."],
 ];
 
