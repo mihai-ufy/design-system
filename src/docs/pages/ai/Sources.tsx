@@ -20,19 +20,19 @@ const api: { name: string; desc: string; rows: PropRow[] }[] = [
     ["class", "string", "-", "Extra class names on the root <div>."],
   ] },
   { name: "SourcesTrigger", desc: "The toggle button: the label and a chevron that turns while open. Takes no class or other attributes.", rows: [
-    ["count", "number", "-", "Required. Number of sources, for the default label (\"Used 1 source\", \"Used 3 sources\"); required even with children."],
+    ["count", "number", "-", "Required. Number of sources, for the default label (\"Used 1 source\", \"Used 3 sources\"); fractions round down, negatives and non-finite values read as 0. Required even with children."],
     ["children", "JSX.Element", '"Used N sources"', "Replaces the default label; the chevron stays."],
   ] },
   { name: "SourcesContent", desc: "The list (<ul>) under the trigger; unmounted while closed, once its closing animation ends.", rows: [
     ["children", "JSX.Element", "-", "Source items."],
   ] },
   { name: "Source", desc: "A list item with a link that opens in a new tab.", rows: [
-    ["href", "string", "-", "Required. Link target."],
-    ["title", "string", "href", "Link text, after a book icon."],
+    ["href", "string", "-", "Required. Link target. A blank or dangerous (`javascript:`, `data:`, `vbscript:`) target renders nothing."],
+    ["title", "string", "href", "Link text, after a book icon. A blank title reads as the href."],
     ["children", "JSX.Element", "-", "Replaces the icon and the title inside the link."],
   ] },
   { name: "SourcesList", desc: "Shortcut: a Sources with a counting SourcesTrigger and one Source per item. Takes no open, onOpenChange or class.", rows: [
-    ["sources", "SourceItem[]", "-", "Required. Links to list, each { href, title }."],
+    ["sources", "SourceItem[]", "-", "Required. Links to list, each { href, title }; items without a usable href and repeats of an href are dropped, so the trigger counts the links drawn."],
     ["defaultOpen", "boolean", "false", "Initial open state."],
   ] },
 ];
@@ -69,6 +69,32 @@ export default function SourcesPage() {
           </SourcesContent>
         </Sources>
       </Example>
+
+      <Section title="In a narrow host" description={<>A long title or a bare URL ellipsizes inside a 200px host instead of pushing it sideways.</>}>
+        <Example
+          align="stretch"
+          class="src__demo"
+          code={`<div style={{ width: "min(100%, 200px)" }}>
+  <Sources defaultOpen>
+    <SourcesTrigger count={2} />
+    <SourcesContent>
+      <Source href="https://example.com/" title="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.example.com/path" />
+      <Source href="https://AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.example.com/path" />
+    </SourcesContent>
+  </Sources>
+</div>`}
+        >
+          <div style={{ width: "min(100%, 200px)" }}>
+            <Sources defaultOpen>
+              <SourcesTrigger count={2} />
+              <SourcesContent>
+                <Source href="https://example.com/" title="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.example.com/path" />
+                <Source href="https://AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.example.com/path" />
+              </SourcesContent>
+            </Sources>
+          </div>
+        </Example>
+      </Section>
 
       <Section title="Usage">
         <Code code={`import { SourcesList } from "@neaguio/design-system";
