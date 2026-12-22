@@ -16769,6 +16769,150 @@
       ]
     },
     {
+      "id": "app-07",
+      "title": "Photo journal app shell",
+      "category": "Application",
+      "description": "Phone-width journal: toolbar, filterable masonry feed with CardMedia, saved list, activity timeline and a speed dial for new entries.",
+      "file": "src/docs/pages/blocks/library/app-07.tsx",
+      "components": [
+        {
+          "name": "Paper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Toolbar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "IconButton",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Chip",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Masonry",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "CardMedia",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "List",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListSubheader",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListDivider",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListItem",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListItemAvatar",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Avatar",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListItemText",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Timeline",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TimelineItem",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TimelineSeparator",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TimelineConnector",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TimelineDot",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TimelineContent",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "SpeedDial",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "BottomNavigation",
+          "required": false,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",

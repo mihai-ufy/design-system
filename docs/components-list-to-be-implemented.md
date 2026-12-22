@@ -177,6 +177,30 @@ itself was the gap:
 
 What was checked and left alone: `CardHeader`/`CardActions`/`CardContent` stay hand-arranged children — `Card` already takes a `title` heading and a `footer` action row, and a header with an avatar slot is a layout a `Stack` draws; `Tab`/`TabPanel` stay array-driven in `Tabs`, `MenuList`/`MenuItem` stay in `Menu`'s entries, `SpeedDialAction`/`SpeedDialIcon` stay `SpeedDial`'s action array and custom `icon`/`openIcon`, and `Step*` stay `Stepper`'s array-driven steps (as before). `ToggleButton`/`ToggleButtonGroup` stay covered by `Toggle`/`ToggleGroup` (aria-pressed, single/multiple, roving), `TransferList` stays a composition of `List`/`ListItemButton`/`Checkbox`, `Box` stays a plain `div`, `Hidden` stays out, and `Backdrop`/`Portal`/`Popper`/`ClickAwayListener` stay internal. `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
 
+## Run 28 — first block run (no new component)
+
+Runs 19–27 cleared every Missing/Partial row, but their components had no block
+showcasing them: `Toolbar`, `Timeline`, `Fab`, `MobileStepper`, `NumberField`,
+`FormGroup`, `Masonry`, `CardMedia`, `SwipeableDrawer` and `BottomNavigation`
+appeared in no `src/docs/pages/blocks/library` file, so the catalog's newest
+behaviour was only ever seen on its own docs page. This run therefore adds a
+block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 28 | **`app-07` — Photo journal app shell** (Application) | One coherent phone-width journal that puts the unshowcased components to work together: `Toolbar` + `Badge` + `IconButton` header, selectable `Chip` filters over a `Masonry` feed of `Card`/`CardMedia` entries, bookmark-to-`List` saved view, `Timeline` activity, `Rating` profile, and a `SpeedDial` over `BottomNavigation`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-07` answers with its 27 components in order. |
+
+What was checked and left alone: `Fab`, `MobileStepper`, `NumberField`,
+`FormGroup` and `SwipeableDrawer` stay unshowcased — each needs a host (a
+quantity step, a grouped-control set, a drawer) a journal shell would force,
+so a forced showcase would be worse than none. The `ai-04` preview overflow
+Bombadil flagged against `vite preview` is a pre-existing build quirk (the
+production build drops the token-only CSS files, so icon sizes collapse), not
+a block bug: on the dev server, after `npm run build:lib`, `ai-04` renders at
+16px icons and the full `blocks` Bombadil spec passes. Fixing the token-CSS
+drop belongs to the build pipeline, not a block. Every other MUI/shadcn entry
+already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
