@@ -2,8 +2,9 @@
 /* Base (the md size), its RTL flip, then the size modifiers. */
 .ds-switch { position: relative; display: inline-flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-text-md); color: var(--ds-text); min-width: 0; }
 /* flex: none: a long label wraps instead of squeezing the track. */
-.ds-switch__control { position: relative; flex: none; display: inline-flex; align-items: center; width: 40px; height: 22px; padding: 2px; border-radius: var(--ds-radius-full); background: var(--ds-border); cursor: pointer; transition: background var(--ds-duration-fast); }
-/* The sm track renders 22px tall, under the 24px minimum target: the hit area grows 2px past the track on every side without changing what is drawn. */
+/* border-box: the declared 40x22 (32x18 sm, 48x26 lg) is the rendered box; padding stays inside it, so the thumb travel (inner width minus thumb) is unchanged. */
+.ds-switch__control { position: relative; box-sizing: border-box; flex: none; display: inline-flex; align-items: center; width: 40px; height: 22px; padding: 2px; border-radius: var(--ds-radius-full); background: var(--ds-border); cursor: pointer; transition: background var(--ds-duration-fast); }
+/* The md track renders 22px tall, under the 24px minimum target: the hit area grows 2px past the track on every side without changing what is drawn. */
 .ds-switch__control::before { content: ""; position: absolute; inset: -2px; }
 .ds-switch__control[data-checked] { background: var(--ds-primary); }
 .ds-switch__input:focus-visible + .ds-switch__control { outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); }
@@ -14,6 +15,8 @@
 [dir="rtl"] .ds-switch__thumb[data-checked] { transform: translateX(-18px); }
 .ds-switch--sm { font-size: var(--ds-text-sm); }
 .ds-switch--sm .ds-switch__control { width: 32px; height: 18px; }
+/* The sm track is 18px tall in the border-box, so its hit strip needs 3px past it to reach 24px. */
+.ds-switch--sm .ds-switch__control::before { inset: -3px; }
 .ds-switch--sm .ds-switch__thumb { width: 14px; height: 14px; }
 .ds-switch--sm .ds-switch__thumb[data-checked] { transform: translateX(14px); }
 [dir="rtl"] .ds-switch--sm .ds-switch__thumb[data-checked] { transform: translateX(-14px); }

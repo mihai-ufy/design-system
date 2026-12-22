@@ -10364,21 +10364,21 @@
           "name": "checked",
           "type": "boolean",
           "required": false,
-          "description": "On state (controlled): a press only calls onChange, and the input keeps this value until you change it."
+          "description": "On state (controlled): a press only calls onChange, and the input keeps this value until you change it. Only boolean `true`/`false` count; any other value reads as uncontrolled."
         },
         {
           "name": "defaultChecked",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "On state when uncontrolled, and the state a form reset returns to. Default false."
+          "description": "On state when uncontrolled, and the state a form reset returns to. Default false; only the boolean `true` counts."
         },
         {
           "name": "disabled",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disables the input (it leaves the Tab order) and dims the whole control. Default false."
+          "description": "Disables the input (it leaves the Tab order) and dims the whole control. Default false; only the boolean `true` counts."
         },
         {
           "name": "size",
@@ -10390,31 +10390,31 @@
             "md",
             "lg"
           ],
-          "description": "Track, thumb and label text size. Default \"md\"."
+          "description": "Track, thumb and label text size. Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "name",
           "type": "string",
           "required": false,
-          "description": "Form field name; the form posts `name=on` while the switch is on and nothing while it is off."
+          "description": "Form field name; the form posts `name=on` while the switch is on and nothing while it is off. A blank name draws no `name` attribute."
         },
         {
           "name": "onChange",
           "type": "(checked: boolean) = void",
           "required": false,
-          "description": "Called with the new state when the user toggles it, and when a form reset changes it (uncontrolled)."
+          "description": "Called with the new state when the user toggles it, and when a form reset changes it (uncontrolled). Only a function counts."
         },
         {
           "name": "class",
           "type": "string",
           "required": false,
-          "description": "Class for the root element."
+          "description": "Class for the root element. A non-string class draws none."
         },
         {
           "name": "title",
           "type": "string",
           "required": false,
-          "description": "Tooltip text for the whole control (the `title` attribute of the root element)."
+          "description": "Tooltip text for the whole control (the `title` attribute of the root element). A blank title draws no attribute."
         }
       ],
       "tokens": [
