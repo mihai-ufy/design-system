@@ -1,9 +1,14 @@
 @layer ds {
-.ds-checkpoint { display: flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-text-muted);
-  font-size: var(--ds-text-sm); min-width: 0; }
+.ds-checkpoint { display: flex; align-items: center; gap: var(--ds-space-2); box-sizing: border-box; min-width: 0; max-width: 100%;
+  color: var(--ds-text-muted); font-size: var(--ds-text-sm); }
 .ds-checkpoint__icon { display: inline-flex; flex: none; }
-.ds-checkpoint__label { font-size: var(--ds-text-xs); white-space: nowrap; }
-.ds-checkpoint__rule { flex: 1; height: 1px; background: var(--ds-border); }
+/* The label gives up width first in a narrow host and breaks long words inside it, instead of pushing the
+   trigger and the rule past the host: nowrap + a flex item's min-width: auto did exactly that. */
+.ds-checkpoint__label { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: var(--ds-text-xs); }
+/* The trigger is a flex item through Tooltip's wrapper span when a tooltip is set, and directly otherwise:
+   pin both, or the row shrinks the button (and its tooltip wrapper) instead of the label. */
+.ds-checkpoint > .ds-tooltip-trigger, .ds-checkpoint > button { flex: 0 0 auto; }
+.ds-checkpoint__rule { flex: 1 1 auto; min-width: 0; height: 1px; background: var(--ds-border); }
 .ds-checkpoint--active { color: var(--ds-primary-hover); }
 .ds-checkpoint--active .ds-checkpoint__rule { background: var(--ds-primary); }
 }

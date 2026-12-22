@@ -7,22 +7,23 @@ import { Checkpoint, CheckpointIcon, CheckpointLabel, CheckpointTrigger } from "
 import "./Checkpoint.css";
 
 const checkpointProps: PropRow[] = [
-  ["active", "boolean", "false", "Highlights the checkpoint as the currently restored point."],
-  ["children", "JSX.Element", "-", "Icon, label and trigger parts, followed automatically by a rule."],
+  ["active", "boolean", "false", "Highlights the checkpoint as the currently restored point. Only boolean `true` counts."],
+  ["children", "JSX.Element", "-", "Icon, label and trigger parts, followed automatically by a rule. A blank one draws nothing, not a stray rule."],
   ["class", "string", "-", "Extra class names. Other div attributes are forwarded."],
 ];
 
 const iconProps: PropRow[] = [
-  ["children", "JSX.Element", "bookmark icon", "Custom icon replacing the default bookmark."],
+  ["children", "JSX.Element", "bookmark icon", "Custom icon replacing the default bookmark. A blank one draws the default."],
 ];
 
 const labelProps: PropRow[] = [
-  ["children", "JSX.Element", "-", "Small muted text, e.g. a timestamp."],
+  ["children", "JSX.Element", "-", "Small muted text, e.g. a timestamp. A blank one draws nothing."],
 ];
 
 const triggerProps: PropRow[] = [
-  ["tooltip", "JSX.Element", "-", "Tooltip content shown on hover and focus."],
+  ["tooltip", "JSX.Element", "-", "Tooltip content shown on hover and focus. A blank one draws no tooltip."],
   ["onClick", "(e: MouseEvent) => void", "-", "Called to restore. All Button props are accepted (variant, size, disabled...)."],
+  ["children", "JSX.Element", "-", "Button label. A blank one with no `aria-label` draws no button."],
   ["variant", "ButtonProps[\"variant\"]", '"ghost"', "Button variant."],
   ["size", "ButtonProps[\"size\"]", '"sm"', "Button size."],
 ];
@@ -79,6 +80,28 @@ export default function CheckpointPage() {
           <Button variant="secondary" size="sm" onClick={() => { setMsgs(initial); setActive(null); }}>Reset</Button>
         </div>
       </Example>
+
+      <Section title="Narrow hosts" description="In a 160px host the label gives up width first and breaks long unbreakable words inside the box, while the icon and the Restore trigger keep their size.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Checkpoint>
+    <CheckpointIcon />
+    <CheckpointLabel>checkpoint-before-the-long-redesign</CheckpointLabel>
+    <CheckpointTrigger tooltip="Restore checkpoint" aria-label="Restore checkpoint" onClick={() => {}}>
+      Restore
+    </CheckpointTrigger>
+  </Checkpoint>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Checkpoint>
+              <CheckpointIcon />
+              <CheckpointLabel>checkpoint-before-the-long-redesign</CheckpointLabel>
+              <CheckpointTrigger tooltip="Restore checkpoint" aria-label="Restore checkpoint" onClick={() => {}}>
+                Restore
+              </CheckpointTrigger>
+            </Checkpoint>
+          </div>
+        </Example>
+      </Section>
 
       <Section title="Usage">
         <Code code={`import {

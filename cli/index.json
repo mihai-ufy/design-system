@@ -2554,7 +2554,7 @@
         "from": "@neaguio/design-system/checkpoint"
       },
       "file": "src/components/ai/Checkpoint.tsx",
-      "description": "A marked point in a conversation: icon, label/actions and a rule. Compose with CheckpointIcon, CheckpointLabel and CheckpointTrigger.",
+      "description": "A marked point in a conversation: icon, label/actions and a rule. Compose with CheckpointIcon, CheckpointLabel and CheckpointTrigger. A blank one draws nothing, not a stray rule.",
       "inherits": [
         "JSX.HTMLAttributes<HTMLDivElement>"
       ],
@@ -2563,7 +2563,8 @@
           "name": "active",
           "type": "boolean",
           "required": false,
-          "description": "Marks this checkpoint as the one currently restored/active."
+          "default": "false",
+          "description": "Marks this checkpoint as the one currently restored/active. Default false; only boolean `true` counts."
         }
       ],
       "tokens": [
@@ -2629,7 +2630,7 @@
         "from": "@neaguio/design-system/checkpoint"
       },
       "file": "src/components/ai/Checkpoint.tsx",
-      "description": "Ghost button (with optional tooltip) that restores the conversation to this checkpoint.",
+      "description": "Ghost button (with optional tooltip) that restores the conversation to this checkpoint. Unnamed and blank draws nothing, not an empty button.",
       "inherits": [
         "ButtonProps"
       ],
@@ -2638,7 +2639,7 @@
           "name": "tooltip",
           "type": "JSX.Element",
           "required": false,
-          "description": "Tooltip text shown on hover/focus."
+          "description": "Tooltip text shown on hover/focus. A blank one draws no tooltip."
         }
       ],
       "tokens": [
