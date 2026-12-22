@@ -21,3 +21,14 @@ export const questionnaire_has_legend = always(() => qs.current.every((q) => q.l
 export const questionnaire_describedby_resolves = always(() => qs.current.every((q) => !q.danglingRef));
 export const questionnaire_last_step_submits = always(() => qs.current.every((q) => (q.now === q.max) === q.buttons.includes("Submit")));
 export const questionnaire_radio_single_choice = always(() => qs.current.every((q) => q.radios === 0 || q.checked <= 1));
+// Geometry, not just structure: every form (including the 160px narrow-host demo) stays inside its host with
+// nothing scrolling sideways, and every choice and action button stays inside the form.
+const fit = extract((s: State) => [...s.document.querySelectorAll("form.ds-questionnaire")].map((f) => {
+  const r = f.getBoundingClientRect(), parent = f.parentElement?.getBoundingClientRect();
+  const inside = (el: Element | null) => !el || (() => { const b = el.getBoundingClientRect(); return b.left >= r.left - 1 && b.right <= r.right + 1; })();
+  return { fitsParent: !parent || (r.left >= parent.left - 1 && r.right <= parent.right + 1),
+    noSideways: f.scrollWidth <= f.clientWidth + 1,
+    choicesInside: [...f.querySelectorAll(".ds-questionnaire__choice")].every(inside),
+    actionsInside: [...f.querySelectorAll(".ds-questionnaire__actions button")].every(inside) };
+}));
+export const questionnaire_fits_host_with_its_contents = always(() => fit.current.every((f) => f.fitsParent && f.noSideways && f.choicesInside && f.actionsInside));
