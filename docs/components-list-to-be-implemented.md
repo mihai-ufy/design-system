@@ -32,7 +32,7 @@ rather than assume.
 | 2 | **Rating** | MUI | ✅ **Run 2 (this run).** Star rating input: keyboard-operable `radiogroup` of `role="radio"` stars, `precision={0.5}` half steps, `max` capped at 10, `readOnly`/`disabled`. No equivalent anywhere. |
 | 3 | **Stepper** | MUI | ✅ **Run 3 (this run).** Multi-step progress: horizontal + vertical, `alternativeLabel`, linear by default (`nonLinear` to jump), completed checks, active-step `content`. No equivalent; `Progress`/`Gauge` are single-value meters. |
 | 4 | **IconButton** | MUI | ✅ **Run 4 (this run).** Icon-only button with a guaranteed square hit area (32/40/48px), `default`/`primary`/`danger` tonal variants and `circle`/`square` shapes, `aria-label` forwarded, `type` always `"button"`. No longer wrap an `<Icon>` in `Button` by hand. |
-| 5 | **Link** | MUI | Text link with underline/colour behaviour distinct from `Button`'s `ButtonLink`. Decide first whether `ButtonLink` already covers it — may close as Covered. |
+| 5 | **Link** | MUI | ✅ **Run 5 (this run).** `ButtonLink` is button-styled (padding, fill, fixed height); `Link` is an inline text anchor — `color`/`underline`/`size` variants, no chrome, safe-`href` and `target="_blank"` guards as in `ButtonLink`. |
 | 6 | **AppBar** (Navbar) | MUI | Top app bar: title, actions, elevation. T-79 shipped a docs navbar, not a library component. |
 | 7 | **BottomNavigation** | MUI | Mobile bottom tab bar with active indicator. No equivalent (`Tabs` is content, not navigation chrome). |
 | 8 | **SpeedDial** | MUI | Floating action button that expands into actions. Bigger: needs `layer`/`floating` work like `Menu`. |

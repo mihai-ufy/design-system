@@ -5851,6 +5851,73 @@
       ]
     },
     {
+      "name": "Link",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "link",
+      "import": {
+        "name": "Link",
+        "from": "@neaguio/design-system/link"
+      },
+      "file": "packages/core/src/components/Link.tsx",
+      "description": "An inline text link (`<a href>`), distinct from `ButtonLink`, which is a link styled as a button: no padding, no background and no fixed height, so it sits inside a sentence or a paragraph and takes the surrounding font by default. Every native anchor attribute is forwarded; `target=\"_blank\"` gets `rel=\"noopener noreferrer\"` unless you pass a non-blank `rel`.",
+      "inherits": [
+        "Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, \"color\">"
+      ],
+      "props": [
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "description": "Link target. A blank or dangerous (`javascript:`/`data:`/`vbscript:`) href draws no `href`, so it navigates nowhere."
+        },
+        {
+          "name": "color",
+          "type": "LinkColor",
+          "required": false,
+          "default": "\"primary\"",
+          "description": "Colour. Default \"primary\"; any other value reads as \"primary\". \"inherit\" takes the surrounding text colour."
+        },
+        {
+          "name": "underline",
+          "type": "LinkUnderline",
+          "required": false,
+          "description": "\"hover\" underlines on hover and focus (the default); \"always\" always underlines; \"none\" never does. Any other value reads as \"hover\"."
+        },
+        {
+          "name": "size",
+          "type": "LinkSize",
+          "required": false,
+          "default": "\"inherit\"",
+          "description": "Font size. Default \"inherit\" (the surrounding text); any other value reads as \"inherit\"."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Link text. Blank or empty children draw nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-danger-text",
+        "--ds-focus",
+        "--ds-primary-text",
+        "--ds-ring",
+        "--ds-success-text",
+        "--ds-text-lg",
+        "--ds-text-md",
+        "--ds-text-secondary",
+        "--ds-text-sm",
+        "--ds-warning-text"
+      ]
+    },
+    {
       "name": "LoadingDots",
       "package": "@neaguio/design-system",
       "kind": "component",
