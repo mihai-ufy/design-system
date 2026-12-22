@@ -4,7 +4,7 @@ import { ButtonGroup, ButtonGroupSeparator } from "../../../components/ButtonGro
 import { Button } from "../../../components/Button";
 
 const props: PropRow[] = [
-  ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Layout direction; merges borders and radii along that axis."],
+  ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Layout direction; merges borders and radii along that axis. Any other value reads as \"horizontal\"."],
   ["label", "string", "-", "Accessible name, rendered as aria-label."],
   ["class", "string", "-", "Extra class names."],
   ["ButtonGroupSeparator orientation", '"horizontal" | "vertical"', "group", "Direction of the divider line; defaults to the enclosing group's (vertical in a horizontal group, horizontal in a vertical one)."],
@@ -66,7 +66,7 @@ export default function ButtonGroupPage() {
         </Example>
       </Section>
 
-      <Section title="With separator" description="Use a separator between adjacent buttons with the same variant if borders would blur.">
+      <Section title="With separator" description="Use a separator between adjacent buttons with the same variant if borders would blur. Buttons next to a separator keep their own corners and border, so the divider stays visible between them.">
         <Example code={`<ButtonGroup label="Actions">
   <Button variant="secondary">Save</Button>
   <ButtonGroupSeparator />
@@ -91,7 +91,7 @@ export default function ButtonGroupPage() {
         <ul>
           <li>Renders <code>role="group"</code>; <code>label</code> sets its accessible name.</li>
           <li>Each button stays an individually focusable control in DOM order.</li>
-          <li>The focused or hovered button is raised so its outline is not clipped by neighbours.</li>
+          <li>The focused or hovered button is raised so its outline is not clipped by neighbours, without lifting it out of the seam.</li>
           <li>The separator uses <code>role="separator"</code> with <code>aria-orientation</code>.</li>
         </ul>
       </Section>

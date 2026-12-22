@@ -1404,16 +1404,18 @@
           "name": "orientation",
           "type": "\"horizontal\" | \"vertical\"",
           "required": false,
+          "default": "\"horizontal\"",
           "values": [
             "horizontal",
             "vertical"
-          ]
+          ],
+          "description": "Layout direction. Any other value reads as \"horizontal\". Default \"horizontal\"."
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name for the group."
+          "description": "Accessible name for the group. A blank or non-string name draws no `aria-label`."
         }
       ],
       "tokens": [
@@ -1446,7 +1448,7 @@
             "horizontal",
             "vertical"
           ],
-          "description": "Line direction. Defaults to the enclosing group's: \"vertical\" in a horizontal group, \"horizontal\" in a vertical one."
+          "description": "Line direction. Any other value reads as the enclosing group's; defaults to the enclosing group's: \"vertical\" in a horizontal group, \"horizontal\" in a vertical one."
         }
       ],
       "tokens": [
