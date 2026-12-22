@@ -10,14 +10,14 @@ const opts = [
 ];
 
 const props: PropRow[] = [
-  ["options", "ChoiceboxOption[]", "required", "The cards: value (submitted and reported), label (the title), optional description and disabled."],
+  ["options", "ChoiceboxOption[]", "required", "The cards: value (submitted and reported), label (the title), optional description and disabled. Entries without a usable value or a non-blank label, and duplicate values, draw nothing; a non-array reads as no options."],
   ["label", "JSX.Element", "-", "Group label and accessible name (Choicebox takes no aria-label)."],
-  ["value", "string[]", "-", "Selected values (controlled); single mode holds at most one."],
+  ["value", "string[]", "-", "Selected values (controlled); single mode holds at most one (the first usable value wins). Non-arrays, unknown and duplicate values drop out."],
   ["defaultValue", "string[]", "[]", "Initial selection when uncontrolled."],
-  ["multiple", "boolean", "false", "Checkbox behavior instead of radio."],
-  ["disabled", "boolean", "false", "Disables every card."],
-  ["name", "string", "generated", "Form field name; each picked card submits its value under it."],
-  ["class", "string", "-", "Extra class names on the root; no other attributes are forwarded."],
+  ["multiple", "boolean", "false", "Checkbox behavior instead of radio. Only boolean true counts."],
+  ["disabled", "boolean", "false", "Disables every card. Only boolean true counts."],
+  ["name", "string", "generated", "Form field name; each picked card submits its value under it. A blank or non-string one reads as the generated name."],
+  ["class", "string", "-", "Extra class names on the root; no other attributes are forwarded. Only a non-blank string counts."],
   ["onChange", "(value: string[]) => void", "-", "Called with the new selection on each pick, also when controlled. In single mode a pick can be changed but not cleared."],
 ];
 
@@ -71,6 +71,20 @@ const opts = [
             { value: "long", label: "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", description: "Hosted at https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd" },
             { value: "short", label: "Short", description: "Fits easily." },
           ]} />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="In a 160px host the grid drops to one card per row and a long unbreakable title breaks inside the card instead of pushing the mark out.">
+        <Example code={`<div style={{ width: "160px" }}>
+  <Choicebox label="Project" options={[
+    { value: "long", label: "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" },
+  ]} />
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Choicebox label="Project" options={[
+              { value: "long", label: "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" },
+            ]} />
+          </div>
         </Example>
       </Section>
 

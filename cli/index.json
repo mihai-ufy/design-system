@@ -2674,58 +2674,58 @@
           "name": "options",
           "type": "ChoiceboxOption[]",
           "required": true,
-          "description": "The cards, in order."
+          "description": "The cards, in order. Entries without a usable value or a non-blank label, and duplicate values (first wins), draw nothing; a non-array reads as no options."
         },
         {
           "name": "label",
           "type": "JSX.Element",
           "required": false,
-          "description": "Group label shown above the cards, also the group's accessible name (Choicebox takes no aria-label)."
+          "description": "Group label shown above the cards, also the group's accessible name (Choicebox takes no aria-label). A blank one draws nothing."
         },
         {
           "name": "value",
           "type": "string[]",
           "required": false,
-          "description": "Selected values; setting it makes the component controlled. Always an array; single-select holds at most one."
+          "description": "Selected values; setting it makes the component controlled. Always an array; single-select holds at most one. Non-arrays, non-string entries, duplicates and values with no card read as no selection (or drop out)."
         },
         {
           "name": "defaultValue",
           "type": "string[]",
           "required": false,
           "default": "[]",
-          "description": "Initial selection when uncontrolled. Default []."
+          "description": "Initial selection when uncontrolled. Default []. Cleaned the same way as `value`."
         },
         {
           "name": "multiple",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Allow several choices (checkboxes) instead of one (radios). Default false."
+          "description": "Allow several choices (checkboxes) instead of one (radios). Default false. Only boolean `true` counts."
         },
         {
           "name": "disabled",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disables every card. Default false."
+          "description": "Disables every card. Default false. Only boolean `true` counts."
         },
         {
           "name": "name",
           "type": "string",
           "required": false,
-          "description": "Form field name of the inputs; each picked card submits its value under it. Default: a generated name."
+          "description": "Form field name of the inputs; each picked card submits its value under it. Default: a generated name. A blank or non-string one reads as the generated name."
         },
         {
           "name": "class",
           "type": "string",
           "required": false,
-          "description": "Extra class on the root; Choicebox forwards no other attributes."
+          "description": "Extra class on the root; Choicebox forwards no other attributes. Only a non-blank string counts."
         },
         {
           "name": "onChange",
           "type": "(value: string[]) = void",
           "required": false,
-          "description": "Called with the new selection on each pick, also when controlled. In single mode, picking the picked card again does nothing: a pick can be changed but not cleared."
+          "description": "Called with the new selection on each pick, also when controlled. Only a function counts. In single mode, picking the picked card again does nothing: a pick can be changed but not cleared."
         }
       ],
       "tokens": [
