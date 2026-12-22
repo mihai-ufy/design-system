@@ -9,10 +9,12 @@ const otps = extract((s: State) => [...s.document.querySelectorAll(".ds-input-ot
   const vals = slots.map((i) => i.value);
   const hidden = o.querySelector<HTMLInputElement>("input[type=hidden]");
   const firstEmpty = vals.indexOf("");
-  return { n: slots.length, vals, hidden: hidden?.value ?? null, role: o.getAttribute("role"), named: !!o.getAttribute("aria-label"), contiguous: firstEmpty === -1 || vals.slice(firstEmpty).every((v) => v === ""), tabStop: slots.findIndex((i) => i.tabIndex === 0), expectedTab: firstEmpty === -1 ? slots.length - 1 : firstEmpty };
+  return { n: slots.length, vals, hidden: hidden?.value ?? null, role: o.getAttribute("role"), named: (o.getAttribute("aria-label") ?? "").trim().length > 0, contiguous: firstEmpty === -1 || vals.slice(firstEmpty).every((v) => v === ""), tabStop: slots.findIndex((i) => i.tabIndex === 0), expectedTab: firstEmpty === -1 ? slots.length - 1 : firstEmpty };
 }));
 export const slots_hold_single_chars = always(() => otps.current.every((o) => o.vals.every((v) => v.length <= 1)));
 export const otp_is_labelled_group = always(() => otps.current.every((o) => o.role === "group" && o.named));
+// A degenerate length drew no slots at all: every group keeps at least one slot.
+export const otp_has_slots = always(() => otps.current.every((o) => o.n >= 1));
 export const hidden_input_matches_slots = always(() => otps.current.every((o) => o.hidden === null || o.hidden === o.vals.join("")));
 
 export const single_tab_stop_on_next_slot = always(() => otps.current.every((o) => o.tabStop === o.expectedTab));

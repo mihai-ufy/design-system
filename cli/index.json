@@ -5015,31 +5015,31 @@
           "name": "length",
           "type": "number",
           "required": false,
-          "description": "Number of slots (default 6)."
+          "description": "Number of slots (default 6). A non-finite, non-numeric or sub-1 length reads as 6; fractions round down."
         },
         {
           "name": "value",
           "type": "string",
           "required": false,
-          "description": "The code; setting it makes the component controlled."
+          "description": "The code; setting it makes the component controlled. A finite number coerces to its digits; anything else reads as empty."
         },
         {
           "name": "defaultValue",
           "type": "string",
           "required": false,
-          "description": "Initial value when uncontrolled (default \"\")."
+          "description": "Initial value when uncontrolled (default \"\"). A finite number coerces to its digits; anything else reads as empty."
         },
         {
           "name": "onChange",
           "type": "(value: string) = void",
           "required": false,
-          "description": "Called with the new value on every edit, also when controlled."
+          "description": "Called with the new value on every edit, also when controlled. Only a function counts."
         },
         {
           "name": "onComplete",
           "type": "(value: string) = void",
           "required": false,
-          "description": "Fires each time the code becomes complete (every slot filled), so again after a cleared slot is refilled."
+          "description": "Fires each time the code becomes complete (every slot filled), so again after a cleared slot is refilled. Only a function counts."
         },
         {
           "name": "type",
@@ -5049,31 +5049,31 @@
             "number",
             "text"
           ],
-          "description": "\"number\" (default) accepts digits only; \"text\" accepts ASCII letters and digits. Other characters are dropped."
+          "description": "\"number\" (default) accepts digits only; \"text\" accepts ASCII letters and digits. Other characters are dropped. Any other value reads as \"number\"."
         },
         {
           "name": "disabled",
           "type": "boolean",
           "required": false,
-          "description": "Disables every slot."
+          "description": "Disables every slot. Only boolean `true` counts."
         },
         {
           "name": "invalid",
           "type": "boolean",
           "required": false,
-          "description": "Sets aria-invalid on every slot and a danger border."
+          "description": "Sets aria-invalid on every slot and a danger border. Only boolean `true` counts."
         },
         {
           "name": "name",
           "type": "string",
           "required": false,
-          "description": "Name of a hidden input carrying the value for form submission."
+          "description": "Name of a hidden input carrying the value for form submission. A blank or non-string name draws no hidden input."
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name of the group (default \"One-time code\"); an `aria-label` attribute is replaced by it."
+          "description": "Accessible name of the group (default \"One-time code\"). A blank or non-string name reads as the default; a direct `aria-label` names the group when `label` is blank or absent."
         }
       ],
       "tokens": [
