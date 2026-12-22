@@ -19,20 +19,32 @@ export interface CalendarProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, 
 }
 
 const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+/** A real date: a non-Date or an invalid Date reads as unset, so it can never disable every day or crash formatting. */
+const validDate = (d: unknown): d is Date => d instanceof Date && Number.isFinite(d.getTime());
 const same = (a?: Date | null, b?: Date | null) => !!a && !!b && day(a).getTime() === day(b).getTime();
 const add = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 
 export function Calendar(props: CalendarProps) {
   const rest = omit(props, "value", "defaultValue", "onChange", "min", "max", "weekStart", "locale", "class");
   const [selected, select] = useControllable<Date | null>(() => props.value, props.defaultValue ?? null, (d) => d && props.onChange?.(d));
-  const beforeMin = (d: Date) => !!props.min && day(d) < day(props.min);
-  const afterMax = (d: Date) => !!props.max && day(d) > day(props.max);
+  const selectedDate = () => (validDate(selected()) ? selected()! : null);
+  // A max before the min is an empty range that would disable every day; keep min and drop max.
+  const min = () => (validDate(props.min) ? day(props.min) : undefined);
+  const max = () => (validDate(props.max) && (!min() || day(props.max) >= min()!) ? day(props.max) : undefined);
+  const beforeMin = (d: Date) => !!min() && day(d) < min()!;
+  const afterMax = (d: Date) => !!max() && day(d) > max()!;
   const disabled = (d: Date) => beforeMin(d) || afterMax(d);
-  const clamp = (d: Date) => day(beforeMin(d) ? props.min! : afterMax(d) ? props.max! : d);
-  const [focus, setFocusRaw] = createSignal(untrack(() => clamp(selected() ?? new Date())));
+  const clamp = (d: Date) => day(beforeMin(d) ? min()! : afterMax(d) ? max()! : d);
+  const [focus, setFocusRaw] = createSignal(untrack(() => clamp(selectedDate() ?? new Date())));
   /** Keeps the roving tab stop on an enabled day. */
   const setFocus = (d: Date) => setFocusRaw(clamp(d));
-  const ws = () => props.weekStart ?? 0;
+  /** Only 0 (Sunday) and 1 (Monday) are first days; anything else reads as Sunday. */
+  const ws = () => (props.weekStart === 1 ? 1 : 0);
+  /** An unusable locale or option falls back to the runtime locale and plain options instead of throwing. */
+  const fmt = (d: Date, options: Intl.DateTimeFormatOptions) => {
+    try { return d.toLocaleDateString(props.locale, options); }
+    catch { try { return d.toLocaleDateString(undefined, options); } catch { return d.toLocaleDateString(undefined, { dateStyle: "long" }); } }
+  };
   /** First day of the week containing d. */
   const weekOf = (d: Date) => add(d, -((d.getDay() - ws() + 7) % 7));
 
@@ -43,10 +55,15 @@ export function Calendar(props: CalendarProps) {
   };
   const weekdays = () =>
     Array.from({ length: 7 }, (_, i) => add(new Date(2023, 0, 1), i + ws())).map((d) => ({
-      short: d.toLocaleDateString(props.locale, { weekday: "narrow" }),
-      long: d.toLocaleDateString(props.locale, { weekday: "long" }),
+      short: fmt(d, { weekday: "narrow" }),
+      long: fmt(d, { weekday: "long" }),
     }));
   const shiftMonth = (n: number) => { const f = focus(); setFocus(new Date(f.getFullYear(), f.getMonth() + n, 1)); };
+  const shift = (d: Date, months: number, years = 0) => {
+    const target = new Date(d.getFullYear() + years, d.getMonth() + months, 1);
+    const last = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+    return new Date(target.getFullYear(), target.getMonth(), Math.min(d.getDate(), last));
+  };
   let grid!: HTMLDivElement;
   const move = (d: Date) => {
     setFocus(d);
@@ -71,8 +88,8 @@ export function Calendar(props: CalendarProps) {
     const f = focus();
     const k: Record<string, Date> = {
       ArrowLeft: add(f, rtl ? 1 : -1), ArrowRight: add(f, rtl ? -1 : 1), ArrowUp: add(f, -7), ArrowDown: add(f, 7),
-      PageUp: new Date(f.getFullYear(), f.getMonth() - 1, f.getDate()),
-      PageDown: new Date(f.getFullYear(), f.getMonth() + 1, f.getDate()),
+      PageUp: shift(f, e.shiftKey ? 0 : -1, e.shiftKey ? -1 : 0),
+      PageDown: shift(f, e.shiftKey ? 0 : 1, e.shiftKey ? 1 : 0),
       Home: weekOf(f),
       End: add(weekOf(f), 6),
     };
@@ -84,7 +101,7 @@ export function Calendar(props: CalendarProps) {
       <div class="ds-calendar__header">
         <button type="button" class="ds-calendar__nav" aria-label="Previous month" onClick={() => shiftMonth(-1)}><Icon name="chevron-left" fallback={chevronLeft} size="sm" class="ds-calendar__nav-icon" /></button>
         <div class="ds-calendar__title" aria-live="polite">
-          {focus().toLocaleDateString(props.locale, { month: "long", year: "numeric" })}
+          {fmt(focus(), { month: "long", year: "numeric" })}
         </div>
         <button type="button" class="ds-calendar__nav" aria-label="Next month" onClick={() => shiftMonth(1)}><Icon name="chevron-right" fallback={chevronRight} size="sm" class="ds-calendar__nav-icon" /></button>
       </div>
@@ -98,9 +115,9 @@ export function Calendar(props: CalendarProps) {
               <button
                 type="button" role="gridcell" class="ds-calendar__day"
                 tabindex={same(cell(), focus()) ? 0 : -1}
-                aria-selected={same(cell(), selected()) ? "true" : "false"}
+                aria-selected={same(cell(), selectedDate()) ? "true" : "false"}
                 aria-current={same(cell(), new Date()) ? "date" : undefined}
-                aria-label={cell().toLocaleDateString(props.locale, { dateStyle: "full" })}
+                aria-label={fmt(cell(), { dateStyle: "full" })}
                 disabled={disabled(cell())}
                 data-outside={cell().getMonth() !== focus().getMonth() ? "" : undefined}
                 onClick={(e) => press(e.currentTarget, cell())}
