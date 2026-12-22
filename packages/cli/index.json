@@ -10563,6 +10563,108 @@
       ]
     },
     {
+      "name": "SpeedDial",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "speed-dial",
+      "import": {
+        "name": "SpeedDial",
+        "from": "@neaguio/design-system/speed-dial"
+      },
+      "file": "packages/core/src/components/SpeedDial.tsx",
+      "description": "A floating action button that expands into a row or column of action buttons, MUI's SpeedDial in this system. The actions stay in flow beside the button (no portal or viewport flipping): the root is a flex stack laid out by `direction`, so the dial composes inside a page or a card. The main button is a disclosure trigger — `aria-expanded` / `aria-controls`, Escape closes and returns focus, pressing an action runs it, closes and returns focus to the main button. Only boolean `true` opens or disables, unknown directions read as \"up\".",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "actions",
+          "type": "SpeedDialAction[]",
+          "required": true,
+          "description": "Actions revealed by the main button. Non-arrays read as no actions, and a dial with none draws nothing."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name of the main button. A blank or non-string name reads as \"Actions\"."
+        },
+        {
+          "name": "icon",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Icon of the main button when closed. Defaults to a plus; blank or empty values draw the default."
+        },
+        {
+          "name": "openIcon",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Icon of the main button when open. Defaults to a cross; blank or empty values draw the default."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Open state (controlled). Only boolean `true` counts as open; leave undefined for uncontrolled."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Initially open when uncontrolled. Only boolean `true` counts. Default false."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) = void",
+          "required": false,
+          "description": "Called with the new open state on toggle, Escape or an action press, also when controlled. Only a function counts."
+        },
+        {
+          "name": "direction",
+          "type": "SpeedDialDirection",
+          "required": false,
+          "default": "\"up\"",
+          "description": "Side the actions expand towards. Default \"up\"; any other value reads as \"up\"."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Only boolean `true` counts: the main button and every action are disabled."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-bg-alt",
+        "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-duration-fast",
+        "--ds-ease-standard",
+        "--ds-focus",
+        "--ds-font",
+        "--ds-on-primary",
+        "--ds-primary",
+        "--ds-primary-hover",
+        "--ds-primary-text",
+        "--ds-radius-full",
+        "--ds-ring",
+        "--ds-shadow-md",
+        "--ds-shadow-sm",
+        "--ds-space-2",
+        "--ds-space-4",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-sm",
+        "--ds-weight-medium"
+      ]
+    },
+    {
       "name": "Spinner",
       "package": "@neaguio/design-system",
       "kind": "component",
