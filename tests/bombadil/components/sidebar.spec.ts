@@ -21,16 +21,16 @@ const fit = extract((s: State) => [...s.document.querySelectorAll(".ds-sidebar-p
     provOver: prov.scrollWidth - prov.clientWidth,
     side: nav.getAttribute("data-side"), coll: nav.getAttribute("data-collapsible"),
     navW: nav.getBoundingClientRect().width, provW: prov.getBoundingClientRect().width,
-    buttons: expanded ? buttons : [], triggers: [...prov.querySelectorAll(".ds-sidebar__trigger")].map((t) => t.getBoundingClientRect().height),
+    buttons: expanded ? buttons : [], triggers: [...prov.querySelectorAll(".ds-sidebar__trigger")].map((t) => { const r = t.getBoundingClientRect(); return { w: r.width, h: r.height }; }),
     hrefs: [...prov.querySelectorAll("a.ds-sidebar__button")].map((a) => a.getAttribute("href") ?? ""),
   };
 }));
 /** Only styled side/collapsible values draw, and the sidebar never exceeds its host. */
 export const sidebar_known_values_fit_host = always(() => fit.current.every((f) =>
   ["left", "right"].includes(f.side ?? "") && ["offcanvas", "icon", "none"].includes(f.coll ?? "") && f.navW <= f.provW + 1 && f.provOver <= 1));
-/** An expanded sidebar's buttons ellipsize instead of overflowing; the trigger keeps a 24px hit strip. */
+/** An expanded sidebar's buttons ellipsize instead of overflowing; the trigger keeps a 24x24px hit area. */
 // Settling: a sidebar mid open/close transition is briefly narrower than its buttons' minimum content.
 export const sidebar_buttons_fit = always(eventually(() => fit.current.every((f) =>
-  f.buttons.every((b) => b.over <= 1) && f.triggers.every((h) => h >= 24))).within(1, "seconds"));
+  f.buttons.every((b) => b.over <= 1) && f.triggers.every((t) => t.w >= 24 && t.h >= 24))).within(1, "seconds"));
 /** No menu link is a dead or scriptable target. */
 export const sidebar_links_safe = always(() => fit.current.every((f) => f.hrefs.every((h) => h.trim() && !/^(javascript|data|vbscript):/i.test(h.trim()))));

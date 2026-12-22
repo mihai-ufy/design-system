@@ -48,7 +48,7 @@ function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right"; 
           <SidebarFooter>Signed in</SidebarFooter>
         </Sidebar>
         <SidebarInset>
-          <div class="sbd__bar"><SidebarTrigger /><span>{active()}</span></div>
+          <div class="sbd__bar"><SidebarTrigger /><span class="sbd__bar-label">{active()}</span></div>
           <div class="sbd__body">Press <KeyboardInput keys={["Ctrl", "B"]} size="sm" /> or <KeyboardInput keys={["⌘", "B"]} size="sm" />, or use the trigger.</div>
         </SidebarInset>
       </SidebarProvider>
