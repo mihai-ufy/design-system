@@ -13,5 +13,7 @@ export const state_is_valid = always(() => cs.current.every((c) => ["approval-re
 export const requested_shows_no_result = always(() => cs.current.every((c) => c.state !== "approval-requested" || (!c.accepted && !c.rejected)));
 export const approved_shows_only_acceptance = always(() => cs.current.every((c) => c.state !== "approved" || (!c.rejected && !c.actions && !c.request)));
 export const denied_shows_only_rejection = always(() => cs.current.every((c) => c.state !== "denied" || (!c.accepted && !c.actions && !c.request)));
+const fits = extract((s: State) => [...s.document.querySelectorAll(".ds-confirmation")].map((c) => ({ sw: c.scrollWidth, cw: c.clientWidth })));
+export const confirmation_fits_its_host = always(() => fits.current.every((h) => h.sw <= h.cw + 1));
 const names = extract((s: State) => [...s.document.querySelectorAll(".ds-confirmation button")].filter((b) => getComputedStyle(b).display !== "none").every((b) => (b.textContent ?? "").trim().length > 0));
 export const buttons_named = always(() => names.current);

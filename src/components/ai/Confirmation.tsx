@@ -10,9 +10,14 @@ import "./Confirmation.css";
 export type ConfirmationState = "approval-requested" | "approved" | "denied";
 
 export interface ConfirmationProps extends JSX.HTMLAttributes<HTMLDivElement> {
-  /** Current approval state; parts show or hide themselves accordingly. Defaults to "approval-requested". */
+  /** Current approval state; parts show or hide themselves accordingly. Default "approval-requested"; any other value reads as "approval-requested". */
   state?: ConfirmationState;
 }
+
+const states = ["approval-requested", "approved", "denied"] as const;
+
+/** Only a non-blank string counts as `class`, so `class={123}` draws nothing instead of a `123` class. */
+const cleanClass = (value: unknown): string | undefined => (typeof value === "string" && value.trim() ? value : undefined);
 
 /** The part each state shows (the stylesheet hides the others). */
 const SHOWN: Record<ConfirmationState, string> = {
@@ -28,7 +33,8 @@ const SHOWN: Record<ConfirmationState, string> = {
  */
 export function Confirmation(props: ConfirmationProps) {
   const rest = omit(props, "state", "class", "children", "ref", "onFocusIn", "onFocusOut");
-  const state = () => props.state ?? "approval-requested";
+  // An unknown state has no hiding rule for any part, so it would draw a blank card; read it as the default.
+  const state = () => ((states as readonly string[]).includes(props.state ?? "") ? props.state : "approval-requested") as ConfirmationState;
   let root!: HTMLDivElement;
   const focus = createLastFocus();
   createEffect(state, (s) => {
@@ -40,7 +46,7 @@ export function Confirmation(props: ConfirmationProps) {
   }, { defer: true });
   return (
     <div role="group" tabindex={-1} {...rest} ref={[(el: HTMLDivElement) => { root = el; }, props.ref]}
-      class={["ds-confirmation", props.class]} data-state={state()}
+      class={["ds-confirmation", cleanClass(props.class)]} data-state={state()}
       onFocusIn={(e) => { focus.onFocusIn(e); callHandler(props.onFocusIn, e); }}
       onFocusOut={(e) => { focus.onFocusOut(e); callHandler(props.onFocusOut, e); }}>
       {props.children}
@@ -50,20 +56,20 @@ export function Confirmation(props: ConfirmationProps) {
 
 export function ConfirmationTitle(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
-  return <div {...rest} class={["ds-confirmation__title", props.class]}>{props.children}</div>;
+  return <div {...rest} class={["ds-confirmation__title", cleanClass(props.class)]}>{props.children}</div>;
 }
 
 /** Shown only while approval is requested. */
 export function ConfirmationRequest(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
-  return <div tabindex={-1} {...rest} class={["ds-confirmation__body", "ds-confirmation__request", props.class]}>{props.children}</div>;
+  return <div tabindex={-1} {...rest} class={["ds-confirmation__body", "ds-confirmation__request", cleanClass(props.class)]}>{props.children}</div>;
 }
 
 /** Status line with a leading icon, shared by the accepted and rejected parts. */
 function ConfirmationOutcome(props: JSX.HTMLAttributes<HTMLDivElement> & { kind: "accepted" | "rejected" }) {
   const rest = omit(props, "kind", "class", "children");
   return (
-    <div tabindex={-1} {...rest} role="status" class={["ds-confirmation__body", `ds-confirmation__${props.kind}`, props.class]}>
+    <div tabindex={-1} {...rest} role="status" class={["ds-confirmation__body", `ds-confirmation__${props.kind}`, cleanClass(props.class)]}>
       <Icon name={props.kind === "accepted" ? "check" : "x"} fallback={props.kind === "accepted" ? check : x} size="xs" />
       <span>{props.children}</span>
     </div>
@@ -83,9 +89,13 @@ export function ConfirmationRejected(props: JSX.HTMLAttributes<HTMLDivElement>) 
 /** Button row; only shown while approval is requested. */
 export function ConfirmationActions(props: JSX.HTMLAttributes<HTMLDivElement>) {
   const rest = omit(props, "class", "children");
-  return <div {...rest} class={["ds-confirmation__actions", props.class]}>{props.children}</div>;
+  return <div {...rest} class={["ds-confirmation__actions", cleanClass(props.class)]}>{props.children}</div>;
 }
 
 export function ConfirmationAction(props: ButtonProps) {
-  return <Button size="sm" {...props} />;
+  // Spread first, then the sanitized size/variant: a bogus value must read as the declared "sm"/"primary"
+  // instead of falling through to Button's "md" default.
+  const size = (["sm", "md", "lg"] as readonly string[]).includes(props.size ?? "") ? props.size : "sm";
+  const variant = (["primary", "secondary", "ghost", "danger"] as readonly string[]).includes(props.variant ?? "") ? props.variant : "primary";
+  return <Button {...props} size={size} variant={variant} />;
 }
