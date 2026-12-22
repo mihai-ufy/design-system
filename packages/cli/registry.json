@@ -10270,6 +10270,99 @@
         "ImageList",
         "Stack"
       ]
+    },
+    {
+      "name": "CardMedia",
+      "status": "available",
+      "category": "data-display",
+      "description": "A media block for a Card (MUI-style): an image filling the width at a fixed height, cropped with object-fit (default cover), linkable as a whole with href. Card's title is a plain string and its children are unstyled, so a bare <img> in a card gets no height or crop contract; AspectRatio reserves a ratio but draws no image. A blank src draws nothing, height clamps to 40-480, and href/target/rel carry the same safe-href guards as Card.",
+      "keywords": [
+        "card",
+        "media",
+        "image",
+        "hero",
+        "cover",
+        "object-fit"
+      ],
+      "import": "CardMedia",
+      "exports": [
+        "CardMedia"
+      ],
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "description": "Image source. A blank or non-string src draws nothing."
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "description": "Accessible name for the image. Falls back to title, then to an empty string (decorative)."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "title attribute on the image, and the alt fallback when alt is blank. A blank or non-string value draws no attribute."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "default": "180",
+          "description": "Display height in pixels, filling the width. Non-numbers read as 180; non-integers floor; values clamp to 40-480."
+        },
+        {
+          "name": "objectFit",
+          "type": "\"cover\" | \"contain\" | \"fill\" | \"none\" | \"scale-down\"",
+          "default": "cover",
+          "description": "How the image fills the block. Any other value reads as cover."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Makes the whole image a link. A blank or dangerous (javascript:, data:, vbscript:) href renders a plain image instead."
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "description": "Link target, for use with href. target=\"_blank\" gets rel=\"noopener noreferrer\" unless a non-blank rel is passed."
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "description": "Link rel, for use with href. A blank rel reads as no rel."
+        },
+        {
+          "name": "loading",
+          "type": "\"lazy\" | \"eager\"",
+          "default": "lazy",
+          "description": "Image loading. Only eager opts out of the default lazy."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the image. Blank or non-string values draw nothing."
+        },
+        {
+          "name": "...JSX.ImgHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <img>: id, data-*, and event handlers, etc."
+        }
+      ],
+      "example": "<Card padding=\"none\" title=\"Sunset over the bay\"><CardMedia src=\"/sunset.jpg\" alt=\"Sunset over the bay\" height={180} /></Card>",
+      "useWhen": [
+        "card media that should line up at one height, whatever the source image's natural size",
+        "a card whose image is itself the link to the content"
+      ],
+      "avoidWhen": [
+        "a wall of images (use ImageList)",
+        "a ratio box around arbitrary content (use AspectRatio)",
+        "titled, grouped content without media (use Card alone)"
+      ],
+      "related": [
+        "Card",
+        "ImageList",
+        "AspectRatio"
+      ]
     }
   ]
 }
