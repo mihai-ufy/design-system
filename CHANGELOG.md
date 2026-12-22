@@ -8,6 +8,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 - `Chip`: an interactive, deletable label (MUI-style) — clickable, selectable with `aria-pressed`, removable with a named delete button, with `tone`, `size`, leading `icon`/`avatar` and `disabled` guards. Display-only labels stay `Badge`. First component from `docs/components-list-to-be-implemented.md`, the shadcn/MUI gap inventory (shadcn is essentially covered; the remaining gaps are MUI-only, ordered there).
 
+- `Rating`: a star rating input (MUI-style) — one `role="radio"` button per step in a `radiogroup` (arrow keys move it, Home/End jump, checked star is the single tab stop), optional `precision={0.5}` half stars, `max` capped at 10, `size`, `readOnly`/`disabled` and controlled-or-uncontrolled `value` with degenerate-prop guards. Second component from `docs/components-list-to-be-implemented.md`.
+
 
 ## [0.6.1] - 2026-12-22
 

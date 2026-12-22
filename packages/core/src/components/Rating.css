@@ -1,0 +1,24 @@
+@layer ds {
+/* Star rating: one button per step, half-width buttons at precision 0.5. The star box
+   (--ds-rating-star) is set per size and shared by the button width and the icon, so
+   a half button clips exactly one half of its star. */
+.ds-rating { display: inline-flex; align-items: center; gap: var(--ds-space-1); box-sizing: border-box;
+  max-width: 100%; line-height: 0; }
+.ds-rating--sm { --ds-rating-star: 16px; }
+.ds-rating--md { --ds-rating-star: 20px; }
+.ds-rating--lg { --ds-rating-star: 24px; }
+.ds-rating--disabled { opacity: 0.55; }
+.ds-rating__star { position: relative; box-sizing: border-box; width: var(--ds-rating-star); height: var(--ds-rating-star);
+  margin: 0; padding: 0; border: 0; border-radius: var(--ds-radius-sm); background: none;
+  color: var(--ds-text-muted); cursor: pointer; line-height: 0; flex: none; }
+.ds-rating__star--filled { color: var(--ds-warning); }
+.ds-rating__star--left { width: calc(var(--ds-rating-star) / 2); overflow: hidden; }
+.ds-rating__star--right { width: calc(var(--ds-rating-star) / 2); overflow: hidden; }
+.ds-rating__glyph { display: block; width: var(--ds-rating-star); height: var(--ds-rating-star); line-height: 0; }
+.ds-rating__star--left .ds-rating__glyph { position: absolute; top: 0; left: 0; }
+.ds-rating__star--right .ds-rating__glyph { position: absolute; top: 0; left: calc(var(--ds-rating-star) * -0.5); }
+.ds-rating__star:hover:not(:disabled), .ds-rating__star:focus-visible { color: var(--ds-warning); }
+.ds-rating__star:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ds-bg), 0 0 0 4px var(--ds-primary); }
+.ds-rating--inactive .ds-rating__star { cursor: default; }
+.ds-rating__star:disabled { cursor: default; }
+}

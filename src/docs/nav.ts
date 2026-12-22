@@ -97,6 +97,7 @@ export const NAV: NavSection[] = [
       { title: "Popover", path: "/components/popover", component: lazy(() => import("./pages/components/Popover")) },
       { title: "Progress", path: "/components/progress", component: lazy(() => import("./pages/components/Progress")) },
       { title: "Radio", path: "/components/radio", component: lazy(() => import("./pages/components/Radio")) },
+      { title: "Rating", path: "/components/rating", component: lazy(() => import("./pages/components/Rating")) },
       { title: "Relative time card", path: "/components/relative-time-card", component: lazy(() => import("./pages/components/RelativeTimeCard")) },
       { title: "Resizable", path: "/components/resizable", component: lazy(() => import("./pages/components/Resizable")) },
       { title: "Scroller", path: "/components/scroller", component: lazy(() => import("./pages/components/Scroller")) },
