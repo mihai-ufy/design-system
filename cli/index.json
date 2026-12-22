@@ -9910,7 +9910,7 @@
         "from": "@neaguio/design-system/stack"
       },
       "file": "src/components/Stack.tsx",
-      "description": "A flex div with a gap. `class` is merged; an object `style` is merged with the `--ds-stack-gap` variable; other div attributes (id, role, aria-*, data-*, handlers) are passed on.",
+      "description": "A flex div with a gap. `class` is merged; a string or object `style` is merged with the `--ds-stack-gap` variable, and the gap step wins over a `--ds-stack-gap` in the caller's style. Other div attributes (id, role, aria-*, data-*, handlers) are passed on.",
       "inherits": [
         "JSX.HTMLAttributes<HTMLDivElement>"
       ],
@@ -9924,14 +9924,14 @@
             "row",
             "column"
           ],
-          "description": "Main axis. Default \"column\"."
+          "description": "Main axis. Default \"column\"; an unknown value reads as \"column\"."
         },
         {
           "name": "gap",
           "type": "1 | 2 | 3 | 4 | 5 | 6",
           "required": false,
           "default": "3",
-          "description": "Space between children, a step of the --ds-space-* scale (sets --ds-stack-gap to var(--ds-space-N)). Default 3."
+          "description": "Space between children, a step of the --ds-space-* scale (sets --ds-stack-gap to var(--ds-space-N)). Default 3; a value that is not a whole 1…6 reads as 3."
         },
         {
           "name": "align",
@@ -9944,7 +9944,7 @@
             "end",
             "stretch"
           ],
-          "description": "Cross-axis alignment (align-items). Default \"stretch\"."
+          "description": "Cross-axis alignment (align-items). Default \"stretch\"; an unknown value reads as \"stretch\"."
         },
         {
           "name": "justify",
@@ -9957,14 +9957,14 @@
             "end",
             "between"
           ],
-          "description": "Main-axis distribution (justify-content; \"between\" is space-between). Default \"start\"."
+          "description": "Main-axis distribution (justify-content; \"between\" is space-between). Default \"start\"; an unknown value reads as \"start\"."
         },
         {
           "name": "wrap",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Let children wrap onto new lines (flex-wrap: wrap). Default false."
+          "description": "Let children wrap onto new lines (flex-wrap: wrap). Default false; only boolean `true` counts."
         }
       ],
       "tokens": [
