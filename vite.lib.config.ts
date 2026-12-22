@@ -9,8 +9,8 @@ import solid from "vite-plugin-solid";
  * Stylesheet imports (`import "./Button.css"`) are kept verbatim and the .css files are copied next to
  * the JS by the build script: importing a component brings in its CSS, exactly like the source does.
  *
- * No sourcemaps: they doubled the unpacked package size, and the output is unminified (lib/solid/ is
- * plain JSX), so stepping into the library stays readable without them.
+ * No sourcemaps: they doubled the unpacked package size. The compiled (default) tree is minified;
+ * lib/solid/ stays JSX-preserving (see build-lib.mjs) so Solid-aware bundlers compile it themselves.
  */
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const deps = [...Object.keys(pkg.dependencies ?? {}), ...Object.keys(pkg.peerDependencies ?? {})];
@@ -33,7 +33,7 @@ export default defineConfig({
     outDir: "lib",
     emptyOutDir: false,
     target: "es2022",
-    minify: false,
+    minify: true,
     sourcemap: false,
     lib: {
       formats: ["es"],

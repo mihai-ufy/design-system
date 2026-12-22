@@ -17,6 +17,7 @@
 // Relative imports in the tsc output are made fully specified ("./Button" -> "./Button.js"/".jsx") so the
 // types resolve under `moduleResolution: "nodenext"` and the solid tree works in any bundler.
 import { execFileSync } from "node:child_process";
+import { transform as minifyCss } from "lightningcss";
 import { cpSync, existsSync, globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +35,12 @@ run(bin("tsc"), ["-p", "tsconfig.build.json"]);
 
 const css = globSync("src/**/*.css", { cwd: root }).filter((f) => !f.startsWith(join("src", "docs")));
 for (const file of css) cpSync(join(root, file), join(lib, relative("src", file)));
+// Minify the single shared copy of each stylesheet (the source stays readable); custom properties,
+// layers and container queries are preserved, and the smoke test renders against the result.
+for (const file of css) {
+  const target = join(lib, relative("src", file));
+  writeFileSync(target, Buffer.from(minifyCss({ filename: file, code: readFileSync(target), minify: true }).code));
+}
 for (const file of ["registry.json", "index.json"]) {
   const data = JSON.parse(readFileSync(join(root, "cli", file), "utf8"));
   writeFileSync(join(lib, file), JSON.stringify(data));
