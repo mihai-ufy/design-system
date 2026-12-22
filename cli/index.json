@@ -23,24 +23,26 @@
             "single",
             "multiple"
           ],
-          "description": "\"single\" opens one item at a time; \"multiple\" allows several."
+          "description": "\"single\" opens one item at a time; \"multiple\" allows several. Any other value reads as \"single\"."
         },
         {
           "name": "collapsible",
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Single mode only: allow closing the open item. Default true."
+          "description": "Single mode only: allow closing the open item. Default true. Only boolean `false` locks it open."
         },
         {
           "name": "value",
           "type": "string[]",
-          "required": false
+          "required": false,
+          "description": "Open item values. Blank, non-string and duplicate entries drop out; an unknown value opens nothing."
         },
         {
           "name": "defaultValue",
           "type": "string[]",
-          "required": false
+          "required": false,
+          "description": "Open item values. Blank, non-string and duplicate entries drop out; an unknown value opens nothing."
         },
         {
           "name": "onValueChange",
@@ -70,6 +72,7 @@
         "--ds-neutral",
         "--ds-radius-sm",
         "--ds-ring",
+        "--ds-space-1",
         "--ds-space-3",
         "--ds-space-4",
         "--ds-text",
@@ -98,7 +101,8 @@
         {
           "name": "children",
           "type": "JSX.Element",
-          "required": false
+          "required": false,
+          "description": "Blank content draws no panel."
         }
       ],
       "tokens": [
@@ -113,6 +117,7 @@
         "--ds-neutral",
         "--ds-radius-sm",
         "--ds-ring",
+        "--ds-space-1",
         "--ds-space-3",
         "--ds-space-4",
         "--ds-text",
@@ -136,12 +141,14 @@
         {
           "name": "value",
           "type": "string",
-          "required": true
+          "required": true,
+          "description": "Unique identifier of the item. A blank or non-string value draws nothing; a duplicate draws nothing (first wins)."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Only boolean `true` disables; a truthy string such as `\"false\"` stays enabled."
         },
         {
           "name": "class",
@@ -166,6 +173,7 @@
         "--ds-neutral",
         "--ds-radius-sm",
         "--ds-ring",
+        "--ds-space-1",
         "--ds-space-3",
         "--ds-space-4",
         "--ds-text",
@@ -192,9 +200,16 @@
           "required": false
         },
         {
+          "name": "onClick",
+          "type": "JSX.EventHandler<HTMLButtonElement, MouseEvent>",
+          "required": false,
+          "description": "Runs before the toggle; calling `preventDefault()` in it leaves the item as it was."
+        },
+        {
           "name": "children",
           "type": "JSX.Element",
-          "required": false
+          "required": false,
+          "description": "A blank trigger draws nothing."
         }
       ],
       "tokens": [
@@ -209,6 +224,7 @@
         "--ds-neutral",
         "--ds-radius-sm",
         "--ds-ring",
+        "--ds-space-1",
         "--ds-space-3",
         "--ds-space-4",
         "--ds-text",

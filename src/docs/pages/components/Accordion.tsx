@@ -82,6 +82,20 @@ export default function AccordionPage() {
         </Example>
       </Section>
 
+      <Section title="Narrow hosts" description="A long unbreakable title or body breaks inside a 200px host instead of pushing the chevron out or spilling past the host.">
+        <Example code={`<div style={{ width: "200px" }}>
+  <Accordion defaultValue={["a"]}>
+    <AccordionItem value="a"><AccordionTrigger>https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</AccordionTrigger><AccordionContent>Body with a https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd word.</AccordionContent></AccordionItem>
+  </Accordion>
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Accordion defaultValue={["a"]}>
+              <AccordionItem value="a"><AccordionTrigger>https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</AccordionTrigger><AccordionContent>Body with a https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd word.</AccordionContent></AccordionItem>
+            </Accordion>
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use it for FAQs and settings groups that users scan.", "Keep trigger labels short and descriptive."]}
