@@ -221,6 +221,31 @@ the drawer. `Form` stays deferred (no form-state library), colour picker / sonne
 stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry
 already has a component or an equivalent under another name.
 
+## Run 30 — third block run (no new component)
+
+Run 29 cleared the run 19–27 components from the unshowcased list, but a fresh
+count against `packages/cli/index.json` still left a cluster of top-level
+components in no block at all: `AppBar`, `Stepper`, `DatePicker`,
+`MultiSelect`, `Container`, `Grid`, `Stack`, `ToggleGroup`, `Note`, `Modal`,
+`Tooltip` and `ButtonGroup` — 12 of the 139 never-shown exports, all of them
+real components rather than sub-parts. A trip planner needs exactly that
+cluster, in that order, so this run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 30 | **`app-09` — Weekend trip planner** (Application) | One coherent planner that needs all twelve: an `AppBar` (with a `Tooltip`/`IconButton` help affordance and a traveller `Badge`) over a `Container`/`Grid` layout, a dismissible `Note`, and a linear `Stepper` walking Destination (`TextField` + `DatePicker`, `ToggleGroup` pace) → Travellers (`MultiSelect` interests, `NumberField`, `ButtonGroup` budget) → Review, where the recomputed estimate is confirmed in a `Modal`. Back/Next stay disabled at the ends, so the stepper only ever moves one step at a time. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-09` answers with its 21 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done, and the remaining never-shown exports
+are sub-parts of their parents (`Bubble*`, `Menubar*`, `Checkpoint*`, …),
+internals (`Backdrop`, `Portal`, `useSidebar`, …) or plain utilities
+(`lucide`, `parseAnsi`, …), none of which a block should showcase on its own.
+`DatePicker` is pinned to `native={false}` so the popover calendar — not the
+device picker — is what Bombadil exercises. `Form` stays deferred (no
+form-state library), colour picker / sonner extras stay deferred until asked
+for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
+component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |

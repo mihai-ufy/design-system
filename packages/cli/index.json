@@ -17012,6 +17012,120 @@
       ]
     },
     {
+      "id": "app-09",
+      "title": "Weekend trip planner",
+      "category": "Application",
+      "description": "A three-step trip planner: AppBar and Container/Grid layout, a Stepper over DatePicker, MultiSelect and ToggleGroup choices, and a Modal to confirm the estimate.",
+      "file": "src/docs/pages/blocks/library/app-09.tsx",
+      "components": [
+        {
+          "name": "AppBar",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "IconButton",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Container",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Note",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Stepper",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Grid",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "GridItem",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TextField",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "DatePicker",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ToggleGroup",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "MultiSelect",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ButtonGroup",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Separator",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Modal",
+          "required": false,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
