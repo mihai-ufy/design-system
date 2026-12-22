@@ -5,11 +5,11 @@ import { Pagination } from "../../../components/Pagination";
 import { Text } from "../../../components/Text";
 
 const props: PropRow[] = [
-  ["total", "number", "required", "Total pages. A total below 1 shows the two arrows only, both disabled."],
-  ["page", "number", "-", "Current page, 1-based (controlled), shown clamped to 1…total."],
+  ["total", "number", "required", "Total pages. A total below 1 shows the two arrows only, both disabled. Fractions round down; a non-finite total reads as below 1."],
+  ["page", "number", "-", "Current page, 1-based (controlled), shown clamped to 1…total. Fractions round down; infinities clamp to the ends, NaN to 1."],
   ["defaultPage", "number", "1", "Initial page when uncontrolled."],
   ["onChange", "(page: number) => void", "-", "Called with the new page, also when controlled; not when the current page is pressed."],
-  ["siblings", "number", "1", "Pages shown on each side of the current page."],
+  ["siblings", "number", "1", "Pages shown on each side of the current page. Fractions round down; a negative or non-finite count reads as 0."],
   ["showLabels", "boolean", "false", "Show \"Previous\"/\"Next\" text beside the arrow icons (hidden below 480px)."],
   ["class", "string", "-", "Extra class on the nav."],
   ["...rest", "nav attributes", "-", "id, style, aria-*, data-* and so on go to the <nav>; an aria-label you pass replaces \"Pagination\", and children are not rendered."],
