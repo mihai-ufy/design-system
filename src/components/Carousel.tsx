@@ -6,6 +6,13 @@ import { chevronDown, chevronLeft, chevronRight, chevronUp } from "../icons/glyp
 import { callHandler } from "./callHandler";
 import { isRtl } from "./roving";
 
+/** A class value with no degenerate entries: only a non-blank string counts. A number such as `class={123}` draws no class at all. */
+const cleanClass = (value: unknown): string | undefined =>
+  typeof value === "string" && value.trim() ? value : undefined;
+/** A non-blank string, or undefined: a blank or non-string `id`, `title` or `aria-label` draws nothing. */
+const usable = (value: unknown): string | undefined =>
+  typeof value === "string" && value.trim() ? value : undefined;
+
 type Orientation = "horizontal" | "vertical";
 
 interface CarouselCtx {
@@ -24,13 +31,14 @@ const useCarousel = () => {
 };
 
 export interface CarouselProps extends JSX.HTMLAttributes<HTMLDivElement> {
-  /** Scroll axis; also picks the arrow keys (Left/Right, mirrored in RTL, or Up/Down). Default "horizontal". */
+  /** Scroll axis; also picks the arrow keys (Left/Right, mirrored in RTL, or Up/Down). Default "horizontal"; any other value reads as "horizontal". */
   orientation?: Orientation;
 }
 
 export function Carousel(props: CarouselProps) {
   const rest = omit(props, "orientation", "class", "children", "onKeyDown");
-  const orientation = () => props.orientation ?? "horizontal";
+  // Unknown orientations have no stylesheet rule, so they would draw unpositioned buttons; read them as the default.
+  const orientation = (): Orientation => (props.orientation === "vertical" ? "vertical" : "horizontal");
   let viewport: HTMLElement | undefined;
   const [canPrev, setCanPrev] = createSignal(false);
   const [canNext, setCanNext] = createSignal(false);
@@ -88,7 +96,7 @@ export function Carousel(props: CarouselProps) {
     setCanNext(p < m - 1);
     const all = slides(viewport);
     all.forEach((el, i) => {
-      if (!el.hasAttribute("aria-label") || el.hasAttribute("data-auto-label")) {
+      if (!el.getAttribute("aria-label")?.trim() || el.hasAttribute("data-auto-label")) {
         el.setAttribute("aria-label", `${i + 1} of ${all.length}`);
         el.setAttribute("data-auto-label", "");
       }
@@ -186,11 +194,15 @@ export function Carousel(props: CarouselProps) {
   return (
     <Ctx value={{ orientation, scrollPrev, scrollNext, canPrev, canNext, setViewport }}>
       <div
+        {...rest}
+        // Explicit after `rest`: a forwarded role, orientation, blank id/title/aria-label or degenerate class never overrides the computed ones.
         role="region"
         aria-roledescription="carousel"
-        {...rest}
         data-orientation={orientation()}
-        class={["ds-carousel", `ds-carousel--${orientation()}`, props.class]}
+        id={usable(props.id)}
+        title={usable(props.title)}
+        aria-label={usable(props["aria-label"])}
+        class={["ds-carousel", `ds-carousel--${orientation()}`, cleanClass(props.class)]}
         onKeyDown={onKeyDown}
       >
         {props.children}
@@ -210,7 +222,10 @@ export function CarouselContent(props: CarouselContentProps) {
       {...rest}
       ref={[c.setViewport, props.ref]}
       tabindex={props.tabindex ?? 0}
-      class={["ds-carousel__viewport", props.class]}
+      id={usable(props.id)}
+      title={usable(props.title)}
+      aria-label={usable(props["aria-label"])}
+      class={["ds-carousel__viewport", cleanClass(props.class)]}
     >
       {props.children}
     </div>
@@ -222,7 +237,17 @@ export interface CarouselItemProps extends JSX.HTMLAttributes<HTMLDivElement> {}
 export function CarouselItem(props: CarouselItemProps) {
   const rest = omit(props, "class", "children");
   return (
-    <div role="group" aria-roledescription="slide" {...rest} class={["ds-carousel__item", props.class]}>
+    <div
+      {...rest}
+      // Explicit after `rest`: a forwarded role, blank aria-label or degenerate class never overrides the slide's own.
+      // A blank aria-label draws nothing, so update() still gives the slide its "n of m" label.
+      role="group"
+      aria-roledescription="slide"
+      id={usable(props.id)}
+      title={usable(props.title)}
+      aria-label={usable(props["aria-label"])}
+      class={["ds-carousel__item", cleanClass(props.class)]}
+    >
       {props.children}
     </div>
   );
@@ -242,11 +267,16 @@ function CarouselButton(props: CarouselButtonProps & { side: "prev" | "next" }) 
   const icon = () => c.orientation() === "vertical" ? (prev ? "chevron-up" : "chevron-down") : prev ? "chevron-left" : "chevron-right";
   return (
     <button
-      type="button"
-      aria-label={prev ? "Previous slide" : "Next slide"}
       {...rest}
+      // Explicit after `rest`: a forwarded `type` never turns the pager into a form submit, a blank
+      // `aria-label` keeps the default name, and only boolean `true` disables (a string "false" must not).
+      type="button"
+      aria-label={usable(props["aria-label"]) ?? (prev ? "Previous slide" : "Next slide")}
+      disabled={props.disabled === true}
+      id={usable(props.id)}
+      title={usable(props.title)}
       aria-disabled={atEnd() ? "true" : undefined}
-      class={["ds-carousel__btn", `ds-carousel__btn--${props.side}`, props.class]}
+      class={["ds-carousel__btn", `ds-carousel__btn--${props.side}`, cleanClass(props.class)]}
       onClick={(e: MouseEvent & { currentTarget: HTMLButtonElement; target: Element }) => {
         callHandler(props.onClick, e);
         if (!e.defaultPrevented && !atEnd()) prev ? c.scrollPrev() : c.scrollNext();

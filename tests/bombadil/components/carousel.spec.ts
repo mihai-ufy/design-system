@@ -96,6 +96,21 @@ const cs = extract((s: State) => {
       aria: c.getAttribute("role") === "region" && c.getAttribute("aria-roledescription") === "carousel" && !!label
         && items.every((i) => i.getAttribute("role") === "group" && i.getAttribute("aria-roledescription") === "slide")
         && prev.getAttribute("aria-label") === "Previous slide" && next.getAttribute("aria-label") === "Next slide",
+      // Only a stylesheet orientation, and the buttons anchored by it (horizontal: centred vertically;
+      // vertical: prev from the top, next from the bottom, neither over-constrained by the base top: 50%).
+      orientKnown: (y ? c.className.includes("ds-carousel--vertical") : c.className.includes("ds-carousel--horizontal"))
+        && c.getAttribute("data-orientation") === (y ? "vertical" : "horizontal")
+        && ![...c.classList].some((cl) => cl.startsWith("ds-carousel--") && cl !== `ds-carousel--${y ? "vertical" : "horizontal"}`),
+      btnsAnchored: (() => {
+        // By rect, not computed top/bottom: Chrome resolves those to used values for absolute buttons,
+        // so an over-constrained vertical Next (top: 50% winning over bottom) only shows as sitting inside.
+        const root = c.getBoundingClientRect(), pr = prev.getBoundingClientRect(), nr = next.getBoundingClientRect();
+        const centred = (r: DOMRect) => Math.abs(r.top + r.height / 2 - (root.top + root.height / 2)) <= 1;
+        const centredX = (r: DOMRect) => Math.abs(r.left + r.width / 2 - (root.left + root.width / 2)) <= 1;
+        return getComputedStyle(prev).position === "absolute" && getComputedStyle(next).position === "absolute"
+          && (y ? pr.bottom <= root.top + 1 && nr.top >= root.bottom - 1 && centredX(pr) && centredX(nr)
+                 : centred(pr) && centred(nr));
+      })(),
       slides: items.length,
       // No slide's content spills past its own box (a long unbreakable word used to reach over the next slide).
       fits: items.every((i) => (i as HTMLElement).scrollWidth <= (i as HTMLElement).clientWidth + 1 && (i as HTMLElement).scrollHeight <= (i as HTMLElement).clientHeight + 1),
@@ -120,6 +135,7 @@ const onPage = extract((s: State) => s.window.location.hash === "#/components/ca
 const focusIn = extract((s: State) => !!s.document.activeElement?.closest(".ds-carousel"));
 
 export const carousel_aria = always(() => cs.current.every((c) => c.aria));
+export const carousel_orientation_and_buttons_are_well_formed = always(() => cs.current.every((c) => c.orientKnown && c.btnsAnchored));
 export const carousel_slides_fit_inside_their_slide = always(() => cs.current.every((c) => c.fits));
 export const carousel_slide_count_constant = always(() => cs.current.every((c) => c.slides === c.firstSlides));
 export const carousel_buttons_match_position = always(() => cs.current.every((c) =>
