@@ -126,3 +126,4 @@ export { Toolbar, type ToolbarProps, type ToolbarVariant } from "./components/To
 export { FormGroup, type FormGroupProps } from "./components/FormGroup";
 export { NumberField, type NumberFieldProps } from "./components/NumberField";
 export { SwipeableDrawer, type SwipeableDrawerProps } from "./components/SwipeableDrawer";
+export { Masonry, type MasonryProps } from "./components/Masonry";

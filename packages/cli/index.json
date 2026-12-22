@@ -7142,6 +7142,90 @@
       ]
     },
     {
+      "name": "Masonry",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "masonry",
+      "import": {
+        "name": "Masonry",
+        "from": "@neaguio/design-system/masonry"
+      },
+      "file": "packages/core/src/components/Masonry.tsx",
+      "description": "A masonry layout, MUI's Masonry in this system: children flow top-to-bottom through CSS columns at their natural heights, so a tall card never stretches its neighbours the way a `Grid` row does. Column counts are mobile-first — `cols` is the base and each breakpoint (`xs`…`xl`) overrides it from that width up, defaulting to 1/2/3/4/5 — and `spacing` is the gap in pixels. It is a layout container only: it draws no surface, border or padding, and its children keep their DOM order. Unlike `ImageList`'s `masonry` variant, which lays out image tiles from an `items` array, any element can be a child here. Degenerate props read as defaults: a bad count leaves its level unset, and a bad `spacing` is 12.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLDivElement>, \"class\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "cols",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "description": "Base column count at every width, until a breakpoint level overrides it. Default 1; anything outside 1…12 reads as no base."
+        },
+        {
+          "name": "xs",
+          "type": "number",
+          "required": false,
+          "description": "Columns below `sm` (640px). Overrides `cols` at this level. Default: `cols`, else 1. Anything outside 1…12 reads as unset."
+        },
+        {
+          "name": "sm",
+          "type": "number",
+          "required": false,
+          "description": "Columns from `sm` (640px) up, until a larger breakpoint overrides it. Default: the level below, else 2. Anything outside 1…12 reads as unset."
+        },
+        {
+          "name": "md",
+          "type": "number",
+          "required": false,
+          "description": "Columns from `md` (768px) up, until a larger breakpoint overrides it. Default: the level below, else 3. Anything outside 1…12 reads as unset."
+        },
+        {
+          "name": "lg",
+          "type": "number",
+          "required": false,
+          "description": "Columns from `lg` (1024px) up, until a larger breakpoint overrides it. Default: the level below, else 4. Anything outside 1…12 reads as unset."
+        },
+        {
+          "name": "xl",
+          "type": "number",
+          "required": false,
+          "description": "Columns from `xl` (1280px) up. Default: the level below, else 5. Anything outside 1…12 reads as unset."
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "required": false,
+          "default": "12",
+          "description": "Gap between columns and between stacked children, in pixels. Default 12; non-numbers read as 12, out-of-range values clamp to 0…48."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Children laid out at their natural heights in the columns. Blank or empty children draw nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-bp",
+        "--ds-font",
+        "--ds-masonry-cols",
+        "--ds-masonry-cols-lg",
+        "--ds-masonry-cols-md",
+        "--ds-masonry-cols-sm",
+        "--ds-masonry-cols-xl",
+        "--ds-masonry-cols-xs",
+        "--ds-masonry-gap"
+      ]
+    },
+    {
       "name": "Menu",
       "package": "@neaguio/design-system",
       "kind": "component",
