@@ -43,6 +43,28 @@ export default function ScrollerPage() {
         </Example>
       </Section>
 
+      <Section title="Short and narrow" description="A short box still leaves its middle opaque, and a long unbreakable word breaks inside instead of being clipped by the hidden cross axis.">
+        <Example code={`<div style={{ width: "200px" }}>
+  <Scroller label="Short" style={{ height: "48px" }}>
+    <p>Item one</p>
+    <p>Item two</p>
+    <p>supercalifragilisticexpialidocioussupercalifragilisticexpialidocious</p>
+    <p>Item three</p>
+    <p>Item four</p>
+  </Scroller>
+</div>`}>
+          <div class="scr__narrow">
+            <Scroller label="Short" style={{ height: "48px" }}>
+              <p class="scr__item">Item one</p>
+              <p class="scr__item">Item two</p>
+              <p class="scr__item">supercalifragilisticexpialidocioussupercalifragilisticexpialidocious</p>
+              <p class="scr__item">Item three</p>
+              <p class="scr__item">Item four</p>
+            </Scroller>
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Give it a bounded height or width."]}

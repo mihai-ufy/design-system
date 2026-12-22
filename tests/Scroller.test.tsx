@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Scroller, type ScrollerProps } from "../src/components/Scroller";
 
 type Metrics = { top?: number; left?: number; sh?: number; ch?: number; sw?: number; cw?: number };
@@ -19,6 +19,9 @@ describe("Scroller", () => {
     ["label names it", { label: "Log" }, { ...region, class: "ds-scroller ds-scroller--vertical", "aria-label": "Log" }],
     ["horizontal, class and native attributes", { orientation: "horizontal", class: "k", "data-x": "1" } as ScrollerProps, { ...region, class: "ds-scroller ds-scroller--horizontal k", "data-x": "1" }],
     ["own props and onScroll are not attributes", { label: "L", orientation: "horizontal", class: "k", onScroll: () => {} }, { ...region, class: "ds-scroller ds-scroller--horizontal k", "aria-label": "L" }],
+    ["unknown orientation reads as vertical", { orientation: "diagonal" as never }, { ...region, class: "ds-scroller ds-scroller--vertical" }],
+    ["blank label drops aria-label", { label: "" }, { ...region, class: "ds-scroller ds-scroller--vertical" }],
+    ["whitespace label drops aria-label", { label: "   " }, { ...region, class: "ds-scroller ds-scroller--vertical" }],
     ["only label names it; role and tabindex are fixed", { "aria-label": "X", "aria-labelledby": "h", role: "list", tabindex: -1, style: { height: "10px" } }, { ...region, class: "ds-scroller ds-scroller--vertical", "aria-labelledby": "h", style: "height: 10px;" }],
   ])("%s", (_, props, expected) => {
     const { container } = mount(() => <Scroller {...props}>hi</Scroller>);
@@ -32,7 +35,9 @@ describe("Scroller", () => {
       [{ top: 200, sh: 500, ch: 100 }, "", ""],
       [{ top: 400, sh: 500, ch: 100 }, "", null],
     ]],
-    ["tolerates 1px rounding at the end", {}, [
+    ["tolerates 1px rounding at either end", {}, [
+      [{ top: 1, sh: 500, ch: 100 }, null, ""],
+      [{ top: 2, sh: 500, ch: 100 }, "", ""],
       [{ top: 399.5, sh: 500, ch: 100 }, "", null],
       [{ top: 398, sh: 500, ch: 100 }, "", ""],
     ]],
@@ -41,6 +46,7 @@ describe("Scroller", () => {
       [{ top: 9, sh: 111, ch: 100 }, "", ""],
     ]],
     ["horizontal uses width/left, also negative (rtl) scrollLeft", { orientation: "horizontal" }, [
+      [{ left: 1, sw: 500, cw: 100 }, null, ""],
       [{ left: 50, sw: 500, cw: 100, top: 0, sh: 0, ch: 0 }, "", ""],
       [{ left: -400, sw: 500, cw: 100 }, "", null],
     ]],
@@ -84,10 +90,23 @@ describe("Scroller", () => {
       metrics(r, { top: 0, sh: 100, ch: 100 });
       observers[0].cb(); await settle();
       expect([r.getAttribute("data-start"), r.getAttribute("data-end")]).toEqual([null, null]);
+      // Content arriving (async rows, streamed text) grows the overflow with no resize or scroll: the flags follow.
+      metrics(r, { top: 0, sh: 500, ch: 100 });
+      r.appendChild(document.createElement("p")); await settle();
+      expect(r.getAttribute("data-end")).toBe("");
     } finally {
       globalThis.ResizeObserver = RO;
       delete (proto as any).scrollHeight; delete (proto as any).clientHeight;
       if (d) Object.defineProperty(proto, "scrollHeight", d);
     }
+  });
+
+  it("gives up width and height first and breaks long words inside instead of clipping them", () => {
+    useStyles("src/components/Scroller.css");
+    const { container } = mount(() => <Scroller>hi</Scroller>);
+    const style = getComputedStyle(root(container));
+    expect(style.minWidth).toBe("0px");
+    expect(style.minHeight).toBe("0px");
+    expect(style.overflowWrap).toBe("anywhere");
   });
 });

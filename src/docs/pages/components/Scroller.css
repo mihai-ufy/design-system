@@ -2,3 +2,4 @@
 .scr__chips { display: flex; gap: var(--ds-space-2); width: max-content; padding: var(--ds-space-3); }
 .scr__box { width: 100%; max-width: 360px; margin-inline: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); }
 .scr__item:last-child { border-bottom: 0; }
+.scr__narrow { width: 200px; max-width: 100%; margin-inline: auto; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); }
