@@ -2802,32 +2802,39 @@
         {
           "name": "title",
           "type": "JSX.Element",
-          "required": true
+          "required": true,
+          "description": "Trigger label. A blank one draws nothing."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "required": false
+          "required": false,
+          "description": "Section content. A blank one draws no panel."
         },
         {
           "name": "open",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Only boolean `true` counts; anything else reads as closed."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Only boolean `true` counts; anything else reads as closed."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Only boolean `true` counts; anything else reads as enabled."
         },
         {
           "name": "size",
           "type": "CollapseSize",
-          "required": false
+          "required": false,
+          "default": "\"md\"",
+          "description": "Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "onOpenChange",
@@ -2885,7 +2892,8 @@
         {
           "name": "items",
           "type": "CollapseGroupItem[]",
-          "required": true
+          "required": true,
+          "description": "Sections: entries without a non-blank string `value` or a non-blank `title`, and duplicate values (first wins), are dropped."
         },
         {
           "name": "type",
@@ -2895,22 +2903,26 @@
             "single",
             "multiple"
           ],
-          "description": "\"single\" opens one item at a time; \"multiple\" allows several."
+          "description": "\"single\" opens one item at a time; \"multiple\" allows several. Any other value reads as \"single\"."
         },
         {
           "name": "size",
           "type": "CollapseSize",
-          "required": false
+          "required": false,
+          "default": "\"md\"",
+          "description": "Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "defaultValue",
           "type": "string[]",
-          "required": false
+          "required": false,
+          "description": "Open item values. Unknown, blank and duplicate values drop out."
         },
         {
           "name": "value",
           "type": "string[]",
-          "required": false
+          "required": false,
+          "description": "Open item values. Unknown, blank and duplicate values drop out."
         },
         {
           "name": "onChange",

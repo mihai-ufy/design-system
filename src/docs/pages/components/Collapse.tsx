@@ -15,7 +15,7 @@ const collapseProps: PropRow[] = [
   ["open / defaultOpen", "boolean", "-", "Controlled / initial state."],
   ["onOpenChange", "(open: boolean) => void", "-", "Called on toggle."],
   ["disabled", "boolean", "false", "Prevents toggling."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size. Any other value reads as \"md\"."],
   ["class", "string", "-", "Class for the root element."],
 ];
 
@@ -23,7 +23,7 @@ const groupProps: PropRow[] = [
   ["items", "CollapseGroupItem[]", "required", "Sections: { value, title, content, disabled? }."],
   ["type", '"single" | "multiple"', '"single"', "Whether one or several items can be open."],
   ["size", '"sm" | "md" | "lg"', '"md"', "Trigger size for every item."],
-  ["value / defaultValue", "string[]", "-", "Open item values."],
+  ["value / defaultValue", "string[]", "-", "Open item values. Unknown, blank and duplicate values drop out."],
   ["onChange", "(value: string[]) => void", "-", "Called when open items change."],
   ["class", "string", "-", "Class for the root element."],
 ];
@@ -70,6 +70,18 @@ export default function CollapsePage() {
       <Section title="Long words" description="A word that does not fit (a URL in a title or body) breaks inside the section instead of pushing the chevron off or spilling past the border.">
         <Example align="stretch" code={`<Collapse title="https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" defaultOpen>Body with a https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd word.</Collapse>`}>
           <Collapse title="https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" defaultOpen>Body with a https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd word.</Collapse>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A long unbreakable title or body breaks inside a 200px host instead of pushing the chevron out or spilling past the border.">
+        <Example code={`<div style={{ width: "200px" }}>
+  <Collapse title="https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" defaultOpen>Body</Collapse>
+  <CollapseGroup items={items} defaultValue={["a"]} />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Collapse title="https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" defaultOpen>Body with a https://example.com/cccccccccccccccccccccccccccccccccccccccc/dddddddddddddddddddddddddddddddddddddddd word.</Collapse>
+            <CollapseGroup items={items} defaultValue={["a"]} />
+          </div>
         </Example>
       </Section>
 
