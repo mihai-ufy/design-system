@@ -5,14 +5,14 @@ import { TextField } from "../../../components/TextField";
 
 const props: PropRow[] = [
   ["trigger", "JSX.Element", "-", "Required. Content of the trigger button: text or an icon, not a Button or another control (it would end up inside a button)."],
-  ["title", "JSX.Element", "-", "Heading (an h2) and the popover's accessible name. Without it the dialog has no name."],
-  ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "left" | "right" | "start" | "end"', '"bottom-start"', "Preferred side and alignment; flips to the other side, then shifts, to stay in view. start and end follow the text direction."],
+  ["title", "JSX.Element", "-", "Heading (an h2) and the popover's accessible name. Without it (or with a blank one) the dialog has no name."],
+  ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "left" | "right" | "start" | "end"', '"bottom-start"', "Preferred side and alignment; flips to the other side, then shifts, to stay in view. start and end follow the text direction. An unknown value reads as \"bottom-start\"."],
   ["arrow", "boolean", "false", "Show an arrow toward the trigger."],
   ["class", "string", "-", "Extra class for the popover panel."],
   ["open", "boolean", "-", "Controlled open state; the popover then only follows it."],
-  ["defaultOpen", "boolean", "false", "Initial open state when uncontrolled."],
+  ["defaultOpen", "boolean", "false", "Initial open state when uncontrolled. A non-boolean reads as false."],
   ["onOpenChange", "(open: boolean) => void", "-", "Called with the new state when the trigger, the close button, Escape, a press outside or focus moving out opens or closes it."],
-  ["triggerClass", "string", '"ds-popover__trigger"', "Class for the trigger button; replaces the default trigger styling."],
+  ["triggerClass", "string", '"ds-popover__trigger"', "Class for the trigger button; replaces the default trigger styling. A blank one reads as the default."],
   ["children", "JSX.Element", "-", "Panel content, above the close button."],
 ];
 
@@ -44,6 +44,19 @@ export default function PopoverPage() {
           <Popover trigger="Right" arrow placement="right">A short explanation.</Popover>
           <Popover trigger="Bottom" arrow placement="bottom">A short explanation.</Popover>
           <Popover trigger="Left" arrow placement="left">A short explanation.</Popover>
+        </Example>
+      </Section>
+
+
+      <Section title="Narrow hosts and long words" description={<>The panel breaks unbreakable words inside itself and stays in a 200px host, and an untitled panel keeps its first row clear of the close button.</>}>
+        <Example minHeight={280} code={`<div style={{ width: "200px" }}>
+  <Popover trigger="Long word" title="Long word">averylongunbreakablewordthatmustbreakinsideitsownpanelwithoutspillingpastitsedge</Popover>
+  <Popover trigger="Untitled"><TextField aria-label="Link" value="https://example.com/d/42" readonly /></Popover>
+</div>`}>
+          <div style={{ width: "200px" }}>
+            <Popover trigger="Long word" title="Long word">averylongunbreakablewordthatmustbreakinsideitsownpanelwithoutspillingpastitsedge</Popover>
+            <Popover trigger="Untitled"><TextField aria-label="Link" value="https://example.com/d/42" readonly /></Popover>
+          </div>
         </Example>
       </Section>
 
