@@ -4077,14 +4077,16 @@
           "name": "size",
           "type": "\"sm\" | \"md\"",
           "required": false,
+          "default": "\"sm\"",
           "values": [
             "sm",
             "md"
-          ]
+          ],
+          "description": "Text size. Default \"sm\"; any other value reads as \"sm\"."
         }
       ],
       "tokens": [
-        "--ds-danger",
+        "--ds-danger-text",
         "--ds-space-2",
         "--ds-text-md",
         "--ds-text-sm"
