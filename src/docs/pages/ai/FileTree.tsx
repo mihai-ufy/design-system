@@ -16,11 +16,11 @@ const files: FileChange[] = [
 ];
 
 const props: PropRow[] = [
-  ["files", "FileChange[]", "-", "Changed files: { path, status?: \"added\" | \"modified\" | \"deleted\" }, with slash-separated paths. Folders are built from them and listed first, then by name."],
+  ["files", "FileChange[]", "-", "Changed files: { path, status?: \"added\" | \"modified\" | \"deleted\" }, with slash-separated paths. Folders are built from them and listed first, then by name. Degenerate entries (non-string paths, blank segments, unknown statuses) draw nothing, and a path with children is a folder."],
   ["selected", "string", "-", "Selected file path; setting it makes the selection controlled."],
   ["onSelect", "(path: string) => void", "-", "Called with the file's path on a click, Enter or Space on a file, also when it is already selected and when controlled. Folders open or close instead."],
-  ["defaultExpanded", "string[]", "all folders", "Folder paths open at first; read once at mount, so a folder that only appears in a later files starts closed."],
-  ["aria-label", "string", "\"Changed files\"", "Accessible name of the tree."],
+  ["defaultExpanded", "string[]", "all folders", "Folder paths open at first; a non-array reads as none and blank or unknown paths drop out. Read once at mount, so a folder that only appears in a later files starts closed."],
+  ["aria-label", "string", "\"Changed files\"", "Accessible name of the tree; a blank value falls back to the default."],
   ["class", "string", "-", "Extra class names on the root list; no other attributes are passed through."],
 ];
 

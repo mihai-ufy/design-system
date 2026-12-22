@@ -1,5 +1,5 @@
 @layer ds {
-.ds-filetree { list-style: none; font-family: var(--ds-font); font-size: var(--ds-text-sm);
+.ds-filetree { box-sizing: border-box; min-width: 0; max-width: 100%; list-style: none; font-family: var(--ds-font); font-size: var(--ds-text-sm);
   color: var(--ds-text); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); }
 /* Doubled class beats host prose rules such as `li + li { margin-top }`. */
 .ds-filetree.ds-filetree { margin: 0; padding: var(--ds-space-1); }
@@ -16,7 +16,7 @@
 .ds-filetree__icon { flex: none; color: var(--ds-text-secondary); }
 .ds-filetree__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--ds-font-mono); }
 .ds-filetree__name--deleted { text-decoration: line-through; color: var(--ds-text-secondary); }
-.ds-filetree__count { color: var(--ds-text-secondary); font-size: var(--ds-text-xs, 12px); }
+.ds-filetree__count { flex: none; color: var(--ds-text-secondary); font-size: var(--ds-text-xs, 12px); }
 .ds-filetree__badge { flex: none; }
 [dir="rtl"] .ds-filetree__chev:not(.ds-filetree__chev--open) { transform: rotate(180deg); }
 }

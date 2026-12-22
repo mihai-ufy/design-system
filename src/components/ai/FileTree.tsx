@@ -10,9 +10,11 @@ import { isRtl } from "../roving";
 export type FileChangeStatus = "added" | "modified" | "deleted";
 
 export interface FileChange {
-  /** Slash-separated path; empty segments (a leading or doubled slash) are ignored. */
+  /** Slash-separated path; empty and blank segments (a leading or doubled slash, "a/ /b") are ignored, and a path
+   * with no segment left draws nothing. */
   path: string;
-  /** Shown as a badge: A (added), M (modified), D (deleted, also struck through). Without it, no badge. */
+  /** Shown as a badge: A (added), M (modified), D (deleted, also struck through). Without it, no badge. A status
+   * on a path that turns out to be a folder (another entry lives under it) is dropped. */
   status?: FileChangeStatus;
 }
 
@@ -24,10 +26,10 @@ export interface FileTreeProps {
   /** Called with the file's path on a click, Enter or Space on a file, also when it is already selected and when
    * controlled. Folders open or close instead; arrow keys only move focus. */
   onSelect?: (path: string) => void;
-  /** Folder paths open at first. Default: every folder. Read once at mount, so a folder that only appears in a later
-   * `files` starts closed. */
+  /** Folder paths open at first. Default: every folder. A non-array reads as none; blank, non-string, duplicate
+   * and unknown paths drop out. Read once at mount, so a folder that only appears in a later `files` starts closed. */
   defaultExpanded?: string[];
-  /** Accessible name of the tree. Default "Changed files". */
+  /** Accessible name of the tree. Default "Changed files"; a blank or non-string value falls back to it. */
   "aria-label"?: string;
   /** Extra class on the root list (role=tree). No other attributes are forwarded. */
   class?: string;
@@ -43,19 +45,36 @@ interface FileNode {
 
 interface Row { node: FileNode; level: number; index: number; size: number }
 
-/** Build a nested, folders-first sorted tree from flat paths. */
+const STATUSES: readonly FileChangeStatus[] = ["added", "modified", "deleted"];
+
+/** `defaultExpanded` as the folder paths the initial tree actually claims, first time each. */
+function cleanExpanded(value: unknown, tree: FileNode[]): string[] {
+  if (!Array.isArray(value)) return [];
+  const known = new Set(collectFolders(tree));
+  return [...new Set(value.filter((p): p is string => typeof p === "string" && !!p.trim() && known.has(p)))];
+}
+
+/** Build a nested, folders-first sorted tree from flat paths. A non-array `files` reads as no files; entries that
+ * are not objects, have a non-string path, or have no segment left draw nothing, and a duplicate path keeps the
+ * first entry. A path with children is a folder in either entry order: it keeps no status badge. */
 export function buildFileTree(files: FileChange[]): FileNode[] {
   const root: FileNode = { name: "", path: "", folder: true, children: [] };
+  if (!Array.isArray(files)) return [];
   for (const f of files) {
-    const parts = f.path.split("/").filter(Boolean);
+    if (!f || typeof f !== "object" || typeof f.path !== "string") continue;
+    const parts = f.path.split("/").map((seg) => seg.trim()).filter(Boolean);
+    if (!parts.length) continue;
     let cur = root;
     parts.forEach((name, i) => {
       const path = parts.slice(0, i + 1).join("/");
       const last = i === parts.length - 1;
       let next = cur.children.find((c) => c.path === path);
       if (!next) {
-        next = { name, path, folder: !last, status: last ? f.status : undefined, children: [] };
+        next = { name, path, folder: !last, status: last && STATUSES.includes(f.status as FileChangeStatus) ? f.status : undefined, children: [] };
         cur.children.push(next);
+      } else if (!last) {
+        // A file entry that later gains children is a folder; its leaf status no longer applies.
+        next.folder = true; next.status = undefined;
       }
       cur = next;
     });
@@ -89,7 +108,7 @@ const MIRRORED_KEY: Record<string, string> = { ArrowLeft: "ArrowRight", ArrowRig
  */
 export function FileTree(props: FileTreeProps): JSX.Element {
   const tree = createMemo(() => buildFileTree(props.files));
-  const [expanded, setExpanded] = createSignal<string[]>(untrack(() => props.defaultExpanded ?? collectFolders(tree())));
+  const [expanded, setExpanded] = createSignal<string[]>(untrack(() => props.defaultExpanded === undefined ? collectFolders(tree()) : cleanExpanded(props.defaultExpanded, tree())));
   const [selected, setSelected] = useControllable<string | undefined>(() => props.selected, undefined, (p) => props.onSelect?.(p!));
   const [focusPath, setFocusPath] = createSignal<string | undefined>(undefined);
 
@@ -158,7 +177,7 @@ export function FileTree(props: FileTreeProps): JSX.Element {
   };
 
   return (
-    <ul ref={el} role="tree" aria-label={props["aria-label"] ?? "Changed files"} class={["ds-filetree", props.class]}>
+    <ul ref={el} role="tree" aria-label={typeof props["aria-label"] === "string" && props["aria-label"].trim() ? props["aria-label"] : "Changed files"} class={["ds-filetree", props.class]}>
       <For each={rows()} keyed={(r) => r.node.path}>{(row, i) => {
         const n = () => row().node;
         const open = () => expanded().includes(n().path);
@@ -168,7 +187,7 @@ export function FileTree(props: FileTreeProps): JSX.Element {
               role="treeitem"
               data-path={n().path}
               class={["ds-filetree__item", !n().folder && selected() === n().path && "ds-filetree__item--selected"]}
-              style={{ "padding-inline-start": `calc(var(--ds-space-2) + ${row().level - 1} * var(--ds-space-4))` }}
+              style={{ "padding-inline-start": `calc(var(--ds-space-2) + ${Math.min(row().level - 1, 6)} * var(--ds-space-4))` }}
               tabindex={tabbable() === n().path ? 0 : -1}
               aria-level={row().level}
               aria-setsize={row().size}
