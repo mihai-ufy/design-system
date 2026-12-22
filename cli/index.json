@@ -3519,19 +3519,19 @@
           "name": "columns",
           "type": "DataTableColumn<T>[]",
           "required": true,
-          "description": "Column definitions, in display order."
+          "description": "Column definitions, in display order. Entries without a non-blank string `id` or a header, and duplicate ids, are dropped."
         },
         {
           "name": "data",
           "type": "T[]",
           "required": true,
-          "description": "Row objects."
+          "description": "Row objects; non-object entries are dropped."
         },
         {
           "name": "getRowId",
           "type": "(row: T, index: number) = string",
           "required": false,
-          "description": "Stable row id, used for selection. Defaults to the row's index in `data`."
+          "description": "Stable row id, used for selection. Defaults to the row's index in `data`. A finite number reads as its string form; anything else falls back to the index."
         },
         {
           "name": "selectable",
@@ -3544,7 +3544,7 @@
           "name": "selected",
           "type": "string[]",
           "required": false,
-          "description": "Selected row ids (controlled)."
+          "description": "Selected row ids (controlled); non-string and blank ids are dropped and duplicates keep their first occurrence."
         },
         {
           "name": "defaultSelected",
@@ -3571,25 +3571,25 @@
           "type": "string",
           "required": false,
           "default": "\"Filter",
-          "description": "Placeholder and accessible name of the filter. Default \"Filter...\" (the name is then \"Filter rows\")."
+          "description": "Placeholder and accessible name of the filter. Default \"Filter...\" (the name is then \"Filter rows\"). A blank one reads as the default."
         },
         {
           "name": "filterColumn",
           "type": "string",
           "required": false,
-          "description": "Limit filtering to one column id; default searches all columns."
+          "description": "Limit filtering to one column id; default searches all columns. An unknown id searches all columns."
         },
         {
           "name": "pageSize",
           "type": "number",
           "required": false,
-          "description": "Rows per page; omit to show all rows. Page buttons (Pagination) show when there is more than one page. With `pageSizeOptions`, the initial size (default: the first option) until one is picked."
+          "description": "Rows per page; omit to show all rows. Page buttons (Pagination) show when there is more than one page. With `pageSizeOptions`, the initial size (default: the first option) until one is picked. Fractions round down; a size below 1 or non-finite reads as no pagination."
         },
         {
           "name": "pageSizeOptions",
           "type": "number[]",
           "required": false,
-          "description": "Show a TablePagination footer, even on a single page: a \"Rows per page\" select with these choices, \"Page X of Y\" and first/previous/next/last buttons (shadcn style)."
+          "description": "Show a TablePagination footer, even on a single page: a \"Rows per page\" select with these choices, \"Page X of Y\" and first/previous/next/last buttons (shadcn style). Only whole sizes of 1 or more count; if none do, the plain footer shows instead."
         },
         {
           "name": "onPageSizeChange",
@@ -3601,7 +3601,7 @@
           "name": "sort",
           "type": "DataTableSort",
           "required": false,
-          "description": "Sort state (controlled)."
+          "description": "Sort state (controlled). A sort naming an unknown column or a direction other than \"asc\"/\"desc\" reads as unsorted."
         },
         {
           "name": "defaultSort",
@@ -3626,7 +3626,7 @@
           "type": "JSX.Element",
           "required": false,
           "default": "\"No",
-          "description": "Shown in one full-width row when no row matches. Default \"No results.\""
+          "description": "Shown in one full-width row when no row matches. Default \"No results.\" A blank string reads as the default."
         }
       ],
       "tokens": [

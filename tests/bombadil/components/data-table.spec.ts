@@ -39,3 +39,22 @@ const order = extract((s: State) => [...s.document.querySelectorAll(".ds-datatab
   return "";
 }).filter(Boolean));
 export const rows_follow_the_sorted_column = always(() => order.current.length === 0);
+
+// The root never sticks out of its host (the table scrolls inside its region, the filter caps at 320px), and a
+// selection checkbox draws a 24px hit area on its 16px box.
+const fit = extract((s: State) => [...s.document.querySelectorAll(".ds-datatable")].map((root) => {
+  const check = root.querySelector<HTMLInputElement>("input[type=checkbox]");
+  const r = check?.closest(".ds-datatable__check-wrap")?.getBoundingClientRect();
+  return root.scrollWidth <= root.clientWidth + 1 && (!r || (r.width >= 24 && r.height >= 24));
+}));
+export const table_fits_its_host_with_24px_checkboxes = always(() => fit.current.every(Boolean));
+
+// With pageSizeOptions, the footer pages by the chosen size: a non-last page shows exactly that many rows.
+const paged = extract((s: State) => [...s.document.querySelectorAll(".ds-datatable")].map((root) => {
+  const status = root.querySelector(".ds-table-pagination__status")?.textContent ?? "";
+  const m = status.match(/Page (\d+) of (\d+)/);
+  if (!m) return true;
+  const size = Number(root.querySelector<HTMLSelectElement>("select")?.value);
+  return !size || Number(m[1]) === Number(m[2]) || root.querySelectorAll("tbody tr").length === size;
+}));
+export const pagination_status_matches_the_chosen_page_size = always(() => paged.current.every(Boolean));
