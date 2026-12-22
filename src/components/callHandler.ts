@@ -6,5 +6,5 @@ export function callHandler<T, E extends Event>(
   e: E & { currentTarget: T; target: Element },
 ) {
   if (typeof handler === "function") handler(e);
-  else if (handler) handler[0](handler[1], e);
+  else if (Array.isArray(handler) && typeof handler[0] === "function") handler[0](handler[1], e);
 }

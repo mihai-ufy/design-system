@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render } from "@solidjs/web";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { flush } from "solid-js";
 import { MessageScroller } from "../src/components/ai/MessageScroller";
 
@@ -182,5 +182,51 @@ describe("MessageScroller", () => {
     m.scrollHeight = 900;
     v.appendChild(document.createElement("p")); await settle();
     expect(v.scrollTop).toBe(700);
+  });
+
+  it("degenerate props read as their defaults: non-finite or negative threshold, blank names, non-function callbacks, blank class", async () => {
+    // A NaN or negative threshold never counts as at the end (the jump button shows at the bottom and new rows
+    // stop following); Infinity always counts (the button never shows and history gets yanked to the end).
+    for (const threshold of [Number.NaN, -1, Number.POSITIVE_INFINITY]) {
+      const m = { scrollHeight: 1000, clientHeight: 200 };
+      const { container, settle } = mount(() => <MessageScroller threshold={threshold} ref={(e) => metrics(e, m)} />);
+      const v = vp(container);
+      await settle();
+      expect(v.scrollTop).toBe(1000);
+      expect(v.hasAttribute("data-at-end")).toBe(true);
+      expect(btn(container).getAttribute("data-active")).toBe("false");
+      scrollTo(v, 790); await settle(); // 10px from the end: inside the default 24
+      expect(btn(container).getAttribute("data-active")).toBe("false");
+      scrollTo(v, 100); await settle(); // 100px from the end: outside it
+      expect(btn(container).getAttribute("data-active")).toBe("true");
+    }
+
+    // Blank names are no names: label falls through to aria-label, then to the defaults; a blank button label
+    // and a non-boolean busy draw no accessible name / aria-busy of their own.
+    const c = mount(() => (
+      <MessageScroller label="  " aria-label="Transcript" buttonLabel=" " class="  " busy={"yes" as never}
+        onAtEndChange={"x" as never} onScroll={"x" as never} />
+    )).container;
+    expect(vp(c).getAttribute("aria-label")).toBe("Transcript");
+    expect(btn(c).getAttribute("aria-label")).toBe("Scroll to latest message");
+    expect(vp(c).hasAttribute("aria-busy")).toBe(false);
+    expect(c.firstElementChild!.className).toBe("ds-message-scroller");
+    expect(vp(mount(() => <MessageScroller label=" " />).container).getAttribute("aria-label")).toBe("Messages");
+    // Scrolling with non-function callbacks does not throw.
+    const m = { scrollHeight: 1000, clientHeight: 200 };
+    const d = mount(() => <MessageScroller onAtEndChange={"x" as never} onScroll={"x" as never} ref={(e) => metrics(e, m)} />);
+    await d.settle();
+    expect(() => scrollTo(vp(d.container), 0)).not.toThrow();
+    await d.settle();
+  });
+
+  it("rows shrink and break long words inside the viewport instead of being clipped by overflow-x: hidden", async () => {
+    useStyles("src/components/ai/MessageScroller.css");
+    const { container } = mount(() => <MessageScroller><p>row</p></MessageScroller>);
+    const row = container.querySelector(".ds-message-scroller__content > p")!;
+    expect(getComputedStyle(row).minWidth).toBe("0px");
+    expect(getComputedStyle(row).maxWidth).toBe("100%");
+    expect(getComputedStyle(row).overflowWrap).toBe("anywhere");
+    expect(getComputedStyle(vp(container)).boxSizing).toBe("border-box");
   });
 });
