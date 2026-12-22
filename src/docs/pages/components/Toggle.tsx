@@ -45,6 +45,16 @@ export default function TogglePage() {
         </Example>
       </Section>
 
+      <Section title="Narrow hosts" description="A long unbreakable label breaks inside the toggle instead of pushing past a narrow host; sizes sit on the shared control heights (32, 40 and 48px) beside other controls.">
+        <Example code={`<div style={{ width: "200px" }}>
+  <Toggle defaultPressed>supercalifragilisticexpialidocioussupercalifragilisticexpialidocious</Toggle>
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Toggle defaultPressed>supercalifragilisticexpialidocioussupercalifragilisticexpialidocious</Toggle>
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Disabled">
         <Example code={`<Toggle disabled>Disabled</Toggle>
 <Toggle disabled defaultPressed>On</Toggle>`}>
