@@ -3467,7 +3467,7 @@
         "from": "@neaguio/design-system/context-menu"
       },
       "file": "src/components/ContextMenu.tsx",
-      "description": "Right-click menu on the in-house menu primitive (./menuBase); shares MenuEntry and styling with Menu. The children are wrapped in a `<div>`, the trigger area (`data-expanded` while open, `data-disabled`). The menu opens at the pointer, to its right (left in RTL), with focus on the menu itself, and is named by the trigger area's text.",
+      "description": "Right-click menu on the in-house menu primitive (./menuBase); shares MenuEntry and styling with Menu. The children are wrapped in a `<div>`, the trigger area (`data-expanded` while open, `data-disabled`). The menu opens at the pointer, to its right (left in RTL), with focus on the menu itself, and is named by the trigger area's text. With nothing selectable, or a non-finite pointer point, it does not open and the browser's menu shows instead.",
       "inherits": [],
       "props": [
         {
@@ -3480,14 +3480,14 @@
           "name": "items",
           "type": "MenuEntry[]",
           "required": true,
-          "description": "Items, separators and groups, as in Menu."
+          "description": "Items, separators and groups, as in Menu. Non-arrays read as no items; unusable entries drop out."
         },
         {
           "name": "disabled",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Leaves the browser's own menu: right-click and long press don't open this one. Default false."
+          "description": "Leaves the browser's own menu: right-click and long press don't open this one. Only boolean `true` disables. Default false."
         },
         {
           "name": "triggerClass",
