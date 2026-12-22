@@ -1,14 +1,18 @@
 @layer ds {
+/* min-width: 0 + max-width: 100% let an inline-flex label shrink to a narrow host instead of sizing to
+   its longest word; overflow-wrap (inherited by the anonymous text item) breaks that word inside it. */
 .ds-label {
   display: inline-flex; align-items: center; gap: var(--ds-space-1);
+  min-width: 0; max-width: 100%; overflow-wrap: anywhere;
   font-size: var(--ds-text-sm); font-weight: var(--ds-weight-medium);
   line-height: 1; color: var(--ds-text); user-select: none;
 }
-.ds-label__required { color: var(--ds-danger-text); }
+.ds-label__required { flex: none; color: var(--ds-danger-text); }
 /* A label wrapping a text control (implicit association) stacks it on its own full-width row under the text and
    required mark, 4px below like TextField. Checkboxes and radios stay inline next to their text. */
 .ds-label:has(> :is(input:not([type="checkbox"], [type="radio"]), textarea, select, .ds-native-select, .ds-input-group)) { display: flex; flex-wrap: wrap; }
-.ds-label > :is(input:not([type="checkbox"], [type="radio"]), textarea, select, .ds-native-select, .ds-input-group) { flex-basis: 100%; order: 1; }
+/* min-width: 0 lets the control shrink to the label instead of holding its intrinsic width (a 199px input in a 160px label, measured). */
+.ds-label > :is(input:not([type="checkbox"], [type="radio"]), textarea, select, .ds-native-select, .ds-input-group) { flex-basis: 100%; min-width: 0; max-width: 100%; order: 1; }
 .ds-label[data-disabled],
 .ds-label:has(+ :disabled),
 .ds-label:has(+ [data-disabled]),
