@@ -64,6 +64,28 @@ describe("Text", () => {
     expect(c.className).not.toContain("ds-text--clamp");
     expect(c.hasAttribute("style")).toBe(false);
     expect(a.hasAttribute("lines")).toBe(false);
+    // Degenerate counts clamp nothing (no class, no --ds-text-lines, caller's style kept), fractions round
+    // down, and truncate wins over lines instead of landing both classes together.
+    const { container: degenerate } = mount(() => <>
+      <Text lines={Infinity} style="color: green">a</Text>
+      <Text lines={-1}>b</Text>
+      <Text lines={2.7}>c</Text>
+      <Text lines={2} truncate>d</Text>
+      <Text lines={NaN}>e</Text>
+    </>);
+    const [inf, neg, frac, both, nan] = degenerate.children as unknown as HTMLElement[];
+    expect(inf.className).not.toContain("ds-text--clamp");
+    expect(inf.style.color).toBe("green");
+    expect(inf.style.getPropertyValue("--ds-text-lines")).toBe("");
+    for (const el of [neg, nan]) {
+      expect(el.className).not.toContain("ds-text--clamp");
+      expect(el.hasAttribute("style")).toBe(false);
+    }
+    expect(frac.className).toContain("ds-text--clamp");
+    expect(frac.style.getPropertyValue("--ds-text-lines")).toBe("2");
+    expect(both.className).toContain("ds-text--truncate");
+    expect(both.className).not.toContain("ds-text--clamp");
+    expect(both.hasAttribute("style")).toBe(false);
   });
   it("merges custom class and forwards attributes without leaking props", () => {
     const { container } = mount(() => <Text class="extra" id="a" data-x="1" aria-label="L">x</Text>);

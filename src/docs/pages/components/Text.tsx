@@ -9,7 +9,7 @@ const props: PropRow[] = [
   ["weight", "\"regular\" | \"medium\" | \"semibold\" | \"inherit\"", "\"regular\"", "Font weight; \"inherit\" keeps the surrounding weight."],
   ["color", "\"default\" | \"muted\" | \"primary\" | \"danger\" | \"success\" | \"warning\"", "\"default\"", "Text color token. Primary, danger, success and warning use the --ds-*-text tokens."],
   ["truncate", "boolean", "false", "Single line with ellipsis."],
-  ["lines", "number", "-", "Wraps up to this many lines, then ends the last one with an ellipsis."],
+  ["lines", "number", "-", "Wraps up to this many lines, then ends the last one with an ellipsis. Fractions round down; below 1 or non-finite does not clamp, and `truncate` wins when both are given."],
   ["mono", "boolean", "false", "Monospace font."],
   ["class", "string", "-", "Extra class names."],
 ];
