@@ -13,11 +13,11 @@ const TRACE = `TypeError: Cannot read properties of undefined (reading 'id')
     at next (/app/node_modules/express/lib/router/route.js:149:13)`;
 
 const props: PropRow[] = [
-  ["trace", "string", "-", "Raw V8-style stack trace text."],
-  ["defaultOpen", "boolean", "true", "Whether the frame list starts expanded."],
-  ["defaultShowInternal", "boolean", "false", "Show internal frames (node_modules, node:, internal/ and frames without a location) initially."],
+  ["trace", "string", "-", "Raw V8-style stack trace text. A non-string reads as no trace."],
+  ["defaultOpen", "boolean", "true", "Whether the frame list starts expanded. Only `true` opens it; any other value starts collapsed."],
+  ["defaultShowInternal", "boolean", "false", "Show internal frames (node_modules, node:, internal/ and frames without a location) initially. Only `true` shows them."],
   ["onFrameClick", "(frame: StackFrame) => void", "-", "Makes frames with a location clickable; without it they are disabled buttons."],
-  ["aria-label", "string", '"Stack trace"', "Accessible name of the group."],
+  ["aria-label", "string", '"Stack trace"', "Accessible name of the group. A blank name reads as \"Stack trace\"."],
   ["class", "string", "-", "Extra class names. Other HTML attributes pass through to the root."],
 ];
 

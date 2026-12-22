@@ -9965,7 +9965,7 @@
         "from": "@neaguio/design-system/stack-trace"
       },
       "file": "src/components/ai/StackTrace.tsx",
-      "description": "Failed tool call with a copy button and a collapsible, filterable list of stack frames. The root is a group named \"Stack trace\" unless `aria-label` says otherwise.",
+      "description": "Failed tool call with a copy button and a collapsible, filterable list of stack frames. The root is a group named \"Stack trace\" unless a non-blank `aria-label` says otherwise.",
       "inherits": [
         "Omit<JSX.HTMLAttributes<HTMLDivElement>, \"children\">"
       ],
@@ -9974,21 +9974,21 @@
           "name": "trace",
           "type": "string",
           "required": true,
-          "description": "Raw stack trace text (V8 format)."
+          "description": "Raw stack trace text (V8 format). A non-string reads as no trace."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Whether the frames list starts expanded. Default true."
+          "description": "Whether the frames list starts expanded. Default true; only `true` opens it, any other value starts collapsed."
         },
         {
           "name": "defaultShowInternal",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Whether internal frames (see StackFrame.internal) start visible; a checkbox toggles them. Default false."
+          "description": "Whether internal frames (see StackFrame.internal) start visible; a checkbox toggles them. Default false; only `true` shows them."
         },
         {
           "name": "onFrameClick",
@@ -13001,7 +13001,7 @@
         "from": "@neaguio/design-system/stack-trace"
       },
       "file": "src/components/ai/StackTrace.tsx",
-      "description": "Parses a V8-style stack string into error type (default \"Error\"), message and frames.",
+      "description": "Parses a V8-style stack string into error type (default \"Error\"), message and frames. A non-string reads as no trace.",
       "inherits": [],
       "props": [],
       "tokens": [
