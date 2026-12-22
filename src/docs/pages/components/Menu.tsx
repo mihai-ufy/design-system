@@ -22,12 +22,12 @@ const rich: MenuEntry[] = [
 const props: PropRow[] = [
   ["trigger", "JSX.Element", "-", "Required. Content of the trigger button: text or an icon, not a Button or another control (it would end up inside a button)."],
   ["items", "MenuEntry[]", "-", "Required. Items, separators and groups (see below)."],
-  ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | …', '"bottom-start"', "Panel placement; also right-start, left-start and the logical start-start / end-start. Start and end follow the text direction."],
-  ["disabled", "boolean", "false", "Disables the trigger button (native disabled, out of the Tab order), so the menu can't open."],
-  ["triggerVariant", '"primary" | "secondary" | "ghost" | "danger"', '"secondary"', "Button variant of the trigger."],
-  ["triggerSize", '"sm" | "md" | "lg"', '"md"', "Button size of the trigger."],
-  ["triggerShape", '"square" | "pill" | "circle"', '"square"', "Button shape of the trigger; circle for an icon-only trigger."],
-  ["triggerClass", "string", "-", "Replaces the trigger classes entirely, ds-menu__trigger included (overrides triggerVariant / triggerSize / triggerShape). There is no class prop."],
+  ["placement", '"bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | …', '"bottom-start"', "Panel placement; also right-start, left-start and the logical start-start / end-start. Start and end follow the text direction. An unknown placement reads as \"bottom-start\"."],
+  ["disabled", "boolean", "false", "Disables the trigger button (native disabled, out of the Tab order), so the menu can't open. Only boolean `true` counts, and a menu with no selectable item disables its trigger itself."],
+  ["triggerVariant", '"primary" | "secondary" | "ghost" | "danger"', '"secondary"', "Button variant of the trigger; an unknown variant reads as \"secondary\"."],
+  ["triggerSize", '"sm" | "md" | "lg"', '"md"', "Button size of the trigger; an unknown size reads as \"md\"."],
+  ["triggerShape", '"square" | "pill" | "circle"', '"square"', "Button shape of the trigger; circle for an icon-only trigger. An unknown shape reads as \"square\"."],
+  ["triggerClass", "string", "-", "Replaces the trigger classes entirely, ds-menu__trigger included (overrides triggerVariant / triggerSize / triggerShape). A blank one reads as the generated classes. There is no class prop."],
   ["aria-label", "string", "-", "Names the trigger, and so the menu, which is labelled by its trigger. Give one to an icon-only trigger."],
 ];
 const itemProps: PropRow[] = [
@@ -91,6 +91,22 @@ const items: MenuEntry[] = [
           <Menu trigger="Bottom start" items={basic} />
           <Menu trigger="Bottom end" placement="bottom-end" items={basic} />
           <Menu trigger="Top" placement="top" items={basic} />
+        </Example>
+      </Section>
+
+      <Section title="Long labels and shortcuts" description="A label breaks instead of pushing the shortcut out, and the panel caps at the viewport, so a long entry stays reachable in a narrow host.">
+        <Example minHeight={300} code={`<div style={{ width: "320px", "max-width": "100%" }}>
+  <Menu trigger="Long entries" items={[
+    { label: "Supercalifragilisticexpialidocious", shortcut: "Ctrl+Shift+Alt+P" },
+    { label: "A very long label that keeps going and going", shortcut: "⌘⇧⌥⌘" },
+  ]} />
+</div>`}>
+          <div style={{ width: "320px", "max-width": "100%" }}>
+            <Menu trigger="Long entries" items={[
+              { label: "Supercalifragilisticexpialidocious", shortcut: "Ctrl+Shift+Alt+P" },
+              { label: "A very long label that keeps going and going", shortcut: "⌘⇧⌥⌘" },
+            ]} />
+          </div>
         </Example>
       </Section>
 
