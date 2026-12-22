@@ -2,24 +2,21 @@ import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { TextField } from "../../../components/TextField";
+import { Icon } from "../../../icons";
 import "./TextField.css";
 
 const props: PropRow[] = [
   ["label", "string", "-", "Visible label, linked to the input. Required unless you pass aria-label or aria-labelledby."],
   ["aria-label / aria-labelledby", "string", "-", "Accessible name when there is no visible label; one of label, aria-label or aria-labelledby is required."],
-  ["hint", "string", "-", "Helper text shown below the field."],
-  ["error", "string", "-", "Error message; marks the field invalid and replaces the hint."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "Control height and font size."],
+  ["hint", "string", "-", "Helper text shown below the field. A blank or non-string value draws nothing."],
+  ["error", "string", "-", "Error message; marks the field invalid and replaces the hint. A blank or non-string value draws nothing and does not replace the hint."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Control height and font size. Any other value reads as \"md\"."],
   ["prefix", "JSX.Element", "-", "Content before the input, such as an icon or https://."],
   ["suffix", "JSX.Element", "-", "Content after the input, such as a unit or .com."],
-  ["disabled", "boolean", "false", "Prevents interaction."],
+  ["disabled", "boolean", "false", "Prevents interaction. Only boolean true counts."],
   ["class", "string", "-", "Extra class on the root wrapper, not the input."],
   ["...input attrs", "InputHTMLAttributes", "-", "type, value, placeholder, onInput, etc. are passed to the input."],
 ];
-
-const SearchIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg>
-);
 
 export default function TextFieldPage() {
   const [value, setValue] = createSignal("");
@@ -51,11 +48,21 @@ export default function TextFieldPage() {
 
       <Section title="Prefix and suffix" description="Add context such as a protocol, unit or icon around the input.">
         <Example class="tf__demo" align="stretch" code={`<TextField label="Website" prefix="https://" suffix=".com" placeholder="example" />
-<TextField label="Search" prefix={<SearchIcon />} placeholder="Search…" type="search" />
+<TextField label="Search" prefix={<Icon name="search" />} placeholder="Search…" type="search" />
 <TextField label="Price" prefix="$" suffix="USD" placeholder="0.00" inputmode="decimal" />`}>
           <TextField label="Website" prefix="https://" suffix=".com" placeholder="example" />
-          <TextField label="Search" prefix={<SearchIcon />} placeholder="Search…" type="search" />
+          <TextField label="Search" prefix={<Icon name="search" />} placeholder="Search…" type="search" />
           <TextField label="Price" prefix="$" suffix="USD" placeholder="0.00" inputmode="decimal" />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="In a 160px host the label, hint and error break long unbreakable words inside the field, and the affixes give up width instead of squeezing the input or pushing the page sideways.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <TextField label="Supercalifragilisticexpialidocious" prefix="https://" suffix=".com" placeholder="example" hint="Supercalifragilisticexpialidocious" />
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <TextField label="Supercalifragilisticexpialidocious" prefix="https://" suffix=".com" placeholder="example" hint="Supercalifragilisticexpialidocious" />
+          </div>
         </Example>
       </Section>
 
