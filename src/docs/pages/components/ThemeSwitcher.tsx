@@ -3,9 +3,9 @@ import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } 
 import { ThemeSwitcher, ThemeToggle } from "../../../components/ThemeSwitcher";
 
 const props: PropRow[] = [
-  ["defaultValue", '"light" | "system" | "dark"', "-", "Option checked at mount. Defaults to the current data-theme on <html> when it is \"light\" or \"dark\", else \"system\". Mounting doesn't change data-theme: set a stored theme on <html> yourself before first paint."],
+  ["defaultValue", '"light" | "system" | "dark"', "-", "Option checked at mount. Defaults to the current data-theme on <html> when it is \"light\" or \"dark\", else \"system\"; an unknown value reads as unset. Mounting doesn't change data-theme: set a stored theme on <html> yourself before first paint."],
   ["onChange", "(theme: Theme) => void", "-", "Called with the theme on each pick (also of the option already checked) and when another mounted switcher or toggle changes it."],
-  ["aria-label", "string", '"Theme"', "Accessible name of the group."],
+  ["aria-label", "string", '"Theme"', "Accessible name of the group. A blank one reads as \"Theme\"."],
   ["class", "string", "-", "Added to the group's classes."],
   ["...rest", "div attributes", "-", "Forwarded to the radiogroup div (id, style, data-* and so on), except onKeyDown, which is dropped."],
 ];
