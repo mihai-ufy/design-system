@@ -95,6 +95,47 @@ describe("AlertDialog", () => {
     expect(fn).toHaveBeenCalledWith(false);
     expect(dlg()).toBeNull();
   });
+  // Degenerate props read as their documented defaults / draw nothing, as in Modal: a blank description
+  // left an empty <p> that aria-describedby named, blank labels left invisible empty buttons, and
+  // `open="yes"` opened the dialog.
+  it.each([
+    { name: "blank description", ui: () => <AlertDialog defaultOpen title="x" description="   " />, check: () => {
+      expect(dlg()!.hasAttribute("aria-describedby")).toBe(false);
+      expect(btn(".ds-alert-dialog__description")).toBeNull();
+    } },
+    { name: "boolean description", ui: () => <AlertDialog defaultOpen title="x" description={true} />, check: () => {
+      expect(dlg()!.hasAttribute("aria-describedby")).toBe(false);
+      expect(btn(".ds-alert-dialog__description")).toBeNull();
+    } },
+    { name: "blank title", ui: () => <AlertDialog defaultOpen title="   " />, check: () => {
+      expect(dlg()!.hasAttribute("aria-labelledby")).toBe(false);
+      expect(btn(".ds-alert-dialog__title")).toBeNull();
+    } },
+    { name: "blank labels fall back", ui: () => <AlertDialog defaultOpen title="x" cancelLabel="" actionLabel="  " />, check: () => {
+      expect(btn(".ds-alert-dialog__cancel").textContent).toBe("Cancel");
+      expect(btn(".ds-alert-dialog__action").textContent).toBe("Continue");
+    } },
+    { name: "numeric class draws no class", ui: () => <AlertDialog defaultOpen title="x" class={123 as never} />, check: () => {
+      expect(dlg()!.classList.contains("123")).toBe(false);
+    } },
+    { name: 'open="yes" stays closed', ui: () => <AlertDialog open={"yes" as never} title="x" />, check: () => {
+      expect(dlg()).toBeNull();
+    } },
+  ])("degenerate: $name", async ({ ui, check }) => {
+    mount(ui); await settle(); check();
+  });
+
+  it("non-function callbacks do not trap the dialog open", async () => {
+    // A non-function onAction threw before the close ran, so the dialog stayed open.
+    const { user } = mount(() => <AlertDialog defaultOpen title="x" onAction={"yes" as never} onOpenChange={1 as never} />);
+    await settle();
+    await user.click(btn(".ds-alert-dialog__action")); await settle();
+    expect(dlg()).toBeNull();
+    const again = mount(() => <AlertDialog defaultOpen title="x" onCancel={null as never} />);
+    await settle();
+    await again.user.click(btn(".ds-alert-dialog__cancel")); await settle();
+    expect(dlg()).toBeNull();
+  });
   it("renders children as body", async () => {
     mount(() => <AlertDialog defaultOpen title="x"><p>Extra</p></AlertDialog>);
     await settle();
