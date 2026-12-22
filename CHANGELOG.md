@@ -5,6 +5,8 @@ All notable changes to this package are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- `Spinner` (CircularProgress): determinate mode — a `value` 0–100 (clamped; NaN reads as 0, infinities clamp to the ends) switches the rotating indeterminate spinner to a `role="progressbar"` ring with a track, a fixed arc from the top and a percentage label beside it (hidden only by `showValue={false}`); omitting `value` keeps the existing indeterminate behaviour. No new component: `Spinner` was indeterminate-only and `Progress` is a bar. Fifteenth item from `docs/components-list-to-be-implemented.md` (third Partial row, extended instead of added).
+
 - `Combobox` (Autocomplete): free-solo `allowCustomValue` — typed text that matches no option is committed as its own value on Enter or blur (trimmed; text spelling an enabled option's label stores that option's value, Enter still picks the active option), a blank field clears a single value, and `MultiSelect` turns typed text into a chip. Only boolean `true` counts; without it, behaviour is unchanged. Fourteenth item from `docs/components-list-to-be-implemented.md` (second Partial row, extended instead of added).
 
 - `Note` (Alert): a leading `icon` slot in the tone colour (blank draws nothing) and `onClose`, which renders a named "Dismiss" button on a 32px hit area (only a function counts; the caller removes or hides the note, `Note` keeps no visibility state). No new `Alert` component: `Note`'s tone/title/body already covered the shadcn/MUI title + description, and `ErrorMessage` stays the inline field error. Thirteenth item from `docs/components-list-to-be-implemented.md` (first Partial row, extended instead of added).

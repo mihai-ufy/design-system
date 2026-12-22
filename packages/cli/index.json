@@ -11512,14 +11512,31 @@
           "type": "string",
           "required": false,
           "description": "Accessible name announced to assistive tech. A blank name reads as \"Loading\"."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": "Determinate progress, 0–100 (CircularProgress). Presence switches the spinner from a rotating indeterminate arc to a track with a fixed arc and a percentage label; values are clamped to 0–100, NaN reads as 0 and infinities clamp to the ends. Omit for indeterminate."
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "required": false,
+          "default": "true",
+          "description": "Show the percentage label beside the ring in determinate mode. Default true; only an explicit `false` hides it, and it never draws in indeterminate mode."
         }
       ],
       "tokens": [
+        "--ds-duration-base",
         "--ds-ease-linear",
+        "--ds-ease-standard",
         "--ds-neutral",
         "--ds-primary",
+        "--ds-space-2",
         "--ds-spinner-size",
-        "--ds-text-muted"
+        "--ds-text-muted",
+        "--ds-text-sm"
       ]
     },
     {
