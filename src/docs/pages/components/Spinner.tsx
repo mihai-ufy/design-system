@@ -8,6 +8,8 @@ const props: PropRow[] = [
   ["size", '"sm" | "md" | "lg"', '"md"', "14px, 20px or 32px. Any other value reads as \"md\"."],
   ["color", '"muted" | "primary" | "current"', '"muted"', "current inherits the surrounding text color. Any other value reads as \"muted\"."],
   ["label", "string", '"Loading"', "Accessible name announced by screen readers. A blank name reads as \"Loading\"; a direct aria-label names it when label is blank."],
+  ["value", "number", "-", "Determinate progress, 0–100 (CircularProgress). Presence switches to a track with a fixed arc and a percentage label; clamped to 0–100, NaN reads as 0. Omit for indeterminate."],
+  ["showValue", "boolean", "true", "Show the percentage label beside the ring in determinate mode. Only an explicit `false` hides it; never drawn in indeterminate mode."],
   ["class", "string", "-", "Extra class names."],
 ];
 
@@ -40,6 +42,14 @@ export default function SpinnerPage() {
         </Example>
       </Section>
 
+      <Section title="Determinate" description={<>Pass a <code>value</code> (0–100) for known progress (CircularProgress): the ring stops rotating, draws a track and a fixed arc, and shows the percentage beside it. Omit <code>value</code> for the indeterminate spinner.</>}>
+        <Example code={`<Spinner value={40} />
+<Spinner value={75} size="lg" color="primary" label="Uploading" />
+<Spinner value={12} showValue={false} />`}>
+          <Spinner value={40} /><Spinner value={75} size="lg" color="primary" label="Uploading" /><Spinner value={12} showValue={false} />
+        </Example>
+      </Section>
+
       <Section title="With text" description={<>Pair a small spinner with a status line. For buttons, use Button's <code>loading</code> prop instead.</>}>
         <Example code={`<Spinner size="sm" label="Loading results" />
 <span aria-hidden="true">Loading results…</span>
@@ -53,7 +63,7 @@ export default function SpinnerPage() {
       <Section title="Guidelines">
         <DoDont
           do={["Show a spinner for waits of roughly one second or more.", "Pair it with text when the action is not obvious."]}
-          dont={["Use it for known progress; use a progress bar instead.", "Stack many spinners on one screen."]}
+          dont={["Use the indeterminate spinner for known progress; pass `value` instead, or use a `Progress` bar for a wider field.", "Stack many spinners on one screen."]}
         />
       </Section>
 
@@ -61,6 +71,7 @@ export default function SpinnerPage() {
         <ul>
           <li>Renders with <code>role="status"</code> and an <code>aria-label</code>; customize it with <code>label</code>.</li>
           <li>The SVG is hidden from assistive tech.</li>
+          <li>With <code>value</code> the root is <code>role="progressbar"</code> with <code>aria-valuenow</code> in 0–100; the visible percentage is decorative (<code>aria-hidden</code>), so the value is announced once.</li>
           <li>With <code>prefers-reduced-motion: reduce</code> the rotation slows to a gentle 3s turn rather than stopping, so loading remains visible.</li>
         </ul>
       </Section>
