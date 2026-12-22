@@ -5,9 +5,9 @@ import { Button } from "../../../components/Button";
 import "./Spinner.css";
 
 const props: PropRow[] = [
-  ["size", '"sm" | "md" | "lg"', '"md"', "14px, 20px or 32px."],
-  ["color", '"muted" | "primary" | "current"', '"muted"', "current inherits the surrounding text color."],
-  ["label", "string", '"Loading"', "Accessible name announced by screen readers."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "14px, 20px or 32px. Any other value reads as \"md\"."],
+  ["color", '"muted" | "primary" | "current"', '"muted"', "current inherits the surrounding text color. Any other value reads as \"muted\"."],
+  ["label", "string", '"Loading"', "Accessible name announced by screen readers. A blank name reads as \"Loading\"; a direct aria-label names it when label is blank."],
   ["class", "string", "-", "Extra class names."],
 ];
 
