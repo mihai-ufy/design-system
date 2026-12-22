@@ -5,6 +5,8 @@ All notable changes to this package are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- `Note` (Alert): a leading `icon` slot in the tone colour (blank draws nothing) and `onClose`, which renders a named "Dismiss" button on a 32px hit area (only a function counts; the caller removes or hides the note, `Note` keeps no visibility state). No new `Alert` component: `Note`'s tone/title/body already covered the shadcn/MUI title + description, and `ErrorMessage` stays the inline field error. Thirteenth item from `docs/components-list-to-be-implemented.md` (first Partial row, extended instead of added).
+
 - `Paper`: a plain elevated surface (MUI-style) — a `<div>` with the `--ds-surface` background and an `elevation` 0–24 bucketed onto the three `--ds-shadow-*` shadow steps (default 1; 0 flat), `variant="outlined"` for a border-only surface and `square` corners, with degenerate-prop guards. Twelfth component from `docs/components-list-to-be-implemented.md` (built, not closed as Covered-by-Card: `Card` is flat and title/footer/link-specific, so it has no shadow or bare-surface behaviour).
 
 

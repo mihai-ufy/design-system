@@ -45,7 +45,7 @@ rather than assume.
 
 | Component | Source | Existing | Missing behaviour |
 |---|---|---|---|
-| Alert | shadcn, MUI | `Note` (tone, title, action), `ErrorMessage` | shadcn-style title + description with a leading icon and dismiss action. Confirm whether `Note` with an icon slot suffices; if not, add `icon`/`onClose` to `Note` instead of a new `Alert`. |
+| Alert | shadcn, MUI | `Note` (tone, title, action), `ErrorMessage` | ✅ **Run 13 (this run).** Extended `Note`, no new `Alert`: its tone/title/body already covered the shadcn title + description, and it now takes a leading `icon` slot (tone-coloured, blank draws nothing) and `onClose` (a named "Dismiss" button, 32px hit area, only a function counts; the caller removes the note). `ErrorMessage` stays the inline field error. |
 | Autocomplete | MUI | `Combobox` | Free-solo text entry that filters while typing. `Combobox` is a pick-from-list; a free-text variant may need an `allowCustomValue` flag, not a new component. |
 | CircularProgress | MUI | `Spinner` | Determinate value (0–100) with a percentage label and a track. `Spinner` is indeterminate-only. Add a determinate mode to `Spinner` rather than a second progress ring. |
 | InputAdornment | MUI | `InputGroup` | Start/end adornments inside a field. Check `InputGroup` coverage first; likely Covered. |
