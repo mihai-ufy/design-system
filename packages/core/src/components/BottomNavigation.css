@@ -1,0 +1,25 @@
+@layer ds {
+/* Bottom tab bar: equal-width destinations on the control-height-lg line (a 48px thumb target).
+   The selected destination is marked by colour and a top indicator, not by a fill, so the bar
+   stays quiet. By default only the selected label shows; --labels-all shows every label. */
+.ds-bottom-navigation { box-sizing: border-box; display: flex; min-width: 0; max-width: 100%;
+  background: var(--ds-surface); color: var(--ds-text); border-top: 1px solid var(--ds-border);
+  font-family: var(--ds-font); }
+.ds-bottom-navigation--fixed { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; z-index: 40; box-shadow: var(--ds-shadow-md); }
+.ds-bottom-navigation__action { position: relative; appearance: none; background: none; border: 0; box-sizing: border-box;
+  display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: var(--ds-space-1);
+  min-width: 0; min-height: var(--ds-control-height-lg); margin: 0; padding: var(--ds-space-2) var(--ds-space-1);
+  font: inherit; font-size: var(--ds-text-sm); line-height: 1.2; cursor: pointer; color: var(--ds-text-secondary);
+  transition: color var(--ds-duration-fast) var(--ds-ease-standard); }
+.ds-bottom-navigation__action::before { content: ""; position: absolute; top: 0; inset-inline: 24%; height: 2px;
+  background: transparent; border-radius: var(--ds-radius-full); }
+.ds-bottom-navigation__action:hover:not(:disabled) { color: var(--ds-text); }
+.ds-bottom-navigation__action--active { color: var(--ds-primary-text); font-weight: var(--ds-weight-medium); }
+.ds-bottom-navigation__action--active::before { background: var(--ds-primary); }
+.ds-bottom-navigation__action:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: -1px; box-shadow: var(--ds-ring); }
+.ds-bottom-navigation__action:disabled { opacity: 0.5; cursor: default; }
+.ds-bottom-navigation__icon { display: flex; flex: none; align-items: center; justify-content: center; }
+.ds-bottom-navigation__label { display: none; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ds-bottom-navigation__action--active .ds-bottom-navigation__label,
+.ds-bottom-navigation--labels-all .ds-bottom-navigation__label { display: block; }
+}

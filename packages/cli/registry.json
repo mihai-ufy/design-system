@@ -1615,10 +1615,12 @@
       "description": "Switch between related views in the same context.",
       "useWhen": [
         "split a page into peer sections",
-        "settings categories"
+        "settings categories",
+        "tabbed navigation between related views"
       ],
       "keywords": [
         "tab",
+        "tabbed",
         "panel",
         "sections",
         "views",
@@ -8930,6 +8932,86 @@
         "TraceCollapsibleContent",
         "TraceLink"
       ]
+    }    ,
+    {
+      "name": "BottomNavigation",
+      "status": "available",
+      "category": "navigation",
+      "description": "Bottom tab bar: equal-width destinations with icons and labels, the selected one marked with aria-current=\"page\" and a top indicator. Arrow keys move focus only; activation happens on press. The library counterpart of MUI's BottomNavigation.",
+      "keywords": [
+        "bottom-navigation",
+        "bottom navigation",
+        "tab bar",
+        "mobile"
+      ],
+      "import": "BottomNavigation",
+      "props": [
+        {
+          "name": "items",
+          "type": "BottomNavigationItem[]",
+          "description": "Destinations to draw: each needs a usable value (non-blank string or finite number) and a non-blank label, with an optional icon and disabled. Duplicates keep the first; a bar with no usable items draws nothing."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Selected destination (controlled). Non-strings, blank values and unknown values fall back to the first enabled item."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "default": "first enabled item",
+          "description": "Initially selected destination when uncontrolled. Cleaned the same way as value."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "description": "Called with the new value when a destination is pressed, also when controlled. Only a function counts."
+        },
+        {
+          "name": "showLabels",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts: show every label. Default false - only the selected destination shows its label."
+        },
+        {
+          "name": "position",
+          "type": "\"static\" | \"fixed\"",
+          "default": "static",
+          "description": "In flow, or pinned to the bottom edge of the viewport. Any other value reads as \"static\"."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name of the nav. A blank or non-string name draws no attribute."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <nav>: id, data-*, and event handlers, etc."
+        }
+      ],
+      "example": "<BottomNavigation items={[{ value: \"home\", label: \"Home\" }, { value: \"search\", label: \"Search\" }]} aria-label=\"Primary\" />",
+      "useWhen": [
+        "primary navigation on mobile or app-like pages, at the bottom of the screen",
+        "up to five top-level destinations with an icon and a short label each"
+      ],
+      "avoidWhen": [
+        "in-page sections (use Tabs)",
+        "the top of an app (use AppBar)",
+        "a side navigation rail (use Sidebar)"
+      ],
+      "related": [
+        "Tabs",
+        "AppBar",
+        "Sidebar",
+        "IconButton"
+      ]
     }
+
   ]
 }
