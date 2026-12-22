@@ -148,6 +148,17 @@ describe("Sidebar narrow provider", () => {
       expect(nav().getAttribute("data-state")).toBe("expanded");
       expect(calls.at(-1)).toBe(true);
       expect(scrim()).toBeNull();
+      // Narrowing with focus inside the sidebar turns it inert, so focus goes to the toggle (as Escape does).
+      width = 800;
+      callbacks.forEach((cb) => cb());
+      await Promise.resolve();
+      expect(nav().getAttribute("data-state")).toBe("expanded");
+      nav().querySelector<HTMLElement>("a, button")!.focus();
+      width = 375;
+      callbacks.forEach((cb) => cb());
+      await Promise.resolve();
+      expect(nav().getAttribute("data-state")).toBe("collapsed");
+      expect(document.activeElement).toBe(container.querySelector(".ds-sidebar__trigger"));
       // Narrowing also works with no onOpenChange to call.
       width = 375;
       const bare = mount(demo());
@@ -158,5 +169,83 @@ describe("Sidebar narrow provider", () => {
       (globalThis as any).ResizeObserver = RO;
       HTMLElement.prototype.getBoundingClientRect = rect;
     }
+  });
+});
+
+describe("Sidebar degenerate props", () => {
+  it("sanitizes unknown side/collapsible, blank names, non-boolean state and dangerous hrefs", async () => {
+    const navOf = (props: Record<string, unknown>) => {
+      const { container } = mount(() => (
+        <SidebarProvider>
+          <Sidebar {...(props as any)}><SidebarContent>X</SidebarContent></Sidebar>
+          <SidebarInset><SidebarTrigger /></SidebarInset>
+        </SidebarProvider>
+      ));
+      return container;
+    };
+    for (const p of [{ side: "top", collapsible: "weird" }, { side: "", collapsible: 42 }, {}]) {
+      const c = navOf(p);
+      expect(sb(c).classList.contains("ds-sidebar--left")).toBe(true);
+      expect(sb(c).getAttribute("data-side")).toBe("left");
+      expect(sb(c).getAttribute("data-collapsible")).toBe("offcanvas");
+    }
+    expect(sb(navOf({ "aria-label": "   " })).getAttribute("aria-label")).toBe("Sidebar");
+    expect(sb(navOf({ "aria-label": 42 })).getAttribute("aria-label")).toBe("Sidebar");
+    // Only booleans count (as in Collapse): "false"/0 close, a non-boolean defaultOpen reads as the default (open).
+    const stateOf = (props: Record<string, unknown>) => {
+      const { container } = mount(() => (
+        <SidebarProvider {...(props as any)}>
+          <Sidebar><SidebarContent>X</SidebarContent></Sidebar>
+          <SidebarInset />
+        </SidebarProvider>
+      ));
+      return sb(container).getAttribute("data-state");
+    };
+    expect(stateOf({ open: "false" })).toBe("collapsed");
+    expect(stateOf({ open: 0 })).toBe("collapsed");
+    expect(stateOf({ defaultOpen: 0 })).toBe("expanded");
+    expect(stateOf({ defaultOpen: "false" })).toBe("expanded");
+    expect(stateOf({ defaultOpen: false })).toBe("collapsed");
+
+    const buttonOf = (props: Record<string, unknown>) => {
+      const { container } = mount(() => (
+        <SidebarProvider>
+          <Sidebar><SidebarContent><SidebarMenu><SidebarMenuItem>
+            <SidebarMenuButton {...(props as any)} />
+          </SidebarMenuItem></SidebarMenu></SidebarContent></Sidebar>
+          <SidebarInset />
+        </SidebarProvider>
+      ));
+      return container.querySelector(".ds-sidebar__button");
+    };
+    // Blank/dangerous hrefs draw a button, not a dead or scriptable anchor; padded hrefs trim.
+    for (const href of ["javascript:alert(1)", "\tjavascript:alert(1)", "data:text/html,x", "   ", ""]) {
+      const el = buttonOf({ href, children: "X" })!;
+      expect(el.tagName).toBe("BUTTON");
+      expect(el.hasAttribute("href")).toBe(false);
+    }
+    expect(buttonOf({ href: "  /ok  ", children: "X" })!.getAttribute("href")).toBe("/ok");
+    // Only boolean true is active/disabled; a disabled link draws a disabled button.
+    expect(buttonOf({ isActive: "false", children: "X" })!.hasAttribute("aria-current")).toBe(false);
+    const dis = buttonOf({ href: "/x", disabled: true, children: "X" })!;
+    expect(dis.tagName).toBe("BUTTON");
+    expect(dis.hasAttribute("disabled")).toBe(true);
+    // A blank _blank rel never defeats the noopener guard.
+    const ext = buttonOf({ href: "/x", target: " _blank ", rel: "  ", children: "X" })!;
+    expect(ext.getAttribute("target")).toBe("_blank");
+    expect(ext.getAttribute("rel")).toBe("noopener noreferrer");
+    // Blank children with no icon draw nothing; an icon alone is a legitimate item.
+    expect(buttonOf({ children: "   " })).toBeNull();
+    expect(buttonOf({ children: undefined })).toBeNull();
+    expect(buttonOf({ icon: <b>i</b>, children: "   " })!.tagName).toBe("BUTTON");
+    // A blank trigger label reads as the default, blank children fall back to the icon.
+    const { container } = mount(() => (
+      <SidebarProvider><Sidebar><SidebarContent>X</SidebarContent></Sidebar>
+        <SidebarInset><SidebarTrigger aria-label="   ">{""}</SidebarTrigger></SidebarInset>
+      </SidebarProvider>
+    ));
+    const t = container.querySelector(".ds-sidebar__trigger")!;
+    expect(t.getAttribute("aria-label")).toBe("Toggle sidebar");
+    expect(t.querySelector("svg")).toBeTruthy();
   });
 });

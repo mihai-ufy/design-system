@@ -8844,7 +8844,8 @@
           "values": [
             "left",
             "right"
-          ]
+          ],
+          "description": "Which edge the sidebar sits on. An unknown value reads as `\"left\"`."
         },
         {
           "name": "collapsible",
@@ -8856,7 +8857,7 @@
             "icon",
             "none"
           ],
-          "description": "\"offcanvas\" slides away, \"icon\" shrinks to icons, \"none\" is always expanded. Default \"offcanvas\"."
+          "description": "\"offcanvas\" slides away, \"icon\" shrinks to icons, \"none\" is always expanded. Default \"offcanvas\". An unknown value reads as `\"offcanvas\"`."
         }
       ],
       "tokens": [
@@ -9142,7 +9143,8 @@
         {
           "name": "isActive",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Only boolean `true` marks the current page."
         },
         {
           "name": "icon",
@@ -9154,7 +9156,17 @@
           "name": "href",
           "type": "string",
           "required": false,
-          "description": "Renders an anchor instead of a button when set."
+          "description": "Renders an anchor instead of a button when set. A blank or dangerous (`javascript:`/`data:`/`vbscript:`) href renders a button."
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "required": false
         }
       ],
       "tokens": [
@@ -9231,14 +9243,13 @@
           "name": "open",
           "type": "boolean",
           "required": false,
-          "description": "Controlled open state."
+          "description": "Controlled open state. Only boolean `true` opens; a non-boolean value reads as closed."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
-          "default": "true",
-          "description": "Initial state when uncontrolled. Default true (a provider 640px wide or narrower closes it)."
+          "description": "Initial state when uncontrolled. Default true (a provider 640px wide or narrower closes it). Only boolean `false` closes it."
         },
         {
           "name": "onOpenChange",

@@ -12,10 +12,10 @@ const props: PropRow[] = [
   ["SidebarProvider open / defaultOpen", "boolean", "true", "Controlled / initial open state. A provider 640px wide or narrower closes the sidebar, and opens it again when it widens."],
   ["SidebarProvider onOpenChange", "(open: boolean) => void", "-", "Called with the new state whenever the sidebar opens or closes, including when the provider crosses 640px."],
   ["SidebarProvider shortcut", "boolean", "true", "Ctrl/Cmd+B toggles the sidebar. Set false to disable."],
-  ["Sidebar side", '"left" | "right"', '"left"', "Which edge the sidebar sits on."],
-  ["Sidebar collapsible", '"offcanvas" | "icon" | "none"', '"offcanvas"', "Collapse to nothing, to an icon rail, or never."],
-  ["Sidebar aria-label", "string", '"Sidebar"', "Accessible name of the nav landmark."],
-  ["SidebarMenuButton isActive", "boolean", "false", "Marks the current page: aria-current=\"page\" and active style."],
+  ["Sidebar side", '"left" | "right"', '"left"', "Which edge the sidebar sits on. An unknown value reads as \"left\"."],
+  ["Sidebar collapsible", '"offcanvas" | "icon" | "none"', '"offcanvas"', "Collapse to nothing, to an icon rail, or never. An unknown value reads as \"offcanvas\"."],
+  ["Sidebar aria-label", "string", '"Sidebar"', "Accessible name of the nav landmark. A blank name reads as the default."],
+  ["SidebarMenuButton isActive", "boolean", "false", "Marks the current page: aria-current=\"page\" and active style. Only boolean `true` counts."],
   ["SidebarMenuButton icon", "JSX.Element", "-", "Leading icon, kept visible in icon mode."],
   ["SidebarMenuButton href", "string", "-", "Renders an anchor instead of a button."],
   ["SidebarTrigger children / aria-label", "JSX.Element / string", 'panel-left icon / "Toggle sidebar"', "Content and accessible name of the toggle button. An onClick that calls preventDefault() stops the toggle."],
@@ -25,20 +25,21 @@ const props: PropRow[] = [
 
 const Dot = () => <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="4" /></svg>;
 
-function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right"; defaultOpen?: boolean }) {
+function Demo(p: { collapsible?: "offcanvas" | "icon"; side?: "left" | "right"; defaultOpen?: boolean; long?: boolean }) {
   const side = p.side ?? "left";
-  const [active, setActive] = createSignal("Dashboard");
+  const items = p.long ? ["Supercalifragilisticexpialidocious", "Projects", "Settings"] : ["Dashboard", "Projects", "Settings"];
+  const [active, setActive] = createSignal(items[0]);
   return (
     <div class="sbd__box">
       <SidebarProvider defaultOpen={p.defaultOpen}>
         <Sidebar collapsible={p.collapsible} side={side} aria-label="Example sidebar">
-          <SidebarHeader><div class="sbd__brand"><span class="sbd__logo" aria-hidden="true">A</span><strong>Acme</strong></div></SidebarHeader>
+          <SidebarHeader><div class="sbd__brand"><span class="sbd__logo" aria-hidden="true">A</span><strong>{p.long ? "AcmeSupercalifragilisticexpialidocious" : "Acme"}</strong></div></SidebarHeader>
           <SidebarSeparator />
           <SidebarContent>
             <SidebarGroup>
               <SidebarGroupLabel>Platform</SidebarGroupLabel>
               <SidebarMenu>
-                <For each={["Dashboard", "Projects", "Settings"]}>{(item) => (
+                <For each={items}>{(item) => (
                   <SidebarMenuItem><SidebarMenuButton icon={<Dot />} isActive={active() === item} title={item} onClick={() => setActive(item)}>{item}</SidebarMenuButton></SidebarMenuItem>
                 )}</For>
               </SidebarMenu>
@@ -116,6 +117,27 @@ export default function SidebarPage() {
       <Section title="Right side" description={<>Set <code>side="right"</code> to dock the sidebar to the right edge.</>}>
         <Example align="stretch" padding="none" minHeight={320} code={demoCode(' side="right"')}>
           <Demo side="right" />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts and long words" description="The sidebar caps at its host and menu labels ellipsize, so an unbreakable word neither pushes the host sideways nor clips without an ellipsis.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <SidebarProvider>
+    <Sidebar aria-label="Example sidebar">
+      <SidebarHeader>AcmeSupercalifragilisticexpialidocious</SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Platform</SidebarGroupLabel>
+          <SidebarMenu>
+            <SidebarMenuItem><SidebarMenuButton icon={<DotIcon />}>Supercalifragilisticexpialidocious</SidebarMenuButton></SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
+    <SidebarInset><SidebarTrigger /></SidebarInset>
+  </SidebarProvider>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}><Demo long /></div>
         </Example>
       </Section>
 
