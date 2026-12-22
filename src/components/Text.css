@@ -20,10 +20,11 @@
 .ds-text--danger { color: var(--ds-danger-text); }
 .ds-text--success { color: var(--ds-success-text); }
 .ds-text--warning { color: var(--ds-warning-text); }
+.ds-text--clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--ds-text-lines); line-clamp: var(--ds-text-lines); overflow: hidden; overflow-wrap: anywhere; }
 /* inline-block, not just overflow: hidden: an inline element (as="span") ignores overflow and text-overflow, so a
    truncated span painted its whole line past its parent (400px in a 200px host, measured). */
 /* max-width: 100%: an inline-block shrink-fits to its nowrap content, so without the cap it still sizes to 400px. */
+/* After clamp: if both classes ever land together, truncate's single line wins over the clamp. */
 .ds-text--truncate { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ds-text--clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--ds-text-lines); line-clamp: var(--ds-text-lines); overflow: hidden; overflow-wrap: anywhere; }
 .ds-text--mono { font-family: var(--ds-font-mono); }
 }

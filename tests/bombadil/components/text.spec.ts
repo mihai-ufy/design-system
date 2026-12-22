@@ -5,6 +5,10 @@ export * from "../page.ts";
 // Clicks on the demos (anywhere while a layer is open), keys anywhere, at desktop and phone widths.
 export const { page_never_blank, defaultActions, page_actions } = explore("/components/text", { widths: [1280, 390] });
 const texts = extract((s: State) => [...s.document.querySelectorAll(".ds-text")].map((e) => e.getAttribute("class") ?? ""));
+const lineVars = extract((s: State) => [...s.document.querySelectorAll(".ds-text")].map((t) => t.style.getPropertyValue("--ds-text-lines")));
+// A line count reaches the CSS only as a whole number >= 1 (degenerate lines clamp nothing).
+export const text_lines_var_valid = always(() => lineVars.current.every((v) => v === "" || /^\d+$/.test(v)));
+
 export const text_classes_clean = always(() => texts.current.every((c) => c === c.trim() && !c.includes("undefined")));
 
 const boxes = extract((s: State) => [...s.document.querySelectorAll(".ds-text")].map((t) => {
