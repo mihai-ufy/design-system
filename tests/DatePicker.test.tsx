@@ -21,6 +21,13 @@ describe("DatePicker", () => {
       { props: { placeholder: "Choose", defaultValue: d, locale: "en-US" }, shown: "May 15, 2024", empty: false },
       { props: { defaultValue: d, locale: "de-DE" }, shown: "15. Mai 2024", empty: false },
       { props: { defaultValue: d, locale: "en-US", formatOptions: { year: "numeric", month: "2-digit", day: "2-digit" } }, shown: "05/15/2024", empty: false },
+      // Degenerate props read as unset instead of throwing or printing "Invalid Date": an unusable locale or
+      // formatOptions falls back, a blank placeholder to the default, an invalid or non-Date value to no date.
+      { props: { defaultValue: d, locale: "not-a-locale!!" }, shown: "May 15, 2024", empty: false },
+      { props: { defaultValue: d, locale: "en-US", formatOptions: { weekday: "nonsense" } as DatePickerProps["formatOptions"] }, shown: "May 15, 2024", empty: false },
+      { props: { placeholder: "   " }, shown: "Pick a date", empty: true },
+      { props: { defaultValue: new Date(Number.NaN), locale: "en-US" }, shown: "Pick a date", empty: true },
+      { props: { defaultValue: "2024-05-15" as unknown as Date, locale: "en-US" }, shown: "Pick a date", empty: true },
     ].flatMap((c) => [false, true].map((native) => ({ ...c, native }))) as { props: DatePickerProps; shown: string; empty: boolean; native: boolean }[],
   )("native $native: shows $shown (placeholder until a date is set, then the date in locale and formatOptions)", ({ props, shown, empty, native }) => {
     const { container } = mount(() => <DatePicker native={native} {...props} />);
@@ -200,6 +207,29 @@ describe("DatePicker", () => {
     const label = container.querySelector("label");
     if (label) expect(label.htmlFor).toBe(t.id);
   });
+
+  it.each([false, true])(
+    "degenerate bounds native $native: invalid min/max read as unset and a max before min is dropped, keeping min",
+    async (native) => {
+      const { container, user } = mount(() => (
+        <DatePicker native={native} defaultValue={d} min={new Date(2024, 4, 10)} max={new Date(2024, 4, 5)} locale="en-US" />
+      ));
+      if (native) {
+        expect([input(container).min, input(container).max]).toEqual(["2024-05-10", ""]);
+        return;
+      }
+      await user.click(trigger(container)); await settle();
+      expect([9, 10, 15].map((n) => day(n).disabled)).toEqual([true, false, false]);
+      await user.click(trigger(container)); await settle(); // close it, or day() would still read its grid
+      // An invalid bound must not disable (or, in the native input, string-compare away) every day.
+      const bad = mount(() => <DatePicker native={native} defaultValue={d} min={new Date(Number.NaN)} max={new Date(Number.NaN)} locale="en-US" />);
+      if (native) expect([input(bad.container).min, input(bad.container).max]).toEqual(["", ""]);
+      else {
+        await user.click(trigger(bad.container)); await settle();
+        expect([9, 15].map((n) => day(n).disabled)).toEqual([false, false]);
+      }
+    },
+  );
 
   it("ISO date helpers round-trip local dates and reject bad input", () => {
     expect(toISODate(d)).toBe("2024-05-15");
