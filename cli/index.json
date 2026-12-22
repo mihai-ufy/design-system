@@ -7726,27 +7726,32 @@
           "name": "tone",
           "type": "\"primary\" | \"success\" | \"danger\"",
           "required": false,
+          "default": "\"primary\"",
           "values": [
             "primary",
             "success",
             "danger"
-          ]
+          ],
+          "description": "Bar color. Default \"primary\"; any other value reads as \"primary\"."
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "required": false,
+          "default": "\"md\"",
           "values": [
             "sm",
             "md",
             "lg"
-          ]
+          ],
+          "description": "Bar height: 4px, 8px or 12px. Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name."
+          "default": "\"Progress\"",
+          "description": "Accessible name. Default \"Progress\"; a blank name reads as \"Progress\"."
         },
         {
           "name": "showValue",
@@ -11826,6 +11831,7 @@
         "--ds-bg-alt",
         "--ds-border",
         "--ds-focus",
+        "--ds-icon-size-sm",
         "--ds-primary-soft",
         "--ds-radius-full",
         "--ds-radius-sm",
@@ -11859,6 +11865,7 @@
         "--ds-bg-alt",
         "--ds-border",
         "--ds-focus",
+        "--ds-icon-size-sm",
         "--ds-primary-soft",
         "--ds-radius-full",
         "--ds-radius-sm",
