@@ -12815,7 +12815,7 @@
           "name": "nodes",
           "type": "TreeNode[]",
           "required": true,
-          "description": "Root nodes."
+          "description": "Root nodes. A non-array reads as no nodes; entries that are not objects, have a blank or non-string id, or have blank content draw nothing, and a duplicate id draws nothing (the first wins). A non-array `children` reads as no children."
         },
         {
           "name": "selected",
@@ -12834,13 +12834,13 @@
           "type": "string[]",
           "required": false,
           "default": "[]",
-          "description": "Ids of the branches open at first; read once at mount (expansion is not controllable). Default []."
+          "description": "Ids of the branches open at first; read once at mount (expansion is not controllable). Default []. A non-array reads as none; blank, non-string, duplicate and unknown ids drop out."
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name of the tree; an `aria-label` attribute is ignored (`aria-labelledby` passes through)."
+          "description": "Accessible name of the tree; an `aria-label` attribute is ignored (`aria-labelledby` passes through). A blank or non-string value draws no name."
         }
       ],
       "tokens": [

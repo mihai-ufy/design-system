@@ -1,8 +1,11 @@
 @layer ds {
-.ds-tree, .ds-tree__group { list-style: none; margin: 0; padding: 0; font-size: var(--ds-text-sm); color: var(--ds-text); }
+.ds-tree, .ds-tree__group { min-width: 0; max-width: 100%; list-style: none; margin: 0; padding: 0; font-size: var(--ds-text-sm); color: var(--ds-text); }
 .ds-tree__group { margin-inline-start: var(--ds-space-4); border-inline-start: 1px solid var(--ds-border); }
-.ds-tree__item { outline: none; }
-.ds-tree__row { display: flex; align-items: center; gap: var(--ds-space-1); padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-md); cursor: pointer; }
+.ds-tree__item { min-width: 0; outline: none; }
+.ds-tree__row { display: flex; align-items: center; gap: var(--ds-space-1); min-width: 0; max-width: 100%; padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-md); cursor: pointer; }
+/* The label is a flex item: min-width: 0 lets it shrink below its longest word and overflow-wrap breaks an
+   unbreakable word inside, instead of pushing the chevron out of a narrow host. */
+.ds-tree__label { min-width: 0; overflow-wrap: anywhere; }
 .ds-tree__row:hover { background: var(--ds-primary-soft); }
 .ds-tree__item[aria-selected="true"] > .ds-tree__row { background: var(--ds-primary-soft); font-weight: 600; }
 .ds-tree__item:focus-visible > .ds-tree__row { outline: 2px solid var(--ds-focus); outline-offset: -2px; }
