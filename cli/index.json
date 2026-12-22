@@ -3180,7 +3180,8 @@
           "name": "state",
           "type": "ConfirmationState",
           "required": false,
-          "description": "Current approval state; parts show or hide themselves accordingly. Defaults to \"approval-requested\"."
+          "default": "\"approval-requested\"",
+          "description": "Current approval state; parts show or hide themselves accordingly. Default \"approval-requested\"; any other value reads as \"approval-requested\"."
         }
       ],
       "tokens": [

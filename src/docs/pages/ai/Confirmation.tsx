@@ -9,7 +9,7 @@ import { Button } from "../../../components/Button";
 import "./Confirmation.css";
 
 const rootProps: PropRow[] = [
-  ["state", '"approval-requested" | "approved" | "denied"', '"approval-requested"', "Which parts are visible: the request and actions, or one of the outcomes."],
+  ["state", '"approval-requested" | "approved" | "denied"', '"approval-requested"', "Which parts are visible: the request and actions, or one of the outcomes. Any other value reads as \"approval-requested\"."],
   ["aria-label", "string", "-", "Accessible name of the group, e.g. the tool being approved."],
   ["class", "string", "-", "Extra class names. Other div attributes are forwarded."],
 ];
@@ -20,7 +20,7 @@ const partRows: PropRow[] = [
   ["ConfirmationAccepted", "div props", "-", "Status shown after approval (announced via role=status)."],
   ["ConfirmationRejected", "div props", "-", "Status shown after denial (announced via role=status)."],
   ["ConfirmationActions", "div props", "-", "Button row, visible only while approval is requested."],
-  ["ConfirmationAction", "ButtonProps", 'size="sm"', "A Button; use variant to distinguish approve and deny."],
+  ["ConfirmationAction", "ButtonProps", 'size="sm"', "A Button; use variant to distinguish approve and deny. An unknown size reads as \"sm\" and an unknown variant as \"primary\"."],
 ];
 
 function Demo(p: { tool: string; path: string; initial?: ConfirmationState }) {
