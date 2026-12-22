@@ -34,11 +34,19 @@ describe("formatRelative", () => {
 });
 
 describe("RelativeTimeCard", () => {
-  it("an unparseable date renders nothing instead of throwing, and a bad locale falls back", () => {
+  it("an unparseable or non-date date renders nothing instead of throwing, a degenerate now falls back to Date.now(), and a bad locale falls back", () => {
     expect(formatRelative(new Date("not a date"), NOW, "en")).toBe("");
     expect(formatRelative(ago(3600), Number.NaN, "en")).toBe("");
     expect(formatRelative(ago(3600), NOW, "not a locale")).toBe("1 hour ago");
     expect(mount(() => <RelativeTimeCard date="not a date" now={NOW} locale="en" />).container.querySelector("time")).toBeNull();
+    // `new Date(null)` is the epoch and `new Date(true)` is 1ms past it: neither is a date, so neither renders.
+    for (const bad of [null, undefined, true, {}, []] as unknown[])
+      expect(mount(() => <RelativeTimeCard date={bad} now={NOW} locale="en" />).container.querySelector("time")).toBeNull();
+    // A non-finite now must not leave a focusable <time> with no text; it reads as Date.now() (some non-empty text).
+    for (const bad of [Number.NaN, Infinity, -Infinity, new Date("bad")] as unknown[])
+      expect(mount(() => <RelativeTimeCard date={ago(3600)} now={bad} locale="en" />).container.querySelector("time")!.textContent.length).toBeGreaterThan(0);
+    // ...while a finite now of 0 is a real reference, not a missing one.
+    expect(mount(() => <RelativeTimeCard date={ago(3600)} now={0} locale="en" />).container.querySelector("time")!.textContent).toBe("in 54 years");
     expect(mount(() => <RelativeTimeCard date={ago(3600)} now={NOW} locale="not a locale" />).container.querySelector("time")!.textContent).toBe("1 hour ago");
   });
 
@@ -46,6 +54,8 @@ describe("RelativeTimeCard", () => {
     ["a Date", ago(3 * 3600), ago(3 * 3600), "3 hours ago"],
     ["an ISO string", ago(2 * 86400).toISOString(), ago(2 * 86400), "2 days ago"],
     ["a timestamp", +ago(60), ago(60), "1 minute ago"],
+    // An epoch timestamp is a real date, unlike a null or boolean.
+    ["an epoch timestamp", 0, new Date(0), "54 years ago"],
   ])("renders %s as a <time> with its ISO datetime and the relative text; its own props don't leak", (_, date, at, text) => {
     const t = mount(() => <RelativeTimeCard date={date} now={NOW} locale="en" />).container.querySelector("time")!;
     expect(t.textContent).toBe(text);

@@ -8338,7 +8338,7 @@
         "from": "@neaguio/design-system/relative-time-card"
       },
       "file": "src/components/RelativeTimeCard.tsx",
-      "description": "Relative time (\"3 hours ago\") in a focusable `<time>`, with the full date and time in a Tooltip on hover or focus. Both use dir=\"auto\" so locale text keeps its own direction inside an RTL page. Other attributes go on the `<time>` (class is merged), but its tabindex (0) and datetime can't be overridden and children are ignored. An unparseable `date` renders nothing instead of throwing.",
+      "description": "Relative time (\"3 hours ago\") in a focusable `<time>`, with the full date and time in a Tooltip on hover or focus. Both use dir=\"auto\" so locale text keeps its own direction inside an RTL page. Other attributes go on the `<time>` (class is merged), but its tabindex (0) and datetime can't be overridden and children are ignored. An unparseable `date`, or one that is not a Date, string or number, renders nothing instead of throwing.",
       "inherits": [
         "JSX.TimeHTMLAttributes<HTMLTimeElement>"
       ],
@@ -8347,7 +8347,7 @@
           "name": "date",
           "type": "Date | string | number",
           "required": true,
-          "description": "The moment to show: a Date, an ISO string or a timestamp in ms (anything `new Date()` accepts)."
+          "description": "The moment to show: a Date, an ISO string or a timestamp in ms. Anything else (null, a boolean, an object) is not a date."
         },
         {
           "name": "locale",
@@ -8359,7 +8359,7 @@
           "name": "now",
           "type": "Date | number",
           "required": false,
-          "description": "Reference \"now\" for the relative text (default `Date.now()`, read whenever the text is computed: at render and when `date` or `locale` change). The text doesn't tick; pass a `now` you update to keep it current."
+          "description": "Reference \"now\" for the relative text (default `Date.now()`, read whenever the text is computed: at render and when `date` or `locale` change). The text doesn't tick; pass a `now` you update to keep it current. A non-finite `now` (NaN, Infinity, an invalid Date) reads as `Date.now()`, so the text is never blank."
         }
       ],
       "tokens": [
@@ -9930,7 +9930,7 @@
         "from": "@neaguio/design-system/status-dot"
       },
       "file": "src/components/StatusDot.tsx",
-      "description": "An 8px colored dot, an empty span. `class` is merged; other span attributes (id, title, style, data-*) are passed on, except role, aria-label and aria-hidden, which `label` sets; children are not rendered.",
+      "description": null,
       "inherits": [
         "JSX.HTMLAttributes<HTMLSpanElement>"
       ],
@@ -9946,7 +9946,7 @@
             "warning",
             "danger"
           ],
-          "description": "Dot color (default \"neutral\", the muted text color)."
+          "description": "Dot color (default \"neutral\", the muted text color). An unknown tone reads as \"neutral\"."
         },
         {
           "name": "pulse",
@@ -9958,17 +9958,17 @@
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name: the dot becomes role=\"img\" with this aria-label. Without it the dot is aria-hidden (decorative)."
+          "description": "Accessible name: the dot becomes role=\"img\" with this aria-label. Without it (or with a blank one) the dot is aria-hidden (decorative)."
         }
       ],
       "tokens": [
-        "--ds-danger",
+        "--ds-danger-text",
         "--ds-dot-color",
-        "--ds-primary",
+        "--ds-primary-text",
         "--ds-radius-full",
-        "--ds-success",
+        "--ds-success-text",
         "--ds-text-muted",
-        "--ds-warning"
+        "--ds-warning-text"
       ]
     },
     {
@@ -11650,7 +11650,7 @@
         "from": "@neaguio/design-system/theme-switcher"
       },
       "file": "src/components/ThemeSwitcher.tsx",
-      "description": "Three-way theme picker (light / system / dark) that sets `data-theme` (\"light\" or \"dark\") on <html> when an option is picked.",
+      "description": null,
       "inherits": [
         "Omit<JSX.HTMLAttributes<HTMLDivElement>, \"onChange\">"
       ],
@@ -11659,7 +11659,7 @@
           "name": "defaultValue",
           "type": "Theme",
           "required": false,
-          "description": "Option checked at mount (uncontrolled). Defaults to the current `data-theme` on <html> when it is \"light\" or \"dark\", else \"system\". Mounting doesn't apply it: `data-theme` only changes when an option is picked."
+          "description": "Option checked at mount (uncontrolled). Defaults to the current `data-theme` on <html> when it is \"light\" or \"dark\", else \"system\". An unknown value reads as unset, so it falls back the same way. Mounting doesn't apply it: `data-theme` only changes when an option is picked."
         },
         {
           "name": "onChange",

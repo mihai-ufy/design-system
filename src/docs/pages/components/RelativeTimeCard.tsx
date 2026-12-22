@@ -3,9 +3,9 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { RelativeTimeCard } from "../../../components/RelativeTimeCard";
 
 const props: PropRow[] = [
-  ["date", "Date | string | number", "-", "Required. The moment to show: a Date, an ISO string or a timestamp in ms. Also the <time>'s datetime, in ISO form (UTC). An unparseable date renders nothing."],
+  ["date", "Date | string | number", "-", "Required. The moment to show: a Date, an ISO string or a timestamp in ms. Also the <time>'s datetime, in ISO form (UTC). An unparseable date, or one that is not a Date, string or number (e.g. null), renders nothing."],
   ["locale", "string", "browser", "BCP 47 locale for the relative text and the tooltip's date; an unusable one falls back to the runtime default."],
-  ["now", "Date | number", "Date.now()", "Reference time for the relative text. The default is read whenever the text is computed (at render and when date or locale change), so the text doesn't tick; pass a now you update to keep it current."],
+  ["now", "Date | number", "Date.now()", "Reference time for the relative text. The default is read whenever the text is computed (at render and when date or locale change), so the text doesn't tick; pass a now you update to keep it current. A non-finite now reads as Date.now()."],
   ["class", "string", "-", "Extra class names on the <time>."],
   ["...rest", "time attributes", "-", "Forwarded to the <time>: id, title, aria-*, dir (default auto) and so on. tabindex (0) and datetime can't be overridden, and children are ignored."],
 ];
@@ -39,6 +39,20 @@ export default function RelativeTimeCardPage() {
           <RelativeTimeCard date={ago(3 * 86400e3)} locale="fr" />
           <RelativeTimeCard date={ago(3 * 86400e3)} locale="de" />
           <RelativeTimeCard date={ago(3 * 86400e3)} locale="ja" />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="The text wraps inside a 96px host instead of pushing past it, and the tooltip still lands inside the window.">
+        <Example code={`<div style={{ width: "96px", "max-width": "100%" }}>
+  <div><RelativeTimeCard date={date} /></div>
+  <div><RelativeTimeCard date={date} locale="ja" /></div>
+  <div><RelativeTimeCard date={date} locale="de" /></div>
+</div>`}>
+          <div style={{ width: "96px", "max-width": "100%" }}>
+            <div><RelativeTimeCard date={ago(5 * 60e3)} /></div>
+            <div><RelativeTimeCard date={ago(3 * 86400e3)} locale="ja" /></div>
+            <div><RelativeTimeCard date={ago(3 * 86400e3)} locale="de" /></div>
+          </div>
         </Example>
       </Section>
 

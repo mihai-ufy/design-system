@@ -196,6 +196,15 @@ describe("Tooltip (in-house hover overlay)", () => {
       expect(tip()!.textContent).toBe("Two");
       await user.unhover(b); await settle();
       expect(tip()).toBeNull(); // One was unpinned, not just hidden
+      // A scroll that only reveals a just-focused trigger (Tabbing to a below-fold one scrolls it into view) is not
+      // a user scroll: the tooltip the focus opened stays; the next scroll closes it.
+      const c2 = mount(() => <Tooltip content="Reveal"><button>3</button></Tooltip>);
+      c2.container.querySelector("button")!.focus(); await settle();
+      expect(tip()!.textContent).toBe("Reveal");
+      document.dispatchEvent(new Event("scroll")); await settle();
+      expect(tip()!.textContent).toBe("Reveal");
+      document.dispatchEvent(new Event("scroll")); await settle();
+      expect(tip()).toBeNull();
     });
     it("controlled: closed by its parent, it is no longer pinned", async () => {
       const [o, setO] = createSignal(false);
