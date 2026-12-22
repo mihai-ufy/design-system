@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { MultiSelect } from "../src/components/MultiSelect";
 
 const opts = [
@@ -15,7 +15,17 @@ const chips = (c: HTMLElement) => Array.from(c.querySelectorAll(".ds-combobox__c
 
 describe("MultiSelect", () => {
   it("renders chips for default values and multiselectable listbox", async () => {
+    useStyles("src/components/Combobox.css"); // the input's 64px floor, so a 100px host keeps its padding on both sides
     const { container, user, settle } = mount(() => <MultiSelect label="L" options={opts} defaultValue={["a", "d"]} placeholder="Pick" />);
+    expect(getComputedStyle(input(container)).minWidth).toBe("64px");
+    // Only non-blank string class entries count: a number, an object key or a non-string array entry draws nothing.
+    for (const [bad, keep] of [[123 as any, null], [{ x: 1 } as any, null], [["ok", 42, ""] as any, "ok"]] as const) {
+      const root = mount(() => <MultiSelect label="L" options={opts} class={bad} />).container.firstElementChild!;
+      const classes = root.getAttribute("class")!.split(" ");
+      expect(classes).not.toContain("123"); expect(classes).not.toContain("42"); expect(classes).not.toContain("x");
+      expect(classes).toContain("ds-combobox");
+      if (keep) expect(classes).toContain(keep);
+    }
     expect(chips(container)).toEqual(["Alpha", "Delta"]);
     expect(input(container).hasAttribute("placeholder")).toBe(false);
     await user.click(input(container)); await settle();
@@ -38,11 +48,19 @@ describe("MultiSelect", () => {
     expect(input(container).value).toBe("");
     expect(input(container).getAttribute("aria-expanded")).toBe("true");
     expect(chips(container)).toEqual(["Beta"]);
+    // The un-filtered list re-renders under the same index, but the active option is the picked Beta, not index 0.
+    expect(input(container).getAttribute("aria-activedescendant")).toBe(options()[1].id);
+    expect(options()[1].hasAttribute("data-active")).toBe(true);
     await user.click(options()[3]); await settle();
     expect(fn).toHaveBeenLastCalledWith(["b", "d"]);
     await user.click(options()[1]); await settle();
     expect(fn).toHaveBeenLastCalledWith(["d"]);
     expect(chips(container)).toEqual(["Delta"]);
+    // A non-function onChange is ignored instead of throwing on a pick (last, so its listbox does not pollute options()).
+    const bad = mount(() => <MultiSelect label="L" options={opts} onChange={"nope" as any} />);
+    await bad.user.click(input(bad.container));
+    await bad.user.click(bad.container.querySelectorAll<HTMLElement>("[role=option]")[0]); await bad.settle();
+    expect(chips(bad.container)).toEqual(["Alpha"]);
   });
   it("chip remove button removes that value", async () => {
     const fn = vi.fn();
@@ -63,13 +81,11 @@ describe("MultiSelect", () => {
     await user.keyboard("{Backspace}"); await settle();
     expect(fn).toHaveBeenCalledWith(["a"]);
     expect(chips(container)).toEqual(["Alpha"]);
-  });
-  it("Backspace with no selection is harmless", async () => {
-    const fn = vi.fn();
-    const { container, user } = mount(() => <MultiSelect label="L" options={opts} onChange={fn} />);
-    await user.click(input(container));
-    await user.keyboard("{Backspace}");
-    expect(fn).not.toHaveBeenCalled();
+    await user.keyboard("{Backspace}"); await settle();
+    expect(fn).toHaveBeenCalledWith([]);
+    const calls = fn.mock.calls.length;
+    await user.keyboard("{Backspace}"); await settle(); // nothing left to remove: harmless
+    expect(fn.mock.calls.length).toBe(calls);
   });
   it("keyboard selection with Enter", async () => {
     const fn = vi.fn();

@@ -23,7 +23,7 @@ const cleanValues = (raw: unknown): string[] => {
 
 /** Searchable multi select: chosen options appear as removable chips; Backspace removes the last one. */
 export function MultiSelect(props: MultiSelectProps) {
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? [], (v) => props.onChange?.(v));
+  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? [], (v) => { if (typeof props.onChange === "function") props.onChange(v); });
   return (
     <ComboboxBase
       {...props}
