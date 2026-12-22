@@ -201,6 +201,26 @@ a block bug: on the dev server, after `npm run build:lib`, `ai-04` renders at
 drop belongs to the build pipeline, not a block. Every other MUI/shadcn entry
 already has a component or an equivalent under another name.
 
+## Run 29 — second block run (no new component)
+
+Run 28 left five of its components unshowcased: `Fab`, `MobileStepper`, `NumberField`,
+`FormGroup` and `SwipeableDrawer`. This run therefore adds a block instead of another
+component, and puts exactly those five to work together:
+
+| # | Block | Why |
+|---|---|---|
+| 29 | **`app-08` — Bike repair booking** (Application) | One coherent phone-width booking that needs all five: a `SwipeableDrawer` (labelled “Choose bike” trigger, `side="start"`) picks the bike carried through the booking, step 1 pairs a `NumberField` (bikes, 1–6) with a `FormGroup` of priced `Checkbox` add-ons, a `MobileStepper` (`dots`, controlled) walks service → schedule → review with the total recomputed from the choices, and one extended `Fab` floats above the stepper — “Save draft” on steps 1–2, “Book now” on review, where the stepper's Next is disabled. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-08` answers with its 18 components in order. |
+
+What was checked and left alone: no component was missing or partial — every Missing and
+Partial row above is done, and with `app-08` every run 19–27 component now appears in a
+block, so there is no unshowcased behaviour left to chase. The drawer trigger is a
+labelled `Button`, not an icon-only `IconButton`: in the production preview the icon
+glyphs collapse (the pre-existing token-CSS quirk noted at run 28), so an icon-only
+trigger measured 0px wide there, while the labelled button measures 81.5×26px and opens
+the drawer. `Form` stays deferred (no form-state library), colour picker / sonner extras
+stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry
+already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
