@@ -1,9 +1,10 @@
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../kit";
 import { Browser } from "../../../components/Browser";
+import { Text } from "../../../components/Text";
 
 const props: PropRow[] = [
-  ["url", "string", "-", "Address shown in the toolbar; without it the toolbar shows only the dots."],
+  ["url", "string", "-", "Address shown in the toolbar; without it the toolbar shows only the dots. Only a non-blank string counts (trimmed); anything else draws no pill."],
   ["children", "JSX.Element", "-", "Window content, in a padded body."],
   ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the root <div>."],
 ];
@@ -26,6 +27,20 @@ export default function BrowserPage() {
       <Section title="Without address" description={<>Omit <code>url</code> to show only the window chrome.</>}>
         <Example align="stretch" code={`<Browser>Content only.</Browser>`}>
           <Browser>Content only.</Browser>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A frame in a 160px host stays inside it: the address ellipsizes and a long unbreakable word breaks inside the body instead of scrolling sideways.">
+        <Example code={`<div style={{ width: "160px" }}>
+  <Browser url="https://supercalifragilisticexpialidocious.example.com/very/long/path">
+    <Text>supercalifragilisticexpialidocioussupercalifragilisticexpialidocious</Text>
+  </Browser>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Browser url="https://supercalifragilisticexpialidocious.example.com/very/long/path">
+              <Text>supercalifragilisticexpialidocioussupercalifragilisticexpialidocious</Text>
+            </Browser>
+          </div>
         </Example>
       </Section>
 

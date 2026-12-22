@@ -1047,7 +1047,7 @@
           "name": "url",
           "type": "string",
           "required": false,
-          "description": "Address shown in the toolbar; without it the toolbar shows only the dots. Like the whole toolbar, it is aria-hidden."
+          "description": "Address shown in the toolbar; without it the toolbar shows only the dots. Like the whole toolbar, it is aria-hidden. Only a non-blank string counts (trimmed); anything else draws no pill."
         }
       ],
       "tokens": [
