@@ -110,6 +110,7 @@ export const NAV: NavSection[] = [
       { title: "Snippet", path: "/components/snippet", component: lazy(() => import("./pages/components/Snippet")) },
       { title: "Spinner", path: "/components/spinner", component: lazy(() => import("./pages/components/Spinner")) },
       { title: "Split button", path: "/components/split-button", component: lazy(() => import("./pages/components/SplitButton")) },
+      { title: "Stepper", path: "/components/stepper", component: lazy(() => import("./pages/components/Stepper")) },
       { title: "Stack", path: "/components/stack", component: lazy(() => import("./pages/components/Stack")) },
       { title: "Status dot", path: "/components/status-dot", component: lazy(() => import("./pages/components/StatusDot")) },
       { title: "Switch", path: "/components/switch", component: lazy(() => import("./pages/components/Switch")) },
