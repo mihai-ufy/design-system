@@ -10,16 +10,16 @@ const data = [
 const series = [{ key: "desktop", label: "Desktop" }, { key: "mobile", label: "Mobile" }];
 
 const props: PropRow[] = [
-  ["data", "Record<string, string | number>[]", "required", "Rows, one per category. The y axis runs from 0 to the largest value rounded up."],
-  ["series", "{ key: string; label?: string; color?: string }[]", "required", "Series to plot. A value that isn't a number plots as 0; label defaults to key; colors default to --ds-chart-1..5, repeating after five."],
-  ["type", '"line" | "area" | "bar"', '"line"', "Chart kind."],
-  ["xKey", "string", '"label"', "Row key used for category labels; also the data table's first column header."],
-  ["aria-label", "string", "required", "Accessible name of the plot, also the data table's caption."],
-  ["height", "number", "260", "Plot height in pixels. Width follows the container and text stays a constant size."],
+  ["data", "Record<string, string | number>[]", "required", "Rows, one per category. The y axis runs from 0 to the largest value rounded up. A non-array reads as no rows; entries that are not objects draw nothing, and a missing label draws an empty one."],
+  ["series", "{ key: string; label?: string; color?: string }[]", "required", "Series to plot. A value that isn't a number plots as 0 and a negative plots on the axis; label defaults to key; colors default to --ds-chart-1..5, repeating after five. Entries without a non-blank key draw nothing, and a duplicate key draws nothing (the first wins)."],
+  ["type", '"line" | "area" | "bar"', '"line"', "Chart kind. Any other value reads as \"line\"."],
+  ["xKey", "string", '"label"', "Row key used for category labels; also the data table's first column header. A blank or non-string value reads as \"label\"."],
+  ["aria-label", "string", "required", "Accessible name of the plot, also the data table's caption. A blank or non-string value draws no name."],
+  ["height", "number", "260", "Plot height in pixels. Width follows the container and text stays a constant size. A non-finite or non-positive value reads as 260; the height never goes below 80."],
   ["grid", "boolean", "true", "Show dashed horizontal lines at the y-axis ticks."],
   ["legend", "boolean", "true", "Show the legend."],
   ["tooltip", "boolean", "true", "Show a tooltip for the hovered point or the one picked with the arrow keys; false also takes the plot out of the tab order."],
-  ["formatValue", "(v: number) => string", "String(v)", "Format values in axis, tooltip and data table."],
+  ["formatValue", "(v: number) => string", "String(v)", "Format values in axis, tooltip and data table. A non-function reads as String(v)."],
   ["class", "string", "-", "Extra class names on the root."],
   ["...rest", "div attributes", "-", "id, style, data-* and so on go to the root."],
 ];
@@ -70,6 +70,32 @@ ${dataSnippet}
   formatValue={(v) => \`\${v} visits\`}
 />`}>
           <Chart type="bar" data={data} series={series} aria-label="Visitors per month, bar chart" formatValue={(v) => `${v} visits`} />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A category label longer than its band clips at the viewBox instead of spilling past a 200px host; the hidden data table keeps the full label.">
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <Chart
+    data={[
+      { label: "Jan", visitors: 186 },
+      { label: "averylongunbreakable-category-name", visitors: 305 },
+      { label: "Mar", visitors: 237 },
+    ]}
+    series={[{ key: "visitors", label: "Visitors" }]}
+    aria-label="Visitors in a narrow host"
+  />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Chart
+              data={[
+                { label: "Jan", visitors: 186 },
+                { label: "averylongunbreakable-category-name", visitors: 305 },
+                { label: "Mar", visitors: 237 },
+              ]}
+              series={[{ key: "visitors", label: "Visitors" }]}
+              aria-label="Visitors in a narrow host"
+            />
+          </div>
         </Example>
       </Section>
 

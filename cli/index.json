@@ -2101,13 +2101,13 @@
           "name": "data",
           "type": "ChartDatum[]",
           "required": true,
-          "description": "Rows, one per category, in axis order (mirrored in RTL)."
+          "description": "Rows, one per category, in axis order (mirrored in RTL). A non-array reads as no rows; entries that are not objects draw nothing. A missing category label draws an empty one, never \"undefined\"."
         },
         {
           "name": "series",
           "type": "ChartSeries[]",
           "required": true,
-          "description": "Series to plot: a line, a filled line or one bar per row each."
+          "description": "Series to plot: a line, a filled line or one bar per row each. A non-array reads as no series; entries that are not objects or have a blank or non-string key draw nothing, and a duplicate key draws nothing (the first wins). A blank label reads as the key, a blank color as the default."
         },
         {
           "name": "type",
@@ -2119,14 +2119,14 @@
             "area",
             "bar"
           ],
-          "description": "Chart kind. Default \"line\"."
+          "description": "Chart kind. Default \"line\"; any other value reads as \"line\"."
         },
         {
           "name": "xKey",
           "type": "string",
           "required": false,
           "default": "\"label\"",
-          "description": "Key of the category label in each row; also the data table's first column header. Default \"label\"."
+          "description": "Key of the category label in each row; also the data table's first column header. Default \"label\"; a blank or non-string value reads as \"label\"."
         },
         {
           "name": "aria-label",
@@ -2138,7 +2138,7 @@
           "type": "number",
           "required": false,
           "default": "260",
-          "description": "Plot height in pixels (width follows the container). Default 260."
+          "description": "Plot height in pixels (width follows the container). Default 260; a non-finite or non-positive value reads as 260, and the height never goes below 80 so the axes keep room."
         },
         {
           "name": "grid",
@@ -2165,7 +2165,7 @@
           "name": "formatValue",
           "type": "(v: number) = string",
           "required": false,
-          "description": "Format values in tooltip, axis and table. Default `String(v)`."
+          "description": "Format values in tooltip, axis and table. Default `String(v)`; a non-function reads as `String(v)`. Values that are not finite numbers plot as 0 and negative values plot on the axis (the axis starts at 0), though the table and tooltip still show the value as given."
         }
       ],
       "tokens": [

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { mount, useStyles } from "./helpers";
-import { Chart } from "../src/components/Chart";
+import { Chart, type ChartProps } from "../src/components/Chart";
 import { DirectionProvider } from "../src/components/Direction";
 
 const data = [{ label: "Jan", a: 10, b: 5 }, { label: "Feb", a: 20, b: 15 }, { label: "Mar", a: 15, b: 30 }];
@@ -72,6 +72,8 @@ describe("Chart", () => {
     expect(container.querySelector(".ds-chart__legend")).toBeNull();
     expect(container.querySelector(".ds-chart__hit")).toBeNull();
     expect(q(container, ".ds-chart__plot").hasAttribute("tabindex")).toBe(false);
+    // The hidden data table stays 1px even with unbreakable cells (fixed layout), so it cannot spill a narrow host.
+    expect(getComputedStyle(q(container, ".ds-chart__table")).tableLayout).toBe("fixed");
     expect(texts(container, ".ds-chart__tick")).toEqual(["0%", "2.5%", "5%", "7.5%", "10%", "Jan"]);
     expect(texts(container, "thead th")).toEqual(["month", "a", "b", "c", "d", "e", "f"]);
     expect(texts(container, "tbody tr")).toEqual(["Jan1%2%0%4%5%6%"]);
@@ -120,5 +122,54 @@ describe("Chart", () => {
     plot.blur();
     await settle();
     expect(title()).toBeNull();
+  });
+
+  // Degenerate inputs fold into one table: nothing crashes, no NaN/Infinity geometry, no "undefined" text.
+  it.each([
+    // No rows draws only axes (one empty path, no area path, no table rows) and keyboard never invents a point.
+    { name: "empty data", props: { data: [], series: [{ key: "a" }] }, expect: { viewBox: "0 0 600 260", lines: [""], areas: [], bars: [], legend: ["a"], head: ["label", "a"], body: [], rows: 0, ticks: ["0", "0.25", "0.5", "0.75", "1"] } },
+    { name: "non-array data", props: { data: "ab" as never, series: [{ key: "a" }] }, expect: { viewBox: "0 0 600 260", lines: [""], body: [], rows: 0, ticks: ["0", "0.25", "0.5", "0.75", "1"] } },
+    // A null row drops; the surviving single row sits mid-plot.
+    { name: "null row", props: { data: [null, { label: "B", a: 2 }] as never, series: [{ key: "a" }] }, expect: { lines: ["M314,12"], body: ["2"], rows: 1, ticks: ["0", "0.5", "1", "1.5", "2", "B"] } },
+    // An unknown kind has no stylesheet and reads as a line.
+    { name: "unknown type", props: { type: "pie" as never, data: [{ label: "A", a: 10 }, { label: "B", a: 20 }], series: [{ key: "a" }] }, expect: { root: "ds-chart ds-chart--line", lines: ["M40,122 L588,12"] } },
+    // A blank xKey reads as "label"; a missing label is empty, never "undefined".
+    { name: "blank xKey, missing label", props: { xKey: " ", data: [{ a: 5 }], series: [{ key: "a" }] }, expect: { head: ["label", "a"], body: ["5"], ticks: ["0", "1.25", "2.5", "3.75", "5", ""] } },
+    // Duplicate keys keep the first, blank keys drop, a blank label reads as the key, a blank color as the default.
+    { name: "duplicate/blank series", props: { type: "bar", data: [{ label: "A", a: 1, b: 2 }], series: [{ key: "a", label: "" }, { key: "a", label: "dup" }, { key: " " }, { key: "b", color: " " }] }, expect: { legend: ["a", "b"], head: ["label", "a", "b"], body: ["1", "2"], bars: [{ fill: "var(--ds-chart-1)", y: "122", height: "110" }, { fill: "var(--ds-chart-2)", y: "12", height: "220" }] } },
+    // A blank name draws no aria-label and no caption text.
+    { name: "blank aria-label", props: { "aria-label": "  ", data: [{ label: "A", a: 1 }], series: [{ key: "a" }] }, expect: { plotLabel: null, caption: "" } },
+    { name: "NaN height", props: { height: Number.NaN, data: [{ label: "A", a: 1 }], series: [{ key: "a" }] }, expect: { viewBox: "0 0 600 260" } },
+    { name: "tiny height", props: { height: 10, data: [{ label: "A", a: 1 }], series: [{ key: "a" }] }, expect: { viewBox: "0 0 600 80" } },
+    { name: "non-function formatValue", props: { formatValue: "x" as never, data: [{ label: "A", a: 10 }, { label: "B", a: 20 }], series: [{ key: "a" }] }, expect: { ticks: ["0", "5", "10", "15", "20", "A", "B"] } },
+    // Negatives and Infinity plot on the axis (height 0), though the table keeps the value as given (Infinity reads as 0).
+    { name: "negative and Infinity values", props: { type: "bar", data: [{ label: "A", a: -10 }, { label: "B", a: Infinity }, { label: "C", a: 20 }], series: [{ key: "a" }] }, expect: { ticks: ["0", "5", "10", "15", "20", "A", "B", "C"], body: ["-10", "0", "20"], bars: [{ fill: "var(--ds-chart-1)", y: "232", height: "0" }, { fill: "var(--ds-chart-1)", y: "232", height: "0" }, { fill: "var(--ds-chart-1)", y: "12", height: "220" }] } },
+    { name: "negative line value", props: { data: [{ label: "A", a: -5 }, { label: "B", a: 10 }], series: [{ key: "a" }] }, expect: { lines: ["M40,232 L588,12"], body: ["-5", "10"] } },
+  ] as const)("degenerate: $name", ({ props, expect: expected }) => {
+    const { container } = mount(() => <Chart aria-label="x" {...(props as ChartProps)} />);
+    const look = {
+      root: q(container, ".ds-chart").className,
+      viewBox: q(container, "svg").getAttribute("viewBox"),
+      plotLabel: q(container, ".ds-chart__plot").getAttribute("aria-label"),
+      caption: q(container, "caption").textContent,
+      lines: attrs(container, ".ds-chart__line", "d"),
+      areas: attrs(container, ".ds-chart__area", "d"),
+      bars: all(container, ".ds-chart__bar").map((b) => ({ fill: b.getAttribute("fill"), y: b.getAttribute("y"), height: b.getAttribute("height") })),
+      legend: texts(container, ".ds-chart__legend-item"),
+      head: texts(container, "thead th"),
+      body: texts(container, "tbody td"),
+      rows: all(container, "tbody tr").length,
+      ticks: texts(container, ".ds-chart__tick"),
+    };
+    expect(look).toMatchObject(expected);
+  });
+
+  it("empty data: arrow keys, Home and End draw no tooltip and never crash", async () => {
+    const { container, user, settle } = mount(() => <Chart data={[]} series={[{ key: "a" }]} aria-label="x" />);
+    q(container, ".ds-chart__plot").focus();
+    for (const key of ["ArrowRight", "ArrowLeft", "Home", "End", "Escape"]) {
+      await user.keyboard(`{${key}}`); await settle();
+      expect(container.querySelector(".ds-chart__tooltip")).toBeNull();
+    }
   });
 });
