@@ -3,7 +3,7 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Snippet } from "../../../components/Snippet";
 
 const props: PropRow[] = [
-  ["text", "string", "-", "Text to display and copy (required)."],
+  ["text", "string", "-", "Text to display and copy (required). Shown on one line; the copy keeps the text as passed."],
   ["prompt", "string", "\"$\"", "Prompt shown before the text; empty hides it."],
   ["onCopy", "(text: string) => void", "-", "Called with the text on each click, before the clipboard write settles, so also when it fails."],
   ["class", "string", "-", "Extra class names."],
@@ -26,6 +26,18 @@ export default function SnippetPage() {
       <Section title="Without prompt" description={<>Pass an empty <code>prompt</code> to hide the <code>$</code>, for URLs and other non-shell text.</>}>
         <Example code={`<Snippet prompt="" text="https://example.com/install" />`}>
           <Snippet prompt="" text="https://example.com/install" />
+        </Example>
+      </Section>
+
+      <Section title="Long commands" description="A long command scrolls inside a strip sized to its host instead of widening it, and the strip stays one line tall.">
+        <Example layout="column" align="stretch" code={`<div style={{ width: "min(320px, 100%)" }}>
+  <Snippet style={{ width: "100%" }} text="npm install @neaguio/design-system solid-js @solidjs/web" />
+</div>
+<Snippet prompt="" text="https://registry.example.com/packages/very-long-unbreakable-package-name-1234567890" />`}>
+          <div style={{ width: "min(320px, 100%)" }}>
+            <Snippet style={{ width: "100%" }} text="npm install @neaguio/design-system solid-js @solidjs/web" />
+          </div>
+          <Snippet prompt="" text="https://registry.example.com/packages/very-long-unbreakable-package-name-1234567890" />
         </Example>
       </Section>
 

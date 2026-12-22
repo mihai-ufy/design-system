@@ -6,8 +6,6 @@
    filename pushed the copy button 79px past a 390px block (measured in Chrome) where overflow: hidden clipped it.
    overflow-wrap: anywhere breaks that word inside the header instead; the button aligns with the first line. */
 .ds-codeblock__title { min-width: 0; font-size: var(--ds-text-xs); color: var(--ds-text-muted); overflow-wrap: anywhere; }
-/* The shared Snippet copy button is a 28px strip; a header control takes --ds-control-height-sm like other controls. */
-.ds-codeblock .ds-snippet__copy { box-sizing: border-box; min-height: var(--ds-control-height-sm); }
 .ds-codeblock__pre { margin: 0; padding: var(--ds-space-3); overflow: auto; font: var(--ds-text-sm)/1.6 var(--ds-font-mono); color: var(--ds-text); text-align: left; }
 .ds-codeblock__pre:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: -2px; }
 /* The gutter is as wide as the largest number (the component sets --ds-codeblock-gutter from the line count): a fixed

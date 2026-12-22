@@ -2779,6 +2779,7 @@
         "--ds-space-1",
         "--ds-space-2",
         "--ds-space-3",
+        "--ds-space-4",
         "--ds-surface",
         "--ds-text",
         "--ds-text-muted",
@@ -9443,7 +9444,7 @@
           "name": "text",
           "type": "string",
           "required": true,
-          "description": "Command or text to show and copy."
+          "description": "Command or text to show and copy. Shown on one line (it scrolls horizontally in a narrow strip); the copy keeps the text as passed."
         },
         {
           "name": "prompt",
@@ -9460,6 +9461,7 @@
       ],
       "tokens": [
         "--ds-border",
+        "--ds-control-height-sm",
         "--ds-focus",
         "--ds-font-mono",
         "--ds-radius-md",
@@ -9467,6 +9469,7 @@
         "--ds-space-1",
         "--ds-space-2",
         "--ds-space-3",
+        "--ds-space-4",
         "--ds-surface",
         "--ds-text",
         "--ds-text-muted",

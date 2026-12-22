@@ -4,7 +4,7 @@ import type { JSX } from "@solidjs/web";
 import { createCopy } from "./createCopy";
 
 export interface SnippetProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onCopy"> {
-  /** Command or text to show and copy. */
+  /** Command or text to show and copy. Shown on one line (it scrolls horizontally in a narrow strip); the copy keeps the text as passed. */
   text: string;
   /** Prompt glyph shown before the text (default "$"); an empty string hides it. */
   prompt?: string;
