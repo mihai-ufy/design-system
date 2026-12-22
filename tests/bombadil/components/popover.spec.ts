@@ -19,6 +19,16 @@ const pop = extract((s: State) => {
     openLabelled: content.every((c) => !c.querySelector(".ds-popover__title") || !!c.getAttribute("aria-labelledby")),
     closeNamed: [...s.document.querySelectorAll(".ds-popover__close")].every((c) => !!c.getAttribute("aria-label")),
     expandedCount: trig.filter((t) => t.getAttribute("aria-expanded") === "true").length,
+    // A panel breaks long words instead of spilling, and stays inside the window (min/max-width are viewport-capped).
+    // The arrow sticks out of the panel by design, so inner overflow is checked on the body, not the panel.
+    fits: content.every((c) => { const body = c.querySelector(".ds-popover__body");
+      return (!body || body.scrollWidth <= body.clientWidth + 1) && c.getBoundingClientRect().right <= s.window.innerWidth + 1 && c.getBoundingClientRect().left >= -1; }),
+    // An untitled panel pushes its first row below the close button.
+    untitledClear: content.every((c) => {
+      const close = c.querySelector(".ds-popover__close")?.getBoundingClientRect();
+      const first = c.querySelector(".ds-popover__body > *")?.getBoundingClientRect();
+      return !close || !first || first.top >= close.bottom - 1;
+    }),
   };
 });
 export const trigger_expanded_valid = always(() => pop.current.trig.every((e) => e === "true" || e === "false"));
@@ -26,3 +36,5 @@ export const popover_has_dialog_role = always(() => pop.current.openRoles.every(
 export const popover_labelled_by_title = always(() => pop.current.openLabelled);
 export const close_buttons_named = always(() => pop.current.closeNamed);
 export const open_popover_implies_expanded_trigger = always(() => pop.current.open === 0 || pop.current.expandedCount > 0);
+export const popover_fits_viewport = always(() => pop.current.fits);
+export const untitled_popover_clears_close = always(() => pop.current.untitledClear);

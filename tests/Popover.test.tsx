@@ -25,6 +25,12 @@ describe("Popover", () => {
     // "start" is the right side in rtl, the left side in ltr; the panel is 6px from the trigger.
     ["title, arrow, classes and start in rtl", { title: "Share link", arrow: true, class: "mine", triggerClass: "t", placement: "start" }, "rtl", { trigger: "t", panel: "ds-popover mine", at: ["136px", "65px"], origin: "left center", side: "right" }],
     ["arrow and start in ltr", { arrow: true, placement: "start" }, "ltr", { trigger: "ds-popover__trigger", panel: "ds-popover", at: ["44px", "65px"], origin: "right center", side: "left" }],
+    // Degenerate values read as the defaults: an unknown placement is bottom-start, a blank triggerClass is the
+    // default, a blank title draws no heading, and a non-boolean defaultOpen is closed.
+    ["unknown placement", { placement: "diagonal" as never }, "ltr", { trigger: "ds-popover__trigger", panel: "ds-popover", at: ["50px", "86px"], origin: "top left", side: null }],
+    ["blank triggerClass", { triggerClass: "  " }, "ltr", { trigger: "ds-popover__trigger", panel: "ds-popover", at: ["50px", "86px"], origin: "top left", side: null }],
+    ["blank title", { title: "   " }, "ltr", { trigger: "ds-popover__trigger", panel: "ds-popover", at: ["50px", "86px"], origin: "top left", side: null }],
+    ["non-boolean defaultOpen", { defaultOpen: "yes" as never }, "ltr", { trigger: "ds-popover__trigger", panel: "ds-popover", at: ["50px", "86px"], origin: "top left", side: null }],
   ] as const)("%s: a click opens a non-modal dialog by the trigger, focus on its first control", async (_, options, direction, want) => {
     const { container, user } = mount(() => <DirectionProvider direction={direction}><Popover trigger="Open" {...options}>Body</Popover></DirectionProvider>);
     const t = container.querySelector("button")!;
@@ -39,8 +45,8 @@ describe("Popover", () => {
     expect(p.parentElement).toBe(document.body);
     expect([p.style.position, p.style.left, p.style.top, p.style.getPropertyValue("--ds-floating-transform-origin")]).toEqual(["fixed", ...want.at, want.origin]);
     expect(p.querySelector(".ds-popover__body")!.textContent).toBe("Body");
-    if ("title" in options) {
-      expect([title!.tagName, title!.textContent, p.getAttribute("aria-labelledby")]).toEqual(["H2", options.title, title!.id]);
+    if (typeof (options as { title?: unknown }).title === "string" && (options as { title: string }).title.trim()) {
+      expect([title!.tagName, title!.textContent, p.getAttribute("aria-labelledby")]).toEqual(["H2", (options as { title: string }).title, title!.id]);
     } else {
       expect([title, p.getAttribute("aria-labelledby"), p.getAttribute("aria-label")]).toEqual([null, null, null]);
     }

@@ -7502,7 +7502,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Initial open state when uncontrolled. Default false."
+          "description": "Initial open state when uncontrolled. Default false. A non-boolean reads as false."
         },
         {
           "name": "onOpenChange",
@@ -7520,7 +7520,7 @@
           "name": "title",
           "type": "JSX.Element",
           "required": false,
-          "description": "Heading at the top, an `<h2>`, and the popover's accessible name (aria-labelledby); without it the dialog has no name."
+          "description": "Heading at the top, an `<h2>`, and the popover's accessible name (aria-labelledby); without it (or with a blank one) the dialog has no name."
         },
         {
           "name": "children",
