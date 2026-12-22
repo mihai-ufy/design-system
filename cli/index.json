@@ -3063,7 +3063,7 @@
           "name": "items",
           "type": "CommandItem[]",
           "required": true,
-          "description": "Commands in display order; typing filters them by label and keywords (case-insensitive)."
+          "description": "Commands in display order; typing filters them by label and keywords (case-insensitive). Entries without a usable id or a non-blank label, and duplicate ids (first wins), draw nothing; a non-array reads as no commands."
         },
         {
           "name": "open",
@@ -3089,7 +3089,7 @@
           "type": "string",
           "required": false,
           "default": "\"Type",
-          "description": "Default \"Type a command or search...\"."
+          "description": "Default \"Type a command or search...\"; a blank or non-string one reads as the default."
         },
         {
           "name": "hotkey",
@@ -3102,7 +3102,7 @@
           "type": "string",
           "required": false,
           "default": "\"No",
-          "description": "Shown when nothing matches. Default \"No results found.\"."
+          "description": "Shown when nothing matches. Default \"No results found.\"; a blank or non-string one reads as the default."
         }
       ],
       "tokens": [
