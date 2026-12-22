@@ -1,0 +1,15 @@
+@layer ds {
+/* FormGroup: a native fieldset/legend group. The fieldset's own border, margin and padding are reset so
+   only the legend, the controls and the hint/error show; the items div carries the layout so the legend
+   stays a plain block in both orientations. */
+.ds-form-group { box-sizing: border-box; min-width: 0; max-width: 100%; margin: 0; padding: 0; border: 0;
+  display: flex; flex-direction: column; gap: var(--ds-space-1);
+  font-family: var(--ds-font); font-size: var(--ds-text-md); line-height: var(--ds-leading-normal, 1.5); color: var(--ds-text); }
+.ds-form-group__legend { padding: 0; font-size: var(--ds-text-sm); font-weight: var(--ds-weight-medium); overflow-wrap: anywhere; }
+.ds-form-group__items { display: flex; flex-direction: column; gap: var(--ds-space-2); min-width: 0; }
+.ds-form-group--row .ds-form-group__items { flex-direction: row; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-4); }
+.ds-form-group__hint, .ds-form-group__error { margin: 0; font-size: var(--ds-text-sm); overflow-wrap: anywhere; }
+.ds-form-group__hint { color: var(--ds-text-secondary); }
+.ds-form-group__error { color: var(--ds-danger-text); }
+.ds-form-group--disabled { opacity: 0.6; }
+}

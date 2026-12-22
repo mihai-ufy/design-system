@@ -9853,6 +9853,95 @@
         "Stack",
         "ButtonGroup"
       ]
+    },
+    {
+      "name": "FormGroup",
+      "status": "available",
+      "category": "forms",
+      "description": "A group of same-kind controls under one name: a native <fieldset> with a <legend> for the label, plus a hint or error linked with aria-describedby. The MUI FormGroup (its FormLabel and FormHelperText folded into label/hint/error); a single labelled control is Field and an array-driven single choice is Radio.",
+      "keywords": [
+        "form",
+        "group",
+        "fieldset",
+        "legend",
+        "checkbox",
+        "radio",
+        "hint",
+        "error",
+        "layout"
+      ],
+      "import": "FormGroup",
+      "exports": [
+        "FormGroup"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "JSX.Element",
+          "description": "Group name, rendered as the fieldset's <legend>. Blank or empty draws no legend."
+        },
+        {
+          "name": "hint",
+          "type": "JSX.Element",
+          "description": "Muted helper text under the controls, linked with aria-describedby on the fieldset. Replaced by error."
+        },
+        {
+          "name": "error",
+          "type": "JSX.Element",
+          "description": "Shown in place of the hint, with role=\"alert\" so it is announced when it appears. Blank draws no message."
+        },
+        {
+          "name": "row",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts. Lay the controls out in a wrapping row instead of a column."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts. Native disabled on the fieldset: every descendant control disables with it."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "default": "generated",
+          "description": "Base id for the hint/error ids; a whitespace id reads as generated."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "The controls to group, typically Checkbox or Switch children each with its own label. Blank or empty children draw nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.FieldsetHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <fieldset>: data-*, aria-*, event handlers, etc."
+        }
+      ],
+      "example": "<FormGroup label=\"Notifications\" hint=\"We only send what you pick.\"><Checkbox label=\"Daily digest\" /><Checkbox label=\"Release notes\" /></FormGroup>",
+      "useWhen": [
+        "several checkboxes or switches that belong to one named set",
+        "a group hint or error that applies to every control in the set",
+        "disabling a whole set of controls at once"
+      ],
+      "avoidWhen": [
+        "one labelled control (use Field)",
+        "a single choice from an options array (use Radio)",
+        "on/off settings that are not grouped (use Switch)"
+      ],
+      "related": [
+        "Field",
+        "Radio",
+        "Checkbox",
+        "Switch",
+        "Label"
+      ]
     }
   ]
 }
