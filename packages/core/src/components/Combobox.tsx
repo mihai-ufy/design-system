@@ -26,10 +26,13 @@ export interface ComboboxBaseProps {
   style?: JSX.CSSProperties | string;
   /** Custom filter; defaults to case-insensitive substring match on the label. */
   filter?: (option: ComboboxOption, query: string) => boolean;
+  /** Free-solo (Autocomplete) mode: typed text that matches no option is committed as its own value on Enter or blur instead of being discarded; a blank field clears a single value. Only boolean `true` counts. */
+  allowCustomValue?: boolean;
   /** Selected values (always an array here); entries that are not non-empty strings draw nothing. */
   selected: string[];
   multiple?: boolean;
-  onSelect: (value: string) => void;
+  /** A picked option's value, or a free-solo custom value (only with `allowCustomValue`); `null` clears a single free-solo value when its field is left blank. */
+  onSelect: (value: string | null) => void;
   onRemoveLast?: () => void;
 }
 
@@ -85,6 +88,31 @@ export function ComboboxBase(props: ComboboxBaseProps) {
     !typing() || (typeof props.filter === "function" ? props.filter(o, query()) : o.label.toLowerCase().includes(query().toLowerCase())));
   const text = () => (typing() || isMultiple() ? query() : labelOf(selected()[0] ?? ""));
   const close = () => { setOpen(false); setTyping(false); setQuery(""); };
+  const isFreeSolo = () => props.allowCustomValue === true;
+  // Free-solo commit, on Enter or blur: trimmed typed text, normalised to an option's value when it spells an
+  // enabled option's label exactly (case-insensitively), so "banana" is the banana option, not a second value.
+  // Returns false when there is nothing typed to commit, so the caller falls back to a plain close.
+  const commitCustom = (): boolean => {
+    if (!isFreeSolo() || !typing()) return false;
+    const raw = query().trim();
+    if (!raw) {
+      // Clearing the field clears a single value; a multi-select keeps its chips (Backspace removes one at a time).
+      if (!isMultiple()) props.onSelect(null);
+      setQuery(""); setTyping(false); setOpen(false);
+      return true;
+    }
+    const value = options().find((o) => !o.disabled && o.label.toLowerCase() === raw.toLowerCase())?.value ?? raw;
+    if (isMultiple()) {
+      // Like pick(): keep the list open, and never toggle an already-chipped value off by re-typing it.
+      if (!selected().includes(value)) props.onSelect(value);
+      setQuery(""); setTyping(false); setActive(Math.max(0, firstEnabled(options())));
+    } else {
+      // Reset even when the value is unchanged, so the typed text does not linger after a no-op commit.
+      if (selected()[0] !== value) props.onSelect(value);
+      setQuery(""); setTyping(false); setOpen(false);
+    }
+    return true;
+  };
   // Reopening starts on the selected option (or the first), not wherever the last session left off.
   // Disabled options are never the active one (Select does the same): opening lands on the selected enabled
   // option, else the first enabled one, and arrows skip over disabled ones instead of dead-ending on Enter.
@@ -139,7 +167,8 @@ export function ComboboxBase(props: ComboboxBaseProps) {
       if (!open()) show(); else move(e.key === "ArrowDown" ? 1 : -1);
     } else if (e.key === "Enter" && open()) {
       e.preventDefault();
-      pick(shown()[active()]);
+      const candidate = shown()[active()];
+      if (candidate && !candidate.disabled) pick(candidate); else commitCustom();
     } else if (e.key === "Escape" && open()) {
       e.preventDefault();
       close();
@@ -181,7 +210,7 @@ export function ComboboxBase(props: ComboboxBaseProps) {
             onInput={(e) => { setQuery(e.currentTarget.value); setTyping(true); setOpen(true); setActive(Math.max(0, firstEnabled(shown()))); }}
             onFocus={show}
             onClick={show}
-            onBlur={close}
+            onBlur={() => { if (!commitCustom()) close(); }}
             onKeyDown={onKeyDown}
           />
           <Show when={nameText()}>
@@ -222,7 +251,7 @@ export interface ComboboxProps extends Omit<ComboboxBaseProps, "selected" | "mul
   onChange?: (value: string | null) => void;
 }
 
-/** Searchable single select: type to filter, arrows to move, Enter to choose. */
+/** Searchable single select: type to filter, arrows to move, Enter to choose; with `allowCustomValue`, free text is accepted as the value (Autocomplete). */
 export function Combobox(props: ComboboxProps) {
   const [value, setValue] = useControllable<string | null>(() => props.value, props.defaultValue ?? null, (v) => { if (typeof props.onChange === "function") props.onChange(v); });
   return <ComboboxBase {...props} selected={typeof value() === "string" && value() ? [value()!] : []} onSelect={setValue} />;
