@@ -6,23 +6,23 @@ import { ChainOfThought, ChainOfThoughtStep, ChainOfThoughtSearchResults } from 
 import "./ChainOfThought.css";
 
 const rootProps: PropRow[] = [
-  ["title", "JSX.Element", '"Chain of Thought"', "Summary shown in the trigger."],
-  ["open", "boolean", "-", "Controlled expanded state."],
-  ["defaultOpen", "boolean", "false", "Initial expanded state when uncontrolled."],
-  ["onOpenChange", "(open: boolean) => void", "-", "Called when the user toggles the panel."],
+  ["title", "JSX.Element", '"Chain of Thought"', "Summary shown in the trigger. A blank string reads as the default."],
+  ["open", "boolean", "-", "Controlled expanded state. Only a boolean counts; anything else reads as uncontrolled."],
+  ["defaultOpen", "boolean", "false", "Initial expanded state when uncontrolled. Only boolean true counts."],
+  ["onOpenChange", "(open: boolean) => void", "-", "Called when the user toggles the panel. Only a function counts."],
   ["class", "string", "-", "Extra class names."],
 ];
 
 const stepProps: PropRow[] = [
   ["label", "JSX.Element", "-", "Step heading."],
   ["description", "JSX.Element", "-", "Secondary text under the label."],
-  ["status", '"complete" | "active" | "pending"', '"complete"', "Marker style; active shows a spinner."],
+  ["status", '"complete" | "active" | "pending"', '"complete"', "Marker style; active shows a spinner. Any other value reads as \"complete\"."],
   ["icon", "JSX.Element", "-", "Custom marker icon."],
   ["children", "JSX.Element", "-", "Extra content under the step, e.g. search results."],
 ];
 
 const resultsProps: PropRow[] = [
-  ["results", "string[]", "-", "Source names rendered as badges."],
+  ["results", "string[]", "-", "Source names rendered as badges. Non-arrays read as none; only non-blank strings count, trimmed and deduplicated. Empty draws nothing."],
 ];
 
 export default function ChainOfThoughtPage() {
@@ -72,6 +72,24 @@ export default function ChainOfThoughtPage() {
             <ChainOfThoughtStep label="Read the file" description="src/index.ts, 142 lines." />
             <ChainOfThoughtStep label="Apply the fix" />
           </ChainOfThought>
+        </Example>
+      </Section>
+
+      <Section title="Long steps" description="A long unbreakable title, label, description or result breaks inside a narrow container instead of pushing the trail past it.">
+        <Example code={`<div style={{ "max-width": "200px" }}>
+  <ChainOfThought defaultOpen title="SupercalifragilisticexpialidociousInternationalization">
+    <ChainOfThoughtStep label="SupercalifragilisticexpialidociousInternationalization" description="Fetched https://example.com/supercalifragilisticexpialidocious-internationalization-report.json" status="active">
+      <ChainOfThoughtSearchResults results={["supercalifragilisticexpialidocious.csv", "regions.json"]} />
+    </ChainOfThoughtStep>
+  </ChainOfThought>
+</div>`}>
+          <div style={{ "max-width": "200px" }}>
+            <ChainOfThought defaultOpen title="SupercalifragilisticexpialidociousInternationalization">
+              <ChainOfThoughtStep label="SupercalifragilisticexpialidociousInternationalization" description="Fetched https://example.com/supercalifragilisticexpialidocious-internationalization-report.json" status="active">
+                <ChainOfThoughtSearchResults results={["supercalifragilisticexpialidocious.csv", "regions.json"]} />
+              </ChainOfThoughtStep>
+            </ChainOfThought>
+          </div>
         </Example>
       </Section>
 
