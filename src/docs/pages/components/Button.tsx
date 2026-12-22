@@ -4,21 +4,21 @@ import { Button, ButtonLink } from "../../../components/Button";
 import { Icon } from "../../../icons";
 
 const props: PropRow[] = [
-  ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "Visual emphasis."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "Height (the shared control heights, so it lines up with fields), padding and, for lg, font size."],
-  ["shape", '"square" | "pill" | "circle"', '"square"', "Corner style. Use circle for icon-only buttons."],
-  ["loading", "boolean", "false", "Shows a spinner before the label, sets aria-busy and ignores presses. It stays focusable (aria-disabled), so a button that starts loading when pressed keeps focus."],
+  ["variant", '"primary" | "secondary" | "ghost" | "danger"', '"primary"', "Visual emphasis. Any other value reads as \"primary\"."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Height (the shared control heights, so it lines up with fields), padding and, for lg, font size. Any other value reads as \"md\"."],
+  ["shape", '"square" | "pill" | "circle"', '"square"', "Corner style. Use circle for icon-only buttons. Any other value reads as \"square\"."],
+  ["loading", "boolean", "false", "Shows a spinner before the label, sets aria-busy and ignores presses. It stays focusable (aria-disabled), so a button that starts loading when pressed keeps focus. Only boolean true counts."],
   ["prefix", "JSX.Element", "-", "Content before the label."],
   ["suffix", "JSX.Element", "-", "Content after the label."],
-  ["fullWidth", "boolean", "false", "Fills the container width."],
-  ["disabled", "boolean", "false", "Native disabled: ignores presses and leaves the tab order. Wins over loading and aria-disabled."],
+  ["fullWidth", "boolean", "false", "Fills the container width. Only boolean true counts."],
+  ["disabled", "boolean", "false", "Native disabled: ignores presses and leaves the tab order. Wins over loading and aria-disabled. Only boolean true counts."],
   ["aria-disabled", '"true" | "false"', "-", '"true": looks disabled and ignores presses (no onClick, no parent click handler, no form submit) but stays focusable. Use it for a button that runs out when pressed (a pager\'s Next on the last page), so focus is not dropped.'],
-  ["type", '"button" | "submit" | "reset"', '"button"', "Native button type; set to submit inside forms."],
+  ["type", '"button" | "submit" | "reset"', '"button"', "Native button type; set to submit inside forms. Any other value reads as \"button\"."],
   ["class", "string", "-", "Added to the button's own classes."],
 ];
 
 const linkProps: PropRow[] = [
-  ["href", "string", "-", "Link target (required)."],
+  ["href", "string", "-", "Link target (required). A blank or dangerous (javascript:, data:, vbscript:) href draws no href."],
   ["variant, size, shape, prefix, suffix, fullWidth", "-", "-", "As on Button."],
   ["target", "string", "-", "Native target; \"_blank\" gets rel=\"noopener noreferrer\" unless rel is set."],
 ];
@@ -97,6 +97,14 @@ const save = () => console.log("Saved");
       <Section title="Full width" description="Stretches to fill its container, for narrow forms and mobile sheets.">
         <Example align="stretch" code={`<Button fullWidth>Sign in</Button>`}>
           <div style={{ "max-width": "320px", margin: "0 auto", width: "100%" }}><Button fullWidth>Sign in</Button></div>
+        </Example>
+      </Section>
+
+      <Section title="Long labels" description="A long unbreakable label wraps inside the button instead of pushing it past a narrow container.">
+        <Example code={`<div style={{ "max-width": "200px" }}>
+  <Button fullWidth>https://subdomain.example-domain.com/api/v1/save-changes-now</Button>
+</div>`}>
+          <div style={{ "max-width": "200px" }}><Button fullWidth>https://subdomain.example-domain.com/api/v1/save-changes-now</Button></div>
         </Example>
       </Section>
 
