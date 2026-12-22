@@ -4343,20 +4343,20 @@
       "props": [
         {
           "name": "as",
-          "type": "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"label\" | \"strong\" | \"em\"",
+          "type": "\"p\" | \"span\" | \"div\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"label\" | \"strong\" | \"em\"",
           "description": "Element tag.",
           "default": "p"
         },
         {
           "name": "size",
-          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"inherit\"",
-          "description": "Size token; \"inherit\" keeps the size and line height of the surrounding text (to colour a word inside a title).",
+          "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"inherit\"",
+          "description": "Size token; \"inherit\" keeps the size and line height of the surrounding text (to colour a word inside a title). A heading with no valid size takes its scale size (h1 2xl down to h6 xs).",
           "default": "md"
         },
         {
           "name": "weight",
           "type": "\"regular\" | \"medium\" | \"semibold\" | \"inherit\"",
-          "description": "Weight; \"inherit\" keeps the surrounding weight.",
+          "description": "Weight; \"inherit\" keeps the surrounding weight. A heading with no valid weight is bold.",
           "default": "regular"
         },
         {
