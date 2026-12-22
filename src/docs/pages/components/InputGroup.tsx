@@ -2,6 +2,8 @@ import { createSignal } from "solid-js";
 import { PageShell } from "../../PageShell";
 import { Code, DoDont, Example, PropsTable, Section, SubSection, type PropRow } from "../../kit";
 import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "../../../../packages/core/src/components/InputGroup";
+import { Icon } from "@neaguio/design-system-icons/Icon";
+import { lock } from "@neaguio/design-system-icons/glyphs";
 
 const groupProps: PropRow[] = [
   ["disabled", "boolean", "false", "Disables the InputGroupInput, InputGroupTextarea and InputGroupButton inside (not other controls) and dims the group. Only boolean `true` counts."],
@@ -12,6 +14,7 @@ const groupProps: PropRow[] = [
 const addonProps: PropRow[] = [
   ["align", '"start" | "end"', '"start"', "Side of the control the addon sits on. With a textarea, addons are full-width rows instead: start above it, end below. Any other value reads as \"start\"."],
   ["onClick", "(e: MouseEvent) => void", "-", "Runs on every click in the addon. A click that isn't on a button, link, input or textarea inside first focuses the group's first input or textarea."],
+  ["disablePointerEvents", "boolean", "false", "The addon receives no pointer events: no focus and no onClick, and clicks pass through it. For decorative icons or text that must not steal focus. Only boolean `true` counts."],
   ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the <div>."],
 ];
 const partProps: PropRow[] = [
@@ -53,6 +56,22 @@ export default function InputGroupPage() {
           <InputGroup aria-label="Search">
             <InputGroupInput placeholder="Search..." aria-label="Search" />
             <InputGroupAddon align="end"><InputGroupButton>Search</InputGroupButton></InputGroupAddon>
+          </InputGroup>
+        </Example>
+      </Section>
+
+      <Section title="Decorative adornment" description="A purely decorative icon or prefix should not steal focus: `disablePointerEvents` makes the addon receive no pointer events, so clicks pass through it instead of focusing the control.">
+        <Example align="stretch" code={`<InputGroup aria-label="Password">
+  <InputGroupInput type="password" placeholder="Password" aria-label="Password" />
+  <InputGroupAddon align="end" disablePointerEvents>
+    <Icon name="lock" fallback={lock} />
+  </InputGroupAddon>
+</InputGroup>`}>
+          <InputGroup aria-label="Password">
+            <InputGroupInput type="password" placeholder="Password" aria-label="Password" />
+            <InputGroupAddon align="end" disablePointerEvents>
+              <Icon name="lock" fallback={lock} />
+            </InputGroupAddon>
           </InputGroup>
         </Example>
       </Section>

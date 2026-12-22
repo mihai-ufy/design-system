@@ -6201,6 +6201,12 @@
           "description": "Runs on every click in the addon. A click that isn't on a button, link, input or textarea inside first focuses the group's first input or textarea."
         },
         {
+          "name": "InputGroupAddon.disablePointerEvents",
+          "type": "boolean",
+          "description": "The addon receives no pointer events: it does not focus the group's input or textarea on click, does not run its onClick, and clicks pass through it. For decorative icons or text that must not steal focus (MUI InputAdornment disablePointerEvents). Only boolean true counts.",
+          "default": "false"
+        },
+        {
           "name": "InputGroupInput",
           "type": "input attributes",
           "description": "The group's borderless input. Disabled when it or the group is; aria-invalid=\"true\" when the group is invalid, otherwise its own."

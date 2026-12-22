@@ -5556,7 +5556,7 @@
         "from": "@neaguio/design-system/input-group"
       },
       "file": "packages/core/src/components/InputGroup.tsx",
-      "description": "Text, icons or InputGroupButtons beside the control; place it directly inside InputGroup. A click on it focuses the group's first input or textarea, as in a text field, unless it lands on a button, link, input or textarea inside; onClick runs after, on every click. Other attributes go on the div.",
+      "description": "Text, icons or InputGroupButtons beside the control; place it directly inside InputGroup. A click on it focuses the group's first input or textarea, as in a text field, unless it lands on a button, link, input or textarea inside; onClick runs after, on every click. With `disablePointerEvents`, the addon receives no pointer events at all: no focus, no onClick. Other attributes go on the div.",
       "inherits": [
         "JSX.HTMLAttributes<HTMLDivElement>"
       ],
@@ -5571,6 +5571,13 @@
             "end"
           ],
           "description": "Side of the control the addon sits on. With a textarea, addons are full-width rows instead: start above it, end below. Default \"start\"; any other value reads as \"start\"."
+        },
+        {
+          "name": "disablePointerEvents",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "The addon receives no pointer events: it does not focus the group's input or textarea on click, does not run its onClick, and clicks pass through it. For decorative icons and text that must not steal focus. Default false; only boolean `true` counts. (MUI InputAdornment `disablePointerEvents`.)"
         }
       ],
       "tokens": [

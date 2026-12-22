@@ -51,17 +51,26 @@ export interface InputGroupAddonProps extends JSX.HTMLAttributes<HTMLDivElement>
    * below. Default "start"; any other value reads as "start".
    */
   align?: "start" | "end";
+  /**
+   * The addon receives no pointer events: it does not focus the group's input or textarea on click, does not run its
+   * onClick, and clicks pass through it. For decorative icons and text that must not steal focus. Default false; only
+   * boolean `true` counts. (MUI InputAdornment `disablePointerEvents`.)
+   */
+  disablePointerEvents?: boolean;
 }
 
 /**
  * Text, icons or InputGroupButtons beside the control; place it directly inside InputGroup. A click on it focuses the
  * group's first input or textarea, as in a text field, unless it lands on a button, link, input or textarea inside;
- * onClick runs after, on every click. Other attributes go on the div.
+ * onClick runs after, on every click. With `disablePointerEvents`, the addon receives no pointer events at all: no
+ * focus, no onClick. Other attributes go on the div.
  */
 export function InputGroupAddon(props: InputGroupAddonProps) {
-  const rest = omit(props, "align", "class", "children", "onClick");
+  const rest = omit(props, "align", "disablePointerEvents", "class", "children", "onClick");
   const align = () => oneOf(props.align, ["start", "end"] as const);
+  const noPointerEvents = () => props.disablePointerEvents === true;
   const onClick: JSX.EventHandler<HTMLDivElement, MouseEvent> = (e) => {
+    if (noPointerEvents()) return;
     if (!e.target.closest("button, a, input, textarea")) e.currentTarget.parentElement?.querySelector<HTMLElement>("input, textarea")?.focus();
     callHandler(props.onClick, e);
   };
@@ -69,6 +78,7 @@ export function InputGroupAddon(props: InputGroupAddonProps) {
     <div
       {...rest}
       data-align={align()}
+      data-disable-pointer-events={noPointerEvents() ? "" : undefined}
       class={["ds-input-group__addon", `ds-input-group__addon--${align()}`, cleanClass(props.class)]}
       onClick={onClick}
     >
