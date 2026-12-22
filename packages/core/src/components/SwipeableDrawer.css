@@ -1,0 +1,16 @@
+@layer ds {
+/* SwipeableDrawer reuses Drawer's panel; this layer only adds the drag behaviour: while a drag is
+   following the pointer the entrance animation must not fight the inline transform, and a released
+   panel eases back to its edge. Side panels keep vertical scrolling (pan-y) and bottom ones keep
+   horizontal (pan-x), so only the closing axis is claimed by the swipe. */
+.ds-swipeable-drawer { transition: transform var(--ds-duration-fast) var(--ds-ease-exit); }
+.ds-swipeable-drawer--dragging { animation: none; transition: none; }
+.ds-swipeable-drawer--left, .ds-swipeable-drawer--right { touch-action: pan-y; }
+.ds-swipeable-drawer--bottom { touch-action: pan-x; }
+/* The invisible edge strip that drags the closed drawer open. Gesture-only: aria-hidden and out of
+   the tab order, the trigger opens it by keyboard. Width (or height, for bottom) is inline. */
+.ds-swipeable-drawer__swipe { position: fixed; z-index: 49; }
+.ds-swipeable-drawer__swipe--left { left: 0; top: 0; bottom: 0; }
+.ds-swipeable-drawer__swipe--right { right: 0; top: 0; bottom: 0; }
+.ds-swipeable-drawer__swipe--bottom { bottom: 0; left: 0; right: 0; }
+}
