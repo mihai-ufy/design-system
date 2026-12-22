@@ -64,6 +64,12 @@ describe("Progress", () => {
   it("label default and custom", () => {
     expect(bar(mount(() => <Progress value={1} />).container).getAttribute("aria-label")).toBe("Progress");
     expect(bar(mount(() => <Progress value={1} label="Upload" />).container).getAttribute("aria-label")).toBe("Upload");
+    // A blank label would unname the bar; a direct aria-label still names it when label is blank or absent.
+    expect(bar(mount(() => <Progress value={1} label="" />).container).getAttribute("aria-label")).toBe("Progress");
+    expect(bar(mount(() => <Progress value={1} label="   " />).container).getAttribute("aria-label")).toBe("Progress");
+    expect(bar(mount(() => <Progress value={1} aria-label="Upload" />).container).getAttribute("aria-label")).toBe("Upload");
+    expect(bar(mount(() => <Progress value={1} label="  " aria-label="Upload" />).container).getAttribute("aria-label")).toBe("Upload");
+    expect(bar(mount(() => <Progress value={1} label="Label" aria-label="Upload" />).container).getAttribute("aria-label")).toBe("Label");
   });
   it("updates reactively", async () => {
     const [v, setV] = createSignal(10);
@@ -81,5 +87,7 @@ describe("Progress", () => {
     expect(bar(a).className).toBe("ds-progress__track");
     expect(mount(() => <Progress />).container.querySelector(".ds-progress")!.className.trim()).toBe("ds-progress ds-progress--md ds-progress--primary");
     expect(mount(() => <Progress value={1} tone="danger" size="lg" class="k" />).container.querySelector(".ds-progress")!.className.trim()).toBe("ds-progress ds-progress--lg ds-progress--danger k");
+    // Unknown tones/sizes have no stylesheet rule (invisible bar), so they read as the defaults.
+    expect(mount(() => <Progress value={1} tone={"bogus" as never} size={"xl" as never} />).container.querySelector(".ds-progress")!.className.trim()).toBe("ds-progress ds-progress--md ds-progress--primary");
   });
 });

@@ -6,9 +6,9 @@ import "./Progress.css";
 const props: PropRow[] = [
   ["value", "number", "-", "Current value; omit for indeterminate. Clamped to 0…max; NaN reads as 0 and infinities clamp to the ends."],
   ["max", "number", "100", "Upper bound; a non-finite or non-positive value falls back to 100."],
-  ["tone", '"primary" | "success" | "danger"', '"primary"', "Bar color."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "4px, 8px or 12px."],
-  ["label", "string", '"Progress"', "Accessible name."],
+  ["tone", '"primary" | "success" | "danger"', '"primary"', "Bar color. Any other value reads as \"primary\"."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "4px, 8px or 12px. Any other value reads as \"md\"."],
+  ["label", "string", '"Progress"', "Accessible name. A blank name reads as \"Progress\"; a direct aria-label names the bar when label is blank or absent."],
   ["showValue", "boolean", "false", "Show the percentage."],
 ];
 
