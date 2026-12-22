@@ -10980,13 +10980,13 @@
           "name": "onOpenChange",
           "type": "(open: boolean) = void",
           "required": false,
-          "description": "Called with the new state when the trigger is pressed, also when controlled."
+          "description": "Called with the new state when the trigger is pressed, also when controlled. Only a function counts."
         },
         {
           "name": "class",
           "type": "string",
           "required": false,
-          "description": "Extra class names on the root <div>."
+          "description": "Extra class names on the root <div>. A non-string value draws nothing extra."
         }
       ],
       "tokens": [
@@ -11078,7 +11078,7 @@
           "type": "TaskStatus",
           "required": false,
           "default": "\"done\"",
-          "description": "Default \"done\"; \"running\" marks the step aria-current=\"step\" (an aria-current you pass is replaced)."
+          "description": "Default \"done\"; any other value reads as \"done\". \"running\" marks the step aria-current=\"step\" (an aria-current you pass is replaced)."
         }
       ],
       "tokens": [
@@ -11174,14 +11174,14 @@
           "type": "TaskStatus",
           "required": false,
           "default": "\"pending\"",
-          "description": "Leading icon, labelled for screen readers (\"Pending\", \"In progress\", \"Completed\", \"Failed\"); \"running\" spins. Default \"pending\"."
+          "description": "Leading icon, labelled for screen readers (\"Pending\", \"In progress\", \"Completed\", \"Failed\"); \"running\" spins. Default \"pending\". Any other value reads as \"pending\"."
         },
         {
           "name": "meta",
           "type": "JSX.Element",
           "required": false,
           "default": "none",
-          "description": "Secondary text after the title, e.g. \"3/5 steps\". Default none."
+          "description": "Secondary text after the title, e.g. \"3/5 steps\". Default none; blank content draws no meta."
         }
       ],
       "tokens": [

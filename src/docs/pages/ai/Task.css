@@ -1,2 +1,4 @@
 .tsk__demo { max-width: 640px; margin-inline: auto; width: 100%; justify-content: flex-start; }
 .tsk__row { display: flex; gap: var(--ds-space-3); align-items: center; flex-wrap: wrap; margin-bottom: var(--ds-space-3); }
+
+.tsk__narrow { width: 160px; max-width: 100%; }
