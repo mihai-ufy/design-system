@@ -7,6 +7,13 @@
 .ds-note--warning { --ds-note-color: var(--ds-warning); --ds-note-soft: color-mix(in srgb, var(--ds-warning) 15%, var(--ds-surface)); }
 .ds-note--danger { --ds-note-color: var(--ds-danger); --ds-note-soft: var(--ds-danger-soft); }
 .ds-note__title { display: block; font-weight: 600; }
+/* The icon takes the tone colour (the same --ds-note-color as the border) and gives up width first:
+   without min-width: 0 a wide custom icon holds its intrinsic width and pushes the body past the host. */
+.ds-note__icon { display: flex; flex: none; min-width: 0; align-items: flex-start; color: var(--ds-note-color); }
+/* A square control-height-sm hit area, as IconButton --sm: a 24px mark would be a hard target beside text. */
+.ds-note__close { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--ds-control-height-sm); height: var(--ds-control-height-sm); padding: 0; border: 0; border-radius: var(--ds-radius-md); background: transparent; color: var(--ds-text-secondary); cursor: pointer; }
+.ds-note__close:hover { background: var(--ds-bg-alt); color: var(--ds-text); }
+.ds-note__close:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); }
 /* The body is the flex item that gives up width first: without min-width: 0 it stays at least its longest word
    wide, so a URL-sized word in the body pushed the action 63px past a 320px note (measured in Chrome) and
    overflowed the page. overflow-wrap: anywhere (inherited by the title and children) breaks that word instead.

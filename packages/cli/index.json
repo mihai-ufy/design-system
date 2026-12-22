@@ -8684,24 +8684,41 @@
           "type": "JSX.Element",
           "required": false,
           "description": "Content aligned to the end, usually a button or link. A blank one draws nothing."
+        },
+        {
+          "name": "icon",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Leading icon, aligned with the top of the body (usually an `<Icon>`). A blank one draws nothing."
+        },
+        {
+          "name": "onClose",
+          "type": "() = void",
+          "required": false,
+          "description": "Renders a dismiss button that calls this; the caller removes or hides the note, Note keeps no visibility state. Only a function counts."
         }
       ],
       "tokens": [
+        "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-sm",
         "--ds-danger",
         "--ds-danger-soft",
+        "--ds-focus",
         "--ds-note",
         "--ds-note-color",
         "--ds-note-soft",
         "--ds-primary",
         "--ds-primary-soft",
         "--ds-radius-md",
+        "--ds-ring",
         "--ds-space-3",
         "--ds-space-4",
         "--ds-success",
         "--ds-success-soft",
         "--ds-surface",
         "--ds-text",
+        "--ds-text-secondary",
         "--ds-text-sm",
         "--ds-warning"
       ]
