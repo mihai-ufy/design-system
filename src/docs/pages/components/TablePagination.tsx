@@ -12,14 +12,14 @@ const users = Array.from({ length: 57 }, (_, i) => ({
 }));
 
 const props: PropRow[] = [
-  ["count", "number", "required", "Total number of rows across all pages. A count that is not a number (a missing field, NaN) reads as 0 rows."],
-  ["page", "number", "-", "Current page, 1-based (controlled). Shown clamped to 1…page count."],
+  ["count", "number", "required", "Total number of rows across all pages. Fractions round down; a non-finite or negative count reads as 0 rows."],
+  ["page", "number", "-", "Current page, 1-based (controlled). Shown clamped to 1…page count; fractions round down, infinities clamp to the ends, NaN to the first page."],
   ["defaultPage", "number", "1", "Initial page when uncontrolled."],
   ["onPageChange", "(page: number) => void", "-", "Called with the new page when a button or a page-size change moves it, also when controlled."],
-  ["pageSize", "number", "-", "Rows per page (controlled)."],
+  ["pageSize", "number", "-", "Rows per page (controlled). Only a whole number of 1 or more counts; anything else reads as the first `pageSizeOptions` entry, or 10."],
   ["defaultPageSize", "number", "pageSizeOptions[0] ?? 10", "Initial rows per page when uncontrolled."],
   ["onPageSizeChange", "(size: number) => void", "-", "Called when rows per page changes. The page moves so the first visible row stays on screen."],
-  ["pageSizeOptions", "number[]", "[10, 20, 30, 40, 50]", "Choices for the \"Rows per page\" select, shown sorted with the current size added if missing; [] hides it."],
+  ["pageSizeOptions", "number[]", "[10, 20, 30, 40, 50]", "Choices for the \"Rows per page\" select, shown sorted with the current size added if missing. Only whole sizes of 1 or more are kept; a non-array reads as the default, and an array with no usable size (including []) hides it."],
   ["children", "JSX.Element", '"Showing a–b of n"', "Start-side summary, e.g. a selection count."],
   ["class", "string", "-", "Extra class names; other div attributes are passed through."],
 ];
@@ -77,6 +77,20 @@ const rows = () => users.slice((page() - 1) * size(), page() * size());
       <Section title="Without rows-per-page" description={<>Pass an empty <code>pageSizeOptions</code> to hide the select.</>}>
         <Example align="stretch" code={`<TablePagination count={48} defaultPageSize={8} defaultPage={3} pageSizeOptions={[]} />`}>
           <TablePagination count={48} defaultPageSize={8} defaultPage={3} pageSizeOptions={[]} />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="In a 160px host the rows-per-page pair shrinks to the host, the summary breaks instead of pushing past it, and the first/last buttons give way (keyed off the host, not the viewport).">
+        <Example code={`<div style={{ width: "160px" }}>
+  <TablePagination count={57} defaultPageSize={10} pageSizeOptions={[5, 10, 20]}>
+    very-long-unbreakable-selection-summary-token-1234567890
+  </TablePagination>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <TablePagination count={57} defaultPageSize={10} pageSizeOptions={[5, 10, 20]}>
+              very-long-unbreakable-selection-summary-token-1234567890
+            </TablePagination>
+          </div>
         </Example>
       </Section>
 
