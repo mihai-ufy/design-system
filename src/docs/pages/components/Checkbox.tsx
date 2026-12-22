@@ -12,9 +12,9 @@ const props: PropRow[] = [
   ["disabled", "boolean", "false", "Prevents interaction and dims the control."],
   ["required", "boolean", "false", "Native required on the input, for form validation."],
   ["invalid", "boolean", "false", "Shows the error style and sets aria-invalid."],
-  ["size", '"sm" | "md"', '"md"', "Control and label size."],
-  ["name", "string", "-", "Form field name."],
-  ["value", "string", '"on"', "Value posted with the form when checked."],
+  ["size", '"sm" | "md"', '"md"', "Control and label size; any other value reads as \"md\"."],
+  ["name", "string", "-", "Form field name; a blank name draws no name attribute."],
+  ["value", "string", '"on"', "Value posted with the form when checked; a blank value reads as \"on\"."],
   ["onChange", "(checked: boolean) => void", "-", "Called with the new state when the user toggles the checkbox, and when a form reset changes it."],
   ["class", "string", "-", "Class for the root element."],
   ["title", "string", "-", "Tooltip text for the whole control (title attribute on the root)."],
@@ -101,6 +101,16 @@ const toggle = (i: number, v: boolean) => setItems(items().map((x, j) => (j === 
                 <Checkbox label={n} checked={items()[i()]} onChange={(v) => toggle(i(), v)} />
               </div>
             )}</For>
+          </div>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A long unbreakable label or description breaks inside a 200px host instead of pushing the box past the host; the box keeps its 20px (16px at sm) outer size.">
+        <Example code={`<div style={{ width: "200px" }}>
+  <Checkbox defaultChecked label="supercalifragilisticexpialidocioussupercalifragilisticexpialidocious" description="supercalifragilisticexpialidocioussupercalifragilisticexpialidocious" />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Checkbox defaultChecked label="supercalifragilisticexpialidocioussupercalifragilisticexpialidocious" description="supercalifragilisticexpialidocioussupercalifragilisticexpialidocious" />
           </div>
         </Example>
       </Section>
