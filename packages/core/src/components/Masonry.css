@@ -1,0 +1,13 @@
+@layer ds {
+/* Masonry: CSS columns at their natural heights. Column counts arrive as --ds-masonry-cols-*
+   variables set from the props; the media queries mirror the --ds-bp-* values literally, as
+   in Grid, and each level falls back to the level below it (then to 1/2/3/4/5), so an unset
+   breakpoint inherits the smaller count. Direct children never split across a column break.
+   No surface, border or padding of its own: the children draw themselves. */
+.ds-masonry { box-sizing: border-box; min-width: 0; max-width: 100%; columns: var(--ds-masonry-cols-xs, 1); column-gap: var(--ds-masonry-gap, 12px); font-family: var(--ds-font); }
+.ds-masonry > * { box-sizing: border-box; display: inline-block; width: 100%; margin: 0 0 var(--ds-masonry-gap, 12px); vertical-align: top; break-inside: avoid; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+@media (min-width: 640px) { .ds-masonry { columns: var(--ds-masonry-cols-sm, var(--ds-masonry-cols-xs, 2)); } }
+@media (min-width: 768px) { .ds-masonry { columns: var(--ds-masonry-cols-md, var(--ds-masonry-cols-sm, var(--ds-masonry-cols-xs, 3))); } }
+@media (min-width: 1024px) { .ds-masonry { columns: var(--ds-masonry-cols-lg, var(--ds-masonry-cols-md, var(--ds-masonry-cols-sm, var(--ds-masonry-cols-xs, 4)))); } }
+@media (min-width: 1280px) { .ds-masonry { columns: var(--ds-masonry-cols-xl, var(--ds-masonry-cols-lg, var(--ds-masonry-cols-md, var(--ds-masonry-cols-sm, var(--ds-masonry-cols-xs, 5))))); } }
+}
