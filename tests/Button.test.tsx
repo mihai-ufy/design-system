@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { describe, it, expect, vi } from "vitest";
 import type { JSX } from "@solidjs/web";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { Button, ButtonLink } from "../src/components/Button";
 
 /** Every attribute of the rendered element (so nothing leaks unseen) and its parts in order. */
@@ -37,6 +37,12 @@ describe("Button", () => {
       { type: "button", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("Next")]],
     ["disabled wins over loading: disabled, no aria-disabled", () => <Button disabled loading>x</Button>,
       { type: "button", disabled: "", "aria-busy": "true", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-btn--loading" }, [SPINNER, label("x")]],
+    ["unknown variant, size and shape read as the defaults", () => <Button variant={"banana" as never} size={"huge" as never} shape={"hexagon" as never}>x</Button>,
+      { type: "button", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("x")]],
+    ["an unknown type reads as button (an invalid type would submit its form)", () => <Button type={"banana" as never}>x</Button>,
+      { type: "button", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("x")]],
+    ['non-boolean loading, fullWidth and disabled count as false', () => <Button loading={"yes" as never} fullWidth={"yes" as never} disabled={"false" as never}>x</Button>,
+      { type: "button", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("x")]],
   ])("%s", (_, ui, attrs, parts) => {
     const { container } = mount(ui);
     expect(look(container)).toEqual({ tag: "BUTTON", attrs, parts });
@@ -106,8 +112,29 @@ describe("ButtonLink", () => {
       { href: "https://a.example", target: "_blank", rel: "noopener noreferrer", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("A")]],
     ["target=_blank keeps a given rel", () => <ButtonLink href="https://b.example" target="_blank" rel="me">B</ButtonLink>,
       { href: "https://b.example", target: "_blank", rel: "me", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("B")]],
+    ["unknown variant, size and shape read as the defaults", () => <ButtonLink href="#" variant={"banana" as never} size={"huge" as never} shape={"hexagon" as never}>B</ButtonLink>,
+      { href: "#", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("B")]],
+    ["a blank or dangerous href draws no href; a blank rel does not defeat the _blank guard", () => <ButtonLink href="  javascript:alert(1)" target="_blank" rel=" ">B</ButtonLink>,
+      { target: "_blank", rel: "noopener noreferrer", class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("B")]],
+    ["a blank href draws no href", () => <ButtonLink href="  ">B</ButtonLink>,
+      { class: "ds-btn ds-btn--primary ds-btn--md ds-btn--square" }, [label("B")]],
   ])("%s", (_, ui, attrs, parts) => {
     const { container } = mount(ui);
     expect(look(container)).toEqual({ tag: "A", attrs, parts });
+  });
+});
+
+describe("Button styles", () => {
+  it("a long label wraps inside a constrained button instead of spilling past it, and circle stays square", () => {
+    useStyles("src/components/Button.css");
+    const { container } = mount(() => <>
+      <Button>https://subdomain.example-domain.com/api/v1/</Button>
+      <Button shape="circle" aria-label="Add">+</Button>
+    </>);
+    const [btn, circle] = container.querySelectorAll("button");
+    expect([getComputedStyle(btn).whiteSpace, getComputedStyle(btn).minWidth, getComputedStyle(btn).maxWidth]).toEqual(["normal", "0px", "100%"]);
+    expect([getComputedStyle(btn).minHeight, getComputedStyle(btn).height]).toEqual(["40px", "auto"]);
+    expect([getComputedStyle(btn.querySelector(".ds-btn__label")!).minWidth, getComputedStyle(btn.querySelector(".ds-btn__label")!).overflowWrap]).toEqual(["0px", "anywhere"]);
+    expect([getComputedStyle(circle).height, getComputedStyle(circle).width, getComputedStyle(circle).overflow]).toEqual(["40px", "40px", "hidden"]);
   });
 });

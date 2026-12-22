@@ -11,14 +11,17 @@ import { NativeSelect } from "../src/components/NativeSelect";
 describe("control heights", () => {
   const sizes = ["sm", "md", "lg"] as const;
   const expected = { sm: "32px", md: "40px", lg: "48px" };
-  it.each(sizes)("%s: Button height = TextField and NativeSelect min-height", (size) => {
+  it.each(sizes)("%s: Button min-height = TextField and NativeSelect min-height", (size) => {
     useStyles("src/components/Button.css", "src/components/input-base.css", "src/components/TextField.css", "src/components/NativeSelect.css");
     const { container } = mount(() => <>
       <Button size={size}>Save</Button>
       <TextField label="Name" size={size} />
       <NativeSelect aria-label="Plan" size={size} options={[{ value: "a", label: "A" }]} />
     </>);
-    expect(getComputedStyle(container.querySelector(".ds-btn")!).height).toBe(expected[size]);
+    // min-height, not height: a single-line button still renders at the control height, and a label that
+    // wraps in a narrow host grows the button instead of clipping (see Button styles).
+    expect(getComputedStyle(container.querySelector(".ds-btn")!).minHeight).toBe(expected[size]);
+    expect(getComputedStyle(container.querySelector(".ds-btn")!).height).toBe("auto");
     expect(getComputedStyle(container.querySelector(".ds-btn")!).boxSizing).toBe("border-box");
     expect(getComputedStyle(container.querySelector(".ds-textfield__control")!).minHeight).toBe(expected[size]);
     expect(getComputedStyle(container.querySelector(".ds-native-select__select")!).minHeight).toBe(expected[size]);

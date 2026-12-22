@@ -2,16 +2,18 @@
 /* Base: shape, sizes, variants, focus and disabled states. ButtonLink (an <a>) uses the same classes; Menu and SplitButton
    style their triggers with them. */
 .ds-btn { box-sizing: border-box; font: inherit; font-size: var(--ds-text-input); font-weight: var(--ds-weight-medium); display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
-  position: relative; white-space: nowrap; text-decoration: none; border: 1px solid transparent; border-radius: var(--ds-radius-md); cursor: pointer;
+  /* No white-space: nowrap and a shrinkable, capped box, so a long label wraps inside a constrained button
+     (flex row, fullWidth host) instead of pushing it past its container; min-height below lets it grow. */
+  position: relative; min-width: 0; max-width: 100%; text-decoration: none; border: 1px solid transparent; border-radius: var(--ds-radius-md); cursor: pointer;
   transition: background var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard),
     color var(--ds-duration-fast) var(--ds-ease-standard), box-shadow var(--ds-duration-fast) var(--ds-ease-standard), transform var(--ds-duration-fast) var(--ds-ease-standard); }
 .ds-btn:hover:not(:disabled, [aria-disabled="true"]) { transform: translateY(-1px); }
 .ds-btn:active:not(:disabled, [aria-disabled="true"]) { transform: translateY(0); }
 .ds-btn:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 0; box-shadow: var(--ds-ring); }
 .ds-btn:is(:disabled, [aria-disabled="true"]) { opacity: .5; cursor: not-allowed; }
-.ds-btn--sm { height: var(--ds-control-height-sm); padding: 0 var(--ds-space-3); }
-.ds-btn--md { height: var(--ds-control-height-md); padding: 0 var(--ds-space-4); }
-.ds-btn--lg { height: var(--ds-control-height-lg); padding: 0 var(--ds-space-6); font-size: var(--ds-text-md); }
+.ds-btn--sm { min-height: var(--ds-control-height-sm); padding: 0 var(--ds-space-3); }
+.ds-btn--md { min-height: var(--ds-control-height-md); padding: 0 var(--ds-space-4); }
+.ds-btn--lg { min-height: var(--ds-control-height-lg); padding: 0 var(--ds-space-6); font-size: var(--ds-text-md); }
 .ds-btn--primary { background: var(--ds-primary); color: var(--ds-on-primary); }
 .ds-btn--primary:hover:not(:disabled, [aria-disabled="true"]) { background: var(--ds-primary-hover); box-shadow: var(--ds-glow-primary); }
 .ds-btn--secondary { background: transparent; color: var(--ds-text); border-color: var(--ds-border); }
@@ -21,12 +23,14 @@
 .ds-btn--secondary:hover:not(:disabled, [aria-disabled="true"]) { background: var(--ds-bg-alt); }
 .ds-btn--danger:hover:not(:disabled, [aria-disabled="true"]) { background: var(--ds-danger-soft); }
 .ds-btn--pill { border-radius: var(--ds-radius-full); }
-.ds-btn--circle { border-radius: var(--ds-radius-full); aspect-ratio: 1; padding-inline: 0; }
-.ds-btn--circle.ds-btn--sm { width: var(--ds-control-height-sm); }
-.ds-btn--circle.ds-btn--md { width: var(--ds-control-height-md); }
-.ds-btn--circle.ds-btn--lg { width: var(--ds-control-height-lg); }
+.ds-btn--circle { border-radius: var(--ds-radius-full); aspect-ratio: 1; padding-inline: 0; overflow: hidden; }
+.ds-btn--circle.ds-btn--sm { width: var(--ds-control-height-sm); height: var(--ds-control-height-sm); }
+.ds-btn--circle.ds-btn--md { width: var(--ds-control-height-md); height: var(--ds-control-height-md); }
+.ds-btn--circle.ds-btn--lg { width: var(--ds-control-height-lg); height: var(--ds-control-height-lg); }
 .ds-btn--full { display: flex; width: 100%; }
-.ds-btn__affix { display: inline-flex; align-items: center; }
+.ds-btn__affix { display: inline-flex; align-items: center; min-width: 0; }
+/* A flex item of the button: without min-width: 0 an unbreakable word set the button's min-content and spilled past a narrow host. */
+.ds-btn__label { min-width: 0; overflow-wrap: anywhere; }
 .ds-btn--loading { cursor: progress; opacity: .8; }
 .ds-btn__spinner { width: 1em; height: 1em; border-radius: var(--ds-radius-full); border: 2px solid currentColor;
   border-inline-end-color: transparent; animation: ds-btn-spin .7s linear infinite; }
