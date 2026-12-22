@@ -7501,47 +7501,51 @@
         {
           "name": "steps",
           "type": "PlanStep[]",
-          "required": true
+          "required": true,
+          "description": "Only usable steps are shown: a non-array reads as none, non-object entries and steps without a usable id or title drop out (duplicate ids keep the first), and an unknown status reads as \"pending\"."
         },
         {
           "name": "onStepToggle",
           "type": "(id: string, done: boolean) = void",
           "required": false,
-          "description": "Called when a step's check button is pressed, with `done` true unless the step was already done (done <-> pending). Every step but the active one gets the button. Omit for a read-only plan."
+          "description": "Called when a step's check button is pressed, with `done` true unless the step was already done (done <-> pending). Every step but the active one gets the button. Only a function counts; omit for a read-only plan."
         },
         {
           "name": "actions",
           "type": "JSX.Element",
           "required": false,
-          "description": "Actions rendered in the footer (e.g. Approve / Reject buttons)."
+          "description": "Actions rendered in the footer (e.g. Approve / Reject buttons). Blank content draws no footer."
         },
         {
           "name": "open",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Only a boolean counts; anything else reads as uncontrolled."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
           "default": "true",
-          "description": "Initial expanded state when uncontrolled. Default true."
+          "description": "Initial expanded state when uncontrolled. Default true. Only a boolean counts."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) = void",
-          "required": false
+          "required": false,
+          "description": "Only a function counts."
         },
         {
           "name": "streaming",
           "type": "boolean",
           "required": false,
-          "description": "Shows a spinner next to the title while the agent is still drafting the plan."
+          "description": "Shows a spinner next to the title while the agent is still drafting the plan. Only boolean `true` counts."
         },
         {
           "name": "class",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "A non-blank string, or no extra class."
         }
       ],
       "tokens": [

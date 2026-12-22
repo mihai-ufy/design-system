@@ -8,13 +8,13 @@ import "./Plan.css";
 const props: PropRow[] = [
   ["title", "JSX.Element", "-", "Plan heading."],
   ["description", "JSX.Element", "-", "Short summary under the title."],
-  ["steps", "PlanStep[]", "-", "Ordered steps: { id, title, detail?, status } where status is pending, active, done, error or skipped."],
+  ["steps", "PlanStep[]", "-", "Ordered steps: { id, title, detail?, status } where status is pending, active, done, error or skipped. Only usable steps are shown: a non-array reads as none, steps without a usable id or title drop out, duplicate ids keep the first, and an unknown status reads as \"pending\"."],
   ["onStepToggle", "(id, done) => void", "-", "Makes every step but the active one checkable (done / pending). Omit for a read-only plan."],
   ["actions", "JSX.Element", "-", "Footer content such as Approve and Reject buttons."],
-  ["open / defaultOpen", "boolean", "true", "Controlled or initial expanded state."],
-  ["onOpenChange", "(open) => void", "-", "Called when the plan is expanded or collapsed."],
-  ["streaming", "boolean", "false", "Shows a spinner while the agent is still drafting."],
-  ["class", "string", "-", "Extra class names."],
+  ["open / defaultOpen", "boolean", "true", "Controlled or initial expanded state. Only booleans count."],
+  ["onOpenChange", "(open) => void", "-", "Called when the plan is expanded or collapsed. Only a function counts."],
+  ["streaming", "boolean", "false", "Shows a spinner while the agent is still drafting. Only boolean true counts."],
+  ["class", "string", "-", "Extra class names. Only a non-blank string counts."],
 ];
 
 const initial: PlanStep[] = [
@@ -61,6 +61,23 @@ export default function PlanPage() {
           />
         </div>
       </Example>
+
+
+      <Section title="Narrow hosts" description="In a 160px host the plan stays inside it: long titles break inside, the toggle keeps its place and the footer actions wrap instead of crushing each other.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Plan title="Supercalifragilisticplan" steps={[
+    { id: "1", status: "done", title: "Supercalifragilisticresearch" },
+    { id: "2", status: "active", title: "Supercalifragilisticdraft" },
+  ]} actions={<><Button size="sm">Reset</Button><Button size="sm">Approve</Button></>} />
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Plan title="Supercalifragilisticplan" steps={[
+              { id: "1", status: "done", title: "Supercalifragilisticresearch" },
+              { id: "2", status: "active", title: "Supercalifragilisticdraft" },
+            ]} actions={<><Button size="sm">Reset</Button><Button size="sm">Approve</Button></>} />
+          </div>
+        </Example>
+      </Section>
 
       <Section title="Usage">
         <Code code={`import { Plan } from "@neaguio/design-system";
