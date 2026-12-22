@@ -4872,6 +4872,80 @@
       ]
     },
     {
+      "name": "FormGroup",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "form-group",
+      "import": {
+        "name": "FormGroup",
+        "from": "@neaguio/design-system/form-group"
+      },
+      "file": "packages/core/src/components/FormGroup.tsx",
+      "description": "A group of same-kind controls under one name: a native `<fieldset>` with a `<legend>` for `label`, so the group is announced as a group and its controls share a name, plus a `hint` or `error` linked with `aria-describedby`. MUI's FormGroup (its FormLabel and FormHelperText folded into `label`/`hint`/`error`). A single labelled control is `Field` instead; an array-driven single choice is `Radio`. Degenerate props read as defaults: only boolean `true` counts for `row`/`disabled`, a blank `label` draws no legend, a blank hint/error draws no message, and blank children draw nothing.",
+      "inherits": [
+        "Omit<JSX.FieldsetHTMLAttributes<HTMLFieldSetElement>, \"children\">"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Group name, rendered as the fieldset's `<legend>`. Blank or empty draws no legend."
+        },
+        {
+          "name": "hint",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Muted helper text under the controls, linked with aria-describedby on the fieldset. Replaced by `error`."
+        },
+        {
+          "name": "error",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Shown in place of the hint, with role=\"alert\" so it is announced when it appears. Blank draws no message."
+        },
+        {
+          "name": "row",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Lay the controls out in a wrapping row instead of a column. Default false; only boolean `true` counts."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Native `disabled` on the fieldset: every descendant control disables with it. Default false; only boolean `true` counts."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "The controls to group — typically `Checkbox` or `Switch` children, each with its own label. Blank or empty children draw nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-danger-text",
+        "--ds-font",
+        "--ds-leading-normal",
+        "--ds-space-1",
+        "--ds-space-2",
+        "--ds-space-4",
+        "--ds-text",
+        "--ds-text-md",
+        "--ds-text-secondary",
+        "--ds-text-sm",
+        "--ds-weight-medium"
+      ]
+    },
+    {
       "name": "Gauge",
       "package": "@neaguio/design-system",
       "kind": "component",

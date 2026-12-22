@@ -97,6 +97,22 @@ div, and neither `Stack` nor `ButtonGroup` has a height/gutter contract:
 
 What was checked and left alone: `FormControlLabel` is covered — `Checkbox`, `Switch` and `Radio` already take a `label` (and hint) inline, so no separate wrapper is needed; `Step`/`StepLabel`/`StepContent`/`StepConnector`/`StepButton` stay covered by `Stepper`'s array-driven steps (each step already takes `description`, `icon` and active-step `content`); `ImageListItemBar` is covered by `ImageList`'s `title`/`subtitle` captions; `TableSortLabel` is covered by `DataTable`'s sortable headers; `SnackbarContent` by `Toast`; and `Hidden` stays out — responsive hiding is a layout concern `Grid`'s breakpoint spans already answer, not a component. `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
 
+## Re-audit after run 22 (run 23)
+
+Run 22 cleared the tables, but its re-audit still left one MUI-only component
+dismissed on a conflation: `FormGroup`/`FormLabel`/`FormHelperText` were called
+"covered by `Field`/`Label`/`ErrorMessage`". Re-checking against the exports
+found `Field` is one labelled control with a render-prop wiring, and no
+`fieldset`/`legend` grouping existed anywhere (only `Questionnaire`'s private
+one), so a named set of `Checkbox`/`Switch` children with a shared hint or
+error had no home:
+
+| # | Component | Source | Why |
+|---|---|---|---|
+| 23 | **FormGroup** | MUI | ✅ **Run 23 (this run).** A native `<fieldset>` with a `<legend>` for `label`, a `hint` or `error` linked with `aria-describedby` (error replaces the hint, `role="alert"`), `row` for a wrapping row and `disabled` on the whole fieldset — `FormLabel`/`FormHelperText` folded into `label`/`hint`/`error`. Blank `label`/hint/error draw nothing, only boolean `true` counts for `row`/`disabled`, blank children draw nothing. `Radio` stays the array-driven single choice; `Field` stays the single labelled control. |
+
+What was checked and left alone: `FormControl` stays covered by `Field` (single-control wiring, id, required and disabled propagation) — `FormGroup` deliberately does not add a context-propagation wrapper around children, whose own props stay theirs; `InputBase` stays out (every field here is already a styled control); `MenuList`/`MenuItem` stay parts of the overlay menu system (`menuBase`), and `TableContainer` is `Table`'s built-in scroll region. `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
