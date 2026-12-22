@@ -1,9 +1,12 @@
 @layer ds {
-.ds-marker {
-  display: flex; align-items: center; gap: var(--ds-space-2);
+/* Flex items keep at least their longest word wide, so a long unbreakable label spilled past a 200px host
+   (scrollWidth 263 against clientWidth 200, measured in Chrome). The marker gives up width first and breaks
+   unbreakable words inside itself; overflow-wrap inherits to raw text children too. */
+.ds-marker { display: flex; align-items: center; gap: var(--ds-space-2); box-sizing: border-box;
+  min-width: 0; max-width: 100%; overflow-wrap: anywhere;
   font-size: var(--ds-text-sm); color: var(--ds-text-muted); line-height: 1.4;
-  padding: var(--ds-space-1) 0; text-decoration: none;
-}
+  padding: var(--ds-space-1) 0; text-decoration: none; }
+.ds-marker > * { min-width: 0; }
 .ds-marker--border { padding-bottom: var(--ds-space-2); border-bottom: 1px solid var(--ds-border); }
 .ds-marker--separator { justify-content: center; gap: var(--ds-space-3); }
 .ds-marker--separator::before, .ds-marker--separator::after {
@@ -11,7 +14,7 @@
 }
 .ds-marker__icon { display: inline-flex; flex: none; align-items: center; }
 .ds-marker__icon svg { width: 14px; height: 14px; }
-.ds-marker__content { min-width: 0; }
+.ds-marker__content { min-width: 0; overflow-wrap: anywhere; }
 .ds-marker__content--shimmer {
   background: linear-gradient(90deg, var(--ds-text-muted) 40%, var(--ds-text) 50%, var(--ds-text-muted) 60%) 100% 0 / 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
