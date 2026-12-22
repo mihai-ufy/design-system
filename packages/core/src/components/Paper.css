@@ -1,0 +1,15 @@
+@layer ds {
+/* Paper: the bare elevated surface. Background is --ds-surface; the elevation
+   variant carries only a shadow (no border), the outlined variant only a
+   border, so the two read differently at a glance. Shadows come from the
+   three --ds-shadow-* steps only; elevation 1-2 / 3-8 / 9-24 map onto them,
+   as in AppBar. No padding: the surface is bare and its children decide. */
+.ds-paper { box-sizing: border-box; min-width: 0; max-width: 100%; overflow-wrap: break-word;
+  background: var(--ds-surface); color: var(--ds-text); border-radius: var(--ds-radius-lg); }
+.ds-paper--variant-elevation.ds-paper--elev-0 { box-shadow: none; }
+.ds-paper--variant-elevation.ds-paper--elev-1 { box-shadow: var(--ds-shadow-sm); }
+.ds-paper--variant-elevation.ds-paper--elev-2 { box-shadow: var(--ds-shadow-md); }
+.ds-paper--variant-elevation.ds-paper--elev-3 { box-shadow: var(--ds-shadow-lg); }
+.ds-paper--variant-outlined { box-shadow: none; border: 1px solid var(--ds-border); }
+.ds-paper--square { border-radius: 0; }
+}

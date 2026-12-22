@@ -9402,5 +9402,65 @@
         "Stack",
         "Card"
       ]
-    }  ]
+    },
+    {
+      "name": "Paper",
+      "status": "available",
+      "category": "layout",
+      "description": "Plain elevated surface (MUI-style): a div with the --ds-surface background and a shadow bucketed from elevation 0-24 onto the three --ds-shadow-* steps (1-2 small, 3-8 medium, 9-24 large; 0 flat), or variant=\"outlined\" with a border and no shadow. No title, footer or padding; square removes the --ds-radius-lg corners. The library counterpart of MUI's Paper; Card covers titled content.",
+      "keywords": [
+        "paper",
+        "surface",
+        "elevation",
+        "shadow",
+        "outlined",
+        "panel"
+      ],
+      "import": "Paper",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"elevation\" | \"outlined\"",
+          "default": "\"elevation\"",
+          "description": "Shadow (with elevation) or a border only, which ignores elevation. Any other value reads as \"elevation\"."
+        },
+        {
+          "name": "elevation",
+          "type": "number",
+          "default": "1",
+          "description": "Shadow strength on the 0-24 scale. Non-numbers read as 1; non-integers floor; out-of-range values clamp. Ignored by variant=\"outlined\"."
+        },
+        {
+          "name": "square",
+          "type": "boolean",
+          "default": "false",
+          "description": "Square corners instead of --ds-radius-lg. Only boolean true counts."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, data-*, and event handlers, etc."
+        }
+      ],
+      "example": "<Paper elevation={3}><p>Elevated surface</p></Paper>",
+      "useWhen": [
+        "a bare elevated surface: a dialog body, floating panel or grouped controls where the elevation is the point",
+        "a border-only surface when shadows would clutter a row of surfaces"
+      ],
+      "avoidWhen": [
+        "titled, grouped content with a footer (use Card)",
+        "a page-width wrapper (use Container) or a single-axis layout (use Stack)"
+      ],
+      "related": [
+        "Card",
+        "Container",
+        "Stack"
+      ]
+    }
+  ]
 }
