@@ -29,7 +29,7 @@ rather than assume.
 | # | Component | Source | Why first / notes |
 |---|---|---|---|
 | 1 | **Chip** | MUI | ✅ **Run 1 (this run).** Interactive, deletable, selectable label with icon/avatar slots. `Badge` is display-only; `Combobox`/`MultiSelect` draw private chips, not a reusable one. Small, no overlay/floating work. |
-| 2 | **Rating** | MUI | Star rating input: keyboard-operable, `aria` radiogroup semantics, half steps optional. No equivalent anywhere. |
+| 2 | **Rating** | MUI | ✅ **Run 2 (this run).** Star rating input: keyboard-operable `radiogroup` of `role="radio"` stars, `precision={0.5}` half steps, `max` capped at 10, `readOnly`/`disabled`. No equivalent anywhere. |
 | 3 | **Stepper** | MUI | Multi-step progress (vertical + horizontal, editable steps). No equivalent; `Progress`/`Gauge` are single-value meters. |
 | 4 | **IconButton** | MUI | Icon-only button with size/variant. Today consumers wrap an `<Icon>` in `Button` by hand and get no guaranteed hit area. |
 | 5 | **Link** | MUI | Text link with underline/colour behaviour distinct from `Button`'s `ButtonLink`. Decide first whether `ButtonLink` already covers it — may close as Covered. |

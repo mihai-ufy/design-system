@@ -3366,6 +3366,100 @@
       ]
     },
     {
+      "name": "Rating",
+      "status": "available",
+      "category": "forms",
+      "description": "Star rating input: one radio per step in a radiogroup (arrow keys move it, Home/End jump), optional half steps, controlled or uncontrolled, with size, read-only and disabled states.",
+      "keywords": [
+        "rating",
+        "star",
+        "stars",
+        "score",
+        "review",
+        "feedback"
+      ],
+      "import": "Rating",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Current rating (controlled). Non-numbers and NaN read as 0; infinities clamp to the ends; out-of-range and off-grid values snap to the nearest step."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "default": "0",
+          "description": "Initial rating when uncontrolled; 0 is unrated. Cleaned the same way as value."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": "5",
+          "description": "Number of stars; a non-finite, non-number or sub-1 value reads as 5, and the count caps at 10."
+        },
+        {
+          "name": "precision",
+          "type": "\"0.5\" | 1",
+          "default": "1",
+          "description": "Smallest step. Only 0.5 counts: each star then splits into left and right half buttons."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "md",
+          "description": "Star size; any other value reads as \"md\"."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts: shows the rating without making any star interactive."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts: disables every star."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "default": "\"Rating\"",
+          "description": "Accessible name of the radiogroup; wins over aria-label, a blank name reads as \"Rating\"."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) => void",
+          "description": "Called with the new rating on a press or an arrow key, also when controlled. Only a function counts."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root div: id, data-*, and aria-label (names the group when label is absent)."
+        }
+      ],
+      "example": "<Rating label=\"Product quality\" defaultValue={4} onChange={(value) => save(value)} />",
+      "useWhen": [
+        "collecting a star rating or review score",
+        "a 1-to-5 (or 1-to-10) judgment with a clear maximum"
+      ],
+      "avoidWhen": [
+        "measuring progress (use Progress or Gauge)",
+        "free-form scores (use Slider)",
+        "yes/no or on/off (use Switch)"
+      ],
+      "related": [
+        "Feedback",
+        "Slider",
+        "Radio"
+      ]
+    },
+    {
       "name": "RelativeTimeCard",
       "status": "available",
       "category": "overlay",
