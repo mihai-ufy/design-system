@@ -79,6 +79,7 @@ export const NAV: NavSection[] = [
       { title: "Feedback", path: "/components/feedback", component: lazy(() => import("./pages/components/Feedback")) },
       { title: "Field", path: "/components/field", component: lazy(() => import("./pages/components/Field")) },
       { title: "Gauge", path: "/components/gauge", component: lazy(() => import("./pages/components/Gauge")) },
+      { title: "Icon button", path: "/components/icon-button", component: lazy(() => import("./pages/components/IconButton")) },
       { title: "Input group", path: "/components/input-group", component: lazy(() => import("./pages/components/InputGroup")) },
       { title: "Input OTP", path: "/components/input-otp", component: lazy(() => import("./pages/components/InputOtp")) },
       { title: "Item", path: "/components/item", component: lazy(() => import("./pages/components/Item")) },

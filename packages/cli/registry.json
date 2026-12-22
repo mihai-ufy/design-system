@@ -2817,6 +2817,81 @@
       ]
     },
     {
+      "name": "IconButton",
+      "status": "available",
+      "category": "actions",
+      "description": "Icon-only button with a guaranteed square hit area (32px, 40px or 48px), tonal variants and a circle or square shape. Give it an accessible name with aria-label.",
+      "keywords": [
+        "icon-button",
+        "icon button",
+        "icon only",
+        "action",
+        "toolbar"
+      ],
+      "import": "IconButton",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"primary\" | \"danger\"",
+          "default": "default",
+          "description": "Colour treatment. Tonal only; any other value reads as \"default\"."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "default": "md",
+          "description": "Square hit area: 32px, 40px or 48px. Any other value reads as \"md\"."
+        },
+        {
+          "name": "shape",
+          "type": "\"circle\" | \"square\"",
+          "default": "circle",
+          "description": "Corner shape. Any other value reads as \"circle\"."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts."
+        },
+        {
+          "name": "onClick",
+          "type": "JSX.EventHandler<HTMLButtonElement, MouseEvent>",
+          "description": "Pressing the button."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "The icon, usually an <Icon>. Blank or empty children draw nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.ButtonHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <button>: aria-label, aria-labelledby, title, id, data-*, etc. type is always \"button\"."
+        }
+      ],
+      "example": "<IconButton aria-label=\"Search\"><Icon name=\"search\" fallback={search} /></IconButton>",
+      "useWhen": [
+        "an icon-only action such as search, settings or remove",
+        "toolbar and header actions where a label would crowd the layout"
+      ],
+      "avoidWhen": [
+        "a labelled action (use Button)",
+        "a filled icon-only action (use Button with shape=\"circle\")",
+        "a toggleable icon (use Toggle)"
+      ],
+      "related": [
+        "Button",
+        "Toggle",
+        "Icon"
+      ]
+    },
+    {
       "name": "KeyboardInput",
       "status": "available",
       "category": "forms",
