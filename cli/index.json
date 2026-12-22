@@ -1302,7 +1302,7 @@
             "ghost",
             "danger"
           ],
-          "description": "Visual emphasis. Default \"primary\"."
+          "description": "Visual emphasis. Default \"primary\"; any other value reads as \"primary\"."
         },
         {
           "name": "size",
@@ -1314,7 +1314,7 @@
             "md",
             "lg"
           ],
-          "description": "Height (`--ds-control-height-*`), padding and, for \"lg\", font size. Default \"md\"."
+          "description": "Height (`--ds-control-height-*`), padding and, for \"lg\", font size. Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "shape",
@@ -1326,14 +1326,14 @@
             "pill",
             "circle"
           ],
-          "description": "\"square\" is a rounded rectangle; \"pill\" is fully rounded; \"circle\" is a round, square-sized button for icon-only use. Default \"square\"."
+          "description": "\"square\" is a rounded rectangle; \"pill\" is fully rounded; \"circle\" is a round, square-sized button for icon-only use. Default \"square\"; any other value reads as \"square\"."
         },
         {
           "name": "loading",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Shows a spinner before the label, sets aria-busy and ignores presses. The button stays focusable (`aria-disabled`, not `disabled`), so pressing a button that then loads does not drop focus to the page. Default false."
+          "description": "Shows a spinner before the label, sets aria-busy and ignores presses. The button stays focusable (`aria-disabled`, not `disabled`), so pressing a button that then loads does not drop focus to the page. Default false; only boolean `true` counts."
         },
         {
           "name": "prefix",
@@ -1352,7 +1352,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Stretch to the width of the container. Default false."
+          "description": "Stretch to the width of the container. Default false; only boolean `true` counts."
         }
       ],
       "tokens": [
@@ -1468,7 +1468,7 @@
         "from": "@neaguio/design-system/button"
       },
       "file": "src/components/Button.tsx",
-      "description": "A link (`<a href>`) that looks like a Button: same variants, sizes, shapes and affixes. Use it for navigation styled as a button (a call to action, an icon-only link with `shape=\"circle\"` and an `aria-label`). `target=\"_blank\"` gets `rel=\"noopener noreferrer\"` unless you pass `rel`.",
+      "description": "A link (`<a href>`) that looks like a Button: same variants, sizes, shapes and affixes. Use it for navigation styled as a button (a call to action, an icon-only link with `shape=\"circle\"` and an `aria-label`). `target=\"_blank\"` gets `rel=\"noopener noreferrer\"` unless you pass a non-blank `rel`.",
       "inherits": [
         "Omit<JSX.AnchorHTMLAttributes<HTMLAnchorElement>, \"prefix\" | \"shape\">"
       ],
@@ -1476,28 +1476,29 @@
         {
           "name": "href",
           "type": "string",
-          "required": true
+          "required": true,
+          "description": "Link target. A blank or dangerous (`javascript:`/`data:`/`vbscript:`) href draws no `href`, so it navigates nowhere."
         },
         {
           "name": "variant",
           "type": "ButtonProps[\"variant\"]",
           "required": false,
           "default": "\"primary\"",
-          "description": "As on Button. Default \"primary\"."
+          "description": "As on Button. Default \"primary\"; any other value reads as \"primary\"."
         },
         {
           "name": "size",
           "type": "ButtonProps[\"size\"]",
           "required": false,
           "default": "\"md\"",
-          "description": "As on Button. Default \"md\"."
+          "description": "As on Button. Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "shape",
           "type": "ButtonProps[\"shape\"]",
           "required": false,
           "default": "\"square\"",
-          "description": "As on Button. Default \"square\"."
+          "description": "As on Button. Default \"square\"; any other value reads as \"square\"."
         },
         {
           "name": "prefix",
@@ -1516,7 +1517,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Stretch to the width of the container. Default false."
+          "description": "Stretch to the width of the container. Default false; only boolean `true` counts."
         }
       ],
       "tokens": [
