@@ -4,6 +4,11 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `Chip`: an interactive, deletable label (MUI-style) — clickable, selectable with `aria-pressed`, removable with a named delete button, with `tone`, `size`, leading `icon`/`avatar` and `disabled` guards. Display-only labels stay `Badge`. First component from `docs/components-list-to-be-implemented.md`, the shadcn/MUI gap inventory (shadcn is essentially covered; the remaining gaps are MUI-only, ordered there).
+
+
 ## [0.6.1] - 2026-12-22
 
 ### Changed

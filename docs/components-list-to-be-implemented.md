@@ -1,0 +1,99 @@
+# Components list to be implemented
+
+Run 1 of the series. Inventory made against the shadcn/ui catalog (67 components, fetched
+from `ui.shadcn.com/sitemap.xml`, 2026-12-22) and the MUI Material UI catalog, compared
+with what `packages/core/src/index.ts` exports. This repository is a SolidJS design
+system, not a React port: every name below is judged on whether the *behaviour* already
+exists under another name here, not on the upstream name.
+
+## Headline finding
+
+shadcn/ui is essentially **covered**. Almost every shadcn entry already exists, often
+under its Solid name (Modal = Dialog, Collapse = Collapsible, Scroller = Scroll-area,
+EmptyState = Empty, Toast = Sonner, TextField = Input, KeyboardInput = Kbd,
+ContextCard = Hover-card, Menu = Dropdown-menu, Drawer covers Sheet, Radio = Radio-group,
+and the AI set — Message, MessageScroller, Attachment, Bubble, Marker, Questionnaire,
+Trace — is already implemented). Do not rebuild those. The genuine gaps are **MUI-only**
+components this system has no equivalent for, plus two shadcn/MUI overlaps to confirm
+rather than assume.
+
+## Status key
+
+- **Missing** — no component and no equivalent. Build it.
+- **Partial** — an equivalent covers most of it; build only the missing behaviour, or
+  extend the existing component.
+- **Covered** — equivalent exists; no work. Listed so later runs do not redo it.
+
+## Missing (build, in this order)
+
+| # | Component | Source | Why first / notes |
+|---|---|---|---|
+| 1 | **Chip** | MUI | ✅ **Run 1 (this run).** Interactive, deletable, selectable label with icon/avatar slots. `Badge` is display-only; `Combobox`/`MultiSelect` draw private chips, not a reusable one. Small, no overlay/floating work. |
+| 2 | **Rating** | MUI | Star rating input: keyboard-operable, `aria` radiogroup semantics, half steps optional. No equivalent anywhere. |
+| 3 | **Stepper** | MUI | Multi-step progress (vertical + horizontal, editable steps). No equivalent; `Progress`/`Gauge` are single-value meters. |
+| 4 | **IconButton** | MUI | Icon-only button with size/variant. Today consumers wrap an `<Icon>` in `Button` by hand and get no guaranteed hit area. |
+| 5 | **Link** | MUI | Text link with underline/colour behaviour distinct from `Button`'s `ButtonLink`. Decide first whether `ButtonLink` already covers it — may close as Covered. |
+| 6 | **AppBar** (Navbar) | MUI | Top app bar: title, actions, elevation. T-79 shipped a docs navbar, not a library component. |
+| 7 | **BottomNavigation** | MUI | Mobile bottom tab bar with active indicator. No equivalent (`Tabs` is content, not navigation chrome). |
+| 8 | **SpeedDial** | MUI | Floating action button that expands into actions. Bigger: needs `layer`/`floating` work like `Menu`. |
+| 9 | **ImageList** | MUI | Responsive image grid (standard / masonry). No equivalent; `Carousel` is sequential, not a grid. |
+| 10 | **List** | MUI | List with items, dividers, nested lists. `Item` is one row; there is no list container/dividers pattern. Partial — see below. |
+| 11 | **Container / Grid** | MUI | Layout primitives. `Stack` covers flex stacks; a 12-column `Grid` and a max-width `Container` do not exist. Decide whether `Stack` + app CSS is enough — may close as Covered. |
+| 12 | **Paper** | MUI | Plain elevated surface. `Card` covers titled content; a bare surface may be closable as Covered-by-Card. Decide before building. |
+
+## Partial (extend the existing component; do not add a parallel one)
+
+| Component | Source | Existing | Missing behaviour |
+|---|---|---|---|
+| Alert | shadcn, MUI | `Note` (tone, title, action), `ErrorMessage` | shadcn-style title + description with a leading icon and dismiss action. Confirm whether `Note` with an icon slot suffices; if not, add `icon`/`onClose` to `Note` instead of a new `Alert`. |
+| Autocomplete | MUI | `Combobox` | Free-solo text entry that filters while typing. `Combobox` is a pick-from-list; a free-text variant may need an `allowCustomValue` flag, not a new component. |
+| CircularProgress | MUI | `Spinner` | Determinate value (0–100) with a percentage label and a track. `Spinner` is indeterminate-only. Add a determinate mode to `Spinner` rather than a second progress ring. |
+| InputAdornment | MUI | `InputGroup` | Start/end adornments inside a field. Check `InputGroup` coverage first; likely Covered. |
+| Typography | shadcn, MUI | `Text` (`as`, size, weight, colour, truncate, clamp) | Heading scale h1–h6 as semantic elements. `Text` already takes `as`; confirm the heading mapping, likely Covered. |
+
+## Covered (no work — do not rebuild)
+
+shadcn: Accordion, AlertDialog, AspectRatio, Avatar, Badge, Breadcrumb, Button,
+ButtonGroup, Calendar, Card, Carousel, Chart, Checkbox, CodeBlock, Command,
+ContextMenu, DataTable, DatePicker, Direction, Drawer, Field, InputGroup, InputOtp,
+Item, Label, Menubar, NativeSelect, NavigationMenu, Pagination, Popover, Progress,
+Resizable, Select, Separator, Sidebar, Skeleton, Slider, Switch, Table, Tabs,
+Textarea, Toast, Toggle, ToggleGroup, Tooltip — plus AI: Attachment, Bubble, Marker,
+Message, MessageScroller, Questionnaire, Trace.
+
+MUI: Accordion, Avatar, Badge, Breadcrumbs, Button, ButtonGroup, Card, Checkbox,
+Dialog (= Modal), Divider (= Separator), Drawer, Input (= TextField), InputLabel
+(= Label), LinearProgress (= Progress), Menu, MenuItem (= Menu entries), Modal,
+Pagination, Radio, Select, Skeleton, Slider, Snackbar (= Toast), Stack, Switch,
+Table, Tabs, TextField, Tooltip.
+
+## Rules for every run in this series
+
+One component per run, in the order above unless a run says why it picked differently.
+Each run, following `CONTRIBUTING.md`:
+
+1. `packages/core/src/components/<Name>.tsx` + `<Name>.css` (one `@layer ds { … }` block,
+   `--ds-*` tokens only, degenerate-prop guards in the house style: unknown
+   variant/size reads as the default, only boolean `true` counts for flags, only
+   functions count for callbacks, blank labels draw nothing).
+2. Export from `packages/core/src/index.ts`; one line = one new
+   `@neaguio/design-system/<kebab>` subpath.
+3. Registry entry in `packages/cli/registry.json` (same order as `index.ts`), then
+   `npm run index:gen` and commit the regenerated `packages/cli/index.json`.
+4. Docs page in `src/docs/pages/components/<Name>.tsx` + one line in `src/docs/nav.ts`;
+   `node tests/bombadil/gen.mjs` for its spec.
+5. `tests/<Name>.test.tsx` (one file per component, `mount()`/`settle()` from
+   `tests/helpers.tsx`); run `npm test`, `npm run typecheck`, `npm run test:cli` and
+   `npm run check:index` before committing. Add a `CHANGELOG.md` `Unreleased` entry.
+6. Mark the row done here (✅ + run number) and stop. The next run picks the next row.
+
+## Deferred / explicitly out of scope
+
+- **Form** (shadcn): React Hook Form binding. No form library exists here; `Field`
+  covers labelled-field layout. Revisit only if a form-state library is adopted.
+- **Colour picker / range slider / sonner extras** (shadcn, newer): no need yet;
+  `Slider` is single-thumb. Revisit after the Missing table is cleared.
+- **MUI X (Pro/Premium)**: Data Grid, Date/Time pickers, Tree View, charts — out of
+  scope for the core catalog; `DataTable`, `DatePicker` and `TreeView` already cover
+  the free-tier equivalents. Do not chase MUI X.
+- **Themes / system-level MUI Lab components**: not components of this library.
