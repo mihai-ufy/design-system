@@ -1,0 +1,27 @@
+@layer ds {
+/* Inline text link: inherits the surrounding font by default, no padding or background, so it sits
+   inside prose. Capped at its host and breaking unbreakable words inside itself, so a long URL in a
+   narrow column wraps instead of pushing the page sideways. Visited keeps the declared colour. */
+.ds-link { font: inherit; min-width: 0; max-width: 100%; overflow-wrap: anywhere; text-underline-offset: 2px; cursor: pointer; }
+.ds-link--primary { color: var(--ds-primary-text); }
+.ds-link--primary:visited { color: var(--ds-primary-text); }
+.ds-link--inherit { color: inherit; }
+.ds-link--inherit:visited { color: inherit; }
+.ds-link--secondary { color: var(--ds-text-secondary); }
+.ds-link--secondary:visited { color: var(--ds-text-secondary); }
+.ds-link--danger { color: var(--ds-danger-text); }
+.ds-link--danger:visited { color: var(--ds-danger-text); }
+.ds-link--success { color: var(--ds-success-text); }
+.ds-link--success:visited { color: var(--ds-success-text); }
+.ds-link--warning { color: var(--ds-warning-text); }
+.ds-link--warning:visited { color: var(--ds-warning-text); }
+.ds-link--underline-always { text-decoration: underline; }
+.ds-link--underline-hover { text-decoration: none; }
+.ds-link--underline-hover:hover, .ds-link--underline-hover:focus-visible { text-decoration: underline; }
+.ds-link--underline-none { text-decoration: none; }
+.ds-link--inherit-size { font-size: inherit; }
+.ds-link--sm { font-size: var(--ds-text-sm); }
+.ds-link--md { font-size: var(--ds-text-md); }
+.ds-link--lg { font-size: var(--ds-text-lg); }
+.ds-link:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 2px; box-shadow: var(--ds-ring); }
+}

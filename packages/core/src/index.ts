@@ -37,6 +37,7 @@ export { Feedback, type FeedbackProps } from "./components/Feedback";
 export { Gauge, type GaugeProps } from "./components/Gauge";
 export { IconButton, type IconButtonProps, type IconButtonVariant, type IconButtonSize, type IconButtonShape } from "./components/IconButton";
 export { KeyboardInput, type KeyboardInputProps } from "./components/KeyboardInput";
+export { Link, type LinkProps, type LinkColor, type LinkUnderline, type LinkSize } from "./components/Link";
 export { LoadingDots, type LoadingDotsProps } from "./components/LoadingDots";
 export { MultiSelect, type MultiSelectProps } from "./components/MultiSelect";
 export { Note, type NoteProps } from "./components/Note";

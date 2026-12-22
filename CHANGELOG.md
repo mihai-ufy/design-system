@@ -12,6 +12,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 - `IconButton`: an icon-only button (MUI-style) — guaranteed square hit area from the `--ds-control-height-*` steps (32/40/48px), tonal `default`/`primary`/`danger` variants and `circle`/`square` shapes, `aria-label` forwarded and `type` always `"button"`, with degenerate-prop guards. Fourth component from `docs/components-list-to-be-implemented.md`.
 
+- `Link`: an inline text link (MUI-style) — distinct from the button-styled `ButtonLink`: `color`/`inherit`/`secondary`/`danger`/`success`/`warning`, `underline` on hover/always/none, `size` inheriting the surrounding text, with safe-`href` and `target="_blank"` guards and degenerate-prop guards. Fifth component from `docs/components-list-to-be-implemented.md` (checked first: `ButtonLink` does not cover inline text links).
+
 - `Stepper`: a multi-step progress indicator (MUI-style) — horizontal or vertical, numbered or check-marked completed steps, linear by default with `nonLinear` jumps, `alternativeLabel`, descriptions, custom icons and active-step content, controlled-or-uncontrolled `activeStep` with degenerate-prop guards. Third component from `docs/components-list-to-be-implemented.md`.
 
 
