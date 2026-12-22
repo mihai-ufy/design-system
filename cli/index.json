@@ -11969,7 +11969,8 @@
         {
           "name": "items",
           "type": "ToggleGroupItem[]",
-          "required": true
+          "required": true,
+          "description": "The toggle buttons. Entries without a non-blank string `value`, a usable `label` (or a non-blank `aria-label`), and duplicate values (first wins) draw nothing; a non-array reads as no items."
         },
         {
           "name": "type",
@@ -11979,24 +11980,25 @@
             "single",
             "multiple"
           ],
-          "description": "\"single\" allows one pressed item (default), \"multiple\" allows any number."
+          "description": "\"single\" allows one pressed item (default), \"multiple\" allows any number. Any other value reads as \"single\"."
         },
         {
           "name": "value",
           "type": "string | string[]",
           "required": false,
-          "description": "Pressed value: a string for single, a string[] for multiple. Passing it, even as undefined (nothing pressed), makes the group controlled."
+          "description": "Pressed value: a string for single, a string[] for multiple. Passing it, even as undefined (nothing pressed), makes the group controlled. Only values naming an item count; duplicates drop out and single keeps the first."
         },
         {
           "name": "defaultValue",
           "type": "string | string[]",
-          "required": false
+          "required": false,
+          "description": "Initial pressed value when uncontrolled. Only values naming an item count; duplicates drop out and single keeps the first."
         },
         {
           "name": "onChange",
           "type": "(value: string | string[] | undefined) = void",
           "required": false,
-          "description": "Receives a string (or undefined when cleared) for single, a string[] for multiple."
+          "description": "Receives a string (or undefined when cleared) for single, a string[] for multiple. Only a function counts."
         },
         {
           "name": "variant",
@@ -12007,7 +12009,7 @@
             "default",
             "outline"
           ],
-          "description": "Default \"default\"; \"outline\" adds borders."
+          "description": "Default \"default\"; \"outline\" adds borders. Any other value reads as \"default\"."
         },
         {
           "name": "size",
@@ -12019,7 +12021,7 @@
             "md",
             "lg"
           ],
-          "description": "Item height, padding and font size. Default \"md\"."
+          "description": "Item height, padding and font size. Default \"md\". Any other value reads as \"md\"."
         },
         {
           "name": "orientation",
@@ -12030,12 +12032,13 @@
             "horizontal",
             "vertical"
           ],
-          "description": "Layout and arrow-key axis. Default \"horizontal\"."
+          "description": "Layout and arrow-key axis. Default \"horizontal\". Any other value reads as \"horizontal\"."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Only boolean `true` disables every item (and, on an item, that item)."
         }
       ],
       "tokens": [
