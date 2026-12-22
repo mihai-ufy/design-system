@@ -1,6 +1,7 @@
 @layer ds {
 /* Padded with negative margins, like Description's hint: a 24px+ hit strip without growing the line it sits in. */
+/* break-word, not anywhere: anywhere drops the min-content to one character, so as a flex/grid item the text collapses to an 18px tower in a narrow row instead of wrapping by word. A word longer than the host still breaks. */
 .ds-reltime { display: inline-block; box-sizing: border-box; padding: 8px 2px; margin: -8px -2px; color: var(--ds-text-muted);
-  font-size: var(--ds-text-sm); text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; overflow-wrap: anywhere; }
+  font-size: var(--ds-text-sm); text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; overflow-wrap: break-word; }
 .ds-reltime:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; border-radius: var(--ds-radius-sm); }
 }
