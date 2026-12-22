@@ -119,12 +119,12 @@ export default function CreatePage() {
 
         <section class="create-group">
           <h2 class="create-group__title">Radius</h2>
-          <Slider label="Corner radius" showValue min={0} max={20} step={1} value={theme().radius} format={(v) => `${v}px`} onChange={(v) => update({ radius: v })} />
+          <Slider label="Corner radius" showValue min={0} max={20} step={1} value={theme().radius} format={(v) => `${v}px`} onChange={(v) => { if (typeof v === "number") update({ radius: v }); }} />
         </section>
 
         <section class="create-group">
           <h2 class="create-group__title">Shadow</h2>
-          <Slider label="Elevation" showValue min={0} max={2} step={0.2} value={theme().shadow} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => update({ shadow: v })} />
+          <Slider label="Elevation" showValue min={0} max={2} step={0.2} value={theme().shadow} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => { if (typeof v === "number") update({ shadow: v }); }} />
         </section>
 
         <section class="create-group">

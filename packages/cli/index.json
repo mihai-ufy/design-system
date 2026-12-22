@@ -11004,9 +11004,9 @@
         "from": "@neaguio/design-system/slider"
       },
       "file": "packages/core/src/components/Slider.tsx",
-      "description": "Single-thumb slider on a native range input: arrow, Home/End and PageUp/PageDown keys work out of the box.",
+      "description": "Single-thumb slider on a native range input: arrow, Home/End and PageUp/PageDown keys work out of the box. A `[low, high]` value or defaultValue draws two thumbs on one track, each a native range input, that cannot pass each other.",
       "inherits": [
-        "Omit<JSX.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"onChange\" | \"size\" | \"type\" | \"min\" | \"max\" | \"step\">"
+        "Omit<JSX.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"size\" | \"type\" | \"min\" | \"max\" | \"step\">"
       ],
       "props": [
         {
@@ -11017,16 +11017,16 @@
         },
         {
           "name": "value",
-          "type": "number",
+          "type": "number | readonly [number, number]",
           "required": false,
-          "description": "Current value (controlled): user input only calls onChange; the readout and fill keep this value until you change it."
+          "description": "Current value (controlled): user input only calls onChange; the readout and fill keep this value until you change it. A `[low, high]` tuple draws a two-thumb range slider instead of one thumb."
         },
         {
           "name": "defaultValue",
-          "type": "number",
+          "type": "number | readonly [number, number]",
           "required": false,
           "default": "min",
-          "description": "Initial value when uncontrolled. Default min."
+          "description": "Initial value when uncontrolled. Default min. A `[low, high]` tuple starts a two-thumb range slider."
         },
         {
           "name": "min",
@@ -11054,7 +11054,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show the current value next to the label, in an <output> tied to the input. Default false."
+          "description": "Show the current value next to the label, in an <output> tied to the input. For a range, \"low – high\". Default false."
         },
         {
           "name": "format",
@@ -11064,9 +11064,9 @@
         },
         {
           "name": "onChange",
-          "type": "(value: number) = void",
+          "type": "(value: number | readonly [number, number]) = void",
           "required": false,
-          "description": "Called with the new number on every input event (while dragging, on each key press), not on change."
+          "description": "Called with the new number on every input event (while dragging, on each key press), not on change. For a range, called with the new `[low, high]` tuple instead; the thumbs never cross."
         }
       ],
       "tokens": [
@@ -11077,7 +11077,9 @@
         "--ds-primary",
         "--ds-radius-full",
         "--ds-shadow-sm",
+        "--ds-slider-from",
         "--ds-slider-pct",
+        "--ds-slider-to",
         "--ds-space-1",
         "--ds-space-2",
         "--ds-surface",

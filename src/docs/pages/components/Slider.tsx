@@ -6,13 +6,13 @@ import "./Slider.css";
 
 const props: PropRow[] = [
   ["label", "string", "required", "Visible label, bound to the input as its accessible name."],
-  ["value", "number", "-", "Controlled value: user input only calls onChange; the readout and fill keep this value until you change it."],
-  ["defaultValue", "number", "min", "Initial value when uncontrolled."],
+  ["value", "number | [number, number]", "-", "Controlled value: user input only calls onChange; the readout and fill keep this value until you change it. A `[low, high]` tuple draws a two-thumb range slider."],
+  ["defaultValue", "number | [number, number]", "min", "Initial value when uncontrolled. A `[low, high]` tuple starts a two-thumb range slider."],
+  ["onChange", "(value: number | [number, number]) => void", "-", "Called with the new number on every input event: while dragging and on each key press. For a range, the new `[low, high]` tuple; the thumbs never cross."],
   ["min / max / step", "number", "0 / 100 / 1", "Range and increment."],
   ["showValue", "boolean", "false", "Shows the current value beside the label, in an output element tied to the input."],
   ["format", "(value: number) => string", "String", "Formats the shown value and sets aria-valuetext (no aria-valuetext without it)."],
   ["disabled", "boolean", "false", "Prevents interaction and removes the slider from the Tab order."],
-  ["onChange", "(value: number) => void", "-", "Called with the new number on every input event: while dragging and on each key press."],
   ["id", "string", "generated", "Id of the input; the label and the readout point at it."],
   ["class", "string", "-", "Extra class names on the wrapper div, not the input."],
   ["style", "JSX.CSSProperties", "-", "Inline style on the input, merged with the --ds-slider-pct fill variable."],
@@ -47,6 +47,15 @@ export default function SliderPage() {
         </Example>
       </Section>
 
+
+      <Section title="Range" description={<>Pass a <code>[low, high]</code> tuple as <code>value</code> or <code>defaultValue</code> for two thumbs on one track. Each thumb is a native range input, and the low thumb cannot pass the high one.</>}>
+        <Example class="sdp__row" code={`const [range, setRange] = createSignal<readonly [number, number]>([20, 80]);
+
+<Slider label="Price" showValue value={range()} onChange={setRange} />`}>
+          <Slider label="Price" showValue defaultValue={[20, 80] as const} />
+        </Example>
+      </Section>
+
       <Section title="Disabled">
         <Example class="sdp__row" code={`<Slider label="Locked" showValue disabled defaultValue={70} />`}>
           <Slider label="Locked" showValue disabled defaultValue={70} />
@@ -64,6 +73,7 @@ export default function SliderPage() {
         <ul>
           <li>Built on a native range input: arrows, Home, End, PageUp and PageDown work.</li>
           <li>The label is bound to the input; <code>format</code> also sets <code>aria-valuetext</code>.</li>
+          <li>A range draws two labelled thumbs ("minimum" and "maximum"); each keeps its own native keyboard behaviour.</li>
           <li>The focus ring appears on the thumb for keyboard users.</li>
         </ul>
       </Section>
