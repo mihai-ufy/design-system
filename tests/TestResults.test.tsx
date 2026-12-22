@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
 import { mount } from "./helpers";
-import { TestResults, countStatuses, type TestSuite } from "../src/components/ai/TestResults";
+import { TestResults, countStatuses, formatDuration, type TestSuite } from "../src/components/ai/TestResults";
 
 const suites: TestSuite[] = [
   { name: "math", tests: [
@@ -37,6 +37,21 @@ describe("TestResults", () => {
       badges: [["1 passed", "success"], ["1 skipped", "neutral"]],
       meta: "2 tests in 200ms", rate: "50", tone: "success", filters: ["All2", "Passed1", "Skipped1"],
       suites: [["ui2", "Passed", "neutral", "false"]], empty: null },
+    { what: "degenerate data", data: [null, { name: "x" }, { name: " ", tests: [{ name: "ghost", status: "passed" }] }, { name: "bad", tests: [
+        { name: "weird", status: "weird" as never, duration: NaN }, { name: "", status: "passed" },
+        { name: "ok", status: "passed", duration: Infinity }, { name: "ok", status: "failed", duration: -1 },
+        { name: "long", status: "failed", duration: 999.6, error: "  ", stack: "" }] }] as unknown as TestSuite[],
+      label: undefined, name: "Test results",
+      counts: { passed: 1, failed: 1, skipped: 0, running: 0, total: 2, duration: 999.6 },
+      badges: [["1 passed", "success"], ["1 failed", "danger"]],
+      meta: "2 tests in 1.00s", rate: "50", tone: "danger", filters: ["All2", "Passed1", "Failed1"],
+      suites: [["bad2", "Failed", "danger", "true"]], empty: null },
+    { what: "only skipped tests", data: [{ name: "maybe", tests: [{ name: "a", status: "skipped" }, { name: "b", status: "skipped" }] }] as TestSuite[],
+      label: undefined, name: "Test results",
+      counts: { passed: 0, failed: 0, skipped: 2, running: 0, total: 2, duration: 0 },
+      badges: [["0 passed", "success"], ["2 skipped", "neutral"]],
+      meta: "2 tests in 0ms", rate: "0", tone: "success", filters: ["All2", "Skipped2"],
+      suites: [["maybe2", "Skipped", "neutral", "false"]], empty: null },
     { what: "no tests", data: [] as TestSuite[], label: undefined, name: "Test results",
       counts: { passed: 0, failed: 0, skipped: 0, running: 0, total: 0, duration: 0 },
       badges: [["0 passed", "success"]], meta: "0 tests in 0ms", rate: "0", tone: "success", filters: ["All0"],
@@ -81,6 +96,9 @@ describe("TestResults", () => {
       await user.click(filterBtn(container, filter));
       await settle();
       expect(pressed(container)).toEqual([filterBtn(container, filter).textContent]);
+      // A suite that shows no failure starts closed, even when a failed suite held its index before.
+      if (filter === "Skipped") expect(container.querySelector(".ds-collapse__trigger")!.getAttribute("aria-expanded")).toBe("false");
+      if (filter === "All") expect([...container.querySelectorAll(".ds-collapse__trigger")].map((t) => t.getAttribute("aria-expanded"))).toEqual(["true", "false"]);
       expect(suiteTitles(container)).toEqual(titles);
       expect(rowNames(container)).toEqual(names);
     }
@@ -137,4 +155,32 @@ describe("TestResults", () => {
     expect([row("pads").getAttribute("aria-expanded"), details("pads")]).toEqual(["true", ["group", "Failure details", ["needs ICU", "auto"], null]]);
     if (withCallback) expect(picked()).toEqual([[0, 1], [0, 1], [0, 0], [1, 1]]);
   });
+
+  it.each([
+    { what: "a non-array suites list", suites: undefined, label: undefined, defaultFilter: undefined, name: "Test results", meta: "0 tests in 0ms", filters: ["All0"], rows: [] as string[] },
+    { what: "a non-array tests list and a nameless suite", suites: [{ name: "x", tests: "no" }, { name: " ", tests: [{ name: "ghost", status: "passed" }] }], label: undefined, defaultFilter: undefined, name: "Test results", meta: "0 tests in 0ms", filters: ["All0"], rows: [] as string[] },
+    { what: "an unknown status and a bad duration", suites: [{ name: "x", tests: [{ name: "weird", status: "weird" as never, duration: NaN }, { name: "ok", status: "passed", duration: -3 }] }], label: undefined, defaultFilter: undefined, name: "Test results", meta: "1 tests in 0ms", filters: ["All1", "Passed1"], rows: ["ok"] as string[] },
+    { what: "a blank label and a bad defaultFilter", suites: [{ name: "x", tests: [{ name: "ok", status: "passed" }] }], label: "   ", defaultFilter: "bogus" as never, name: "Test results", meta: "1 tests in 0ms", filters: ["All1", "Passed1"], rows: ["ok"] as string[] },
+    { what: "a failed test with blank error and stack", suites: [{ name: "x", tests: [{ name: "bad", status: "failed", duration: 999.6, error: "  ", stack: " " }] }], label: "CI", defaultFilter: undefined, name: "CI", meta: "1 tests in 1.00s", filters: ["All1", "Failed1"], rows: ["bad"] as string[] },
+  ])("degenerate inputs render as the defaults for $what", async ({ suites, label, defaultFilter, name, meta, filters, rows }) => {
+    const { container, user, settle } = mount(() => <TestResults suites={suites as never} label={label} defaultFilter={defaultFilter as never} />);
+    // Closed suites unmount their rows; open the one suite so its rows can be checked.
+    const trigger = container.querySelector<HTMLButtonElement>(".ds-collapse__trigger");
+    if (trigger && trigger.getAttribute("aria-expanded") !== "true") { await user.click(trigger); await settle(); }
+    expect(container.firstElementChild!.getAttribute("aria-label")).toBe(name);
+    expect(container.querySelector(".ds-tr__meta")!.textContent).toBe(meta);
+    expect(filterBtns(container).map((b) => b.textContent)).toEqual(filters);
+    expect(pressed(container)).toEqual([filters[0]]);
+    expect(rowNames(container)).toEqual(rows);
+    expect(container.querySelectorAll(".ds-tr__time")).toHaveLength(rows.length && meta.endsWith("1.00s") ? 1 : 0);
+    const row = container.querySelector(".ds-tr__row");
+    if (rows.length && rows[0] === "bad") {
+      expect(row!.getAttribute("aria-expanded")).toBeNull();
+      expect(container.querySelector(".ds-tr__error")).toBeNull();
+    }
+  });
+
+  it.each([
+    [NaN, "0ms"], [Infinity, "0ms"], [-5, "0ms"], ["12" as never, "0ms"], [0, "0ms"], [4.6, "5ms"], [999.4, "999ms"], [999.6, "1.00s"], [1500, "1.50s"],
+  ])("formatDuration(%s) is %s", (ms, expected) => expect(formatDuration(ms as number)).toBe(expected));
 });

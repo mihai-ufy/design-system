@@ -11283,21 +11283,21 @@
           "name": "suites",
           "type": "TestSuite[]",
           "required": true,
-          "description": "Suites in order; a suite with a failing test starts open."
+          "description": "Suites in order; a suite with a failing test starts open. Malformed entries are dropped instead of crashing the render: a non-array list, a suite without a non-blank name or an array of tests, a test without a non-blank name or a known status, and duplicate test names within a suite (the first wins)."
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
           "default": "\"Test",
-          "description": "Accessible name (aria-label) of the region. Default \"Test results\"."
+          "description": "Accessible name (aria-label) of the region. Default \"Test results\"; a blank name reads as the default."
         },
         {
           "name": "defaultFilter",
           "type": "TestStatus | \"all\"",
           "required": false,
           "default": "\"all\"",
-          "description": "Initial status filter. Default \"all\". Only statuses that have tests get a filter button; while the chosen one has none, All is used, and the filter applies again when such tests come back."
+          "description": "Initial status filter. Default \"all\"; any other value reads as \"all\". Only statuses that have tests get a filter button; while the chosen one has none, All is used, and the filter applies again when such tests come back."
         },
         {
           "name": "onTestSelect",
@@ -11320,6 +11320,7 @@
         "--ds-focus",
         "--ds-font",
         "--ds-font-mono",
+        "--ds-icon-size-sm",
         "--ds-neutral",
         "--ds-primary",
         "--ds-radius-lg",
@@ -11347,7 +11348,7 @@
         "from": "@neaguio/design-system/test-results"
       },
       "file": "src/components/ai/TestResults.tsx",
-      "description": "One test row, an <li>. A test with an error or stack toggles its details on press (a failed test's start open); onSelect is called on every press.",
+      "description": "One test row, an <li>. A test with an error or stack toggles its details on press (a failed test's start open); onSelect is called on every press. A test that cannot be shown (blank name, unknown status) draws nothing.",
       "inherits": [],
       "props": [],
       "tokens": [
@@ -11358,6 +11359,7 @@
         "--ds-focus",
         "--ds-font",
         "--ds-font-mono",
+        "--ds-icon-size-sm",
         "--ds-neutral",
         "--ds-primary",
         "--ds-radius-lg",
@@ -11396,6 +11398,7 @@
         "--ds-focus",
         "--ds-font",
         "--ds-font-mono",
+        "--ds-icon-size-sm",
         "--ds-neutral",
         "--ds-primary",
         "--ds-radius-lg",

@@ -25,9 +25,9 @@ const suites: TestSuite[] = [
 ];
 
 const props: PropRow[] = [
-  ["suites", "TestSuite[]", "-", "Required. Suites in order, each { name, tests }; a test is { name, status, duration?, error?, stack? } with status \"passed\", \"failed\", \"skipped\" or \"running\" and duration in ms (shown as 5ms or 1.50s). A suite with a failing test starts open, the others closed."],
-  ["label", "string", '"Test results"', "Accessible name (aria-label) of the region."],
-  ["defaultFilter", '"all" | TestStatus', '"all"', "Initial status filter. Only statuses that have tests get a filter button; while the chosen one has none, All is used, and the filter applies again when such tests come back."],
+  ["suites", "TestSuite[]", "-", "Required. Suites in order, each { name, tests }; a test is { name, status, duration?, error?, stack? } with status \"passed\", \"failed\", \"skipped\" or \"running\" and duration in ms (shown as 5ms or 1.50s). Malformed entries (a non-array list, a blank name, an unknown status, a non-finite or negative duration, duplicate test names) are dropped instead of crashing. A suite with a failing test starts open, the others closed."],
+  ["label", "string", '"Test results"', "Accessible name (aria-label) of the region. A blank name reads as the default."],
+  ["defaultFilter", '"all" | TestStatus', '"all"', "Initial status filter; any other value reads as \"all\". Only statuses that have tests get a filter button; while the chosen one has none, All is used, and the filter applies again when such tests come back."],
   ["onTestSelect", "(suite, test) => void", "-", "Called with the row's suite and test whenever a test row is pressed."],
   ["class", "string", "-", "Extra class names on the root <section>. TestResults takes no other attributes."],
   ["TestSummary: suites", "TestSuite[]", "-", "The summary on its own: a badge per status (passed always, the others when non-zero), \"N tests in\" the summed durations, and a Pass rate bar (danger tone when a test failed)."],
@@ -83,6 +83,26 @@ export default function TestResultsPage() {
         <Example align="stretch" padding="sm" code={`// suites: the TestSuite[] of the first example
 <TestResults suites={suites} defaultFilter="failed" label="Failed tests" />`}>
           <TestResults suites={suites} defaultFilter="failed" label="Failed tests" />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="Long suite, test, error and stack strings break inside the card, so a 200px host keeps the suite title, the chevron and the failure details inside.">
+        <Example padding="sm" code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <TestResults suites={[{ name: "integration/authentication/session-lifecycle-regression.test.ts", tests: [
+    { name: "refreshes-an-expired-access-token-without-signing-the-user-out", status: "failed", duration: 230,
+      error: "AssertionError: expected-0000000000000000000000000000000001 to equal fresh",
+      stack: "  at refresh (src/auth/session.ts:58:11)\n  at Object.<anonymous> (integration/authentication/session-lifecycle-regression.test.ts:41:20)" },
+    { name: "creates a session for valid credentials", status: "passed", duration: 42 },
+  ] }]} />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <TestResults suites={[{ name: "integration/authentication/session-lifecycle-regression.test.ts", tests: [
+              { name: "refreshes-an-expired-access-token-without-signing-the-user-out", status: "failed", duration: 230,
+                error: "AssertionError: expected-0000000000000000000000000000000001 to equal fresh",
+                stack: "  at refresh (src/auth/session.ts:58:11)\n  at Object.<anonymous> (integration/authentication/session-lifecycle-regression.test.ts:41:20)" },
+              { name: "creates a session for valid credentials", status: "passed", duration: 42 },
+            ] }]} />
+          </div>
         </Example>
       </Section>
 
