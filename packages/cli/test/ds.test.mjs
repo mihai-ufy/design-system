@@ -92,7 +92,7 @@ for (const c of available) {
     assert.equal(r.metadata.status, "available");
     assert.equal(r.metadata.import, c.import);
     assert.equal(r.metadata.category, c.category);
-    assert.equal(r.metadata.package, registry.package);
+    assert.equal(r.metadata.package, c.package ?? registry.package);
     assert.deepEqual(r.props, c.props);
     assert.equal(r.example, c.example ?? null);
     // case/spacing-insensitive

@@ -3,6 +3,7 @@
   "components": [
     {
       "name": "Icon",
+      "package": "@neaguio/design-system-icons",
       "status": "available",
       "category": "data-display",
       "description": "Semantic icon (Lucide names such as \"search\" or \"chevron-left\") drawn from the active icon set; inherits color through currentColor and sizes from --ds-icon-size-* tokens.",
@@ -68,6 +69,7 @@
     },
     {
       "name": "IconProvider",
+      "package": "@neaguio/design-system-icons",
       "status": "available",
       "category": "layout",
       "description": "Context provider that swaps the icon set every Icon (and every component) draws with, or overrides single glyphs with SVG markup or Solid components.",
@@ -102,7 +104,7 @@
         {
           "name": "set",
           "type": "IconSet",
-          "description": "Whole set, e.g. tabler from \"@neaguio/design-system/icons/tabler\". Defaults to the parent set (Lucide at the root)."
+          "description": "Whole set, e.g. tabler from \"@neaguio/design-system-icons/sets/tabler\". Defaults to the parent set (Lucide at the root)."
         },
         {
           "name": "icons",

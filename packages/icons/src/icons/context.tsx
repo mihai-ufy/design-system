@@ -15,7 +15,7 @@ export function useProvidedIconSet(): () => IconSet {
 }
 
 export interface IconProviderProps {
-  /** A whole set (e.g. `tabler` from "@neaguio/design-system/icons/tabler"). Defaults to the parent set. */
+  /** A whole set (e.g. `tabler` from "@neaguio/design-system-icons/sets/tabler"). Defaults to the parent set. */
   set?: IconSet;
   /** Per-icon overrides layered on top of the set; values are SVG markup or Solid components. */
   icons?: Partial<Record<IconName, IconDef>>;

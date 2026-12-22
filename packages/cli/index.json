@@ -5,6 +5,7 @@
   "components": [
     {
       "name": "Accordion",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "accordion",
       "import": {
@@ -83,6 +84,7 @@
     },
     {
       "name": "AccordionContent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "accordion",
       "import": {
@@ -128,6 +130,7 @@
     },
     {
       "name": "AccordionItem",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "accordion",
       "import": {
@@ -184,6 +187,7 @@
     },
     {
       "name": "AccordionTrigger",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "accordion",
       "import": {
@@ -235,6 +239,7 @@
     },
     {
       "name": "AiContext",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "ai-context",
       "import": {
@@ -308,6 +313,7 @@
     },
     {
       "name": "AiContextContent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "ai-context",
       "import": {
@@ -381,6 +387,7 @@
     },
     {
       "name": "AlertDialog",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "alert-dialog",
       "import": {
@@ -502,6 +509,7 @@
     },
     {
       "name": "AspectRatio",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "aspect-ratio",
       "import": {
@@ -527,6 +535,7 @@
     },
     {
       "name": "Attachment",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "attachment",
       "import": {
@@ -602,6 +611,7 @@
     },
     {
       "name": "Avatar",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "avatar",
       "import": {
@@ -678,6 +688,7 @@
     },
     {
       "name": "AvatarGroup",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "avatar",
       "import": {
@@ -719,6 +730,7 @@
     },
     {
       "name": "Badge",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "badge",
       "import": {
@@ -795,6 +807,7 @@
     },
     {
       "name": "Book",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "book",
       "import": {
@@ -846,6 +859,7 @@
     },
     {
       "name": "Breadcrumb",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "breadcrumb",
       "import": {
@@ -879,6 +893,7 @@
     },
     {
       "name": "BreadcrumbEllipsis",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "breadcrumb",
       "import": {
@@ -904,6 +919,7 @@
     },
     {
       "name": "BreadcrumbItem",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "breadcrumb",
       "import": {
@@ -929,6 +945,7 @@
     },
     {
       "name": "BreadcrumbLink",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "breadcrumb",
       "import": {
@@ -956,6 +973,7 @@
     },
     {
       "name": "BreadcrumbList",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "breadcrumb",
       "import": {
@@ -981,6 +999,7 @@
     },
     {
       "name": "BreadcrumbPage",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "breadcrumb",
       "import": {
@@ -1006,6 +1025,7 @@
     },
     {
       "name": "BreadcrumbSeparator",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "breadcrumb",
       "import": {
@@ -1031,6 +1051,7 @@
     },
     {
       "name": "Browser",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "browser",
       "import": {
@@ -1066,6 +1087,7 @@
     },
     {
       "name": "Bubble",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "bubble",
       "import": {
@@ -1126,6 +1148,7 @@
     },
     {
       "name": "BubbleContent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "bubble",
       "import": {
@@ -1174,6 +1197,7 @@
     },
     {
       "name": "BubbleGroup",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "bubble",
       "import": {
@@ -1215,6 +1239,7 @@
     },
     {
       "name": "BubbleReactions",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "bubble",
       "import": {
@@ -1279,6 +1304,7 @@
     },
     {
       "name": "Button",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "button",
       "import": {
@@ -1388,6 +1414,7 @@
     },
     {
       "name": "ButtonGroup",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "button-group",
       "import": {
@@ -1428,6 +1455,7 @@
     },
     {
       "name": "ButtonGroupSeparator",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "button-group",
       "import": {
@@ -1461,6 +1489,7 @@
     },
     {
       "name": "ButtonLink",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "button",
       "import": {
@@ -1553,6 +1582,7 @@
     },
     {
       "name": "Calendar",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "calendar",
       "import": {
@@ -1624,6 +1654,7 @@
     },
     {
       "name": "Capacity",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "capacity",
       "import": {
@@ -1675,6 +1706,7 @@
     },
     {
       "name": "Card",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "card",
       "import": {
@@ -1773,6 +1805,7 @@
     },
     {
       "name": "Carousel",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "carousel",
       "import": {
@@ -1807,6 +1840,7 @@
     },
     {
       "name": "CarouselContent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "carousel",
       "import": {
@@ -1833,6 +1867,7 @@
     },
     {
       "name": "CarouselItem",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "carousel",
       "import": {
@@ -1859,6 +1894,7 @@
     },
     {
       "name": "CarouselNext",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "carousel",
       "import": {
@@ -1885,6 +1921,7 @@
     },
     {
       "name": "CarouselPrevious",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "carousel",
       "import": {
@@ -1911,6 +1948,7 @@
     },
     {
       "name": "ChainOfThought",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "chain-of-thought",
       "import": {
@@ -1985,6 +2023,7 @@
     },
     {
       "name": "ChainOfThoughtSearchResults",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "chain-of-thought",
       "import": {
@@ -2031,6 +2070,7 @@
     },
     {
       "name": "ChainOfThoughtStep",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "chain-of-thought",
       "import": {
@@ -2098,6 +2138,7 @@
     },
     {
       "name": "Chart",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "chart",
       "import": {
@@ -2209,6 +2250,7 @@
     },
     {
       "name": "Chat",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "chat",
       "import": {
@@ -2285,6 +2327,7 @@
     },
     {
       "name": "ChatInput",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "chat",
       "import": {
@@ -2355,6 +2398,7 @@
     },
     {
       "name": "ChatMessage",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "chat",
       "import": {
@@ -2428,6 +2472,7 @@
     },
     {
       "name": "Checkbox",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "checkbox",
       "import": {
@@ -2553,6 +2598,7 @@
     },
     {
       "name": "Checkpoint",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "checkpoint",
       "import": {
@@ -2585,6 +2631,7 @@
     },
     {
       "name": "CheckpointIcon",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "checkpoint",
       "import": {
@@ -2607,6 +2654,7 @@
     },
     {
       "name": "CheckpointLabel",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "checkpoint",
       "import": {
@@ -2629,6 +2677,7 @@
     },
     {
       "name": "CheckpointTrigger",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "checkpoint",
       "import": {
@@ -2660,6 +2709,7 @@
     },
     {
       "name": "Choicebox",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "choicebox",
       "import": {
@@ -2755,6 +2805,7 @@
     },
     {
       "name": "CodeBlock",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "code-block",
       "import": {
@@ -2819,6 +2870,7 @@
     },
     {
       "name": "Collapse",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "collapse",
       "import": {
@@ -2910,6 +2962,7 @@
     },
     {
       "name": "CollapseGroup",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "collapse",
       "import": {
@@ -2999,6 +3052,7 @@
     },
     {
       "name": "Combobox",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "combobox",
       "import": {
@@ -3059,6 +3113,7 @@
     },
     {
       "name": "CommandMenu",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "command-menu",
       "import": {
@@ -3164,6 +3219,7 @@
     },
     {
       "name": "Confirmation",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "confirmation",
       "import": {
@@ -3202,6 +3258,7 @@
     },
     {
       "name": "ConfirmationAccepted",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "confirmation",
       "import": {
@@ -3232,6 +3289,7 @@
     },
     {
       "name": "ConfirmationAction",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "confirmation",
       "import": {
@@ -3262,6 +3320,7 @@
     },
     {
       "name": "ConfirmationActions",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "confirmation",
       "import": {
@@ -3292,6 +3351,7 @@
     },
     {
       "name": "ConfirmationRejected",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "confirmation",
       "import": {
@@ -3322,6 +3382,7 @@
     },
     {
       "name": "ConfirmationRequest",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "confirmation",
       "import": {
@@ -3352,6 +3413,7 @@
     },
     {
       "name": "ConfirmationTitle",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "confirmation",
       "import": {
@@ -3382,6 +3444,7 @@
     },
     {
       "name": "ContextCard",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "context-card",
       "import": {
@@ -3471,6 +3534,7 @@
     },
     {
       "name": "ContextMenu",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "context-menu",
       "import": {
@@ -3536,11 +3600,12 @@
     },
     {
       "name": "DEFAULT_ICON_LIBRARY",
+      "package": "@neaguio/design-system-icons",
       "kind": "value",
-      "entry": "icons",
+      "entry": null,
       "import": {
         "name": "DEFAULT_ICON_LIBRARY",
-        "from": "@neaguio/design-system-icons/icons"
+        "from": "@neaguio/design-system-icons"
       },
       "file": "packages/icons/src/icons/libraries.ts",
       "description": null,
@@ -3550,6 +3615,7 @@
     },
     {
       "name": "DataTable",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "data-table",
       "import": {
@@ -3689,6 +3755,7 @@
     },
     {
       "name": "DatePicker",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "date-picker",
       "import": {
@@ -3811,6 +3878,7 @@
     },
     {
       "name": "Description",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "description",
       "import": {
@@ -3854,6 +3922,7 @@
     },
     {
       "name": "DirectionProvider",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "direction",
       "import": {
@@ -3877,6 +3946,7 @@
     },
     {
       "name": "Drawer",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "drawer",
       "import": {
@@ -3995,6 +4065,7 @@
     },
     {
       "name": "EmptyState",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "empty-state",
       "import": {
@@ -4051,6 +4122,7 @@
     },
     {
       "name": "Entity",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "entity",
       "import": {
@@ -4106,6 +4178,7 @@
     },
     {
       "name": "ErrorMessage",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "error-message",
       "import": {
@@ -4139,6 +4212,7 @@
     },
     {
       "name": "Feedback",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "feedback",
       "import": {
@@ -4192,6 +4266,7 @@
     },
     {
       "name": "Field",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "field",
       "import": {
@@ -4283,6 +4358,7 @@
     },
     {
       "name": "FileTree",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "file-tree",
       "import": {
@@ -4353,6 +4429,7 @@
     },
     {
       "name": "Gauge",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "gauge",
       "import": {
@@ -4429,11 +4506,12 @@
     },
     {
       "name": "ICON_LIBRARIES",
+      "package": "@neaguio/design-system-icons",
       "kind": "value",
-      "entry": "icons",
+      "entry": null,
       "import": {
         "name": "ICON_LIBRARIES",
-        "from": "@neaguio/design-system-icons/icons"
+        "from": "@neaguio/design-system-icons"
       },
       "file": "packages/icons/src/icons/libraries.ts",
       "description": null,
@@ -4443,11 +4521,12 @@
     },
     {
       "name": "ICON_NAMES",
+      "package": "@neaguio/design-system-icons",
       "kind": "value",
-      "entry": "icons",
+      "entry": null,
       "import": {
         "name": "ICON_NAMES",
-        "from": "@neaguio/design-system-icons/icons"
+        "from": "@neaguio/design-system-icons"
       },
       "file": "packages/icons/src/icons/names.ts",
       "description": "Semantic icon names the design system draws (Lucide vocabulary). Every set maps each of them.",
@@ -4457,11 +4536,12 @@
     },
     {
       "name": "Icon",
+      "package": "@neaguio/design-system-icons",
       "kind": "component",
-      "entry": "icons",
+      "entry": null,
       "import": {
         "name": "Icon",
-        "from": "@neaguio/design-system-icons/icons"
+        "from": "@neaguio/design-system-icons"
       },
       "file": "packages/icons/src/icons/public.tsx",
       "description": "Renders a semantic icon from the active set (Lucide by default). Inherits color through currentColor.",
@@ -4503,11 +4583,12 @@
     },
     {
       "name": "IconProvider",
+      "package": "@neaguio/design-system-icons",
       "kind": "component",
-      "entry": "icons",
+      "entry": null,
       "import": {
         "name": "IconProvider",
-        "from": "@neaguio/design-system-icons/icons"
+        "from": "@neaguio/design-system-icons"
       },
       "file": "packages/icons/src/icons/context.tsx",
       "description": "Swap the icons every component draws. Nest providers to override a subtree; `icons` patches individual glyphs without replacing the set.",
@@ -4517,7 +4598,7 @@
           "name": "set",
           "type": "IconSet",
           "required": false,
-          "description": "A whole set (e.g. `tabler` from \"@neaguio/design-system/icons/tabler\"). Defaults to the parent set."
+          "description": "A whole set (e.g. `tabler` from \"@neaguio/design-system-icons/sets/tabler\"). Defaults to the parent set."
         },
         {
           "name": "icons",
@@ -4535,6 +4616,7 @@
     },
     {
       "name": "InlineCitation",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "inline-citation",
       "import": {
@@ -4579,6 +4661,7 @@
     },
     {
       "name": "InlineCitationCard",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "inline-citation",
       "import": {
@@ -4640,6 +4723,7 @@
     },
     {
       "name": "InlineCitationSource",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "inline-citation",
       "import": {
@@ -4707,6 +4791,7 @@
     },
     {
       "name": "InlineCitationText",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "inline-citation",
       "import": {
@@ -4751,6 +4836,7 @@
     },
     {
       "name": "InputGroup",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "input-group",
       "import": {
@@ -4803,6 +4889,7 @@
     },
     {
       "name": "InputGroupAddon",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "input-group",
       "import": {
@@ -4852,6 +4939,7 @@
     },
     {
       "name": "InputGroupButton",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "input-group",
       "import": {
@@ -4889,6 +4977,7 @@
     },
     {
       "name": "InputGroupInput",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "input-group",
       "import": {
@@ -4926,6 +5015,7 @@
     },
     {
       "name": "InputGroupText",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "input-group",
       "import": {
@@ -4963,6 +5053,7 @@
     },
     {
       "name": "InputGroupTextarea",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "input-group",
       "import": {
@@ -5000,6 +5091,7 @@
     },
     {
       "name": "InputOtp",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "input-otp",
       "import": {
@@ -5093,6 +5185,7 @@
     },
     {
       "name": "Item",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "item",
       "import": {
@@ -5195,6 +5288,7 @@
     },
     {
       "name": "ItemActions",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "item",
       "import": {
@@ -5230,6 +5324,7 @@
     },
     {
       "name": "ItemContent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "item",
       "import": {
@@ -5265,6 +5360,7 @@
     },
     {
       "name": "ItemDescription",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "item",
       "import": {
@@ -5300,6 +5396,7 @@
     },
     {
       "name": "ItemGroup",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "item",
       "import": {
@@ -5335,6 +5432,7 @@
     },
     {
       "name": "ItemMedia",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "item",
       "import": {
@@ -5382,6 +5480,7 @@
     },
     {
       "name": "ItemSeparator",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "item",
       "import": {
@@ -5417,6 +5516,7 @@
     },
     {
       "name": "ItemTitle",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "item",
       "import": {
@@ -5452,6 +5552,7 @@
     },
     {
       "name": "KeyboardInput",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "keyboard-input",
       "import": {
@@ -5495,6 +5596,7 @@
     },
     {
       "name": "Label",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "label",
       "import": {
@@ -5547,6 +5649,7 @@
     },
     {
       "name": "LoadingDots",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "loading-dots",
       "import": {
@@ -5587,6 +5690,7 @@
     },
     {
       "name": "Marker",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "marker",
       "import": {
@@ -5624,6 +5728,7 @@
     },
     {
       "name": "MarkerContent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "marker",
       "import": {
@@ -5656,6 +5761,7 @@
     },
     {
       "name": "MarkerIcon",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "marker",
       "import": {
@@ -5680,6 +5786,7 @@
     },
     {
       "name": "Menu",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "menu",
       "import": {
@@ -5798,6 +5905,7 @@
     },
     {
       "name": "Menubar",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "menubar",
       "import": {
@@ -5881,6 +5989,7 @@
     },
     {
       "name": "MenubarCheckboxItem",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "menubar",
       "import": {
@@ -5956,6 +6065,7 @@
     },
     {
       "name": "MenubarContent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "menubar",
       "import": {
@@ -6012,6 +6122,7 @@
     },
     {
       "name": "MenubarItem",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "menubar",
       "import": {
@@ -6094,6 +6205,7 @@
     },
     {
       "name": "MenubarLabel",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "menubar",
       "import": {
@@ -6134,6 +6246,7 @@
     },
     {
       "name": "MenubarMenu",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "menubar",
       "import": {
@@ -6187,6 +6300,7 @@
     },
     {
       "name": "MenubarRadioGroup",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "menubar",
       "import": {
@@ -6258,6 +6372,7 @@
     },
     {
       "name": "MenubarRadioItem",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "menubar",
       "import": {
@@ -6320,6 +6435,7 @@
     },
     {
       "name": "MenubarSeparator",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "menubar",
       "import": {
@@ -6360,6 +6476,7 @@
     },
     {
       "name": "MenubarShortcut",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "menubar",
       "import": {
@@ -6400,6 +6517,7 @@
     },
     {
       "name": "MenubarSub",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "menubar",
       "import": {
@@ -6465,6 +6583,7 @@
     },
     {
       "name": "MenubarSubContent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "menubar",
       "import": {
@@ -6521,6 +6640,7 @@
     },
     {
       "name": "MenubarSubTrigger",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "menubar",
       "import": {
@@ -6561,6 +6681,7 @@
     },
     {
       "name": "MenubarTrigger",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "menubar",
       "import": {
@@ -6617,6 +6738,7 @@
     },
     {
       "name": "Message",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "message",
       "import": {
@@ -6687,6 +6809,7 @@
     },
     {
       "name": "MessageAction",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "message",
       "import": {
@@ -6747,6 +6870,7 @@
     },
     {
       "name": "MessageActions",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "message",
       "import": {
@@ -6777,6 +6901,7 @@
     },
     {
       "name": "MessageBranch",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "message",
       "import": {
@@ -6832,6 +6957,7 @@
     },
     {
       "name": "MessageContent",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "message",
       "import": {
@@ -6862,6 +6988,7 @@
     },
     {
       "name": "MessageScroller",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "message-scroller",
       "import": {
@@ -6940,6 +7067,7 @@
     },
     {
       "name": "Modal",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "modal",
       "import": {
@@ -7058,6 +7186,7 @@
     },
     {
       "name": "ModelSelector",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "model-selector",
       "import": {
@@ -7134,6 +7263,7 @@
     },
     {
       "name": "ModelSelectorBar",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "model-selector",
       "import": {
@@ -7173,6 +7303,7 @@
     },
     {
       "name": "MultiSelect",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "multi-select",
       "import": {
@@ -7205,6 +7336,7 @@
     },
     {
       "name": "NativeSelect",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "native-select",
       "import": {
@@ -7284,6 +7416,7 @@
     },
     {
       "name": "NavigationMenu",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "navigation-menu",
       "import": {
@@ -7329,6 +7462,7 @@
     },
     {
       "name": "Note",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "note",
       "import": {
@@ -7389,6 +7523,7 @@
     },
     {
       "name": "Pagination",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "pagination",
       "import": {
@@ -7452,6 +7587,7 @@
     },
     {
       "name": "Phone",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "phone",
       "import": {
@@ -7484,6 +7620,7 @@
     },
     {
       "name": "Plan",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "plan",
       "import": {
@@ -7586,6 +7723,7 @@
     },
     {
       "name": "Popover",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "popover",
       "import": {
@@ -7701,6 +7839,7 @@
     },
     {
       "name": "Progress",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "progress",
       "import": {
@@ -7781,6 +7920,7 @@
     },
     {
       "name": "PromptInput",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "prompt-input",
       "import": {
@@ -7929,6 +8069,7 @@
     },
     {
       "name": "Questionnaire",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "questionnaire",
       "import": {
@@ -8016,6 +8157,7 @@
     },
     {
       "name": "Queue",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "queue",
       "import": {
@@ -8091,6 +8233,7 @@
     },
     {
       "name": "QueueItem",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "queue",
       "import": {
@@ -8123,6 +8266,7 @@
     },
     {
       "name": "QueueSection",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "queue",
       "import": {
@@ -8155,6 +8299,7 @@
     },
     {
       "name": "Radio",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "radio",
       "import": {
@@ -8280,6 +8425,7 @@
     },
     {
       "name": "Reasoning",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "reasoning",
       "import": {
@@ -8366,6 +8512,7 @@
     },
     {
       "name": "ReasoningEffortSelector",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "model-selector",
       "import": {
@@ -8444,6 +8591,7 @@
     },
     {
       "name": "RelativeTimeCard",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "relative-time-card",
       "import": {
@@ -8484,6 +8632,7 @@
     },
     {
       "name": "ResizableHandle",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "resizable",
       "import": {
@@ -8519,6 +8668,7 @@
     },
     {
       "name": "ResizablePanel",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "resizable",
       "import": {
@@ -8563,6 +8713,7 @@
     },
     {
       "name": "ResizablePanelGroup",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "resizable",
       "import": {
@@ -8598,6 +8749,7 @@
     },
     {
       "name": "Scroller",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "scroller",
       "import": {
@@ -8636,6 +8788,7 @@
     },
     {
       "name": "Select",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "select",
       "import": {
@@ -8761,6 +8914,7 @@
     },
     {
       "name": "Separator",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "separator",
       "import": {
@@ -8798,6 +8952,7 @@
     },
     {
       "name": "ShowMore",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "show-more",
       "import": {
@@ -8865,6 +9020,7 @@
     },
     {
       "name": "Sidebar",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -8923,6 +9079,7 @@
     },
     {
       "name": "SidebarContent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -8958,6 +9115,7 @@
     },
     {
       "name": "SidebarFooter",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -8993,6 +9151,7 @@
     },
     {
       "name": "SidebarGroup",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -9028,6 +9187,7 @@
     },
     {
       "name": "SidebarGroupLabel",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -9063,6 +9223,7 @@
     },
     {
       "name": "SidebarHeader",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -9098,6 +9259,7 @@
     },
     {
       "name": "SidebarInset",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -9133,6 +9295,7 @@
     },
     {
       "name": "SidebarMenu",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -9168,6 +9331,7 @@
     },
     {
       "name": "SidebarMenuButton",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -9232,6 +9396,7 @@
     },
     {
       "name": "SidebarMenuItem",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -9267,6 +9432,7 @@
     },
     {
       "name": "SidebarProvider",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -9326,6 +9492,7 @@
     },
     {
       "name": "SidebarSeparator",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -9361,6 +9528,7 @@
     },
     {
       "name": "SidebarTrigger",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sidebar",
       "import": {
@@ -9396,6 +9564,7 @@
     },
     {
       "name": "Skeleton",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "skeleton",
       "import": {
@@ -9461,6 +9630,7 @@
     },
     {
       "name": "Slider",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "slider",
       "import": {
@@ -9554,6 +9724,7 @@
     },
     {
       "name": "Snippet",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "snippet",
       "import": {
@@ -9605,6 +9776,7 @@
     },
     {
       "name": "Source",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sources",
       "import": {
@@ -9656,6 +9828,7 @@
     },
     {
       "name": "Sources",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sources",
       "import": {
@@ -9720,6 +9893,7 @@
     },
     {
       "name": "SourcesContent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sources",
       "import": {
@@ -9757,6 +9931,7 @@
     },
     {
       "name": "SourcesList",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "sources",
       "import": {
@@ -9788,6 +9963,7 @@
     },
     {
       "name": "SourcesTrigger",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "sources",
       "import": {
@@ -9833,6 +10009,7 @@
     },
     {
       "name": "Spinner",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "spinner",
       "import": {
@@ -9886,6 +10063,7 @@
     },
     {
       "name": "SplitButton",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "split-button",
       "import": {
@@ -9925,6 +10103,7 @@
     },
     {
       "name": "Stack",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "stack",
       "import": {
@@ -9997,6 +10176,7 @@
     },
     {
       "name": "StackTrace",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "stack-trace",
       "import": {
@@ -10058,6 +10238,7 @@
     },
     {
       "name": "StatusDot",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "status-dot",
       "import": {
@@ -10108,6 +10289,7 @@
     },
     {
       "name": "Subagent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "subagent",
       "import": {
@@ -10214,6 +10396,7 @@
     },
     {
       "name": "SubagentTool",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "subagent",
       "import": {
@@ -10249,6 +10432,7 @@
     },
     {
       "name": "Suggestion",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "suggestion",
       "import": {
@@ -10307,6 +10491,7 @@
     },
     {
       "name": "SuggestionList",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "suggestion",
       "import": {
@@ -10327,6 +10512,7 @@
     },
     {
       "name": "Suggestions",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "suggestion",
       "import": {
@@ -10357,6 +10543,7 @@
     },
     {
       "name": "Switch",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "switch",
       "import": {
@@ -10449,6 +10636,7 @@
     },
     {
       "name": "Table",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "table",
       "import": {
@@ -10538,6 +10726,7 @@
     },
     {
       "name": "TableBody",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "table",
       "import": {
@@ -10574,6 +10763,7 @@
     },
     {
       "name": "TableCell",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "table",
       "import": {
@@ -10625,6 +10815,7 @@
     },
     {
       "name": "TableFooter",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "table",
       "import": {
@@ -10661,6 +10852,7 @@
     },
     {
       "name": "TableHead",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "table",
       "import": {
@@ -10697,6 +10889,7 @@
     },
     {
       "name": "TableHeaderCell",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "table",
       "import": {
@@ -10748,6 +10941,7 @@
     },
     {
       "name": "TablePagination",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "table-pagination",
       "import": {
@@ -10840,6 +11034,7 @@
     },
     {
       "name": "TableRow",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "table",
       "import": {
@@ -10876,6 +11071,7 @@
     },
     {
       "name": "Tabs",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "tabs",
       "import": {
@@ -10989,6 +11185,7 @@
     },
     {
       "name": "Task",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "task",
       "import": {
@@ -11063,6 +11260,7 @@
     },
     {
       "name": "TaskContent",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "task",
       "import": {
@@ -11104,6 +11302,7 @@
     },
     {
       "name": "TaskItem",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "task",
       "import": {
@@ -11155,6 +11354,7 @@
     },
     {
       "name": "TaskItemFile",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "task",
       "import": {
@@ -11196,6 +11396,7 @@
     },
     {
       "name": "TaskTrigger",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "task",
       "import": {
@@ -11258,6 +11459,7 @@
     },
     {
       "name": "Terminal",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "terminal",
       "import": {
@@ -11339,6 +11541,7 @@
     },
     {
       "name": "TestResults",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "test-results",
       "import": {
@@ -11411,6 +11614,7 @@
     },
     {
       "name": "TestRow",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "test-results",
       "import": {
@@ -11450,6 +11654,7 @@
     },
     {
       "name": "TestSummary",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "test-results",
       "import": {
@@ -11489,6 +11694,7 @@
     },
     {
       "name": "Text",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "text",
       "import": {
@@ -11602,6 +11808,7 @@
     },
     {
       "name": "TextField",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "text-field",
       "import": {
@@ -11697,6 +11904,7 @@
     },
     {
       "name": "Textarea",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "textarea",
       "import": {
@@ -11809,6 +12017,7 @@
     },
     {
       "name": "ThemeSwitcher",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "theme-switcher",
       "import": {
@@ -11849,6 +12058,7 @@
     },
     {
       "name": "ThemeToggle",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "theme-switcher",
       "import": {
@@ -11883,6 +12093,7 @@
     },
     {
       "name": "Toaster",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "toast",
       "import": {
@@ -11929,6 +12140,7 @@
     },
     {
       "name": "Toggle",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "toggle",
       "import": {
@@ -12007,6 +12219,7 @@
     },
     {
       "name": "ToggleGroup",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "toggle-group",
       "import": {
@@ -12117,6 +12330,7 @@
     },
     {
       "name": "Tool",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "tool",
       "import": {
@@ -12189,6 +12403,7 @@
     },
     {
       "name": "ToolContent",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "tool",
       "import": {
@@ -12228,6 +12443,7 @@
     },
     {
       "name": "ToolHeader",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "tool",
       "import": {
@@ -12294,6 +12510,7 @@
     },
     {
       "name": "ToolInput",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "tool",
       "import": {
@@ -12333,6 +12550,7 @@
     },
     {
       "name": "ToolOutput",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "tool",
       "import": {
@@ -12394,6 +12612,7 @@
     },
     {
       "name": "ToolStatus",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "tool",
       "import": {
@@ -12433,6 +12652,7 @@
     },
     {
       "name": "Tooltip",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "tooltip",
       "import": {
@@ -12534,6 +12754,7 @@
     },
     {
       "name": "Trace",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "trace",
       "import": {
@@ -12569,6 +12790,7 @@
     },
     {
       "name": "TraceCollapsible",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "trace",
       "import": {
@@ -12632,6 +12854,7 @@
     },
     {
       "name": "TraceCollapsibleContent",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "trace",
       "import": {
@@ -12683,6 +12906,7 @@
     },
     {
       "name": "TraceCollapsibleTrigger",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "trace",
       "import": {
@@ -12716,6 +12940,7 @@
     },
     {
       "name": "TraceDescription",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "trace",
       "import": {
@@ -12749,6 +12974,7 @@
     },
     {
       "name": "TraceIcon",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "trace",
       "import": {
@@ -12782,6 +13008,7 @@
     },
     {
       "name": "TraceLine",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "trace",
       "import": {
@@ -12824,6 +13051,7 @@
     },
     {
       "name": "TraceLink",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "trace",
       "import": {
@@ -12865,6 +13093,7 @@
     },
     {
       "name": "TraceTitle",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "trace",
       "import": {
@@ -12898,6 +13127,7 @@
     },
     {
       "name": "TreeView",
+      "package": "@neaguio/design-system",
       "kind": "component",
       "entry": "tree-view",
       "import": {
@@ -12959,6 +13189,7 @@
     },
     {
       "name": "buildFileTree",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "file-tree",
       "import": {
@@ -12993,6 +13224,7 @@
     },
     {
       "name": "createCopy",
+      "package": "@neaguio/design-system",
       "kind": "hook",
       "entry": "create-copy",
       "import": {
@@ -13007,11 +13239,12 @@
     },
     {
       "name": "lucide",
+      "package": "@neaguio/design-system-icons",
       "kind": "value",
-      "entry": "icons",
+      "entry": "sets/lucide",
       "import": {
         "name": "lucide",
-        "from": "@neaguio/design-system-icons/icons"
+        "from": "@neaguio/design-system-icons/sets/lucide"
       },
       "file": "packages/icons/src/icons/sets/lucide.ts",
       "description": "Lucide (ISC) - https://lucide.dev",
@@ -13021,6 +13254,7 @@
     },
     {
       "name": "parseAnsi",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "terminal",
       "import": {
@@ -13061,6 +13295,7 @@
     },
     {
       "name": "parseStackTrace",
+      "package": "@neaguio/design-system",
       "kind": "function",
       "entry": "stack-trace",
       "import": {
@@ -13093,11 +13328,12 @@
     },
     {
       "name": "resolveIcon",
+      "package": "@neaguio/design-system-icons",
       "kind": "function",
-      "entry": "icons",
+      "entry": null,
       "import": {
         "name": "resolveIcon",
-        "from": "@neaguio/design-system-icons/icons"
+        "from": "@neaguio/design-system-icons"
       },
       "file": "packages/icons/src/icons/public.tsx",
       "description": "Look up an icon in the active set, falling back to Lucide so a partial custom set never renders blank.",
@@ -13109,6 +13345,7 @@
     },
     {
       "name": "toast",
+      "package": "@neaguio/design-system",
       "kind": "value",
       "entry": "toast",
       "import": {
@@ -13155,6 +13392,7 @@
     },
     {
       "name": "useDirection",
+      "package": "@neaguio/design-system",
       "kind": "hook",
       "entry": "direction",
       "import": {
@@ -13169,11 +13407,12 @@
     },
     {
       "name": "useIconSet",
+      "package": "@neaguio/design-system-icons",
       "kind": "hook",
-      "entry": "icons",
+      "entry": null,
       "import": {
         "name": "useIconSet",
-        "from": "@neaguio/design-system-icons/icons"
+        "from": "@neaguio/design-system-icons"
       },
       "file": "packages/icons/src/icons/public.tsx",
       "description": "Accessor for the active icon set (Lucide unless an `IconProvider` says otherwise).",
@@ -13185,6 +13424,7 @@
     },
     {
       "name": "useSidebar",
+      "package": "@neaguio/design-system",
       "kind": "hook",
       "entry": "sidebar",
       "import": {

@@ -280,11 +280,17 @@ function body(info, decl) {
 const publishedEntries = (indexSource) => new Set([...componentEntries(indexSource).map((e) => e.name), "icons"]);
 
 /**
- * The subpath a module is published under: components/<X>.tsx -> x, icons/* -> icons, otherwise the root only.
- * A component module the barrel does not list has no subpath, so it is imported from the root.
+ * The subpath a module is published under. Core: components/<X>.tsx -> x, when the barrel lists it, else the root.
+ * Icons: sets/<set> -> sets/<set>, glyphs -> glyphs, Icon -> Icon; everything else the barrel re-exports is the
+ * icons package root (there is no /icons subpath any more).
  */
-function entryOf(module, published) {
-  if (module.startsWith("icons/")) return "icons";
+function entryOf(module, published, iconsBarrel) {
+  if (iconsBarrel) {
+    if (module.startsWith("icons/sets/")) return `sets/${module.split("/").pop()}`;
+    if (module === "icons/glyphs") return "glyphs";
+    if (module === "icons/Icon") return "Icon";
+    return null;
+  }
   if (!module.startsWith("components/")) return null;
   const entry = kebab(module.split("/").pop());
   return published.has(entry) ? entry : null;
@@ -294,11 +300,11 @@ function components(root) {
   // The core barrel (components, tokens, theme) and the icons barrel (Icon, sets, glyphs), both read from
   // the workspace source so the index answers for both published packages.
   const barrels = [
-    { src: join(root, "packages/core/src"), indexFile: join(root, "packages/core/src/index.ts"), pkg: PKG(read(join(root, "packages/core/package.json"))) },
-    { src: join(root, "packages/icons/src"), indexFile: join(root, "packages/icons/src/icons/index.ts"), pkg: PKG(read(join(root, "packages/icons/package.json"))) },
+    { src: join(root, "packages/core/src"), indexFile: join(root, "packages/core/src/index.ts"), pkg: PKG(read(join(root, "packages/core/package.json"))), iconsBarrel: false },
+    { src: join(root, "packages/icons/src"), indexFile: join(root, "packages/icons/src/icons/index.ts"), pkg: PKG(read(join(root, "packages/icons/package.json"))), iconsBarrel: true },
   ];
   const list = [];
-  for (const { src, indexFile, pkgName } of barrels.map((b) => ({ ...b, pkgName: b.pkg }))) {
+  for (const { src, indexFile, pkgName, iconsBarrel } of barrels.map((b) => ({ ...b, pkgName: b.pkg }))) {
     const published = publishedEntries(read(indexFile));
     for (const [name, { file, local }] of publicExports(indexFile)) {
       const info = facts(file);
@@ -306,9 +312,10 @@ function components(root) {
     if (!decl) throw new Error(`${name}: no declaration found for "${local}" in ${relative(root, file)}`);
     const kind = kindOf(info, decl, name);
     const { props, foreign } = kind === "component" ? contract(info, decl) : { props: new Map(), foreign: [] };
-    const entry = entryOf(relative(src, file).split(sep).join("/").replace(/\.(ts|tsx)$/, ""), published);
+    const entry = entryOf(relative(src, file).split(sep).join("/").replace(/\.(ts|tsx)$/, ""), published, iconsBarrel);
     list.push({
       name,
+      package: pkgName,
       kind,
       entry,
       import: { name, from: entry ? `${pkgName}/${entry}` : pkgName },

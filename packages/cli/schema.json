@@ -131,9 +131,10 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["name", "kind", "entry", "import", "file", "description", "inherits", "props", "tokens"],
+            "required": ["name", "package", "kind", "entry", "import", "file", "description", "inherits", "props", "tokens"],
             "properties": {
               "name": { "$ref": "#/$defs/name" },
+              "package": { "type": "string" },
               "kind": { "enum": ["component", "hook", "function", "value"] },
               "entry": { "type": ["string", "null"] },
               "import": { "$ref": "#/$defs/import" },

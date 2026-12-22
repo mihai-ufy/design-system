@@ -70,7 +70,7 @@ const STOP = new Set(["the", "to", "of", "and", "for", "a", "an", "in", "on", "w
 
 const meta = (c) => ({
   name: c.name, status: c.status, kind: "component", category: c.category,
-  import: c.import ?? null, package: registry.package, description: c.description,
+  import: c.import ?? null, package: c.package ?? registry.package, description: c.description,
 });
 
 /** Export names a registry entry owns: `exports` when listed, else its `import`. */
@@ -220,7 +220,7 @@ function contract(name) {
   return {
     name: c.name,
     kind: c.kind,
-    package: index.package,
+    package: c.package ?? index.package,
     entry: c.entry,
     import: c.import,
     file: c.file,
@@ -458,7 +458,7 @@ if (cmd === "tokens") {
       });
     } else {
       console.log(`${c.name} (${c.status}, ${c.category})\n${c.description}`);
-      if (c.import) console.log(`\nimport { ${c.import} } from "${registry.package}";`);
+      if (c.import) console.log(`\nimport { ${c.import} } from "${c.package ?? registry.package}";`);
       if (c.status === "planned") console.log("\nNOT IMPLEMENTED YET: do not import. Compose from native elements + tokens or use a related component.");
       if (c.useWhen) console.log(`\nUse when:\n${c.useWhen.map((x) => "  - " + x).join("\n")}`);
       if (c.avoidWhen) console.log(`Avoid when:\n${c.avoidWhen.map((x) => "  - " + x).join("\n")}`);
