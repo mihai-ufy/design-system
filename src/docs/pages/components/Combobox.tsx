@@ -66,6 +66,14 @@ ${optionsSnippet}
         </Example>
       </Section>
 
+      <Section title="Narrow hosts" description="The control and listbox give up width first: in a 160px host the input shrinks and the list stays inside the host instead of pushing the page sideways.">
+        <Example minHeight={380} class="comboboxp__demo" code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Combobox label="Term" options={[{ value: "long", label: "Supercalifragilisticexpialidociouspneumonoultramicroscopicsilicavolcanoconiosis" }]} />
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}><Combobox label="Term" options={[{ value: "long", label: "Supercalifragilisticexpialidociouspneumonoultramicroscopicsilicavolcanoconiosis" }]} /></div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use it for lists of roughly ten or more items.", "Show a clear empty state (\"No results\" is built in)."]}

@@ -235,3 +235,54 @@ describe("Combobox long labels", () => {
     expect([getComputedStyle(option.querySelector(".ds-combobox__option-label")!).overflowWrap, getComputedStyle(option.querySelector(".ds-combobox__option-label")!).minWidth, getComputedStyle(option.querySelector(".ds-combobox__check")!).flexShrink]).toEqual(["anywhere", "0px", "0"]);
   });
 });
+
+describe("Combobox degenerate props", () => {
+  // One table for the whole cleaning rule, the way Select's is: bad entries draw nothing, first duplicate wins.
+  it.each([
+    ["a non-array", undefined as unknown as typeof opts, []],
+    ["a string", "apple" as unknown as typeof opts, []],
+    ["bad entries and duplicates", [null, { value: "a", label: "A" }, { value: "a", label: "A2" }, { value: "b" }, { label: "B" }, { value: "c", label: "  " }, { value: "", label: "Empty" }, { value: 42, label: "Num" }, { value: "d", label: "D", disabled: "yes" as unknown as boolean }] as unknown as typeof opts, ["A", "Num", "D"]],
+  ])("options as %s draw only usable options, with unique ids", async (_name, bad, expected) => {
+    const { container, user, settle } = mount(() => <Combobox label="F" options={bad} />);
+    await user.click(input(container)); await settle();
+    expect(labels()).toEqual(expected);
+    const ids = Array.from(document.querySelectorAll("[id]")).map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    if (expected.length) expect(options()[0].getAttribute("aria-disabled")).toBeNull(); // a string "yes" does not disable
+  });
+  it("blank error falls back to the hint; blank hint, name and non-string placeholder draw nothing", async () => {
+    const { container, user, settle } = mount(() => <Combobox label="F" options={opts} error="  " hint="H" name="  " placeholder={42 as unknown as string} />);
+    const i = input(container);
+    expect(i.hasAttribute("aria-invalid")).toBe(false);
+    expect(container.querySelector(".ds-combobox__control--invalid")).toBeNull();
+    const d = container.querySelector(`#${CSS.escape(i.getAttribute("aria-describedby")!)}`)!;
+    expect(d.textContent).toBe("H");
+    expect(d.classList.contains("ds-field__hint")).toBe(true);
+    expect(i.placeholder).toBe("");
+    expect(container.querySelector("input[type=hidden]")).toBeNull();
+    const b = mount(() => <Combobox label="F" options={opts} hint="  " name=" fruit " defaultValue="apple" />);
+    expect(input(b.container).hasAttribute("aria-describedby")).toBe(false);
+    expect(b.container.querySelector<HTMLInputElement>("input[type=hidden]")!.name).toBe("fruit");
+    const c = mount(() => <Combobox label="  " options={opts} />);
+    expect(c.container.querySelector("label")).toBeNull();
+    await c.user.click(input(c.container)); await settle();
+    expect(document.querySelector("[role=listbox]")!.hasAttribute("aria-label")).toBe(false);
+  });
+  it("only boolean true disables", () => {
+    for (const d of ["false" as unknown as boolean, 1 as unknown as boolean, "yes" as unknown as boolean]) {
+      const { container } = mount(() => <Combobox label="F" options={opts} disabled={d} />);
+      expect(input(container).disabled).toBe(false);
+      expect(container.querySelector(".ds-combobox__control--disabled")).toBeNull();
+    }
+  });
+  it("opens above the control when the list would run past the viewport bottom", async () => {
+    const rect = vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const r = { top: 0, left: 0, right: 0, bottom: this.classList.contains("ds-combobox__anchor") ? 700 : 0, width: 0, height: 0, x: 0, y: 0, toJSON() {} };
+      return r as DOMRect;
+    });
+    const { container, user, settle } = mount(() => <Combobox label="F" options={opts} />);
+    await user.click(input(container)); await settle();
+    expect(document.querySelector("[role=listbox]")!.classList.contains("ds-combobox__list--up")).toBe(true);
+    rect.mockRestore();
+  });
+});
