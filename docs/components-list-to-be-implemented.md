@@ -162,6 +162,21 @@ cards, articles or media blocks at their natural heights had no home:
 
 What was checked and left alone: `Box` stays a plain `div` (Stack/Grid/Container/Paper/Masonry cover layout), `Hidden` stays out (hiding by breakpoint is a layout concern the breakpoint props here and in `Grid` answer per item, and MUI deprecated it), `TransferList` stays a composition demo (MUI itself builds it from `List`, `ListItemButton` and `Checkbox`), and `Backdrop`/`Portal`/`Popper`/`ClickAwayListener` stay internal (the `floating`/`layer` helpers own them). `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
 
+## Re-audit after run 26 (run 27)
+
+Run 26 cleared the tables, but its re-audit still left one MUI entry dismissed on a conflation:
+`CardMedia`/`CardHeader`/`DialogTitle` and friends were called "`Card`/`Modal` children". Re-checking
+against the exports found `Modal` does own its title/description/body/actions as props, but `Card` does
+not own media: its `title` is a plain string and its `children` are unstyled, so a bare `<img>` in a card
+gets no height or crop contract, and `AspectRatio` reserves a ratio but draws no image. The media block
+itself was the gap:
+
+| # | Component | Source | Why |
+|---|---|---|---|
+| 27 | **CardMedia** | MUI | ✅ **Run 27 (this run).** An image filling the width at a fixed `height` (default 180, clamped 40–480), cropped with `objectFit` (default "cover"), linkable as a whole with `href` — the same safe-`href` and `target="_blank"` guards as `Card`. `alt` falls back to `title`, then to `""`; only "eager" opts out of lazy loading; a blank `src` draws nothing. No surface or padding of its own, so it sits flush against a `padding="none"` card. |
+
+What was checked and left alone: `CardHeader`/`CardActions`/`CardContent` stay hand-arranged children — `Card` already takes a `title` heading and a `footer` action row, and a header with an avatar slot is a layout a `Stack` draws; `Tab`/`TabPanel` stay array-driven in `Tabs`, `MenuList`/`MenuItem` stay in `Menu`'s entries, `SpeedDialAction`/`SpeedDialIcon` stay `SpeedDial`'s action array and custom `icon`/`openIcon`, and `Step*` stay `Stepper`'s array-driven steps (as before). `ToggleButton`/`ToggleButtonGroup` stay covered by `Toggle`/`ToggleGroup` (aria-pressed, single/multiple, roving), `TransferList` stays a composition of `List`/`ListItemButton`/`Checkbox`, `Box` stays a plain `div`, `Hidden` stays out, and `Backdrop`/`Portal`/`Popper`/`ClickAwayListener` stay internal. `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |

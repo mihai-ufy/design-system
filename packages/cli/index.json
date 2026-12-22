@@ -1986,6 +1986,96 @@
       ]
     },
     {
+      "name": "CardMedia",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "card-media",
+      "import": {
+        "name": "CardMedia",
+        "from": "@neaguio/design-system/card-media"
+      },
+      "file": "packages/core/src/components/CardMedia.tsx",
+      "description": "A media block for a `Card` (or any surface): an image filling the width at a fixed `height`, cropped with `object-fit` (default \"cover\"), and linkable as a whole with `href` — MUI's `CardMedia`. `Card`'s own `title` is a plain string and its `children` are unstyled, so a bare `<img>` in a card gets no height or crop contract; `AspectRatio` reserves a ratio but draws no image. Degenerate props read as defaults: a bad `src` draws nothing, a bad `height` is 180 (floored, clamped to 40–480), an unknown `objectFit` is \"cover\", and only \"eager\" opts out of lazy loading. `href`/`target`/`rel` guards are the same as `Card`'s.",
+      "inherits": [
+        "Omit<JSX.ImgHTMLAttributes<HTMLImageElement>, \"src\" | \"alt\" | \"title\" | \"height\" | \"loading\" | \"class\" | \"style\">"
+      ],
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true,
+          "description": "Image source. A blank or non-string `src` draws nothing: a media block with no image is no media block."
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for the image. A blank or non-string value falls back to `title`, then to `\"\"` (decorative)."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "`title` attribute on the image; also the `alt` fallback when `alt` is blank. A blank or non-string value draws no attribute."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "default": "180",
+          "description": "Display height in pixels, filling the width. Default 180; non-numbers read as 180, non-integers floor, out-of-range values clamp to 40–480."
+        },
+        {
+          "name": "objectFit",
+          "type": "CardMediaObjectFit",
+          "required": false,
+          "default": "\"cover\"",
+          "description": "How the image fills the block. Default \"cover\"; any other value reads as \"cover\"."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "Makes the whole image a link. A blank or dangerous (`javascript:`/`data:`/`vbscript:`) href renders a plain image instead."
+        },
+        {
+          "name": "target",
+          "type": "string",
+          "required": false,
+          "description": "Link target, for use with `href`. `target=\"_blank\"` gets `rel=\"noopener noreferrer\"` unless you pass a non-blank `rel`."
+        },
+        {
+          "name": "rel",
+          "type": "string",
+          "required": false,
+          "description": "Link rel, for use with `href`. A blank rel reads as no rel, so it never defeats the `_blank` guard above."
+        },
+        {
+          "name": "loading",
+          "type": "\"lazy\" | \"eager\"",
+          "required": false,
+          "values": [
+            "lazy",
+            "eager"
+          ],
+          "description": "Image loading. Only \"eager\" opts out of the default \"lazy\"; any other value reads as \"lazy\"."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the image. Blank or non-string values draw nothing."
+        },
+        {
+          "name": "style",
+          "type": "string | JSX.CSSProperties",
+          "required": false,
+          "description": "Inline style; the `height` and `object-fit` from the props win over the caller's."
+        }
+      ],
+      "tokens": []
+    },
+    {
       "name": "Carousel",
       "package": "@neaguio/design-system",
       "kind": "component",

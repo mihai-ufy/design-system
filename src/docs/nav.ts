@@ -59,6 +59,7 @@ export const NAV: NavSection[] = [
       { title: "Calendar", path: "/components/calendar", component: lazy(() => import("./pages/components/Calendar")) },
       { title: "Capacity", path: "/components/capacity", component: lazy(() => import("./pages/components/Capacity")) },
       { title: "Card", path: "/components/card", component: lazy(() => import("./pages/components/Card")) },
+      { title: "Card media", path: "/components/card-media", component: lazy(() => import("./pages/components/CardMedia")) },
       { title: "Carousel", path: "/components/carousel", component: lazy(() => import("./pages/components/Carousel")) },
       { title: "Chart", path: "/components/chart", component: lazy(() => import("./pages/components/Chart")) },
       { title: "Checkbox", path: "/components/checkbox", component: lazy(() => import("./pages/components/Checkbox")) },
