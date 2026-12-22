@@ -7,7 +7,12 @@
     "declaration": true,
     "declarationDir": "lib",
     "types": [],
-    "noUncheckedSideEffectImports": false
+    "noUncheckedSideEffectImports": false,
+    "removeComments": true
   },
-  "include": ["src/index.ts", "src/icons/index.ts", "src/icons/sets/*.ts"]
+  "include": [
+    "src/index.ts",
+    "src/icons/index.ts",
+    "src/icons/sets/*.ts"
+  ]
 }
