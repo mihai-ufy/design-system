@@ -308,4 +308,90 @@ describe("Menubar", () => {
     expect(q("[role=menu]")).toBeNull();
     expect(document.activeElement).toBe(file);
   });
+
+  it("degenerate props sanitize: blank names and values draw no name and claim a generated key, duplicate menu and radio values keep the first, disabled triggers are never the tab stop or an arrow stop, and only boolean flags, function handlers and safe hrefs count", async () => {
+    const { container, user } = mount(() => (
+      <Menubar aria-label="   ">
+        <MenubarMenu value="file"><MenubarTrigger>File</MenubarTrigger><MenubarContent><MenubarItem>One</MenubarItem></MenubarContent></MenubarMenu>
+        <MenubarMenu value="file"><MenubarTrigger>File again</MenubarTrigger><MenubarContent><MenubarItem>Two</MenubarItem></MenubarContent></MenubarMenu>
+        <MenubarMenu value=""><MenubarTrigger>Blank</MenubarTrigger><MenubarContent><MenubarItem>Three</MenubarItem></MenubarContent></MenubarMenu>
+      </Menubar>
+    ));
+    const bar = container.firstElementChild as HTMLElement;
+    expect(bar.hasAttribute("aria-label")).toBe(false);
+    const t = triggers(container);
+    await user.click(t[0]); await settle();
+    expect(menus()).toHaveLength(1);
+    expect(t.map((x) => x.getAttribute("aria-expanded"))).toEqual(["true", "false", "false"]);
+    await user.click(t[0]); await settle();
+    expect(menus()).toHaveLength(0);
+    await user.click(t[1]); await settle();
+    expect(menus()).toHaveLength(1);
+    expect(t.map((x) => x.getAttribute("aria-expanded"))).toEqual(["false", "true", "false"]);
+    await user.click(t[1]); await settle();
+    expect(menus()).toHaveLength(0);
+    await user.click(t[2]); await settle();
+    expect(menus()).toHaveLength(1);
+    expect(t.map((x) => x.getAttribute("aria-expanded"))).toEqual(["false", "false", "true"]);
+    await user.click(t[2]); await settle();
+    expect(menus()).toHaveLength(0);
+
+    const stop = mount(() => (
+      <Menubar aria-label="App">
+        <MenubarMenu value="a"><MenubarTrigger disabled>File</MenubarTrigger><MenubarContent><MenubarItem>One</MenubarItem></MenubarContent></MenubarMenu>
+        <MenubarMenu value="b"><MenubarTrigger>Edit</MenubarTrigger><MenubarContent><MenubarItem>Two</MenubarItem></MenubarContent></MenubarMenu>
+      </Menubar>
+    ));
+    const st = triggers(stop.container);
+    expect(st.map((x) => x.tabIndex)).toEqual([-1, 0]);
+    st[1].focus();
+    await user.keyboard("{ArrowLeft}"); await settle();
+    expect(document.activeElement).toBe(st[1]);
+    expect(st.map((x) => x.tabIndex)).toEqual([-1, 0]);
+    await user.keyboard("{Home}"); await settle();
+    expect(document.activeElement).toBe(st[1]);
+
+    const flags = mount(() => (
+      <Menubar aria-label="App">
+        <MenubarMenu value="a"><MenubarTrigger>Edit</MenubarTrigger><MenubarContent>
+          <MenubarLabel inset={"x" as never}>{"  "}</MenubarLabel>
+          <MenubarItem danger={"yes" as never} inset={1 as never} disabled={"yes" as never} onSelect={"no" as never} href="javascript:alert(1)">Bad</MenubarItem>
+          <MenubarCheckboxItem defaultChecked={1 as never}>Wrap</MenubarCheckboxItem>
+          <MenubarItem>Ok <MenubarShortcut>{"  "}</MenubarShortcut></MenubarItem>
+        </MenubarContent></MenubarMenu>
+      </Menubar>
+    ));
+    await user.click(triggers(flags.container)[0]); await settle();
+    const bad = item("Bad");
+    expect(bad.tagName).toBe("DIV");
+    expect(bad.hasAttribute("href")).toBe(false);
+    expect(bad.className).toBe("ds-menu__item");
+    expect(bad.hasAttribute("aria-disabled")).toBe(false);
+    expect(bad.hasAttribute("data-disabled")).toBe(false);
+    expect(q(".ds-menu__group-label")).toBeNull();
+    expect(q(".ds-menubar__shortcut")).toBeNull();
+    expect(item("Wrap").getAttribute("aria-checked")).toBe("false");
+    await user.click(bad); await settle();
+    expect(q("[role=menu]")).toBeNull();
+
+    const pick = vi.fn();
+    const radios = mount(() => (
+      <Menubar aria-label="App">
+        <MenubarMenu value="a"><MenubarTrigger>Edit</MenubarTrigger><MenubarContent>
+          <MenubarRadioGroup defaultValue="" onChange={pick}>
+            <MenubarRadioItem value="">Blank</MenubarRadioItem>
+            <MenubarRadioItem value="x">X</MenubarRadioItem>
+            <MenubarRadioItem value="x">X again</MenubarRadioItem>
+          </MenubarRadioGroup>
+        </MenubarContent></MenubarMenu>
+      </Menubar>
+    ));
+    await user.click(triggers(radios.container)[0]); await settle();
+    const r = [...document.querySelectorAll<HTMLElement>("[role=menuitemradio]")];
+    expect(r.map((e) => e.textContent)).toEqual(["X"]);
+    expect(r[0].getAttribute("aria-checked")).toBe("false");
+    await user.click(r[0]); await settle();
+    expect(pick).toHaveBeenCalledExactlyOnceWith("x");
+    expect(r[0].getAttribute("aria-checked")).toBe("true");
+  });
 });

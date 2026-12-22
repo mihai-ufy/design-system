@@ -7,9 +7,9 @@ import {
 } from "../../../components/Menubar";
 
 const props = [
-  ["Menubar", "aria-label, class, children, value (string | null), defaultValue, onValueChange, loop (default true)", "The role=\"menubar\" div, with one tab stop. value is the open menu's (null: none); defaultValue opens one at mount, focused; onValueChange gets the value or null; loop={false} stops the arrows at the ends."],
-  ["MenubarMenu", "value (auto-generated), children", "One top-level menu: a trigger and its content, which opens below the trigger."],
-  ["MenubarTrigger", "disabled, class, children", "The menu's button in the bar (role=\"menuitem\"). A press toggles the menu, focusing the menu itself."],
+  ["Menubar", "aria-label, class, children, value (string | null), defaultValue, onValueChange, loop (default true)", "The role=\"menubar\" div, with one tab stop. value is the open menu's (null: none); defaultValue opens one at mount, focused; onValueChange gets the value or null; loop={false} stops the arrows at the ends. A blank aria-label draws none; a blank or non-string value reads as uncontrolled."],
+  ["MenubarMenu", "value (auto-generated), children", "One top-level menu: a trigger and its content, which opens below the trigger. A blank or duplicate value auto-generates, so two menus never open for one value."],
+  ["MenubarTrigger", "disabled, class, children", "The menu's button in the bar (role=\"menuitem\"). A press toggles the menu, focusing the menu itself. Only boolean true disables it; disabled triggers are never the tab stop or an arrow stop."],
   ["MenubarContent / MenubarSubContent", "class, children", "The portaled role=\"menu\" panel, named by its trigger."],
   ["MenubarItem", "onSelect, disabled, danger, inset, class", "Action item; selecting it closes every menu. inset lines it up with checkbox and radio items."],
   ["MenubarCheckboxItem", "checked, defaultChecked (false), onChange, disabled, class", "menuitemcheckbox with a check indicator; selecting toggles it and the menu stays open."],
@@ -111,6 +111,38 @@ const [view, setView] = createSignal("comfortable");
         </Menubar>
         <span>Bookmarks: {bookmarks() ? "shown" : "hidden"}, density: {view()}</span>
       </Example>
+
+      <Section title="Narrow hosts" description="The bar caps at its host and wraps, and long trigger and item labels break instead of pushing past it: in a 160px host the triggers wrap onto two rows and a long item wraps inside the panel.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Menubar aria-label="Application">
+    <MenubarMenu>
+      <MenubarTrigger>Very long file menu</MenubarTrigger>
+      <MenubarContent>
+        <MenubarItem>Supercalifragilisticexpialidocious</MenubarItem>
+      </MenubarContent>
+    </MenubarMenu>
+    <MenubarMenu>
+      <MenubarTrigger>Another long menu</MenubarTrigger>
+      <MenubarContent><MenubarItem>Undo</MenubarItem></MenubarContent>
+    </MenubarMenu>
+  </Menubar>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Menubar aria-label="Application">
+              <MenubarMenu>
+                <MenubarTrigger>Very long file menu</MenubarTrigger>
+                <MenubarContent>
+                  <MenubarItem>Supercalifragilisticexpialidocious</MenubarItem>
+                </MenubarContent>
+              </MenubarMenu>
+              <MenubarMenu>
+                <MenubarTrigger>Another long menu</MenubarTrigger>
+                <MenubarContent><MenubarItem>Undo</MenubarItem></MenubarContent>
+              </MenubarMenu>
+            </Menubar>
+          </div>
+        </Example>
+      </Section>
 
       <Section title="Usage">
         <Code code={`import {
