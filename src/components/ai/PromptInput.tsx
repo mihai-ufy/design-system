@@ -41,13 +41,13 @@ export interface PromptInputActionsApi {
 export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElement>, "onSubmit"> {
   /** The text (controlled). Pair with onValueChange. */
   value?: string;
-  /** Initial text when uncontrolled. Default "". */
+  /** Initial text when uncontrolled. Default "". A non-string value reads as "". */
   defaultValue?: string;
   /** Called with the new text on every edit, and with "" when a send succeeds. */
   onValueChange?: (value: string) => void;
   /** The attachments (controlled). Pair with onFilesChange; also the way to add files from outside, e.g. a page-wide drop. */
   files?: PromptInputAttachment[];
-  /** Initial attachments when uncontrolled. Default []. */
+  /** Initial attachments when uncontrolled. Default []. Non-array lists and entries without a non-blank name drop; duplicate ids keep their first. */
   defaultFiles?: PromptInputAttachment[];
   /** Called with the new list when the user attaches or removes files, and with [] when a send succeeds. */
   onFilesChange?: (files: PromptInputAttachment[]) => void;
@@ -66,11 +66,11 @@ export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElemen
    * in a polite live region ("Sending", "Responding", "Something went wrong"). Default "ready".
    */
   status?: PromptInputStatus;
-  /** Textarea placeholder. Default "Send a message...". */
+  /** Textarea placeholder. Default "Send a message...". A blank or non-string placeholder reads as the default. */
   placeholder?: string;
-  /** Disables the text field and the Attach and Send buttons, and ignores dropped and pasted files. Default false. */
+  /** Disables the text field and the Attach and Send buttons, and ignores dropped and pasted files. Default false. Only boolean `true` counts. */
   disabled?: boolean;
-  /** Most attachments the user can add (default 5). Files beyond it are not attached and go to onFilesRejected. */
+  /** Most attachments the user can add (default 5). Files beyond it are not attached and go to onFilesRejected. A non-finite or non-number limit reads as 5; a negative one as 0 and a fractional one rounds down. */
   maxFiles?: number;
   /** Called with the files that were picked, dropped or pasted but not attached because maxFiles was reached. */
   onFilesRejected?: (files: File[], reason: "max-files") => void;
@@ -80,20 +80,52 @@ export interface PromptInputProps extends Omit<JSX.HTMLAttributes<HTMLFormElemen
   tools?: JSX.Element;
   /** Extra actions rendered right before the submit button, e.g. a second send action. A function receives submit() and canSend(). */
   actions?: JSX.Element | ((api: PromptInputActionsApi) => JSX.Element);
-  /** Accessible name of the form. Default "Message"; the textarea is always named "Message". */
+  /** Accessible name of the form. Default "Message"; the textarea is always named "Message". A blank or non-string name reads as the default. */
   "aria-label"?: string;
 }
 
 let uid = 0;
 
+/** A usable name: a string with something in it, as given; anything else (blank, non-string) reads as undefined. */
+const usableName = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
+
+/** A known status; anything else (including a mistyped string) reads as "ready", which has no announcement. */
+const statusOf = (v: unknown): PromptInputStatus => (v === "submitted" || v === "streaming" || v === "error" ? v : "ready");
+
+/** A whole attachment limit: a finite number clamps to 0 and rounds down; anything else reads as the default 5. */
+const maxFilesOf = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 5);
+
+/** A string value: a non-string reads as "", so a stray number never reaches `.trim()` or the textarea. */
+const textOf = (v: unknown): string => (typeof v === "string" ? v : "");
+
+/** Only entries with a non-blank name draw a chip; sizes clamp to a finite, non-negative number, ids keep their first
+ * occurrence (a duplicate id would remove every chip sharing it), and a missing id falls back to name + position. */
+function cleanFiles(list: unknown): PromptInputAttachment[] {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set<string>(), out: PromptInputAttachment[] = [];
+  for (const [i, e] of list.entries()) {
+    if (!e || typeof e !== "object") continue;
+    const entry = e as Partial<PromptInputAttachment>;
+    const name = usableName(entry.name);
+    if (!name) continue;
+    const id = usableName(entry.id) ?? `${name}-${i}`;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    out.push({ ...entry, id, name, size: typeof entry.size === "number" && Number.isFinite(entry.size) && entry.size > 0 ? entry.size : 0, type: typeof entry.type === "string" ? entry.type : "" });
+  }
+  return out;
+}
+
 function formatSize(n: number) {
-  if (n < 1024) return `${n} B`;
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
-  return `${(n / 1024 / 1024).toFixed(1)} MB`;
+  const size = typeof n === "number" && Number.isFinite(n) && n > 0 ? n : 0;
+  if (size < 1024) return `${size} B`;
+  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
+  return `${(size / 1024 / 1024).toFixed(1)} MB`;
 }
 
 /** The extension of a file name ("gz" for "a.tar.gz"), or "" when there is none: a leading dot (".gitignore") or a trailing one ("archive.") is part of the name, not an extension. */
 function fileExtension(name: string) {
+  if (typeof name !== "string") return "";
   const dot = name.lastIndexOf(".");
   return dot > 0 && dot < name.length - 1 ? name.slice(dot + 1) : "";
 }
@@ -107,21 +139,22 @@ const STATUS_TEXT: Record<PromptInputStatus, string> = { ready: "", submitted: "
  */
 export function PromptInput(props: PromptInputProps) {
   const rest = omit(props, "value", "defaultValue", "onValueChange", "files", "defaultFiles", "onFilesChange", "onSubmit", "onSubmitError", "onStop", "status", "placeholder", "disabled", "maxFiles", "onFilesRejected", "accept", "tools", "actions", "class", "aria-label");
-  const [text, setText] = useControllable(() => props.value, props.defaultValue ?? "", (v) => props.onValueChange?.(v));
-  const [files, setFiles] = useControllable(() => props.files, props.defaultFiles ?? [], (v) => props.onFilesChange?.(v));
+  const [text, setText] = useControllable(() => (props.value === undefined ? undefined : textOf(props.value)), textOf(props.defaultValue), (v) => props.onValueChange?.(v));
+  const [files, setFiles] = useControllable(() => (props.files === undefined ? undefined : cleanFiles(props.files)), cleanFiles(props.defaultFiles), (v) => props.onFilesChange?.(v));
   const [dragging, setDragging] = createSignal(false);
   const [pending, setPending] = createSignal(false);
   let ta!: HTMLTextAreaElement;
   let fileInput!: HTMLInputElement;
 
-  const status = () => props.status ?? "ready";
+  const status = () => statusOf(props.status);
+  const disabled = () => props.disabled === true;
   const busy = () => status() === "submitted" || status() === "streaming";
-  const maxFiles = () => props.maxFiles ?? 5;
-  const canSend = () => !props.disabled && !pending() && (text().trim().length > 0 || files().length > 0);
+  const maxFiles = () => maxFilesOf(props.maxFiles);
+  const canSend = () => !disabled() && !pending() && (text().trim().length > 0 || files().length > 0);
 
   // A control of the field that is disabled under focus (Send once a send clears the draft or Stop leaves it empty, Attach
   // when the files fill it up, an `actions` button) gives focus to the text field, where the next message is typed.
-  createEffect(() => [text(), files(), pending(), status(), props.disabled], () => {
+  createEffect(() => [text(), files(), pending(), status(), disabled()], () => {
     const a = document.activeElement;
     if (a && a !== ta && (a as HTMLButtonElement).disabled && ta.form?.contains(a)) ta.focus();
   }, { defer: true });
@@ -136,7 +169,7 @@ export function PromptInput(props: PromptInputProps) {
   onSettled(() => onWidthChange(ta, fit));
 
   const addFiles = (list: FileList | File[] | null | undefined) => {
-    if (!list || props.disabled || pending()) return;
+    if (!list || disabled() || pending()) return;
     const room = Math.max(0, maxFiles() - files().length);
     const incoming = Array.from(list), accepted = incoming.slice(0, room), rejected = incoming.slice(room);
     if (accepted.length) setFiles([...files(), ...accepted.map((f) => ({ id: `pi-${++uid}`, name: f.name, size: f.size, type: f.type, file: f }))]);
@@ -163,8 +196,8 @@ export function PromptInput(props: PromptInputProps) {
   return (
     <form
       {...rest}
-      class={["ds-pi", dragging() && "ds-pi--drag", props.disabled && "ds-pi--disabled", props.class]}
-      aria-label={props["aria-label"] ?? "Message"}
+      class={["ds-pi", dragging() && "ds-pi--drag", disabled() && "ds-pi--disabled", props.class]}
+      aria-label={usableName(props["aria-label"]) ?? "Message"}
       aria-busy={pending() ? "true" : undefined}
       onSubmit={(e) => { e.preventDefault(); if (busy()) props.onStop?.(); else void submit(); }}
       onDragOver={(e) => { if (e.dataTransfer?.types.includes("Files")) { e.preventDefault(); setDragging(true); } }}
@@ -194,8 +227,8 @@ export function PromptInput(props: PromptInputProps) {
         ref={ta}
         class="ds-pi__textarea"
         rows={1}
-        placeholder={props.placeholder ?? "Send a message..."}
-        disabled={props.disabled}
+        placeholder={usableName(props.placeholder) ?? "Send a message..."}
+        disabled={disabled()}
         readonly={pending()}
         aria-label="Message"
         value={text()}
@@ -211,9 +244,9 @@ export function PromptInput(props: PromptInputProps) {
       />
       <div class="ds-pi__footer">
         <div class="ds-pi__tools">
-          <input ref={fileInput} type="file" multiple hidden accept={props.accept} tabindex={-1}
+          <input ref={fileInput} type="file" multiple hidden accept={usableName(props.accept)} tabindex={-1}
             onChange={(e) => { addFiles(e.currentTarget.files); e.currentTarget.value = ""; }} />
-          <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={props.disabled || pending() || files().length >= maxFiles()}
+          <Button variant="ghost" size="sm" shape="circle" aria-label="Attach files" disabled={disabled() || pending() || files().length >= maxFiles()}
             onClick={() => fileInput.click()}><Icon name="paperclip" fallback={paperclip} size="sm" /></Button>
           {props.tools}
         </div>
@@ -226,7 +259,7 @@ export function PromptInput(props: PromptInputProps) {
             shape="circle"
             loading={status() === "submitted" || pending()}
             // While a send is pending it is loading (still focused, so a failed send can be retried from it), not disabled.
-            disabled={props.disabled || (!busy() && !pending() && !canSend())}
+            disabled={disabled() || (!busy() && !pending() && !canSend())}
             aria-label={busy() ? "Stop generating" : "Send message"}
           >
             {/* Filled square: a solid stop glyph reads better than an outline on the primary button. */}
