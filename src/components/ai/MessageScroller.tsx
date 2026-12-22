@@ -5,6 +5,13 @@ import { Icon } from "../../icons/Icon";
 import { arrowDown } from "../../icons/glyphs";
 import { callHandler } from "../callHandler";
 
+/** A non-blank string, else the fallback: a blank or non-string name would leave the log or the button unnamed. */
+const named = (v: unknown, fallback: string): string => (typeof v === "string" && v.trim() ? v : fallback);
+
+/** A non-blank string class, or undefined: a blank or non-string class stringified into the class list (`class={123}`). */
+const cleanClass = (value: unknown): string | undefined =>
+  typeof value === "string" && value.trim() ? value : undefined;
+
 export interface MessageScrollerProps extends JSX.HTMLAttributes<HTMLDivElement> {
   /**
    * Follow new content while the reader is at the bottom: added rows, streamed text and content growing in place (an
@@ -13,11 +20,11 @@ export interface MessageScrollerProps extends JSX.HTMLAttributes<HTMLDivElement>
   autoScroll?: boolean;
   /** Where the transcript opens. With "start", also set autoScroll={false}, or new rows pull a log that still fits to the end. Default "end". */
   defaultScrollPosition?: "start" | "end";
-  /** Pixels from the bottom still counted as "at the end". Default 24. */
+  /** Pixels from the bottom still counted as "at the end". Default 24; a negative or non-finite value reads as the default. */
   threshold?: number;
-  /** Accessible name of the scrollable log; an aria-label attribute is used when label is unset. Default "Messages". */
+  /** Accessible name of the scrollable log; a blank value falls through to an aria-label attribute, then to the default. Default "Messages". */
   label?: string;
-  /** Accessible name of the jump button. Default "Scroll to latest message". */
+  /** Accessible name of the jump button; a blank value reads as the default. Default "Scroll to latest message". */
   buttonLabel?: string;
   /** Sets aria-busy on the log while a reply streams, so screen readers wait for the completed row. Default false. */
   busy?: boolean;
@@ -44,7 +51,9 @@ export function MessageScroller(props: MessageScrollerProps) {
   let inner!: HTMLDivElement;
   let button!: HTMLButtonElement;
   let following = true;
-  const threshold = () => props.threshold ?? 24;
+  // A NaN or negative threshold never counts as at the end (new rows stop following), and Infinity always does
+  // (history gets yanked to the end), so only a finite non-negative value counts.
+  const threshold = () => (typeof props.threshold === "number" && Number.isFinite(props.threshold) && props.threshold >= 0 ? props.threshold : 24);
   const distance = () => el.scrollHeight - el.scrollTop - el.clientHeight;
   const toEnd = () => { el.scrollTop = el.scrollHeight; };
   const sync = () => {
@@ -54,7 +63,7 @@ export function MessageScroller(props: MessageScrollerProps) {
       // At the end the button hides (inert); if it had focus (the log was scrolled to the end some other way), focus
       // goes to the log rather than to the top of the page.
       if (end && document.activeElement === button) el.focus({ preventScroll: true });
-      setAtEnd(end); props.onAtEndChange?.(end);
+      setAtEnd(end); if (typeof props.onAtEndChange === "function") props.onAtEndChange(end);
     }
   };
   const content = () => { if (following && props.autoScroll !== false) toEnd(); };
@@ -74,12 +83,12 @@ export function MessageScroller(props: MessageScrollerProps) {
   });
 
   return (
-    <div class={["ds-message-scroller", props.class]}>
+    <div class={["ds-message-scroller", cleanClass(props.class)]}>
       <div
         {...rest} ref={[(e: HTMLDivElement) => { el = e; }, props.ref]} tabindex="0" role="log"
-        aria-label={props.label ?? props["aria-label"] ?? "Messages"}
+        aria-label={named(props.label, named(props["aria-label"], "Messages"))}
         aria-live="polite" aria-relevant="additions"
-        aria-busy={props.busy ? "true" : undefined}
+        aria-busy={props.busy === true ? "true" : undefined}
         class="ds-message-scroller__viewport"
         data-at-end={atEnd() ? "" : undefined}
         onScroll={(e) => { sync(); callHandler(props.onScroll, e); }}
@@ -91,7 +100,7 @@ export function MessageScroller(props: MessageScrollerProps) {
         data-active={atEnd() ? "false" : "true"}
         tabindex={atEnd() ? "-1" : undefined}
         inert={atEnd()}
-        aria-label={props.buttonLabel ?? "Scroll to latest message"}
+        aria-label={named(props.buttonLabel, "Scroll to latest message")}
         onClick={jump}
       >
         <Icon name="arrow-down" fallback={arrowDown} size="sm" />

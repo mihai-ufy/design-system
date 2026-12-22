@@ -9,9 +9,9 @@ import "./MessageScroller.css";
 const props: PropRow[] = [
   ["autoScroll", "boolean", "true", "Follow new content while the reader is at the bottom, including content that grows in place (an image finishing loading). Scrolling away releases follow mode; the button re-engages it."],
   ["defaultScrollPosition", '"start" | "end"', '"end"', "Where the transcript opens."],
-  ["threshold", "number", "24", "Pixels from the bottom still counted as at the end."],
-  ["label", "string", '"Messages"', "Accessible name of the log region. An aria-label attribute is used when label is unset."],
-  ["buttonLabel", "string", '"Scroll to latest message"', "Accessible name of the jump button."],
+  ["threshold", "number", "24", "Pixels from the bottom still counted as at the end. A negative or non-finite value reads as the default."],
+  ["label", "string", '"Messages"', "Accessible name of the log region. A blank value falls through to an aria-label attribute, then to the default."],
+  ["buttonLabel", "string", '"Scroll to latest message"', "Accessible name of the jump button. A blank value reads as the default."],
   ["busy", "boolean", "false", "Sets aria-busy while a reply streams so announcements wait for the finished row."],
   ["onAtEndChange", "(atEnd: boolean) => void", "-", "Called with false when the log leaves the end (scrolled up, content grew with autoScroll off, or it opened at the start of a long transcript) and with true when it is back. The viewport carries data-at-end while at the end."],
   ["class", "string", "-", "Extra class names on the frame. Other div attributes, including ref, go to the scrollable viewport; its role, tabindex and live-region attributes are fixed."],
@@ -81,6 +81,19 @@ const add = () => setMsgs((m) => [...m, { user: m.length % 2 === 0, text: \`Mess
           <div class="msc__frame">
             <MessageScroller defaultScrollPosition="start" autoScroll={false} label="Start-anchored log">
               <For each={seed}>{(m) => <Row {...m} />}</For>
+            </MessageScroller>
+          </div>
+        </Example>
+      </Section>
+
+
+      <Section title="Long words">
+        <Example layout="column" align="stretch" minHeight={0} code={`<MessageScroller label="Long words">
+  <Bubble variant="secondary"><BubbleContent>Order a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6</BubbleContent></Bubble>
+</MessageScroller>`}>
+          <div class="msc__frame msc__frame--narrow">
+            <MessageScroller label="Long words">
+              <Bubble variant="secondary"><BubbleContent>Order a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6</BubbleContent></Bubble>
             </MessageScroller>
           </div>
         </Example>
