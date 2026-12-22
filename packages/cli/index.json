@@ -5000,6 +5000,94 @@
       "tokens": []
     },
     {
+      "name": "ImageList",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "image-list",
+      "import": {
+        "name": "ImageList",
+        "from": "@neaguio/design-system/image-list"
+      },
+      "file": "packages/core/src/components/ImageList.tsx",
+      "description": "A responsive image grid, MUI's ImageList in this system: a `<ul>` of `<li>` tiles fed by an `items` array. `standard` crops every tile to a fixed `rowHeight` with `object-fit: cover`; `quilted` keeps that grid but honours per-item `rows`/`cols` spans; `masonry` switches to CSS columns so each image keeps its natural aspect ratio. Captions overlay the tile on the grid variants and sit under the image in masonry. Degenerate props read as defaults: unknown variants as \"standard\", out-of-range `cols`/`gap`/`rowHeight` clamp, and items without a usable `src` drop out.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLUListElement>, \"children\" | \"aria-label\">"
+      ],
+      "props": [
+        {
+          "name": "items",
+          "type": "ImageListItem[]",
+          "required": true,
+          "description": "Images to draw. Non-arrays read as no images, and a list with none draws nothing."
+        },
+        {
+          "name": "variant",
+          "type": "ImageListVariant",
+          "required": false,
+          "default": "\"standard\"",
+          "description": "`standard`: uniform tiles cropped to `rowHeight`; `masonry`: natural heights in columns; `quilted`: tiles spanning `rows`/`cols`. Default \"standard\"; any other value reads as \"standard\"."
+        },
+        {
+          "name": "cols",
+          "type": "number",
+          "required": false,
+          "default": "3",
+          "description": "Number of columns. Default 3; clamped to 1…12."
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "required": false,
+          "default": "4",
+          "description": "Gap between tiles in pixels. Default 4; clamped to 0…32."
+        },
+        {
+          "name": "rowHeight",
+          "type": "number",
+          "required": false,
+          "default": "180",
+          "description": "Tile height in pixels for `standard` and `quilted`. Default 180; clamped to 40…480. Ignored by `masonry`."
+        },
+        {
+          "name": "lazy",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts: every image loads lazily. Default false."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-bg-alt",
+        "--ds-focus",
+        "--ds-font",
+        "--ds-image-list",
+        "--ds-image-list-cols",
+        "--ds-image-list-gap",
+        "--ds-image-list-row-height",
+        "--ds-leading-tight",
+        "--ds-on-primary",
+        "--ds-radius-md",
+        "--ds-space-2",
+        "--ds-space-3",
+        "--ds-text",
+        "--ds-text-secondary",
+        "--ds-text-sm",
+        "--ds-text-xs",
+        "--ds-weight-medium"
+      ]
+    },
+    {
       "name": "InlineCitation",
       "package": "@neaguio/design-system",
       "kind": "component",

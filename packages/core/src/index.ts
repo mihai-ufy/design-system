@@ -114,3 +114,4 @@ export { Tool, ToolStatus, ToolHeader, ToolContent, ToolInput, ToolOutput, type 
 export { Trace, TraceLine, TraceIcon, TraceTitle, TraceDescription, TraceCollapsible, TraceCollapsibleTrigger, TraceCollapsibleContent, TraceLink, type TraceStatus, type TraceProps, type TraceLineProps, type TraceCollapsibleProps, type TraceCollapsibleContentProps, type TraceLinkProps } from "./components/ai/Trace";
 export { BottomNavigation, type BottomNavigationProps, type BottomNavigationItem } from "./components/BottomNavigation";
 export { SpeedDial, type SpeedDialProps, type SpeedDialAction, type SpeedDialDirection } from "./components/SpeedDial";
+export { ImageList, type ImageListProps, type ImageListItem, type ImageListVariant } from "./components/ImageList";

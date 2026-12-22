@@ -9103,6 +9103,89 @@
         "Popover",
         "BottomNavigation"
       ]
+    },
+    {
+      "name": "ImageList",
+      "status": "available",
+      "category": "data-display",
+      "description": "Responsive image grid (MUI-style): a ul of li tiles fed by an items array. standard crops every tile to rowHeight with object-fit: cover; quilted keeps that grid but honours per-item rows/cols spans; masonry uses CSS columns so each image keeps its natural aspect ratio. Captions overlay grid tiles and sit under masonry images; safe hrefs link a tile. The library counterpart of MUI's ImageList.",
+      "keywords": [
+        "image-list",
+        "image list",
+        "gallery",
+        "photos",
+        "grid",
+        "masonry",
+        "quilted"
+      ],
+      "import": "ImageList",
+      "props": [
+        {
+          "name": "items",
+          "type": "ImageListItem[]",
+          "description": "Images to draw: each needs a non-blank src, with optional alt, title, subtitle, rows/cols (quilted only) and a safe href. Non-arrays read as no images, and a list with none draws nothing."
+        },
+        {
+          "name": "variant",
+          "type": "\"standard\" | \"masonry\" | \"quilted\"",
+          "default": "standard",
+          "description": "standard crops every tile to rowHeight; masonry keeps natural heights in columns; quilted honours per-item rows/cols spans. Any other value reads as \"standard\"."
+        },
+        {
+          "name": "cols",
+          "type": "number",
+          "default": "3",
+          "description": "Number of columns. Clamped to 1...12."
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "default": "4",
+          "description": "Gap between tiles in pixels. Clamped to 0...32."
+        },
+        {
+          "name": "rowHeight",
+          "type": "number",
+          "default": "180",
+          "description": "Tile height in pixels for standard and quilted. Clamped to 40...480. Ignored by masonry."
+        },
+        {
+          "name": "lazy",
+          "type": "boolean",
+          "default": "false",
+          "description": "Only boolean true counts: every image loads lazily."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name of the list. A blank or non-string name draws no attribute."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the root <ul>: id, data-*, and event handlers, etc."
+        }
+      ],
+      "example": "<ImageList items={[{ src: \"/mountain.jpg\", alt: \"Mountain valley\", title: \"Mountain valley\" }]} cols={3} aria-label=\"Photos\" />",
+      "useWhen": [
+        "a responsive grid of photos, thumbnails or covers",
+        "a gallery where standard, masonry or quilted layouts are needed"
+      ],
+      "avoidWhen": [
+        "sequential viewing (use Carousel)",
+        "rich cards with actions or text (use Card)"
+      ],
+      "related": [
+        "Carousel",
+        "Card",
+        "Avatar",
+        "AspectRatio"
+      ]
     }
   ]
 }
