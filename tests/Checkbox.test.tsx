@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Checkbox, type CheckboxProps } from "../src/components/Checkbox";
 
 const input = (c: HTMLElement) => c.querySelector("input")!;
@@ -51,10 +51,24 @@ describe("Checkbox", () => {
     [{ disabled: true }, { input: { ...base.input, disabled: "" }, root: { ...base.root, ...on("disabled") }, control: { ...base.control, ...on("disabled") } }],
     [{ name: "n", value: "v" }, { input: { ...base.input, name: "n", value: "v" } }],
     [{ label: "Accept terms", class: "mine", title: "Required" }, { root: { class: "ds-checkbox ds-checkbox--md mine", title: "Required" }, labels: ["Accept terms"] }],
+    // Degenerate props read as the default they draw as: unknown size is md, a truthy string is not boolean true,
+    // and blank name/value/title and a whitespace-only description draw nothing extra.
+    [{ size: "xl" as never }, {}],
+    [{ checked: "false" as never, defaultChecked: "false" as never, indeterminate: "false" as never, disabled: "false" as never, invalid: "false" as never, required: "false" as never }, {}],
+    [{ name: "", value: "", title: "" }, {}],
+    [{ description: "   " }, {}],
   ])("renders %j", async (props, expected) => {
     const { container } = mount(() => <Checkbox label="x" {...props} />);
     await settle();
     expect(look(container)).toEqual({ ...base, ...expected });
+  });
+
+  it("the drawn box is border-box at its declared size, so the border stays inside the 20px (16px at sm) outer size", () => {
+    useStyles("src/components/Checkbox.css");
+    const md = getComputedStyle(controls(mount(() => <Checkbox label="x" />).container)[0]);
+    expect([md.boxSizing, md.width, md.height]).toEqual(["border-box", "20px", "20px"]);
+    const sm = getComputedStyle(controls(mount(() => <Checkbox label="x" size="sm" />).container)[0]);
+    expect([sm.boxSizing, sm.width, sm.height]).toEqual(["border-box", "16px", "16px"]);
   });
 
   it("uncontrolled: a click on the box, the label or the input, or Space, toggles it and reports onChange; disabled ignores clicks, indeterminate stays set", async () => {
