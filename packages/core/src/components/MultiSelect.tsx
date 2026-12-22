@@ -21,7 +21,7 @@ const cleanValues = (raw: unknown): string[] => {
   return out;
 };
 
-/** Searchable multi select: chosen options appear as removable chips; Backspace removes the last one. */
+/** Searchable multi select: chosen options appear as removable chips; Backspace removes the last one. With `allowCustomValue`, typed text becomes a chip of its own. */
 export function MultiSelect(props: MultiSelectProps) {
   const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? [], (v) => { if (typeof props.onChange === "function") props.onChange(v); });
   return (
@@ -29,7 +29,7 @@ export function MultiSelect(props: MultiSelectProps) {
       {...props}
       multiple
       selected={cleanValues(value())}
-      onSelect={(v) => { const cur = cleanValues(value()); setValue(cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]); }}
+      onSelect={(v) => { if (v === null) return; const cur = cleanValues(value()); setValue(cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]); }}
       onRemoveLast={() => { const cur = cleanValues(value()); if (cur.length) setValue(cur.slice(0, -1)); }}
     />
   );

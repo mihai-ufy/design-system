@@ -14,6 +14,7 @@ const props: PropRow[] = [
   ["placeholder", "string", "-", "Shown when nothing is typed or selected."],
   ["hint / error", "string", "-", "Helper text; error marks the field invalid."],
   ["filter", "(option, query) => boolean", "substring", "Custom matching."],
+  ["allowCustomValue", "boolean", "false", "Free-solo (Autocomplete): typed text that matches no option is accepted as the value on Enter or blur."],
   ["disabled / name", "boolean / string", "-", "Disable; hidden input name for forms."],
   ["onChange", "(value: string | null) => void", "-", "Called when an option is chosen."],
   ["class / style", "string / JSX.CSSProperties | string", "-", "Class and inline style on the root wrapper."],
@@ -58,6 +59,12 @@ ${optionsSnippet}
         </Example>
       </Section>
 
+      <Section title="Free-solo (Autocomplete)" description="With allowCustomValue, text that matches no option is accepted as the value itself when you press Enter or leave the field, instead of being discarded. Text that spells an option's label is stored as that option's value.">
+        <Example minHeight={380} class="comboboxp__demo" code={`<Combobox label="Fruit" placeholder="Search fruit, or type your own..." options={fruits} allowCustomValue onChange={(value) => …} />`}>
+          <Combobox label="Fruit" placeholder="Search fruit, or type your own..." options={fruits} allowCustomValue onChange={(value) => console.log(value)} />
+        </Example>
+      </Section>
+
       <Section title="Long labels" description="An unbreakable label breaks inside the listbox, and a chip is capped at the control's width, so neither overflows a narrow screen.">
         <Example minHeight={380} class="comboboxp__demo" code={`<Combobox label="Term" options={[{ value: "long", label: "Supercalifragilisticexpialidociouspneumonoultramicroscopicsilicavolcanoconiosis" }]} />
 <MultiSelect label="Terms" options={[{ value: "long", label: "Supercalifragilisticexpialidociouspneumonoultramicroscopicsilicavolcanoconiosis" }]} defaultValue={["long"]} />`}>
@@ -77,7 +84,7 @@ ${optionsSnippet}
       <Section title="Guidelines">
         <DoDont
           do={["Use it for lists of roughly ten or more items.", "Show a clear empty state (\"No results\" is built in)."]}
-          dont={["Allow free text here; the value must be one of the options.", "Use it for short lists; use Select or Radio."]}
+          dont={["Accept free text without allowCustomValue; the value must be one of the options.", "Use it for short lists; use Select or Radio."]}
         />
       </Section>
 

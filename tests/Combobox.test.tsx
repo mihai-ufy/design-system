@@ -286,3 +286,107 @@ describe("Combobox degenerate props", () => {
     rect.mockRestore();
   });
 });
+
+describe("Combobox allowCustomValue (Autocomplete / free-solo)", () => {
+  it("commits typed free text on blur and keeps it in the input and hidden input", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <><Combobox label="F" options={opts} name="fruit" allowCustomValue onChange={fn} /><button>away</button></>);
+    await user.click(input(container));
+    await user.type(input(container), "pineapple"); await settle();
+    await user.click(container.querySelector("button")!); await settle();
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(fn).toHaveBeenCalledWith("pineapple");
+    expect(input(container).value).toBe("pineapple");
+    expect(input(container).getAttribute("aria-expanded")).toBe("false");
+    expect(container.querySelector<HTMLInputElement>("input[type=hidden]")!.value).toBe("pineapple");
+  });
+  it("commits free text on Enter when no option matches", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <Combobox label="F" options={opts} allowCustomValue onChange={fn} />);
+    await user.click(input(container));
+    await user.type(input(container), "zzz"); await settle();
+    await user.keyboard("{Enter}"); await settle();
+    expect(fn).toHaveBeenCalledWith("zzz");
+    expect(input(container).value).toBe("zzz");
+  });
+  it("Enter still picks the active option, and a disabled-only match commits the raw text", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <Combobox label="F" options={opts} allowCustomValue onChange={fn} />);
+    await user.click(input(container));
+    await user.type(input(container), "an"); await settle();
+    await user.keyboard("{Enter}"); await settle();
+    expect(fn).toHaveBeenLastCalledWith("banana");
+    const g = mount(() => <Combobox label="F" options={[{ value: "cherry-pie", label: "Cherry Pie", disabled: true }]} allowCustomValue onChange={fn} />);
+    await g.user.click(input(g.container));
+    await g.user.type(input(g.container), "Cherry Pie"); await settle();
+    await g.user.keyboard("{Enter}"); await settle();
+    expect(fn).toHaveBeenLastCalledWith("Cherry Pie");
+  });
+  it("normalises text that spells an option label to that option's value, trimming the ends", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <><Combobox label="F" options={opts} allowCustomValue onChange={fn} /><button>away</button></>);
+    await user.click(input(container));
+    await user.type(input(container), " BANANA "); await settle();
+    await user.click(container.querySelector("button")!); await settle();
+    expect(fn).toHaveBeenCalledWith("banana");
+    expect(input(container).value).toBe("Banana");
+  });
+  it("without allowCustomValue, typed text is still discarded on blur", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <><Combobox label="F" options={opts} defaultValue="apple" onChange={fn} /><button>away</button></>);
+    await user.click(input(container));
+    await user.type(input(container), "zzz"); await settle();
+    await user.click(container.querySelector("button")!); await settle();
+    expect(fn).not.toHaveBeenCalled();
+    expect(input(container).value).toBe("Apple");
+  });
+  it("only boolean true enables free-solo, and Escape discards typed text", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <Combobox label="F" options={opts} allowCustomValue={1 as unknown as boolean} onChange={fn} />);
+    await user.click(input(container));
+    await user.type(input(container), "zzz"); await settle();
+    await user.keyboard("{Escape}"); await settle();
+    expect(fn).not.toHaveBeenCalled();
+    expect(input(container).value).toBe("");
+    const g = mount(() => <Combobox label="F" options={opts} defaultValue="apple" allowCustomValue onChange={fn} />);
+    await g.user.click(input(g.container));
+    await g.user.type(input(g.container), "zzz"); await settle();
+    await g.user.keyboard("{Escape}"); await settle();
+    expect(fn).not.toHaveBeenCalled();
+    expect(input(g.container).value).toBe("Apple");
+  });
+  it("leaving a free-solo field blank clears a single value", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <><Combobox label="F" options={opts} defaultValue="apple" allowCustomValue onChange={fn} /><button>away</button></>);
+    await user.click(input(container));
+    await user.clear(input(container)); await settle();
+    await user.click(container.querySelector("button")!); await settle();
+    expect(fn).toHaveBeenCalledWith(null);
+    expect(input(container).value).toBe("");
+  });
+  it("is controlled by value for custom text too", async () => {
+    const [v, setV] = createSignal<string | null>(null);
+    const { container, user, settle } = mount(() => <Combobox label="F" options={opts} allowCustomValue value={v()} onChange={(x) => setV(x)} />);
+    await user.click(input(container));
+    await user.type(input(container), "kiwi"); await settle();
+    await user.keyboard("{Enter}"); await settle();
+    expect(v()).toBe("kiwi");
+    expect(input(container).value).toBe("kiwi");
+  });
+  it("MultiSelect turns typed free text into a chip, and re-typing a chip does not remove it", async () => {
+    const fn = vi.fn();
+    const { container, user, settle } = mount(() => <MultiSelect label="F" options={opts} allowCustomValue onChange={fn} />);
+    await user.click(input(container));
+    await user.type(input(container), "kiwi"); await settle();
+    await user.keyboard("{Enter}"); await settle();
+    expect(fn).toHaveBeenCalledWith(["kiwi"]);
+    expect(container.querySelector(".ds-combobox__chip")!.textContent).toContain("kiwi");
+    const g = mount(() => <MultiSelect label="F" options={opts} defaultValue={["kiwi"]} allowCustomValue onChange={fn} />);
+    fn.mockClear();
+    await g.user.click(input(g.container));
+    await g.user.type(input(g.container), "kiwi"); await settle();
+    await g.user.keyboard("{Enter}"); await settle();
+    expect(fn).not.toHaveBeenCalled();
+    expect(g.container.querySelector(".ds-combobox__chip")!.textContent).toContain("kiwi");
+  });
+});

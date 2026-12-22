@@ -2256,6 +2256,12 @@
           "description": "Custom filter; defaults to a case-insensitive substring match on the label."
         },
         {
+          "name": "allowCustomValue",
+          "type": "boolean",
+          "description": "Free-solo (Autocomplete): typed text that matches no option is committed as its own value on Enter or blur; a blank field clears a single value. Only boolean true counts.",
+          "default": "false"
+        },
+        {
           "name": "value",
           "type": "string | null",
           "description": "Controlled value."
@@ -2273,7 +2279,8 @@
       ],
       "useWhen": [
         "long option list needs filtering",
-        "single value from many"
+        "single value from many",
+        "free text with suggested options (allowCustomValue)"
       ],
       "related": [
         "Select",
@@ -3073,6 +3080,12 @@
           "name": "onChange",
           "type": "(value: string[]) => void",
           "description": "Called on change."
+        },
+        {
+          "name": "allowCustomValue",
+          "type": "boolean",
+          "description": "Free-solo: typed text that matches no option becomes a chip of its own.",
+          "default": "false"
         }
       ],
       "useWhen": [
