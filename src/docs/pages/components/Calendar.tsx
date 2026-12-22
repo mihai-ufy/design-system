@@ -41,7 +41,7 @@ export default function CalendarPage() {
         </Example>
       </Section>
 
-      <Section title="Narrow hosts" description="The grid is fluid: in a 160px host the columns shrink and the month title ellipsizes instead of pushing past the host.">
+      <Section title="Narrow hosts" description="The grid is fluid: in a 160px host the columns shrink and the month title ellipsizes instead of pushing past the host; below 140px the day digits shrink too, so two-digit days stay whole down to a 100px host.">
         <Example code={`<div style={{ width: "160px" }}>
   <Calendar defaultValue={new Date()} />
 </div>`}>
