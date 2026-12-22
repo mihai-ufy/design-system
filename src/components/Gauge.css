@@ -1,5 +1,5 @@
 @layer ds {
-.ds-gauge { position: relative; display: inline-flex; align-items: center; justify-content: center;
+.ds-gauge { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center;
   width: var(--ds-gauge-size, 64px); height: var(--ds-gauge-size, 64px); vertical-align: middle; }
 .ds-gauge--sm { --ds-gauge-size: 40px; font-size: var(--ds-text-xs); }
 .ds-gauge--md { --ds-gauge-size: 64px; font-size: var(--ds-text-sm); }
