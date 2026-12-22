@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { createSignal } from "solid-js";
 import { describe, it, expect, vi } from "vitest";
 import { mount } from "./helpers";
@@ -15,6 +16,12 @@ describe("parseAnsi", () => {
     const spans = parseAnsi("\u001b[92mg\u001b[39mn");
     expect(spans[0].cls).toBe("ds-terminal__fg-green");
     expect(spans[1].cls).toBe("");
+    // Extended colours draw in the default colour, and their operands are consumed, not read as SGR codes:
+    // 38;5;31 must not paint red, and the RGB operands 1;31;0 must not bold, paint red or reset.
+    const ext = parseAnsi("\u001b[38;5;31m256\u001b[38;2;1;31;0mtrue\u001b[31mred");
+    expect(ext.map((x) => x.text)).toEqual(["256", "true", "red"]);
+    expect(ext.map((x) => x.cls)).toEqual(["", "", "ds-terminal__fg-red"]);
+    expect(parseAnsi(null as never)).toEqual([]);
   });
 });
 
@@ -26,6 +33,11 @@ describe("Terminal", () => {
     expect(log.textContent).toBe("ok done");
     expect(container.querySelector(".ds-terminal__fg-green")!.textContent).toBe("done");
     expect(container.querySelector(".ds-terminal__cmd")!.textContent).toBe("npm test");
+    // A non-string output reads as empty, and a blank command draws no command element.
+    const bad = mount(() => <Terminal output={42 as never} command="   " />);
+    expect(bad.container.querySelector("[role=log]")!.textContent).toContain("No output yet.");
+    expect(bad.container.querySelector(".ds-terminal__cmd")).toBeNull();
+    expect(bad.container.querySelector<HTMLButtonElement>("[aria-label='Copy output']")!.disabled).toBe(true);
   });
   it("empty output shows placeholder and disables copy/clear", () => {
     const { container } = mount(() => <Terminal output="" onClear={() => {}} />);
@@ -67,5 +79,28 @@ describe("Terminal", () => {
     expect(body(mount(() => <Terminal output="" maxHeight={240} />).container)).toBe("240px");
     expect(body(mount(() => <Terminal output="" maxHeight="50vh" />).container)).toBe("50vh");
     expect(body(mount(() => <Terminal output="" maxHeight="none" />).container)).toBe("none");
+    // A non-finite, non-positive or unrecognised maxHeight reads as the 320px default; a bare number reads as pixels.
+    for (const v of [Number.NaN, Number.POSITIVE_INFINITY, 0, -5, "0px", "-3px", "garbage", "  "] as const)
+      expect(body(mount(() => <Terminal output="" maxHeight={v as never} />).container)).toBe("320px");
+    expect(body(mount(() => <Terminal output="" maxHeight="240" />).container)).toBe("240px");
+    expect(body(mount(() => <Terminal output="" maxHeight=" 50vh " />).container)).toBe("50vh");
+  });
+});
+
+describe("Terminal CSS", () => {
+  it("ANSI colours use distinct live tokens and the header is a 40px wrapping row", () => {
+    const css = readFileSync("src/components/ai/Terminal.css", "utf8");
+    const tokens = readFileSync("src/tokens/tokens.css", "utf8");
+    for (const [cls, token] of [
+      ["ds-terminal__fg-blue", "--ds-primary-text"], ["ds-terminal__fg-cyan", "--ds-info-text"],
+      ["ds-terminal__fg-magenta", "--ds-accent-text"], ["ds-terminal__fg-black", "--ds-text-secondary"],
+      ["ds-terminal__fg-white", "--ds-text"],
+    ] as const) expect(css).toContain(`.${cls} { color: var(${token}); }`);
+    expect(css).not.toContain("var(--ds-accent,");
+    // The new tokens exist in both themes, so no colour falls back to plain text in dark mode either.
+    expect(tokens.match(/--ds-info-text:/g)).toHaveLength(2);
+    expect(tokens.match(/--ds-accent-text:/g)).toHaveLength(2);
+    expect(css).toMatch(/\.ds-terminal__header \{[^}]*flex-wrap: wrap[^}]*box-sizing: border-box/);
+    expect(css).toMatch(/\.ds-terminal__header \.ds-btn, \.ds-terminal__header \.ds-badge \{ flex: none; \}/);
   });
 });

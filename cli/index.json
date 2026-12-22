@@ -11219,7 +11219,7 @@
           "name": "output",
           "type": "string",
           "required": true,
-          "description": "Raw output, may contain ANSI SGR colour codes."
+          "description": "Raw output, may contain ANSI SGR colour codes. A non-string value reads as empty."
         },
         {
           "name": "streaming",
@@ -11258,6 +11258,7 @@
       ],
       "tokens": [
         "--ds-accent",
+        "--ds-accent-text",
         "--ds-bg-alt",
         "--ds-border",
         "--ds-danger-text",
@@ -11265,6 +11266,7 @@
         "--ds-font",
         "--ds-font-mono",
         "--ds-info-text",
+        "--ds-primary-text",
         "--ds-radius-lg",
         "--ds-ring",
         "--ds-shadow-sm",
@@ -12958,11 +12960,12 @@
         "from": "@neaguio/design-system/terminal"
       },
       "file": "src/components/ai/Terminal.tsx",
-      "description": "Parses ANSI SGR codes (colours, bold, dim) into classed spans.",
+      "description": "Parses ANSI SGR codes (colours, bold, dim) into classed spans. Extended (256/truecolour) colours have no token here, so they draw in the default colour: their operands are consumed, never read as codes of their own.",
       "inherits": [],
       "props": [],
       "tokens": [
         "--ds-accent",
+        "--ds-accent-text",
         "--ds-bg-alt",
         "--ds-border",
         "--ds-danger-text",
@@ -12970,6 +12973,7 @@
         "--ds-font",
         "--ds-font-mono",
         "--ds-info-text",
+        "--ds-primary-text",
         "--ds-radius-lg",
         "--ds-ring",
         "--ds-shadow-sm",

@@ -11,7 +11,7 @@ const props: PropRow[] = [
   ["title", "JSX.Element", "\"Terminal\"", "Header label."],
   ["command", "string", "-", "Command shown next to the title."],
   ["onClear", "() => void", "-", "Shows a Clear button that calls this handler."],
-  ["maxHeight", "number | string", "320", "Max height of the scroll area: pixels, or any CSS length (\"50vh\", \"none\"). To fill a flex parent, pass \"none\" and stretch the Terminal (e.g. flex: 1 via class)."],
+  ["maxHeight", "number | string", "320", "Max height of the scroll area: pixels, or any CSS length (\"50vh\", \"none\"). To fill a flex parent, pass \"none\" and stretch the Terminal (e.g. flex: 1 via class). A non-finite, non-positive or unrecognised value reads as 320."],
   ["class", "string", "-", "Extra class names."],
 ];
 
@@ -83,6 +83,16 @@ export default function TerminalPage() {
       <Section title="Static" description="Finished output with ANSI colours, bold and dim codes.">
         <Example align="stretch" class="trm__demo" code={`<Terminal title="Output" output={"\\u001b[32m✓ built in 3.41s\\u001b[0m\\n"} />`}>
           <Terminal title="Output" output={lines.join("")} />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="The header wraps instead of crushing the Running badge, and the command ellipsizes, so a Terminal fits a 160px host.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Terminal title="Shell" command="npm run build -- --watch" output={lines.join("")} streaming onClear={() => setOutput("")} maxHeight={160} />
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Terminal title="Shell" command="npm run build -- --watch" output={lines.join("")} streaming onClear={() => setOutput("")} maxHeight={160} />
+          </div>
         </Example>
       </Section>
 
