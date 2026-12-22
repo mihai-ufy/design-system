@@ -8551,6 +8551,109 @@
       ]
     },
     {
+      "name": "Rating",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "rating",
+      "import": {
+        "name": "Rating",
+        "from": "@neaguio/design-system/rating"
+      },
+      "file": "packages/core/src/components/Rating.tsx",
+      "description": "A star rating input: one `role=\"radio\"` button per step in a `radiogroup`, so arrows move the rating (Up/Right up, Down/Left down, mirrored in RTL) and Home/End jump to the ends; the checked star is the single tab stop. With `precision={0.5}` each star splits into left and right half buttons. A click on the checked star keeps the rating — there is no way to clear it to 0 by pressing a star.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLDivElement>, \"onChange\" | \"onKeyDown\">"
+      ],
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": "Current rating (controlled). Non-numbers and NaN read as 0; infinities clamp to the ends; out-of-range and off-grid values snap to the nearest step."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false,
+          "description": "Initial rating when uncontrolled. Default 0 (unrated); cleaned the same way as `value`."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "default": "5",
+          "description": "Number of stars. Default 5; a non-finite, non-number or sub-1 value reads as 5, and the count caps at 10."
+        },
+        {
+          "name": "precision",
+          "type": "0.5 | 1",
+          "required": false,
+          "default": "1",
+          "description": "Smallest step. Default 1; only 0.5 counts, any other value reads as 1."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\"",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "description": "Star size. Default \"md\"; any other value reads as \"md\"."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts; shows the rating without making any star interactive. Default false."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts; disables every star. Default false."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "\"Rating\"",
+          "description": "Accessible name of the radiogroup. Wins over `aria-label`; a blank name reads as \"Rating\". Default \"Rating\"."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) = void",
+          "required": false,
+          "description": "Called with the new rating when a star is pressed or an arrow key moves it, also when controlled. Only a function counts."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "JSX.EventHandler<HTMLDivElement, KeyboardEvent>",
+          "required": false,
+          "description": "Forwarded to the root; when it prevents the default, the rating's own arrow-key handling is skipped."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-bg",
+        "--ds-primary",
+        "--ds-radius-sm",
+        "--ds-rating-star",
+        "--ds-space-1",
+        "--ds-text-muted",
+        "--ds-warning"
+      ]
+    },
+    {
       "name": "Reasoning",
       "package": "@neaguio/design-system",
       "kind": "component",

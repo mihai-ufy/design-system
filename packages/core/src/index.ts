@@ -44,6 +44,7 @@ export { Phone, type PhoneProps } from "./components/Phone";
 export { Popover, type PopoverProps } from "./components/Popover";
 export { Progress, type ProgressProps } from "./components/Progress";
 export { Radio, type RadioOption, type RadioProps } from "./components/Radio";
+export { Rating, type RatingProps } from "./components/Rating";
 export { RelativeTimeCard, type RelativeTimeCardProps } from "./components/RelativeTimeCard";
 export { Scroller, type ScrollerProps } from "./components/Scroller";
 export { ShowMore, type ShowMoreProps } from "./components/ShowMore";
