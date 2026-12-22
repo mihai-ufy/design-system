@@ -11573,32 +11573,38 @@
         {
           "name": "hint",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "Helper text shown below the field, linked with aria-describedby. A blank or non-string value draws nothing."
         },
         {
           "name": "error",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "Error message; marks the field invalid and replaces the hint. A blank or non-string value draws nothing and does not replace the hint."
         },
         {
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "required": false,
+          "default": "\"md\"",
           "values": [
             "sm",
             "md",
             "lg"
-          ]
+          ],
+          "description": "Control height and font size. Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "prefix",
           "type": "JSX.Element",
-          "required": false
+          "required": false,
+          "description": "Content before the input, such as an icon or https://. Blank content draws no affix."
         },
         {
           "name": "suffix",
           "type": "JSX.Element",
-          "required": false
+          "required": false,
+          "description": "Content after the input, such as a unit or .com. Blank content draws no affix."
         },
         {
           "name": "label",
