@@ -4,13 +4,13 @@ import { ShowMore } from "../../../components/ShowMore";
 import "./ShowMore.css";
 
 const props: PropRow[] = [
-  ["collapsedHeight", "number", "80", "Collapsed height in px."],
-  ["expanded", "boolean", "-", "Controlled state."],
-  ["defaultExpanded", "boolean", "false", "Initial state when uncontrolled."],
+  ["collapsedHeight", "number", "80", "Collapsed height in px. A non-finite or non-positive height reads as 80."],
+  ["expanded", "boolean", "-", "Controlled state. Only boolean true counts."],
+  ["defaultExpanded", "boolean", "false", "Initial state when uncontrolled. Only boolean true counts."],
   ["onChange", "(expanded: boolean) => void", "-", "Called with the new state when the toggle is pressed, also when controlled."],
-  ["moreLabel", "string", "\"Show more\"", "Label when collapsed."],
-  ["lessLabel", "string", "\"Show less\"", "Label when expanded."],
-  ["children", "JSX.Element", "-", "Content to clamp."],
+  ["moreLabel", "string", "\"Show more\"", "Label when collapsed. A blank label reads as \"Show more\"."],
+  ["lessLabel", "string", "\"Show less\"", "Label when expanded. A blank label reads as \"Show less\"."],
+  ["children", "JSX.Element", "-", "Content to clamp. Blank content draws nothing, toggle included."],
   ["class", "string", "-", "Extra class names."],
   ["style", "JSX.CSSProperties | string", "-", "Inline style on the root, e.g. --ds-showmore-fade."],
   ["...rest", "div attributes", "-", "id, data-*, aria-* and so on go to the root element."],
@@ -44,6 +44,20 @@ export default function ShowMorePage() {
           <ShowMore collapsedHeight={48} moreLabel="Read more" lessLabel="Read less">
             <p>Release notes: faster builds, a new Sidebar with an icon rail, keyboard-resizable panels, and a refreshed docs site with copyable examples on every page. Popovers and menus now follow the text direction.</p>
           </ShowMore>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="In a host narrower than the content, long words break inside the clamp instead of spilling past it, and the toggle keeps its 24px hit strip.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <ShowMore collapsedHeight={40}>
+    <p>Open https://example.com/a-very-long-unbreakable-path-segment for the full release notes.</p>
+  </ShowMore>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <ShowMore collapsedHeight={40}>
+              <p>Open https://example.com/a-very-long-unbreakable-path-segment for the full release notes.</p>
+            </ShowMore>
+          </div>
         </Example>
       </Section>
 
