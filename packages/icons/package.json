@@ -1,6 +1,6 @@
 {
   "name": "@neaguio/design-system-icons",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "SolidJS 2 icon layer for @neaguio/design-system: Icon, IconProvider, ICON_NAMES, and swappable Lucide, Tabler, Phosphor, Remix and Hugeicons sets.",
   "keywords": [
     "solid",

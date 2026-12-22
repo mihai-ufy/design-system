@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-22
+
 ### Changed
 
 - The published packages are now split into a workspace: `@neaguio/design-system` (components, tokens and theme), `@neaguio/design-system-icons` (the icon layer and icon sets), and `@neaguio/design-system-cli` (the `ds` command). Icon imports move from `@neaguio/design-system/icons/<set>` to `@neaguio/design-system-icons/sets/<set>`, and `Icon`/`IconProvider` come from `@neaguio/design-system-icons`; install the CLI separately as a dev dependency. The `ds` data files live in `packages/cli/`, and the generated index is built from both the core and icons barrels.

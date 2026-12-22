@@ -1,6 +1,6 @@
 {
   "name": "@neaguio/design-system-cli",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "ds command for @neaguio/design-system: find components and templates, inspect props and variants, and list design tokens.",
   "keywords": [
     "solid",
