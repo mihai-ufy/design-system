@@ -4564,6 +4564,97 @@
       ]
     },
     {
+      "name": "Fab",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "fab",
+      "import": {
+        "name": "Fab",
+        "from": "@neaguio/design-system/fab"
+      },
+      "file": "packages/core/src/components/Fab.tsx",
+      "description": "A floating action button: a prominent, elevated action (usually one icon, a label when `variant=\"extended\"`) that sits above the content it acts on. Unlike `IconButton` it is filled and large (40/56/64px, MUI's sizes), and unlike `SpeedDial` it does nothing on its own — the action runs on press. Placement (typically fixed in a corner) is the host's job, with `class` or `style`; `Fab` itself stays in flow. Every native button attribute is forwarded; `type` is always \"button\" and only boolean `true` disables or flattens it, so a stray string cannot submit a form or mute it. Give an icon-only `Fab` an accessible name with `aria-label`.",
+      "inherits": [
+        "JSX.ButtonHTMLAttributes<HTMLButtonElement>"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "FabVariant",
+          "required": false,
+          "default": "\"circular\"",
+          "description": "Shape: \"circular\" is a round icon button, \"rounded\" the same with soft corners, \"extended\" a pill that also carries a label. Default \"circular\"; any other value reads as \"circular\"."
+        },
+        {
+          "name": "color",
+          "type": "FabColor",
+          "required": false,
+          "default": "\"primary\"",
+          "description": "Colour treatment. Default \"primary\"; any other value reads as \"primary\"."
+        },
+        {
+          "name": "size",
+          "type": "FabSize",
+          "required": false,
+          "default": "\"md\"",
+          "description": "Square hit area for circular/rounded (40, 56 or 64px), and the height for \"extended\". Default \"md\"; any other value reads as \"md\"."
+        },
+        {
+          "name": "disableElevation",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts. Drops the elevation shadow. Default false."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts. Default false."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "The icon (usually an `<Icon>`), plus a label span for `variant=\"extended\"`. Blank or empty children draw nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-bg-alt",
+        "--ds-border",
+        "--ds-duration-fast",
+        "--ds-ease-standard",
+        "--ds-focus",
+        "--ds-glow-primary",
+        "--ds-on-primary",
+        "--ds-primary",
+        "--ds-primary-hover",
+        "--ds-primary-soft",
+        "--ds-primary-text",
+        "--ds-radius-full",
+        "--ds-radius-lg",
+        "--ds-ring",
+        "--ds-shadow-md",
+        "--ds-shadow-sm",
+        "--ds-space-2",
+        "--ds-space-3",
+        "--ds-space-4",
+        "--ds-space-6",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-md",
+        "--ds-text-sm",
+        "--ds-weight-medium"
+      ]
+    },
+    {
       "name": "Feedback",
       "package": "@neaguio/design-system",
       "kind": "component",

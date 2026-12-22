@@ -1,0 +1,33 @@
+@layer ds {
+/* Floating action button: a filled, elevated 40/56/64px action (MUI's sizes) above
+   the content, unlike the small tonal IconButton and unlike SpeedDial's main
+   button it does nothing but run its action. Circular and rounded keep a square
+   hit area; extended is a pill whose height follows the size and whose width
+   follows the icon and label. The primary colour is the only filled one that
+   carries text on a fill; secondary is a primary-soft tint, default a surface. */
+.ds-fab { box-sizing: border-box; display: inline-grid; place-items: center; flex: none; margin: 0; padding: 0;
+  border: 1px solid transparent; font: inherit; font-weight: var(--ds-weight-medium); cursor: pointer;
+  box-shadow: var(--ds-shadow-md);
+  transition: background var(--ds-duration-fast) var(--ds-ease-standard), color var(--ds-duration-fast) var(--ds-ease-standard),
+    border-color var(--ds-duration-fast) var(--ds-ease-standard), box-shadow var(--ds-duration-fast) var(--ds-ease-standard); }
+.ds-fab--sm { width: 40px; height: 40px; }
+.ds-fab--md { width: 56px; height: 56px; }
+.ds-fab--lg { width: 64px; height: 64px; }
+.ds-fab--circular, .ds-fab--extended { border-radius: var(--ds-radius-full); }
+.ds-fab--rounded { border-radius: var(--ds-radius-lg); }
+.ds-fab--extended { display: inline-flex; align-items: center; gap: var(--ds-space-2); width: auto; }
+.ds-fab--extended.ds-fab--sm { padding-inline: var(--ds-space-3); font-size: var(--ds-text-sm); }
+.ds-fab--extended.ds-fab--md { padding-inline: var(--ds-space-4); font-size: var(--ds-text-md); }
+.ds-fab--extended.ds-fab--lg { padding-inline: var(--ds-space-6); font-size: var(--ds-text-md); }
+.ds-fab--primary { background: var(--ds-primary); color: var(--ds-on-primary); }
+.ds-fab--primary:hover:not(:disabled) { background: var(--ds-primary-hover); }
+.ds-fab--secondary { background: var(--ds-primary-soft); color: var(--ds-primary-text); }
+.ds-fab--secondary:hover:not(:disabled) { box-shadow: var(--ds-glow-primary); }
+.ds-fab--default { background: var(--ds-surface); color: var(--ds-text); border-color: var(--ds-border); }
+.ds-fab--default:hover:not(:disabled) { background: var(--ds-bg-alt); }
+.ds-fab:active:not(:disabled) { box-shadow: var(--ds-shadow-sm); }
+.ds-fab--flat { box-shadow: none; }
+.ds-fab--flat:active:not(:disabled) { box-shadow: none; }
+.ds-fab:focus-visible { outline: 1px solid var(--ds-focus); outline-offset: 2px; box-shadow: var(--ds-ring); }
+.ds-fab:disabled { opacity: 0.55; cursor: default; }
+}
