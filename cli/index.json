@@ -12113,26 +12113,26 @@
           "type": "boolean",
           "required": false,
           "default": "undefined",
-          "description": "Controlled expanded state: a press then only calls onOpenChange. Default undefined (uncontrolled)."
+          "description": "Controlled expanded state: a press then only calls onOpenChange. Default undefined (uncontrolled). Only a boolean counts."
         },
         {
           "name": "defaultOpen",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Initial expanded state when uncontrolled. Default false."
+          "description": "Initial expanded state when uncontrolled. Default false. Only boolean `true` counts."
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) = void",
           "required": false,
-          "description": "Called with the new state when the header is pressed, also when controlled."
+          "description": "Called with the new state when the header is pressed, also when controlled. Only a function counts."
         },
         {
           "name": "class",
           "type": "string",
           "required": false,
-          "description": "Extra class names on the root <div>."
+          "description": "Extra class names on the root <div>. Only a non-blank string counts."
         }
       ],
       "tokens": [
@@ -12217,27 +12217,27 @@
           "name": "name",
           "type": "string",
           "required": true,
-          "description": "Tool name, e.g. \"web_search\", in monospace."
+          "description": "Tool name, e.g. \"web_search\", in monospace. A blank or non-string name draws no name."
         },
         {
           "name": "detail",
           "type": "string",
           "required": false,
           "default": "none",
-          "description": "What the call does, e.g. the command or file path. Shown after the name, truncated, with the full text as a tooltip. Default none."
+          "description": "What the call does, e.g. the command or file path. Shown after the name, truncated, with the full text as a tooltip. Default none. A blank one draws nothing."
         },
         {
           "name": "state",
           "type": "ToolState",
           "required": true,
-          "description": "Shown as a ToolStatus badge."
+          "description": "Shown as a ToolStatus badge. An unknown value draws an \"Unknown\" badge."
         },
         {
           "name": "duration",
           "type": "string",
           "required": false,
           "default": "none",
-          "description": "Duration text after the badge, e.g. \"1.2s\". Default none."
+          "description": "Duration text after the badge, e.g. \"1.2s\". Default none. A blank one draws nothing."
         }
       ],
       "tokens": [
@@ -12276,7 +12276,7 @@
         "from": "@neaguio/design-system/tool"
       },
       "file": "src/components/ai/Tool.tsx",
-      "description": "The call's parameters under a \"Parameters\" heading, pretty-printed as JSON in a CodeBlock (with a Copy button).",
+      "description": "The call's parameters under a \"Parameters\" heading, pretty-printed as JSON in a CodeBlock (with a Copy button). Renders nothing while `input` is undefined or not serializable (a function, a symbol).",
       "inherits": [],
       "props": [],
       "tokens": [
@@ -12323,21 +12323,21 @@
           "type": "unknown",
           "required": false,
           "default": "none",
-          "description": "Result, in a CodeBlock under a \"Result\" heading: strings as they are, other values pretty-printed as JSON. Default none."
+          "description": "Result, in a CodeBlock under a \"Result\" heading: strings as they are, other values pretty-printed as JSON. Default none. A non-string value that is not serializable (a function, a symbol) draws nothing."
         },
         {
           "name": "errorText",
           "type": "string",
           "required": false,
           "default": "none",
-          "description": "Error message under an \"Error\" heading, in a role=\"alert\" box that replaces the output. Default none."
+          "description": "Error message under an \"Error\" heading, in a role=\"alert\" box that replaces the output. Default none. A blank one reads as no error."
         },
         {
           "name": "language",
           "type": "string",
           "required": false,
           "default": "\"json\"",
-          "description": "Label shown above the result (no syntax highlighting). Default \"json\" for structured output, \"text\" for strings."
+          "description": "Label shown above the result (no syntax highlighting). Default \"json\" for structured output, \"text\" for strings. A blank one reads as the default."
         }
       ],
       "tokens": [
