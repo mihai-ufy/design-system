@@ -13,6 +13,8 @@
 /* A long label wraps inside the main button instead of pushing the toggle (and the page) past the container. */
 .ds-split__main.ds-btn { border-start-end-radius: 0; border-end-end-radius: 0; min-width: 0; white-space: normal; text-align: center; overflow-wrap: break-word; }
 .ds-split--full > .ds-split__main.ds-btn { flex: 1 1 auto; width: auto; }
+/* The label is a flex item of the button: without min-width: 0 its unbreakable word set the button's min-content and spilled both ways in a narrow host instead of breaking inside. */
+.ds-split__main.ds-btn > .ds-btn__label { min-width: 0; overflow-wrap: anywhere; }
 /* The toggle overlaps the main button's end border by 1px, for every variant, so the seam is one border: two borders
    and a 1px gap of page background between them (a 3px seam for the bordered secondary and danger, a visible line
    for the solid primary and ghost) was the join before. */

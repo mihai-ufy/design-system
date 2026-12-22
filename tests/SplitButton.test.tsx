@@ -12,7 +12,7 @@ const toggle = (c: HTMLElement) => c.querySelector<HTMLButtonElement>(".ds-split
 const menu = () => document.querySelector<HTMLElement>("[role=menu]");
 
 describe("SplitButton", () => {
-  it.each<{ name: string; props: Partial<SplitButtonProps>; wrapper: string; main: string; toggle: string; label: string; busy: string | null }>([
+  it.each<{ name: string; props: Partial<SplitButtonProps>; items?: MenuEntry[]; wrapper: string; main: string; toggle: string; label: string; busy: string | null; mainDisabled?: boolean; toggleDisabled?: boolean }>([
     {
       name: "defaults",
       props: {},
@@ -60,13 +60,76 @@ describe("SplitButton", () => {
       busy: null,
       toggleDisabled: true,
     },
+    {
+      name: "unknown variant and size read as primary/md",
+      props: { variant: "bogus" as SplitButtonProps["variant"], size: "xl" as SplitButtonProps["size"] },
+      wrapper: "ds-split ds-split--md",
+      main: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__main",
+      toggle: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__toggle",
+      label: "More actions",
+      busy: null,
+    },
+    {
+      name: "a whitespace menuLabel reads as the default",
+      props: { menuLabel: "   " },
+      wrapper: "ds-split ds-split--md",
+      main: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__main",
+      toggle: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__toggle",
+      label: "More actions",
+      busy: null,
+    },
+    {
+      name: "disabled as a string disables nothing",
+      props: { disabled: "false" as unknown as boolean },
+      wrapper: "ds-split ds-split--md",
+      main: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__main",
+      toggle: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__toggle",
+      label: "More actions",
+      busy: null,
+      mainDisabled: false,
+      toggleDisabled: false,
+    },
+    {
+      name: "only disabled items disables the toggle",
+      props: {},
+      items: [{ label: "Copy", disabled: true }, { label: "Paste", disabled: true }],
+      wrapper: "ds-split ds-split--md",
+      main: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__main",
+      toggle: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__toggle",
+      label: "More actions",
+      busy: null,
+      toggleDisabled: true,
+    },
+    {
+      name: "undefined items disable the toggle without throwing",
+      props: {},
+      items: undefined as unknown as MenuEntry[],
+      wrapper: "ds-split ds-split--md",
+      main: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__main",
+      toggle: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__toggle",
+      label: "More actions",
+      busy: null,
+      toggleDisabled: true,
+    },
+    {
+      name: "null entries and a group without items disable the toggle",
+      props: {},
+      items: [null, { type: "group", label: "G" } as unknown as MenuEntry],
+      wrapper: "ds-split ds-split--md",
+      main: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__main",
+      toggle: "ds-btn ds-btn--primary ds-btn--md ds-btn--square ds-split__toggle",
+      label: "More actions",
+      busy: null,
+      toggleDisabled: true,
+    },
   ])("renders the main button and the toggle: $name", (c) => {
-    const items = c.items ?? mk().items;
+    const items = "items" in c ? c.items : mk().items;
     const { container } = mount(() => <SplitButton items={items} {...c.props}>Run</SplitButton>);
     expect(container.querySelector(".ds-split")!.className.trim()).toBe(c.wrapper);
     expect(main(container).textContent).toBe("Run");
     expect(main(container).className.trim()).toBe(c.main);
     expect(main(container).getAttribute("aria-busy")).toBe(c.busy);
+    expect(main(container).disabled).toBe(!!c.mainDisabled);
     // items and menuLabel are for the menu, not attributes of the main button.
     for (const a of ["items", "menulabel"]) expect(main(container).hasAttribute(a)).toBe(false);
     expect(toggle(container).className.trim()).toBe(c.toggle);
@@ -106,5 +169,18 @@ describe("SplitButton", () => {
     await user.click(toggle(container)); await settle();
     expect(menu()).toBeNull();
     expect(fn).not.toHaveBeenCalled();
+  });
+  it("drops unusable entries but keeps usable ones", async () => {
+    const fn = vi.fn();
+    const items = [null, { label: "Copy", onSelect: fn }, { type: "group", label: "G", items: [] }, { label: "Evil", href: "javascript:alert(1)", onSelect: "yes" as unknown as () => void }] as unknown as MenuEntry[];
+    const { container, user } = mount(() => <SplitButton items={items}>Run</SplitButton>);
+    await user.click(toggle(container)); await settle();
+    const mi = Array.from(document.querySelectorAll("[role=menuitem]"));
+    expect(mi.map((m) => m.textContent)).toEqual(["Copy", "Evil"]);
+    expect(mi[1].tagName).toBe("DIV");
+    expect(mi[1].hasAttribute("href")).toBe(false);
+    await user.click(mi[0]); await settle();
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(menu()).toBeNull();
   });
 });
