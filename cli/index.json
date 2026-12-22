@@ -2219,27 +2219,27 @@
           "type": "string",
           "required": false,
           "default": "\"Conversation\"",
-          "description": "Accessible name for the conversation log. Default \"Conversation\"."
+          "description": "Accessible name for the conversation log. Default \"Conversation\"; a blank or non-string value reads as the default."
         },
         {
           "name": "threshold",
           "type": "number",
           "required": false,
           "default": "32",
-          "description": "Pixel distance from the bottom within which the thread is considered \"at bottom\". Default 32."
+          "description": "Pixel distance from the bottom within which the thread is considered \"at bottom\". Default 32; a negative or non-finite value reads as the default."
         },
         {
           "name": "height",
           "type": "string",
           "required": false,
           "default": "\"28rem\"",
-          "description": "Height of the scroll viewport (CSS value). Default \"28rem\"."
+          "description": "Height of the scroll viewport (CSS value). Default \"28rem\"; a blank or unusable value reads as the default."
         },
         {
           "name": "class",
           "type": "string",
           "required": false,
-          "description": "Extra class on the root section. Chat takes no other HTML attributes."
+          "description": "Extra class on the root section. Chat takes no other HTML attributes; a blank or non-string value adds nothing."
         },
         {
           "name": "children",
@@ -2294,34 +2294,34 @@
           "name": "onSend",
           "type": "(text: string) = void",
           "required": true,
-          "description": "Called with the trimmed text on Enter or Send, then the field clears. Blank text is never sent."
+          "description": "Called with the trimmed text on Enter or Send, then the field clears. Blank text is never sent; a non-function reads as no handler."
         },
         {
           "name": "busy",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "While true the send button becomes a Stop button calling onStop, and Enter does not send. Default false."
+          "description": "While true the send button becomes a Stop button calling onStop, and Enter does not send. Default false; only boolean true counts."
         },
         {
           "name": "onStop",
           "type": "() = void",
           "required": false,
-          "description": "Called by the Stop button."
+          "description": "Called by the Stop button; a non-function reads as no handler."
         },
         {
           "name": "placeholder",
           "type": "string",
           "required": false,
           "default": "\"Send",
-          "description": "Default \"Send a message...\"."
+          "description": "Default \"Send a message...\"; a blank or non-string value reads as the default."
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
           "default": "\"Message\"",
-          "description": "Accessible name of the field. Default \"Message\"."
+          "description": "Accessible name of the field. Default \"Message\"; a blank or non-string value reads as the default."
         }
       ],
       "tokens": [
@@ -2369,20 +2369,20 @@
             "assistant",
             "system"
           ],
-          "description": "\"user\" sits at the end in an inverted bubble; \"system\" is a centred note without avatar, label, meta or streaming state."
+          "description": "\"user\" sits at the end in an inverted bubble; \"system\" is a centred note without avatar, label, meta or streaming state. Any other value reads as \"assistant\"."
         },
         {
           "name": "name",
           "type": "string",
           "required": false,
           "default": "\"You\"",
-          "description": "Display name used for the avatar and the label (\"<name> message\"). Default \"You\" for user, else \"Assistant\"."
+          "description": "Display name used for the avatar and the label (\"<name> message\"). Default \"You\" for user, else \"Assistant\"; a blank or non-string value reads as the default."
         },
         {
           "name": "streaming",
           "type": "boolean",
           "required": false,
-          "description": "Sets aria-busy and shows a blinking caret after the content."
+          "description": "Sets aria-busy and shows a blinking caret after the content. Only boolean true counts."
         },
         {
           "name": "meta",
