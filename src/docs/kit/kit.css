@@ -40,7 +40,8 @@
 .doc-section > :is(.doc-example, .doc-code, .doc-props, .doc-dodont) + :is(p, ul, ol) { margin-top: var(--ds-space-4); }
 
 /* ---------- Example: preview canvas + folded code ---------- */
-.doc-example { overflow: hidden; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-text); line-height: var(--ds-leading-normal); }
+/* overflow-y stays visible: a popup demo (combobox list, menu, tooltip) opens above or below its anchor and must not be clipped by the preview box; horizontal overflow is still contained. */
+.doc-example { overflow-x: hidden; overflow-y: visible; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); color: var(--ds-text); line-height: var(--ds-leading-normal); }
 .doc-example__preview { position: relative; display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: var(--ds-space-3);
   box-sizing: border-box; padding: var(--ds-space-12) var(--ds-space-8); font-size: var(--ds-text-input); }
 .doc-example__preview[data-layout="column"] { flex-direction: column; flex-wrap: nowrap; }

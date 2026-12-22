@@ -1,6 +1,6 @@
 import "./field-base.css";
 import "./Combobox.css";
-import { createEffect, createMemo, createSignal, createUniqueId, For, Show } from "solid-js";
+import { createEffect, createMemo, createSignal, createUniqueId, For, Show, onCleanup } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { useControllable } from "./useControllable";
 import { Icon } from "../icons/Icon";
@@ -56,6 +56,24 @@ function cleanOptions(raw: unknown): CleanOption[] {
 /** A string with something in it, as given; anything else (blank, non-string) reads as none. */
 const usableText = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
 
+/**
+ * A class value with no degenerate entries: a non-blank string, or an array with its non-string/blank entries
+ * dropped. A number such as `class={123}` (or an object, whose keys Solid would turn into classes) draws no class.
+ */
+function cleanClass(value: unknown): string | string[] | undefined {
+  if (typeof value === "string") return value.trim() ? value : undefined;
+  if (Array.isArray(value)) {
+    const cleaned: string[] = [];
+    for (const entry of value) {
+      const c = cleanClass(entry);
+      if (typeof c === "string") cleaned.push(c);
+      else if (c) cleaned.push(...c);
+    }
+    return cleaned.length ? cleaned : undefined;
+  }
+  return undefined;
+}
+
 /** Selected values as drawn: an array of non-empty strings only, so a stray entry draws no blank chip or hidden input. */
 function cleanSelected(raw: unknown): string[] {
   return Array.isArray(raw) ? raw.filter((v): v is string => typeof v === "string" && v !== "") : [];
@@ -91,19 +109,36 @@ export function ComboboxBase(props: ComboboxBaseProps) {
   // Disabled options are never the active one (Select does the same): opening lands on the selected enabled
   // option, else the first enabled one, and arrows skip over disabled ones instead of dead-ending on Enter.
   const firstEnabled = (list: ComboboxOption[]) => list.findIndex((o) => !o.disabled);
+  const fitsBelow = () => typeof window !== "undefined" && !!anchorEl && anchorEl.getBoundingClientRect().bottom + 248 > window.innerHeight;
   const show = () => {
     if (open()) return;
     const list = shown();
     const sel = selected();
     const found = list.findIndex((o) => sel.includes(o.value) && !o.disabled);
     setActive(Math.max(0, found >= 0 ? found : firstEnabled(list)));
-    if (typeof window !== "undefined" && anchorEl) setUp(anchorEl.getBoundingClientRect().bottom + 248 > window.innerHeight);
+    setUp(fitsBelow());
     setOpen(true);
   };
+  // `up` is decided at open time, but scrolling or resizing can carry the anchor past the viewport bottom while
+  // the list is open (the spec's listbox_inside_viewport caught exactly that): re-decide on either, while open.
+  createEffect(open, (isOpen) => {
+    if (!isOpen || typeof window === "undefined") return;
+    const update = () => setUp(fitsBelow());
+    window.addEventListener("resize", update);
+    window.addEventListener("scroll", update, true);
+    onCleanup(() => { window.removeEventListener("resize", update); window.removeEventListener("scroll", update, true); });
+  });
   const pick = (o: ComboboxOption | undefined) => {
     if (!o || o.disabled) return;
     props.onSelect(o.value);
-    if (isMultiple()) { setQuery(""); setTyping(false); } else close();
+    if (isMultiple()) {
+      // The list un-filters as the query clears, so an index kept from the filtered list would name a
+      // different option: point at the picked one, so a following Enter re-picks it instead of another.
+      setQuery(""); setTyping(false);
+      // Index into the full option list, not shown(): shown() still reads the filtered list in this batch.
+      const i = options().findIndex((x) => x.value === o.value);
+      if (i >= 0) setActive(i);
+    } else close();
   };
   // Focus stays in the input, so the browser does not scroll the list to the active option by itself.
   createEffect(() => (open() ? shown()[active()]?.value : undefined), (v) => {
@@ -133,7 +168,7 @@ export function ComboboxBase(props: ComboboxBaseProps) {
     }
   };
   return (
-    <div class={["ds-field ds-combobox", props.class]} style={props.style}>
+    <div class={["ds-field ds-combobox", cleanClass(props.class)]} style={props.style}>
       <Show when={labelText()}>
         <label class="ds-field__label" for={id}>{labelText()}</label>
       </Show>
@@ -144,7 +179,7 @@ export function ComboboxBase(props: ComboboxBaseProps) {
               <span class="ds-combobox__chip">
                 {labelOf(v)}
                 <button type="button" class="ds-combobox__chip-remove" tabindex="-1" disabled={isDisabled()}
-                  aria-label={`Remove ${labelOf(v)}`} onClick={() => { props.onSelect(v); if (!isDisabled()) inputEl?.focus(); }}><Icon name="x" fallback={x} size={12} /></button>
+                  aria-label={`Remove ${labelOf(v)}`} onClick={() => { if (isDisabled()) return; props.onSelect(v); inputEl?.focus(); }}><Icon name="x" fallback={x} size={12} /></button>
               </span>
             )}</For>
           </Show>
@@ -209,6 +244,6 @@ export interface ComboboxProps extends Omit<ComboboxBaseProps, "selected" | "mul
 
 /** Searchable single select: type to filter, arrows to move, Enter to choose. */
 export function Combobox(props: ComboboxProps) {
-  const [value, setValue] = useControllable<string | null>(() => props.value, props.defaultValue ?? null, (v) => props.onChange?.(v));
+  const [value, setValue] = useControllable<string | null>(() => props.value, props.defaultValue ?? null, (v) => { if (typeof props.onChange === "function") props.onChange(v); });
   return <ComboboxBase {...props} selected={typeof value() === "string" && value() ? [value()!] : []} onSelect={setValue} />;
 }
