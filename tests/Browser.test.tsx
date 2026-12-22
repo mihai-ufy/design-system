@@ -1,28 +1,46 @@
 import { describe, it, expect } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { Browser } from "../src/components/Browser";
 
 describe("Browser", () => {
-  it("renders children in the body under an aria-hidden bar of 3 dots, with the url only when given", () => {
-    const { container } = mount(() => <Browser url="example.com"><p class="kid">hi</p></Browser>);
+  // The url cases fold into the structure test: a blank, padded or non-string url draws no (or a trimmed) pill,
+  // while the bar, dots and body hold either way; the CSS guards ride on the same mounts.
+  it.each([
+    { url: "example.com", pill: "example.com" },
+    { url: "  example.com/dashboard  ", pill: "example.com/dashboard" },
+    { url: "   ", pill: null },
+    { url: undefined, pill: null },
+    { url: 123 as unknown as string, pill: null },
+    { url: 0 as unknown as string, pill: null },
+  ])("url $url draws pill $pill over children in the body under an aria-hidden bar of 3 dots", ({ url, pill }) => {
+    useStyles("src/components/Browser.css");
+    const { container } = mount(() => <Browser url={url}><p class="kid">hi</p></Browser>);
     expect(container.querySelector(".ds-browser__body .kid")!.textContent).toBe("hi");
     const bar = container.querySelector(".ds-browser__bar")!;
     expect(bar.getAttribute("aria-hidden")).toBe("true");
     expect(bar.querySelectorAll(".ds-browser__dots i").length).toBe(3);
-    expect(bar.querySelector(".ds-browser__url")!.textContent).toBe("example.com");
-    const bare = mount(() => <Browser />).container;
-    expect(bare.querySelectorAll(".ds-browser__bar .ds-browser__dots i").length).toBe(3);
-    expect(bare.querySelector(".ds-browser__url")).toBeNull();
+    const urlEl = container.querySelector(".ds-browser__url");
+    expect(urlEl?.textContent ?? null).toBe(pill);
+    // The frame and body cap at their host and the body breaks long words inside instead of scrolling sideways.
+    expect(getComputedStyle(container.querySelector(".ds-browser")!).maxWidth).toBe("100%");
+    expect(getComputedStyle(container.querySelector(".ds-browser__dots")!).flexShrink).toBe("0");
+    expect(getComputedStyle(container.querySelector(".ds-browser__body")!).overflowWrap).toBe("anywhere");
   });
-  it("merges class and forwards attributes without leaking url or children", () => {
-    const el = mount(() => <Browser class="c" id="b" role="figure" aria-label="Preview" url="u">kid</Browser>).container.firstElementChild!;
-    expect(el.className).toBe("ds-browser c");
+  // The class cases fold into the forwarding test: a non-string or blank class draws none, a usable one merges,
+  // and other attributes forward without leaking url or children.
+  it.each([
+    { cls: "c", expected: "ds-browser c" },
+    { cls: undefined, expected: "ds-browser" },
+    { cls: "", expected: "ds-browser" },
+    { cls: "   ", expected: "ds-browser" },
+    { cls: 123 as unknown as string, expected: "ds-browser" },
+    { cls: true as unknown as string, expected: "ds-browser" },
+  ])("class $cls draws $expected and forwards attributes without leaking url or children", ({ cls, expected }) => {
+    const el = mount(() => <Browser class={cls} id="b" role="figure" aria-label="Preview" url="u">kid</Browser>).container.firstElementChild!;
+    expect(el.className).toBe(expected);
     expect(el.id).toBe("b");
     expect(el.getAttribute("role")).toBe("figure");
     expect(el.getAttribute("aria-label")).toBe("Preview");
     expect([...el.attributes].map((a) => a.name).sort()).toEqual(["aria-label", "class", "id", "role"]);
-    const bare = mount(() => <Browser url="u" class="k">kid</Browser>).container.firstElementChild!;
-    expect([...bare.attributes].map((a) => a.name)).toEqual(["class"]);
-    expect(mount(() => <Browser />).container.firstElementChild!.className).toBe("ds-browser");
   });
 });

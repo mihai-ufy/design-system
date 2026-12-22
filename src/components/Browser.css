@@ -1,9 +1,11 @@
 @layer ds {
-.ds-browser { border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); overflow: hidden; box-shadow: var(--ds-shadow-sm); }
-.ds-browser__bar { display: flex; align-items: center; gap: var(--ds-space-3); padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); background: var(--ds-bg); }
-.ds-browser__dots { display: inline-flex; gap: 6px; }
+.ds-browser { box-sizing: border-box; min-width: 0; max-width: 100%; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg); background: var(--ds-surface); overflow: hidden; box-shadow: var(--ds-shadow-sm); }
+.ds-browser__bar { box-sizing: border-box; display: flex; align-items: center; gap: var(--ds-space-3); min-width: 0; max-width: 100%; padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); background: var(--ds-bg); }
+.ds-browser__dots { display: inline-flex; flex: none; gap: 6px; }
 .ds-browser__dots i { width: 10px; height: 10px; border-radius: var(--ds-radius-full); background: var(--ds-border); }
-.ds-browser__url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px var(--ds-space-3);
+.ds-browser__url { box-sizing: border-box; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px var(--ds-space-3);
   font-size: var(--ds-text-xs); color: var(--ds-text-muted); background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); }
-.ds-browser__body { padding: var(--ds-space-4); }
+/* The body gives up width first and breaks long words inside: an unbreakable word in a 160px host measured
+   scrollWidth 478 against clientWidth 158 (clipped by the frame's overflow) before this. */
+.ds-browser__body { box-sizing: border-box; min-width: 0; max-width: 100%; overflow-wrap: anywhere; padding: var(--ds-space-4); }
 }
