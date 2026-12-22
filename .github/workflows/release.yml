@@ -50,5 +50,19 @@ jobs:
         run: |
           version=${GITHUB_REF_NAME#v}
           awk -v v="$version" 'index($0, "## [" v "]") == 1 { on = 1; next } /^## \[/ { on = 0 } on && !/^\[[^]]*\]: /' CHANGELOG.md > notes.md
+          # GitHub caps a release body at 125,000 characters; cap the notes at 120,000
+          # at a bullet boundary (the 0.6.0 section was 134,734) and point at the changelog.
+          python3 - "$version" <<'EOF'
+          import sys
+          version = sys.argv[1]
+          notes = open('notes.md').read()
+          if len(notes.encode()) > 120_000:
+              cut = notes.encode()[:120_000].decode('utf-8', 'ignore')
+              idx = cut.rfind('\n- ')
+              if idx > 0:
+                  cut = cut[:idx]
+              cut += "\n\n> Notes truncated at 120,000 characters (GitHub's release-body limit is 125,000). The full notes are in [CHANGELOG.md](https://github.com/mihai-ufy/design-system/blob/v" + version + "/CHANGELOG.md).\n"
+              open('notes.md', 'w').write(cut)
+          EOF
           prerelease=$([[ "$version" == *-* ]] && echo --prerelease || true)
           gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md $prerelease
