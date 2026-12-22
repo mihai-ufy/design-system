@@ -16,3 +16,25 @@ export const collapsed_hides_steps = always(eventually(() => cots.current.every(
 export const active_step_is_current = always(() => cots.current.every((c) => c.active === c.current));
 const srs = extract((s: State) => [...s.document.querySelectorAll(".ds-cot__step")].map((li) => (li.querySelector(".ds-cot__sr")?.textContent ?? "").trim()));
 export const every_step_announces_status = always(() => srs.current.every((t) => /^\((Completed|In progress|Pending)\)$/.test(t)));
+
+const boxes = extract((s: State) => [...s.document.querySelectorAll(".ds-cot")].map((c) => {
+  const rect = c.getBoundingClientRect();
+  const parentRect = c.parentElement?.getBoundingClientRect();
+  const trig = c.querySelector(".ds-cot__trigger")?.getBoundingClientRect();
+  const chev = c.querySelector(".ds-cot__chevron")?.getBoundingClientRect();
+  return {
+    fitsParent: !parentRect || (rect.left >= parentRect.left - 1 && rect.right <= parentRect.right + 1),
+    noInnerScroll: c.scrollWidth <= c.clientWidth + 1,
+    chevInside: !trig || !chev || (chev.left >= trig.left - 1 && chev.right <= trig.right + 1),
+  };
+}));
+// The long-steps demo (a 200px container) must break inside it and keep its chevron in the trigger.
+// Eventually: a cot can be mid-resize when the viewport width switches.
+export const cot_fits_its_parent = always(eventually(() => boxes.current.every((x) => x.fitsParent && x.noInnerScroll)).within(1, "seconds"));
+export const cot_chevron_stays_in_trigger = always(eventually(() => boxes.current.every((x) => x.chevInside)).within(1, "seconds"));
+
+const results = extract((s: State) => [...s.document.querySelectorAll(".ds-cot__results")].map((u) => {
+  const names = [...u.querySelectorAll("li")].map((li) => (li.textContent ?? "").trim());
+  return names.length > 0 && names.every(Boolean) && new Set(names).size === names.length;
+}));
+export const search_results_are_unique_and_non_blank = always(() => results.current.every(Boolean));
