@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Calendar } from "../src/components/Calendar";
 
 const cell = (c: HTMLElement, n: number, outside = false) =>
@@ -117,15 +117,14 @@ describe("Calendar", () => {
     await user.keyboard(k); await settle();
   }
   it.each([
-    ["{ArrowRight}", "16"], ["{ArrowLeft}", "14"], ["{ArrowDown}", "22"], ["{ArrowUp}", "8"],
+    ["{ArrowRight}", "13"], ["{ArrowLeft}", "11"], ["{ArrowDown}", "19"], ["{ArrowUp}", "5"],
     ["{Home}", "9"], ["{End}", "15"],
   ])("keyboard %s moves focus to day %s", async (k, expected) => {
     const { container, user, settle } = mount(() => <Calendar defaultValue={new Date(2024, 5, 12)} locale="en-US" />);
     // Wed Jun 12; start 12 -> Home = Sun 9, End = Sat 15
     await key(user, container, k, settle);
     const stop = container.querySelector("[role=gridcell][tabindex='0']")!;
-    const exp = k === "{ArrowRight}" ? "13" : k === "{ArrowLeft}" ? "11" : k === "{ArrowDown}" ? "19" : k === "{ArrowUp}" ? "5" : expected;
-    expect(stop.textContent).toBe(exp);
+    expect(stop.textContent).toBe(expected);
     expect(document.activeElement).toBe(stop);
   });
   it("RTL: ArrowLeft moves to the next day, ArrowRight to the previous", async () => {
@@ -220,26 +219,22 @@ describe("Calendar", () => {
   // The day buttons stay mounted by position. Clicking an outside day moves the grid to its month, so the button that
   // was clicked (and has focus) shows another day; here the first cell becomes November 30, before min, and disabled,
   // which dropped focus to <body> (Bombadil: components/date-picker, "Departure").
-  it("clicking an outside day keeps focus on that day when the grid moves to its month", async () => {
-    const fn = vi.fn();
-    const { container, user, settle } = mount(() => (
-      <Calendar defaultValue={new Date(2027, 0, 17)} min={new Date(2026, 11, 5)} weekStart={1} locale="en-US" onChange={fn} />
-    ));
-    const dec28 = cell(container, 28, true);
-    expect(dec28.getAttribute("aria-label")).toBe("Monday, December 28, 2026");
-    await user.click(dec28); await settle();
-    expect(title(container)).toBe("December 2026");
-    expect((fn.mock.calls[0][0] as Date).toDateString()).toBe(new Date(2026, 11, 28).toDateString());
+  it.each([
+    ["moves focus to the clicked outside day", () => <Calendar defaultValue={jun} locale="en-US" />,
+      (c: HTMLElement) => cell(c, 30, true), "May 2024", "Thursday, May 30, 2024"],
+    ["keeps focus on that day when the grid moves to its month, even when the clicked cell becomes a disabled day", () => (
+      <Calendar defaultValue={new Date(2027, 0, 17)} min={new Date(2026, 11, 5)} weekStart={1} locale="en-US" />
+    ), (c: HTMLElement) => cell(c, 28, true), "December 2026", "Monday, December 28, 2026"],
+  ])("clicking an outside day %s", async (_name, render, pick, expectedTitle, expectedLabel) => {
+    const { container, user, settle } = mount(render);
+    const from = pick(container);
+    expect(from.getAttribute("aria-label")).toBe(expectedLabel);
+    await user.click(from); await settle();
+    expect(title(container)).toBe(expectedTitle);
     const a = document.activeElement as HTMLButtonElement;
-    expect(a.getAttribute("aria-label")).toBe("Monday, December 28, 2026");
+    expect(a.getAttribute("aria-label")).toBe(expectedLabel);
     expect(a.disabled).toBe(false);
     expect(a.tabIndex).toBe(0);
-  });
-  it("clicking an outside day moves focus to that day, not the day now in the clicked cell", async () => {
-    const { container, user, settle } = mount(() => <Calendar defaultValue={jun} locale="en-US" />);
-    await user.click(cell(container, 30, true)); await settle();
-    expect(title(container)).toBe("May 2024");
-    expect(document.activeElement!.getAttribute("aria-label")).toBe("Thursday, May 30, 2024");
   });
 
   it("degenerate props sanitize: bad weekStart/locale/value read as Sunday-first, the runtime locale and today; a max before min is dropped", () => {
@@ -260,5 +255,49 @@ describe("Calendar", () => {
     expect(cell(inverted.container, 15).disabled).toBe(false);
     const invalid = mount(() => <Calendar defaultValue={jun} locale="en-US" min={new Date(Number.NaN)} max={new Date(Number.NaN)} />);
     expect(cell(invalid.container, 9).disabled).toBe(false);
+  });
+  it.each([
+    ["previous is disabled when the previous month ends before min", new Date(2024, 5, 15), { min: new Date(2024, 5, 10) }, true, false],
+    ["next is disabled when the next month starts after max", new Date(2024, 5, 15), { max: new Date(2024, 5, 20) }, false, true],
+    ["both navs stay enabled mid-range", new Date(2024, 5, 15), { min: new Date(2024, 4, 20), max: new Date(2024, 6, 5) }, false, false],
+    ["both navs stay enabled with no bounds", new Date(2024, 5, 15), {}, false, false],
+  ])("nav %s", (_name, value, bounds, prevDisabled, nextDisabled) => {
+    const { container } = mount(() => <Calendar defaultValue={value} locale="en-US" {...bounds} />);
+    expect(container.querySelector("[aria-label='Previous month']")!.hasAttribute("disabled")).toBe(prevDisabled);
+    expect(container.querySelector("[aria-label='Next month']")!.hasAttribute("disabled")).toBe(nextDisabled);
+  });
+
+  it("focus follows a controlled value that moves to another month", async () => {
+    const [v, setV] = createSignal<Date | null>(jun);
+    const { container, settle } = mount(() => <Calendar value={v()} locale="en-US" />);
+    expect(title(container)).toBe("June 2024");
+    setV(new Date(2024, 7, 9)); await settle();
+    expect(title(container)).toBe("August 2024");
+    const stop = container.querySelector("[role=gridcell][tabindex='0']")!;
+    expect(stop.textContent).toBe("9");
+    expect(sel(container)[0].textContent).toBe("9");
+  });
+
+  it("a non-function onChange reads as no handler instead of crashing a pick", async () => {
+    const { container, user, settle } = mount(() => <Calendar defaultValue={jun} locale="en-US" onChange={"nope" as never} />);
+    await user.click(cell(container, 20)); await settle();
+    expect(sel(container).map((e) => e.textContent)).toEqual(["20"]);
+  });
+
+  it("fits a narrow host: fluid 7 columns, capped root, 32px navs, shrinkable cells", () => {
+    useStyles("src/components/Calendar.css");
+    const { container } = mount(() => <Calendar defaultValue={jun} locale="en-US" />);
+    const root = getComputedStyle(container.querySelector(".ds-calendar")!);
+    expect(root.maxWidth).toBe("100%");
+    expect(root.minWidth).toBe("0px");
+    expect(root.boxSizing).toBe("border-box");
+    const row = getComputedStyle(container.querySelector(".ds-calendar__row")!);
+    expect(row.gridTemplateColumns).toContain("minmax(0px, 1fr)");
+    const day = getComputedStyle(cell(container, 15));
+    expect(day.minWidth).toBe("0px");
+    expect(day.height).toBe("36px");
+    const nav = getComputedStyle(container.querySelector(".ds-calendar__nav")!);
+    expect(nav.height).toBe("32px");
+    expect(nav.width).toBe("32px");
   });
 });

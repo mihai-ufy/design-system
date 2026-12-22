@@ -41,6 +41,16 @@ export default function CalendarPage() {
         </Example>
       </Section>
 
+      <Section title="Narrow hosts" description="The grid is fluid: in a 160px host the columns shrink and the month title ellipsizes instead of pushing past the host.">
+        <Example code={`<div style={{ width: "160px" }}>
+  <Calendar defaultValue={new Date()} />
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Calendar defaultValue={new Date()} />
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use it for dates near today where seeing the weekday helps.", <>Set <code>min</code> and <code>max</code> to prevent invalid choices.</>]}
