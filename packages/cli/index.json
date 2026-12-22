@@ -13870,6 +13870,382 @@
       ]
     },
     {
+      "name": "Timeline",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "timeline",
+      "import": {
+        "name": "Timeline",
+        "from": "@neaguio/design-system/timeline"
+      },
+      "file": "packages/core/src/components/Timeline.tsx",
+      "description": "A chronological sequence: an ordered list of `TimelineItem` rows, each with a `TimelineSeparator` (a `TimelineDot` joined by `TimelineConnector` lines) and a `TimelineContent`, plus an optional `TimelineOppositeContent` on the other side of the rail. `position` chooses the content side (alternating when \"alternate\"), `size` the dot size, and items in any order of parts render by role, not by DOM order. Degenerate props read as defaults: unknown `position`/`size` values are \"right\"/\"large\" and blank parts draw nothing.",
+      "inherits": [
+        "Omit<JSX.OlHTMLAttributes<HTMLOListElement>, \"class\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "position",
+          "type": "TimelinePosition",
+          "required": false,
+          "description": "Which side the content sits on, the rail (separator) on the other: \"right\" puts the rail on the left and the content on the right (default), \"left\" swaps them. \"alternate\" puts content on the right for odd items and on the left for even ones; \"alternate-reverse\" starts on the left. An opposite block, when present, always sits on the other side of the rail. Any other value reads as \"right\"."
+        },
+        {
+          "name": "size",
+          "type": "TimelineSize",
+          "required": false,
+          "default": "\"large\"",
+          "description": "Dot size for every item without its own `size`: \"large\" is 32px, \"small\" 24px. Default \"large\"; any other value reads as \"large\"."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false
+        }
+      ],
+      "tokens": [
+        "--ds-border",
+        "--ds-danger",
+        "--ds-info-text",
+        "--ds-neutral",
+        "--ds-on-primary",
+        "--ds-primary",
+        "--ds-radius-full",
+        "--ds-secondary",
+        "--ds-space-2",
+        "--ds-space-4",
+        "--ds-success",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-muted",
+        "--ds-text-sm",
+        "--ds-timeline-dot",
+        "--ds-timeline-dot-color",
+        "--ds-timeline-dot-on",
+        "--ds-warning"
+      ]
+    },
+    {
+      "name": "TimelineConnector",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "timeline",
+      "import": {
+        "name": "TimelineConnector",
+        "from": "@neaguio/design-system/timeline"
+      },
+      "file": "packages/core/src/components/Timeline.tsx",
+      "description": "The vertical line joining two dots in a `TimelineSeparator`. Purely visual: `aria-hidden`, and hidden at the ends of the timeline.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLDivElement>, \"class\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the connector. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-border",
+        "--ds-danger",
+        "--ds-info-text",
+        "--ds-neutral",
+        "--ds-on-primary",
+        "--ds-primary",
+        "--ds-radius-full",
+        "--ds-secondary",
+        "--ds-space-2",
+        "--ds-space-4",
+        "--ds-success",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-muted",
+        "--ds-text-sm",
+        "--ds-timeline-dot",
+        "--ds-timeline-dot-color",
+        "--ds-timeline-dot-on",
+        "--ds-warning"
+      ]
+    },
+    {
+      "name": "TimelineContent",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "timeline",
+      "import": {
+        "name": "TimelineContent",
+        "from": "@neaguio/design-system/timeline"
+      },
+      "file": "packages/core/src/components/Timeline.tsx",
+      "description": "The main block of an item, on the content side of the rail (the side `Timeline`'s `position` chooses). Blank content draws nothing.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLDivElement>, \"class\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the content block. Blank or non-string values draw nothing."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false
+        }
+      ],
+      "tokens": [
+        "--ds-border",
+        "--ds-danger",
+        "--ds-info-text",
+        "--ds-neutral",
+        "--ds-on-primary",
+        "--ds-primary",
+        "--ds-radius-full",
+        "--ds-secondary",
+        "--ds-space-2",
+        "--ds-space-4",
+        "--ds-success",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-muted",
+        "--ds-text-sm",
+        "--ds-timeline-dot",
+        "--ds-timeline-dot-color",
+        "--ds-timeline-dot-on",
+        "--ds-warning"
+      ]
+    },
+    {
+      "name": "TimelineDot",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "timeline",
+      "import": {
+        "name": "TimelineDot",
+        "from": "@neaguio/design-system/timeline"
+      },
+      "file": "packages/core/src/components/Timeline.tsx",
+      "description": "The marker on the rail: a circle, filled or outlined, in one of the dot colours.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLSpanElement>, \"class\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "TimelineDotVariant",
+          "required": false,
+          "description": "\"filled\" (default) fills the dot with its `color`; \"outlined\" keeps the surface fill and colours only the ring. Any other value reads as \"filled\"."
+        },
+        {
+          "name": "color",
+          "type": "TimelineDotColor",
+          "required": false,
+          "default": "\"inherit\"",
+          "description": "Dot colour. Default \"inherit\" (neutral grey); any other value reads as \"inherit\"."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the dot. Blank or non-string values draw nothing."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Icon content (usually an `<Icon>`). Blank content draws an empty dot."
+        }
+      ],
+      "tokens": [
+        "--ds-border",
+        "--ds-danger",
+        "--ds-info-text",
+        "--ds-neutral",
+        "--ds-on-primary",
+        "--ds-primary",
+        "--ds-radius-full",
+        "--ds-secondary",
+        "--ds-space-2",
+        "--ds-space-4",
+        "--ds-success",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-muted",
+        "--ds-text-sm",
+        "--ds-timeline-dot",
+        "--ds-timeline-dot-color",
+        "--ds-timeline-dot-on",
+        "--ds-warning"
+      ]
+    },
+    {
+      "name": "TimelineItem",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "timeline",
+      "import": {
+        "name": "TimelineItem",
+        "from": "@neaguio/design-system/timeline"
+      },
+      "file": "packages/core/src/components/Timeline.tsx",
+      "description": "One event in a `Timeline`: an `<li>` holding a separator, a content block and (optionally) an opposite block, in any DOM order.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLLIElement>, \"class\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "size",
+          "type": "TimelineSize",
+          "required": false,
+          "description": "Dot size for this item only: \"small\" (24px) or \"large\" (32px). Absent or any other value inherits the `Timeline`'s `size`."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the row. Blank or non-string values draw nothing."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false
+        }
+      ],
+      "tokens": [
+        "--ds-border",
+        "--ds-danger",
+        "--ds-info-text",
+        "--ds-neutral",
+        "--ds-on-primary",
+        "--ds-primary",
+        "--ds-radius-full",
+        "--ds-secondary",
+        "--ds-space-2",
+        "--ds-space-4",
+        "--ds-success",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-muted",
+        "--ds-text-sm",
+        "--ds-timeline-dot",
+        "--ds-timeline-dot-color",
+        "--ds-timeline-dot-on",
+        "--ds-warning"
+      ]
+    },
+    {
+      "name": "TimelineOppositeContent",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "timeline",
+      "import": {
+        "name": "TimelineOppositeContent",
+        "from": "@neaguio/design-system/timeline"
+      },
+      "file": "packages/core/src/components/Timeline.tsx",
+      "description": "The secondary block of an item, on the other side of the rail from `TimelineContent` — typically a date or time, drawn muted. Blank content draws nothing.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLDivElement>, \"class\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the opposite block. Blank or non-string values draw nothing."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false
+        }
+      ],
+      "tokens": [
+        "--ds-border",
+        "--ds-danger",
+        "--ds-info-text",
+        "--ds-neutral",
+        "--ds-on-primary",
+        "--ds-primary",
+        "--ds-radius-full",
+        "--ds-secondary",
+        "--ds-space-2",
+        "--ds-space-4",
+        "--ds-success",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-muted",
+        "--ds-text-sm",
+        "--ds-timeline-dot",
+        "--ds-timeline-dot-color",
+        "--ds-timeline-dot-on",
+        "--ds-warning"
+      ]
+    },
+    {
+      "name": "TimelineSeparator",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "timeline",
+      "import": {
+        "name": "TimelineSeparator",
+        "from": "@neaguio/design-system/timeline"
+      },
+      "file": "packages/core/src/components/Timeline.tsx",
+      "description": "The rail of an item: a `TimelineDot` with `TimelineConnector` lines above and below it. The connector at the top of the first item and at the bottom of the last are hidden, so the line runs only between dots. Blank content draws nothing.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLDivElement>, \"class\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the separator. Blank or non-string values draw nothing."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false
+        }
+      ],
+      "tokens": [
+        "--ds-border",
+        "--ds-danger",
+        "--ds-info-text",
+        "--ds-neutral",
+        "--ds-on-primary",
+        "--ds-primary",
+        "--ds-radius-full",
+        "--ds-secondary",
+        "--ds-space-2",
+        "--ds-space-4",
+        "--ds-success",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-muted",
+        "--ds-text-sm",
+        "--ds-timeline-dot",
+        "--ds-timeline-dot-color",
+        "--ds-timeline-dot-on",
+        "--ds-warning"
+      ]
+    },
+    {
       "name": "Toaster",
       "package": "@neaguio/design-system",
       "kind": "function",

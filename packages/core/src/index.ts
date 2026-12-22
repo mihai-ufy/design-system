@@ -121,3 +121,4 @@ export { Grid, GridItem, type GridProps, type GridItemProps } from "./components
 export { Paper, type PaperProps, type PaperVariant } from "./components/Paper";
 export { MobileStepper, type MobileStepperProps, type MobileStepperVariant } from "./components/MobileStepper";
 export { Fab, type FabProps, type FabVariant, type FabColor, type FabSize } from "./components/Fab";
+export { Timeline, TimelineItem, TimelineSeparator, TimelineDot, TimelineConnector, TimelineContent, TimelineOppositeContent, type TimelineProps, type TimelineItemProps, type TimelineSeparatorProps, type TimelineDotProps, type TimelineConnectorProps, type TimelineContentProps, type TimelineOppositeContentProps, type TimelinePosition, type TimelineSize, type TimelineDotVariant, type TimelineDotColor } from "./components/Timeline";
