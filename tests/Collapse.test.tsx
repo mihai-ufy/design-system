@@ -21,7 +21,7 @@ describe("Collapse", () => {
     await user.click(t); await settle();
     expect(fn).toHaveBeenLastCalledWith(false);
   });
-  it("defaultOpen", () => {
+  it("defaultOpen", async () => {
     useStyles("src/components/Collapse.css");
     const { container } = mount(() => <Collapse title="T" defaultOpen>Body</Collapse>);
     expect(trig(container)[0].getAttribute("aria-expanded")).toBe("true");
@@ -41,6 +41,12 @@ describe("Collapse", () => {
     // Degenerate open/disabled values: only boolean true counts, so a "false" string stays closed and enabled.
     expect(trig(mount(() => <Collapse title="T" defaultOpen={"false" as any}>B</Collapse>).container)[0].getAttribute("aria-expanded")).toBe("false");
     expect((trig(mount(() => <Collapse title="T" disabled={"false" as any}>B</Collapse>).container)[0] as HTMLButtonElement).disabled).toBe(false);
+    // A blank or non-string class draws nothing; a non-function onOpenChange is ignored, not called (and not thrown).
+    expect(mount(() => <Collapse title="T" class={123 as any}>B</Collapse>).container.querySelector(".ds-collapse")!.className).toBe("ds-collapse ds-collapse--md");
+    expect(mount(() => <Collapse title="T" class={"   "}>B</Collapse>).container.querySelector(".ds-collapse")!.className).toBe("ds-collapse ds-collapse--md");
+    const badCb = mount(() => <Collapse title="T" onOpenChange={"nope" as any}>B</Collapse>);
+    await badCb.user.click(trig(badCb.container)[0]); await settle();
+    expect(trig(badCb.container)[0].getAttribute("aria-expanded")).toBe("true");
     // A blank title draws an unnamed chevron-only button, and blank children draw an empty padded panel: draw neither.
     expect(mount(() => <Collapse title={"   "}>B</Collapse>).container.querySelector(".ds-collapse")).toBeNull();
     expect(mount(() => <Collapse title="T" defaultOpen>{""}</Collapse>).container.querySelector(".ds-collapse__content")).toBeNull();
@@ -116,6 +122,10 @@ describe("CollapseGroup", () => {
     expect(trig(messy.container).length).toBe(1); // null, non-object, blank value, duplicate and blank-title items drop
     expect(trig(messy.container)[0].getAttribute("aria-expanded")).toBe("true"); // unknown/blank/duplicate default values drop
     expect(mount(() => <CollapseGroup items={"x" as any} />).container.querySelector(".ds-collapse__trigger")).toBeNull();
+    expect(mount(() => <CollapseGroup class={123 as any} items={[{ value: "a", title: "A", content: "ca" }]} />).container.querySelector(".ds-collapse-group")!.className).toBe("ds-collapse-group ds-collapse--md");
+    const badGroup = mount(() => <CollapseGroup items={items} onChange={42 as any} />);
+    await badGroup.user.click(trig(badGroup.container)[0]); await settle();
+    expect(trig(badGroup.container)[0].getAttribute("aria-expanded")).toBe("true");
     const [v, setV] = createSignal(["a"]);
     const c = mount(() => <CollapseGroup items={items} value={v()} />);
     expect(trig(c.container)[0].getAttribute("aria-expanded")).toBe("true");

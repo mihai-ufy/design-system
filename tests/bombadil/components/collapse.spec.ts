@@ -32,3 +32,7 @@ export const triggers_have_names = always(() => triggers.current.every((t) => t.
 export const long_words_fit = always(() => triggers.current.every((t) => t.overflow <= 4 && t.iconInTrigger));
 // An unknown size landed a class with no stylesheet (no pad/font vars), so only the three drawn sizes appear.
 export const known_sizes = always(() => triggers.current.every((t) => ["ds-collapse--sm", "ds-collapse--md", "ds-collapse--lg"].includes(t.size)));
+
+// A non-string class leaked onto the root (class={123} drew a "123" class): every token on a collapse root is a ds- class.
+const roots = extract((s: State) => [...s.document.querySelectorAll(".ds-collapse, .ds-collapse-group")].flatMap((el) => [...el.classList]));
+export const roots_carry_only_ds_classes = always(() => roots.current.every((c) => c.startsWith("ds-")));
