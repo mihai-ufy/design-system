@@ -113,6 +113,19 @@ error had no home:
 
 What was checked and left alone: `FormControl` stays covered by `Field` (single-control wiring, id, required and disabled propagation) — `FormGroup` deliberately does not add a context-propagation wrapper around children, whose own props stay theirs; `InputBase` stays out (every field here is already a styled control); `MenuList`/`MenuItem` stay parts of the overlay menu system (`menuBase`), and `TableContainer` is `Table`'s built-in scroll region. `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
 
+## Re-audit after run 23 (run 24)
+
+Run 23 cleared the tables, but its re-audit still left one MUI entry unaccounted for
+in the catalog check: `NumberField` is marked "New" on the MUI all-components page
+and is absent from the original inventory entirely. Re-checking the MUI catalog
+against the exports found it:
+
+| # | Component | Source | Why |
+|---|---|---|---|
+| 24 | **NumberField** | MUI | ✅ **Run 24 (this run).** A numeric field with stepper buttons: type a number, or move it by `step` with the up/down buttons, ArrowUp/ArrowDown, PageUp/PageDown (ten steps) and Home/End. Typing keeps partial text ("-", "1.") until blur commits the clamped, rounded value; `onChange` reports the parsed value as typed. `min` (default 0), `max` (default unbounded), `step` (default 1) and `decimalScale` (default derived from `step`), `size` sm/md/lg, label/hint/error as on `TextField`, prefix/suffix, controlled-or-uncontrolled `value`/`defaultValue`, and degenerate-prop guards. `TextField` is free text and `Slider` is a track; neither steps a number. |
+
+What was checked and left alone: `TransferList` stays a composition demo — MUI itself says transfer lists are built by composition from `List`, `ListItemButton` and `Checkbox`, all present here, so there is nothing to add but a wrapper for that arrangement; `Masonry` stays out — a generic CSS-columns wrapper would be a second home for the column layout `ImageList`'s `masonry` variant already draws, and `Grid` covers the fixed-track case; `TextareaAutosize` stays covered by `Textarea`, which already grows with its content; `Popper`, `Portal`, `Backdrop` and `ClickAwayListener` stay internal (the `floating`/`layer` helpers own them), and `NoSsr`, `CssBaseline`, `InitColorSchemeScript` and `useMediaQuery` are SSR/theme/hooks, not components. `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |

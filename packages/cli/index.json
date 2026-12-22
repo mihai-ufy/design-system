@@ -8996,6 +8996,184 @@
       ]
     },
     {
+      "name": "NumberField",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "number-field",
+      "import": {
+        "name": "NumberField",
+        "from": "@neaguio/design-system/number-field"
+      },
+      "file": "packages/core/src/components/NumberField.tsx",
+      "description": "A numeric field with stepper buttons, in the spirit of MUI's NumberField: type a number, or move it by `step` with the up/down buttons, ArrowUp/ArrowDown, PageUp/PageDown (ten steps) or Home/End. Typing keeps partial text (\"-\", \"1.\") until blur, which commits the clamped, rounded value; `onChange` reports the parsed value as typed. `TextField` is free text and `Slider` is a track: this is the stepped number between them. Degenerate props read as defaults: an unknown `size` is \"md\", only boolean `true` disables or makes it read-only, a non-positive `step` is 1, and blank labels/hints/errors/affixes draw nothing.",
+      "inherits": [
+        "Omit<JSX.InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"size\" | \"type\" | \"min\" | \"max\" | \"step\" | \"aria-label\" | \"aria-labelledby\" | \"onInput\" | \"onBlur\" | \"onKeyDown\" | \"prefix\">"
+      ],
+      "props": [
+        {
+          "name": "label",
+          "type": "string | undefined",
+          "required": false,
+          "description": "Visible label, bound to the input. Required unless the input is named via `aria-label` or `aria-labelledby`.",
+          "note": "required in some forms, optional in others; see the type"
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "description": "Helper text shown below the field, linked with aria-describedby. A blank or non-string value draws nothing."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Error message; marks the field invalid and replaces the hint. A blank or non-string value draws nothing and does not replace the hint."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": "Current value (controlled). User input only calls `onChange`; the readout keeps this value until you change it."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false,
+          "description": "Initial value when uncontrolled. Default `min` (0). A non-finite value reads as `min`."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "default": "0",
+          "description": "Lower bound. Default 0. A non-finite value reads as 0."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "description": "Upper bound. Default none (unbounded). A non-finite value, or one below `min`, reads as no upper bound."
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "default": "1",
+          "description": "Amount the stepper buttons and ArrowUp/ArrowDown move by. Default 1; a non-finite or non-positive value reads as 1."
+        },
+        {
+          "name": "decimalScale",
+          "type": "number",
+          "required": false,
+          "description": "Maximum fractional digits a committed value keeps. Default: derived from `step` (0.5 keeps one, 0.25 keeps two). A negative or non-finite value reads as derived."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "default": "\"md\"",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "description": "Control height and font size. Default \"md\"; any other value reads as \"md\"."
+        },
+        {
+          "name": "prefix",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Content before the input, such as a unit or icon. Blank content draws no affix."
+        },
+        {
+          "name": "suffix",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Content after the input, such as a unit. Blank content draws no affix."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts. Default false."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts. The input is read-only and the stepper buttons do nothing. Default false."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) = void",
+          "required": false,
+          "description": "Called with the new number as it is typed, and with the clamped, rounded value on blur and on a step. Only a function counts."
+        },
+        {
+          "name": "onInput",
+          "type": "JSX.EventHandler<HTMLInputElement, InputEvent>",
+          "required": false,
+          "description": "Forwarded to the `<input>`, after the field parses the typed value."
+        },
+        {
+          "name": "onBlur",
+          "type": "JSX.EventHandler<HTMLInputElement, FocusEvent>",
+          "required": false,
+          "description": "Forwarded to the `<input>`, after the field commits a typed draft on blur."
+        },
+        {
+          "name": "onKeyDown",
+          "type": "JSX.EventHandler<HTMLInputElement, KeyboardEvent>",
+          "required": false,
+          "description": "Forwarded to the `<input>`, after the field handles the stepping keys."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "note": "required in some forms, optional in others; see the type"
+        },
+        {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "note": "required in some forms, optional in others; see the type"
+        }
+      ],
+      "tokens": [
+        "--ds-bg",
+        "--ds-bg-alt",
+        "--ds-border",
+        "--ds-control-height-md",
+        "--ds-danger",
+        "--ds-danger-text",
+        "--ds-duration-fast",
+        "--ds-neutral",
+        "--ds-primary",
+        "--ds-radius-md",
+        "--ds-ring",
+        "--ds-space-1",
+        "--ds-space-2",
+        "--ds-space-4",
+        "--ds-surface",
+        "--ds-text",
+        "--ds-text-control-min",
+        "--ds-text-input",
+        "--ds-text-md",
+        "--ds-text-secondary",
+        "--ds-text-sm",
+        "--ds-weight-medium"
+      ]
+    },
+    {
       "name": "Pagination",
       "package": "@neaguio/design-system",
       "kind": "component",
