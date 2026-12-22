@@ -45,10 +45,20 @@ const langs = [{ value: "rust", label: "Rust" }, …];
       </Section>
 
       <Section title="Error and disabled" description="error marks the field invalid; disabled locks the current selection.">
-        <Example minHeight={260} code={`<MultiSelect label="Required" placeholder="Pick languages..." options={langs} error="Select at least one." />
+        <Example minHeight={380} code={`<MultiSelect label="Required" placeholder="Pick languages..." options={langs} error="Select at least one." />
 <MultiSelect label="Locked" options={langs} disabled defaultValue={["go", "zig"]} />`}>
           <MultiSelect label="Required" placeholder="Pick languages..." options={langs} error="Select at least one." />
           <MultiSelect label="Locked" options={langs} disabled defaultValue={["go", "zig"]} />
+        </Example>
+      </Section>
+
+      <Section title="Narrow host" description="The control gives up width first: in a 120px host the chips wrap and the input keeps its 64px floor inside the padding, instead of eating into it.">
+        <Example minHeight={380} code={`<div style={{ width: "120px" }}>
+  <MultiSelect label="Languages" placeholder="Add..." options={langs} defaultValue={["rust", "go"]} />
+</div>`}>
+          <div style={{ width: "120px" }}>
+            <MultiSelect label="Languages" placeholder="Add..." options={langs} defaultValue={["rust", "go"]} />
+          </div>
         </Example>
       </Section>
 
