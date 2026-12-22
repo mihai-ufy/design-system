@@ -1,7 +1,7 @@
 @layer ds {
-.ds-choicebox { display: flex; flex-direction: column; gap: var(--ds-space-2); font-size: var(--ds-text-sm); color: var(--ds-text); min-width: 0; overflow-wrap: break-word; }
-.ds-choicebox__items { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--ds-space-3); }
-.ds-choicebox__item { position: relative; display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-3);
+.ds-choicebox { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--ds-space-2); font-size: var(--ds-text-sm); color: var(--ds-text); min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.ds-choicebox__items { box-sizing: border-box; display: grid; min-width: 0; max-width: 100%; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--ds-space-3); }
+.ds-choicebox__item { position: relative; box-sizing: border-box; display: flex; min-width: 0; max-width: 100%; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-3);
   padding: var(--ds-space-4); background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-lg);
   cursor: pointer; transition: border-color var(--ds-duration-fast) var(--ds-ease-standard), background var(--ds-duration-fast) var(--ds-ease-standard); }
 .ds-choicebox__item:hover:not(:has(:disabled)) { border-color: var(--ds-text-muted); }
@@ -12,7 +12,7 @@
 .ds-choicebox__body { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--ds-space-1); min-width: 0; }
 .ds-choicebox__title { font-weight: var(--ds-weight-semibold); }
 .ds-choicebox__description { color: var(--ds-text-muted); }
-.ds-choicebox__mark { position: relative; flex: none; box-sizing: border-box; width: 16px; height: 16px; margin-top: 2px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-surface); }
+.ds-choicebox__mark { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: 16px; height: 16px; margin-top: 2px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-surface); }
 .ds-choicebox__mark--square { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--ds-radius-sm); color: var(--ds-on-primary); }
 .ds-choicebox__input:checked ~ .ds-choicebox__mark { border: 5px solid var(--ds-primary); }
 .ds-choicebox__input:checked ~ .ds-choicebox__mark--square { border-width: 1px; border-color: var(--ds-primary); background: var(--ds-primary); }
