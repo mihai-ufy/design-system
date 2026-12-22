@@ -12,10 +12,10 @@ const versions = [
 ];
 
 const messageProps: PropRow[] = [
-  ["from", '"user" | "assistant"', "-", "Author; user turns align to the end in a bubble."],
-  ["name", "string", "-", "Author name for the avatar and the article's aria-label."],
+  ["from", '"user" | "assistant"', "-", "Author; user turns align to the end in a bubble. An unknown value reads as \"assistant\"."],
+  ["name", "string", "-", "Author name for the avatar and the article's aria-label. A blank one reads as \"You\" or \"Assistant\"."],
   ["avatar", "string", "-", "Avatar image URL."],
-  ["showAvatar", "boolean", "false", "Render an avatar beside the turn."],
+  ["showAvatar", "boolean", "false", "Render an avatar beside the turn. Only boolean `true` counts."],
   ["children", "JSX.Element", "-", "Message content."],
   ["class", "string", "-", "Extra class names."],
 ];
@@ -25,7 +25,7 @@ const actionsProps: PropRow[] = [
 ];
 
 const actionProps: PropRow[] = [
-  ["label", "string", "-", "Accessible name and tooltip."],
+  ["label", "string", "-", "Accessible name and tooltip. A blank one draws nothing."],
   ["children", "JSX.Element", "required", "Icon or content."],
   ["pressed", "boolean", "-", "Toggle state; sets aria-pressed."],
   ["disabled", "boolean", "false", "Disables the button."],
@@ -33,9 +33,9 @@ const actionProps: PropRow[] = [
 ];
 
 const branchProps: PropRow[] = [
-  ["count", "number", "-", "Number of response versions; hidden when 1."],
-  ["index", "number", "-", "Controlled version (0-based)."],
-  ["defaultIndex", "number", "0", "Initial version when uncontrolled."],
+  ["count", "number", "-", "Number of response versions; hidden when fewer than 2. A non-finite or fractional value reads as a whole count."],
+  ["index", "number", "-", "Controlled version (0-based), clamped to the drawn versions."],
+  ["defaultIndex", "number", "0", "Initial version when uncontrolled, clamped to the drawn versions."],
   ["onIndexChange", "(index: number) => void", "-", "Called when the version changes."],
 ];
 
@@ -55,8 +55,9 @@ export default function MessagePage() {
     <MessageBranch count={versions.length} index={idx()} onIndexChange={setIdx} />
     <MessageAction label="Copy" onClick={copy}><Icon name="copy" size="xs" /></MessageAction>
     <MessageAction label="Helpful" pressed={liked()} onClick={() => setLiked(!liked())}><Icon name="thumbs-up" size="xs" /></MessageAction>
-    <MessageAction label="Regenerate" onClick={next}><Icon name="refresh-cw" size="xs" /></MessageAction>
+    <MessageAction label="Regenerate" onClick={() => setIdx((idx() + 1) % versions.length)}><Icon name="refresh-cw" size="xs" /></MessageAction>
   </MessageActions>
+</Message>
 </Message>`}>
         <Message from="user" name="Mihai" showAvatar>
           <MessageContent>Can you explain what a signal is in Solid?</MessageContent>
@@ -117,8 +118,32 @@ export default function MessagePage() {
         <ul>
           <li>Each turn is an <code>article</code> labelled with the author name.</li>
           <li>Actions are a <code>toolbar</code> of labelled buttons, shown on hover and on keyboard focus.</li>
-          <li>The pager supports Left/Right arrow keys and announces the current version politely.</li>
+          <li>The pager supports Left/Right arrow keys and Home/End, and announces the current version politely.</li>
         </ul>
+      </Section>
+
+      <Section title="Narrow hosts">
+        <Example align="stretch" layout="column" padding="sm" minHeight={0} code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <Message from="assistant" name="Assistant" showAvatar>
+  <MessageContent>An unbreakablewordlongerthanthehost</MessageContent>
+  <MessageActions>
+    <MessageBranch count={3} />
+    <MessageAction label="Copy"><Icon name="copy" size="xs" /></MessageAction>
+    <MessageAction label="Helpful"><Icon name="thumbs-up" size="xs" /></MessageAction>
+  </MessageActions>
+</Message>
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+          <Message from="assistant" name="Assistant" showAvatar>
+            <MessageContent>An unbreakablewordlongerthanthehost</MessageContent>
+            <MessageActions>
+              <MessageBranch count={3} />
+              <MessageAction label="Copy"><Icon name="copy" size="xs" /></MessageAction>
+              <MessageAction label="Helpful"><Icon name="thumbs-up" size="xs" /></MessageAction>
+            </MessageActions>
+          </Message>
+          </div>
+        </Example>
       </Section>
 
       <Section title="API reference">
