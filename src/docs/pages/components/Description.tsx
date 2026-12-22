@@ -3,9 +3,9 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { Description } from "../../../components/Description";
 
 const props: PropRow[] = [
-  ["title", "JSX.Element", "-", "Label above the content; also ends the hint button's name."],
-  ["hint", "JSX.Element", "-", "Extra help behind a \"?\" button beside the title: hover or focus shows it, a click, tap, Enter or Space keeps it open."],
-  ["children", "JSX.Element", "-", "The description content."],
+  ["title", "JSX.Element", "-", "Label above the content; also ends the hint button's name. A blank title draws no title row, and no hint button."],
+  ["hint", "JSX.Element", "-", "Extra help behind a \"?\" button beside the title: hover or focus shows it, a click, tap, Enter or Space keeps it open. A blank hint draws no button."],
+  ["children", "JSX.Element", "-", "The description content. A blank one draws no content box."],
   ["class", "string", "-", "Extra class names; other div attributes are passed through to the root."],
 ];
 
@@ -19,6 +19,20 @@ export default function DescriptionPage() {
         <Description title="Region">Frankfurt (fra1)</Description>
         <Description title="Build time" hint="Total time spent building, excluding the queue.">42 seconds</Description>
       </Example>
+
+      <Section title="Narrow hosts" description="In a 160px host the title and content break long unbreakable words inside the dashed box, and the hint keeps its 24px target without pushing past the host.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Description title="https://subdomain.example-domain.com/api/v1/save-changes-now" hint="Total time spent building, excluding the queue.">
+    https://subdomain.example-domain.com/api/v1/save-changes-now
+  </Description>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Description title="https://subdomain.example-domain.com/api/v1/save-changes-now" hint="Total time spent building, excluding the queue.">
+              https://subdomain.example-domain.com/api/v1/save-changes-now
+            </Description>
+          </div>
+        </Example>
+      </Section>
 
       <Section title="Usage">
         <Code code={`import { Description } from "@neaguio/design-system";
