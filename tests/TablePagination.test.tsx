@@ -77,15 +77,33 @@ describe("TablePagination", () => {
     await user.click(q(container, "Previous page")); await settle();
     expect(page()).toBe(5);
   });
+  // One render table: well-formed values land as written, degenerate ones (fractional, non-finite, non-array
+  // options, truthy non-numbers) sanitize instead of drawing "Page NaN", "Showing 1–0" or one option per character.
   it.each([
     { name: "clamps a page past the end", props: { count: 12, defaultPage: 9, defaultPageSize: 10 }, text: "Showing 11–12 of 12", page: "Page 2 of 2", last: true, sizes: ["10", "20", "30", "40", "50"], size: "10" },
     { name: "zero rows", props: { count: 0 }, text: "Showing 0–0 of 0", page: "Page 1 of 1", last: true, sizes: ["10", "20", "30", "40", "50"], size: "10" },
     // A count that is not a number (a missing server field) is no rows, not "Page NaN of NaN" with four live buttons.
     { name: "a count that is not a number", props: { count: NaN }, text: "Showing 0–0 of 0", page: "Page 1 of 1", last: true, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    { name: "fractional count rounds down", props: { count: 25.7 }, text: "Showing 1–10 of 25", page: "Page 1 of 3", last: false, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    { name: "infinite count is no rows", props: { count: Infinity }, text: "Showing 0–0 of 0", page: "Page 1 of 1", last: true, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    { name: "negative count is no rows", props: { count: -5 }, text: "Showing 0–0 of 0", page: "Page 1 of 1", last: true, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    { name: "fractional page rounds down", props: { count: 25, defaultPage: 2.5 }, text: "Showing 11–20 of 25", page: "Page 2 of 3", last: false, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    { name: "NaN page is the first page", props: { count: 25, defaultPage: NaN }, text: "Showing 1–10 of 25", page: "Page 1 of 3", last: false, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    { name: "infinite page is the last page", props: { count: 25, defaultPage: Infinity }, text: "Showing 21–25 of 25", page: "Page 3 of 3", last: true, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    { name: "zero page size falls back to the first option", props: { count: 25, defaultPageSize: 0 }, text: "Showing 1–10 of 25", page: "Page 1 of 3", last: false, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    { name: "negative page size falls back to the first option", props: { count: 25, defaultPageSize: -3 }, text: "Showing 1–10 of 25", page: "Page 1 of 3", last: false, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    { name: "fractional page size rounds down", props: { count: 25, defaultPageSize: 2.5 }, text: "Showing 1–2 of 25", page: "Page 1 of 13", last: false, sizes: ["2", "10", "20", "30", "40", "50"], size: "2" },
+    { name: "NaN controlled page size falls back", props: { count: 25, pageSize: NaN }, text: "Showing 1–10 of 25", page: "Page 1 of 3", last: false, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    { name: "string options read as the default, not one option per character", props: { count: 25, pageSizeOptions: "ab" as never }, text: "Showing 1–10 of 25", page: "Page 1 of 3", last: false, sizes: ["10", "20", "30", "40", "50"], size: "10" },
+    { name: "unusable option entries drop out, duplicates collapse, fractions round down", props: { count: 25, pageSizeOptions: [0, -1, NaN, 2.5, "20", 10, 10] as never }, text: "Showing 1–2 of 25", page: "Page 1 of 13", last: false, sizes: ["2", "10"], size: "2" },
+    { name: "options sort and de-duplicate", props: { count: 25, pageSizeOptions: [20, 10, 20] }, text: "Showing 1–10 of 25", page: "Page 1 of 3", last: false, sizes: ["10", "20"], size: "10" },
     { name: "custom summary; options gain the current size", props: { count: 50, defaultPageSize: 25, pageSizeOptions: [10, 50], children: "3 selected" }, text: "3 selected", page: "Page 1 of 2", last: false, sizes: ["10", "25", "50"], size: "25" },
     { name: "[] hides the select; size defaults to 10", props: { count: 50, pageSizeOptions: [] }, text: "Showing 1–10 of 50", page: "Page 1 of 5", last: false, sizes: null, size: null },
-  ])("$name", ({ props, text, page, last, sizes, size }) => {
+    { name: "options with no usable size hide the select", props: { count: 50, pageSizeOptions: [0, -1] }, text: "Showing 1–10 of 50", page: "Page 1 of 5", last: false, sizes: null, size: null },
+    { name: "non-string class draws nothing", props: { count: 25, class: 123 as never }, text: "Showing 1–10 of 25", page: "Page 1 of 3", last: false, sizes: ["10", "20", "30", "40", "50"], size: "10", cls: "ds-table-pagination" },
+  ])("$name", ({ props, text, page, last, sizes, size, cls = "ds-table-pagination" }) => {
     const { container } = mount(() => <TablePagination {...props} />);
+    expect(container.querySelector(".ds-table-pagination")!.getAttribute("class")).toBe(cls);
     expect(summary(container)).toBe(text);
     expect(status(container)).toBe(page);
     expect(off(q(container, "Next page"))).toBe(last);
@@ -93,5 +111,12 @@ describe("TablePagination", () => {
       expect([...select(container).options].map((o) => o.value)).toEqual(sizes);
       expect(select(container).value).toBe(size);
     } else expect(container.querySelector("select")).toBeNull();
+  });
+  it("non-function callbacks are ignored, not called (paging and resizing still move)", async () => {
+    const { container, user, settle } = mount(() => <TablePagination count={25} onPageChange={"nope" as never} onPageSizeChange={42 as never} />);
+    await user.click(q(container, "Next page")); await settle();
+    expect(status(container)).toBe("Page 2 of 3");
+    await user.selectOptions(select(container), "20"); await settle();
+    expect(status(container)).toBe("Page 1 of 2");
   });
 });

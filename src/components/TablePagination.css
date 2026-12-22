@@ -1,9 +1,14 @@
 @layer ds {
-.ds-table-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-3) var(--ds-space-6); font-family: var(--ds-font); font-size: var(--ds-text-sm); color: var(--ds-text-secondary); }
-.ds-table-pagination__summary { flex: 1 1 auto; min-width: 0; }
-.ds-table-pagination__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3) var(--ds-space-6); }
-.ds-table-pagination__size { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-text); font-weight: var(--ds-weight-medium); white-space: nowrap; }
-.ds-table-pagination__size .ds-native-select { font-weight: var(--ds-weight-regular); }
+/* container-type: the narrow layout below keys off this host's width, not the viewport, so a 160px host on a
+   wide screen stacks and drops the edge buttons instead of overflowing it. */
+.ds-table-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-3) var(--ds-space-6); font-family: var(--ds-font); font-size: var(--ds-text-sm); color: var(--ds-text-secondary); container-type: inline-size; container-name: ds-table-pagination; min-width: 0; max-width: 100%; }
+.ds-table-pagination__summary { flex: 1 1 auto; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.ds-table-pagination__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3) var(--ds-space-6); min-width: 0; max-width: 100%; }
+/* min-width: 0 (and on the select below) lets the rows-per-page pair shrink to a narrow host instead of holding
+   its intrinsic width; the label keeps one line and the select gives up the room. */
+.ds-table-pagination__size { display: inline-flex; align-items: center; gap: var(--ds-space-2); color: var(--ds-text); font-weight: var(--ds-weight-medium); white-space: nowrap; min-width: 0; max-width: 100%; }
+.ds-table-pagination__size .ds-native-select { font-weight: var(--ds-weight-regular); flex: 1 1 auto; min-width: 0; max-width: 100%; }
+.ds-table-pagination__size .ds-native-select__select { min-width: 0; }
 .ds-table-pagination__status { color: var(--ds-text); font-weight: var(--ds-weight-medium); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ds-table-pagination__nav { display: inline-flex; align-items: center; gap: var(--ds-space-2); }
 /* The square matches the rows-per-page select beside it, so both take the control height: a theme that
@@ -18,7 +23,13 @@
 [dir="rtl"] .ds-table-pagination__btn .ds-table-pagination__icon { transform: scaleX(-1); }
 /* Like shadcn: first/last jump buttons only where there is room. */
 @media (max-width: 640px) { .ds-table-pagination__btn--edge { display: none; } }
-/* Narrow: rows-per-page on its own line, then "Page X of Y" at the start and the buttons at the end. */
+/* Narrow: rows-per-page on its own line, then "Page X of Y" at the start and the buttons at the end. Keyed off
+   the host (container query above the viewport fallback), so a narrow host on a wide screen gets it too. */
+@container ds-table-pagination (max-width: 640px) {
+  .ds-table-pagination__btn--edge { display: none; }
+  .ds-table-pagination__controls { flex: 1 1 100%; justify-content: space-between; }
+  .ds-table-pagination__size { flex: 1 1 100%; }
+}
 @media (max-width: 640px) {
   .ds-table-pagination__controls { flex: 1 1 100%; justify-content: space-between; }
   .ds-table-pagination__size { flex: 1 1 100%; }

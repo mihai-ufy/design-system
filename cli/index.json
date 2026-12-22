@@ -10751,51 +10751,51 @@
           "name": "count",
           "type": "number",
           "required": true,
-          "description": "Total number of rows across all pages. A count that is not a number (a missing field, NaN) reads as 0 rows."
+          "description": "Total number of rows across all pages. Fractions round down; a non-finite or negative count (a missing field, NaN) reads as 0 rows."
         },
         {
           "name": "page",
           "type": "number",
           "required": false,
-          "description": "Current page, 1-based (controlled). Shown clamped to 1…page count."
+          "description": "Current page, 1-based (controlled). Shown clamped to 1…page count. Fractions round down; infinities clamp to the ends, NaN to the first page."
         },
         {
           "name": "defaultPage",
           "type": "number",
           "required": false,
           "default": "1",
-          "description": "Initial page when uncontrolled. Default 1."
+          "description": "Initial page when uncontrolled. Default 1. Sanitized like `page`."
         },
         {
           "name": "onPageChange",
           "type": "(page: number) = void",
           "required": false,
-          "description": "Called with the new page when a button or a page-size change moves it, also when controlled."
+          "description": "Called with the new page when a button or a page-size change moves it, also when controlled. Only a function counts."
         },
         {
           "name": "pageSize",
           "type": "number",
           "required": false,
-          "description": "Rows per page (controlled)."
+          "description": "Rows per page (controlled). Only a whole number of 1 or more counts; anything else reads as the first `pageSizeOptions` entry, or 10."
         },
         {
           "name": "defaultPageSize",
           "type": "number",
           "required": false,
-          "description": "Initial rows per page. Defaults to the first `pageSizeOptions` entry, or 10 when there is none."
+          "description": "Initial rows per page. Defaults to the first `pageSizeOptions` entry, or 10 when there is none. Sanitized like `pageSize`."
         },
         {
           "name": "onPageSizeChange",
           "type": "(size: number) = void",
           "required": false,
-          "description": "Called with the new size when the select changes, also when controlled."
+          "description": "Called with the new size when the select changes, also when controlled. Only a function counts."
         },
         {
           "name": "pageSizeOptions",
           "type": "number[]",
           "required": false,
           "default": "[10",
-          "description": "Choices for the \"Rows per page\" select, shown sorted with the current size added if missing. Pass `[]` to hide the select. Default [10, 20, 30, 40, 50]."
+          "description": "Choices for the \"Rows per page\" select, shown sorted with the current size added if missing. Only whole sizes of 1 or more are kept (duplicates collapse); a non-array reads as the default, and an array with no usable size (including `[]`) hides the select. Default [10, 20, 30, 40, 50]."
         },
         {
           "name": "children",
