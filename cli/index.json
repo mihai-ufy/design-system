@@ -10130,20 +10130,20 @@
       "file": "src/components/ai/Suggestion.tsx",
       "description": "A single pill button that sends a short prompt. Other button attributes are forwarded; type defaults to \"button\".",
       "inherits": [
-        "Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, \"onClick\">"
+        "JSX.ButtonHTMLAttributes<HTMLButtonElement>"
       ],
       "props": [
         {
           "name": "suggestion",
           "type": "string",
           "required": true,
-          "description": "The prompt text sent on click. Also used as the label if no children."
+          "description": "The prompt text sent on click. Also used as the label if no children. A blank suggestion with no label draws nothing."
         },
         {
           "name": "onSuggestionClick",
           "type": "(suggestion: string) = void",
           "required": false,
-          "description": "Called with `suggestion` (not the children) on click."
+          "description": "Called with `suggestion` (not the children) on click. Runs after `onClick`; preventDefault() in it skips sending."
         },
         {
           "name": "variant",
@@ -10155,7 +10155,7 @@
             "primary",
             "ghost"
           ],
-          "description": "Default \"secondary\"."
+          "description": "Default \"secondary\"; any other value reads as \"secondary\"."
         },
         {
           "name": "size",
@@ -10166,10 +10166,12 @@
             "sm",
             "md"
           ],
-          "description": "Height and padding. Default \"sm\"."
+          "description": "Height and padding. Default \"sm\"; any other value reads as \"sm\"."
         }
       ],
       "tokens": [
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-font",
         "--ds-space-1",
         "--ds-space-2"
@@ -10184,10 +10186,12 @@
         "from": "@neaguio/design-system/suggestion"
       },
       "file": "src/components/ai/Suggestion.tsx",
-      "description": "A Suggestions row with one default Suggestion per string; `label` names it. Takes no class or other attributes.",
+      "description": "A Suggestions row with one default Suggestion per string; `label` names it. Takes no class or other attributes. Non-string, blank and duplicate items drop (first occurrence wins); a non-array `items` draws an empty row.",
       "inherits": [],
       "props": [],
       "tokens": [
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-font",
         "--ds-space-1",
         "--ds-space-2"
@@ -10202,7 +10206,7 @@
         "from": "@neaguio/design-system/suggestion"
       },
       "file": "src/components/ai/Suggestion.tsx",
-      "description": "Horizontally scrollable row of suggestion chips (a group). Left/Right arrows (swapped in RTL) move focus between its enabled buttons, wrapping at the ends; Home and End jump to the first and last. `onKeyDown` runs first, and preventDefault() in it skips the move. Other div attributes are forwarded; role is always \"group\".",
+      "description": "Horizontally scrollable row of suggestion chips (a group). Left/Right arrows (swapped in RTL) move focus between its enabled buttons, wrapping at the ends; Home and End jump to the first and last. Modified arrows (Ctrl, Shift, ...) are left alone. `onKeyDown` runs first, and preventDefault() in it skips the move. Other div attributes are forwarded; role is always \"group\".",
       "inherits": [
         "JSX.HTMLAttributes<HTMLDivElement>"
       ],
@@ -10212,10 +10216,12 @@
           "type": "string",
           "required": false,
           "default": "\"Suggestions\"",
-          "description": "Accessible name of the group; an aria-label attribute is ignored. Default \"Suggestions\"."
+          "description": "Accessible name of the group; an aria-label attribute is ignored. A blank name reads as \"Suggestions\". Default \"Suggestions\"."
         }
       ],
       "tokens": [
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-font",
         "--ds-space-1",
         "--ds-space-2"

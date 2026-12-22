@@ -1,5 +1,12 @@
 @layer ds {
-.ds-suggestions { display: flex; align-items: center; gap: var(--ds-space-2); overflow-x: auto; padding: var(--ds-space-1); scrollbar-width: none; font-family: var(--ds-font); }
+/* box-sizing keeps the padding inside the host; min-width: 0 lets the row give up width in a flex/grid host
+   instead of pushing past it. The row scrolls horizontally, so chips keep their natural width until a chip
+   is wider than the row itself. */
+.ds-suggestions { box-sizing: border-box; display: flex; align-items: center; gap: var(--ds-space-2); overflow-x: auto; padding: var(--ds-space-1); scrollbar-width: none; font-family: var(--ds-font); min-width: 0; max-width: 100%; }
 .ds-suggestions::-webkit-scrollbar { display: none; }
-.ds-suggestion { flex: none; white-space: nowrap; }
+/* A chip caps at its row and breaks an unbreakable word inside itself instead of painting past a narrow host
+   (as Badge does); a wrapped label grows the chip from its size's control height instead of clipping. */
+.ds-suggestion { flex: none; min-width: 0; max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+.ds-suggestion.ds-btn--sm { height: auto; min-height: var(--ds-control-height-sm); }
+.ds-suggestion.ds-btn--md { height: auto; min-height: var(--ds-control-height-md); }
 }
