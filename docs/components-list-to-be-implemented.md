@@ -41,6 +41,18 @@ rather than assume.
 | 11 | **Container / Grid** | MUI | ✅ **Run 11 (this run).** `Stack` is flex-only, so the row was built, not closed as Covered: `Container` caps and centers at a breakpoint (`maxWidth` sm/md/lg/xl, fluid by default, no `xs` — there is no xs width token) with gutters, and `Grid`/`GridItem` give 12 equal CSS-grid tracks with mobile-first spans (`xs` below 640px, then `sm`/`md`/`lg`/`xl` up to 1280px) and a `spacing` gap. |
 | 12 | **Paper** | MUI | ✅ **Run 12 (this run).** Bare elevated surface, not Covered-by-Card: `Card` is flat, bordered, title/footer/link-specific and shadowless. `Paper` is a `<div>` with the `--ds-surface` background and an `elevation` 0–24 bucketed onto the three `--ds-shadow-*` steps (0 none, 1–2 small, 3–8 medium, 9–24 large, default 1), `variant="outlined"` (border only, ignores elevation) and `square` corners. No padding, title or footer — the elevation itself is the point. |
 
+## Re-audit after run 18 (run 19)
+
+The Missing and Partial tables were cleared at run 18, so run 19 re-checked the MUI catalog
+against the exports instead of picking a row. One MUI-only component was missing from the
+original inventory entirely:
+
+| # | Component | Source | Why |
+|---|---|---|---|
+| 19 | **MobileStepper** | MUI | ✅ **Run 19 (this run).** Compact stepper for narrow hosts: Back/Next around a `variant` indicator (dots, "n of steps" text, or a progress bar with that text). Default buttons disable at the first/last step, so the index only ever moves one step at a time; custom `backButton`/`nextButton` replace the defaults wholesale. Controlled-or-uncontrolled `activeStep`/`defaultActiveStep` with `onChange`/`onBack`/`onNext`, degenerate-prop guards. No `linear` prop: with only Back/Next there is no jump to make non-linear, so boundary disabling is unconditional — unlike `Stepper`, whose steps are individually pressable. |
+
+What was checked and left alone: `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, MUI X stays out of scope, and `Toolbar` is not a gap — `AppBar` owns the top bar and `Stack`/`ButtonGroup` cover a plain action row. Every other MUI/shadcn entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
