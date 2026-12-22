@@ -36,7 +36,7 @@ export function formatRelative(date: Date, now: Date | number, locale?: string) 
 }
 
 /**
- * Relative time ("3 hours ago") in a focusable `<time>`, with the full date and time in a Tooltip on hover or focus.
+ * Relative time ("3 hours ago") in a focusable `<time>`, with the full date and time in a toggletip: hover or focus opens it, and a click or tap pins it open (the exact date is found nowhere else, and touch has no hover).
  * Both use dir="auto" so locale text keeps its own direction inside an RTL page. Other attributes go on the `<time>`
  * (class is merged), but its tabindex (0) and datetime can't be overridden and children are ignored. An unparseable
  * `date`, or one that is not a Date, string or number, renders nothing instead of throwing.
@@ -48,15 +48,17 @@ export function RelativeTimeCard(props: RelativeTimeCardProps) {
   const d = () => (props.date instanceof Date || typeof props.date === "string" || typeof props.date === "number"
     ? new Date(props.date) : new Date(Number.NaN));
   const valid = () => Number.isFinite(d().getTime());
-  // A non-finite now would leave a focusable <time> with no text; read it as the default instead.
-  const now = () => { const n = props.now == null ? Number.NaN : +props.now; return Number.isFinite(n) ? n : Date.now(); };
+  // A non-finite or non-Date/number now (a string, a boolean, an invalid Date) would leave a focusable <time> with no text, or
+  // read as the epoch; only a finite number or a Date counts, the rest reads as the default instead.
+  const now = () => { const n = props.now instanceof Date ? +props.now : typeof props.now === "number" ? props.now : Number.NaN; return Number.isFinite(n) ? n : Date.now(); };
   const exact = () => {
     try { return d().toLocaleString(props.locale, { dateStyle: "full", timeStyle: "short" }); }
     catch { return d().toLocaleString(undefined, { dateStyle: "full", timeStyle: "short" }); }
   };
   return (
     <Show when={valid()}>
-      <Tooltip content={<span dir="auto">{exact()}</span>}>
+      {/* toggle: a tap or click pins the exact date open until Escape or a press outside, as on a touch screen there is no hover and a plain click would close the tooltip the tap just opened. */}
+      <Tooltip toggle content={<span dir="auto">{exact()}</span>}>
         <time dir="auto" {...rest} tabindex="0" datetime={d().toISOString()} class={["ds-reltime", props.class]}>
           {formatRelative(d(), now(), props.locale)}
         </time>

@@ -42,7 +42,7 @@ export default function RelativeTimeCardPage() {
         </Example>
       </Section>
 
-      <Section title="Narrow hosts" description="The text wraps inside a 96px host instead of pushing past it, and the tooltip still lands inside the window.">
+      <Section title="Narrow hosts" description="The text wraps inside a 96px host instead of pushing past it, and the tooltip still lands inside the window. In a flex row it wraps by word, never collapsing to a narrow tower beside the other content.">
         <Example code={`<div style={{ width: "96px", "max-width": "100%" }}>
   <div><RelativeTimeCard date={date} /></div>
   <div><RelativeTimeCard date={date} locale="ja" /></div>
@@ -52,6 +52,15 @@ export default function RelativeTimeCardPage() {
             <div><RelativeTimeCard date={ago(5 * 60e3)} /></div>
             <div><RelativeTimeCard date={ago(3 * 86400e3)} locale="ja" /></div>
             <div><RelativeTimeCard date={ago(3 * 86400e3)} locale="de" /></div>
+          </div>
+        </Example>
+        <Example code={`<div style={{ display: "flex", width: "200px", "max-width": "100%", "gap": "8px" }}>
+  <span>Alice commented</span>
+  <RelativeTimeCard date={date} />
+</div>`}>
+          <div style={{ display: "flex", width: "200px", "max-width": "100%", gap: "8px" }}>
+            <span>Alice commented</span>
+            <RelativeTimeCard date={ago(5 * 60e3)} />
           </div>
         </Example>
       </Section>
@@ -66,7 +75,7 @@ export default function RelativeTimeCardPage() {
       <Section title="Accessibility">
         <ul>
           <li>Renders a <code>time</code> element with a machine-readable <code>datetime</code> (ISO 8601, UTC).</li>
-          <li>It is a Tab stop (<code>tabindex="0"</code>), so keyboard users can open the exact date tooltip: focus opens it at once, hover after 300 ms, and Escape closes it.</li>
+          <li>It is a Tab stop (<code>tabindex="0"</code>), so keyboard users can open the exact date tooltip: focus opens it at once, hover after 300 ms, and Escape closes it. A click or tap pins it open until Escape or a press outside, so touch users (who have no hover) can read the exact date too.</li>
           <li>While the tooltip is open, the <code>time</code> element points to it with <code>aria-describedby</code>, so screen readers read the exact date after the relative text.</li>
           <li>The relative text and the date are both <code>dir="auto"</code>, so localized text keeps its own direction inside an RTL page.</li>
         </ul>

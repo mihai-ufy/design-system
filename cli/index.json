@@ -8448,7 +8448,7 @@
         "from": "@neaguio/design-system/relative-time-card"
       },
       "file": "src/components/RelativeTimeCard.tsx",
-      "description": "Relative time (\"3 hours ago\") in a focusable `<time>`, with the full date and time in a Tooltip on hover or focus. Both use dir=\"auto\" so locale text keeps its own direction inside an RTL page. Other attributes go on the `<time>` (class is merged), but its tabindex (0) and datetime can't be overridden and children are ignored. An unparseable `date`, or one that is not a Date, string or number, renders nothing instead of throwing.",
+      "description": "Relative time (\"3 hours ago\") in a focusable `<time>`, with the full date and time in a toggletip: hover or focus opens it, and a click or tap pins it open (the exact date is found nowhere else, and touch has no hover). Both use dir=\"auto\" so locale text keeps its own direction inside an RTL page. Other attributes go on the `<time>` (class is merged), but its tabindex (0) and datetime can't be overridden and children are ignored. An unparseable `date`, or one that is not a Date, string or number, renders nothing instead of throwing.",
       "inherits": [
         "JSX.TimeHTMLAttributes<HTMLTimeElement>"
       ],

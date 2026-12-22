@@ -43,7 +43,8 @@ describe("RelativeTimeCard", () => {
     for (const bad of [null, undefined, true, {}, []] as unknown[])
       expect(mount(() => <RelativeTimeCard date={bad} now={NOW} locale="en" />).container.querySelector("time")).toBeNull();
     // A non-finite now must not leave a focusable <time> with no text; it reads as Date.now() (some non-empty text).
-    for (const bad of [Number.NaN, Infinity, -Infinity, new Date("bad")] as unknown[])
+    // A string or boolean is not a Date or a number either: neither coerces to a reference time (a string timestamp or `true` would read as the epoch).
+    for (const bad of [Number.NaN, Infinity, -Infinity, new Date("bad"), "1718452800000", true] as unknown[])
       expect(mount(() => <RelativeTimeCard date={ago(3600)} now={bad} locale="en" />).container.querySelector("time")!.textContent.length).toBeGreaterThan(0);
     // ...while a finite now of 0 is a real reference, not a missing one.
     expect(mount(() => <RelativeTimeCard date={ago(3600)} now={0} locale="en" />).container.querySelector("time")!.textContent).toBe("in 54 years");
@@ -90,6 +91,11 @@ describe("RelativeTimeCard", () => {
     await user.keyboard("{Escape}"); await settle();
     expect(document.querySelector('[role="tooltip"]')).toBeNull();
     expect(t.hasAttribute("aria-describedby")).toBe(false);
+    // A click pins the exact date open (touch has no hover), until Escape.
+    await user.click(t); await settle();
+    expect(document.querySelector('[role="tooltip"]')!.textContent).toBe(date.toLocaleString("en", { dateStyle: "full", timeStyle: "short" }));
+    await user.keyboard("{Escape}"); await settle();
+    expect(document.querySelector('[role="tooltip"]')).toBeNull();
   });
 
   it("now defaults to Date.now(), read when the text is computed; the text follows changes to date, now and locale", () => {
