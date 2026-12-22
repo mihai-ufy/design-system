@@ -3115,6 +3115,16 @@
           "description": "Action element."
         },
         {
+          "name": "icon",
+          "type": "JSX.Element",
+          "description": "Leading icon."
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "description": "Renders a Dismiss button that calls this."
+        },
+        {
           "name": "children",
           "type": "JSX.Element",
           "description": "Body."
@@ -3122,7 +3132,8 @@
       ],
       "useWhen": [
         "static info/warning in content",
-        "callout with optional action"
+        "callout with optional action",
+        "dismissible alert with a leading icon"
       ],
       "related": [
         "Toast",
