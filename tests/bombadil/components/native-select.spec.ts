@@ -19,3 +19,12 @@ const sels = extract((s: State) => [...s.document.querySelectorAll(".ds-native-s
 export const selects_have_options = always(() => sels.current.every((x) => x.hasOptions));
 export const selection_is_valid = always(() => sels.current.every((x) => x.validSelection));
 export const aria_invalid_only_true = always(() => sels.current.every((x) => x.invalid === null || x.invalid === "true"));
+
+// Every drawn option is well formed: non-blank text, and an empty value only for a disabled placeholder.
+const wellFormed = extract((s: State) => [...s.document.querySelectorAll(".ds-native-select__select option")].map((o) => ({
+  text: o.textContent?.trim() ?? "", value: o.value, disabled: o.disabled,
+})));
+export const options_are_well_formed = always(() => wellFormed.current.every((o) => o.text.length > 0 && o.value !== "undefined" && (o.value !== "" || o.disabled)));
+// Only the sizes with a stylesheet are drawn.
+const sizes = extract((s: State) => [...s.document.querySelectorAll(".ds-native-select")].map((e) => [...e.classList].find((c) => c.startsWith("ds-native-select--") && c !== "ds-native-select--invalid" && c !== "ds-native-select--full")));
+export const size_classes_are_known = always(() => sizes.current.every((c) => c === "ds-native-select--sm" || c === "ds-native-select--md" || c === "ds-native-select--lg"));

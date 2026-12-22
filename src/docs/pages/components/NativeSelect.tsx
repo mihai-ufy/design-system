@@ -3,11 +3,11 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { NativeSelect } from "../../../components/NativeSelect";
 
 const props: PropRow[] = [
-  ["options", "(NativeSelectOption | NativeSelectGroup)[]", "-", "Options as { value, label, disabled? } or groups as { label, options, disabled? }. Omit to pass <option> children."],
-  ["size", '"sm" | "md" | "lg"', '"md"', "Control height and text size."],
+  ["options", "(NativeSelectOption | NativeSelectGroup)[]", "-", "Options as { value, label, disabled? } or groups as { label, options, disabled? }. Entries without a usable value or a non-blank label are dropped; an empty or unusable list falls back to <option> children."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "Control height and text size. An unknown value reads as \"md\"."],
   ["invalid", "boolean", "false", "Danger border and aria-invalid."],
-  ["placeholder", "string", "-", "Disabled empty first option shown until a value is chosen."],
-  ["defaultValue", "string", "-", "Initially selected value."],
+  ["placeholder", "string", "-", "Disabled empty first option shown until a value is chosen. A blank one draws no placeholder option."],
+  ["defaultValue", "string", "-", "Initially selected value. An unknown value reads as the first option."],
   ["disabled", "boolean", "false", "Disables the control."],
   ["fullWidth", "boolean", "true", "Fills the container's width; false sizes the select to its options (e.g. in a toolbar)."],
   ["class", "string", "-", "Extra class on the wrapper."],
@@ -76,6 +76,18 @@ const fruit = [{ value: "apple", label: "Apple" }, …];
       <Section title="Width" description={<>Fills its container by default, like the other form fields. Set <code>fullWidth={"{false}"}</code> to size it to its options, for example in a toolbar.</>}>
         <Example code={`<NativeSelect fullWidth={false} aria-label="Sort" options={sort} />`}>
           <NativeSelect fullWidth={false} aria-label="Sort" options={sort} />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A fullWidth select and a toolbar one in a 160px host, with an unbreakable label.">
+        <Example code={`<div style={{ width: "160px" }}>
+  <NativeSelect aria-label="Long" options={[{ value: "x", label: "averylongunbreakablewordthatmustbreak" }]} />
+  <NativeSelect fullWidth={false} aria-label="Sort" options={[{ value: "x", label: "averylongunbreakablewordthatmustbreak" }]} />
+</div>`}>
+          <div style={{ width: "160px" }}>
+            <NativeSelect aria-label="Long" options={[{ value: "x", label: "averylongunbreakablewordthatmustbreak" }]} />
+            <NativeSelect fullWidth={false} aria-label="Sort" options={[{ value: "x", label: "averylongunbreakablewordthatmustbreak" }]} />
+          </div>
         </Example>
       </Section>
 

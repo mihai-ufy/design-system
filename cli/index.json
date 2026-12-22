@@ -7124,7 +7124,7 @@
       "file": "src/components/NativeSelect.tsx",
       "description": "Styled native <select>. Use Select for a custom listbox.",
       "inherits": [
-        "Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, \"size\">"
+        "Omit<JSX.SelectHTMLAttributes<HTMLSelectElement>, \"size\" | \"multiple\">"
       ],
       "props": [
         {
@@ -7146,18 +7146,19 @@
           "name": "options",
           "type": "(NativeSelectOption | NativeSelectGroup)[]",
           "required": false,
-          "description": "Options and optgroups; alternatively pass <option> children."
+          "description": "Options and optgroups; alternatively pass <option> children. Entries without a usable value or a non-blank label are dropped, and an empty or unusable list falls back to children."
         },
         {
           "name": "placeholder",
           "type": "string",
           "required": false,
-          "description": "Adds a disabled, empty first option shown until a value is chosen."
+          "description": "Adds a disabled, empty first option shown until a value is chosen. A blank one draws no placeholder option."
         },
         {
           "name": "defaultValue",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "Initially selected value. An unknown value reads as the first option."
         },
         {
           "name": "fullWidth",
