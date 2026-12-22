@@ -16,12 +16,15 @@ const tree = extract((s: State) => {
     }).length,
     badLevel: items.filter((i) => !(Number(i.getAttribute("aria-level")) >= 1) || Number(i.getAttribute("aria-posinset")) > Number(i.getAttribute("aria-setsize"))).length,
     selClass: items.filter((i) => i.classList.contains("ds-filetree__item--selected")).length,
+    badBadge: items.filter((i) => { const b = i.querySelector(".ds-filetree__badge"); return b && !["A", "M", "D"].includes(b.textContent ?? ""); }).length,
+    blankName: items.filter((i) => !(i.querySelector(".ds-filetree__name")?.textContent ?? "").trim()).length,
   };
 });
 export const tree_is_reachable_by_tab = always(() => tree.current.n === 0 || tree.current.tabbable >= 1);
 export const aria_selected_only_on_files = always(() => tree.current.badAria === 0);
 export const levels_and_positions_valid = always(() => tree.current.badLevel === 0);
 export const selected_class_matches_aria = always(() => tree.current.selClass === tree.current.selected);
+export const badges_and_names_are_real = always(() => tree.current.badBadge === 0 && tree.current.blankName === 0);
 
 // Roving tabindex, per tree: one Tab stop (also after collapsing the folder that held it), and it follows focus.
 const trees = extract((s: State) => [...s.document.querySelectorAll(".ds-filetree")].map((t) => {
