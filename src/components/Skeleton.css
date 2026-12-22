@@ -1,5 +1,7 @@
 @layer ds {
 .ds-skeleton {
+  /* Never wider than its host: a fixed 200px placeholder shrinks in a 160px host instead of pushing past it. */
+  box-sizing: border-box; min-width: 0; max-width: 100%;
   --ds-skeleton-base: var(--ds-border);
   --ds-skeleton-shine: color-mix(in srgb, var(--ds-text) 12%, transparent);
   display: block;
@@ -15,7 +17,7 @@
 }
 .ds-skeleton--text { margin-block: 0.25em; }
 .ds-skeleton--rect { height: var(--ds-skeleton-height, 80px); border-radius: var(--ds-radius-panel); }
-.ds-skeleton--circle { width: var(--ds-skeleton-width, 40px); height: var(--ds-skeleton-height, var(--ds-skeleton-width, 40px)); border-radius: var(--ds-radius-full); }
+.ds-skeleton--circle { width: var(--ds-skeleton-width, 40px); height: var(--ds-skeleton-height, auto); aspect-ratio: 1; border-radius: var(--ds-radius-full); }
 .ds-skeleton--static { animation: none; background-image: none; }
 @keyframes ds-skeleton-shimmer { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) {
