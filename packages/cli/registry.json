@@ -2932,6 +2932,73 @@
       ]
     },
     {
+      "name": "Link",
+      "status": "available",
+      "category": "actions",
+      "description": "Inline text link for use inside sentences and paragraphs, with colour, underline and size variants. Distinct from ButtonLink, which is a link styled as a button.",
+      "keywords": [
+        "link",
+        "anchor",
+        "text link",
+        "href"
+      ],
+      "import": "Link",
+      "props": [
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Link target. A blank or dangerous (javascript:/data:/vbscript:) href draws no href."
+        },
+        {
+          "name": "color",
+          "type": "\"primary\" | \"inherit\" | \"secondary\" | \"danger\" | \"success\" | \"warning\"",
+          "default": "primary",
+          "description": "Colour. Any other value reads as \"primary\"; \"inherit\" takes the surrounding text colour."
+        },
+        {
+          "name": "underline",
+          "type": "\"hover\" | \"always\" | \"none\"",
+          "default": "hover",
+          "description": "Underlines on hover and focus, always, or never. Any other value reads as \"hover\"."
+        },
+        {
+          "name": "size",
+          "type": "\"inherit\" | \"sm\" | \"md\" | \"lg\"",
+          "default": "inherit",
+          "description": "Font size. Any other value reads as \"inherit\"."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Link text. Blank or empty children draw nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.AnchorHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <a>: target, rel, aria-*, id, data-*, etc. target=\"_blank\" gets rel=\"noopener noreferrer\" unless a non-blank rel is given."
+        }
+      ],
+      "example": "<Link href=\"/docs\">Documentation</Link>",
+      "useWhen": [
+        "inline links inside sentences, paragraphs and lists",
+        "links that should read as text rather than as a button"
+      ],
+      "avoidWhen": [
+        "a button-styled call to action (use ButtonLink)",
+        "an icon-only link (use IconButton or Button with shape=\"circle\")"
+      ],
+      "related": [
+        "ButtonLink",
+        "Button",
+        "Text"
+      ]
+    },
+    {
       "name": "LoadingDots",
       "status": "available",
       "category": "feedback",
