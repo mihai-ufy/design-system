@@ -28,7 +28,24 @@ const STATE_META: Record<ToolState, { label: string; tone: "neutral" | "info" | 
   interrupted: { label: "Interrupted", tone: "neutral" },
 };
 
-const json = (v: unknown) => JSON.stringify(v, null, 2) ?? "";
+// Tool calls come from the wire, so a value can be circular or hold a BigInt: both make JSON.stringify throw and
+// unmount the whole transcript. Circular references print as "[Circular]", BigInts as plain digits, and anything
+// else that still throws falls back to String() instead of crashing the render.
+const json = (v: unknown): string => {
+  try {
+    const stack: unknown[] = [];
+    return JSON.stringify(v, function (_key, value) {
+      if (typeof value === "bigint") return Number.isSafeInteger(Number(value)) ? Number(value) : value.toString();
+      if (typeof value !== "object" || value === null) return value;
+      while (stack.length && stack[stack.length - 1] !== this) stack.pop();
+      if (stack.includes(value)) return "[Circular]";
+      stack.push(value);
+      return value;
+    }, 2) ?? "";
+  } catch {
+    return String(v);
+  }
+};
 
 export interface ToolProps {
   /** A ToolHeader and a ToolContent. */
@@ -73,7 +90,8 @@ export interface ToolHeaderProps {
  * "Interrupted", in the state's tone. ToolHeader draws one; use it alone in a custom header.
  */
 export function ToolStatus(props: { state: ToolState }) {
-  const meta = () => STATE_META[props.state];
+  // A state outside the union (a JS caller, a replayed log from an older version) must not unmount the transcript.
+  const meta = () => STATE_META[props.state] ?? { label: "Unknown", tone: "neutral" as const };
   return (
     <Badge tone={meta().tone} size="sm" class="ds-tool__status" data-state={props.state}>
       <Show when={props.state === "input-available"}><Spinner size="sm" color="current" label="Running" /></Show>
