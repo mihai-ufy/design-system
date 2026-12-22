@@ -1,15 +1,26 @@
 @layer ds {
 /* Flex items keep at least their longest word wide (min-width: auto), so in a 200px host a 305px unbreakable
    title and a 236px action button spilled 52px and 18px past the state (measured in Chrome). Every item gives
-   up width first (min-width: 0, max-width: 100%) and overflow-wrap breaks the word inside instead. */
+   up width first (min-width: 0, max-width: 100%) and overflow-wrap breaks the word inside instead. The wrap is
+   declared on the items themselves: inherited, it would lose to a consumer's `p { overflow-wrap: break-word }`
+   (as the docs' own sheet does), and at a 128px host the description then drew 160px wide, 20px past each side
+   of the state (measured in Chrome). */
 .ds-empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-2); box-sizing: border-box;
   min-width: 0; max-width: 100%; overflow-wrap: anywhere; padding: var(--ds-space-6);
-  text-align: center; border: 1px dashed var(--ds-border); border-radius: var(--ds-radius-lg); }
-.ds-empty-state > * { min-width: 0; max-width: 100%; }
-.ds-empty-state__icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; font-size: 1.5rem; color: var(--ds-text-muted);
-  border-radius: var(--ds-radius-full); background: var(--ds-bg); }
+  text-align: center; border: 1px dashed var(--ds-border); border-radius: var(--ds-radius-lg);
+  /* container-type: the action-button padding below keys off this state's own width, not the viewport, so a 120px
+     host on a wide screen shrinks the same way it does on a phone. */
+  container-type: inline-size; container-name: ds-empty-state; }
+.ds-empty-state > * { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+/* The icon box shrinks with its host and stays square: a fixed 48px width capped at 100% kept its 48px height, so
+   in a host under 96px it drew as an ellipse with its icon spilling past it (measured in Chrome). */
+.ds-empty-state__icon { display: grid; place-items: center; width: min(48px, 100%); height: auto; aspect-ratio: 1; flex: none; overflow: hidden;
+  font-size: 1.5rem; color: var(--ds-text-muted); border-radius: var(--ds-radius-full); background: var(--ds-bg); }
+.ds-empty-state__icon > * { min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; }
 .ds-empty-state__title { margin: 0; font-size: var(--ds-text-md); font-weight: 600; color: var(--ds-text); }
-.ds-empty-state__desc { margin: 0; max-width: 40ch; font-size: var(--ds-text-sm); color: var(--ds-text-muted); line-height: 1.5; }
+/* min(40ch, 100%): the bare 40ch cap out-ranked the `> *` 100% cap (same specificity, later rule), so in a narrow
+   host the description stayed at its unbreakable word's width and spilled past the state (measured in Chrome). */
+.ds-empty-state__desc { margin: 0; max-width: min(40ch, 100%); font-size: var(--ds-text-sm); color: var(--ds-text-muted); line-height: 1.5; }
 .ds-empty-state__action { margin-top: var(--ds-space-3); }
 /* A Button in the action wraps its label inside the button instead of staying on one line and spilling past the
    state; height: auto with the size's control height as a floor keeps a wrapped label from clipping. */
@@ -17,4 +28,10 @@
 .ds-empty-state__action .ds-btn--sm { min-height: var(--ds-control-height-sm); }
 .ds-empty-state__action .ds-btn--md { min-height: var(--ds-control-height-md); }
 .ds-empty-state__action .ds-btn--lg { min-height: var(--ds-control-height-lg); }
+}
+/* Below 160px the button's side padding is what costs a line: at 16px a word per line still left the label a tower.
+   The root's own padding cannot shrink here (a container is not selected by its own query), so the descendants give
+   way instead; down to a 96px host (46px of content) the button then fits with one word a line. */
+@container ds-empty-state (max-width: 160px) {
+  .ds-empty-state__action .ds-btn { padding-inline: var(--ds-space-2); }
 }

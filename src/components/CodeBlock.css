@@ -1,5 +1,7 @@
 @layer ds {
-.ds-codeblock { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); overflow: hidden; min-width: 0; }
+/* border-box + max-width: 100%: without border-box a width: 100% (or a width in a fixed host) drew 2px wider than
+   its host — the 1px border on each side — measured 202px in a 200px host. */
+.ds-codeblock { box-sizing: border-box; max-width: 100%; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); overflow: hidden; min-width: 0; }
 .ds-codeblock__header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ds-space-3);
   padding: var(--ds-space-2) var(--ds-space-3); border-bottom: 1px solid var(--ds-border); }
 /* The title gives up width first: without min-width: 0 it stays at least its longest word wide, so an unbreakable
