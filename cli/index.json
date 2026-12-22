@@ -10092,42 +10092,44 @@
           "name": "name",
           "type": "string",
           "required": true,
-          "description": "Subagent name, e.g. \"researcher\"."
+          "description": "Subagent name, e.g. \"researcher\". A blank or non-string value reads as \"Subagent\"."
         },
         {
           "name": "task",
           "type": "JSX.Element",
           "required": false,
-          "description": "Short description of the delegated task."
+          "description": "Short description of the delegated task. Blank content draws no task section."
         },
         {
           "name": "status",
           "type": "SubagentStatus",
-          "required": false
+          "required": false,
+          "default": "\"completed\"",
+          "description": "Default \"completed\"; any other value reads as \"completed\"."
         },
         {
           "name": "tools",
           "type": "SubagentToolCall[]",
           "required": false,
-          "description": "Tool calls made by the subagent."
+          "description": "Tool calls made by the subagent. A non-array draws none; entries without a non-blank string name draw nothing and are not counted."
         },
         {
           "name": "result",
           "type": "JSX.Element",
           "required": false,
-          "description": "Final result text (or any node)."
+          "description": "Final result text (or any node). Blank content draws no result section."
         },
         {
           "name": "error",
           "type": "string",
           "required": false,
-          "description": "Error message shown when status is \"error\"."
+          "description": "Error message shown when status is \"error\". A blank or non-string value draws nothing."
         },
         {
           "name": "duration",
           "type": "number",
           "required": false,
-          "description": "Run time in seconds."
+          "description": "Run time in seconds. A non-finite, negative or non-number value draws no duration."
         },
         {
           "name": "open",
@@ -10142,12 +10144,14 @@
         {
           "name": "onOpenChange",
           "type": "(open: boolean) = void",
-          "required": false
+          "required": false,
+          "description": "Only a function counts."
         },
         {
           "name": "class",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "A non-string value draws no extra class."
         },
         {
           "name": "children",

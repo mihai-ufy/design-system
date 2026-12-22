@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { Subagent } from "../src/components/ai/Subagent";
 
 const tools = [
@@ -47,6 +47,44 @@ describe("Subagent", () => {
     expect(a.container.querySelector("[role=alert]")!.textContent).toBe("bad");
     const b = mount(() => <Subagent name="r" status="completed" error="bad" defaultOpen />);
     expect(b.container.querySelector("[role=alert]")).toBeNull();
+  });
+  it("sanitises degenerate props in one pass: unknown statuses, bad durations, blank names, tools and errors, circular values", async () => {
+    // Unknown run/tool statuses read as completed instead of crashing the badge or claiming a failed tool.
+    const a = mount(() => <Subagent name="  " status={"bogus" as never} duration={-3} defaultOpen task="   " result=" " error="  " />);
+    expect(a.container.querySelector(".ds-subagent__name")!.textContent).toBe("Subagent");
+    expect(a.container.textContent).toContain("Completed");
+    expect(a.container.textContent).not.toContain("Task");
+    expect(a.container.querySelector("[role=alert]")).toBeNull();
+    // A non-array, null, nameless or blank-named tool draws nothing and is not counted; an unknown tool status reads as Done.
+    const b = mount(() => <Subagent name="r" defaultOpen tools={[{ id: "1", name: "search", status: "weird" as never, output: "ok" }, null, { id: "2", name: " ", status: "completed" }, { id: "3", name: 42 as never, status: "completed" }] as never} />);
+    expect(b.container.querySelectorAll(".ds-subagent__tool").length).toBe(1);
+    expect(b.container.textContent).toContain("1 tool call");
+    expect(b.container.textContent).not.toContain(" · ");
+    // NaN / Infinity / string durations draw no meta; a circular input and a BigInt output do not crash the render.
+    const circular: Record<string, unknown> = { q: "x" }; circular.self = circular;
+    const c = mount(() => <Subagent name="r" defaultOpen duration={Number.NaN} tools={[{ id: "1", name: "fetch", status: "completed", input: circular, output: 10n as never }]} />);
+    expect(c.container.querySelector(".ds-subagent__meta")!.textContent).toBe("1 tool call");
+    await c.user.click(c.container.querySelector(".ds-subagent__tool-trigger")!);
+    await c.settle();
+    expect(c.container.textContent).toContain("[Circular]");
+    expect(c.container.textContent).toContain("10");
+    const d = mount(() => <Subagent name="r" duration={Infinity as never} />);
+    expect(d.container.querySelector(".ds-subagent__meta")!.textContent).toBe("");
+    const e = mount(() => <Subagent name="r" duration={"4" as never} />);
+    expect(e.container.querySelector(".ds-subagent__meta")!.textContent).toBe("");
+    // A non-function onOpenChange is ignored, not called.
+    const f = mount(() => <Subagent name="r" onOpenChange={"yes" as never} />);
+    await f.user.click(f.container.querySelector(".ds-subagent__trigger")!);
+    expect(f.container.querySelector(".ds-subagent__trigger")!.getAttribute("aria-expanded")).toBe("true");
+  });
+  it("fits a narrow host: root is capped, long names and tool names break inside", () => {
+    useStyles("src/components/ai/Subagent.css");
+    const { container } = mount(() => <Subagent name="researcher" defaultOpen tools={[{ id: "1", name: "web_search", status: "completed", output: "ok" }]} />);
+    const root = getComputedStyle(container.querySelector(".ds-subagent")!);
+    expect([root.boxSizing, root.minWidth, root.maxWidth]).toEqual(["border-box", "0px", "100%"]);
+    expect(getComputedStyle(container.querySelector(".ds-subagent__name")!).overflowWrap).toBe("anywhere");
+    expect(getComputedStyle(container.querySelector(".ds-subagent__tool-name")!).overflowWrap).toBe("anywhere");
+    expect(getComputedStyle(container.querySelector(".ds-subagent__meta")!).flexShrink).toBe("0");
   });
   it("reports open changes", async () => {
     const fn = vi.fn();
