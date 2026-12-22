@@ -1605,6 +1605,7 @@
       ],
       "tokens": [
         "--ds-border",
+        "--ds-control-height-sm",
         "--ds-focus",
         "--ds-on-primary",
         "--ds-primary",
