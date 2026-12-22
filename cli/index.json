@@ -7928,7 +7928,7 @@
           "name": "items",
           "type": "QuestionnaireItem[]",
           "required": true,
-          "description": "Questions, shown one at a time."
+          "description": "Questions, shown one at a time. Only usable questions are shown: a non-array reads as none, entries without a usable name or prompt drop out, and duplicate names keep the first."
         },
         {
           "name": "onSubmit",
@@ -7967,13 +7967,13 @@
           "type": "string",
           "required": false,
           "default": "\"Questionnaire\"",
-          "description": "Accessible name of the form. Default \"Questionnaire\"."
+          "description": "Accessible name of the form. Only a non-blank string counts; anything else reads as the default. Default \"Questionnaire\"."
         },
         {
           "name": "class",
           "type": "string",
           "required": false,
-          "description": "Extra class on the form. Questionnaire takes no other HTML attributes."
+          "description": "Extra class on the form. Only a non-blank string counts. Questionnaire takes no other HTML attributes."
         }
       ],
       "tokens": [
