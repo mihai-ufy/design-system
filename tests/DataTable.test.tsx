@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { DataTable } from "../src/components/DataTable";
 
 const data = [
@@ -164,4 +164,67 @@ describe("DataTable", () => {
     await user.click(container.querySelector("[aria-label='First page']")!); await settle();
     expect(container.querySelectorAll("tbody tr").length).toBe(20);
   });
+  it.each([
+    { pageSize: -1, rows: 5, pagination: false },
+    { pageSize: 0, rows: 5, pagination: false },
+    { pageSize: NaN, rows: 5, pagination: false },
+    { pageSize: Infinity, rows: 5, pagination: false },
+    { pageSize: 2.5, rows: 2, pagination: true },
+  ])("degenerate pageSize %o shows %i rows and %s pagination", ({ pageSize, rows, pagination }) => {
+    const { container } = mount(() => <DataTable columns={columns} data={data} pageSize={pageSize} />);
+    expect(container.querySelectorAll("tbody tr").length).toBe(rows);
+    expect(!!container.querySelector(".ds-pagination")).toBe(pagination);
+  });
+  it("sanitizes degenerate pageSizeOptions so the footer agrees with the rows shown", () => {
+    const bad = mount(() => <DataTable columns={columns} data={data} pageSizeOptions={[-3, NaN, "5", 0] as any} />);
+    expect(bad.container.querySelector(".ds-table-pagination")).toBeNull();
+    expect(bad.container.querySelectorAll("tbody tr").length).toBe(5);
+    const { container } = mount(() => <DataTable columns={columns} data={data} pageSizeOptions={[2.5, 10, 10]} />);
+    // 2.5 truncates to 2, duplicates drop: the footer pages by 2, not by the raw first option.
+    expect([...container.querySelectorAll("option")].map((o) => o.value)).toEqual(["2", "10"]);
+    expect(container.querySelector(".ds-table-pagination__status")!.textContent).toBe("Page 1 of 3");
+    expect(container.querySelectorAll("tbody tr").length).toBe(2);
+  });
+  it("sanitizes degenerate columns, data, sort, selection, filter and labels", async () => {
+    // Non-array / null / header-less / duplicate columns and null rows draw nothing extra, and never throw.
+    const { container, user, settle } = mount(() => (
+      <DataTable aria-label="   " filterPlaceholder="   " emptyMessage={"   "} filterable filterColumn="nope" selectable
+        getRowId={(r: any) => r.name} defaultSelected={["Carol", "Carol", 1 as any, ""]}
+        columns={[{ header: "No id" } as any, null as any, { id: "name", header: "Name", sortable: true, align: "weird" as any }, { id: "name", header: "Name again" }, { id: "age", header: "Age" }]}
+        data={[null as any, ...data]} defaultSort={{ id: "name", direction: "up" } as any} />
+    ));
+    expect(container.querySelectorAll("th").length).toBe(3); // select + name + age
+    expect(container.querySelectorAll("th")[1].className).not.toContain("--weird");
+    expect([...container.querySelectorAll("tbody tr")].map((r) => r.children[1].textContent)).toEqual(["Carol", "alice", "Bob", "Dave", "Eve"]);
+    expect(container.querySelector(".ds-table-wrap")!.getAttribute("aria-label")).toBe("Scrollable table");
+    const input = container.querySelector("input[type=search]") as HTMLInputElement;
+    expect([input.placeholder, input.getAttribute("aria-label")]).toEqual(["Filter...", "Filter rows"]);
+    expect(count(container).textContent).toBe("1 of 5 row(s) selected."); // duplicates and non-strings dropped
+    // A bad direction reads as unsorted, so the first click starts ascending; an unknown filterColumn searches all columns.
+    const nameBtn = container.querySelector(".ds-datatable__sort")!;
+    await user.click(nameBtn); await settle();
+    expect([...container.querySelectorAll("tbody tr")].map((r) => r.children[1].textContent)).toEqual(["alice", "Bob", "Carol", "Dave", "Eve"]);
+    await user.type(input, "5"); await settle();
+    // Bob matches only through age (25), so an unknown filterColumn really searches all columns.
+    expect([...container.querySelectorAll("tbody tr")].map((r) => r.children[1].textContent)).toEqual(["Bob", "Dave"]);
+    await user.clear(input); await user.type(input, "zzz"); await settle();
+    expect(container.querySelector(".ds-datatable__empty")!.textContent).toBe("No results.");
+    // A controlled selection that is not an array reads as empty, and a numeric row id reads as its string form.
+    const controlled = mount(() => <DataTable columns={columns} data={data} selectable getRowId={() => 42 as any} selected={"Carol" as any} />);
+    expect(controlled.container.querySelector(".ds-datatable__count")!.textContent).toBe("0 of 5 row(s) selected.");
+    const numeric = mount(() => <DataTable columns={columns} data={data} selectable getRowId={(r: any) => r.age} defaultSelected={["41"]} />);
+    expect([...numeric.container.querySelectorAll("tbody input")].map((b: any) => b.checked)).toEqual([true, false, false, false, false]);
+  });
+  it("checkboxes keep a 24px hit area on a 16px box, and the filter caps at its host", () => {
+    useStyles("src/components/DataTable.css");
+    const { container } = mount(() => <DataTable columns={columns} data={data} selectable filterable />);
+    const check = container.querySelector(".ds-datatable__check")!;
+    expect([getComputedStyle(check).width, getComputedStyle(check).height]).toEqual(["16px", "16px"]);
+    const wrap = getComputedStyle(check.closest(".ds-datatable__check-wrap")!);
+    expect([wrap.padding, wrap.margin]).toEqual(["4px", "-4px"]); // 16 + 2*4 = a 24x24 hit area, row height unchanged
+    const filter = container.querySelector(".ds-datatable__filter")!;
+    expect([getComputedStyle(filter).width, getComputedStyle(filter).maxWidth, getComputedStyle(filter).minWidth]).toEqual(["100%", "320px", "0px"]);
+    expect(getComputedStyle(container.querySelector(".ds-datatable")!).minWidth).toBe("0px");
+  });
+
 });
