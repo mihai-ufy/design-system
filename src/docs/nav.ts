@@ -101,6 +101,7 @@ export const NAV: NavSection[] = [
       { title: "Navigation Menu", path: "/components/navigation-menu", component: lazy(() => import("./pages/components/NavigationMenu")) },
       { title: "Note", path: "/components/note", component: lazy(() => import("./pages/components/Note")) },
       { title: "Pagination", path: "/components/pagination", component: lazy(() => import("./pages/components/Pagination")) },
+      { title: "Paper", path: "/components/paper", component: lazy(() => import("./pages/components/Paper")) },
       { title: "Phone", path: "/components/phone", component: lazy(() => import("./pages/components/Phone")) },
       { title: "Popover", path: "/components/popover", component: lazy(() => import("./pages/components/Popover")) },
       { title: "Progress", path: "/components/progress", component: lazy(() => import("./pages/components/Progress")) },
