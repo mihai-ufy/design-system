@@ -14,3 +14,12 @@ const bars = extract((s: State) => [...s.document.querySelectorAll(".ds-aictx__c
 })));
 export const usage_bar_in_bounds = always(() => bars.current.every((b) => b.now >= 0 && b.now <= b.max));
 export const usage_bar_labelled = always(() => bars.current.every((b) => !!b.label));
+
+// The panel gives up its 220px floor and long model ids break inside, so a 200px host holds the content.
+const fits = extract((s: State) => [...s.document.querySelectorAll(".ds-aictx__content")].map((c) => c.scrollWidth <= c.clientWidth + 1));
+export const content_fits_its_host = always(() => fits.current.every(Boolean));
+// Degenerate counts must never leak NaN or Infinity into the panel or the trigger name.
+const cleanText = extract((s: State) => [...s.document.querySelectorAll(".ds-aictx__content, .ds-aictx__trigger")].map((c) => !/NaN|Infinity|undefined/.test(c.textContent ?? "")));
+export const no_nan_or_infinity_text = always(() => cleanText.current.every(Boolean));
+const ringDash = extract((s: State) => [...s.document.querySelectorAll(".ds-aictx__ring-fg")].map((c) => (c.getAttribute("stroke-dasharray") ?? "").split(" ").every((v) => Number.isFinite(Number(v)))));
+export const ring_geometry_finite = always(() => ringDash.current.every(Boolean));

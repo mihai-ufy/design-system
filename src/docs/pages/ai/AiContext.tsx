@@ -52,6 +52,16 @@ export default function AiContextPage() {
         </Example>
       </Section>
 
+      <Section title="Narrow hosts" description="A long model id breaks inside the content and the panel gives up its 220px floor, so a 200px host keeps the head, the bar and every row inside.">
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <AiContextContent usedTokens={185_000} maxTokens={200_000} usage={{ input: 140_000, output: 45_000 }} modelId="claude-sonnet-5-5-2026-01-01-extended-context" />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <AiContextContent usedTokens={185_000} maxTokens={200_000} usage={{ input: 140_000, output: 45_000 }} modelId="claude-sonnet-5-5-2026-01-01-extended-context" />
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Place it in a chat header or prompt toolbar so users notice when context is filling up.", "Rely on the ring: it turns warning at 70% and danger at 90%."]}
