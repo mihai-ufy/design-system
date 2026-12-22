@@ -1,16 +1,19 @@
 {
   "name": "@neaguio/design-system-icons",
   "version": "0.6.0",
-  "description": "SolidJS 2 design system: design tokens, themeable components (forms, overlays, data display, AI chat) and swappable icon sets.",
+  "description": "SolidJS 2 icon layer for @neaguio/design-system: Icon, IconProvider, ICON_NAMES, and swappable Lucide, Tabler, Phosphor, Remix and Hugeicons sets.",
   "keywords": [
     "solid",
     "solidjs",
     "solid-js",
-    "design-system",
-    "components",
-    "ui",
-    "design-tokens",
-    "icons"
+    "icons",
+    "icon-sets",
+    "lucide",
+    "tabler",
+    "phosphor",
+    "remix",
+    "hugeicons",
+    "svg"
   ],
   "license": "MIT",
   "homepage": "https://design-system.sentimentbox.workers.dev/",

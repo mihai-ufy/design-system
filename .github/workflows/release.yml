@@ -23,13 +23,9 @@ jobs:
           cache: npm
       - name: Use an npm that supports trusted publishing
         run: npm install -g npm@latest
-      - name: Tag matches package.json version
+      - name: Tag matches every workspace package version
         run: |
-          version=$(node -p "require('./package.json').version")
-          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
-            exit 1
-          fi
+          node -e "const fs=require('fs'); const want=process.env.GITHUB_REF_NAME.slice(1); for (const d of fs.readdirSync('packages')) { const p=JSON.parse(fs.readFileSync('packages/'+d+'/package.json','utf8')); if (p.version!==want) { console.error('::error::Tag '+process.env.GITHUB_REF_NAME+' does not match '+p.name+' version '+p.version); process.exit(1); } }"
       - run: npm ci
       - run: npm run typecheck
       - run: npm run ds -- validate
@@ -40,7 +36,7 @@ jobs:
       - name: Publish to npm
         run: |
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then tag=next; else tag=latest; fi
-          npm publish --provenance --access public --tag "$tag"
+          npm publish --workspaces --provenance --access public --tag "$tag"
         env:
           # Unused once a trusted publisher is configured on npmjs.com; needed for the first publish.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

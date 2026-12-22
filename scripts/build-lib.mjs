@@ -69,6 +69,13 @@ function specify(file, ext) {
   );
   writeFileSync(file, src);
 }
+// The compiled barrel drops the side-effect-only styles import (Rollup tree-shakes it); restore it so the
+// compiled tree loads the token/theme stylesheets like the solid tree does.
+if (pkgName === "@neaguio/design-system" && existsSync(join(lib, "index.js")) && existsSync(join(lib, "styles.js"))) {
+  const idx = join(lib, "index.js");
+  const code = readFileSync(idx, "utf8");
+  if (!code.includes('import "./styles.js"')) writeFileSync(idx, 'import "./styles.js";\n' + code);
+}
 for (const file of globSync("lib/**/*.d.ts", { cwd: pkgDir })) {
   const abs = join(pkgDir, file);
   writeFileSync(abs, readFileSync(abs, "utf8").replace(/^import\s+["'][^"']+\.css["'];\n/gm, ""));
@@ -98,7 +105,7 @@ const exportNames = (code) => [
   ...[...code.matchAll(/^export\s*\{([^}]*)\}/gm)].flatMap((m) => m[1].split(",").map((s) => s.trim().split(/\s+as\s+/).pop()).filter(Boolean)),
 ];
 const plain = new Map(plainModules(srcDir).map((m) => [join(lib, "solid", `${m}.js`), new Set()]));
-for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: pkgDir }).map((f) => join(root, f))) {
+for (const file of globSync("lib/solid/**/*.{js,jsx}", { cwd: pkgDir }).map((f) => join(pkgDir, f))) {
   for (const [, clause, spec] of readFileSync(file, "utf8").matchAll(/^\s*(?:import|export)\s*([^"';]*?)\s*from\s*["'](\.{1,2}\/[^"']+)["']/gm)) {
     const names = plain.get(join(dirname(file), spec));
     if (!names) continue;

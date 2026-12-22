@@ -24,8 +24,6 @@
   "type": "module",
   "sideEffects": [
     "**/*.css",
-    "./src/index.ts",
-    "./src/styles.ts",
     "./lib/index.js",
     "./lib/solid/index.js",
     "./lib/styles.js",

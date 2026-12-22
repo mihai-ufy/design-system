@@ -1,16 +1,16 @@
 {
   "name": "@neaguio/design-system-cli",
   "version": "0.6.0",
-  "description": "SolidJS 2 design system: design tokens, themeable components (forms, overlays, data display, AI chat) and swappable icon sets.",
+  "description": "ds command for @neaguio/design-system: find components and templates, inspect props and variants, and list design tokens.",
   "keywords": [
     "solid",
     "solidjs",
     "solid-js",
     "design-system",
+    "cli",
+    "ds",
     "components",
-    "ui",
-    "design-tokens",
-    "icons"
+    "design-tokens"
   ],
   "license": "MIT",
   "homepage": "https://design-system.sentimentbox.workers.dev/",

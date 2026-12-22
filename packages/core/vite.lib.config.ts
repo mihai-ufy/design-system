@@ -34,9 +34,12 @@ export default defineConfig({
     sourcemap: false,
     lib: {
       formats: ["es"],
-      entry: { index: "src/index.ts" },
+      entry: { index: "src/index.ts", styles: "src/styles.ts" },
     },
     rollupOptions: {
+      // src/index.ts and src/styles.ts are side-effect-only (the token/theme stylesheets); without this,
+      // Rollup tree-shakes the styles import out of the compiled barrel.
+      moduleSideEffects: (id) => id.includes("/src/index.ts") || id.includes("/src/styles.ts") || id.endsWith(".css"),
       external: isDependency,
       output: { preserveModules: true, preserveModulesRoot: "src", entryFileNames: "[name].js" },
     },
