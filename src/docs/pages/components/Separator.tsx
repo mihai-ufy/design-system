@@ -4,9 +4,9 @@ import { Separator } from "../../../components/Separator";
 import "./Separator.css";
 
 const props: PropRow[] = [
-  ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Direction of the line. Vertical fills the height of a flex row."],
-  ["decorative", "boolean", "true", "When true renders role=\"none\". Set false for role=\"separator\" (with aria-orientation when vertical)."],
-  ["class", "string", "-", "Extra class names."],
+  ["orientation", '"horizontal" | "vertical"', '"horizontal"', "Direction of the line. Vertical fills the height of a flex row. Any other value reads as \"horizontal\"."],
+  ["decorative", "boolean", "true", "When true renders role=\"none\". Set false for role=\"separator\" (with aria-orientation when vertical). Only the boolean false counts."],
+  ["class", "string", "-", "Extra class names. A non-string class draws none."],
   ["...rest", "div attributes", "-", "Forwarded to the div: aria-label, id, style, data-* and so on. Children are not rendered."],
 ];
 
