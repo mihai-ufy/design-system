@@ -95,6 +95,47 @@ describe("Textarea", () => {
     ],
     [{ label: "Bio", resize: "horizontal" as never }, "Bio", {}, { value: "z" }],
     [{ label: "Bio", resize: "" as never }, "Bio", {}, { value: "z" }],
+    [{ label: "Bio", id: "" }, "Bio", {}, { value: "z" }],
+    [
+      { label: "Bio", id: "  ", hint: "h" }, "Bio",
+      { attrs: ["aria-describedby", "class", "id", "rows"], describedby: [expect.any(String), "ds-field__hint", "h"], footer: true },
+      { value: "z" },
+    ],
+    [
+      { label: "Bio", id: "a b", hint: "h" }, "Bio",
+      { attrs: ["aria-describedby", "class", "id", "rows"], describedby: [expect.any(String), "ds-field__hint", "h"], footer: true },
+      { value: "z" },
+    ],
+    [{ label: "", "aria-label": "Notes" }, "Notes", { attrs: ["aria-label", "class", "id", "rows"], label: null }, { value: "z" }],
+    [{ label: 42 as never, "aria-label": "Notes" }, "Notes", { attrs: ["aria-label", "class", "id", "rows"], label: null }, { value: "z" }],
+    [{ label: "  ", "aria-label": "Notes" }, "Notes", { attrs: ["aria-label", "class", "id", "rows"], label: null }, { value: "z" }],
+    [{ label: "Bio", hint: "  " }, "Bio", {}, { value: "z" }],
+    [{ label: "Bio", hint: 42 as never }, "Bio", {}, { value: "z" }],
+    [
+      { label: "Bio", error: "", hint: "Real" }, "Bio",
+      { attrs: ["aria-describedby", "class", "id", "rows"], describedby: [expect.any(String), "ds-field__hint", "Real"], footer: true },
+      { value: "z" },
+    ],
+    [
+      { label: "Bio", error: "  ", hint: "Real" }, "Bio",
+      { attrs: ["aria-describedby", "class", "id", "rows"], describedby: [expect.any(String), "ds-field__hint", "Real"], footer: true },
+      { value: "z" },
+    ],
+    [{ label: "Bio", error: 42 as never }, "Bio", {}, { value: "z" }],
+    [{ label: "Bio", class: 42 as never }, "Bio", {}, { value: "z" }],
+    [{ label: "Bio", autoResize: "yes" as never }, "Bio", {}, { value: "z" }],
+    [{ label: "Bio", disabled: "false" as never, required: "false" as never }, "Bio", {}, { value: "z" }],
+    [
+      { label: "Bio", value: 42 as never, maxLength: 10 }, "Bio",
+      { attrs: ["class", "id", "maxlength", "rows"], footer: true, counter: "0/10", value: "" },
+      { value: "z", counter: "1/10" },
+    ],
+    [
+      { label: "Bio", defaultValue: 42 as never, maxLength: 10 }, "Bio",
+      { attrs: ["class", "id", "maxlength", "rows"], footer: true, counter: "0/10", value: "" },
+      { value: "z", counter: "1/10" },
+    ],
+    [{ label: "Bio", onChange: "nope" as never }, "Bio", {}, { value: "z" }],
     [
       { label: "Bio", disabled: true, required: true, "aria-describedby": "t" }, "Bio",
       { attrs: ["class", "disabled", "id", "required", "rows"] },
@@ -154,5 +195,29 @@ describe("Textarea", () => {
     sh.mockReturnValue(200);
     setV("a longer value set from outside"); await settle();
     expect(ta(container).style.height).toBe("180px");
+  });
+
+  it("a blank aria name draws no aria name and no label", async () => {
+    for (const props of [
+      { "aria-label": "" }, { "aria-label": "  " }, { "aria-labelledby": "" },
+      { label: "", "aria-label": "  " },
+    ] as TextareaProps[]) {
+      const { container } = mount(() => <Textarea {...props} />);
+      await settle();
+      const t = ta(container);
+      expect(t.hasAttribute("aria-label")).toBe(false);
+      expect(t.hasAttribute("aria-labelledby")).toBe(false);
+      expect(container.querySelector("label")).toBeNull();
+    }
+  });
+
+  it("caps at its host, so a flex row gives it up instead of pushing sideways", () => {
+    useStyles("src/components/Textarea.css");
+    const { container } = mount(() => <Textarea label="Bio" />);
+    const w = container.querySelector(".ds-textarea")!, t = ta(container);
+    expect([
+      getComputedStyle(w).minWidth, getComputedStyle(w).maxWidth,
+      getComputedStyle(t).minWidth, getComputedStyle(t).maxWidth,
+    ]).toEqual(["0px", "100%", "0px", "100%"]);
   });
 });

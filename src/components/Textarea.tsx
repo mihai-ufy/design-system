@@ -24,6 +24,10 @@ interface TextareaBaseProps extends Omit<JSX.TextareaHTMLAttributes<HTMLTextArea
   onChange?: (value: string) => void;
 }
 
+/** A non-blank string, or undefined: a blank or non-string value would draw an empty label, a blank
+ *  description, or an unnamed field instead of nothing. As in TextField. */
+const named = (v: unknown): string | undefined => (typeof v === "string" && v.trim() ? v : undefined);
+
 /** A visible `label` is required unless the textarea is named via `aria-label` or `aria-labelledby`. */
 export type TextareaProps = TextareaBaseProps & (
   | { label: string; "aria-label"?: string; "aria-labelledby"?: string }
@@ -37,16 +41,32 @@ export type TextareaProps = TextareaBaseProps & (
  * name, onInput...) go to the textarea, except aria-invalid and aria-describedby, which come from error and hint.
  */
 export function Textarea(props: TextareaProps) {
-  const rest = omit(props, "label", "hint", "error", "id", "class", "value", "defaultValue", "resize", "autoResize", "rows", "maxLength", "onChange", "onInput");
+  // `disabled` and `required` are re-applied below, boolean-only: a string "false" would still set them
+  // (boolean attributes count by presence). The aria names are re-applied cleaned, as in TextField.
+  const rest = omit(props, "label", "hint", "error", "id", "class", "value", "defaultValue", "resize", "autoResize", "rows", "maxLength", "onChange", "onInput", "disabled", "required", "aria-label", "aria-labelledby");
   const generated = createUniqueId();
-  const id = () => props.id ?? generated;
-  const [value, setValue] = useControllable(() => props.value, props.defaultValue ?? "", (v) => props.onChange?.(v));
+  // An id with whitespace breaks the `for` link and turns `aria-describedby` into a token list, so only a
+  // non-blank, whitespace-free string counts; anything else draws the generated id. As in TextField, trimmed.
+  const id = () => (typeof props.id === "string" && props.id.trim() && !/\s/.test(props.id.trim()) ? props.id.trim() : generated);
+  const label = () => named(props.label);
+  const hint = () => named(props.hint);
+  const error = () => named(props.error);
+  const message = () => error() ?? hint();
+  const descId = () => `${id()}-desc`;
+  // Only strings are text: a non-string value reads as uncontrolled (its own last text) and a non-string
+  // default as empty, so the counter never reads a length off a non-string.
+  const [value, setValue] = useControllable(
+    () => (typeof props.value === "string" ? props.value : undefined),
+    typeof props.defaultValue === "string" ? props.defaultValue : "",
+    (v) => { if (typeof props.onChange === "function") props.onChange(v); },
+  );
   // Degenerate counts never reach the DOM: rows and maxLength only as whole numbers >= 1 / >= 0 (fractions round
   // down), anything else falls back to the default (3 rows) or no limit, and an unknown resize reads as "vertical",
   // the only value its stylesheet draws. autoResize wins over resize, as before.
   const rows = createMemo(() => (typeof props.rows === "number" && Number.isFinite(props.rows) && props.rows >= 1 ? Math.floor(props.rows) : 3));
   const limit = createMemo(() => (typeof props.maxLength === "number" && Number.isFinite(props.maxLength) && props.maxLength >= 0 ? Math.floor(props.maxLength) : undefined));
   const resize = createMemo(() => (props.resize === "none" || props.resize === "both" ? props.resize : "vertical"));
+  const isAutoResize = () => props.autoResize === true;
   let input: HTMLTextAreaElement | undefined;
   const fit = (el: HTMLTextAreaElement) => {
     const cs = getComputedStyle(el);
@@ -60,13 +80,13 @@ export function Textarea(props: TextareaProps) {
   // again whenever the text changes, so a controlled value set from outside grows the field as typing does.
   // Solid 2's createEffect takes a compute and an effect function; the compute tracks the text so a
   // change from outside refits as typing does.
-  createEffect(() => ({ autoResize: props.autoResize, text: value() }), ({ autoResize }) => {
+  createEffect(() => ({ autoResize: isAutoResize(), text: value() }), ({ autoResize }) => {
     if (!autoResize || !input) { if (input) input.style.height = ""; return; }
     fit(input);
   });
   return (
-    <div class={["ds-field ds-textarea", props.class]}>
-      <Show when={props.label}><label class="ds-field__label" for={id()}>{props.label}</label></Show>
+    <div class={["ds-field ds-textarea", typeof props.class === "string" && props.class.trim() ? props.class : undefined]}>
+      <Show when={label()}><label class="ds-field__label" for={id()}>{label()}</label></Show>
       <textarea
         {...rest}
         rows={rows()}
@@ -74,15 +94,19 @@ export function Textarea(props: TextareaProps) {
         id={id()}
         value={value()}
         ref={(el) => (input = el)}
-        class={["ds-input ds-textarea__input", `ds-textarea__input--${props.autoResize ? "none" : resize()}`]}
-        aria-invalid={props.error ? "true" : undefined}
-        aria-describedby={props.error || props.hint ? `${id()}-desc` : undefined}
+        class={["ds-input ds-textarea__input", `ds-textarea__input--${isAutoResize() ? "none" : resize()}`]}
+        disabled={props.disabled === true}
+        required={props.required === true}
+        aria-label={named(props["aria-label"])}
+        aria-labelledby={named(props["aria-labelledby"])}
+        aria-invalid={error() ? "true" : undefined}
+        aria-describedby={message() ? descId() : undefined}
         onInput={(e) => { setValue(e.currentTarget.value); if (typeof props.onInput === "function") props.onInput(e); }}
       />
-      <Show when={props.error || props.hint || limit() !== undefined}>
+      <Show when={message() || limit() !== undefined}>
         <div class="ds-textarea__footer">
-          <Show when={props.error || props.hint}>
-            <span id={`${id()}-desc`} class={props.error ? "ds-field__error" : "ds-field__hint"}>{props.error ?? props.hint}</span>
+          <Show when={message()}>
+            <span id={descId()} class={error() ? "ds-field__error" : "ds-field__hint"}>{message()}</span>
           </Show>
           <Show when={limit() !== undefined}>
             <span class="ds-field__hint ds-textarea__counter" aria-live="polite">{value().length}/{limit()}</span>
