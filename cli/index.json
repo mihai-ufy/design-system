@@ -7048,7 +7048,7 @@
           "name": "models",
           "type": "ModelOption[]",
           "required": true,
-          "description": "Models to list, grouped by provider."
+          "description": "Models to list, grouped by provider. Entries without a usable id, name or provider draw nothing (duplicates keep their first), a non-array reads as no models, and blank description/context/badge parts draw nothing."
         },
         {
           "name": "value",
@@ -7073,7 +7073,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disables the trigger. Default false."
+          "description": "Disables the trigger. Default false. Only boolean `true` counts."
         },
         {
           "name": "aria-label",
@@ -7084,6 +7084,7 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-sm",
         "--ds-floating-available-height",
         "--ds-focus",
         "--ds-font",
@@ -7122,6 +7123,7 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-sm",
         "--ds-floating-available-height",
         "--ds-focus",
         "--ds-font",
@@ -8338,14 +8340,14 @@
           "name": "value",
           "type": "ReasoningEffort",
           "required": false,
-          "description": "Selected effort (controlled). It stays on the trigger even when `efforts` doesn't include it (no item is checked)."
+          "description": "Selected effort (controlled). It stays on the trigger even when `efforts` doesn't include it (no item is checked). An unknown effort reads as the default."
         },
         {
           "name": "defaultValue",
           "type": "ReasoningEffort",
           "required": false,
           "default": "\"medium\"",
-          "description": "Initial effort when uncontrolled. Default \"medium\"."
+          "description": "Initial effort when uncontrolled. Default \"medium\". An unknown effort reads as \"medium\"."
         },
         {
           "name": "onChange",
@@ -8358,14 +8360,14 @@
           "type": "ReasoningEffort[]",
           "required": false,
           "default": "all",
-          "description": "The efforts offered, in this order, e.g. `model.efforts`; an empty array disables the trigger. Default all four."
+          "description": "The efforts offered, in this order, e.g. `model.efforts`; an empty array disables the trigger. Default all four. Unknown entries drop, duplicates keep their first, and a non-array reads as all four."
         },
         {
           "name": "disabled",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disables the trigger. Default false."
+          "description": "Disables the trigger. Default false. Only boolean `true` counts."
         },
         {
           "name": "aria-label",
@@ -8376,6 +8378,7 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-sm",
         "--ds-floating-available-height",
         "--ds-focus",
         "--ds-font",

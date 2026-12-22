@@ -14,24 +14,24 @@ const models: ModelOption[] = [
 ];
 
 const modelProps: PropRow[] = [
-  ["models", "ModelOption[]", "-", "Required. Models to list, grouped by provider in first-seen order."],
+  ["models", "ModelOption[]", "-", "Required. Models to list, grouped by provider in first-seen order. Entries without a usable id, name or provider draw nothing (duplicates keep their first); a non-array reads as no models."],
   ["value", "string", "-", 'Selected model id (controlled). An id that matches no model leaves the trigger reading "Select model".'],
-  ["defaultValue", "string", "first model's id", "Initial model id when uncontrolled; the default is taken at mount, even from a disabled model."],
+  ["defaultValue", "string", "first model's id", "Initial model id when uncontrolled; the default is taken at mount, even from a disabled model. A blank one reads as the first model."],
   ["onChange", "(id: string) => void", "-", "Called with the chosen id, also when it is already selected."],
-  ["disabled", "boolean", "false", "Disables the trigger."],
-  ["aria-label", "string", '"Select model"', "Names the trigger, in place of its text, and the menu."],
+  ["disabled", "boolean", "false", "Disables the trigger. Only boolean `true` counts."],
+  ["aria-label", "string", '"Select model"', "Names the trigger, in place of its text, and the menu. A blank one reads as the default."],
   ["model.id / name / provider", "string", "-", "Required. The value; the name on the trigger and item; the group heading, whose first character fills the trigger's round badge."],
-  ["model.description / context / badge", "string", "-", "Second line of the item; a label at its end such as \"200K\"; a Badge after the name."],
+  ["model.description / context / badge", "string", "-", "Second line of the item; a label at its end such as \"200K\"; a Badge after the name. Blank ones draw nothing."],
   ["model.disabled", "boolean", "false", "Dimmed, skipped by the arrow keys and can't be chosen."],
   ["model.efforts", "ReasoningEffort[]", "-", "Not read by ModelSelector: pass it to ReasoningEffortSelector (an empty array disables that menu)."],
 ];
 
 const effortProps: PropRow[] = [
-  ["efforts", "ReasoningEffort[]", "all four", "Efforts offered, in this order, each with a fixed hint; an empty array disables the trigger."],
-  ["value", "ReasoningEffort", "-", 'Selected effort (controlled): "low" | "medium" | "high" | "max". It stays on the trigger when efforts no longer include it, with no item checked.'],
+  ["efforts", "ReasoningEffort[]", "all four", "Efforts offered, in this order, each with a fixed hint; an empty array disables the trigger. Unknown entries drop, duplicates keep their first, and a non-array reads as all four."],
+  ["value", "ReasoningEffort", "-", 'Selected effort (controlled): "low" | "medium" | "high" | "max". It stays on the trigger when efforts no longer include it, with no item checked. An unknown effort reads as the default.'],
   ["defaultValue", "ReasoningEffort", '"medium"', "Initial effort when uncontrolled."],
   ["onChange", "(effort: ReasoningEffort) => void", "-", "Called with the chosen effort, also when it is already selected."],
-  ["disabled", "boolean", "false", "Disables the trigger."],
+  ["disabled", "boolean", "false", "Disables the trigger. Only boolean `true` counts."],
   ["aria-label", "string", '"Reasoning effort"', "Names the trigger, in place of its text, and the menu."],
 ];
 
@@ -94,6 +94,16 @@ const models = [
 <ModelSelector models={models} disabled />`}>
           <ModelSelector models={models.slice(0, 3)} defaultValue="opus" />
           <ModelSelector models={models} disabled />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A long model name ellipsizes on the trigger and breaks inside the menu instead of spilling past the host; the panel caps at 360px and at the viewport.">
+        <Example minHeight={260} code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <ModelSelector models={[{ id: "ultra", name: "Supercalifragilisticexpialidocious-Model", provider: "Anthropic", description: "A very long unbreakable description for the menu item", context: "200K" }]} />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <ModelSelector models={[{ id: "ultra", name: "Supercalifragilisticexpialidocious-Model", provider: "Anthropic", description: "A very long unbreakable description for the menu item", context: "200K" }]} />
+          </div>
         </Example>
       </Section>
 
