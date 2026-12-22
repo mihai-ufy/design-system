@@ -11,6 +11,8 @@ const triggers = extract((s: State) => [...s.document.querySelectorAll(".ds-coll
   const icon = t.querySelector(".ds-collapse__icon")?.getBoundingClientRect();
   const tr = t.getBoundingClientRect();
   return {
+    // Group items carry only ds-collapse--grouped; the size lives on the group (or the single) root.
+    size: [...(t.closest(".ds-collapse--sm, .ds-collapse--md, .ds-collapse--lg")?.classList ?? [])].find((c) => /^ds-collapse--(sm|md|lg)$/.test(c)) ?? "",
     expanded: t.getAttribute("aria-expanded"),
     data: t.hasAttribute("data-expanded"),
     disabled: (t as HTMLButtonElement).disabled,
@@ -28,3 +30,5 @@ export const triggers_have_names = always(() => triggers.current.every((t) => t.
 // 4px of slack, not 1: a rotating chevron contributes its rotated bounding box to scrollWidth. A long word
 // before the fix overflowed by hundreds of px, so this still catches it.
 export const long_words_fit = always(() => triggers.current.every((t) => t.overflow <= 4 && t.iconInTrigger));
+// An unknown size landed a class with no stylesheet (no pad/font vars), so only the three drawn sizes appear.
+export const known_sizes = always(() => triggers.current.every((t) => ["ds-collapse--sm", "ds-collapse--md", "ds-collapse--lg"].includes(t.size)));
