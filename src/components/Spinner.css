@@ -1,6 +1,9 @@
 @layer ds {
-.ds-spinner { display: inline-block; flex: none; width: var(--ds-spinner-size, 20px); height: var(--ds-spinner-size, 20px);
-  color: var(--ds-neutral); vertical-align: middle; }
+.ds-spinner { display: inline-block; flex: none; box-sizing: border-box; max-width: 100%;
+  width: var(--ds-spinner-size, 20px); height: var(--ds-spinner-size, 20px);
+  /* The arc is the status signal, so it needs the non-text 3:1 floor: --ds-neutral was 2.63:1 on the light
+     background. --ds-text-muted (LoadingDots' indicator colour) clears it in both themes. */
+  color: var(--ds-text-muted); vertical-align: middle; }
 .ds-spinner--sm { --ds-spinner-size: 14px; }
 .ds-spinner--md { --ds-spinner-size: 20px; }
 .ds-spinner--lg { --ds-spinner-size: 32px; }

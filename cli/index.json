@@ -9794,34 +9794,39 @@
           "name": "size",
           "type": "\"sm\" | \"md\" | \"lg\"",
           "required": false,
+          "default": "\"md\"",
           "values": [
             "sm",
             "md",
             "lg"
-          ]
+          ],
+          "description": "Spinner size. Default \"md\"; any other value reads as \"md\"."
         },
         {
           "name": "color",
           "type": "\"muted\" | \"primary\" | \"current\"",
           "required": false,
+          "default": "\"muted\"",
           "values": [
             "muted",
             "primary",
             "current"
-          ]
+          ],
+          "description": "Spinner color. Default \"muted\"; any other value reads as \"muted\"."
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
-          "description": "Accessible name announced to assistive tech."
+          "description": "Accessible name announced to assistive tech. A blank name reads as \"Loading\"."
         }
       ],
       "tokens": [
         "--ds-ease-linear",
         "--ds-neutral",
         "--ds-primary",
-        "--ds-spinner-size"
+        "--ds-spinner-size",
+        "--ds-text-muted"
       ]
     },
     {
