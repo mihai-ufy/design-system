@@ -5,8 +5,8 @@ import { Button } from "../../../components/Button";
 import "./LoadingDots.css";
 
 const props: PropRow[] = [
-  ["size", '"sm" | "md" | "lg"', '"md"', "3px, 4px or 6px dots."],
-  ["label", "string", '"Loading"', "Accessible name; an aria-label attribute can't override it."],
+  ["size", '"sm" | "md" | "lg"', '"md"', "3px, 4px or 6px dots. Any other value reads as \"md\"."],
+  ["label", "string", '"Loading"', "Accessible name; a blank name reads as \"Loading\" and a direct aria-label names it when label is blank."],
   ["class", "string", "-", "Extra class names on the root."],
   ["...rest", "span attributes", "-", "id, style, data-* and so on go to the root; role is always status."],
 ];
@@ -35,6 +35,16 @@ export default function LoadingDotsPage() {
       <Section title="In a button" description="Show it inside a disabled button while the action runs.">
         <Example code={`<Button variant="secondary" disabled>Generating <LoadingDots label="Generating" /></Button>`}>
           <Button variant="secondary" disabled>Generating <LoadingDots label="Generating" /></Button>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="In a host narrower than the row, the gap gives up width first and the dots stay square, instead of pushing past the host.">
+        <Example code={`<div style={{ width: "24px", "max-width": "100%" }}>
+  <LoadingDots size="lg" />
+</div>`}>
+          <div style={{ width: "24px", "max-width": "100%" }}>
+            <LoadingDots size="lg" />
+          </div>
         </Example>
       </Section>
 
