@@ -26,7 +26,9 @@ import { useControllable } from "./useControllable";
  */
 export interface HoverOverlayOptions {
   /**
-   * `tooltip`: focus opens at once; a click on the trigger, blur and scrolling close at once; one tooltip is open at
+   * `tooltip`: focus opens at once; a click on the trigger, blur and scrolling close at once (the scroll that only
+   * reveals a just-focused trigger does not: Tabbing to a below-fold trigger scrolls it into view, and that reveal
+   * must not kill the tooltip the focus just opened); one tooltip is open at
    * a time, and hovering another while one is open (or just after) skips its open delay.
    * `card`: focus also waits for `openDelay`, blur for `closeDelay`.
    */
@@ -106,6 +108,9 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
   let hovering = false;
   /** Focus is in the trigger or the content, and did not arrive by a click (a click is hovering). */
   let focused = false;
+  /** Focus just landed and opened this tooltip: the browser's scroll to reveal it (its scrollable ancestors too) is
+   * still coming, and it must not kill the tooltip. Only the first scroll after the focus-in is excused. */
+  let focusScrollPending = false;
   let pointerDown = false;
   /**
    * Escape dismissed it: it stays closed until the pointer leaves or focus moves on (WCAG 1.4.13), even when the pointer
@@ -119,11 +124,14 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
    * pointerup, so `pointerDown` is already false by then.
    */
   let pressedWithin = false;
+  /** When the pointer last went down or up on the trigger: focus right after a press is the press's, not the keyboard's. */
+  let lastPointerAt = 0;
 
   const cancelOpen = () => { clearTimeout(openTimer); openTimer = undefined; };
   const cancelClose = () => { clearTimeout(closeTimer); closeTimer = undefined; };
   const hide = () => {
     pinned = false;
+    focusScrollPending = false;
     cancelOpen(); cancelClose();
     if (closeOpenTooltip === hide) { closeOpenTooltip = undefined; skipDelayUntil = Date.now() + SKIP_DELAY; }
     if (open()) setOpen(false);
@@ -178,16 +186,19 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
   const onPointerDown = () => {
     pointerDown = true;
     pressedWithin = true;
-    document.addEventListener("pointerup", () => { pointerDown = false; }, { once: true });
+    lastPointerAt = Date.now();
+    document.addEventListener("pointerup", () => { pointerDown = false; lastPointerAt = Date.now(); }, { once: true });
   };
   const onFocusIn = (e: FocusEvent) => {
     if (focused || pointerDown) return;
     focused = true;
-    if (e.currentTarget === trigger()) scheduleOpen(tooltip);
+    // Keyboard focus (no press just before it) is what the browser scrolls to reveal; a press's focus is not.
+    if (e.currentTarget === trigger()) { if (Date.now() - lastPointerAt > 500) focusScrollPending = true; scheduleOpen(tooltip); }
   };
   const onFocusOut = (e: FocusEvent) => {
     if (within(e.relatedTarget)) return;
     focused = false;
+    focusScrollPending = false;
     dismissed = false;
     // A press on the bubble itself (to select its text) takes focus from the trigger in Chrome: that keeps it pinned.
     if (!pressedWithin) pinned = false;
@@ -245,7 +256,14 @@ export function createHoverOverlay(o: HoverOverlayOptions) {
       if (refocus) { focused = true; trigger()?.focus(); }
     };
     const onPress = (e: PointerEvent) => { if (!within(e.target)) { pressedWithin = false; hovering = false; hide(); } };
-    const onScroll = (e: Event) => { const t = trigger(); if (t && e.target instanceof Node && e.target.contains(t)) hide(); };
+    const onScroll = (e: Event) => {
+      const t = trigger(); if (!t || !(e.target instanceof Node) || !e.target.contains(t)) return;
+      // The first scroll after a focus-in is the browser revealing the trigger (geometry is no guide: it scrolls
+      // even when the trigger itself was already in view, to show its scrollable ancestors). Excuse it once;
+      // any later scroll is the user's and closes the tooltip as before.
+      if (focusScrollPending) { focusScrollPending = false; return; }
+      hide();
+    };
     // A modal dialog opened over the trigger (from the keyboard, with the pointer still resting on it): close, or it
     // would sit under the dialog's overlay, hidden from screen readers.
     const stopWatching = onLayersChange(() => {
