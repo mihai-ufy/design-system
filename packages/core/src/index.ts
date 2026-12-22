@@ -61,6 +61,7 @@ export { Textarea, type TextareaProps } from "./components/Textarea";
 export { ThemeSwitcher, ThemeToggle, type Theme, type ThemeSwitcherProps, type ThemeToggleProps } from "./components/ThemeSwitcher";
 export { Toggle, type ToggleProps } from "./components/Toggle";
 export { TreeView, type TreeNode, type TreeViewProps } from "./components/TreeView";
+export { AppBar, type AppBarProps, type AppBarPosition, type AppBarColor, type AppBarVariant } from "./components/AppBar";
 export { AlertDialog, type AlertDialogProps } from "./components/AlertDialog";
 export { AspectRatio, type AspectRatioProps } from "./components/AspectRatio";
 export { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis, type BreadcrumbProps, type BreadcrumbLinkProps } from "./components/Breadcrumb";

@@ -1,0 +1,29 @@
+@layer ds {
+/* Top app bar: a flex header (start slot, title, actions pushed right) on the control-height-lg
+   line, so it lines up with the buttons it holds. Shadows come from the three --ds-shadow-*
+   steps only; elevation 1-2 / 3-8 / 9-24 map onto them. Pinned bars (sticky/fixed/absolute)
+   sit at z-index 40, under the z-index 50 floating layers, so overlays always cover them. */
+.ds-appbar { box-sizing: border-box; display: flex; align-items: center; gap: var(--ds-space-3);
+  min-width: 0; max-width: 100%; min-height: var(--ds-control-height-lg);
+  padding: 0 var(--ds-space-4); overflow-wrap: break-word; font-family: var(--ds-font);
+  font-size: var(--ds-text-md); line-height: var(--ds-leading-normal, 1.5); }
+.ds-appbar--sticky, .ds-appbar--fixed, .ds-appbar--absolute { left: 0; right: 0; top: 0; width: 100%; z-index: 40; }
+.ds-appbar--sticky { position: sticky; }
+.ds-appbar--fixed { position: fixed; }
+.ds-appbar--absolute { position: absolute; }
+.ds-appbar--static { position: static; }
+.ds-appbar--default { background: var(--ds-surface); color: var(--ds-text); }
+.ds-appbar--primary { background: var(--ds-primary-strong); color: var(--ds-on-primary); }
+.ds-appbar--secondary { background: var(--ds-bg-alt); color: var(--ds-text); }
+.ds-appbar--inherit { background: transparent; color: inherit; }
+.ds-appbar--variant-elevation.ds-appbar--elev-0 { box-shadow: none; }
+.ds-appbar--variant-elevation.ds-appbar--elev-1 { box-shadow: var(--ds-shadow-sm); }
+.ds-appbar--variant-elevation.ds-appbar--elev-2 { box-shadow: var(--ds-shadow-md); }
+.ds-appbar--variant-elevation.ds-appbar--elev-3 { box-shadow: var(--ds-shadow-lg); }
+.ds-appbar--variant-outlined { box-shadow: none; border-bottom: 1px solid var(--ds-border); }
+.ds-appbar__start { display: flex; align-items: center; gap: var(--ds-space-2); flex: 1 1 auto; min-width: 0; }
+.ds-appbar__title { flex: none; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-family: var(--ds-font-display); font-weight: var(--ds-weight-bold);
+  letter-spacing: var(--ds-tracking-tight); font-size: var(--ds-text-lg); line-height: 1.2; }
+.ds-appbar__actions { display: flex; align-items: center; gap: var(--ds-space-2); flex: none; margin-left: auto; }
+}
