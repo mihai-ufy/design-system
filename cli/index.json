@@ -7920,7 +7920,7 @@
           "name": "items",
           "type": "QueueItemData[]",
           "required": true,
-          "description": "All items; split into pending and completed sections."
+          "description": "All items; split into pending and completed sections. Malformed entries and duplicate ids are dropped."
         },
         {
           "name": "onToggle",

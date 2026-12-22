@@ -16,8 +16,28 @@ export interface QueueItemData {
   attachments?: { name: string }[];
 }
 
+/** Only entries a row can act on: an object with a non-blank string id (toggle/remove are keyed by it) and title.
+    A non-array list, malformed entries and duplicate ids (the first wins) are dropped instead of crashing the render
+    or naming two rows the same, as a JS caller passing partial data would otherwise. */
+function cleanItems(list: unknown): QueueItemData[] {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set<string>();
+  const out: QueueItemData[] = [];
+  for (const i of list) {
+    if (!i || typeof i !== "object") continue;
+    const { id, title } = i as Partial<QueueItemData>;
+    if (typeof id !== "string" || !id.trim() || typeof title !== "string" || !title.trim() || seen.has(id)) continue;
+    seen.add(id);
+    out.push(i as QueueItemData);
+  }
+  return out;
+}
+
+/** A blank (whitespace-only) label reads as no label, so the default heading/message applies. */
+const namedLabel = (v: string | undefined, fallback: string) => (typeof v === "string" && v.trim() ? v : fallback);
+
 export interface QueueProps {
-  /** All items; split into pending and completed sections. */
+  /** All items; split into pending and completed sections. Malformed entries and duplicate ids are dropped. */
   items: QueueItemData[];
   onToggle?: (id: string, completed: boolean) => void;
   onRemove?: (id: string) => void;
@@ -31,6 +51,10 @@ export interface QueueProps {
 }
 
 export function QueueItem(props: { item: QueueItemData; onToggle?: QueueProps["onToggle"]; onRemove?: QueueProps["onRemove"] }) {
+  // Attachments are badges, not structure: a non-array or nameless entry renders nothing, never a row of empty pills.
+  const files = () => (Array.isArray(props.item.attachments)
+    ? props.item.attachments.filter((f): f is { name: string } => !!f && typeof f.name === "string" && !!f.name.trim())
+    : []);
   return (
     <li class="ds-queue__item" data-id={props.item.id} data-completed={props.item.completed ? "" : undefined}>
       <button
@@ -48,9 +72,9 @@ export function QueueItem(props: { item: QueueItemData; onToggle?: QueueProps["o
         <Show when={props.item.description}>
           <span class="ds-queue__desc">{props.item.description}</span>
         </Show>
-        <Show when={props.item.attachments?.length}>
+        <Show when={files().length}>
           <div class="ds-queue__files">
-            <For each={props.item.attachments}>{(f) => <Badge mono size="sm">{f.name}</Badge>}</For>
+            <For each={files()}>{(f) => <Badge mono size="sm">{f.name}</Badge>}</For>
           </div>
         </Show>
       </div>
@@ -65,16 +89,17 @@ export function QueueItem(props: { item: QueueItemData; onToggle?: QueueProps["o
 }
 
 export function QueueSection(props: { label: string; items: QueueItemData[]; tone: "info" | "success"; onToggle?: QueueProps["onToggle"]; onRemove?: QueueProps["onRemove"] }) {
+  const list = () => cleanItems(props.items);
   return (
     <Collapse
       class="ds-queue__section"
       size="sm"
       defaultOpen
-      title={<span class="ds-queue__heading">{props.label}<Badge tone={props.tone} size="sm">{props.items.length}</Badge></span>}
+      title={<span class="ds-queue__heading">{props.label}<Badge tone={props.tone} size="sm">{list().length}</Badge></span>}
     >
-      <Show when={props.items.length} fallback={<p class="ds-queue__none">Nothing here.</p>}>
+      <Show when={list().length} fallback={<p class="ds-queue__none">Nothing here.</p>}>
         <ul class="ds-queue__list" aria-label={props.label}>
-          <For each={props.items}>{(item) => <QueueItem item={item} onToggle={props.onToggle} onRemove={props.onRemove} />}</For>
+          <For each={list()}>{(item) => <QueueItem item={item} onToggle={props.onToggle} onRemove={props.onRemove} />}</For>
         </ul>
       </Show>
     </Collapse>
@@ -90,8 +115,10 @@ interface ItemFocus { el: Element; id: string; part: string; section: number; in
  * one, else the section's toggle, else the empty message).
  */
 export function Queue(props: QueueProps) {
-  const pending = () => props.items.filter((i) => !i.completed);
-  const done = () => props.items.filter((i) => i.completed);
+  const all = () => cleanItems(props.items);
+  const pending = () => all().filter((i) => !i.completed);
+  const done = () => all().filter((i) => i.completed);
+  const emptyText = () => (typeof props.empty === "string" && !props.empty.trim() ? "Queue is empty." : props.empty ?? "Queue is empty.");
   let root!: HTMLDivElement;
   const focus = createLastFocus();
   let info: ItemFocus | null = null;
@@ -103,7 +130,7 @@ export function Queue(props: QueueProps) {
     info = li && part ? { el: t, id: li.dataset.id!, part, section: sections.findIndex((x) => x.contains(li)), index: [...li.parentElement!.children].indexOf(li) } : null;
   };
   // Every change that can move or remove an item: a new array, or a store updated in place (completed, splice).
-  createEffect(() => [props.items, ...props.items.map((i) => i.completed)], () => {
+  createEffect(() => [all(), ...all().map((i) => i.completed)], () => {
     const a = document.activeElement, el = focus.get();
     if (!info || !el || info.el !== el || el.isConnected || (a && a !== document.body)) return;
     const { id, part, section, index } = info;
@@ -117,9 +144,9 @@ export function Queue(props: QueueProps) {
   }, { defer: true });
   return (
     <div ref={root} class={["ds-queue", props.class]} onFocusIn={onFocusIn} onFocusOut={focus.onFocusOut}>
-      <Show when={props.items.length} fallback={<p class="ds-queue__none" tabindex={-1}>{props.empty ?? "Queue is empty."}</p>}>
-        <QueueSection label={props.pendingLabel ?? "Queued"} tone="info" items={pending()} onToggle={props.onToggle} onRemove={props.onRemove} />
-        <QueueSection label={props.completedLabel ?? "Completed"} tone="success" items={done()} onToggle={props.onToggle} onRemove={props.onRemove} />
+      <Show when={all().length} fallback={<p class="ds-queue__none" tabindex={-1}>{emptyText()}</p>}>
+        <QueueSection label={namedLabel(props.pendingLabel, "Queued")} tone="info" items={pending()} onToggle={props.onToggle} onRemove={props.onRemove} />
+        <QueueSection label={namedLabel(props.completedLabel, "Completed")} tone="success" items={done()} onToggle={props.onToggle} onRemove={props.onRemove} />
       </Show>
     </div>
   );
