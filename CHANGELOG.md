@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-22
+
 ### Added
 
 - `ds template <id>` and `ds component <Component>`: an agent in a consuming repo can ask which components a template is built from — in order, each marked required or optional — and what one component's contract is (import and subpath, kind, props with type, required, default, description, the variants it takes, the `--ds-*` tokens it uses), without reading source or scraping docs. `ds templates` and `ds block <id>` are aliases, and both commands also run under `ds docs`. `ds list` and `ds search <term>` gained templates next to components, and `ds list --kind` separates them. Everything takes `--json`, whose shapes are described by the new `cli/schema.json`.
@@ -333,7 +335,8 @@ First release published to npm.
 - `solid-js` and `@solidjs/web` are peer dependencies (`^2.0.0`); `@kobalte/core` remains a regular dependency.
 - The package is built with TypeScript 7 and Vite 8. Supported tooling for apps: Vite 8 and TypeScript 5.7 or newer (Solid 2's own type declarations need TypeScript 5.7).
 
-[Unreleased]: https://github.com/mihai-ufy/design-system/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/mihai-ufy/design-system/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/mihai-ufy/design-system/compare/v0.5.2...v0.6.0
 [0.5.2]: https://github.com/mihai-ufy/design-system/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/mihai-ufy/design-system/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/mihai-ufy/design-system/compare/v0.4.0...v0.5.0
