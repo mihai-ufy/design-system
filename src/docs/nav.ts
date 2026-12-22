@@ -50,6 +50,7 @@ export const NAV: NavSection[] = [
       { title: "Aspect ratio", path: "/components/aspect-ratio", component: lazy(() => import("./pages/components/AspectRatio")) },
       { title: "Avatar", path: "/components/avatar", component: lazy(() => import("./pages/components/Avatar")) },
       { title: "Badge", path: "/components/badge", component: lazy(() => import("./pages/components/Badge")) },
+      { title: "Bottom navigation", path: "/components/bottom-navigation", component: lazy(() => import("./pages/components/BottomNavigation")) },
       { title: "Book", path: "/components/book", component: lazy(() => import("./pages/components/Book")) },
       { title: "Breadcrumb", path: "/components/breadcrumb", component: lazy(() => import("./pages/components/Breadcrumb")) },
       { title: "Browser", path: "/components/browser", component: lazy(() => import("./pages/components/Browser")) },
