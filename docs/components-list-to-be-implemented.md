@@ -82,6 +82,21 @@ catalog against the exports found it:
 
 What was checked and left alone: `Masonry` is not built — `ImageList` already covers the column layout for images, and a generic CSS-columns wrapper would add a second home for the same idea; `Backdrop`/`Portal`/`ClickAwayListener` stay internal (overlays already own their backdrop and dismissal through `layer`/`dialog`); `FormControl`/`FormGroup`/`FormLabel`/`FormHelperText` stay covered by `Field`/`Label`/`ErrorMessage`; the transitions (`Fade`/`Grow`/`Slide`/`Zoom`) stay out — they are animation wrappers, and `Collapse`/`presence` already cover the one transition with state. `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
 
+## Re-audit after run 21 (run 22)
+
+Run 21 cleared the tables, but its re-audit still left one MUI-only component
+dismissed on a conflation: `Toolbar` was called "not a gap" because `AppBar`
+owns the top bar and `Stack`/`ButtonGroup` cover a plain action row. Re-checking
+against the exports found the sized inner bar itself was missing — `AppBar`
+hardcodes its own start/title/actions row and `Drawer` only has a private header
+div, and neither `Stack` nor `ButtonGroup` has a height/gutter contract:
+
+| # | Component | Source | Why |
+|---|---|---|---|
+| 22 | **Toolbar** | MUI | ✅ **Run 22 (this run).** The inner bar of an app bar or drawer, and a sized action row on its own: a flex row centred on a 56px line (64px from the 640px breakpoint), 48px when `variant="dense"`, with horizontal gutters (16px, 24px from 640px) that `disableGutters` drops. It draws no surface, shadow or border — the host supplies those, as in MUI — and blank children draw nothing. Unknown `variant` reads as `"regular"` and only boolean `true` disables the gutters. |
+
+What was checked and left alone: `FormControlLabel` is covered — `Checkbox`, `Switch` and `Radio` already take a `label` (and hint) inline, so no separate wrapper is needed; `Step`/`StepLabel`/`StepContent`/`StepConnector`/`StepButton` stay covered by `Stepper`'s array-driven steps (each step already takes `description`, `icon` and active-step `content`); `ImageListItemBar` is covered by `ImageList`'s `title`/`subtitle` captions; `TableSortLabel` is covered by `DataTable`'s sortable headers; `SnackbarContent` by `Toast`; and `Hidden` stays out — responsive hiding is a layout concern `Grid`'s breakpoint spans already answer, not a component. `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |

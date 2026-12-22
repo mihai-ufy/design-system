@@ -14805,6 +14805,57 @@
       ]
     },
     {
+      "name": "Toolbar",
+      "package": "@neaguio/design-system",
+      "kind": "component",
+      "entry": "toolbar",
+      "import": {
+        "name": "Toolbar",
+        "from": "@neaguio/design-system/toolbar"
+      },
+      "file": "packages/core/src/components/Toolbar.tsx",
+      "description": "The inner bar of an app bar or drawer, and a sized action row on its own: a flex row vertically centred on a 56px (64px from 640px) line — 48px when `variant=\"dense\"` — with horizontal gutters that `disableGutters` drops. It draws no surface, shadow or border of its own; the host (`AppBar`, `Drawer`, a plain surface) supplies those, as in MUI. To push trailing actions right, put a flex-growing spacer between the leading and trailing content. Degenerate props read as defaults: an unknown `variant` is `\"regular\"`, only boolean `true` disables the gutters, and blank children draw nothing.",
+      "inherits": [
+        "Omit<JSX.HTMLAttributes<HTMLDivElement>, \"class\" | \"children\">"
+      ],
+      "props": [
+        {
+          "name": "variant",
+          "type": "ToolbarVariant",
+          "required": false,
+          "default": "\"regular\"",
+          "description": "Height: \"regular\" is 56px (64px from the 640px breakpoint), \"dense\" a flat 48px. Default \"regular\"; any other value reads as \"regular\"."
+        },
+        {
+          "name": "disableGutters",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Only boolean `true` counts. Drops the horizontal gutter padding (16px, 24px from 640px), so the content runs edge to edge. Default false."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "required": false,
+          "description": "Leading content, a spacer and trailing actions: the row aligns them on one centre line. Blank or empty children draw nothing."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root. Blank or non-string values draw nothing."
+        }
+      ],
+      "tokens": [
+        "--ds-font",
+        "--ds-leading-normal",
+        "--ds-space-3",
+        "--ds-space-4",
+        "--ds-space-6",
+        "--ds-text-md"
+      ]
+    },
+    {
       "name": "Tooltip",
       "package": "@neaguio/design-system",
       "kind": "component",
