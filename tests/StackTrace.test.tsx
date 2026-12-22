@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { mount } from "./helpers";
+import { mount, useStyles } from "./helpers";
 import { StackTrace, parseStackTrace } from "../src/components/ai/StackTrace";
 
 const trace = `TypeError: x is not a function
@@ -19,12 +19,27 @@ describe("parseStackTrace", () => {
     expect(parseStackTrace("something broke\n    at new Promise (<anonymous>)")).toEqual({
       type: "Error", message: "something broke", frames: [{ raw: "new Promise (<anonymous>)", internal: true }],
     });
+    // Degenerate input reads as no trace instead of throwing on .split.
+    expect(parseStackTrace(undefined as never)).toEqual({ type: "Error", message: "", frames: [] });
+    expect(parseStackTrace("")).toEqual({ type: "Error", message: "", frames: [] });
+    // Leading blank lines do not hide the "Type: message" prefix.
+    expect(parseStackTrace("\n\nTypeError: boom\n    at run (/app/src/a.ts:10:5)")).toMatchObject({ type: "TypeError", message: "boom" });
+    // A frame without a column is still a located (non-internal) frame.
+    expect(parseStackTrace("x\n    at run (/app/src/a.ts:10)").frames[0]).toMatchObject({ fn: "run", file: "/app/src/a.ts", line: 10, col: undefined, internal: false });
+    // A line number past the safe-integer range clamps instead of becoming Infinity.
+    expect(parseStackTrace("x\n    at run (/app/src/a.ts:" + "9".repeat(400) + ":1)").frames[0]).toMatchObject({ line: Number.MAX_SAFE_INTEGER, internal: false });
   });
 });
 
 describe("StackTrace", () => {
   it("defaults: a group named Stack trace, open, internal frames hidden until the checkbox, frames disabled, copy, collapse", async () => {
+    useStyles("src/components/ai/StackTrace.css");
     const { container, user, settle } = mount(() => <StackTrace trace={trace} />);
+    // Narrow-host fit: border-box root, header wraps, badge yields to the message, frame names break instead of overflowing.
+    expect([getComputedStyle(container.firstElementChild!).boxSizing, getComputedStyle(container.querySelector(".ds-stacktrace__header")!).flexWrap,
+      getComputedStyle(container.querySelector(".ds-stacktrace__message")!).flexGrow,
+      getComputedStyle(container.querySelector(".ds-stacktrace__toggle .ds-badge")!).flexShrink,
+      getComputedStyle(container.querySelector(".ds-stacktrace__fn")!).overflowWrap]).toEqual(["border-box", "wrap", "1", "1", "anywhere"]);
     const writeText = vi.spyOn(navigator.clipboard, "writeText").mockResolvedValue(undefined);
     const root = container.firstElementChild!;
     expect(root.getAttribute("role")).toBe("group");
@@ -45,6 +60,14 @@ describe("StackTrace", () => {
     await settle();
     expect(t.getAttribute("aria-expanded")).toBe("false");
     expect(container.querySelector("ol")).toBeNull();
+    // Degenerate props in the same block: a blank aria-label keeps the default name, non-boolean defaults read as
+    // `false` (only `true` opens / shows), an empty trace draws no body, and a line-only frame renders file:line.
+    const d = mount(() => <StackTrace trace="" aria-label="   " defaultOpen={"false" as never} defaultShowInternal={1 as never} />);
+    expect(d.container.firstElementChild!.getAttribute("aria-label")).toBe("Stack trace");
+    expect(d.container.querySelector(".ds-stacktrace__toggle")!.getAttribute("aria-expanded")).toBe("false");
+    expect(d.container.querySelector(".ds-stacktrace__body")).toBeNull();
+    const l = mount(() => <StackTrace trace={"x\n    at run (/app/src/a.ts:10)"} />);
+    expect(l.container.querySelector(".ds-stacktrace__loc")!.textContent).toBe("/app/src/a.ts:10");
   });
   it("forwards HTML attributes and an aria-label override; defaultOpen={false} and defaultShowInternal; onFrameClick reports the frame", async () => {
     const onFrameClick = vi.fn();
