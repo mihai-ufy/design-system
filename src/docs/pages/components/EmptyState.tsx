@@ -5,10 +5,10 @@ import { Button } from "../../../components/Button";
 import { Icon } from "../../../icons";
 
 const props: PropRow[] = [
-  ["title", "JSX.Element", "required", "Heading. A blank string draws no heading."],
-  ["description", "JSX.Element", "-", "Supporting text. A blank string draws nothing."],
-  ["icon", "JSX.Element", "-", "Decorative icon. A blank string draws nothing."],
-  ["action", "JSX.Element", "-", "Call to action. A blank string draws nothing."],
+  ["title", "JSX.Element", "required", "Heading. A blank one (or a boolean) draws no heading."],
+  ["description", "JSX.Element", "-", "Supporting text. A blank one (or a boolean) draws nothing."],
+  ["icon", "JSX.Element", "-", "Decorative icon. A blank one (or a boolean) draws nothing."],
+  ["action", "JSX.Element", "-", "Call to action. A blank one (or a boolean) draws nothing."],
   ["children", "JSX.Element", "-", "Extra content between the description and the action."],
   ["class", "string", "-", "Extra class names. Other HTML attributes pass through to the root."],
 ];
@@ -37,7 +37,7 @@ export default function EmptyStatePage() {
         </Example>
       </Section>
 
-      <Section title="Narrow hosts and long words" description={<>Title, description and action break unbreakable words inside themselves instead of spilling past a narrow host.</>}>
+      <Section title="Narrow hosts and long words" description={<>Title, description and action break unbreakable words inside themselves instead of spilling past a narrow host, down to a 120px host, where the icon stays square and the action keeps its padding.</>}>
         <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
   <EmptyState
     title="averylongunbreakablewordthatmustbreak"
@@ -50,6 +50,23 @@ export default function EmptyStatePage() {
               title="averylongunbreakablewordthatmustbreak"
               description="https://example.com/very-long-unbreakable-token-1234567890"
               action={<Button>Compose a very long message</Button>}
+            />
+          </div>
+        </Example>
+        <Example code={`<div style={{ width: "120px", "max-width": "100%" }}>
+  <EmptyState
+    icon={<Icon name="inbox" size="lg" />}
+    title="averylongunbreakablewordthatmustbreak"
+    description="https://example.com/very-long-unbreakable-token-1234567890"
+    action={<Button>Compose</Button>}
+  />
+</div>`}>
+          <div style={{ width: "120px", "max-width": "100%" }}>
+            <EmptyState
+              icon={<Icon name="inbox" size="lg" />}
+              title="averylongunbreakablewordthatmustbreak"
+              description="https://example.com/very-long-unbreakable-token-1234567890"
+              action={<Button>Compose</Button>}
             />
           </div>
         </Example>

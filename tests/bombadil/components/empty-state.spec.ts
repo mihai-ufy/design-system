@@ -14,9 +14,16 @@ export const has_title = always(() => items.current.every((e) => e.title.length 
 export const icon_decorative_and_action_filled = always(() => items.current.every((e) => e.iconHidden && !e.emptyAction));
 
 // A long unbreakable word or action label must break inside the state, not spill past a narrow host: the
-// docs page carries a 200px state with both, at 1280px and 390px.
+// docs page carries 200px and 120px states with both, at 1280px and 390px. Every direct child (the
+// description spilled 20px past each side at 128px before its 40ch cap yielded to the 100% cap) must stay
+// inside the state, and the icon box must stay square (a fixed 48px width capped at 100% drew an ellipse).
 const fits = extract((s: State) => [...s.document.querySelectorAll(".ds-empty-state")].map((e) => {
-  const r = e.getBoundingClientRect(), a = e.querySelector(".ds-empty-state__action")?.getBoundingClientRect();
-  return { fits: e.scrollWidth <= e.clientWidth + 1, actionInside: !a || (a.left >= r.left - 1 && a.right <= r.right + 1) };
+  const r = e.getBoundingClientRect();
+  const childrenInside = [...e.children].every((c) => {
+    const q = c.getBoundingClientRect();
+    return q.left >= r.left - 1 && q.right <= r.right + 1 && q.top >= r.top - 1 && q.bottom <= r.bottom + 1;
+  });
+  const icon = e.querySelector(".ds-empty-state__icon")?.getBoundingClientRect();
+  return { fits: e.scrollWidth <= e.clientWidth + 1, childrenInside, iconSquare: !icon || Math.abs(icon.width - icon.height) <= 1 };
 }));
-export const states_fit_inside_themselves = always(() => fits.current.every((f) => f.fits && f.actionInside));
+export const states_fit_inside_themselves = always(() => fits.current.every((f) => f.fits && f.childrenInside && f.iconSquare));
