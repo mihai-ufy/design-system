@@ -4,16 +4,16 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { InputOtp } from "../../../components/InputOtp";
 
 const props: PropRow[] = [
-  ["length", "number", "6", "Number of slots."],
-  ["value", "string", "-", "Controlled value."],
-  ["defaultValue", "string", '""', "Initial value when uncontrolled."],
-  ["onChange", "(value: string) => void", "-", "Called with the new value on every edit, also when controlled."],
-  ["onComplete", "(value: string) => void", "-", "Called each time the code becomes complete (every slot filled), so again after a cleared slot is refilled."],
-  ["type", '"number" | "text"', '"number"', "number accepts digits only; text accepts ASCII letters and digits. Other typed, pasted or initial characters are dropped, and a value longer than length is cut to it."],
-  ["disabled", "boolean", "false", "Disables all slots."],
-  ["invalid", "boolean", "false", "Sets aria-invalid on every slot and shows a danger border."],
-  ["name", "string", "-", "Adds a hidden input so the value is submitted with a form."],
-  ["label", "string", '"One-time code"', "Accessible name of the group; an aria-label attribute is replaced by it."],
+  ["length", "number", "6", "Number of slots. A non-finite, non-numeric or sub-1 length reads as 6; fractions round down."],
+  ["value", "string", "-", "Controlled value. A finite number coerces to its digits; anything else reads as empty."],
+  ["defaultValue", "string", '""', "Initial value when uncontrolled. A finite number coerces to its digits; anything else reads as empty."],
+  ["onChange", "(value: string) => void", "-", "Called with the new value on every edit, also when controlled. Only a function counts."],
+  ["onComplete", "(value: string) => void", "-", "Called each time the code becomes complete (every slot filled), so again after a cleared slot is refilled. Only a function counts."],
+  ["type", '"number" | "text"', '"number"', "number accepts digits only; text accepts ASCII letters and digits. Other typed, pasted or initial characters are dropped, and a value longer than length is cut to it. Any other value reads as \"number\"."],
+  ["disabled", "boolean", "false", "Disables all slots. Only boolean `true` counts."],
+  ["invalid", "boolean", "false", "Sets aria-invalid on every slot and shows a danger border. Only boolean `true` counts."],
+  ["name", "string", "-", "Adds a hidden input so the value is submitted with a form. A blank or non-string name draws no hidden input."],
+  ["label", "string", '"One-time code"', "Accessible name of the group. A blank or non-string name reads as the default; a direct aria-label names the group when label is blank or absent."],
   ["class", "string", "-", "Extra class names."],
   ["...rest", "div attributes", "-", "id, style, data-* and so on go to the group's root div."],
 ];
