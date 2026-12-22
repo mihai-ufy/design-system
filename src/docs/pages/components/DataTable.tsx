@@ -103,6 +103,17 @@ const columns: DataTableColumn<Payment>[] = [
         </Example>
       </Section>
 
+
+      <Section title="Narrow hosts" description="The filter caps at its host and the table scrolls inside its own region, so a long unbreakable address never pushes the table past a narrow host; the row checkboxes keep a 24px hit area.">
+        <Example code={`<div style={{ width: "200px" }}>
+  <DataTable aria-label="Payments" columns={columns} data={[{ id: "p9", email: "supercalifragilisticexpialidocious@example.com", status: "success", amount: 316 }]} getRowId={(r) => r.id} selectable filterable />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <DataTable aria-label="Payments" columns={columns} data={[{ id: "p9", email: "supercalifragilisticexpialidocious@example.com", status: "success", amount: 316 }]} getRowId={(r) => r.id} selectable filterable />
+          </div>
+        </Example>
+      </Section>
+
       <Section title="Guidelines">
         <DoDont
           do={["Use it for tabular data users need to scan, sort, search or act on in bulk.", <>Provide <code>getRowId</code> when data can reorder or change.</>]}
