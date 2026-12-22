@@ -16913,6 +16913,105 @@
       ]
     },
     {
+      "id": "app-08",
+      "title": "Bike repair booking",
+      "category": "Application",
+      "description": "Phone-width repair booking: a swipeable drawer picks the bike, a grouped add-on form and a stepped quantity set the job, and a mobile stepper walks service, schedule and review to one floating Book action.",
+      "file": "src/docs/pages/blocks/library/app-08.tsx",
+      "components": [
+        {
+          "name": "Paper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Toolbar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SwipeableDrawer",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "List",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListSubheader",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItemButton",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListItemText",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "FormGroup",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Radio",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TextField",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Separator",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "MobileStepper",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Fab",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": false,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
