@@ -12,7 +12,8 @@ export type Theme = "light" | "system" | "dark";
 export interface ThemeSwitcherProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "onChange"> {
   /**
    * Option checked at mount (uncontrolled). Defaults to the current `data-theme` on <html> when it is "light" or "dark",
-   * else "system". Mounting doesn't apply it: `data-theme` only changes when an option is picked.
+   * else "system". An unknown value reads as unset, so it falls back the same way. Mounting doesn't apply it:
+   * `data-theme` only changes when an option is picked.
    */
   defaultValue?: Theme;
   /** Called with the theme on each pick, also of the option already checked, and when another mounted switcher or toggle changes it. */
@@ -66,9 +67,14 @@ const htmlTheme = () => {
 };
 
 /** Three-way theme picker (light / system / dark) that sets `data-theme` ("light" or "dark") on <html> when an option is picked. */
+const isTheme = (v: unknown): v is Theme => v === "light" || v === "system" || v === "dark";
+const nonBlank = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+
 export function ThemeSwitcher(props: ThemeSwitcherProps) {
   const rest = omit(props, "defaultValue", "onChange", "class");
-  const [value, select] = useTheme(props.defaultValue ?? htmlTheme() ?? "system", (v) => props.onChange?.(v));
+  // An unknown defaultValue matches no option, leaving none checked or tabbable; read it as unset.
+  const initial = () => (isTheme(props.defaultValue) ? props.defaultValue : htmlTheme() ?? "system");
+  const [value, select] = useTheme(initial(), (v) => props.onChange?.(v));
   const onKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (e) => {
     const rtl = isRtl(e.currentTarget);
     const fwd = rtl ? "ArrowLeft" : "ArrowRight", back = rtl ? "ArrowRight" : "ArrowLeft";
@@ -83,7 +89,7 @@ export function ThemeSwitcher(props: ThemeSwitcherProps) {
     e.currentTarget.querySelector<HTMLElement>(`[data-value="${next}"]`)?.focus();
   };
   return (
-    <div {...rest} role="radiogroup" aria-label={props["aria-label"] ?? "Theme"} class={["ds-theme", props.class]} onKeyDown={onKeyDown}>
+    <div {...rest} role="radiogroup" aria-label={nonBlank(props["aria-label"]) ? props["aria-label"] : "Theme"} class={["ds-theme", props.class]} onKeyDown={onKeyDown}>
       {OPTIONS.map((o) => (
         <button type="button" role="radio" data-value={o.value} aria-checked={value() === o.value ? "true" : "false"} aria-label={o.label} title={o.label}
           tabindex={value() === o.value ? 0 : -1} class="ds-theme__option" onClick={() => select(o.value)}>
@@ -112,8 +118,9 @@ export function ThemeToggle(props: ThemeToggleProps) {
   // `value` tracks other switchers; the html attribute is the truth for what is on screen.
   const isDark = () => (value(), document.documentElement.dataset.theme === "dark");
   const label = () => (isDark() ? "Switch to light theme" : "Switch to dark theme");
+  const ariaLabel = () => (nonBlank(props["aria-label"]) ? props["aria-label"] : label());
   return (
-    <button {...rest} type="button" class={["ds-theme-toggle", props.class]} aria-label={props["aria-label"] ?? label()} title={props.title ?? label()}
+    <button {...rest} type="button" class={["ds-theme-toggle", props.class]} aria-label={ariaLabel()} title={nonBlank(props.title) ? props.title : ariaLabel()}
       onClick={() => select(isDark() ? "light" : "dark")}>
       {/* Shows the theme a tap switches to. */}
       <Icon name={isDark() ? "sun" : "moon"} fallback={isDark() ? sun : moon} size={18} class="ds-theme-toggle__icon" />
