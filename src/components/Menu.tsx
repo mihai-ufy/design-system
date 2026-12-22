@@ -1,4 +1,4 @@
-import { For, Show } from "solid-js";
+import { createMemo, For, Show } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import type { ButtonProps } from "./Button";
 import "./Button.css";
@@ -42,9 +42,51 @@ export interface MenuProps {
   "aria-label"?: string;
 }
 
+/**
+ * Cleans `items` the way a menu needs them, so a degenerate list can never crash render, draw a phantom or
+ * unnamed item, or run a `javascript:` href: non-arrays read as none, non-object entries, items without a usable
+ * label and groups with no usable entries drop out, only boolean `true` disables or marks danger, only a function
+ * counts as `onSelect`, and only a non-blank string counts as a shortcut.
+ */
+export function cleanMenuEntries(items: unknown): MenuEntry[] {
+  if (!Array.isArray(items)) return [];
+  const out: MenuEntry[] = [];
+  for (const e of items) {
+    if (!e || typeof e !== "object") continue;
+    const entry = e as Record<string, unknown>;
+    if (entry.type === "separator") { out.push({ type: "separator" }); continue; }
+    if (entry.type === "group") {
+      const inner = cleanMenuEntries(entry.items);
+      if (inner.length) {
+        const label = typeof entry.label === "string" && entry.label.trim() ? entry.label : undefined;
+        out.push({ type: "group", ...(label ? { label } : {}), items: inner } as MenuEntry);
+      }
+      continue;
+    }
+    if (entry.label === undefined || entry.label === null || (typeof entry.label === "string" && !entry.label.trim())) continue;
+    const item: Extract<MenuEntry, { type?: "item" }> = { label: entry.label as JSX.Element, disabled: entry.disabled === true };
+    if (typeof entry.onSelect === "function") item.onSelect = entry.onSelect as () => void;
+    if (typeof entry.href === "string" && entry.href.trim() && !/^\s*javascript:/i.test(entry.href)) item.href = entry.href;
+    if (entry.danger === true) item.danger = true;
+    if (typeof entry.shortcut === "string" && entry.shortcut.trim()) item.shortcut = entry.shortcut;
+    if (entry.icon !== undefined && entry.icon !== null) item.icon = entry.icon as JSX.Element;
+    out.push(item);
+  }
+  return out;
+}
+
+/**
+ * Whether any entry can be selected: a non-disabled item, or a group holding one (recursively). A menu with
+ * nothing selectable would open empty and strand focus in it, so callers keep their trigger disabled instead.
+ */
+export function hasSelectableMenuEntry(items: MenuEntry[]): boolean {
+  return items.some((e) => e.type === "group" ? hasSelectableMenuEntry(e.items) : e.type !== "separator" && !e.disabled);
+}
+
 /** Renders `MenuEntry` items inside a menu (./menuBase); ContextMenu renders its entries with this too. */
 export function MenuEntries(props: { items: MenuEntry[] }) {
-  return <For each={props.items}>{(e) => <Entry entry={e} />}</For>;
+  const clean = createMemo(() => cleanMenuEntries(props.items));
+  return <For each={clean()}>{(e) => <Entry entry={e} />}</For>;
 }
 
 function Entry(props: { entry: MenuEntry }) {

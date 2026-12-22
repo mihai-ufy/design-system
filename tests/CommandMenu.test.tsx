@@ -185,7 +185,7 @@ describe("CommandMenu", () => {
     expect(input()).toBeNull();
   });
   it("panel and items give up width first: long labels break, shortcuts and icons stay inside", async () => {
-    useStyles("src/components/CommandMenu.css");
+    useStyles("src/components/Menu.css", "src/components/CommandMenu.css");
     const { settle } = mount(() => <CommandMenu defaultOpen hotkey={false} items={[{ id: "a", label: "averylongunbreakablelabel", shortcut: "Ctrl+Shift+P" }]} />);
     await settle();
     const panel = getComputedStyle(document.querySelector(".ds-cmd")!);

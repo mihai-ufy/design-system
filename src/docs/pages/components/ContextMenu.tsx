@@ -5,8 +5,8 @@ import type { MenuEntry } from "../../../components/Menu";
 
 const props: PropRow[] = [
   ["children", "JSX.Element", "required", "Content of the trigger area; a right-click on it, or a touch or pen press held for 700 ms, opens the menu at that point."],
-  ["items", "MenuEntry[]", "required", "Items, separators and groups; same shape as Menu (label, onSelect, disabled, danger, shortcut, icon, href)."],
-  ["disabled", "boolean", "false", "Lets the native browser menu show instead; a long press does nothing."],
+  ["items", "MenuEntry[]", "required", "Items, separators and groups; same shape as Menu (label, onSelect, disabled, danger, shortcut, icon, href). Non-arrays read as no items and unusable entries drop out; with nothing selectable the browser's menu shows instead."],
+  ["disabled", "boolean", "false", "Lets the native browser menu show instead; a long press does nothing. Only boolean true disables."],
   ["triggerClass", "string", "-", "Replaces the default dashed trigger-area class and its styles. The area keeps data-expanded while open and data-disabled."],
 ];
 
@@ -25,6 +25,16 @@ export default function ContextMenuPage() {
       <Example minHeight={320} code={`<ContextMenu items={items}>Right click here</ContextMenu>`}>
         <ContextMenu items={items}>Right click here</ContextMenu>
       </Example>
+
+      <Section title="Narrow host" description="In a 160px host the trigger gives up width first: its long unbreakable word breaks inside the dashed box, and a long menu label breaks inside the menu instead of pushing the page sideways.">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <ContextMenu items={items}>RightClickUnbreakableLongWord</ContextMenu>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <ContextMenu items={items}>RightClickUnbreakableLongWord</ContextMenu>
+          </div>
+        </Example>
+      </Section>
 
       <Section title="Usage">
         <Code code={`import { ContextMenu, type MenuEntry } from "@neaguio/design-system";
