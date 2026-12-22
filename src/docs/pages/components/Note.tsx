@@ -4,10 +4,10 @@ import { Note } from "../../../components/Note";
 import { Button } from "../../../components/Button";
 
 const props: PropRow[] = [
-  ["tone", '"neutral" | "info" | "success" | "warning" | "danger"', '"neutral"', "Color treatment."],
-  ["title", "JSX.Element", "-", "Bold heading."],
-  ["action", "JSX.Element", "-", "Trailing content such as a button."],
-  ["role", "string", '"note"', '"alert" for danger by default.'],
+  ["tone", '"neutral" | "info" | "success" | "warning" | "danger"', '"neutral"', "Color treatment. An unknown tone reads as \"neutral\"."],
+  ["title", "JSX.Element", "-", "Bold heading. A blank one draws nothing."],
+  ["action", "JSX.Element", "-", "Trailing content such as a button. A blank one draws nothing; a note with no title, action or content draws nothing."],
+  ["role", "string", '"note"', '"alert" for danger by default. A blank role reads as the default.'],
 ];
 
 export default function NotePage() {
@@ -48,6 +48,20 @@ export default function NotePage() {
           <Note tone="danger" title="Payment failed" action={<Button size="sm">Retry</Button>}>
             https://billing.example.com/invoices/very-long-unbreakable-token-1234567890
           </Note>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="In a 160px host the body breaks long words and the action drops below it instead of crushing the body to 0px; a declared width is the outer width (border-box).">
+        <Example code={`<div style={{ width: "160px", "max-width": "100%" }}>
+  <Note tone="danger" title="Payment failed" action={<Button size="sm">Retry payment</Button>}>
+    https://billing.example.com/invoices/very-long-unbreakable-token-1234567890
+  </Note>
+</div>`}>
+          <div style={{ width: "160px", "max-width": "100%" }}>
+            <Note tone="danger" title="Payment failed" action={<Button size="sm">Retry payment</Button>}>
+              https://billing.example.com/invoices/very-long-unbreakable-token-1234567890
+            </Note>
+          </div>
         </Example>
       </Section>
 
