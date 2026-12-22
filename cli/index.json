@@ -4135,7 +4135,7 @@
         "from": "@neaguio/design-system/feedback"
       },
       "file": "src/components/Feedback.tsx",
-      "description": "A 1-5 rating (five face icons in a radiogroup) with an optional comment. \"Send feedback\" stays disabled until a rating is picked; once sent, \"Thanks for your feedback!\" (role=\"status\") replaces the form until it remounts. Arrow keys move the rating and focus, wrapping; Left/Right swap in RTL. Other form attributes are forwarded; children are ignored.",
+      "description": "A 1-5 rating (five face icons in a radiogroup) with an optional comment. \"Send feedback\" stays disabled until a rating is picked; once sent, \"Thanks for your feedback!\" (role=\"status\") replaces the form until it remounts. Arrow keys move the rating and focus, wrapping; Left/Right swap in RTL; Home and End pick the first and last rating. Sending moves focus to the thanks status. Other form attributes are forwarded; children are ignored.",
       "inherits": [
         "Omit<JSX.HTMLAttributes<HTMLFormElement>, \"onSubmit\">"
       ],
@@ -4144,21 +4144,21 @@
           "name": "onSubmit",
           "type": "(rating: number, comment: string) = void",
           "required": false,
-          "description": "Called on send with the rating (1 \"Very unhappy\" to 5 \"Very happy\") and the comment (\"\" if empty)."
+          "description": "Called on send with the rating (1 \"Very unhappy\" to 5 \"Very happy\") and the comment, trimmed (\"\" if empty). A non-function reads as none."
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
           "default": "\"How",
-          "description": "Title above the ratings, also the radiogroup's accessible name. Default \"How was your experience?\"."
+          "description": "Title above the ratings, also the radiogroup's accessible name. Default \"How was your experience?\"; a blank or non-string one reads as the default."
         },
         {
           "name": "placeholder",
           "type": "string",
           "required": false,
           "default": "\"Tell",
-          "description": "Placeholder of the comment field. Default \"Tell us more (optional)\"."
+          "description": "Placeholder of the comment field. Default \"Tell us more (optional)\"; a blank or non-string one reads as the default."
         }
       ],
       "tokens": [
