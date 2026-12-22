@@ -4,7 +4,7 @@ import { Marker, MarkerIcon, MarkerContent } from "../../../components/ai/Marker
 import { Icon } from "../../../icons";
 
 const markerProps: PropRow[] = [
-  ["variant", '"default" | "border" | "separator"', '"default"', "Inline note, note with bottom rule, or centred label between rules."],
+  ["variant", '"default" | "border" | "separator"', '"default"', "Inline note, note with bottom rule, or centred label between rules. An unknown variant reads as default; blank children draw nothing."],
   ["role", "string", "-", 'None by default. Use role="status" for live progress markers.'],
   ["class / …", "string / div attributes", "-", "Extra class names; other attributes go on the <div>."],
 ];
@@ -64,6 +64,24 @@ export default function MarkerPage() {
 </Marker>`}>
           <Marker><MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon><MarkerContent>Conversation resumed</MarkerContent></Marker>
           <Marker variant="border"><MarkerContent>Model switched to Sonnet</MarkerContent></Marker>
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts and long words" description={<>Labels break unbreakable words inside themselves instead of spilling past a narrow host.</>}>
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <Marker variant="separator"><MarkerContent>averylongunbreakablewordthatmustbreak</MarkerContent></Marker>
+  <Marker>
+    <MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon>
+    <MarkerContent>averylongunbreakabletokenthatmustbreaktoo</MarkerContent>
+  </Marker>
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Marker variant="separator"><MarkerContent>averylongunbreakablewordthatmustbreak</MarkerContent></Marker>
+            <Marker>
+              <MarkerIcon><Icon name="clock" size="xs" /></MarkerIcon>
+              <MarkerContent>averylongunbreakabletokenthatmustbreaktoo</MarkerContent>
+            </Marker>
+          </div>
         </Example>
       </Section>
 

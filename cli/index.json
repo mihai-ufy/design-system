@@ -5534,7 +5534,7 @@
             "border",
             "separator"
           ],
-          "description": "\"default\": inline note; \"border\" adds a bottom rule; \"separator\" centers it between rules. Default \"default\"."
+          "description": "\"default\": inline note; \"border\" adds a bottom rule; \"separator\" centers it between rules. Default \"default\". An unknown variant reads as \"default\"."
         }
       ],
       "tokens": [
@@ -5566,7 +5566,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Sweeps a highlight across the text for work in progress; plain muted text under reduced motion. Default false."
+          "description": "Sweeps a highlight across the text for work in progress; plain muted text under reduced motion. Default false. Only the boolean true shimmers."
         }
       ],
       "tokens": [
