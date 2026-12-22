@@ -1,0 +1,39 @@
+@layer ds {
+/* Timeline: an <ol> of flex rows. The separator is the rail (dot plus connectors
+   stretching to the row height); content and opposite blocks flex beside it, so
+   an absent opposite block lets the content take the whole side. Order (not DOM
+   order) places content and opposite on either side of the rail: by default the
+   opposite is first and the content last, "left" and the flipped items of the
+   alternate positions swap them. Dot size comes from --ds-timeline-dot, set by
+   the Timeline and overridable per item. */
+.ds-timeline { margin: 0; padding: 0; list-style: none; min-width: 0; max-width: 100%; }
+.ds-timeline--large { --ds-timeline-dot: 32px; }
+.ds-timeline--small { --ds-timeline-dot: 24px; }
+.ds-timeline-item { display: flex; align-items: stretch; box-sizing: border-box; min-width: 0; max-width: 100%; list-style: none; }
+.ds-timeline-item--large { --ds-timeline-dot: 32px; }
+.ds-timeline-item--small { --ds-timeline-dot: 24px; }
+.ds-timeline__separator { display: flex; flex: 0 0 auto; flex-direction: column; align-items: center; width: var(--ds-timeline-dot); order: 2; }
+.ds-timeline__connector { flex: 1 1 auto; width: 2px; min-height: var(--ds-space-4); margin-inline: auto; background: var(--ds-border); }
+.ds-timeline > li:first-child > .ds-timeline__separator > .ds-timeline__connector:first-child { display: none; }
+.ds-timeline > li:last-child > .ds-timeline__separator > .ds-timeline__connector:last-child { display: none; }
+.ds-timeline__dot { display: grid; place-items: center; flex: 0 0 auto; width: var(--ds-timeline-dot); height: var(--ds-timeline-dot);
+  box-sizing: border-box; border: 2px solid var(--ds-border); border-radius: var(--ds-radius-full); background: var(--ds-surface); color: var(--ds-text-muted); }
+.ds-timeline__dot--inherit { --ds-timeline-dot-color: var(--ds-neutral); }
+.ds-timeline__dot--primary { --ds-timeline-dot-color: var(--ds-primary); }
+.ds-timeline__dot--secondary { --ds-timeline-dot-color: var(--ds-secondary); }
+.ds-timeline__dot--info { --ds-timeline-dot-color: var(--ds-info-text); }
+.ds-timeline__dot--success { --ds-timeline-dot-color: var(--ds-success); }
+.ds-timeline__dot--error { --ds-timeline-dot-color: var(--ds-danger); }
+.ds-timeline__dot--warning { --ds-timeline-dot-color: var(--ds-warning); --ds-timeline-dot-on: var(--ds-text); }
+.ds-timeline__dot--grey { --ds-timeline-dot-color: var(--ds-text-muted); }
+.ds-timeline__dot--filled { background: var(--ds-timeline-dot-color); border-color: var(--ds-timeline-dot-color); color: var(--ds-timeline-dot-on, var(--ds-on-primary)); }
+.ds-timeline__dot--outlined { background: var(--ds-surface); border-color: var(--ds-timeline-dot-color); color: var(--ds-timeline-dot-color); }
+.ds-timeline__content, .ds-timeline__opposite { flex: 1 1 auto; box-sizing: border-box; min-width: 0; overflow-wrap: anywhere;
+  padding: var(--ds-space-2) var(--ds-space-4); }
+.ds-timeline__content { order: 3; color: var(--ds-text); }
+.ds-timeline__opposite { order: 1; font-size: var(--ds-text-sm); line-height: 1.4; color: var(--ds-text-muted); text-align: end; }
+.ds-timeline--left .ds-timeline__content, .ds-timeline--alternate .ds-timeline-item:nth-child(even) .ds-timeline__content,
+  .ds-timeline--alternate-reverse .ds-timeline-item:nth-child(odd) .ds-timeline__content { order: 1; }
+.ds-timeline--left .ds-timeline__opposite, .ds-timeline--alternate .ds-timeline-item:nth-child(even) .ds-timeline__opposite,
+  .ds-timeline--alternate-reverse .ds-timeline-item:nth-child(odd) .ds-timeline__opposite { order: 3; text-align: start; }
+}

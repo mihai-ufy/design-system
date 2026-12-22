@@ -133,6 +133,7 @@ export const NAV: NavSection[] = [
       { title: "Text field", path: "/components/text-field", component: lazy(() => import("./pages/components/TextField")) },
       { title: "Textarea", path: "/components/textarea", component: lazy(() => import("./pages/components/Textarea")) },
       { title: "Theme switcher", path: "/components/theme-switcher", component: lazy(() => import("./pages/components/ThemeSwitcher")) },
+      { title: "Timeline", path: "/components/timeline", component: lazy(() => import("./pages/components/Timeline")) },
       { title: "Toast", path: "/components/toast", component: lazy(() => import("./pages/components/Toast")) },
       { title: "Toggle", path: "/components/toggle", component: lazy(() => import("./pages/components/Toggle")) },
       { title: "Toggle group", path: "/components/toggle-group", component: lazy(() => import("./pages/components/ToggleGroup")) },

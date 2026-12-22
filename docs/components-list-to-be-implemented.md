@@ -70,6 +70,18 @@ stays out of scope, and the `Dialog`/`Card` sub-parts (titles, actions, media) s
 children of their parents rather than standalone components. Every other MUI/shadcn
 entry already has a component or an equivalent under another name.
 
+## Re-audit after run 20 (run 21)
+
+Run 20 cleared the tables, but its re-audit missed one more MUI-only component:
+`Timeline` was absent from the original inventory entirely. Re-checking the MUI
+catalog against the exports found it:
+
+| # | Component | Source | Why |
+|---|---|---|---|
+| 21 | **Timeline** | MUI | ✅ **Run 21 (this run).** A chronological sequence on a rail: `TimelineItem` rows with a `TimelineSeparator` (`TimelineDot` joined by `TimelineConnector` lines), a `TimelineContent` and an optional `TimelineOppositeContent` (typically a date) on the other side of the rail. `position` right/left/alternate/alternate-reverse (rail on the other side; parts render by role, not DOM order), `size` small (24px dots) / large (32px), dot `variant` filled/outlined and `color` inherit/primary/secondary/info/success/error/warning/grey. `Stepper` is actionable progress, not history, and nothing else draws a rail. End connectors are hidden at the first/last item; unknown `position`/`size`/`variant`/`color` read as the defaults and blank parts draw nothing. |
+
+What was checked and left alone: `Masonry` is not built — `ImageList` already covers the column layout for images, and a generic CSS-columns wrapper would add a second home for the same idea; `Backdrop`/`Portal`/`ClickAwayListener` stay internal (overlays already own their backdrop and dismissal through `layer`/`dialog`); `FormControl`/`FormGroup`/`FormLabel`/`FormHelperText` stay covered by `Field`/`Label`/`ErrorMessage`; the transitions (`Fade`/`Grow`/`Slide`/`Zoom`) stay out — they are animation wrappers, and `Collapse`/`presence` already cover the one transition with state. `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
