@@ -1,9 +1,15 @@
 @layer ds {
-.ds-loading-dots { display: inline-flex; align-items: center; gap: var(--ds-dot, 4px); color: var(--ds-text-muted); vertical-align: middle; }
+.ds-loading-dots { display: inline-flex; align-items: center; /* The gap is a share of the row: at the natural 5x dot width it
+     is one dot, and as max-width caps a narrow host it shrinks to 0 instead of crushing the dots. */
+  gap: max(0px, calc((100% - var(--ds-dot, 4px) * 3) / 2)); color: var(--ds-text-muted); vertical-align: middle;
+  box-sizing: border-box; min-width: 0; max-width: 100%; width: calc(var(--ds-dot, 4px) * 5); }
 .ds-loading-dots--sm { --ds-dot: 3px; }
 .ds-loading-dots--md { --ds-dot: 4px; }
 .ds-loading-dots--lg { --ds-dot: 6px; }
-.ds-loading-dots__dot { width: var(--ds-dot); height: var(--ds-dot); border-radius: var(--ds-radius-full); background: currentColor;
+/* Dots share what the gaps leave, staying square (aspect-ratio, not a fixed height), so a capped host
+   shrinks the row instead of overflowing it. */
+.ds-loading-dots__dot { flex: 1 1 0; min-width: 0; min-height: 0; aspect-ratio: 1;
+  border-radius: var(--ds-radius-full); background: currentColor;
   animation: ds-loading-dots-blink 1.2s ease-in-out infinite both; }
 .ds-loading-dots__dot:nth-child(2) { animation-delay: 0.2s; }
 .ds-loading-dots__dot:nth-child(3) { animation-delay: 0.4s; }
