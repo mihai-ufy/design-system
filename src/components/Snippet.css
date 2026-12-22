@@ -1,10 +1,25 @@
 @layer ds {
 .ds-snippet { display: flex; align-items: center; gap: var(--ds-space-3); padding: var(--ds-space-2) var(--ds-space-3);
+  /* border-box: width: 100% / max-width must be the whole strip, not the content box inside its 26px of padding
+     and border (a 220px width measured 246px). min-width: 0 lets a flex parent shrink the strip below the
+     longest word instead of pushing neighbours sideways; the text scrolls inside (see below). */
+  box-sizing: border-box; min-width: 0; max-width: 100%;
   background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: var(--ds-radius-md); }
-.ds-snippet__text { flex: 1; min-width: 0; overflow-x: auto; white-space: pre; font: var(--ds-text-sm)/1.6 var(--ds-font-mono); color: var(--ds-text);
+/* One line, always: nowrap (not pre) so a newline or a long unbreakable command scrolls horizontally inside
+   the strip instead of growing it to two lines (46px to 59.6px, measured); the copy still keeps the text as passed.
+   The scrollbar is hidden (as on the Carousel viewport): a classic horizontal scrollbar otherwise adds 15px to the
+   code box, growing a scrolling strip to 53.8px against a non-scrolling one at 50px. */
+.ds-snippet__text { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font: var(--ds-text-sm)/1.6 var(--ds-font-mono); color: var(--ds-text);
   text-align: left; unicode-bidi: isolate; }
+.ds-snippet__text::-webkit-scrollbar { display: none; }
 .ds-snippet__text[data-prompt]:not([data-prompt=""])::before { content: attr(data-prompt) " "; color: var(--ds-text-muted); user-select: none; }
-.ds-snippet__copy { flex: none; padding: var(--ds-space-1) var(--ds-space-2); font: inherit; font-size: var(--ds-text-xs); color: var(--ds-text-muted);
+/* The shared copy button (CodeBlock uses this class too): a control-height strip, not the old 28px one, so it
+   matches Button --sm and the CodeBlock header it once had to be overridden for. min-width reserves the widest
+   label ("Copy failed": 5.25em of text at --ds-text-xs, plus the padding and border), so a Copy -> Copied ->
+   Copy failed change no longer grows the button 47px -> 58px -> 81px and squeezes the text. */
+.ds-snippet__copy { flex: none; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--ds-control-height-sm); min-width: calc(5.25em + var(--ds-space-4) + 2px);
+  padding: var(--ds-space-1) var(--ds-space-2); font: inherit; font-size: var(--ds-text-xs); color: var(--ds-text-muted);
   background: none; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-sm); cursor: pointer; touch-action: manipulation; }
 .ds-snippet__copy:hover { color: var(--ds-text); border-color: var(--ds-text-muted); }
 .ds-snippet__copy:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }

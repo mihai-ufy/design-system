@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { mount, settle } from "./helpers";
+import { mount, settle, useStyles } from "./helpers";
 import { Snippet } from "../src/components/Snippet";
 
 let write: ReturnType<typeof vi.fn>;
@@ -22,7 +22,21 @@ describe("Snippet", () => {
     expect(code.getAttribute("dir")).toBe("ltr");
   });
   it("merges class, forwards attributes and does not leak its own props; class has no stray text; copies without onCopy", async () => {
+    useStyles("src/components/Snippet.css");
     const { container } = mount(() => <Snippet text="t" prompt=">" onCopy={() => {}} class="c" id="i" />);
+    // Pixel geometry: width/max-width are the whole strip (border-box), the strip gives up width first, the text
+    // stays on one scrollable line, and the copy button is a control-height strip reserved for "Copy failed".
+    const rootStyle = getComputedStyle(container.firstElementChild!);
+    expect(rootStyle.boxSizing).toBe("border-box");
+    expect(rootStyle.minWidth).toBe("0px");
+    expect(rootStyle.maxWidth).toBe("100%");
+    const textStyle = getComputedStyle(container.querySelector(".ds-snippet__text")!);
+    expect(textStyle.whiteSpace).toBe("nowrap");
+    expect(textStyle.overflowX).toBe("auto");
+    expect(textStyle.scrollbarWidth).toBe("none");
+    const btnStyle = getComputedStyle(container.querySelector("button")!);
+    expect(btnStyle.minHeight).toBe("32px"); // --ds-control-height-sm, shared with CodeBlock
+    expect(btnStyle.minWidth).toBe("81px"); // calc(5.25em + 16px + 2px): the widest label, "Copy failed"
     const el = container.firstElementChild!;
     expect(el.className).toContain("ds-snippet");
     expect(el.className).toContain("c");
