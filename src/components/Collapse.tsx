@@ -20,8 +20,9 @@ export interface CollapseProps {
   disabled?: boolean;
   /** Default "md"; any other value reads as "md". */
   size?: CollapseSize;
+  /** Only a function counts; anything else is ignored. */
   onOpenChange?: (open: boolean) => void;
-  /** Class for the root element. */
+  /** Class for the root element. Blank or non-string values draw nothing. */
   class?: string;
 }
 
@@ -43,8 +44,9 @@ export interface CollapseGroupProps {
   defaultValue?: string[];
   /** Open item values. Unknown, blank and duplicate values drop out. */
   value?: string[];
+  /** Only a function counts; anything else is ignored. */
   onChange?: (value: string[]) => void;
-  /** Class for the root element. */
+  /** Class for the root element. Blank or non-string values draw nothing. */
   class?: string;
 }
 
@@ -57,6 +59,9 @@ function hasContent(children: unknown): boolean {
 }
 
 const sizeOf = (v: unknown): CollapseSize => (v === "sm" || v === "lg" ? v : "md");
+
+/** A non-blank string, else nothing: a blank or non-string `class` draws no class. */
+const cleanClass = (value: unknown): string | undefined => (typeof value === "string" && value.trim() ? value : undefined);
 
 /** Only values that name a usable item, de-duplicated, first occurrence wins. */
 function cleanValues(raw: unknown, known: ReadonlySet<string>): string[] {
@@ -77,11 +82,11 @@ export function Collapse(props: CollapseProps) {
   return (
     <Show when={hasContent(props.title)}>
       <Disclosure
-        class={["ds-collapse", `ds-collapse--${sizeOf(props.size)}`, props.class]}
+        class={["ds-collapse", `ds-collapse--${sizeOf(props.size)}`, cleanClass(props.class)]}
         open={props.open === undefined ? undefined : props.open === true}
         defaultOpen={props.defaultOpen === true}
         disabled={props.disabled === true}
-        onOpenChange={props.onOpenChange}
+        onOpenChange={typeof props.onOpenChange === "function" ? props.onOpenChange : undefined}
       >
         <Disclosure.Trigger class="ds-collapse__trigger">
           <span class="ds-collapse__title">{props.title}</span>
@@ -116,11 +121,11 @@ export function CollapseGroup(props: CollapseGroupProps) {
   const known = () => new Set(items().map((item) => item.value));
   return (
     <DisclosureGroup
-      class={["ds-collapse-group", `ds-collapse--${sizeOf(props.size)}`, props.class]}
+      class={["ds-collapse-group", `ds-collapse--${sizeOf(props.size)}`, cleanClass(props.class)]}
       multiple={props.type === "multiple"}
       value={props.value === undefined ? undefined : cleanValues(props.value, known())}
       defaultValue={cleanValues(props.defaultValue, known())}
-      onChange={props.onChange}
+      onChange={typeof props.onChange === "function" ? props.onChange : undefined}
     >
       <For each={items()}>{(item) => (
         <DisclosureGroupItem class="ds-collapse ds-collapse--grouped" value={item.value} disabled={item.disabled}>

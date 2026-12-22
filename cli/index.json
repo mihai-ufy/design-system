@@ -2869,13 +2869,14 @@
         {
           "name": "onOpenChange",
           "type": "(open: boolean) = void",
-          "required": false
+          "required": false,
+          "description": "Only a function counts; anything else is ignored."
         },
         {
           "name": "class",
           "type": "string",
           "required": false,
-          "description": "Class for the root element."
+          "description": "Class for the root element. Blank or non-string values draw nothing."
         }
       ],
       "tokens": [
@@ -2957,13 +2958,14 @@
         {
           "name": "onChange",
           "type": "(value: string[]) = void",
-          "required": false
+          "required": false,
+          "description": "Only a function counts; anything else is ignored."
         },
         {
           "name": "class",
           "type": "string",
           "required": false,
-          "description": "Class for the root element."
+          "description": "Class for the root element. Blank or non-string values draw nothing."
         }
       ],
       "tokens": [
