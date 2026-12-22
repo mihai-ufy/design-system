@@ -5,18 +5,25 @@ import { CodeBlock } from "../src/components/CodeBlock";
 const lines = (c: HTMLElement) => [...c.querySelectorAll(".ds-codeblock__line")] as HTMLElement[];
 
 describe("CodeBlock", () => {
-  it.each([
+  it.each<[unknown, string[]]>([
     ["a\nb\nc", ["a", "b", "c"]],
     ["a\nb", ["a", "b"]],
     ["a\nb\n", ["a", "b"]],
     ["a\n", ["a"]],
     ["a\n\n", ["a", ""]],
+    // CRLF and lone CR split as lines (the copy keeps the original bytes, checked below).
+    ["a\r\nb\r\n", ["a", "b"]],
+    ["a\rb", ["a", "b"]],
+    // A non-string code reads as empty instead of crashing on .replace.
+    [123, [""]],
+    [null, [""]],
+    [{}, [""]],
   ])("%j renders one span per line, each ending in a newline (one trailing newline dropped), numbered only with lineNumbers", (code, expected) => {
-    const plain = mount(() => <CodeBlock code={code} />).container;
+    const plain = mount(() => <CodeBlock code={code as never} />).container;
     expect(lines(plain).map((l) => l.textContent)).toEqual(expected.map((l) => `${l}\n`));
     expect(plain.querySelector("code")!.textContent).toBe(expected.map((l) => `${l}\n`).join(""));
     expect(lines(plain).every((l) => !l.hasAttribute("data-line"))).toBe(true);
-    const numbered = mount(() => <CodeBlock code={code} lineNumbers />).container;
+    const numbered = mount(() => <CodeBlock code={code as never} lineNumbers />).container;
     expect(lines(numbered).map((l) => l.getAttribute("data-line"))).toEqual(expected.map((_, i) => String(i + 1)));
   });
   it("header label, an ltr focusable code area capped by maxHeight, class and attributes: with every prop, language only, and none", () => {
@@ -49,6 +56,31 @@ describe("CodeBlock", () => {
     expect(titleStyle.minWidth).toBe("0px");
     expect(titleStyle.overflowWrap).toBe("anywhere");
     expect(getComputedStyle(full.querySelector("button")!).minHeight).toBe("32px"); // --ds-control-height-sm
+    // Degenerate labels fall back instead of drawing nothing or a number: blank/non-string filename reads as
+    // language, blank/non-string language reads as no label.
+    for (const [props, expected] of [
+      [{ filename: "", language: "ts" }, "ts"], [{ filename: "   ", language: "ts" }, "ts"],
+      [{ filename: 123 as never, language: "ts" }, "ts"], [{ language: "  ts  " }, "ts"],
+      [{ filename: "  a.ts  " }, "a.ts"], [{ language: 42 as never }, ""], [{ language: "" }, ""],
+    ] as const)
+      expect(title(mount(() => <CodeBlock code="x" {...props} />).container)).toBe(expected);
+    // Only a positive, real height caps the pre: 0 is valid CSS and would collapse it to an empty strip.
+    for (const [value, expected] of [
+      [240, "240px"], ["50vh", "50vh"], ["calc(100% - 10px)", "calc(100% - 10px)"],
+      [0, ""], [-1, ""], [Number.NaN, ""], [Number.POSITIVE_INFINITY, ""], ["abc", ""], ["", ""],
+      ["50", ""], ["0px", ""], [true as never, ""], [null as never, ""], [{} as never, ""],
+    ] as const)
+      expect(pre(mount(() => <CodeBlock code="x" maxHeight={value} />).container).style.maxHeight).toBe(expected);
+    // Only boolean true numbers the lines; "false" and 1 are not numbers.
+    for (const value of [true as never, "false" as never, 1 as never, 0 as never, false as never]) {
+      const c = mount(() => <CodeBlock code={"a\nb"} lineNumbers={value} />).container;
+      expect([...c.querySelectorAll(".ds-codeblock__line")].map((l) => l.hasAttribute("data-line"))).toEqual(value === true ? [true, true] : [false, false]);
+    }
+    // Degenerate class entries draw no class at all; the border-box root keeps a width: 100% inside its host.
+    expect(mount(() => <CodeBlock code="x" class={123 as never} />).container.firstElementChild!.className.trim()).toBe("ds-codeblock");
+    expect(mount(() => <CodeBlock code="x" class={["k", 123 as never, ""]} />).container.firstElementChild!.className).toContain("k");
+    expect(getComputedStyle(full.firstElementChild!).boxSizing).toBe("border-box");
+    expect(getComputedStyle(full.firstElementChild!).maxWidth).toBe("100%");
     // The number gutter is as wide as the largest line number, so "100" does not spill into the code column.
     for (const [count, gutter] of [[1, "1ch"], [9, "1ch"], [10, "2ch"], [99, "2ch"], [100, "3ch"]] as const)
       expect(pre(mount(() => <CodeBlock code={Array.from({ length: count }, () => "x").join("\n")} lineNumbers />).container).style.getPropertyValue("--ds-codeblock-gutter")).toBe(gutter);
@@ -70,5 +102,16 @@ describe("CodeBlock", () => {
     b.click(); await settle();
     expect(b.textContent).toBe("Copy failed");
     expect(b.getAttribute("aria-label")).toBe("Copy failed");
+    // A non-string code copies the empty fallback, and a CRLF file copies byte-for-byte (only its display splits on CR).
+    const numeric = mount(() => <CodeBlock code={123 as never} />);
+    const empty = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: empty }, configurable: true });
+    await numeric.user.click(numeric.container.querySelector("button")!); await settle();
+    expect(empty).toHaveBeenCalledWith("");
+    const crlfMount = mount(() => <CodeBlock code={"a\r\nb\r\n"} />);
+    const crlf = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: crlf }, configurable: true });
+    await crlfMount.user.click(crlfMount.container.querySelector("button")!); await settle();
+    expect(crlf).toHaveBeenCalledWith("a\r\nb\r\n");
   });
 });

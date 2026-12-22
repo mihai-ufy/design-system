@@ -22,7 +22,12 @@ const blocks = extract((s: State) => [...s.document.querySelectorAll(".ds-codebl
     const left = range.getClientRects()[0]?.left;
     return left === undefined ? [] : [Math.round(left)];
   });
+  const pre = b.querySelector("pre");
   return {
+    preHeight: pre ? Math.round(pre.getBoundingClientRect().height) : 0,
+    // A degenerate maxHeight (0) collapses the pre to an empty scroll strip; the page must also stay inside its
+    // viewport (a width: 100% block on a content-box root drew 2px past its host).
+    docFits: s.document.documentElement.scrollWidth <= s.window.innerWidth + 1,
     lines: lines.length,
     numsOk: nums.length === 0 || (nums.length === lines.length && nums.every((n, i) => n === String(i + 1))),
     btnName: btn ? (btn.getAttribute("aria-label") ?? "") : "none",
@@ -42,3 +47,5 @@ export const code_is_keyboard_scrollable = always(() => blocks.current.every((b)
 // break inside the header instead of pushing the copy button past the block, and the copy button is a control.
 export const header_keeps_the_copy_button_inside = always(() => blocks.current.every((b) => b.btnInside && b.titleFits && b.btnHeight >= 32));
 export const numbered_code_starts_in_one_column = always(() => blocks.current.every((b) => b.codeXAligned));
+export const code_area_never_collapses = always(() => blocks.current.every((b) => b.preHeight > 0));
+export const page_stays_inside_viewport = always(() => blocks.current.every((b) => b.docFits));
