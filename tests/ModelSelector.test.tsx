@@ -16,7 +16,7 @@ const titles = () => radios().map((r) => r.querySelector(".ds-model-selector__ti
 const checked = () => radios().map((r) => r.getAttribute("aria-checked"));
 const marked = () => radios().map((r) => r.querySelector(".ds-model-selector__check svg") !== null);
 const trigger = (c: HTMLElement) => c.querySelector("button")!;
-const shown = (c: HTMLElement) => [trigger(c).querySelector(".ds-model-selector__provider-dot")?.textContent, trigger(c).querySelector(".ds-model-selector__name")!.textContent];
+const shown = (c: HTMLElement) => [trigger(c).querySelector(".ds-model-selector__provider-dot")?.textContent ?? "", trigger(c).querySelector(".ds-model-selector__name")!.textContent];
 
 describe("ModelSelector", () => {
   it("shows the first model; a click opens radio items grouped by provider, named by the trigger, the current one checked; choosing (again too) calls onChange and keeps the menu open, a disabled model can't be chosen, Escape closes and refocuses the trigger; works without onChange; controlled waits for the parent", async () => {
@@ -68,6 +68,24 @@ describe("ModelSelector", () => {
     // Close it before mounting more: a press on a container mounted after the menu's portal counts as inside it.
     await user.keyboard("{Escape}"); await settle();
     expect(shown(mount(() => <ModelSelector models={[]} />).container)).toEqual(["", "Select model"]);
+    expect(shown(mount(() => <ModelSelector models={undefined as any} />).container)).toEqual(["", "Select model"]);
+    expect(shown(mount(() => <ModelSelector models={models} value={42 as any} />).container)).toEqual(["A", "Alpha"]);
+    expect(trigger(mount(() => <ModelSelector models={models} aria-label=" " />).container).getAttribute("aria-label")).toBe("Select model");
+    // Degenerate entries drop (first usable wins, duplicates keep the first), blank parts draw nothing, only boolean true disables.
+    const degenerate = mount(() => <ModelSelector models={[
+      null, { id: "", name: "No id", provider: "P" }, { id: "x", name: " ", provider: "P" }, { id: "y", name: "No provider" },
+      { id: "d", name: "Dup", provider: "P" }, { id: "d", name: "Dup again", provider: "Q" },
+      { id: "e", name: "Edge", provider: "P", description: " ", context: " ", badge: " ", disabled: "yes" },
+    ] as any} />);
+    expect(shown(degenerate.container)).toEqual(["P", "Dup"]);
+    await user.click(trigger(degenerate.container)); await settle();
+    expect(titles()).toEqual(["Dup", "Edge"]);
+    expect(checked()).toEqual(["true", "false"]);
+    expect(radios()[1].querySelector(".ds-model-selector__desc, .ds-model-selector__meta, .ds-badge")).toBeNull();
+    expect(radios().map((r) => r.getAttribute("aria-disabled"))).toEqual([null, null]);
+    await user.click(radios()[1]); await settle();
+    expect(shown(degenerate.container)).toEqual(["P", "Edge"]);
+    await user.keyboard("{Escape}"); await settle();
     expect(shown(mount(() => <ModelSelector models={[models[3], models[0]]} />).container)).toEqual(["Z", "Gamma"]);
 
     const onChange = vi.fn();
@@ -160,6 +178,21 @@ describe("ReasoningEffortSelector", () => {
     await user.click(radios()[0]); await settle();
     expect(onChange).toHaveBeenCalledExactlyOnceWith("low");
     expect(trigger(c).textContent).toBe("EffortMax");
+    await user.keyboard("{Escape}"); await settle();
+    // Degenerate efforts drop (duplicates keep the first, unknown values read as no effort), an unknown value/default reads as medium.
+    expect(trigger(mount(() => <ReasoningEffortSelector value={"turbo" as any} />).container).textContent).toBe("EffortMedium");
+    expect(trigger(mount(() => <ReasoningEffortSelector value={"" as any} defaultValue={"ultra" as any} />).container).textContent).toBe("EffortMedium");
+    expect(trigger(mount(() => <ReasoningEffortSelector aria-label=" " />).container).getAttribute("aria-label")).toBe("Reasoning effort");
+    expect(trigger(mount(() => <ReasoningEffortSelector disabled={"yes" as any} />).container).disabled).toBe(false);
+    const deduped = mount(() => <ReasoningEffortSelector efforts={["low", "low", "bogus", "high"] as any} />);
+    await user.click(trigger(deduped.container)); await settle();
+    expect(titles()).toEqual(["Low", "High"]);
+    expect(checked()).toEqual(["false", "false"]);
+    await user.keyboard("{Escape}"); await settle();
+    const allFour = mount(() => <ReasoningEffortSelector efforts={"high" as any} />);
+    await user.click(trigger(allFour.container)); await settle();
+    expect(titles()).toEqual(["Low", "Medium", "High", "Max"]);
+    await user.keyboard("{Escape}"); await settle();
 
     const bar = mount(() => <ModelSelectorBar><ModelSelector models={models} /><ReasoningEffortSelector /></ModelSelectorBar>).container.firstElementChild!;
     expect(bar.className).toBe("ds-model-selector__bar");
