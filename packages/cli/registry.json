@@ -3836,7 +3836,7 @@
       "name": "Slider",
       "status": "available",
       "category": "forms",
-      "description": "Labelled single-thumb slider on a native range input (arrows, Home/End, PageUp/PageDown), with an optional formatted value readout.",
+      "description": "Labelled slider on native range input(s) (arrows, Home/End, PageUp/PageDown), with an optional formatted value readout. A `[low, high]` tuple draws two thumbs on one track that cannot cross.",
       "keywords": [
         "slider",
         "range",
@@ -3853,13 +3853,13 @@
         },
         {
           "name": "value",
-          "type": "number",
-          "description": "Controlled value: user input only calls onChange; the readout and fill keep this value until you change it."
+          "type": "number | [number, number]",
+          "description": "Controlled value: user input only calls onChange; the readout and fill keep this value until you change it. A `[low, high]` tuple draws a two-thumb range slider."
         },
         {
           "name": "defaultValue",
-          "type": "number",
-          "description": "Initial value when uncontrolled.",
+          "type": "number | [number, number]",
+          "description": "Initial value when uncontrolled. A `[low, high]` tuple starts a two-thumb range slider.",
           "default": "min"
         },
         {
@@ -3894,8 +3894,8 @@
         },
         {
           "name": "onChange",
-          "type": "(value: number) => void",
-          "description": "Called with the new number on every input event: while dragging and on each key press."
+          "type": "(value: number | [number, number]) => void",
+          "description": "Called with the new number on every input event: while dragging and on each key press. For a range, the new `[low, high]` tuple."
         },
         {
           "name": "disabled",
@@ -3928,7 +3928,8 @@
       "example": "const [volume, setVolume] = createSignal(40);\n\n<Slider label=\"Volume\" showValue value={volume()} onChange={setVolume} />",
       "useWhen": [
         "pick an approximate number in a range, where the position matters more than the exact value (volume, opacity, zoom)",
-        "continuous adjustments with live feedback"
+        "continuous adjustments with live feedback",
+        "pick a range of values with two thumbs (a price or date span, a minimum and maximum)"
       ],
       "avoidWhen": [
         "people must type an exact value (use TextField)",

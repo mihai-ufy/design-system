@@ -72,6 +72,89 @@ describe("Slider", () => {
   });
 });
 
+
+describe("Slider range (tuple value)", () => {
+  const inputs = (c: HTMLElement) => [...c.querySelectorAll("input.ds-slider__input")];
+  const thumbs = (c: HTMLElement) => ({
+    min: inputs(c)[0], max: inputs(c)[1],
+    track: c.querySelector(".ds-slider__track")!, output: c.querySelector("output"),
+  });
+  it("a tuple defaultValue draws two thumbs on one track, low first, with a lo–hi readout", async () => {
+    const { container, user } = mount(() => <Slider label="Price" showValue defaultValue={[20, 80] as const} />);
+    const { min, max, track, output } = thumbs(container);
+    expect(container.querySelector(".ds-slider")!.className).toBe("ds-slider ds-slider--range");
+    expect([min.value, max.value]).toEqual(["20", "80"]);
+    expect([min.dataset.thumb, max.dataset.thumb]).toEqual(["min", "max"]);
+    expect([min.getAttribute("aria-label"), max.getAttribute("aria-label")]).toEqual(["Price minimum", "Price maximum"]);
+    expect(min.id).not.toBe(""); expect(max.id).toBe(`${min.id}-max`);
+    expect(container.querySelector("label")!.htmlFor).toBe(min.id);
+    expect(output!.textContent).toBe("20 – 80");
+    expect(output!.htmlFor.value).toBe(min.id);
+    expect(track.style.getPropertyValue("--ds-slider-from")).toBe("20%");
+    expect(track.style.getPropertyValue("--ds-slider-to")).toBe("80%");
+    await user.tab(); expect(document.activeElement).toBe(min);
+    await user.tab(); expect(document.activeElement).toBe(max);
+  });
+
+  it("uncontrolled: moving a thumb reports the new tuple, updates both readouts and the track", async () => {
+    const fn = vi.fn();
+    const { container } = mount(() => <Slider label="Price" showValue defaultValue={[20, 80] as const} onChange={fn} />);
+    change(thumbs(container).min, "35"); await settle();
+    expect(fn.mock.calls).toEqual([[[35, 80]]]);
+    expect(inputs(container).map((i) => i.value)).toEqual(["35", "80"]);
+    expect(container.querySelector("output")!.textContent).toBe("35 – 80");
+    expect(thumbs(container).track.style.getPropertyValue("--ds-slider-from")).toBe("35%");
+    change(thumbs(container).max, "60"); await settle();
+    expect(fn.mock.calls).toEqual([[[35, 80]], [[35, 60]]]);
+    expect(thumbs(container).track.style.getPropertyValue("--ds-slider-to")).toBe("60%");
+  });
+
+  it("controlled: a thumb input only reports the tuple; the thumbs follow the prop", async () => {
+    const fn = vi.fn();
+    const [v, setV] = createSignal<readonly [number, number]>([20, 80]);
+    const { container } = mount(() => <Slider label="Price" showValue value={v()} onChange={fn} />);
+    change(thumbs(container).max, "90"); await settle();
+    expect(fn.mock.calls).toEqual([[[20, 90]]]);
+    // The readout and track keep the controlled value; the DOM input value is only re-bound when the prop changes.
+    expect(container.querySelector("output")!.textContent).toBe("20 – 80");
+    expect(thumbs(container).track.style.getPropertyValue("--ds-slider-to")).toBe("80%");
+    setV([10, 90]); await settle();
+    expect(inputs(container).map((i) => i.value)).toEqual(["10", "90"]);
+  });
+
+  it("thumbs never cross: the low thumb stops at the high one and vice versa, equal allowed", async () => {
+    const fn = vi.fn();
+    const { container } = mount(() => <Slider label="Price" defaultValue={[20, 80] as const} onChange={fn} />);
+    change(thumbs(container).min, "95"); await settle();
+    expect(fn.mock.calls.at(-1)).toEqual([[80, 80]]);
+    expect(inputs(container).map((i) => i.value)).toEqual(["80", "80"]);
+    change(thumbs(container).max, "5"); await settle();
+    expect(fn.mock.calls.at(-1)).toEqual([[80, 80]]);
+  });
+
+  it("off-grid and inverted tuples snap and sort; a malformed tuple reads as the full range", () => {
+    const { container } = mount(() => <Slider label="P" min={0} max={100} step={5} defaultValue={[78, 22] as const} />);
+    expect(inputs(container).map((i) => i.value)).toEqual(["20", "80"]);
+    const bad = mount(() => <Slider label="P" defaultValue={[NaN, 80] as unknown as readonly [number, number]} />);
+    expect(inputs(bad.container).map((i) => i.value)).toEqual(["0", "100"]);
+    const short = mount(() => <Slider label="P" defaultValue={[20] as unknown as readonly [number, number]} />);
+    expect(inputs(short.container).map((i) => i.value)).toEqual(["0", "100"]);
+  });
+
+  it("format drives the readout and each thumb's aria-valuetext; disabled disables both thumbs", () => {
+    const { container } = mount(() => <Slider label="P" showValue format={(n) => `${n}%`} defaultValue={[20, 80] as const} disabled />);
+    expect(container.querySelector("output")!.textContent).toBe("20% – 80%");
+    expect(inputs(container).map((i) => i.getAttribute("aria-valuetext"))).toEqual(["20%", "80%"]);
+    expect(inputs(container).every((i) => i.disabled)).toBe(true);
+  });
+
+  it("a non-function onChange does not throw when a thumb moves", async () => {
+    const { container } = mount(() => <Slider label="P" defaultValue={[20, 80] as const} onChange={"nope" as unknown as never} />);
+    change(thumbs(container).min, "30"); await settle();
+    expect(inputs(container).map((i) => i.value)).toEqual(["30", "80"]);
+  });
+});
+
 describe("Slider layout", () => {
   it("long label and readout break inside the head, and the input is a control-height hit strip", () => {
     useStyles("packages/core/src/components/Slider.css");

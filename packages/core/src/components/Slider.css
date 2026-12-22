@@ -20,4 +20,18 @@
 .ds-slider__input:disabled { opacity: .5; cursor: not-allowed; }
 .ds-slider__input:dir(rtl)::-webkit-slider-runnable-track, [dir="rtl"] .ds-slider__input::-webkit-slider-runnable-track {
   background: linear-gradient(to left, var(--ds-primary) var(--ds-slider-pct), var(--ds-border) var(--ds-slider-pct)); }
+/* Range: two native range inputs stacked on one track behind them. The inputs are transparent and only their thumbs
+   take pointer events, so the ::before bar shows the filled low..high span and each thumb drags on its own. */
+.ds-slider__track { --ds-slider-from: 0%; --ds-slider-to: 100%; position: relative; height: var(--ds-control-height-sm); }
+.ds-slider__track::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 4px; transform: translateY(-50%);
+  border-radius: var(--ds-radius-full);
+  background: linear-gradient(to right, var(--ds-border) var(--ds-slider-from), var(--ds-primary) var(--ds-slider-from), var(--ds-primary) var(--ds-slider-to), var(--ds-border) var(--ds-slider-to)); }
+.ds-slider__track:dir(rtl)::before, [dir="rtl"] .ds-slider__track::before {
+  background: linear-gradient(to left, var(--ds-border) var(--ds-slider-from), var(--ds-primary) var(--ds-slider-from), var(--ds-primary) var(--ds-slider-to), var(--ds-border) var(--ds-slider-to)); }
+.ds-slider__input--range { position: absolute; inset: 0; height: var(--ds-control-height-sm); pointer-events: none; background: transparent; }
+.ds-slider__input--range::-webkit-slider-runnable-track { height: 4px; background: transparent; }
+.ds-slider__input--range::-moz-range-track { height: 4px; background: transparent; }
+.ds-slider__input--range::-moz-range-progress { background: transparent; }
+.ds-slider__input--range::-webkit-slider-thumb { pointer-events: auto; }
+.ds-slider__input--range::-moz-range-thumb { pointer-events: auto; }
 }
