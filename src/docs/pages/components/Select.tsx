@@ -12,14 +12,14 @@ const fruits = [
 ];
 
 const props: PropRow[] = [
-  ["options", "SelectOption[]", "required", "Items as { value, label, disabled? }; disabled ones can't be picked."],
+  ["options", "SelectOption[]", "required", "Items as { value, label, disabled? }; disabled ones can't be picked. Entries without a usable value or a non-blank label, and duplicate values (first wins), draw nothing."],
   ["label", "JSX.Element", "-", "Visible label above the trigger; also names the trigger and the list."],
   ["description", "JSX.Element", "-", "Helper text below the trigger."],
   ["error", "JSX.Element", "-", "Error message below the trigger; also gives the field its invalid style."],
-  ["placeholder", "string", "\"Select...\"", "Shown when nothing is selected."],
+  ["placeholder", "string", "\"Select...\"", "Shown when nothing is selected; a blank one reads as the default."],
   ["value / defaultValue", "string", "-", "Controlled / initial selected value."],
-  ["size", "\"sm\" | \"md\" | \"lg\"", "\"md\"", "Trigger size."],
-  ["disabled", "boolean", "false", "Prevents interaction; the value is not submitted with the form."],
+  ["size", "\"sm\" | \"md\" | \"lg\"", "\"md\"", "Trigger size; any other value reads as \"md\"."],
+  ["disabled", "boolean", "false", "Prevents interaction; the value is not submitted with the form. Only boolean true disables."],
   ["name", "string", "-", "Form field name (hidden native select)."],
   ["onChange", "(value: string | null) => void", "-", "Called with the picked value, or null when the selected option is picked again; also on autofill and form reset."],
   ["class", "string", "-", "Class for the root element."],
@@ -65,6 +65,16 @@ ${data}
           <Select label="With description" description="Pick your favorite." options={fruits} />
           <Select label="Disabled" options={fruits} disabled defaultValue="apple" />
           <Select label="Error" error="A fruit is required." options={fruits} />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts" description="A long selected value ellipsizes in the trigger and a long option label breaks inside the listbox, so a 200px host keeps the chevron and the check inside.">
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <Select label="Fruit" options={[{ value: "long", label: "averylongunbreakablewordthatmustbreak" }, ...fruits]} defaultValue="long" />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <Select label="Fruit" options={[{ value: "long", label: "averylongunbreakablewordthatmustbreak" }, ...fruits]} defaultValue="long" />
+          </div>
         </Example>
       </Section>
 

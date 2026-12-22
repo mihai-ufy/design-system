@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createSignal } from "solid-js";
-import { mount, painted } from "./helpers";
+import { mount, painted, useStyles } from "./helpers";
 import { Select, type SelectProps } from "../src/components/Select";
 import { Modal } from "../src/components/Modal";
 import { Popover } from "../src/components/Popover";
@@ -274,5 +274,56 @@ describe("Select", () => {
     expect(fn).toHaveBeenCalledWith("a");
     expect(document.querySelector(".ds-popover")).toBeTruthy();
     expect(document.activeElement).toBe(document.querySelector(".ds-select__trigger"));
+  });
+
+  // One table for every degenerate shape: cleaning must never crash, draw an unnamed/undefined option, or leak a
+  // class/attribute with no stylesheet. `native` is the hidden select's options after its empty sentinel.
+  it.each([
+    [{ options: undefined as any }, { native: [], text: "Select...", size: "md", disabled: false, invalid: false, label: false, hint: false, error: false, open: 0 }],
+    [{ options: "ab" as any }, { native: [], text: "Select...", size: "md", disabled: false, invalid: false, label: false, hint: false, error: false, open: 0 }],
+    [{ options: [null, opts[0], "x", { value: "no-label" } as any, { label: "No value" } as any] }, { native: [["a", "Alpha"]], text: "Select...", size: "md", disabled: false, invalid: false, label: false, hint: false, error: false, open: 1 }],
+    [{ options: [{ value: "a", label: "Alpha" }, { value: "a", label: "Alpha again" }], defaultValue: "a" }, { native: [["a", "Alpha"]], text: "Alpha", size: "md", disabled: false, invalid: false, label: false, hint: false, error: false, open: 1 }],
+    [{ options: [{ value: 1, label: "One" }, { value: "blank", label: "  " }] as any, defaultValue: "1" }, { native: [["1", "One"]], text: "One", size: "md", disabled: false, invalid: false, label: false, hint: false, error: false, open: 1 }],
+    [{ options: [{ value: "a", label: "Alpha", disabled: "false" as any }, opts[1]] }, { native: [["a", "Alpha"], ["b", "Beta"]], text: "Select...", size: "md", disabled: false, invalid: false, label: false, hint: false, error: false, open: 2 }],
+    [{ options: opts, size: "xl" as any, placeholder: "   ", defaultValue: "missing" }, { native: [["a", "Alpha"], ["b", "Beta"], ["c", "Gamma"]], text: "Select...", size: "md", disabled: false, invalid: false, label: false, hint: false, error: false, open: 3 }],
+    [{ options: opts, defaultValue: 1 as any }, { native: [["a", "Alpha"], ["b", "Beta"], ["c", "Gamma"]], text: "Select...", size: "md", disabled: false, invalid: false, label: false, hint: false, error: false, open: 3 }],
+    [{ options: opts, disabled: "false" as any, label: " ", description: " ", error: " " }, { native: [["a", "Alpha"], ["b", "Beta"], ["c", "Gamma"]], text: "Select...", size: "md", disabled: false, invalid: false, label: false, hint: false, error: false, open: 3 }],
+  ] as [Partial<SelectProps>, { native: [string, string][]; text: string; size: string; disabled: boolean; invalid: boolean; label: boolean; hint: boolean; error: boolean; open: number }][])(
+    "sanitizes degenerate props %o", async (p, want) => {
+      const { container, user, settle } = mount(() => <Select {...p} />);
+      const t = trigger(container);
+      expect(container.querySelector(".ds-select")!.classList.contains(`ds-select--${want.size}`)).toBe(true);
+      expect(valueOf(container).textContent).toBe(want.text);
+      expect((t as HTMLButtonElement).disabled).toBe(want.disabled);
+      expect(t.hasAttribute("data-invalid")).toBe(want.invalid);
+      expect(container.querySelector(".ds-select__label") !== null).toBe(want.label);
+      expect(container.querySelector(".ds-select__hint") !== null).toBe(want.hint);
+      expect(container.querySelector(".ds-select__error") !== null).toBe(want.error);
+      if (!want.label) expect(t.getAttribute("aria-labelledby")).toBe(valueOf(container).id);
+      if (!want.hint && !want.error) expect(t.hasAttribute("aria-describedby")).toBe(false);
+      expect([...container.querySelectorAll("select option")].slice(1).map((o) => [o.value, o.textContent])).toEqual(want.native);
+      await user.click(t); await settle();
+      expect(options().length).toBe(want.open);
+      // Only the standard three-option rows carry a disabled option (Gamma, last).
+      if (want.native.length === 3) expect(options().map((o) => o.getAttribute("aria-disabled"))).toEqual(["false", "false", "true"]);
+    });
+  it("long values ellipsize in the trigger and long option labels break inside the listbox", async () => {
+    useStyles("src/components/Select.css");
+    const { container, user, settle } = mount(() => (
+      <Select options={[{ value: "long", label: "averylongunbreakablewordthatmustbreak" }]} defaultValue="long" />
+    ));
+    const value = getComputedStyle(valueOf(container));
+    expect(value.minWidth).toBe("0px");
+    expect(value.overflow).toBe("hidden");
+    expect(value.textOverflow).toBe("ellipsis");
+    expect(value.whiteSpace).toBe("nowrap");
+    expect(getComputedStyle(trigger(container)).minWidth).toBe("0px");
+    await user.click(trigger(container)); await settle();
+    const label = getComputedStyle(options()[0].querySelector(".ds-select__item-label")!);
+    expect(label.minWidth).toBe("0px");
+    expect(label.overflowWrap).toBe("anywhere");
+    const content = getComputedStyle(document.querySelector(".ds-select__content")!);
+    expect(content.boxSizing).toBe("border-box");
+    expect(parseFloat(content.maxWidth)).toBeLessThanOrEqual(window.innerWidth - 16); // calc(100vw - 16px), resolved by jsdom
   });
 });

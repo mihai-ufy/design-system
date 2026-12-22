@@ -15,8 +15,36 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
+/** Content that draws nothing: blank text, an empty array of blank text, or no content at all. */
+function hasContent(children: unknown): boolean {
+  if (children == null || typeof children === "boolean") return false;
+  if (typeof children === "string" || typeof children === "number") return String(children).trim().length > 0;
+  if (Array.isArray(children)) return children.some(hasContent);
+  return true;
+}
+
+interface CleanOption { value: string; label: string; disabled?: boolean }
+
+/**
+ * Usable options only: a non-array reads as no options; entries without a string (or finite-number) value or a
+ * non-blank string label drop out, only boolean `true` disables, and duplicate values keep their first.
+ */
+function cleanOptions(raw: unknown): CleanOption[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>(), out: CleanOption[] = [];
+  for (const o of raw) {
+    if (!o || typeof o !== "object") continue;
+    const r = o as Record<string, unknown>;
+    const value = typeof r.value === "string" && r.value ? r.value : typeof r.value === "number" && Number.isFinite(r.value) ? String(r.value) : undefined;
+    if (value === undefined || seen.has(value) || typeof r.label !== "string" || !r.label.trim()) continue;
+    seen.add(value);
+    out.push({ value, label: r.label, disabled: r.disabled === true ? true : undefined });
+  }
+  return out;
+}
+
 export interface SelectProps {
-  /** Disabled options can't be picked; keyboard navigation and typeahead skip them. */
+  /** Disabled options can't be picked; keyboard navigation and typeahead skip them. Entries without a usable value or a non-blank label, and duplicate values (first wins), draw nothing; a non-array reads as no options. */
   options: SelectOption[];
   /** Visible label above the trigger; also names the trigger and the list. */
   label?: JSX.Element;
@@ -24,13 +52,13 @@ export interface SelectProps {
   description?: JSX.Element;
   /** Error message below the trigger, linked with `aria-describedby`; also gives the field its invalid style. */
   error?: JSX.Element;
-  /** Trigger text while nothing is selected. Default "Select...". */
+  /** Trigger text while nothing is selected. Default "Select..."; a blank one reads as the default. */
   placeholder?: string;
   /** Selected value; setting it makes the component controlled. */
   value?: string;
   /** Initial value when uncontrolled. */
   defaultValue?: string;
-  /** Trigger height and font size. Default "md". */
+  /** Trigger height and font size. Default "md"; any other value reads as "md". */
   size?: "sm" | "md" | "lg";
   /** Default false. A disabled Select's value is not submitted with its form. */
   disabled?: boolean;
@@ -55,19 +83,25 @@ export interface SelectProps {
 export function Select(props: SelectProps) {
   const id = `ds-select-${createUniqueId()}`;
   const dir = useOverlayDir();
-  const [value, setValue] = useControllable<string | null>(() => props.value, props.defaultValue ?? null, (v) => props.onChange?.(v));
+  const options = createMemo(() => cleanOptions(props.options));
+  const size = () => (props.size === "sm" || props.size === "lg" ? props.size : "md");
+  const placeholder = () => (typeof props.placeholder === "string" && props.placeholder.trim() ? props.placeholder : "Select...");
+  const isDisabled = () => props.disabled === true;
+  const hasLabel = () => hasContent(props.label), hasDescription = () => hasContent(props.description), hasError = () => hasContent(props.error);
+  const initialValue = () => (typeof props.defaultValue === "string" ? props.defaultValue : null);
+  const [value, setValue] = useControllable<string | null>(() => (typeof props.value === "string" ? props.value : undefined), initialValue(), (v) => props.onChange?.(v));
   const [open, setOpen] = createSignal(false);
   /** Index of the highlighted (focused) option, -1 for none. */
   const [hl, setHl] = createSignal(-1);
   const [trigger, setTrigger] = createSignal<HTMLButtonElement | undefined>(undefined, { ownedWrite: true });
   const [content, setContent] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   let list!: HTMLUListElement, native!: HTMLSelectElement;
-  const selected = createMemo(() => props.options.findIndex((o) => o.value === value()));
-  const dataset = () => ({ "data-expanded": open() ? "" : undefined, "data-closed": open() ? undefined : "", "data-invalid": props.error ? "" : undefined, "data-disabled": props.disabled ? "" : undefined });
+  const selected = createMemo(() => options().findIndex((o) => o.value === value()));
+  const dataset = () => ({ "data-expanded": open() ? "" : undefined, "data-closed": open() ? undefined : "", "data-invalid": hasError() ? "" : undefined, "data-disabled": isDisabled() ? "" : undefined });
 
   /** Next enabled option from `from` in direction `d` (`from` itself excluded), or -1. */
   const step = (from: number, d: number) => {
-    for (let i = from + d; i >= 0 && i < props.options.length; i += d) if (!props.options[i].disabled) return i;
+    for (let i = from + d; i >= 0 && i < options().length; i += d) if (!options()[i].disabled) return i;
     return -1;
   };
   const collator = new Intl.Collator(undefined, { usage: "search", sensitivity: "base" });
@@ -82,10 +116,10 @@ export function Select(props: SelectProps) {
     search += e.key;
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => (search = ""), 500);
-    const n = props.options.length;
+    const n = options().length;
     const find = (s: string, start: number) => {
       for (let k = 0; k < n; k++) {
-        const i = (start + k) % n, o = props.options[i];
+        const i = (start + k) % n, o = options()[i];
         if (!o.disabled && collator.compare(o.label.slice(0, s.length), s) === 0) return i;
       }
       return -1;
@@ -105,8 +139,8 @@ export function Select(props: SelectProps) {
   };
   /** Opens with the selected option highlighted, else the first (d = 1) or last (d = -1) enabled one, else none. */
   const openList = (d: number) => {
-    if (!props.options.length) return;
-    setHl(selected() >= 0 ? selected() : d > 0 ? step(-1, 1) : d < 0 ? step(props.options.length, -1) : -1);
+    if (!options().length) return;
+    setHl(selected() >= 0 ? selected() : d > 0 ? step(-1, 1) : d < 0 ? step(options().length, -1) : -1);
     setOpen(true);
   };
   const close = () => {
@@ -117,7 +151,7 @@ export function Select(props: SelectProps) {
     if (!active || active === document.body || content()?.contains(active)) trigger()?.focus({ preventScroll: true });
   };
   const pick = (i: number) => {
-    const o = props.options[i];
+    const o = options()[i];
     if (!o || o.disabled) return;
     setValue(o.value === value() ? null : o.value);
     close();
@@ -143,24 +177,24 @@ export function Select(props: SelectProps) {
     native.dispatchEvent(new Event("change", { bubbles: true }));
   }, { defer: true });
   onFormReset(() => native, () => {
-    setValue(props.defaultValue ?? null);
+    setValue(initialValue());
     flush();
     native.value = value() ?? "";
   });
 
   const onTriggerKeyDown = (e: KeyboardEvent) => {
     const t = typeahead(e, selected());
-    if (t !== undefined) { if (t >= 0 && t !== selected()) setValue(props.options[t].value); return; }
+    if (t !== undefined) { if (t >= 0 && t !== selected()) setValue(options()[t].value); return; }
     const d = ({ Enter: 1, " ": 1, ArrowDown: 1, ArrowUp: -1 } as Record<string, number>)[e.key];
     if (d) { e.preventDefault(); e.stopPropagation(); openList(d); return; }
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       e.preventDefault();
       const i = selected() < 0 ? step(-1, 1) : step(selected(), e.key === "ArrowLeft" ? -1 : 1);
-      if (i >= 0) setValue(props.options[i].value);
+      if (i >= 0) setValue(options()[i].value);
     }
   };
   const onListKeyDown = (e: KeyboardEvent) => {
-    const n = props.options.length, h = hl();
+    const n = options().length, h = hl();
     // Tab closes too, leaving focus on the trigger (moving on from there could leave an enclosing modal).
     if (e.key === "Tab") { e.preventDefault(); return close(); }
     const t = typeahead(e, h);
@@ -174,56 +208,57 @@ export function Select(props: SelectProps) {
     else if ((e.key === "PageDown" || e.key === "PageUp") && h >= 0) {
       const d = e.key === "PageDown" ? 1 : -1;
       // About a page of options (10 when nothing is laid out).
-      const per = Math.floor(list.clientHeight / (list.children[h] as HTMLElement).offsetHeight);
+      const rowHeight = (list.children[h] as HTMLElement | undefined)?.offsetHeight ?? 0;
+      const per = rowHeight > 0 ? Math.floor(list.clientHeight / rowHeight) : 10;
       for (let k = per > 1 ? per - 1 : 10, j = h; k-- > 0 && (j = step(j, d)) >= 0;) i = j;
     } else return;
     e.preventDefault();
     if (i >= 0) show(i);
   };
 
-  const labelId = () => (props.label ? `${id}-label` : undefined);
+  const labelId = () => (hasLabel() ? `${id}-label` : undefined);
   return (
-    <div role="group" class={["ds-select", `ds-select--${props.size ?? "md"}`, props.class]} {...dataset()}>
-      {props.label && <span id={`${id}-label`} class="ds-select__label" onClick={() => trigger()?.focus()}>{props.label}</span>}
+    <div role="group" class={["ds-select", `ds-select--${size()}`, props.class]} {...dataset()}>
+      <Show when={hasLabel()}><span id={`${id}-label`} class="ds-select__label" onClick={() => trigger()?.focus()}>{props.label}</span></Show>
       <select
         ref={native}
         class="ds-select__native"
         aria-hidden="true"
         tabindex={-1}
         name={props.name}
-        disabled={props.disabled}
+        disabled={isDisabled()}
         onChange={(e) => { if (e.currentTarget.value !== (value() ?? "")) setValue(e.currentTarget.value || null); }}
       >
         <option value="" />
-        <For each={props.options}>{(o) => <option value={o.value} selected={o.value === value()}>{o.label}</option>}</For>
+        <For each={options()}>{(o) => <option value={o.value} selected={o.value === value()}>{o.label}</option>}</For>
       </select>
       <button
         ref={setTrigger}
         type="button"
         id={`${id}-trigger`}
         class="ds-select__trigger"
-        disabled={props.disabled}
+        disabled={isDisabled()}
         aria-haspopup="listbox"
         aria-expanded={open() ? "true" : "false"}
         aria-controls={open() ? `${id}-listbox` : undefined}
         aria-labelledby={[labelId(), `${id}-value`].filter(Boolean).join(" ")}
-        aria-describedby={[props.description && `${id}-description`, props.error && `${id}-error`].filter(Boolean).join(" ") || undefined}
+        aria-describedby={[hasDescription() && `${id}-description`, hasError() && `${id}-error`].filter(Boolean).join(" ") || undefined}
         {...dataset()}
         onClick={() => (open() ? close() : openList(0))}
         onKeyDown={onTriggerKeyDown}
       >
         <span id={`${id}-value`} class="ds-select__value" data-placeholder-shown={selected() < 0 ? "" : undefined}>
-          {selected() < 0 ? (props.placeholder ?? "Select...") : props.options[selected()].label}
+          {selected() < 0 ? placeholder() : options()[selected()].label}
         </span>
         <span class="ds-select__icon" aria-hidden="true" {...dataset()}><Icon name="chevron-down" fallback={chevronDown} size="sm" /></span>
       </button>
-      {props.description && <div id={`${id}-description`} class="ds-select__hint">{props.description}</div>}
-      {props.error && <div id={`${id}-error`} class="ds-select__error">{props.error}</div>}
+      <Show when={hasDescription()}><div id={`${id}-description`} class="ds-select__hint">{props.description}</div></Show>
+      <Show when={hasError()}><div id={`${id}-error`} class="ds-select__error">{props.error}</div></Show>
       <Show when={open()}>
         <Portal>
           <div ref={setContent} class="ds-select__content" dir={dir()} {...dataset()}>
             <ul ref={list} id={`${id}-listbox`} role="listbox" tabindex={-1} class="ds-select__listbox" aria-labelledby={labelId()} onKeyDown={onListKeyDown}>
-              <For each={props.options}>{(o, i) => (
+              <For each={options()}>{(o, i) => (
                 <li
                   id={`${id}-option-${i()}`}
                   role="option"
@@ -239,7 +274,7 @@ export function Select(props: SelectProps) {
                   onMouseDown={(e) => { if (o.disabled) e.preventDefault(); }}
                   onClick={() => pick(i())}
                 >
-                  {o.label}
+                  <span class="ds-select__item-label">{o.label}</span>
                   {selected() === i() && <span class="ds-select__check" aria-hidden="true"><Icon name="check" fallback={check} size="sm" /></span>}
                 </li>
               )}</For>
