@@ -45,6 +45,7 @@ export const NAV: NavSection[] = [
     title: "Components",
     items: [
       { title: "Accordion", path: "/components/accordion", component: lazy(() => import("./pages/components/Accordion")) },
+      { title: "App bar", path: "/components/app-bar", component: lazy(() => import("./pages/components/AppBar")) },
       { title: "Alert dialog", path: "/components/alert-dialog", component: lazy(() => import("./pages/components/AlertDialog")) },
       { title: "Aspect ratio", path: "/components/aspect-ratio", component: lazy(() => import("./pages/components/AspectRatio")) },
       { title: "Avatar", path: "/components/avatar", component: lazy(() => import("./pages/components/Avatar")) },

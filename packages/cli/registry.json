@@ -4712,6 +4712,88 @@
       ]
     },
     {
+      "name": "AppBar",
+      "status": "available",
+      "category": "navigation",
+      "description": "Top app bar: a header with a leading start slot, a title and right-hand actions, with position, colour, variant and elevation. The library counterpart of MUI's AppBar.",
+      "keywords": [
+        "app-bar",
+        "app bar",
+        "navbar",
+        "header",
+        "toolbar",
+        "top bar"
+      ],
+      "import": "AppBar",
+      "props": [
+        {
+          "name": "position",
+          "type": "\"static\" | \"sticky\" | \"fixed\" | \"absolute\"",
+          "default": "static",
+          "description": "Where the bar sits. \"sticky\"/\"fixed\"/\"absolute\" pin it to the top edge; any other value reads as \"static\"."
+        },
+        {
+          "name": "color",
+          "type": "\"default\" | \"primary\" | \"secondary\" | \"inherit\"",
+          "default": "default",
+          "description": "Surface colour. \"primary\" is a filled bar with on-primary text, \"secondary\" a muted surface, \"inherit\" transparent. Any other value reads as \"default\"."
+        },
+        {
+          "name": "variant",
+          "type": "\"elevation\" | \"outlined\"",
+          "default": "elevation",
+          "description": "\"elevation\" shades the bar with a shadow (see elevation); \"outlined\" draws only a bottom border. Any other value reads as \"elevation\"."
+        },
+        {
+          "name": "elevation",
+          "type": "number",
+          "default": "4",
+          "description": "Shadow strength, 0-24. Non-numbers read as 4, non-integers floor, out-of-range values clamp. Ignored by variant=\"outlined\"."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Bar title, drawn as a plain span. A blank or non-string title draws nothing."
+        },
+        {
+          "name": "actions",
+          "type": "JSX.Element",
+          "description": "Right-hand actions, pushed to the right edge. Blank or empty actions draw no actions slot."
+        },
+        {
+          "name": "children",
+          "type": "JSX.Element",
+          "description": "Leading start-slot content (menu button, logo, back link). Blank or empty children draw no start slot."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.HTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <header>: id, aria-*, data-*, event handlers, etc."
+        }
+      ],
+      "example": "<AppBar title=\"Dashboard\" actions={<Button variant=\"primary\">Sign in</Button>}>Menu</AppBar>",
+      "useWhen": [
+        "the top of an app or page: navigation, title and actions in one bar",
+        "a sticky header that stays visible while scrolling"
+      ],
+      "avoidWhen": [
+        "a bottom tab bar (use BottomNavigation, planned)",
+        "a side navigation rail (use Sidebar)",
+        "a titled content card (use Card)"
+      ],
+      "related": [
+        "Sidebar",
+        "IconButton",
+        "Button",
+        "NavigationMenu"
+      ]
+    },
+    {
       "name": "AlertDialog",
       "status": "available",
       "category": "overlay",
