@@ -4,11 +4,11 @@ import { Code, DoDont, Example, PropsTable, Section, type PropRow } from "../../
 import { TreeView, type TreeNode } from "../../../components/TreeView";
 
 const props: PropRow[] = [
-  ["nodes", "TreeNode[]", "-", "Root nodes: { id, label, children? }. Ids must be unique across the tree; a node with children is a branch."],
+  ["nodes", "TreeNode[]", "-", "Root nodes: { id, label, children? }. Ids must be unique across the tree; a node with children is a branch. Non-array input, entries without a non-blank id or content, and duplicate ids draw nothing (the first wins); a non-array `children` reads as no children."],
   ["selected", "string", "-", "Selected node id (controlled)."],
   ["onSelect", "(id: string) => void", "-", "Called with the node's id on a click, Enter or Space, also when it is already selected and when controlled."],
-  ["defaultExpanded", "string[]", "[]", "Ids of the branches open at first; read once at mount (expansion is not controllable)."],
-  ["label", "string", "-", "Accessible name of the tree; an aria-label attribute is ignored."],
+  ["defaultExpanded", "string[]", "[]", "Ids of the branches open at first; read once at mount (expansion is not controllable). A non-array reads as none; blank, non-string, duplicate and unknown ids drop out."],
+  ["label", "string", "-", "Accessible name of the tree; an aria-label attribute is ignored. A blank value draws no name."],
   ["class", "string", "-", "Extra class names; other ul attributes are passed through."],
 ];
 
@@ -47,6 +47,28 @@ const nodes: TreeNode[] = [{ id: "docs", label: "docs", children: [{ id: "readme
 const [selected, setSelected] = createSignal("readme");
 
 <TreeView label="Files" nodes={nodes} defaultExpanded={["docs"]} selected={selected()} onSelect={setSelected} />`} />
+      </Section>
+
+      <Section title="Narrow hosts" description="A long unbreakable label breaks inside a 200px host instead of pushing the chevron out or spilling past the host.">
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <TreeView label="Project files" defaultExpanded={["src"]} nodes={[
+    { id: "src", label: "src", children: [
+      { id: "long", label: "averylongunbreakablefilename-that-must-break.tsx" },
+      { id: "index", label: "index.ts" },
+    ] },
+    { id: "pkg", label: "package.json" },
+  ]} />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <TreeView label="Project files" defaultExpanded={["src"]} nodes={[
+              { id: "src", label: "src", children: [
+                { id: "long", label: "averylongunbreakablefilename-that-must-break.tsx" },
+                { id: "index", label: "index.ts" },
+              ] },
+              { id: "pkg", label: "package.json" },
+            ]} />
+          </div>
+        </Example>
       </Section>
 
       <Section title="Guidelines">
