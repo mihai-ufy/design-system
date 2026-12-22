@@ -5,10 +5,10 @@ import { Button } from "../../../components/Button";
 import { Icon } from "../../../icons";
 
 const props: PropRow[] = [
-  ["title", "JSX.Element", "required", "Heading."],
-  ["description", "JSX.Element", "-", "Supporting text."],
-  ["icon", "JSX.Element", "-", "Decorative icon."],
-  ["action", "JSX.Element", "-", "Call to action."],
+  ["title", "JSX.Element", "required", "Heading. A blank string draws no heading."],
+  ["description", "JSX.Element", "-", "Supporting text. A blank string draws nothing."],
+  ["icon", "JSX.Element", "-", "Decorative icon. A blank string draws nothing."],
+  ["action", "JSX.Element", "-", "Call to action. A blank string draws nothing."],
   ["children", "JSX.Element", "-", "Extra content between the description and the action."],
   ["class", "string", "-", "Extra class names. Other HTML attributes pass through to the root."],
 ];
@@ -34,6 +34,24 @@ export default function EmptyStatePage() {
       <Section title="Minimal" description="A title alone is enough when no action applies.">
         <Example align="stretch" code={`<EmptyState title="No results" />`}>
           <EmptyState title="No results" />
+        </Example>
+      </Section>
+
+      <Section title="Narrow hosts and long words" description={<>Title, description and action break unbreakable words inside themselves instead of spilling past a narrow host.</>}>
+        <Example code={`<div style={{ width: "200px", "max-width": "100%" }}>
+  <EmptyState
+    title="averylongunbreakablewordthatmustbreak"
+    description="https://example.com/very-long-unbreakable-token-1234567890"
+    action={<Button>Compose a very long message</Button>}
+  />
+</div>`}>
+          <div style={{ width: "200px", "max-width": "100%" }}>
+            <EmptyState
+              title="averylongunbreakablewordthatmustbreak"
+              description="https://example.com/very-long-unbreakable-token-1234567890"
+              action={<Button>Compose a very long message</Button>}
+            />
+          </div>
         </Example>
       </Section>
 

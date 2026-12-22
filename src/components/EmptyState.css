@@ -1,9 +1,20 @@
 @layer ds {
-.ds-empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-2); padding: var(--ds-space-6);
+/* Flex items keep at least their longest word wide (min-width: auto), so in a 200px host a 305px unbreakable
+   title and a 236px action button spilled 52px and 18px past the state (measured in Chrome). Every item gives
+   up width first (min-width: 0, max-width: 100%) and overflow-wrap breaks the word inside instead. */
+.ds-empty-state { display: flex; flex-direction: column; align-items: center; gap: var(--ds-space-2); box-sizing: border-box;
+  min-width: 0; max-width: 100%; overflow-wrap: anywhere; padding: var(--ds-space-6);
   text-align: center; border: 1px dashed var(--ds-border); border-radius: var(--ds-radius-lg); }
-.ds-empty-state__icon { display: grid; place-items: center; width: 48px; height: 48px; font-size: 1.5rem; color: var(--ds-text-muted);
+.ds-empty-state > * { min-width: 0; max-width: 100%; }
+.ds-empty-state__icon { display: grid; place-items: center; width: 48px; height: 48px; flex: none; font-size: 1.5rem; color: var(--ds-text-muted);
   border-radius: var(--ds-radius-full); background: var(--ds-bg); }
 .ds-empty-state__title { margin: 0; font-size: var(--ds-text-md); font-weight: 600; color: var(--ds-text); }
 .ds-empty-state__desc { margin: 0; max-width: 40ch; font-size: var(--ds-text-sm); color: var(--ds-text-muted); line-height: 1.5; }
 .ds-empty-state__action { margin-top: var(--ds-space-3); }
+/* A Button in the action wraps its label inside the button instead of staying on one line and spilling past the
+   state; height: auto with the size's control height as a floor keeps a wrapped label from clipping. */
+.ds-empty-state__action .ds-btn { min-width: 0; max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; height: auto; padding-block: var(--ds-space-1); }
+.ds-empty-state__action .ds-btn--sm { min-height: var(--ds-control-height-sm); }
+.ds-empty-state__action .ds-btn--md { min-height: var(--ds-control-height-md); }
+.ds-empty-state__action .ds-btn--lg { min-height: var(--ds-control-height-lg); }
 }
