@@ -53,6 +53,23 @@ original inventory entirely:
 
 What was checked and left alone: `Form` stays deferred (no form-state library), colour picker / sonner extras stay deferred until asked for, MUI X stays out of scope, and `Toolbar` is not a gap — `AppBar` owns the top bar and `Stack`/`ButtonGroup` cover a plain action row. Every other MUI/shadcn entry already has a component or an equivalent under another name.
 
+## Re-audit after run 19 (run 20)
+
+Run 19 cleared the tables, but its re-audit missed one MUI-only component: `SpeedDial`'s
+main button is an *expanding* FAB, not a standalone one, so the plain floating action
+button was still missing. Re-checking the MUI catalog against the exports found it:
+
+| # | Component | Source | Why |
+|---|---|---|---|
+| 20 | **Fab** | MUI | ✅ **Run 20 (this run).** Standalone floating action button: filled and elevated at 40/56/64px (`size` sm/md/lg), `variant` circular/rounded/extended (extended carries a label), `color` primary/secondary/default, `disableElevation`. `IconButton` is small and tonal, `Button` is rectangular, `SpeedDial` expands — none is a plain elevated FAB. Button-only (`type` always `"button"`, only boolean `true` disables/flattens, blank children draw nothing); placement is the host's layout, not a prop — MUI places it the same way. |
+
+What was checked and left alone: `Button` already has `loading` (no `LoadingButton`), `Box`
+stays a plain `div` (Stack/Container/Paper cover layout), `Form` stays deferred (no
+form-state library), colour picker / sonner extras stay deferred until asked for, MUI X
+stays out of scope, and the `Dialog`/`Card` sub-parts (titles, actions, media) stay
+children of their parents rather than standalone components. Every other MUI/shadcn
+entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
