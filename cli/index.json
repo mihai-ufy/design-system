@@ -5080,7 +5080,8 @@
             "default",
             "outline",
             "muted"
-          ]
+          ],
+          "description": "Visual style: transparent, bordered, or filled. An unknown variant reads as \"default\"."
         },
         {
           "name": "size",
@@ -5089,13 +5090,14 @@
           "values": [
             "default",
             "sm"
-          ]
+          ],
+          "description": "Padding and gap density. An unknown size reads as \"default\"."
         },
         {
           "name": "href",
           "type": "string",
           "required": false,
-          "description": "Render as a link (<a>)."
+          "description": "Render as a link (<a>). A blank or dangerous (`javascript:`/`data:`/`vbscript:`) target renders no link."
         },
         {
           "name": "target",
@@ -5117,7 +5119,7 @@
             "button",
             "section"
           ],
-          "description": "Element to render when no href is set."
+          "description": "Element to render when no href is set. An unknown element reads as \"div\"."
         },
         {
           "name": "type",
@@ -5128,17 +5130,21 @@
             "submit",
             "reset"
           ],
-          "description": "Button type when rendered as a `<button>` (default \"button\", so it never submits a surrounding form by accident)."
+          "description": "Button type when rendered as a `<button>` (default \"button\", so it never submits a surrounding form by accident). An unknown type reads as \"button\"."
         },
         {
           "name": "disabled",
           "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "Only the boolean `true` disables; a truthy string such as `\"false\"` does not."
         }
       ],
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-ease-standard",
         "--ds-focus",
         "--ds-radius-md",
@@ -5171,6 +5177,9 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-ease-standard",
         "--ds-focus",
         "--ds-radius-md",
@@ -5203,6 +5212,9 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-ease-standard",
         "--ds-focus",
         "--ds-radius-md",
@@ -5235,6 +5247,9 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-ease-standard",
         "--ds-focus",
         "--ds-radius-md",
@@ -5267,6 +5282,9 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-ease-standard",
         "--ds-focus",
         "--ds-radius-md",
@@ -5304,12 +5322,16 @@
             "default",
             "icon",
             "image"
-          ]
+          ],
+          "description": "Icon gives a bordered square; image crops to a rounded thumbnail. An unknown variant reads as \"default\"."
         }
       ],
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-ease-standard",
         "--ds-focus",
         "--ds-radius-md",
@@ -5342,6 +5364,9 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-ease-standard",
         "--ds-focus",
         "--ds-radius-md",
@@ -5374,6 +5399,9 @@
       "tokens": [
         "--ds-bg-alt",
         "--ds-border",
+        "--ds-control-height-lg",
+        "--ds-control-height-md",
+        "--ds-control-height-sm",
         "--ds-ease-standard",
         "--ds-focus",
         "--ds-radius-md",
