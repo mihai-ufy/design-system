@@ -9688,6 +9688,109 @@
         "Button",
         "ButtonLink"
       ]
+    },
+    {
+      "name": "Timeline",
+      "status": "available",
+      "category": "data-display",
+      "description": "Chronological sequence of events on a rail of dots and connectors (MUI-style): an ordered list of TimelineItem rows, each with a TimelineSeparator (TimelineDot plus TimelineConnector lines), a TimelineContent and an optional TimelineOppositeContent. position puts the content on the right, left or alternating sides; size is small (24px dots) or large (32px).",
+      "keywords": [
+        "timeline",
+        "history",
+        "events",
+        "chronology",
+        "activity",
+        "rail",
+        "dots",
+        "connectors"
+      ],
+      "import": "Timeline",
+      "exports": [
+        "Timeline",
+        "TimelineItem",
+        "TimelineSeparator",
+        "TimelineDot",
+        "TimelineConnector",
+        "TimelineContent",
+        "TimelineOppositeContent"
+      ],
+      "props": [
+        {
+          "name": "position",
+          "type": "\"right\" | \"left\" | \"alternate\" | \"alternate-reverse\"",
+          "default": "\"right\"",
+          "description": "Which side the content sits on, the rail on the other: right puts the rail on the left and the content on the right; left swaps them; alternate puts content on the right for odd items and on the left for even ones; alternate-reverse starts on the left. An opposite block always sits on the other side of the rail. Any other value reads as \"right\"."
+        },
+        {
+          "name": "size",
+          "type": "\"small\" | \"large\"",
+          "default": "\"large\"",
+          "description": "Dot size for every item without its own size: large is 32px, small 24px. Any other value reads as \"large\"."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "description": "Accessible name of the timeline. A blank or non-string name draws no attribute."
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "description": "Extra class on the root."
+        },
+        {
+          "name": "...JSX.OlHTMLAttributes",
+          "type": "native",
+          "description": "Forwarded to the <ol>: id, data-*, aria-*, etc."
+        },
+        {
+          "name": "TimelineItem.size",
+          "type": "\"small\" | \"large\"",
+          "description": "Dot size for this item only. Absent or any other value inherits the Timeline's size."
+        },
+        {
+          "name": "TimelineDot.variant",
+          "type": "\"filled\" | \"outlined\"",
+          "default": "\"filled\"",
+          "description": "Filled colours the whole dot; outlined keeps the surface fill and colours only the ring. Any other value reads as \"filled\"."
+        },
+        {
+          "name": "TimelineDot.color",
+          "type": "\"inherit\" | \"primary\" | \"secondary\" | \"info\" | \"success\" | \"error\" | \"warning\" | \"grey\"",
+          "default": "\"inherit\"",
+          "description": "Dot colour. Any other value reads as \"inherit\"."
+        },
+        {
+          "name": "TimelineSeparator",
+          "type": "JSX.Element",
+          "description": "The rail: a TimelineDot with a TimelineConnector above and below it. The connector at the top of the first item and at the bottom of the last are hidden. Blank content draws nothing."
+        },
+        {
+          "name": "TimelineContent",
+          "type": "JSX.Element",
+          "description": "The main block of an item, on the content side of the rail. Blank content draws nothing."
+        },
+        {
+          "name": "TimelineOppositeContent",
+          "type": "JSX.Element",
+          "description": "The secondary block on the other side of the rail, typically a date or time, drawn muted. Blank content draws nothing."
+        }
+      ],
+      "example": "<Timeline><TimelineItem><TimelineSeparator><TimelineDot color=\"primary\" /><TimelineConnector /></TimelineSeparator><TimelineContent>Order placed</TimelineContent></TimelineItem></Timeline>",
+      "useWhen": [
+        "show a chronological history: order status, releases, activity",
+        "an event sequence with a date or time opposite each event"
+      ],
+      "avoidWhen": [
+        "steps the reader can act on (use Stepper)",
+        "a plain list of rows (use List)",
+        "interactive content (a timeline reads, it does not navigate)"
+      ],
+      "related": [
+        "Stepper",
+        "List",
+        "MobileStepper"
+      ]
     }
+
   ]
 }
