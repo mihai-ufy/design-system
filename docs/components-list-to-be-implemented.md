@@ -1197,6 +1197,36 @@ component or an equivalent under another name. `npm run typecheck`,
 `npm test` (2436 tests) and `npm run test:cli` pass, and the `blocks`
 Bombadil spec passes against the built preview.
 
+## Run 57 — thirtieth block run (no new component)
+
+Run 56 closed *pairs* (both props on one tag). Going one level deeper — triples,
+all three props on one tag — the first audit, requiring every pair of the triple
+to have been drawn apart, found only three: the dead `Stepper`
+`alternativeLabel` + `nonLinear` + `orientation` (vertical ignores
+`alternativeLabel`, as in run 56) and two `Text` triples. Widening to every
+boolean/union triple never on one tag found 118; most are combinations that
+contradict each other (a disabled control with `checked`/`indeterminate` state,
+`defaultChecked` + `disabled`, …) or the initial-open equivalents already drawn
+controlled (`Popover`/`SwipeableDrawer`/`Modal` `defaultOpen`, `Reasoning`
+`open`). An incident desk draws the live, coherent subset — 29 of them:
+
+| # | Block | Why |
+|---|---|---|
+| 57 | **`app-32` — Incident response desk** (Application) | One coherent incident, INC-2041, that needs the triples at once: a mono large danger `Badge`; loading large primary / pill danger / full-width pill loading secondary `Button`s and a loading circle; a large outline vertical multiple `ToggleGroup` beside a small single one; vertical secondary large `Tabs` beside disabled vertical small ones; bar/area/line `Chart`s each with `grid` + `legend` or `tooltip`; large danger `Gauge` and large success `Progress` with values shown; a large current-color determinate `Spinner` with its value; a large full-width striped hoverable wrapping `Table` with plain headers; a tri-state `Checkbox`; muted `Item`s and a disabled small outline `Item`; a large close-free controlled `Modal`; a host-controlled `SwipeableDrawer` locked against swiping open *and* closed; streaming `Reasoning` starting open and auto-closing; a disabled large `Switch`; a disabled read-only large `NumberField`; and a host-controlled arrow `Popover` placed `top`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-32` answers with its 27 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done, and with `app-32` every boolean/union
+triple whose pairs were all drawn apart is drawn (except the dead `Stepper`
+one). The remaining never-together triples are contradictory states or
+initial-open equivalents of controlled forms already drawn, as above. No
+component needed refining: the build surfaced no defect, and the first
+typecheck passed on the block as written. The `blocks` Bombadil spec passes
+against the built preview, and `app-32` measures zero horizontal overflow at
+390/768/1280px. `Form` stays deferred (no form-state library), colour picker /
+sonner extras stay deferred until asked for, and MUI X stays out of scope.
+Every other MUI/shadcn entry already has a component or an equivalent under
+another name.
+
 ## Rules for every run in this series
 
 
