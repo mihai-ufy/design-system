@@ -869,6 +869,47 @@ library), colour picker / sonner extras stay deferred until asked for, and MUI
 X stays out of scope. Every other MUI/shadcn entry already has a component or
 an equivalent under another name.
 
+## Run 49 — twenty-second block run (no new component)
+
+Run 48 closed the *twenty-first* variant audit, but its re-audit dismissed the
+remaining never-used props as "controlled equivalents of the initial states
+drawn here (`SpeedDial`/`Tooltip`/`SidebarProvider`/`MenubarSub` `open`)".
+Re-checking the prop surfaces with a JSX-only scan that handles template
+literals, nested elements and apostrophes in text found drawn behaviours in
+that dismissal: an initial-open `defaultOpen` and a host-controlled `open`
+that a switch can flip at runtime are not the same behaviour, and the
+callback readouts were never drawn at all — no block ever controlled
+`PromptInput`'s `value`, set `MobileStepper`'s `onBack`/`onNext` on its
+default buttons, reported `DataTable`'s `onPageSizeChange`,
+`Questionnaire`'s `onStepChange` or `MessageScroller`'s `onAtEndChange`,
+copied through `Snippet`'s `onCopy`, or linked a `SidebarMenuButton` with
+`href`. A duty console where the host owns the state needs exactly that
+cluster at once, so this run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 49 | **`app-24` — Duty console, host-driven** (Application) | One coherent duty desk that needs all of them: a `SidebarProvider` on controlled `open`/`onOpenChange` beside `SidebarMenuButton`s that are real `href` links (`target="_blank"`), switches pinning a `SpeedDial`, a `Tooltip` and a `MenubarSub` by controlled `open`/`onOpenChange`, a controlled `PromptInput` (`value`/`onValueChange`) with a host-held draft readout, a `MobileStepper` whose default Back/Next report through `onBack`/`onNext`, a `Snippet` reporting through `onCopy`, a `DataTable` whose `pageSize` is host state reported by `onPageSizeChange`, a `Questionnaire` reporting `onStepChange`, a `MessageScroller` reporting `onAtEndChange`, and `AccordionTrigger`s reporting `onClick` before the section toggles. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 209 lines), and `ds template app-24` answers with its 40 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The remaining never-used props are
+genuinely internal, callback-only or default-state ones (`on*` handlers
+already drawn as readouts here, `name`/`value` form plumbing, `target`/`rel`
+pass-throughs on parents that already draw them, `aria-*` attributes, or
+initial-open `defaultOpen`/`open` on `AlertDialog`, `Drawer`, `Modal` and
+`SwipeableDrawer` — opening a modal at mount fights every other control on
+the page, as in runs 45–48), and `AppBar`/`BottomNavigation`
+`position="fixed"` stays unexercised on purpose (viewport pinning, as in
+runs 38–48). The `blocks` Bombadil spec passes against the built preview
+(60s), and `app-24` measures zero horizontal overflow at 390px and 1280px;
+switching the dial, typing in the prompt and pressing Next were exercised
+live against the dev server and report back. No component needed refining:
+the first typecheck surfaced only this block's own unused import, a
+misplaced prop and two icon names outside the catalog, fixed in the block.
+`Form` stays deferred (no form-state library), colour picker / sonner
+extras stay deferred until asked for, and MUI X stays out of scope. Every
+other MUI/shadcn entry already has a component or an equivalent under another
+name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
