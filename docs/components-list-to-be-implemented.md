@@ -496,6 +496,50 @@ colour picker / sonner extras stay deferred until asked for, and MUI X stays
 out of scope. Every other MUI/shadcn entry already has a component or an
 equivalent under another name.
 
+## Run 39 — twelfth block run (no new component)
+
+Run 38 closed the *second* variant audit, but a component-scoped re-audit of the
+blocks against the prop unions still left a cluster of axis and side behaviours
+only ever seen on docs pages: `Tabs` `orientation="vertical"`, `Drawer` /
+`SwipeableDrawer` physical `side="left"` / `"right"` (only `start`/`end`/
+`bottom` had been drawn), `Calendar` / `DatePicker` `weekStart={1}`,
+`SpeedDial` `direction="left"` / `"down"` (only the default `"up"` had been
+drawn), `AppBar` `position="static"` with `color="secondary"` and
+`variant="outlined"`, `Timeline` `position="alternate-reverse"` at
+`size="small"` with `filled` dots, `Menu` `placement="left-start"`, `Popover`
+`placement="left"`, `Grid` `justify="around"` / `align="end"`, `CardMedia`
+`objectFit="scale-down"` / `"fill"`, `Link` `underline="hover"` / `"none"`,
+`Text` `h6` / `em`, `Textarea` `resize="both"`, a vertical `ButtonGroup`, a
+horizontal `Radio`, `Chip` `size="lg"` with an `avatar`, `Rating` `size="lg"`,
+`Modal` `size="lg"` / `"sm"`, `Table` `size="lg"`, `Select` /
+`NativeSelect` `size="lg"`, `Fab` `variant="rounded"` `color="secondary"` with
+`disableElevation` beside `variant="circular"` `color="default"`, a vertical
+`Scroller`, `Paper` `variant="elevation"` at `elevation={0}`, `Container`
+`maxWidth="xl"` and `ThemeSwitcher` `defaultValue="light"`. A clinic day
+needs that cluster at once, so this run adds a block instead of another
+component:
+
+| # | Block | Why |
+|---|---|---|
+| 39 | **`app-16` — Clinic day** (Application) | One coherent morning at a clinic that needs all of them: a secondary `AppBar` over a `Grid` of waiting/room pressure, vertical `Tabs` for Schedule (Monday-first `Calendar` + `DatePicker`, `alternate-reverse` `Timeline`), Patients (`Table` `size="lg"` and `Item` `as="li"` check-ins) and Rooms (`CardMedia` `scale-down`/`fill`, `Chip` with `avatar`, `Rating` `size="lg"`), physical left/right `Drawer`s for the patient record and day notes, `SpeedDial`s expanding left and down beside rounded/secondary and circular/default `Fab`s, and a `size="lg"` new-appointment `Modal` beside a `size="sm"` cancel `Modal`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 294 lines), and `ds template app-16` answers with its 57 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. `AppBar` `position="fixed"` /
+`"absolute"` and `BottomNavigation` `position="fixed"` stay unexercised on
+purpose: both pin to the viewport, not to the preview stage, so a block
+would show a bar floating over other blocks rather than the behaviour itself
+(the same reason run 38 left `BottomNavigation` `position="fixed"` alone).
+`SpeedDial` `direction="right"` is the mirror of the `"left"` dial drawn here
+(same row flex, opposite order), and `Calendar` `weekStart={0}` is the default
+every other calendar already draws. The `blocks` Bombadil spec passes against
+the built preview, and `app-16` measures zero horizontal overflow at
+390/768/1280px (the vertical `Tabs` list caps at half the row and the
+`Calendar` shrinks to its host, so neither pushes the panel out). No component
+needed refining: the build surfaced no defect, and the only fixes were in
+this block's own icon names and a `NativeSelect` `label` prop it does not take.
+`Form` stays deferred (no form-state library), colour picker / sonner extras
+stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
