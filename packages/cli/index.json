@@ -4835,7 +4835,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Shows an asterisk (hidden from assistive tech) after the label and passes required to the control. Default false."
+          "description": "Shows an asterisk (hidden from assistive tech) after the label and passes required to the control. Default false; only boolean `true` counts."
         },
         {
           "name": "disabled",
@@ -10237,14 +10237,14 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disables every option. Default false."
+          "description": "Disables every option. Default false; only boolean `true` counts."
         },
         {
           "name": "required",
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Sets aria-required on the group and required on every input. Default false."
+          "description": "Sets aria-required on the group and required on every input. Default false; only boolean `true` counts."
         },
         {
           "name": "name",
@@ -22768,6 +22768,240 @@
         {
           "name": "SwipeableDrawer",
           "required": false,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "app-38",
+      "title": "Locked in, at every size",
+      "category": "Application",
+      "description": "A handover terminal where every control arrives in the state the host decided — checked, mixed, invalid or disabled — and at the size, side or placement that state had never been drawn at: small and large locked controls, a disabled vertical toggle group, a pinned popover and drawers opening on their physical sides, and the last boolean triples (dense + gutterless + disabled rows, a danger inset menu item, inverted toggle tooltips). A boolean-plus-union audit of all 95 blocks left only these coherent combinations; the rest are defaults or states that contradict each other.",
+      "file": "src/docs/pages/blocks/library/app-38.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Radio",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Select",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NativeSelect",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToggleGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Toggle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Field",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Progress",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Spinner",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "List",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItemText",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItemButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menubar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Popover",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Drawer",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "SwipeableDrawer",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageScroller",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChatMessage",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Skeleton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Table",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHead",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableRow",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHeaderCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableBody",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Separator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupAddon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupText",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupInput",
+          "required": true,
           "count": 1
         }
       ]
