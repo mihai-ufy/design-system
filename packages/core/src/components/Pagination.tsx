@@ -15,7 +15,7 @@ export interface PaginationProps extends Omit<JSX.HTMLAttributes<HTMLElement>, "
   onChange?: (page: number) => void;
   /** Pages shown on each side of the current page. Fractions round down; a negative or non-finite count reads as 0. */
   siblings?: number;
-  /** Show "Previous"/"Next" text beside the arrow icons. */
+  /** Show "Previous"/"Next" text beside the arrow icons. Default false; only boolean `true` counts. */
   showLabels?: boolean;
 }
 
@@ -58,12 +58,12 @@ export function Pagination(props: PaginationProps) {
   // the first or last page), where `disabled` dropped it to the top of the page; `go` ignores the press.
   return (
     <nav aria-label="Pagination" {...rest} class={["ds-pagination", props.class]}>
-      <button type="button" class="ds-pagination__item" aria-label="Previous page" aria-disabled={page() <= 1 ? "true" : undefined} onClick={() => go(page() - 1)}><Chevron name="chevron-left" />{props.showLabels && <span class="ds-pagination__label">Previous</span>}</button>
+      <button type="button" class="ds-pagination__item" aria-label="Previous page" aria-disabled={page() <= 1 ? "true" : undefined} onClick={() => go(page() - 1)}><Chevron name="chevron-left" />{props.showLabels === true && <span class="ds-pagination__label">Previous</span>}</button>
       <For each={range(page(), total(), siblings())}>{(n) => n === ELLIPSIS
         ? <span class="ds-pagination__ellipsis" aria-hidden="true"><Icon name="ellipsis" fallback={ellipsis} size="sm" /></span>
         : <button type="button" class="ds-pagination__item" aria-label={`Page ${n}`} aria-current={n === page() ? "page" : undefined} onClick={() => go(n)}>{n}</button>}
       </For>
-      <button type="button" class="ds-pagination__item" aria-label="Next page" aria-disabled={page() >= total() ? "true" : undefined} onClick={() => go(page() + 1)}>{props.showLabels && <span class="ds-pagination__label">Next</span>}<Chevron name="chevron-right" /></button>
+      <button type="button" class="ds-pagination__item" aria-label="Next page" aria-disabled={page() >= total() ? "true" : undefined} onClick={() => go(page() + 1)}>{props.showLabels === true && <span class="ds-pagination__label">Next</span>}<Chevron name="chevron-right" /></button>
     </nav>
   );
 }

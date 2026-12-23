@@ -4229,7 +4229,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Disables the trigger (or the native input) and hides the clear button. Default false."
+          "description": "Disables the trigger (or the native input) and hides the clear button. Default false; only boolean `true` counts."
         },
         {
           "name": "min",
@@ -4268,7 +4268,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show a \"Clear date\" button while a date is set and the field isn't disabled; clearing focuses the field. Default false."
+          "description": "Show a \"Clear date\" button while a date is set and the field isn't disabled; clearing focuses the field. Default false; only boolean `true` counts."
         },
         {
           "name": "native",
@@ -9376,7 +9376,8 @@
           "name": "showLabels",
           "type": "boolean",
           "required": false,
-          "description": "Show \"Previous\"/\"Next\" text beside the arrow icons."
+          "default": "false",
+          "description": "Show \"Previous\"/\"Next\" text beside the arrow icons. Default false; only boolean `true` counts."
         }
       ],
       "tokens": [
@@ -9664,7 +9665,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show a small arrow pointing at the trigger. Default false."
+          "description": "Show a small arrow pointing at the trigger. Default false; only boolean `true` counts."
         },
         {
           "name": "class",
@@ -9762,7 +9763,8 @@
           "name": "showValue",
           "type": "boolean",
           "required": false,
-          "description": "Show the percentage next to the bar."
+          "default": "false",
+          "description": "Show the percentage next to the bar. Default false; only boolean `true` counts."
         }
       ],
       "tokens": [
@@ -11653,7 +11655,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Show the current value next to the label, in an <output> tied to the input. For a range, \"low – high\". Default false."
+          "description": "Show the current value next to the label, in an <output> tied to the input. For a range, \"low – high\". Default false; only boolean `true` counts."
         },
         {
           "name": "format",
@@ -22597,6 +22599,175 @@
         {
           "name": "Icon",
           "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "app-37",
+      "title": "Settled, not editable",
+      "category": "Application",
+      "description": "A handover audit where every control arrives already decided: selected rows and chips, checked boxes, codes and coupons that are both locked and invalid, a menu and a message action already pressed, and disclosures the host keeps open. A boolean-pair audit of all 94 blocks left only these coherent pairs — the rest are the same state written twice (open with defaultOpen, checked with defaultChecked) or a disabled control asked to be open.",
+      "file": "src/docs/pages/blocks/library/app-37.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "List",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItemText",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItemButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputOtp",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupAddon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupText",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupInput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menubar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarCheckboxItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Message",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageActions",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageAction",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Reasoning",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SpeedDial",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Modal",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "SwipeableDrawer",
+          "required": false,
           "count": 1
         }
       ]
