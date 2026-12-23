@@ -617,6 +617,40 @@ refining: the first typecheck surfaced only this block's own wrong props
 `Form` stays deferred (no form-state library), colour picker / sonner extras
 stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
 
+## Run 42 — fifteenth block run (no new component)
+
+Run 41 closed the *fourteenth* variant audit, but its re-audit dismissed the
+remaining never-used props as "callbacks and defaults that only a docs page can
+show". Re-checking the prop surfaces found drawn behaviours in that dismissal:
+`Menubar` `loop={false}` (arrow keys stop at the ends), `SpeedDial` `icon` /
+`openIcon` (custom closed/open glyphs) and a disabled action, `Card`
+`interactive` (hover lift / focus ring around a button) beside a whole-card
+`href` link, `ListSubheader` `sticky` with `ListItemText` `primaryNoWrap`,
+`ShowMore` `defaultExpanded`, and the initial-on states `Toggle`
+`defaultPressed`, `Switch` `defaultChecked` and `Checkbox` `defaultChecked`.
+A tool library's loan desk needs exactly that cluster, so this run adds a block
+instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 42 | **`app-19` — Tool library loan desk** (Application) | One coherent lending desk that needs all of them: a `loop={false}` `Menubar` (Loans/Catalogue/Members) with an `onValueChange` readout, a searchable catalogue whose `interactive` `Card`s hold a Borrow button beside a whole-card `href` safety-sheets card, an `Available only` `Toggle` that starts `defaultPressed` and filters the grid (with an `EmptyState` when nothing matches), a loan form whose deposit `Checkbox` and reminder `Switch` start `defaultChecked`, a `sticky` `ListSubheader`-grouped current-loans list with `primaryNoWrap` rows, a `defaultExpanded` `ShowMore` of the loan conditions, and an upward `SpeedDial` with custom `plus`/`chevron-down` icons and a disabled print action. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-19` answers with its 30 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done, and every exported component already
+appears in a block. The remaining never-used props are genuinely internal or
+callback-only (`dialog`'s `closeOnOutsidePress`/`modal`/`lockScroll`,
+`hoverOverlay`'s `gutter`, `menuBase`'s `closeOnSelect`, `Resizable`'s
+`onLayout`, `MobileStepper`'s `onBack`/`onNext` under custom buttons), and
+`AppBar`/`BottomNavigation` `position="fixed"` stays unexercised on purpose
+(viewport pinning, as in runs 38–41). The `blocks` Bombadil spec passes
+against the built preview, and `app-19` measures zero horizontal overflow at
+390/768/1280px. No component needed refining: the first typecheck surfaced
+only this block's own wrong props (`DatePicker` has no `label`, `TextField`'s
+`onChange` is event-based), fixed in the block. `Form` stays deferred (no
+form-state library), colour picker / sonner extras stay deferred until asked
+for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
+component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
