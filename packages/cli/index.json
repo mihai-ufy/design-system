@@ -19430,6 +19430,165 @@
       ]
     },
     {
+      "id": "app-19",
+      "title": "Tool library loan desk",
+      "category": "Application",
+      "description": "A lending desk: a non-wrapping menubar, interactive and link cards for the catalogue, sticky loan groups, a loan form starting with its deposit and reminder switched on, and a quick-action dial with custom open and closed icons.",
+      "file": "src/docs/pages/blocks/library/app-19.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "StatusDot",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menubar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSeparator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TextField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Toggle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "EmptyState",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Grid",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "GridItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Select",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DatePicker",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "List",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListSubheader",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItem",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListItemText",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListDivider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ShowMore",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SpeedDial",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
