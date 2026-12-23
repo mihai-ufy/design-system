@@ -1520,6 +1520,42 @@ stays deferred (no form-state library), colour picker / sonner extras stay
 deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn
 entry already has a component or an equivalent under another name.
 
+## Run 66 — thirty-ninth block run (no new component)
+
+Run 65 closed *boolean quintuples* and boolean+union *triples*, but its re-audit
+never looked one level deeper: boolean *sextuples* (six booleans on one tag) and
+five booleans plus a union value. A tag-aware scan of every component with
+five or more boolean props, and of every five-booleans-plus-union combination,
+against all 98 blocks found only three components with five booleans at all —
+`Checkbox` (six), `Table` and `Tooltip` — and of the missing six-prop tags only
+one coherent family: `Checkbox` quintuples written out at both explicit sizes
+and `Table` with all five flags at `size="sm"` and `size="md"` (the all-five
+table had only been drawn at `lg`). A sign-off ledger draws that family, plus
+the `SwipeableDrawer`/`Chart`/`Tooltip` residue the same scan surfaced:
+
+| # | Block | Why |
+|---|---|---|
+| 66 | **`app-41` — Six at once** (Application) | One ledger that needs all of them: a `Checkbox` with all six of its flags (`checked` + `defaultChecked` + `indeterminate` + `disabled` + `invalid` + `required` — the only six-boolean tag in the catalog), the five-flag box at `size="sm"` and `size="md"` in both its `checked` and `defaultChecked` forms (plus one unlocked four-flag small box), a `Table` with all five flags (`striped`/`hoverable`/`wrap`/`fullWidth`/`plainHeaders`) at `size="sm"` and `size="md"`, `SwipeableDrawer`s with both swipe locks `defaultOpen` on the physical `left` and `right`, a `Chart` `type="bar"` with `grid`/`legend`/`tooltip` all on, a `Tooltip` `inverted` + `disabled` + `toggle` at `placement="bottom"`, and a six-prop `Text`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 99 templates), and `ds template app-41` answers with its 15 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The remaining five-booleans-plus-union
+tags are `Tooltip` quintuples, every one asking for a disabled, open tooltip;
+the remaining `Checkbox` four-flag-plus-size tags are subsets of the five-flag
+boxes drawn here (each subset's flags already sit on one tag at that size, with
+one flag to spare); and the `SwipeableDrawer` `open` form of both swipe locks
+is the controlled twin of the `defaultOpen` form drawn here. Component
+refinement in the same run: the last raw boolean-state pass-throughs —
+`createDialog`'s `open`/`defaultOpen`, `Disclosure`'s `open`/`defaultOpen`,
+`Chip`'s `selected` and `Toggle`'s `pressed`/`defaultPressed` — now count only
+real booleans, as `Checkbox`, `Switch`, `Menubar` and the `Modal`/`Popover`
+call sites already did, so a truthy string such as `"false"` no longer opens a
+dialog or presses a control; the regenerated index is unchanged for these
+components, and the existing suites pass unchanged (no new unit test, per the
+brief). The `blocks` Bombadil spec passes against the built preview. `Form`
+stays deferred (no form-state library), colour picker / sonner extras stay
+deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn
+entry already has a component or an equivalent under another name.
+
 ## Rules for every run in this series
 
 
