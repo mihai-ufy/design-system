@@ -23249,6 +23249,110 @@
       ]
     },
     {
+      "id": "app-42",
+      "title": "At the clamps",
+      "category": "Application",
+      "description": "A numeric audit after the boolean and union audits closed: every clamped number in the catalog, drawn at both ends of its range and past it — elevations 0 and 24, media heights floored at 40 and past the 480 ceiling, star counts of 1 and 10 (and past both), meters asked for -20 and 140, pages 0 and 99 of five, tile counts and gaps clamped, fields pinned below their min and above their max, frames of 60 and 999 pixels, a chart asked for 20px and a context window past full. No unit test (blocks are verified by Bombadil); the finding is that nothing draws outside its range.",
+      "file": "src/docs/pages/blocks/library/app-42.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AppBar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Paper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CardMedia",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Progress",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Gauge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Capacity",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Spinner",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AiContext",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Pagination",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ImageList",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Slider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Phone",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chart",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Masonry",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",

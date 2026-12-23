@@ -1556,6 +1556,40 @@ stays deferred (no form-state library), colour picker / sonner extras stay
 deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn
 entry already has a component or an equivalent under another name.
 
+## Run 67 — fortieth block run (no new component)
+
+Run 66 closed *boolean sextuples*, but its re-audit never looked at the
+dimension below booleans: numeric props, and whether a value outside a
+component's clamp draws outside its range. A clamp scan of the catalog
+found the same shape everywhere — `elevation` 0–24, `CardMedia` height
+40–480, `Rating` `max` 1–10, meters 0…`max`, `Pagination` 1…`total`,
+`ImageList` cols 1–12 / gap 0–32 / rowHeight 40–480, `NumberField`
+min…max, `Slider` min…max, `Phone` width 120–480, `Chart` height floor
+80, `Masonry` spacing 0–48, `AiContext` percent 0–100 — and none of them
+had ever been drawn past an end, let alone at both ends on one block. A
+calibration desk draws that residue:
+
+| # | Block | Why |
+|---|---|---|
+| 67 | **`app-42` — At the clamps** (Application) | One calibration desk that needs both ends at once: `AppBar`/`Paper` elevations 0 and 24 (plus a `Paper` asked for 99 and an outlined one ignoring it), `CardMedia` heights 0→40 and 999→480, `Rating` `max` 1, 10, 99→10 and 0→5, `Progress` asked for -20 and 140, `Gauge` -5 and 250 of 200, `Capacity` -10 and 999 with 1 and 250 segments, `Spinner` -10 and 140, an `AiContext` past full, `Pagination` page 0 and 99 of 5 and total 0, `ImageList` cols/gap/rowHeight clamped low and high, `NumberField`s below `min` and above `max`, `Slider`s at both ends, `Phone` widths 60→120 and 999→480, a `Chart` asked for 20px, and `Masonry` spacing -10 and 99. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 100 templates), and `ds template app-42` answers with its 19 components in order. |
+
+Component refinement in the same run: `Task` was the last open-by-default
+disclosure still forwarding `defaultOpen ?? true` raw into `Disclosure`,
+whose `=== true` guard read a non-boolean (e.g. `"false"`) as closed —
+`Task` now normalizes it the way `Plan` does (`=== false ? false : true`),
+so a non-boolean reads as the open default, and `hoverOverlay`'s own
+`open`/`defaultOpen` reads now count only real booleans too. The
+regenerated index is unchanged for both (prop descriptions only live on
+the public types), and the existing `Task` and `Tooltip` suites pass
+unchanged (no new unit test, per the brief).
+
+What was checked and left alone: no component was missing or partial —
+every Missing and Partial row above is done. The `blocks` Bombadil spec
+passes against the built preview. `Form` stays deferred (no form-state
+library), colour picker / sonner extras stay deferred until asked for,
+and MUI X stays out of scope. Every other MUI/shadcn entry already has
+a component or an equivalent under another name.
+
 ## Rules for every run in this series
 
 
