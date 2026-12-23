@@ -395,3 +395,10 @@ describe("Menubar", () => {
     expect(r[0].getAttribute("aria-checked")).toBe("true");
   });
 });
+  it("MenubarContent and MenubarSubContent take no disabled (type-level): disabling belongs on the trigger and items", () => {
+    // @ts-expect-error a panel has no disabled state
+    void (() => <MenubarContent disabled><MenubarItem>One</MenubarItem></MenubarContent>);
+    // @ts-expect-error a submenu panel has no disabled state either
+    void (() => <MenubarSubContent disabled><MenubarItem>One</MenubarItem></MenubarSubContent>);
+  });
+

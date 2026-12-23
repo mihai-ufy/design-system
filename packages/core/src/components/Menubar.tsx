@@ -179,8 +179,18 @@ export function MenubarTrigger(props: ClassChildren) {
   );
 }
 
-/** The portaled `role="menu"` panel, named by its trigger. */
-export function MenubarContent(props: ClassChildren) {
+/**
+ * The portaled `role="menu"` panel, named by its trigger. No `disabled`: the panel itself has no
+ * disabled state (disabling belongs on the trigger and its items), so accepting the prop only
+ * pretended it did something.
+ */
+export interface MenubarContentProps {
+  /** Extra class on the panel. */
+  class?: string;
+  /** MenubarItem, MenubarLabel and separator elements. */
+  children?: JSX.Element;
+}
+export function MenubarContent(props: MenubarContentProps) {
   const { menu } = useContext(MenuKey)!;
   const dir = useOverlayDir();
   return <MenuContent menu={menu} dir={dir()} class={["ds-menu ds-menubar__content", props.class]}>{props.children}</MenuContent>;
@@ -336,7 +346,14 @@ export function MenubarSubTrigger(props: ClassChildren & { inset?: boolean }) {
   );
 }
 
-export function MenubarSubContent(props: ClassChildren) {
+/** The submenu panel. No `disabled`, as `MenubarContent`: disabling belongs on the trigger and its items. */
+export interface MenubarSubContentProps {
+  /** Extra class on the panel. */
+  class?: string;
+  /** MenubarItem elements. */
+  children?: JSX.Element;
+}
+export function MenubarSubContent(props: MenubarSubContentProps) {
   const sub = useContext(SubContext)!;
   const dir = useOverlayDir();
   return <MenuContent menu={sub} dir={dir()} class={["ds-menu ds-menubar__content", props.class]}>{props.children}</MenuContent>;
