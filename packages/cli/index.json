@@ -18653,6 +18653,569 @@
       ]
     },
     {
+      "id": "app-16",
+      "title": "Clinic day",
+      "category": "Application",
+      "description": "One clinic day: vertical tabs for schedule, patients and rooms, Monday-first calendars, physical left and right drawers, and dials that expand sideways and down.",
+      "file": "src/docs/pages/blocks/library/app-16.tsx",
+      "components": [
+        {
+          "name": "Container",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AppBar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "IconButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Avatar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "StatusDot",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Spinner",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Link",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Paper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Grid",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "GridItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Progress",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Gauge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Skeleton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Select",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NativeSelect",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SpeedDial",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tabs",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Calendar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DatePicker",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Radio",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Timeline",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineItem",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TimelineOppositeContent",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TimelineSeparator",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TimelineDot",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TimelineContent",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Table",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHead",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableRow",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHeaderCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableBody",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableCell",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Item",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ItemMedia",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ItemContent",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ItemTitle",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ItemDescription",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Popover",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "CardMedia",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Textarea",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputOtp",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ButtonGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Fab",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Scroller",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Drawer",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Modal",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ThemeSwitcher",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "app-17",
+      "title": "API console",
+      "category": "Application",
+      "description": "A developer console on a right-hand sidebar: quota chart, resizable request and response, vertical release carousel, endpoint table and assistant chat.",
+      "file": "src/docs/pages/blocks/library/app-17.tsx",
+      "components": [
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarProvider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Sidebar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarHeader",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarGroup",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "SidebarGroupLabel",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenu",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenuItem",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenuButton",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarFooter",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Separator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarInset",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "StatusDot",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Popover",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Note",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Grid",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "GridItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Capacity",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chart",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TextField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Toggle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizablePanelGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizablePanel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CodeBlock",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizableHandle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Carousel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CarouselContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CarouselItem",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "CarouselPrevious",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CarouselNext",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Pagination",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chat",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChatInput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChatMessage",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Suggestions",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Suggestion",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Attachment",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Bubble",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BubbleContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DataTable",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AlertDialog",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Modal",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
