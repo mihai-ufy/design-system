@@ -61,7 +61,7 @@ export function Field(props: FieldProps) {
     <div
       {...rest}
       role="group"
-      class={["ds-formfield", `ds-formfield--${props.orientation ?? "vertical"}`, props.error && "ds-formfield--invalid", props.disabled && "ds-formfield--disabled", props.class]}
+      class={["ds-formfield", `ds-formfield--${props.orientation === "horizontal" ? "horizontal" : "vertical"}`, props.error && "ds-formfield--invalid", props.disabled && "ds-formfield--disabled", props.class]}
     >
       <Label class="ds-formfield__label" for={id()} required={props.required} disabled={props.disabled}>{props.label}</Label>
       <div class="ds-formfield__body">
