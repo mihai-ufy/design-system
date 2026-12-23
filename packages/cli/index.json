@@ -21847,6 +21847,120 @@
       ]
     },
     {
+      "id": "app-31",
+      "title": "Purchase order approval",
+      "category": "Application",
+      "description": "One approval desk where the props only ever drawn separately meet in a single control: a non-linear, alternative-labelled Stepper; an arrow Popover placed on top; deletable approver Chips with avatars and tones; a decimal, euro-prefixed NumberField; a row FormGroup locked by a switch; a DataTable sorted, pre-selected and filtered to one column; a circle Menu opening to the left; a free-solo Combobox with an error; a prefixed, suffixed TextField with an error; a disabled Select with an error; a Monday-first Calendar with a preselected deadline; and a small, close-free Modal for the decision.",
+      "file": "src/docs/pages/blocks/library/app-31.tsx",
+      "components": [
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stepper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DataTable",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TextField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Combobox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Select",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chip",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Avatar",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "FormGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Calendar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Popover",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Modal",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
