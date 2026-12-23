@@ -1227,6 +1227,44 @@ sonner extras stay deferred until asked for, and MUI X stays out of scope.
 Every other MUI/shadcn entry already has a component or an equivalent under
 another name.
 
+## Run 58 — thirty-first block run (no new component)
+
+Run 57 closed *names* in triples, but the same scan at the next level —
+quadruples of prop names, every triple subset drawn apart — finds none at
+all, and the only pair-complete triple left is the dead `Stepper` one
+(verified against all 90 blocks). The unswept level is therefore prop
+*values* on one tag: 581 value pairs, each value drawn singly somewhere
+but never together on one tag. Most are a default value paired with
+anything, an explicit `{false}` (the default-off state), a contradictory
+state (`disabled` + `checked`/`indeterminate`, a `div`/`li` `Item` with
+`type`), an initial-open `defaultOpen` already drawn controlled, or
+`Text`'s 293 typographic-axis combinations (drawn singly across every
+block). A shared kiosk draws the coherent, non-default subset:
+
+| # | Block | Why |
+|---|---|---|
+| 58 | **`app-33` — Reception kiosk, locked down** (Application) | One shared lobby terminal that needs the locked pairs at once: square `Avatar`s at xs/sm/lg/xl, large and mono `Badge`s in info/warning/solid/outline, pulsing neutral/info/danger `StatusDot`s, ghost `Button`s (large, pill, circle, full-width) beside small and full-width danger ones, `Gauge`s at primary-lg/success-sm-md/danger-md with hidden values, small success/danger `Progress`, bar `Chart`s with grid only, legend only and neither, `Grid` justify+align pairs and `Stack` align+justify pairs, a live small horizontal `Radio` beside its disabled required copy, disabled small/large `Select`s, disabled small and large read-only `Rating`s, a disabled selectable `Chip`, a disabled multiple `Choicebox`, a disabled open `Collapse`, `defaultChecked` disabled and large `Switch`es, disabled numeric/text `InputOtp`s, a disabled clearable `DatePicker`, locked `Menu`s at bottom/top/left-start/right-start, arrow `Popover`s at bottom-end/right/start, underline/secondary/large `Tabs` disabled and underline tabs drawn horizontal and vertical, interactive `Card`s at none/sm/lg padding, a user `Message` with avatar, a small striped hoverable wrapping full-width `Table`, inverted `Tooltip`s on all six edges, a vertical non-decorative `Separator`, an end `InputGroupAddon` ignoring the pointer, swipe-locked `SwipeableDrawer`s from start/right/bottom, and a disabled flat `Fab`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-33` answers with its 40 components in order. |
+
+Component refinement in the same run: `Drawer` was the last overlay still
+reading `side` with a bare `?? "end"` and passing an unknown value
+straight into a `ds-drawer--<unknown>` class, while `SwipeableDrawer`
+already guarded it with `sideOf`. `Drawer` now uses the same whitelist,
+so an unknown `side` reads as `"end"`; the regenerated index changes only
+`Drawer`'s `side` description, and the existing `Drawer` suite passes
+unchanged (no new unit test, per the brief).
+
+What was checked and left alone: no component was missing or partial —
+every Missing and Partial row above is done. The remaining value pairs
+are defaults, explicit `{false}`, contradictory or invalid states,
+initial-open equivalents of controlled forms already drawn, or the
+`Text` axes above; `Item` `as`/`type` pairs that do not apply (a `div`
+or `li` has no `type`) were not forced. The `blocks` Bombadil spec
+passes against the built preview (60s), and `app-33` measures zero
+horizontal overflow at 390/768/1280px. `Form` stays deferred (no
+form-state library), colour picker / sonner extras stay deferred until
+asked for, and MUI X stays out of scope. Every other MUI/shadcn entry
+already has a component or an equivalent under another name.
+
 ## Rules for every run in this series
 
 
