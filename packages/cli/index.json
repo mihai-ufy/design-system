@@ -21486,6 +21486,55 @@
       ]
     },
     {
+      "id": "app-26",
+      "title": "Dispatch desk, field controls",
+      "category": "Application",
+      "description": "A dispatch desk whose job form needs the field surface the other blocks never set: Combobox and MultiSelect with names, custom prefix filters, errors and disabled locked instances, a free-solo MultiSelect, and a loading SplitButton whose confirmations arrive as actionable, timed toasts.",
+      "file": "src/docs/pages/blocks/library/app-26.tsx",
+      "components": [
+        {
+          "name": "Toaster",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Combobox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MultiSelect",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SplitButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",

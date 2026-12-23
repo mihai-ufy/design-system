@@ -980,6 +980,41 @@ sonner extras stay deferred until asked for, and MUI X stays out of scope.
 Every other MUI/shadcn entry already has a component or an equivalent under
 another name.
 
+## Run 51 — twenty-fourth block run (no new component)
+
+Run 50 closed the prop-*value* audit, but its scan only read the props a
+component declares itself. Re-running the audit with inheritance resolved —
+`Combobox`/`MultiSelect` inherit the shared `ComboboxBaseProps` and
+`SplitButton` inherits `ButtonProps` — found a whole field surface no block
+had ever set: neither select ever carried a `name`, a custom `filter`, an
+`error` or a `disabled` instance, `MultiSelect` never used `allowCustomValue`
+or `placeholder`, `SplitButton` was only ever drawn at its default
+`variant`/`size` without a `prefix`, `loading` or `fullWidth`, and every
+`toast()` call in the blocks used only `title`/`description` — never
+`action`/`onAction`/`duration`. A dispatch desk needs exactly that cluster,
+so this run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 51 | **`app-26` — Dispatch desk, field controls** (Application) | One coherent job assignment that needs all of them: a `Combobox` (route, `name`, prefix `filter`, state-driven `error` cleared on change) beside a `disabled` locked-depot `Combobox`, a free-solo `MultiSelect` (channels, `name`, prefix `filter`, `placeholder`, `allowCustomValue`, state-driven `error`) beside a `disabled` locked-channels `MultiSelect`, a `SplitButton` (`variant="secondary"`, `size="lg"`, `prefix` icon, `loading` while assigning, secondary actions) beside a `fullWidth` withdraw `SplitButton`, and `toast()` confirmations with `action`/`onAction`/`duration` — pinned at `Infinity` and short at 3000ms. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 49 lines), and `ds template app-26` answers with its 8 components in order (`toast` is a call, not JSX, so the index counts only the rendered parts). |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done, and with inheritance resolved the
+only props still in no block are modal-at-mount `defaultOpen`/`open`/
+`onOpenChange` on `AlertDialog`/`Drawer`/`Modal`/`SwipeableDrawer`/
+`CommandMenu` (opening a modal at mount fights every other control on the
+page, as in runs 45–50), `BottomNavigation` `position="fixed"` (viewport
+pinning) and `"static"` (the default), `triggerClass` styling hooks on
+`ContextMenu`/`Popover`, and `rel`/`target` pass-throughs on
+`CardMedia`/`Item`/`SidebarMenuButton` whose parents already draw them
+(`Card` in app-25, `SidebarMenuButton`'s `target` in app-24). No component
+needed refining: the first typecheck passed on the block as written, and
+the `blocks` Bombadil spec passes against the built preview. `Form` stays
+deferred (no form-state library), colour picker / sonner extras stay
+deferred until asked for, and MUI X stays out of scope. Every other
+MUI/shadcn entry already has a component or an equivalent under another
+name.
+
 ## Rules for every run in this series
 
 One component per run, in the order above unless a run says why it picked differently.
