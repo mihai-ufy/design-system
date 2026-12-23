@@ -246,6 +246,37 @@ form-state library), colour picker / sonner extras stay deferred until asked
 for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
 component or an equivalent under another name.
 
+## Run 31 — fourth block run (no new component)
+
+Run 30 cleared the obvious never-shown cluster, but a fresh count against the
+exports still left sixteen real, top-level components in no block at all:
+`ImageList`, `AspectRatio`, `AvatarGroup`, `ButtonLink`, `Drawer`,
+`SplitButton`, `StatusDot`, `ShowMore`, `Scroller`, `Skeleton`, `Spinner`,
+`LoadingDots`, `TablePagination`, `Toggle`, `NativeSelect` and the `InputGroup`
+family. A shared photo album needs exactly that cluster, so this run adds a
+block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 31 | **`app-10` — Shared album** (Application) | One coherent album that needs all sixteen: an `AspectRatio` hero over a searchable, sortable `ImageList` (standard/quilted/masonry), `InputGroup` search and `NativeSelect` sort, a `Toggle` for archived photos, a horizontal `Scroller` of `Chip` tags, `TablePagination`, a `Drawer` of contributors with `StatusDot`s, an `AvatarGroup`, a `SplitButton` share action, a `ButtonLink`, and an upload reporting progress through `Spinner`/`LoadingDots`/`Skeleton`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-10` answers with its 25 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. Bombadil against `vite preview` still
+fails on `ai-04` (and only `ai-04`): the production build drops every token
+`:root` rule, so `--ds-icon-size-*` is unset and icons fall back to their
+intrinsic size — the pre-existing build-pipeline quirk noted at run 28, not a
+block bug. Against the dev server (tokens present) the full `blocks` Bombadil
+spec passes, and every block measures zero overflow at desktop, tablet and
+phone widths. Refining the blocks while here: `app-09` overflowed a 390px
+preview by 20px because a horizontal `Stepper`'s step button was `flex: none`,
+so its labels could not wrap; the step now takes its share of the row and
+labels wrap anywhere, and `app-09` fits. The remaining never-shown exports are
+sub-parts of their parents, AI internals, hooks or plain utilities, none of
+which a block should showcase on its own. `Form` stays deferred (no form-state
+library), colour picker / sonner extras stay deferred until asked for, and MUI
+X stays out of scope. Every other MUI/shadcn entry already has a component or
+an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
