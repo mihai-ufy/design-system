@@ -18002,6 +18002,100 @@
       ]
     },
     {
+      "id": "app-13",
+      "title": "Launch console",
+      "category": "Application",
+      "description": "A bilingual launch handoff: one direction switch mirrors the whole console, an icon override restyles a subtree, and the agent's queue, sources and test results stay one click away.",
+      "file": "src/docs/pages/blocks/library/app-13.tsx",
+      "components": [
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DirectionProvider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tabs",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SuggestionList",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CollapseGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "IconProvider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "QueueSection",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SourcesList",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TestSummary",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TestRow",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ToolStatus",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SubagentTool",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",

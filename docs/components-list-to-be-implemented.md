@@ -367,6 +367,28 @@ sonner extras stay deferred until asked for, and MUI X stays out of scope. Every
 other MUI/shadcn entry already has a component or an equivalent under another
 name.
 
+## Run 35 — eighth block run (no new component)
+
+Run 34 left only wrappers that need a host: `CollapseGroup`, `DirectionProvider`
+and `IconProvider`, plus the AI sub-parts only ever seen inside their parents
+(`QueueSection`, `SourcesList`, `TestSummary`, `TestRow`, `ToolStatus`,
+`SubagentTool`). A launch console needs exactly those, so this run adds a block
+instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 35 | **`app-13` — Launch console** (Application) | One coherent bilingual launch handoff that needs all of them: an LTR/RTL switch driving a `DirectionProvider` (a `useDirection` readout, a mirrored row, `Tabs` and a `SuggestionList` inside it), a `CollapseGroup` of launch notes, an `IconProvider` subtree overriding one glyph (with a `useIconSet` readout), standalone `QueueSection`s for pending/completed handoff steps, a `SourcesList`, a `TestSummary` + `TestRow` run, and `ToolStatus` badges beside a `SubagentTool`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-13` answers with its 17 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The `useDirection`/`useIconSet` hooks are
+demonstrated inside the block but, like `createCopy`/`toast`, are functions rather
+than JSX, so the CLI index does not count them; the remaining never-shown exports
+are parsers, constants, hooks or `QueueItem` (drawn by `QueueSection` itself),
+none of which a block should showcase on its own. `Form` stays deferred (no
+form-state library), colour picker / sonner extras stay deferred until asked
+for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
+component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
