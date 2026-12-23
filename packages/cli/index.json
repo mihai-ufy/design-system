@@ -21247,6 +21247,245 @@
       ]
     },
     {
+      "id": "app-25",
+      "title": "Control room, every edge",
+      "category": "Application",
+      "description": "A control-room desk where every panel docks to a different edge and every popover, card, menu and tooltip opens from a different side: drawers and swipeable drawers on start, bottom, left and right, a left sidebar, second-value Grid alignment, placement-driven overlays, a named form, and dialogs that report their submit and cancel.",
+      "file": "src/docs/pages/blocks/library/app-25.tsx",
+      "components": [
+        {
+          "name": "SidebarProvider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Sidebar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarHeader",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarGroupLabel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenuItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenuButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarInset",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ThemeToggle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Drawer",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SwipeableDrawer",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Grid",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "GridItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Popover",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ContextCard",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AiContext",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TextField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Radio",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Select",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Choicebox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DatePicker",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputOtp",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Item",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemTitle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemDescription",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Modal",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AlertDialog",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizablePanelGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizablePanel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizableHandle",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
