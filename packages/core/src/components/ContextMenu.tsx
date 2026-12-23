@@ -13,7 +13,7 @@ export interface ContextMenuProps {
   items: MenuEntry[];
   /** Leaves the browser's own menu: right-click and long press don't open this one. Only boolean `true` disables. Default false. */
   disabled?: boolean;
-  /** Replaces the trigger area's class (`ds-context-menu__trigger`, a dashed box at least 120px tall) and its styles. */
+  /** Replaces the trigger area's class (`ds-context-menu__trigger`, a dashed box at least 120px tall) and its styles. A blank or non-string value reads as the default, as in `Popover`/`Menu`. */
   triggerClass?: string;
 }
 
@@ -27,6 +27,8 @@ export function ContextMenu(props: ContextMenuProps) {
   const dir = useOverlayDir();
   const m = createMenu({ placement: () => (dir() === "rtl" ? "left-start" : "right-start"), dir, gutter: 0 });
   const isDisabled = () => props.disabled === true;
+  // A blank triggerClass would unstyle the trigger; fall back to the default class, as in Popover/Menu.
+  const triggerClass = () => (typeof props.triggerClass === "string" && props.triggerClass.trim() ? props.triggerClass : "ds-context-menu__trigger");
   const clean = createMemo(() => cleanMenuEntries(props.items));
   /** Disabling while open closes the menu, so it cannot stay open over a disabled area. */
   createEffect(() => [isDisabled(), m.open()], ([d, isOpen]) => { if (d && isOpen) m.hide(); });
@@ -45,7 +47,7 @@ export function ContextMenu(props: ContextMenuProps) {
       <div
         ref={m.setTrigger}
         id={m.triggerId}
-        class={props.triggerClass ?? "ds-context-menu__trigger"}
+        class={triggerClass()}
         data-expanded={m.open() ? "" : undefined}
         data-disabled={isDisabled() ? "" : undefined}
         onContextMenu={(e) => {
