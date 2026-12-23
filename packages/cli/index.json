@@ -13801,7 +13801,7 @@
           "name": "streaming",
           "type": "boolean",
           "required": false,
-          "description": "Shows a spinner and a blinking cursor while output is arriving."
+          "description": "Shows a spinner and a blinking cursor while output is arriving. Only boolean `true` counts."
         },
         {
           "name": "title",
@@ -23080,6 +23080,85 @@
         },
         {
           "name": "Switch",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "app-40",
+      "title": "Five at once, sized",
+      "category": "Application",
+      "description": "A sign-off ledger where the last never-drawn combinations are five flags on one tag, or a locked control written out at its size: a Checkbox that is checked, mixed, locked, invalid and required at once, sized checked and preset boxes, a disabled ToggleGroup written out in full, a horizontal disabled-and-required Field, a number code that is disabled and invalid, disabled button Items, mono text at weight, tooltips that are inverted, disabled or click-held at a placement, and a large Modal that opens on mount with no close button. A boolean+union triple audit of all 97 blocks left only these coherent triples — the rest are the same state written twice (checked with defaultChecked, open with defaultOpen) or a disabled control asked to be open.",
+      "file": "src/docs/pages/blocks/library/app-40.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToggleGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Field",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputOtp",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Item",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemTitle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Modal",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "TextField",
           "required": true,
           "count": 1
         }
