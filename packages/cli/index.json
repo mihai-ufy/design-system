@@ -21535,6 +21535,184 @@
       ]
     },
     {
+      "id": "app-27",
+      "title": "First day, at the edges",
+      "category": "Application",
+      "description": "A first-day welcome desk built on the edges the other blocks never drew: data-array fields (CommandItem keywords, ChartSeries colors, StepperStep icons and disabled steps, option descriptions and disabled options, a disabled TabItem) and boundary states — Progress and Gauge at 0 and 100, an unrated Rating, a one-page Pagination, a Slider pinned at min === max, and a Chart with no rows at all.",
+      "file": "src/docs/pages/blocks/library/app-27.tsx",
+      "components": [
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NavigationMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CommandMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stepper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Paper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Radio",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Choicebox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Select",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NativeSelect",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tabs",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Progress",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Gauge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Slider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Pagination",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chart",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "app-28",
+      "title": "First paint, open on load",
+      "category": "Application",
+      "description": "What a host sees before any interaction: a Modal, AlertDialog, Drawer, SwipeableDrawer and CommandMenu each start open on mount through defaultOpen (remounted one at a time, so they never stack), the same dialogs run host-controlled through open and onOpenChange, an AppBar pins absolutely inside its own host, and a BottomNavigation switches between static and fixed.",
+      "file": "src/docs/pages/blocks/library/app-28.tsx",
+      "components": [
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Modal",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AlertDialog",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Drawer",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SwipeableDrawer",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "CommandMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AppBar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "IconButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BottomNavigation",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
