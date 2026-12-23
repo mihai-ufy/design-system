@@ -447,6 +447,55 @@ library), colour picker / sonner extras stay deferred until asked for, and MUI X
 stays out of scope. Every other MUI/shadcn entry already has a component or an
 equivalent under another name.
 
+## Run 38 — eleventh block run (no new component)
+
+Run 37 closed the *first* variant audit, but a component-scoped re-audit of the
+blocks against `packages/cli/index.json` still left a cluster of behaviours
+only ever seen on docs pages: `MobileStepper` `variant="text"`, `Masonry`
+breakpoint column counts, `SwipeableDrawer` `disableSwipeToOpen` /
+`disableSwipeToClose`, `Tabs` `variant="underline"`, `Accordion`
+`type="multiple"`, `CollapseGroup` `type="single"`, `ToggleGroup`
+`type="single"` at `size="lg"` in a vertical orientation, `CardMedia`
+`loading="eager"` / `objectFit="contain"`, `Progress` / `Gauge` at `size="lg"`
+with `showValue`, `Skeleton` `shape="text"` / `"circle"` with `static`,
+`Spinner` determinate at `size="lg"` with `color="current"`, `InputOtp`
+`type="number"`, `Textarea` `resize="none"` with `autoResize`, `Text` `h1` /
+`h2` / `h5` at `size="2xl"` / `inherit`, `Button` `shape="pill"`, `Item`
+`variant="muted"` / `"outline"` with `ItemMedia` `icon` / `image`,
+`BubbleReactions` `side="top"`, `ChatMessage` `role="user"` / `"system"`,
+`MessageScroller` `defaultScrollPosition="end"`, `Marker` `variant="border"`,
+`Attachment` `variant="card"`, `Menu` `placement="top-end"`, `Popover`
+`placement="top"`, `Tooltip` `placement="left"` / `"right"`, `Field`
+`orientation="horizontal"`, `Radio` `size="sm"` vertical, `Switch` `size="lg"`,
+`Checkbox` `size="sm"` with `indeterminate`, `Avatar` `shape="square"`,
+`Badge` `size="lg"` `mono`, `StatusDot` tones, `List` `dense` with
+`ListDivider` `variant="middle"`, `Container` `disableGutters`, `Grid`
+`justify` / `align`, `Paper` `square`, `Stepper` `alternativeLabel`, and
+`Note` tones beyond `info`. A holiday-stay booking needs that cluster at
+once, so this run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 38 | **`app-15` — Holiday stay booking** (Application) | One coherent stay search that needs all of them: a breakpoint `Masonry` (`cols` 1 → `xs`/`sm`/`md`/`lg`/`xl` 1/2/2/3/3) of `Card`s with eager `CardMedia`, read-only `Rating`s and `Gauge`s; two `SwipeableDrawer`s — bottom filters (`disableSwipeToOpen`, trigger-only) with a vertical `ToggleGroup`, `Field` / `NativeSelect` / `Select` / `NumberField` / `Switch` / indeterminate `Checkbox` amenities, and end saved stays (`disableSwipeToClose`); a `MobileStepper` `variant="text"` booking flow (horizontal `Field`, `InputOtp` `type="number"`, `Textarea` `resize="none"` `autoResize`, review with `Stepper` `alternativeLabel`, `Progress` primary and `Gauge` primary); a host thread (`MessageScroller` `defaultScrollPosition="end"`, `ChatMessage` user/system/assistant, `Bubble`/`BubbleReactions` top and bottom, `Attachment` chip and card, `Marker` default/border, `Item` media); and FAQ `Accordion` multiple plus `CollapseGroup` single. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-15` answers with its 63 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done, and the remaining never-shown
+*values* are defaults or second homes for a behaviour already drawn
+(`BottomNavigation` `position="fixed"` would pin a bar to the preview
+viewport rather than its stage, `Drawer` `side="bottom"` / `"left"` /
+`"right"` are the same panel contract `SwipeableDrawer` already draws, and
+`Tabs` `orientation="vertical"` is the same strip rotated). Refining the CLI
+while here: `blank` and the `jsxUsages` scan read an apostrophe inside a
+word ("host's" in `app-15`) as a string opener and swallowed the rest of
+the file, so every component after it vanished from `packages/cli/index.json`;
+a quote between two word characters now opens no string in either place, and
+one regression test covers it in `packages/cli/test/index.test.mjs` — the
+regenerated index is purely additive. The `blocks` Bombadil spec passes
+against the built preview. `Form` stays deferred (no form-state library),
+colour picker / sonner extras stay deferred until asked for, and MUI X stays
+out of scope. Every other MUI/shadcn entry already has a component or an
+equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |

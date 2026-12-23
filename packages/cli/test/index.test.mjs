@@ -189,6 +189,19 @@ test("a component used outside a branch is required, even after a branch", () =>
   }
 });
 
+test("a component after an apostrophe in JSX text is still listed", () => {
+  const f = fixture();
+  try {
+    // `blank` read the apostrophe in "host's" as a string opener and swallowed the rest of the file, so Tag vanished.
+    f.edit("src/docs/pages/blocks/library/sample-01.tsx", "      <Show when={loud()}><Tag /></Show>", "      <span>host's stay</span>\n      <Show when={loud()}><Tag /></Show>");
+    assert.equal(f.generate().status, 0);
+    const built = JSON.parse(readFileSync(f.out, "utf8"));
+    assert.deepEqual(built.templates[0].components.find((c) => c.name === "Tag"), { name: "Tag", required: false, count: 1 });
+  } finally {
+    rmSync(f.dir, { recursive: true, force: true });
+  }
+});
+
 test("a template that imports something the index does not know stops the generator", () => {
   const f = fixture();
   try {
