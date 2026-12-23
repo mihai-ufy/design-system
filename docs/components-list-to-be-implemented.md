@@ -936,6 +936,50 @@ Dialog (= Modal), Divider (= Separator), Drawer, Input (= TextField), InputLabel
 Pagination, Radio, Select, Skeleton, Slider, Snackbar (= Toast), Stack, Switch,
 Table, Tabs, TextField, Tooltip.
 
+## Run 50 — twenty-third block run (no new component)
+
+Run 49 closed the *prop* audit, but a per-component re-audit of prop *values*
+against the blocks — the second half of the same scan — still left drawn
+behaviours only ever seen on docs pages: no block set `Drawer` `side="start"` /
+`"bottom"` or `SwipeableDrawer` `side="left"` / `"right"` (only `start`/`end`/
+`bottom` had been drawn, and on the other component), a `Sidebar` `side="left"`
+was never written out, `Grid` `justify="evenly"` / `"end"` and `align="start"`
+were never drawn, `Menu` `placement="bottom"` / `"top"` / `"right-start"` /
+`"start-start"` / `"end-start"`, `Popover` `placement="right"` / `"start"`,
+`ContextCard` `placement="left"` / `"end"`, `Tooltip` `placement="start"` /
+`"end"` and `AiContext` `placement="bottom"` / `"top-start"` were missing, no
+field ever carried a form `name` (or a `Checkbox` `value`), `Text` `as="p"` /
+`"label"` / `"em"` and `size="md"` were unseen, `Item` `as="button"` with
+`type="submit"` / `"reset"` and `as="div"` were unseen, and `onOpenAutoFocus`,
+`Modal` `onSubmit`, `AlertDialog` `onCancel`, `NumberField` `onBlur`,
+`Rating` `onKeyDown`, `ResizablePanelGroup` `onLayout` and `ThemeToggle`
+`onChange` were never reported back. A control room docks a panel on every
+edge, so this run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 50 | **`app-25` — Control room, every edge** (Application) | One coherent desk that needs all of them: a `Sidebar` `side="left"` over `Drawer`s `side="start"` and `side="bottom"` and `SwipeableDrawer`s `side="left"` and `side="right"` (each reporting `onOpenAutoFocus`), `Grid`s `justify="evenly"`/`"end"` with `align="start"`, `Popover` `placement="right"`/`"start"`, `Menu` `placement="bottom"`/`"top"`/`"right-start"`/`"start-start"`/`"end-start"`, `ContextCard` `placement="left"`/`"end"`, `Tooltip` `placement="start"`/`"end"` and `AiContext` `placement="bottom"`/`"top-start"`, a named form (`Checkbox` `name`/`value`, `Switch`/`Radio`/`Select`/`Choicebox`/`DatePicker`/`InputOtp` `name`, `TextField` `aria-labelledby` under a `Text` `as="label"` `size="md"`, `NumberField` `onBlur`, `Rating` `onKeyDown`) whose `Item` `as="button"` `type="submit"`/`"reset"` and `as="div"` rows submit and reset it, a `Card` `href` with explicit `target`/`rel`, a `Modal` reporting `onSubmit` and an `AlertDialog` reporting `onCancel`, a `ThemeToggle` reporting `onChange`, and a `ResizablePanelGroup` reporting `onLayout`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 239 lines), and `ds template app-25` answers with its 46 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. Re-running the value audit after this
+block leaves only defaults (`size="md"`, `position="static"`, `orientation="horizontal"`,
+`variant="default"`, `shape="circle"`, `placement="bottom-start"`, …), modal-at-mount
+`defaultOpen`/`open` on `AlertDialog`/`Drawer`/`Modal`/`SwipeableDrawer`/`CommandMenu`
+(opening a modal at mount fights every other control on the page, as in runs
+45–49), `aria-*` and `triggerClass` plumbing, and `CardMedia`/`Item` `target`/`rel`
+pass-throughs on parents that already draw them. The two props run 48 called
+"ignored" were re-verified in source, not assumed: `AiContextContent`
+`placement` is dead because the standalone body has no `Popover` to place (only
+`AiContext` forwards it), and `MenubarContent`/`MenubarSubContent` `disabled`
+has no panel to disable (disabling belongs on the trigger and items). The
+`blocks` Bombadil spec passes against the built preview, and `app-25` measures
+zero horizontal overflow at 390/768/1280px. No component needed refining: the
+first typecheck surfaced only this block's own unused helper parameter, fixed
+in the block. `Form` stays deferred (no form-state library), colour picker /
+sonner extras stay deferred until asked for, and MUI X stays out of scope.
+Every other MUI/shadcn entry already has a component or an equivalent under
+another name.
+
 ## Rules for every run in this series
 
 One component per run, in the order above unless a run says why it picked differently.
