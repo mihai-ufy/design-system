@@ -18170,6 +18170,165 @@
       ]
     },
     {
+      "id": "app-14",
+      "title": "Used-car marketplace",
+      "category": "Application",
+      "description": "A used-car search: a range price Slider, a free-solo location Combobox, deletable filter Chips, read-only seller Ratings, an alternate history Timeline, a buying MobileStepper and a vertical sell checklist.",
+      "file": "src/docs/pages/blocks/library/app-14.tsx",
+      "components": [
+        {
+          "name": "AppBar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "IconButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Toolbar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Note",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Link",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Paper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Combobox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Slider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToggleGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chip",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "CardMedia",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Timeline",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineSeparator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineDot",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineConnector",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineOppositeContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MobileStepper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "FormGroup",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Stepper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Fab",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BottomNavigation",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
