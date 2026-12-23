@@ -16243,8 +16243,13 @@
           "count": 1
         },
         {
-          "name": "Suggestions",
+          "name": "MessageContent",
           "required": false,
+          "count": 1
+        },
+        {
+          "name": "Suggestions",
+          "required": true,
           "count": 1
         },
         {
@@ -16254,7 +16259,7 @@
         },
         {
           "name": "PromptInput",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -16450,6 +16455,260 @@
       ]
     },
     {
+      "id": "ai-07",
+      "title": "Agent session",
+      "category": "AI",
+      "description": "A coding agent fixing an expired refresh token: a Chat thread with attachments, a model and context picker, a confirmation before tests run, and the files, trace and stack it touched.",
+      "file": "src/docs/pages/blocks/library/ai-07.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ModelSelector",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ReasoningEffortSelector",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "AiContext",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ContextCard",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chat",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChatMessage",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Attachment",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Marker",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MarkerIcon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MarkerContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Confirmation",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ConfirmationTitle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ConfirmationRequest",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ConfirmationAccepted",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ConfirmationRejected",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ConfirmationActions",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ConfirmationAction",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Checkpoint",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CheckpointIcon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CheckpointLabel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CheckpointTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "StackTrace",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageScroller",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "FileTree",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "RelativeTimeCard",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Subagent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Trace",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceLine",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceIcon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceTitle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsible",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsibleTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceDescription",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsibleContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceLink",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BubbleGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Bubble",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BubbleContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BubbleReactions",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Questionnaire",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Separator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Link",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Feedback",
+          "required": false,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "app-01",
       "title": "Top navbar with NavigationMenu",
       "category": "Application",
@@ -16463,6 +16722,16 @@
         },
         {
           "name": "ItemContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemTitle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemDescription",
           "required": true,
           "count": 1
         },
@@ -16651,17 +16920,17 @@
         },
         {
           "name": "ResizableHandle",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Text",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Separator",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
@@ -16758,12 +17027,12 @@
         },
         {
           "name": "Avatar",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "CommandMenu",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -16797,12 +17066,12 @@
         },
         {
           "name": "IconButton",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Icon",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
@@ -16886,6 +17155,11 @@
           "count": 1
         },
         {
+          "name": "TimelineOppositeContent",
+          "required": false,
+          "count": 1
+        },
+        {
           "name": "TimelineContent",
           "required": false,
           "count": 1
@@ -16902,12 +17176,12 @@
         },
         {
           "name": "SpeedDial",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "BottomNavigation",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -16956,12 +17230,12 @@
         },
         {
           "name": "Text",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Badge",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
@@ -17154,7 +17428,7 @@
         },
         {
           "name": "SplitButton",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
@@ -17169,52 +17443,52 @@
         },
         {
           "name": "ShowMore",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "InputGroup",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "InputGroupAddon",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Icon",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "InputGroupInput",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "InputGroupButton",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "NativeSelect",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Toggle",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Button",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Scroller",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
@@ -17244,22 +17518,22 @@
         },
         {
           "name": "TablePagination",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Separator",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "ButtonLink",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Drawer",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -17588,6 +17862,11 @@
           "count": 1
         },
         {
+          "name": "ItemDescription",
+          "required": false,
+          "count": 1
+        },
+        {
           "name": "ItemActions",
           "required": false,
           "count": 1
@@ -17623,12 +17902,12 @@
         },
         {
           "name": "Gauge",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Text",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
@@ -17846,6 +18125,16 @@
           "count": 1
         },
         {
+          "name": "ItemTitle",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ItemDescription",
+          "required": false,
+          "count": 1
+        },
+        {
           "name": "ItemActions",
           "required": false,
           "count": 1
@@ -17857,12 +18146,12 @@
         },
         {
           "name": "Text",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Pagination",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -17891,7 +18180,7 @@
         },
         {
           "name": "Text",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -18303,12 +18592,12 @@
         },
         {
           "name": "Separator",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Text",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -18385,6 +18674,16 @@
           "count": 1
         },
         {
+          "name": "ItemTitle",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ItemDescription",
+          "required": false,
+          "count": 1
+        },
+        {
           "name": "ItemActions",
           "required": false,
           "count": 1
@@ -18454,6 +18753,16 @@
           "count": 1
         },
         {
+          "name": "ItemTitle",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ItemDescription",
+          "required": false,
+          "count": 1
+        },
+        {
           "name": "ItemActions",
           "required": false,
           "count": 1
@@ -18509,6 +18818,11 @@
         },
         {
           "name": "ItemContent",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ItemTitle",
           "required": false,
           "count": 1
         },
@@ -18573,7 +18887,7 @@
         },
         {
           "name": "CodeBlock",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -18695,37 +19009,37 @@
         },
         {
           "name": "CarouselPrevious",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "CarouselNext",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Badge",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Text",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Choicebox",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Radio",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Button",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -18749,7 +19063,7 @@
         },
         {
           "name": "Button",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
@@ -18759,7 +19073,7 @@
         },
         {
           "name": "Separator",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -18798,12 +19112,12 @@
         },
         {
           "name": "Text",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Separator",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -18900,6 +19214,11 @@
           "count": 1
         },
         {
+          "name": "SidebarGroupLabel",
+          "required": false,
+          "count": 1
+        },
+        {
           "name": "SidebarMenu",
           "required": false,
           "count": 1
@@ -18916,17 +19235,17 @@
         },
         {
           "name": "SidebarFooter",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "SidebarInset",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "SidebarTrigger",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -18990,17 +19309,17 @@
         },
         {
           "name": "SidebarInset",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "SidebarTrigger",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "KeyboardInput",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -19064,17 +19383,17 @@
         },
         {
           "name": "SidebarFooter",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Menu",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "SidebarInset",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -19122,6 +19441,11 @@
           "count": 1
         },
         {
+          "name": "SidebarGroupLabel",
+          "required": false,
+          "count": 1
+        },
+        {
           "name": "SidebarMenu",
           "required": false,
           "count": 1
@@ -19138,12 +19462,12 @@
         },
         {
           "name": "SidebarInset",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Text",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -19202,32 +19526,32 @@
         },
         {
           "name": "SidebarInset",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "SidebarTrigger",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Badge",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Card",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Progress",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
           "name": "Button",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]
@@ -19290,6 +19614,11 @@
           "count": 1
         },
         {
+          "name": "SidebarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
           "name": "Accordion",
           "required": true,
           "count": 1
@@ -19310,13 +19639,8 @@
           "count": 1
         },
         {
-          "name": "SidebarMenu",
-          "required": true,
-          "count": 1
-        },
-        {
           "name": "SidebarInset",
-          "required": false,
+          "required": true,
           "count": 1
         }
       ]

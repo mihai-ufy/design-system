@@ -277,6 +277,41 @@ library), colour picker / sonner extras stay deferred until asked for, and MUI
 X stays out of scope. Every other MUI/shadcn entry already has a component or
 an equivalent under another name.
 
+## Run 32 — fifth block run (no new component)
+
+Run 31 cleared the obvious never-shown cluster, but a fresh count against the
+exports still left a whole family in no block at all: the AI session
+components — `Chat`, `ChatMessage`, `ChatInput`, `MessageScroller`, `Bubble`,
+`Attachment`, `Marker`, `Trace`, `Subagent`, `FileTree`, `StackTrace`,
+`AiContext`, `ModelSelector`, `Confirmation`, `Checkpoint` and `Questionnaire`
+— plus `ContextCard`, `Feedback`, `Link` and `RelativeTimeCard`. An agent
+session needs exactly that cluster, so this run adds a block instead of
+another component:
+
+| # | Block | Why |
+|---|---|---|
+| 32 | **`ai-07` — Agent session** (AI) | One coherent fix — an expired `refreshToken` — that needs all of them: a `Chat` thread (`ChatMessage`/`ChatInput`, a removable `Attachment`) with a `ModelSelector`/`ReasoningEffortSelector` and `AiContext` header, a `Marker` for the agent start, a `Confirmation` before the integration suite runs, a restorable `Checkpoint`, a `StackTrace` for the failed rotation, a `MessageScroller` of earlier tool output, a selectable `FileTree`, a completed `Subagent`, a `Trace` with a collapsible step and an external `TraceLink`, a `Bubble` summary, a `Questionnaire` to confirm the scope, and a `Feedback` form with a `RelativeTimeCard` and a `Link`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template ai-07` answers with its 49 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. Refining the CLI while here: the index
+generator's `jsxUsages` dropped a no-attribute tag whose first child was an
+expression (`<TimelineOppositeContent>{a.date}</TimelineOppositeContent>` in
+`app-07`, `<ItemTitle>{x[0]}</ItemTitle>`, …) and never popped a closing tag
+off its stack, so everything after a `<Show>`/`<For>` read as optional and
+`ds template` under-reported (and mis-flagged) blocks it had already
+generated. Both are fixed in `scripts/index/parse.mjs` (a `{` after a tag is a
+child, and frames carry their name so closing tags pop them); the regenerated
+index gains only the missed tags and flips the leaked `required: false` flags
+to `true` — nothing disappears. Two regression tests cover both in
+`packages/cli/test/index.test.mjs`. The remaining never-shown standalone
+exports are the desktop/frame cluster (`Menubar`, `ContextMenu`, `Book`,
+`Browser`, `Phone`), `Description`/`Label`/`ErrorMessage`, `ThemeSwitcher`
+and the utilities `toast`/`createCopy`/`lucide` — a future block's cluster,
+not one an agent session should force. `Form` stays deferred (no form-state
+library), colour picker / sonner extras stay deferred until asked for, and MUI
+X stays out of scope. Every other MUI/shadcn entry already has a component or
+an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
