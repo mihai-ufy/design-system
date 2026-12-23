@@ -353,19 +353,6 @@
           "type": "string",
           "required": false,
           "description": "Model name shown in the footer; a blank one draws nothing."
-        },
-        {
-          "name": "placement",
-          "type": "\"bottom-start\" | \"bottom\" | \"bottom-end\" | \"top-start\" | \"top\" | \"top-end\"",
-          "required": false,
-          "values": [
-            "bottom-start",
-            "bottom",
-            "bottom-end",
-            "top-start",
-            "top",
-            "top-end"
-          ]
         }
       ],
       "tokens": [
@@ -7604,23 +7591,20 @@
         "from": "@neaguio/design-system/menubar"
       },
       "file": "packages/core/src/components/Menubar.tsx",
-      "description": "The portaled `role=\"menu\"` panel, named by its trigger.",
+      "description": "The portaled `role=\"menu\"` panel, named by its trigger. No `disabled`: the panel itself has no disabled state (disabling belongs on the trigger and its items), so accepting the prop only pretended it did something.",
       "inherits": [],
       "props": [
         {
           "name": "class",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "Extra class on the panel."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "MenubarItem, MenubarLabel and separator elements."
         }
       ],
       "tokens": [
@@ -8122,23 +8106,20 @@
         "from": "@neaguio/design-system/menubar"
       },
       "file": "packages/core/src/components/Menubar.tsx",
-      "description": null,
+      "description": "The submenu panel. No `disabled`, as `MenubarContent`: disabling belongs on the trigger and its items.",
       "inherits": [],
       "props": [
         {
           "name": "class",
           "type": "string",
-          "required": false
+          "required": false,
+          "description": "Extra class on the panel."
         },
         {
           "name": "children",
           "type": "JSX.Element",
-          "required": false
-        },
-        {
-          "name": "disabled",
-          "type": "boolean",
-          "required": false
+          "required": false,
+          "description": "MenubarItem elements."
         }
       ],
       "tokens": [
@@ -21707,6 +21688,100 @@
         },
         {
           "name": "BottomNavigation",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "app-29",
+      "title": "Named fields, host-pinned alert",
+      "category": "Application",
+      "description": "The last unexercised naming and host-control surface: an AlertDialog whose open state a switch owns, a Field pinned to an explicit id, fields named only by aria-label or aria-labelledby with their input and key events reported back, selectors named the same way, and external links carrying target and rel through CardMedia, Item and SidebarMenuButton.",
+      "file": "src/docs/pages/blocks/library/app-29.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AlertDialog",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Field",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Textarea",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ModelSelectorBar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ModelSelector",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ReasoningEffortSelector",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CardMedia",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Item",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenuItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenuButton",
           "required": true,
           "count": 1
         }

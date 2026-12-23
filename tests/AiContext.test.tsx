@@ -65,3 +65,8 @@ describe("AiContext", () => {
     expect(Number((svg.querySelector(".ds-aictx__ring-fg")!.getAttribute("stroke-dasharray") ?? "").split(" ")[0])).toBeCloseTo(dash);
   });
 });
+  it("AiContextContent takes no placement (type-level): the standalone body has no popover to place", () => {
+    // @ts-expect-error placement is an AiContext prop, not an AiContextContent prop
+    void (() => <AiContextContent placement="top" usedTokens={1} maxTokens={2} />);
+  });
+

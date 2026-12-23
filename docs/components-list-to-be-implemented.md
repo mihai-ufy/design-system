@@ -1088,6 +1088,37 @@ library), colour picker / sonner extras stay deferred until asked for, and
 MUI X stays out of scope. Every other MUI/shadcn entry already has a
 component or an equivalent under another name.
 
+## Run 54 — twenty-seventh block run (no new component)
+
+Run 53 closed the *initial-open* audit, but a prop-by-prop scan of every exported
+prop against all 86 blocks (tag-aware, so a prop counts only when set on that
+component) still left 21 never-used props: three were dead — `AiContextContent`
+accepted `placement` though the standalone body renders no popover to place, and
+`MenubarContent`/`MenubarSubContent` inherited `disabled` from `ClassChildren`
+though a panel has no disabled state — and the rest were drawn behaviours, not
+plumbing. Refining the components first, then adding a block for the rest:
+
+| # | Block | Why |
+|---|---|---|
+| 54 | **`app-29` — Named fields, host-pinned alert** (Application) | One coherent review intake that needs all of them: a `Switch`-owned `AlertDialog` through controlled `open`/`onOpenChange` (action/cancel report back), a `Field` pinned to `id="app-29-coupon"` so its label, description and error ids derive from the host's name, label-less fields named only by `aria-label`/`aria-labelledby` (`NumberField` reporting `onInput`/`onKeyDown`, `Textarea`, `ModelSelector`/`ReasoningEffortSelector`), and external links carrying `target`/`rel` through `CardMedia`, `Item` and `SidebarMenuButton`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-29` answers with its 17 components in order. |
+
+Component refinement in the same run: `AiContextContent` now takes a named
+`AiContextContentProps` (every `AiContextProps` field except `placement`, written
+out so the CLI index still lists them), and `MenubarContent`/`MenubarSubContent`
+take named `MenubarContentProps`/`MenubarSubContentProps` (`class`/`children`
+only). The regenerated index is therefore *not* purely additive this time: the
+three dead props (`placement`, two `disabled`) disappear from it, and nothing
+else does. Two `@ts-expect-error` guards in `tests/AiContext.test.tsx` and
+`tests/Menubar.test.tsx` fail typecheck if either dead prop comes back.
+
+What was checked and left alone: `Popover`/`ContextMenu` `triggerClass` stay
+unexercised (styling hooks, as in runs 50–53), and `AppBar` `position="fixed"`
+stays unexercised on purpose (viewport pinning, as in runs 38–53). The `blocks`
+Bombadil spec passes against the built preview. `Form` stays deferred (no
+form-state library), colour picker / sonner extras stay deferred until asked
+for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
+component or an equivalent under another name.
+
 ## Rules for every run in this series
 
 One component per run, in the order above unless a run says why it picked differently.
