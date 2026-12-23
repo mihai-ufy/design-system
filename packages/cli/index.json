@@ -19589,6 +19589,140 @@
       ]
     },
     {
+      "id": "app-20",
+      "title": "Workshop enrolment",
+      "category": "Application",
+      "description": "A registration form that validates on submit, using every field's own error and invalid surface: text, number, select, radio, code, coupon, terms and a custom Field control.",
+      "file": "src/docs/pages/blocks/library/app-20.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ErrorMessage",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Note",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Grid",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "GridItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TextField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Label",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Textarea",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Field",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Select",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NativeSelect",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Radio",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DatePicker",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputOtp",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupAddon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupText",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupInput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",

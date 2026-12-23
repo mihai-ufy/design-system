@@ -651,6 +651,31 @@ form-state library), colour picker / sonner extras stay deferred until asked
 for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
 component or an equivalent under another name.
 
+## Run 43 — sixteenth block run (no new component)
+
+Run 42 closed the *fifteenth* variant audit, but its re-audit dismissed the
+remaining never-used props as "internal or callback-only". Re-checking the prop
+surfaces found drawn error behaviour in that dismissal: no block ever set
+`error` on `TextField`, `Textarea`, `NumberField`, `Select` or `Radio`, or
+`invalid` on `Checkbox`, `InputOtp`, `NativeSelect` or `InputGroup` — the only
+`aria-invalid` in any block was app-11 hand-setting it on a raw input. A
+registration form that validates on submit needs exactly that cluster, so this
+run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 43 | **`app-20` — Workshop enrolment** (Application) | One coherent enrolment that validates on submit, using every field's own error/invalid surface: `TextField` `error` (name, email, dietary) with `hint`, a `Label` `required`/`disabled` pair over a disabled invoice field, `NumberField` `error` above four places, `Textarea` `resize="vertical"` with `hint`/`error`, `Field` `error`/`disabled` custom controls, `Select` `description`/`error`, `NativeSelect` `invalid`, `Radio` `hint`/`error`, a `DatePicker` `max` with an `ErrorMessage`, `InputOtp` `invalid` unlocking a disabled `InputGroup`, an `InputGroup` `invalid` coupon (`WELCOME10`), `Checkbox` `description`/`invalid` plus a disabled one, and a disabled `Switch`. Fixing a field clears its error immediately; the summary `ErrorMessage` `size="md"` counts what is left. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 134 lines), and `ds template app-20` answers with its 25 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done, and every exported component already
+appears in a block. The remaining never-set props are genuinely internal,
+callback-only or default-state ones (`on*` handlers, `open`/`defaultOpen`
+controlled states, `class`/`style`) or viewport-pinning (`AppBar` /
+`BottomNavigation` `position="fixed"`), as in runs 38–42. `Form` stays
+deferred (no form-state library), colour picker / sonner extras stay deferred
+until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry
+already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
