@@ -21535,6 +21535,105 @@
       ]
     },
     {
+      "id": "app-27",
+      "title": "First day, at the edges",
+      "category": "Application",
+      "description": "A first-day welcome desk built on the edges the other blocks never drew: data-array fields (CommandItem keywords, ChartSeries colors, StepperStep icons and disabled steps, option descriptions and disabled options, a disabled TabItem) and boundary states — Progress and Gauge at 0 and 100, an unrated Rating, a one-page Pagination, a Slider pinned at min === max, and a Chart with no rows at all.",
+      "file": "src/docs/pages/blocks/library/app-27.tsx",
+      "components": [
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NavigationMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CommandMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stepper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Paper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Radio",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Choicebox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Select",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NativeSelect",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tabs",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Progress",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Gauge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Slider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Pagination",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chart",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
