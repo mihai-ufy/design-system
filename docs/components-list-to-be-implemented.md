@@ -389,6 +389,32 @@ form-state library), colour picker / sonner extras stay deferred until asked
 for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
 component or an equivalent under another name.
 
+## Run 36 — ninth block run (no new component)
+
+Run 35 left only functions, hooks, values and constants unshown. A fresh count
+against `packages/cli/index.json` (276 exports, 68 templates) found fifteen
+exports in no block, and only one of them is JSX: `QueueItem`, drawn only
+inside `Queue`/`QueueSection`. The rest are helpers a triage screen calls
+rather than renders, so this run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 36 | **`ai-08` — Diagnostics console** (AI) | One failed deploy, triaged end to end: a `SidebarProvider` whose `useSidebar` readout follows the `SidebarTrigger`, a follow-up queue of standalone `QueueItem` rows (toggle/remove, attachments), a `Terminal` whose `parseAnsi` spans are shown beside it, a `parseStackTrace` summary over a `StackTrace`, a `buildFileTree` count over a selectable `FileTree`, an icon picker driven by `ICON_NAMES`/`ICON_LIBRARIES`/`DEFAULT_ICON_LIBRARY` with `resolveIcon` reporting where each glyph resolved, and a `createCopy` report button plus `toast`/`Toaster` filing. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (`ds template ai-08`, 13 JSX parts — the helpers are calls and readouts, not JSX, so the index counts only the rendered parts). |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. Refining components while here:
+`Icon.css` sized every icon off `--ds-icon-size-*` with no fallback, so when
+the build drops the token `:root` rule (the run-28 build-pipeline quirk) an
+icon fell back to its intrinsic 24-unit viewBox and blew previews out —
+`ChainOfThought`'s chevron measured 317px in `ai-04`/`app-12` and `app-13`
+overflowed by 43px. Each size now carries its token value as a px fallback
+(`var(--ds-icon-size-sm, 16px)` and friends), so the tokens still win when
+present and icons never go intrinsic; every block fits at 390/768/1280px and
+the `blocks` Bombadil spec passes against the built preview. `Form` stays
+deferred (no form-state library), colour picker / sonner extras stay deferred
+until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry
+already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
