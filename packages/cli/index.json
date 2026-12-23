@@ -3998,7 +3998,7 @@
           "name": "triggerClass",
           "type": "string",
           "required": false,
-          "description": "Replaces the trigger area's class (`ds-context-menu__trigger`, a dashed box at least 120px tall) and its styles."
+          "description": "Replaces the trigger area's class (`ds-context-menu__trigger`, a dashed box at least 120px tall) and its styles. A blank or non-string value reads as the default, as in `Popover`/`Menu`."
         }
       ],
       "tokens": [
@@ -21782,6 +21782,65 @@
         },
         {
           "name": "SidebarMenuButton",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "app-30",
+      "title": "Host-styled triggers, pinned bar",
+      "category": "Application",
+      "description": "The last three prop names no block ever set, plus the one value every run left alone: a Popover and a ContextMenu whose triggers are restyled wholesale through triggerClass (replacing, not extending, the default trigger styles), a Textarea named only by aria-labelledby, and an AppBar switched between static and fixed — fixed gated behind a switch, as in app-28, so it pins to the viewport only when the host asks.",
+      "file": "src/docs/pages/blocks/library/app-30.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AppBar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "IconButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Popover",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ContextMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Textarea",
           "required": true,
           "count": 1
         }
