@@ -8,10 +8,12 @@ import { cleanString as cleanId, nonBlank as named } from "./sanitize";
 export interface NativeSelectOption {
   value: string;
   label: string;
+  /** Only boolean `true` disables the option. */
   disabled?: boolean;
 }
 export interface NativeSelectGroup {
   label: string;
+  /** Only boolean `true` disables the group. */
   disabled?: boolean;
   options: NativeSelectOption[];
 }
@@ -42,7 +44,7 @@ function cleanOption(o: unknown): CleanOption | undefined {
   const r = o as Record<string, unknown>;
   const value = typeof r.value === "string" ? r.value : typeof r.value === "number" && Number.isFinite(r.value) ? String(r.value) : undefined;
   if (value === undefined || typeof r.label !== "string" || !r.label.trim()) return undefined;
-  return { value, label: r.label, disabled: r.disabled ? true : undefined };
+  return { value, label: r.label, disabled: r.disabled === true ? true : undefined };
 }
 
 /**
@@ -58,7 +60,7 @@ function cleanOptions(raw: unknown): CleanEntry[] | undefined {
       const options = ((entry as { options: unknown[] }).options.map(cleanOption).filter((o): o is CleanOption => o !== undefined));
       if (!options.length) continue;
       const label = (entry as { label?: unknown }).label;
-      if (typeof label === "string" && label.trim()) out.push({ group: label, disabled: (entry as { disabled?: unknown }).disabled ? true : undefined, options });
+      if (typeof label === "string" && label.trim()) out.push({ group: label, disabled: (entry as { disabled?: unknown }).disabled === true ? true : undefined, options });
       else out.push(...options);
     } else {
       const o = cleanOption(entry);

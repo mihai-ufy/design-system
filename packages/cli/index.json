@@ -23007,6 +23007,85 @@
       ]
     },
     {
+      "id": "app-39",
+      "title": "Four at once",
+      "category": "Application",
+      "description": "A sign-off ledger where the last never-drawn combinations are four decisions on one tag: checkboxes that are mixed, locked, invalid and required (or checked, or preset, in the same four), and a list row that is dense, gutterless, disabled and selected at once. A boolean-quadruple audit of all 96 blocks left only these coherent quadruples — the rest are the same state written twice, or a state that contradicts itself. The rest of the ledger is supporting locked controls at their drawn sizes.",
+      "file": "src/docs/pages/blocks/library/app-39.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "List",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItemButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItemText",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NativeSelect",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Select",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
