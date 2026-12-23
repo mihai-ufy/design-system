@@ -1119,7 +1119,47 @@ form-state library), colour picker / sonner extras stay deferred until asked
 for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
 component or an equivalent under another name.
 
+## Run 55 — twenty-eighth block run (no new component)
+
+Run 54 closed the *initial-open* and dead-prop audits, but its dismissal of the
+last never-used props as "styling hooks" was re-checked with a tag-aware audit
+built on the index generator's own `readTag`/`blank` readers (a prop counts only
+when set on that component, bare shorthand included), over every exported prop
+in `packages/cli/index.json` against all 87 blocks. Excluding the generic
+`children`/`class`/`style`, exactly three prop *names* were still in no block —
+`Popover.triggerClass`, `ContextMenu.triggerClass` and
+`Textarea.aria-labelledby` — plus one prop *value* every run left alone,
+`AppBar position="fixed"`. A desk whose triggers belong to the host needs
+exactly that cluster, so this run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 55 | **`app-30` — Host-styled triggers, pinned bar** (Application) | One coherent note desk that needs all of them: a `Popover` and a `ContextMenu` restyled wholesale through `triggerClass` (the custom classes carry the whole trigger — primary pill, filled panel — because the default trigger class is replaced, not extended, with a default-trigger `Popover` beside it for contrast), a `Textarea` named only by `aria-labelledby` (no `label`, no `aria-label`), and an `AppBar` switched between `static` and `fixed`, defaulting to `static` and reserving its line with a spacer while pinned, as `app-28` gated `BottomNavigation`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-30` answers with its 10 components in order. |
+
+Component refinement in the same run: `ContextMenu` was the only `triggerClass`
+consumer without the blank guard `Popover` and `Menu` already have — `props.triggerClass ?? "ds-context-menu__trigger"`
+let `""` (or whitespace) unstyle the trigger entirely. It now reads a blank or
+non-string value as the default, the same accessor as `Popover`; the
+regenerated index changes only that prop's description. No unit test was added
+for the block, per the brief; the guard is covered by the existing
+`ContextMenu` suite, which passes.
+
+What was checked and left alone: with `app-30` no exported prop name (outside
+`children`/`class`/`style`) is in no block, and every prop value that draws a
+behaviour distinct from a default is drawn somewhere; the rest are `class`
+styling hooks, `aria-*` pass-throughs on parents that already draw them,
+callbacks already drawn as readouts, or defaults. `Form` stays deferred (no
+form-state library), colour picker / sonner extras stay deferred until asked
+for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
+component or an equivalent under another name. `npm run typecheck`, `npm test`
+(2436 tests) and `npm run test:cli` (697) pass, and the `blocks` Bombadil spec
+passes against the built preview; live, the custom triggers render, the
+`Popover` opens from its host-styled trigger, the `Textarea` carries only
+`aria-labelledby`, and flipping the switch computes the `AppBar` to `fixed`
+with zero horizontal overflow.
+
 ## Rules for every run in this series
+
 
 One component per run, in the order above unless a run says why it picked differently.
 Each run, following `CONTRIBUTING.md`:
