@@ -415,6 +415,38 @@ deferred (no form-state library), colour picker / sonner extras stay deferred
 until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry
 already has a component or an equivalent under another name.
 
+## Run 37 — tenth block run (no new component)
+
+Run 36 cleared every export by *presence* — every name appears in some block's
+source — but a fresh variant audit found the behaviours those exports exist for
+still missing from every block: a range `Slider` tuple, `Combobox`
+`allowCustomValue`, a vertical `nonLinear` `Stepper`, read-only `Rating`,
+deletable `Chip` (`onDelete`), `Timeline` `position="alternate"` at `size="large"`,
+`MobileStepper` `variant="text"`/`"progress"`, `NumberField` `decimalScale`,
+`Paper` `variant="outlined"`, `CardMedia` `href`, `Toolbar` `variant="dense"` with
+`disableGutters`, a sticky `AppBar` with `elevation`, `IconButton` `shape="circle"`
+beside `"square"`, `Link` `color`/`underline`, `ToggleGroup` `type="multiple"`,
+`FormGroup` `row`/`error`, a `Fab` at `size="lg"`, and `BottomNavigation`
+`showLabels`. A used-car search needs all of them at once, so this run adds a block
+instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 37 | **`app-14` — Used-car marketplace** (Application) | One coherent search that needs all of them: a sticky `AppBar` (`elevation={2}`) with circle/square `IconButton`s over a dense, gutterless `Toolbar`; a `Paper` outlined filter stack (range `Slider`, free-solo `Combobox`, multiple `ToggleGroup`, `NumberField` `decimalScale={0}`) whose restrictions become deletable `Chip`s; listing `Card`s with `CardMedia` `href`, read-only half-step `Rating`s and heart toggles; an alternate/large `Timeline` history for the selected car; a `MobileStepper` `progress` buying flow ending in a `FormGroup` `row` offer (`decimalScale={2}`, error under 85% of asking); a vertical `nonLinear` `Stepper` sell checklist; an extended `size="lg"` `Fab`; a `showLabels` `BottomNavigation`; and a dismissible `Note` with an `icon` and a coloured `Link`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-14` answers with its 30 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done, and all 276 exports already appear in a
+block by name; this run closes the *variant* gap instead, not a presence gap.
+`MobileStepper` `variant="text"` stays unexercised (the buying flow uses
+`"progress"`; `"text"` is a one-word change of the same indicator), and
+`Masonry` breakpoint counts and `SwipeableDrawer` `disableSwipeTo*` stay as in
+their docs pages. The `blocks` Bombadil spec passes against the dev server and
+the block measures zero horizontal overflow at 390/768/1280px (content ~3,450px
+tall, so the stage scrolls vertically). `Form` stays deferred (no form-state
+library), colour picker / sonner extras stay deferred until asked for, and MUI X
+stays out of scope. Every other MUI/shadcn entry already has a component or an
+equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
