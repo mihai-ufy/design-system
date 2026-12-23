@@ -828,6 +828,47 @@ extras stay deferred until asked for, and MUI X stays out of scope. Every
 other MUI/shadcn entry already has a component or an equivalent under another
 name.
 
+## Run 48 — twenty-first block run (no new component)
+
+Run 47 closed the *twentieth* variant audit, but its re-audit dismissed the
+remaining never-used props as "initial-open `defaultOpen`/`open` on `Popover`,
+`Drawer`, `SpeedDial` and `Tooltip`". A per-component re-audit — a JSX tag scan
+that handles template literals and nested elements, so a prop counts only when
+set on that component, not on any other with the same name — found drawn
+behaviours in that dismissal: no block ever *disabled* a menubar trigger, a
+menubar checkbox/radio item, a context menu, a model or effort selector, a
+number field, a rating, a questionnaire, a mobile stepper, an item, or a
+`PromptInput`'s controlled files; nor *initialised* a `SidebarProvider`
+closed, a `SpeedDial`, `Popover` or `Tooltip` open, or a `Plan`/`Task`/`Tool`/
+`Sources`/`Subagent`/`TraceCollapsible` from `defaultOpen`; nor set
+`NumberField` `defaultValue`, `Checkbox`/`Switch` `title`, `SwipeableDrawer`
+`actions`, `IconProvider` `set`, or a `CommandMenu` `placeholder`. A shift
+handover left settled needs exactly that cluster at once, so this run adds a
+block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 48 | **`app-23` — Handover, settled** (Application) | One coherent handover the outgoing shift left settled: a `SidebarProvider` starting `defaultOpen={false}`, a `Menubar` whose `Archive` trigger, checkbox and radio items are disabled beside a `MenubarSub` starting `defaultOpen`, disclosures left open/closed by `defaultOpen` (`Plan`/`Task` collapsed, `Tool`/`Sources`/`Subagent`/`TraceCollapsible` open), a `SpeedDial` starting `defaultOpen`, a `Popover` and `Tooltip` starting `defaultOpen`, and the locked half — `disabled` `ModelSelector`/`ReasoningEffortSelector`/`NumberField` (`defaultValue={12}`)/`Rating`/`PromptInput` (controlled `files`, `defaultValue`)/`Questionnaire`/`MobileStepper`/`ContextMenu`/`Item`, `title`-titled `Checkbox`/`Switch`, a `SwipeableDrawer` with footer `actions`, an `IconProvider` `set={tabler}` subtree, and a `CommandMenu` with a custom `placeholder`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 329 lines), and `ds template app-23` answers with its 64 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The remaining never-used props are
+modal-at-mount equivalents (`defaultOpen`/`open` on `AlertDialog`, `Drawer`,
+`Modal`, `SwipeableDrawer` and `CommandMenu` — opening a modal at mount fights
+every other control on the page, as in runs 45–47), styling-only hooks
+(`Menu`/`Popover`/`ContextMenu` `triggerClass`), controlled equivalents of the
+initial states drawn here (`SpeedDial`/`Tooltip`/`SidebarProvider`/`MenubarSub`
+`open`), or props the component accepts but does not draw (`MenubarContent`/
+`MenubarSubContent` `disabled` and `AiContextContent` `placement` are ignored
+by their renderers, so a block could not show them). `AppBar`/`BottomNavigation`
+`position="fixed"` stays unexercised on purpose (viewport pinning, as in runs
+38–47). The `blocks` Bombadil spec passes against the built preview, and
+`app-23` measures zero horizontal overflow at 390/768/1280px. No component
+needed refining: the first typecheck surfaced only this block's own missing
+`ItemTitle` import, fixed in the block. `Form` stays deferred (no form-state
+library), colour picker / sonner extras stay deferred until asked for, and MUI
+X stays out of scope. Every other MUI/shadcn entry already has a component or
+an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
