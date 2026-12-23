@@ -5,7 +5,7 @@ import type { JSX } from "@solidjs/web";
 export interface StatusDotProps extends JSX.HTMLAttributes<HTMLSpanElement> {
   /** Dot color (default "neutral", the muted text color). An unknown tone reads as "neutral". */
   tone?: "neutral" | "info" | "success" | "warning" | "danger";
-  /** Animate a pulse to signal live activity (default false); off under reduced motion. */
+  /** Animate a pulse to signal live activity (default false); off under reduced motion. Only boolean `true` counts. */
   pulse?: boolean;
   /** Accessible name: the dot becomes role="img" with this aria-label. Without it (or with a blank one) the dot is aria-hidden (decorative). */
   label?: string;
@@ -28,7 +28,7 @@ export function StatusDot(props: StatusDotProps) {
       role={labelled() ? "img" : undefined}
       aria-label={labelled() ? props.label : undefined}
       aria-hidden={labelled() ? undefined : "true"}
-      class={["ds-status-dot", `ds-status-dot--${tone()}`, props.pulse && "ds-status-dot--pulse", props.class]}
+      class={["ds-status-dot", `ds-status-dot--${tone()}`, props.pulse === true && "ds-status-dot--pulse", props.class]}
     />
   );
 }
