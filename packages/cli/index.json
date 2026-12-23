@@ -20709,6 +20709,335 @@
       ]
     },
     {
+      "id": "app-23",
+      "title": "Handover, settled",
+      "category": "Application",
+      "description": "A shift handover the outgoing shift left settled: disclosures, a speed dial, a popover and a tooltip all start open, the model, effort, count and rating are locked, and the archive menu, context menu and command palette stay disabled or read-only.",
+      "file": "src/docs/pages/blocks/library/app-23.tsx",
+      "components": [
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarProvider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "IconButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menubar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarCheckboxItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSeparator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarLabel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarRadioGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarRadioItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSub",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSubTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSubContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Plan",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Task",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TaskTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TaskContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TaskItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TaskItemFile",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tool",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToolHeader",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToolContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToolOutput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Sources",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SourcesTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SourcesContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Source",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Subagent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Trace",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsible",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsibleTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceLine",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceTitle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsibleContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceDescription",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Popover",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ModelSelector",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ReasoningEffortSelector",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "PromptInput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Questionnaire",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MobileStepper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SpeedDial",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SwipeableDrawer",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ContextMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Item",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemMedia",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemTitle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemDescription",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "IconProvider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CommandMenu",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
