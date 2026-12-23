@@ -783,6 +783,51 @@ stay deferred until asked for, and MUI X stays out of scope. Every other
 MUI/shadcn entry already has a component or an equivalent under another
 name.
 
+## Run 47 — twentieth block run (no new component)
+
+Run 46 closed the *nineteenth* variant audit, but its re-audit dismissed the
+remaining never-used props as "callbacks, `name`/`value` form plumbing,
+`target`/`rel` pass-throughs and `aria-*` attributes, or the `defaultOpen`
+initial-state equivalents of the controlled forms drawn there". Re-checking
+the prop surfaces with a JSX-only scan (shorthand attributes at the end of an
+opening tag, plus data-array options) found drawn behaviours in that
+dismissal: no block ever *initialised* a control from a saved value —
+`Menubar` `defaultValue`, `Stepper` `defaultActiveStep`, `Combobox` /
+`MultiSelect` / `DatePicker` / `InputOtp` / `ToggleGroup` /
+`BottomNavigation` `defaultValue` — nor disabled a whole control or a single
+option (`DatePicker` / `InputOtp` / `ToggleGroup` / `Tabs` / `Menu` /
+`SpeedDial` / `Fab` / `IconButton` / `Tooltip` `disabled`, `Radio` /
+`Choicebox` option `disabled`, `AccordionItem` / `FormGroup` / `ListItem` /
+`ListItemButton` `disabled`, a disabled `BottomNavigation` item), nor drew
+`Breadcrumb` `label`, a `wrap`ping `Table`/`TableHeaderCell`/`TableCell`, an
+explicit `ButtonGroupSeparator` `orientation` in a vertical group, a
+`ResizableHandle` `disabled`, or `Feedback` `label`/`placeholder` /
+`RelativeTimeCard` `locale`/`now`. A shared front-desk terminal needs
+exactly that cluster at once, so this run adds a block instead of another
+component:
+
+| # | Block | Why |
+|---|---|---|
+| 47 | **`app-22` — Front-desk terminal, admin-locked** (Application) | One coherent terminal that restores the admin's saved defaults on load and locks what staff may not change: a `Breadcrumb` with a `label` and a `Menubar` opening on `defaultValue="display"`, a `Stepper` starting at `defaultActiveStep={2}`, a `Combobox`, `MultiSelect`, `DatePicker`, `InputOtp`, `ToggleGroup` and `BottomNavigation` (one item `disabled`) all initialised from `defaultValue`, then the locked half — `disabled` `DatePicker`/`InputOtp`/`Menu`/`Tooltip`/`IconButton`/`Fab`/`SpeedDial`/`Tabs`/`ToggleGroup`/`FormGroup`, a `disabled` `Radio` group and a `Radio`/`Choicebox` with a `disabled` option, a `disabled` `AccordionItem`, `dense`/`disableGutters` `ListItem`s and a `disabled` `ListItemButton`, a vertical `ButtonGroup` split by an `orientation="horizontal"` `ButtonGroupSeparator`, a `wrap`ping `Table` with wrapped header and body cells, a `disabled` `ResizableHandle`, and `Feedback` with a custom `label`/`placeholder` beside a `RelativeTimeCard` pinned by `locale`/`now`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 299 lines), and `ds template app-22` answers with its 58 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The remaining never-used props are
+callbacks, `name`/`value` form plumbing, `target`/`rel` pass-throughs,
+`aria-*` attributes, or initial-open `defaultOpen`/`open` on `Popover`,
+`Drawer`, `SpeedDial` and `Tooltip` — the same initial-state equivalents of
+the controlled forms drawn in runs 45–46, and opening a modal drawer or a
+popover at mount would fight the `Menubar` `defaultValue` already drawn
+here; `AppBar`/`BottomNavigation` `position="fixed"` stays unexercised on
+purpose (viewport pinning, as in runs 38–46). The `blocks` Bombadil spec
+passes against the built preview (60s), and `app-22` measures zero
+horizontal overflow at 390/768/1280px. No component needed refining: the
+first typecheck surfaced only this block's own missing `For` import and
+three icon names outside the catalog, fixed in the block.
+`Form` stays deferred (no form-state library), colour picker / sonner
+extras stay deferred until asked for, and MUI X stays out of scope. Every
+other MUI/shadcn entry already has a component or an equivalent under another
+name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
