@@ -21634,6 +21634,85 @@
       ]
     },
     {
+      "id": "app-28",
+      "title": "First paint, open on load",
+      "category": "Application",
+      "description": "What a host sees before any interaction: a Modal, AlertDialog, Drawer, SwipeableDrawer and CommandMenu each start open on mount through defaultOpen (remounted one at a time, so they never stack), the same dialogs run host-controlled through open and onOpenChange, an AppBar pins absolutely inside its own host, and a BottomNavigation switches between static and fixed.",
+      "file": "src/docs/pages/blocks/library/app-28.tsx",
+      "components": [
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Modal",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AlertDialog",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Drawer",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SwipeableDrawer",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "CommandMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AppBar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "IconButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BottomNavigation",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",

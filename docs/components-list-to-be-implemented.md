@@ -1050,6 +1050,44 @@ sonner extras stay deferred until asked for, and MUI X stays out of scope.
 Every other MUI/shadcn entry already has a component or an equivalent under
 another name.
 
+## Run 53 — twenty-sixth block run (no new component)
+
+Run 52 closed the data-array and boundary-state audits, but its dismissal of
+modal-at-mount `open`/`defaultOpen` on `AlertDialog`/`Drawer`/`Modal`/
+`SwipeableDrawer`/`CommandMenu` — "opening a modal at mount fights every other
+control on the page" — only holds for a page that shows several at once. A
+block whose whole job is first paint, remounting one dialog at a time so
+`defaultOpen` really fires on mount, is the host for exactly that dismissal:
+no block had ever set `defaultOpen` (or controlled `open`) on any of the five,
+and none had drawn `AppBar` `position="absolute"` or `BottomNavigation`
+`position="fixed"`:
+
+| # | Block | Why |
+|---|---|---|
+| 53 | **`app-28` — First paint, open on load** (Application) | One coherent launch desk that needs all of them: a launcher mounts a `Modal`, `AlertDialog`, `Drawer`, `SwipeableDrawer` or `CommandMenu` with `defaultOpen` (the Modal is open on first paint; picking again unmounts and remounts, so the initial state replays instead of stacking), the same three run host-controlled through `open`/`onOpenChange` pinned by switches, an `AppBar` pins `position="absolute"` inside a bordered host so it stays on the host, not the viewport, and a `BottomNavigation` switches between `static` and `fixed` behind a host switch. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 79 lines), and `ds template app-28` answers with its 14 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The two props runs 48–50 called dead
+were re-verified in source, not assumed: `AiContextContent` takes the shared
+`AiContextProps` (so `placement` is in its index entry) but the standalone
+body renders no `Popover` to place, and `MenubarContent`/`MenubarSubContent`
+inherit `disabled` from the shared `ClassChildren` interface but render
+`MenuContent`, which has no disabled concept — neither is a block-visible
+behaviour, so neither was forced. `AppBar` `position="fixed"` stays
+unexercised on purpose (viewport pinning, as in runs 38–52; the block uses
+the contained `absolute` pin and gates `BottomNavigation` `fixed` behind a
+switch instead). The remaining never-drawn values are `class`/`triggerClass`
+styling hooks, `rel`/`target` pass-throughs on parents that already draw
+them, `aria-*` plumbing, callbacks already drawn as readouts, and defaults.
+The `blocks` Bombadil spec passes against the built preview (60s), `app-28`
+measures zero horizontal overflow at 390/768/1280px, and closing the initial
+Modal then picking the AlertDialog was exercised live — the dialog opens on
+mount, not on a trigger. No component needed refining: the first typecheck
+passed on the block as written. `Form` stays deferred (no form-state
+library), colour picker / sonner extras stay deferred until asked for, and
+MUI X stays out of scope. Every other MUI/shadcn entry already has a
+component or an equivalent under another name.
+
 ## Rules for every run in this series
 
 One component per run, in the order above unless a run says why it picked differently.
