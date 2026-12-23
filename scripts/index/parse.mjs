@@ -24,7 +24,8 @@ export function blank(source) {
     } else if (c === "/" && source[i + 1] === "*") {
       while (i < source.length && !(source[i] === "*" && source[i + 1] === "/")) { if (source[i] !== "\n") out[i] = " "; i++; }
       for (let k = 0; k < 2 && i < source.length; k++, i++) if (source[i] !== "\n") out[i] = " ";
-    } else if (c === '"' || c === "'" || c === "`") quote();
+    } else if ((c === '"' || c === "'") && /[A-Za-z0-9_$]/.test(source[i - 1] ?? "") && /[A-Za-z0-9_$]/.test(source[i + 1] ?? "")) i++; // a quote inside a word ("host's", JSX text) opens no string
+    else if (c === '"' || c === "'" || c === "`") quote();
     else i++;
   }
   return out.join("");
@@ -243,6 +244,7 @@ export function jsxUsages(source) {
     let i = 0;
     while (i < b.length) {
       const c = b[i];
+      if ((c === '"' || c === "'") && /[A-Za-z0-9_$]/.test(b[i - 1] ?? "") && /[A-Za-z0-9_$]/.test(b[i + 1] ?? "")) { i++; continue; } // a quote inside a word opens no string
       if (c === '"' || c === "'" || c === "`") { i = skipString(b, i); continue; }
       if (c === "<" && /[A-Za-z_]/.test(b[i + 1] ?? "")) {
         const tag = readTag(b, i);
