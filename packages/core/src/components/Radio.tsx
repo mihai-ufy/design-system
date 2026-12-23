@@ -30,9 +30,9 @@ export interface RadioProps {
   orientation?: "vertical" | "horizontal";
   /** Text and circle size. Default "md". */
   size?: "sm" | "md";
-  /** Disables every option. Default false. */
+  /** Disables every option. Default false; only boolean `true` counts. */
   disabled?: boolean;
-  /** Sets aria-required on the group and required on every input. Default false. */
+  /** Sets aria-required on the group and required on every input. Default false; only boolean `true` counts. */
   required?: boolean;
   /** Form name shared by the inputs, also the prefix of the label and hint/error ids: keep it unique on the page. Default generated. */
   name?: string;
@@ -53,7 +53,7 @@ export function Radio(props: RadioProps) {
       aria-labelledby={props.label ? `${name()}-label` : undefined}
       aria-describedby={props.error || props.hint ? `${name()}-desc` : undefined}
       aria-invalid={props.error ? "true" : undefined}
-      aria-required={props.required ? "true" : undefined}
+      aria-required={props.required === true ? "true" : undefined}
       class={["ds-radio", `ds-radio--${props.size === "sm" ? "sm" : "md"}`, `ds-radio--${props.orientation === "horizontal" ? "horizontal" : "vertical"}`, props.class]}
     >
       <Show when={props.label}><span id={`${name()}-label`} class="ds-field__label">{props.label}</span></Show>
@@ -66,8 +66,8 @@ export function Radio(props: RadioProps) {
               name={name()}
               value={o.value}
               checked={value() === o.value}
-              disabled={props.disabled || o.disabled}
-              required={props.required}
+              disabled={props.disabled === true || o.disabled === true}
+              required={props.required === true}
               onChange={() => setValue(o.value)}
             />
             <span class="ds-radio__control" aria-hidden="true" />

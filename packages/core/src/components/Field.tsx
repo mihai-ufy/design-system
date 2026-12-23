@@ -25,7 +25,7 @@ export interface FieldProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ch
   error?: JSX.Element;
   /** Label above the control, or in a column beside it (`--ds-formfield-label-width`, 10rem when unset). Default "vertical". */
   orientation?: "vertical" | "horizontal";
-  /** Shows an asterisk (hidden from assistive tech) after the label and passes required to the control. Default false. */
+  /** Shows an asterisk (hidden from assistive tech) after the label and passes required to the control. Default false; only boolean `true` counts. */
   required?: boolean;
   /** Passes disabled to the control and dims the label. Default false. Only boolean `true` counts. */
   disabled?: boolean;
@@ -50,7 +50,7 @@ export function Field(props: FieldProps) {
     get id() { return id(); },
     get "aria-describedby"() { return describedBy(); },
     get "aria-invalid"() { return props.error ? "true" : undefined; },
-    get required() { return props.required || undefined; },
+    get required() { return props.required === true ? true : undefined; },
     get disabled() { return props.disabled === true ? true : undefined; },
   };
   const kids = () => {

@@ -1412,6 +1412,45 @@ Every other MUI/shadcn entry already has a component or an equivalent under
 another name.
 
 
+## Run 63 — thirty-sixth block run (no new component)
+
+Run 62 closed *boolean pairs*, but its re-audit never looked at the two levels
+below them: boolean *triples* (three booleans on one tag) and boolean-plus-union
+pairs (a boolean with a non-default union value on one tag). A tag-aware scan of
+every boolean triple against all 95 blocks found only 51 missing, most of them
+the same state written two ways (`checked` with `defaultChecked`, `open` with
+`defaultOpen`) or a contradiction (`disabled` with `checked`/`indeterminate`
+already drawn in run 62). A boolean-plus-union scan found 152 missing pairs,
+most a default `md`/`default`/`horizontal` value paired with anything, a
+`Text` typographic axis, or a viewport-pinned `position="fixed"`. A handover
+terminal draws the coherent residue of both:
+
+| # | Block | Why |
+|---|---|---|
+| 63 | **`app-38` — Locked in, at every size** (Application) | One signed-off terminal that needs the residue at once: small checked/mixed/required `Checkbox`es, a small checked and a large preset `Switch`, a small disabled/required vertical `Radio`, small disabled `Select`, large full-width invalid `NativeSelect`, small disabled and large read-only `NumberField`s, explicit medium read-only/disabled `Rating`s, a disabled large vertical outline `ToggleGroup` beside preset `Toggle`s, horizontal disabled/required `Field`s, ghost/small loading `Button`s, a full-width primary `Button`, interactive flat/muted `Card`s at `padding="md"`, a medium primary `showValue` `Progress` and a small primary `showValue` `Spinner`, dense/gutterless `ListItem`s (disabled, and selected), a danger/inset/disabled `MenubarItem`, mixed-invalid-required `Checkbox` triples, an arrow `defaultOpen` `Popover` at `bottom-start`, drawers opening `defaultOpen` on the physical left/right/bottom, inverted toggle `Tooltip`s (host-open, and disabled), a busy `MessageScroller` at `defaultScrollPosition="end"`, static text/circle `Skeleton`s, an explicit medium striped/hoverable/wrapping plain-header `Table`, a wrapping column `Stack`, a pointer-proof start `InputGroupAddon`, and truncated/mono `Text` axes drawn together. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (96 templates), and `ds template app-38` answers with its 45 components in order. |
+
+Component refinement in the same run: `Field` `required` and `Radio`
+`required`/`disabled` (group and option) were the last public controls still
+reading those flags truthily — `Field` passed any truthy value through its
+control getter, and `Radio` set `aria-required`/`required`/`disabled` on any
+truthy value, while `Checkbox`, `Switch` and `Label` already guard with
+`=== true`. All three now count only boolean `true`; the regenerated index
+changes only those three prop descriptions, and the existing `Field` and
+`Radio` suites pass unchanged (no new unit test, per the brief).
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The remaining boolean triples are
+same-state duplicates (`checked`+`defaultChecked`, `open`+`defaultOpen`, …)
+or initial-open forms of controlled disclosures already drawn; the remaining
+boolean-plus-union pairs are defaults, `Text` axes, `Stepper` `alternativeLabel`
+on a vertical orientation (dead, as in run 32), or viewport-pinning
+(`AppBar`/`BottomNavigation` `position="fixed"`), as in runs 38–62. The
+`blocks` Bombadil spec passes against the built preview. `Form` stays
+deferred (no form-state library), colour picker / sonner extras stay
+deferred until asked for, and MUI X stays out of scope. Every other
+MUI/shadcn entry already has a component or an equivalent under another
+name.
+
 ## Rules for every run in this series
 
 
