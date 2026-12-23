@@ -245,10 +245,10 @@ export function jsxUsages(source) {
       // A tag is JSX when it closes itself, is followed by an attribute, a child tag or whitespace, or carries the
       // `when`/`each` of a control-flow component; a `<T>` type argument has none of those.
       const looksJsx = tag.selfClosing || tag.attrs.length > 0 || tag.conditional || after === "" || /[\s>/]/.test(after)
-        || after === "<" || /^[A-Za-z.]/.test(b[tag.end] ?? "");
+        || after === "<" || after === "{" || /^[A-Za-z.]/.test(b[tag.end] ?? "");
       if (looksJsx && tag.name) {
         record(tag.name, i);
-        if (!tag.selfClosing) stack.push({ element: true, conditional: conditional() || CONDITIONAL_TAGS.has(tag.name.split(".").pop()) || tag.conditional });
+        if (!tag.selfClosing) stack.push({ name: tag.name.split(".").pop(), element: true, conditional: conditional() || CONDITIONAL_TAGS.has(tag.name.split(".").pop()) || tag.conditional });
       }
       i = tag.end;
       continue;

@@ -149,6 +149,32 @@ test("the generator lists a template's components in order, required or optional
   }
 });
 
+test("a template's component is listed even when its only child is an expression", () => {
+  const f = fixture();
+  try {
+    // `<Tag>{1}</Tag>` reads as a type argument unless `{` counts as a child: the tag was dropped from the template.
+    f.edit("src/docs/pages/blocks/library/sample-01.tsx", "<Tag />", "<Tag>{1}</Tag>");
+    assert.equal(f.generate().status, 0);
+    const built = JSON.parse(readFileSync(f.out, "utf8"));
+    assert.deepEqual(built.templates[0].components.find((c) => c.name === "Tag"), { name: "Tag", required: false, count: 1 });
+  } finally {
+    rmSync(f.dir, { recursive: true, force: true });
+  }
+});
+
+test("a component used outside a branch is required, even after a branch", () => {
+  const f = fixture();
+  try {
+    // The unpopped `<Show>` frame used to keep everything after it "conditional", so this second use never flipped `required`.
+    f.edit("src/docs/pages/blocks/library/sample-01.tsx", "</Show>", "</Show>\n      <Tag />");
+    assert.equal(f.generate().status, 0);
+    const built = JSON.parse(readFileSync(f.out, "utf8"));
+    assert.deepEqual(built.templates[0].components.find((c) => c.name === "Tag"), { name: "Tag", required: true, count: 1 });
+  } finally {
+    rmSync(f.dir, { recursive: true, force: true });
+  }
+});
+
 test("a template that imports something the index does not know stops the generator", () => {
   const f = fixture();
   try {
