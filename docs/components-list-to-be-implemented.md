@@ -1451,6 +1451,38 @@ deferred until asked for, and MUI X stays out of scope. Every other
 MUI/shadcn entry already has a component or an equivalent under another
 name.
 
+## Run 64 — thirty-seventh block run (no new component)
+
+Run 63 closed *boolean triples* and boolean-plus-union pairs. Going one level deeper —
+boolean *quadruples*, four booleans on one tag — a tag-aware scan of every component
+with four or more boolean props against all 96 blocks found the remaining quadruples
+mostly the same state written two ways (`checked` with `defaultChecked`, `open` with
+`defaultOpen`) or a contradiction (`disabled` asked to be open). Two coherent families
+were left, verified by grep rather than by the scan alone:
+
+| # | Block | Why |
+|---|---|---|
+| 64 | **`app-39` — Four at once** (Application) | One sign-off ledger that needs all four at once: `Checkbox`es that are `indeterminate`/`checked`/`defaultChecked` **and** `disabled`, `invalid` and `required` (the small one too — `size="sm"` with all four flags), and a `ListItemButton` that is `dense`, `disableGutters`, `disabled` **and** `selected` (its three-flag forms were drawn in runs 56–63, never all four). The rest of the ledger is supporting locked controls, including a `disabled` `invalid` large full-width `NativeSelect` — a disabled `NativeSelect` had never been drawn at all. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 79 lines; 97 templates), and `ds template app-39` answers with its 14 components in order. |
+
+Component refinement in the same run: `NativeSelect`'s option cleaner was the last
+one still reading `disabled` truthily — `Select`, `Combobox`, `Choicebox` and
+`ToggleGroup` all require boolean `true` for an option's `disabled`, but
+`NativeSelect` accepted any truthy value for both option and group entries, so a
+truthy string such as `"false"` disabled the option. Both now require `=== true`,
+as the rest of the catalog does; the regenerated index is unchanged for the
+component (the fields live on the option interfaces), and the existing
+`NativeSelect` suite passes unchanged (no new unit test, per the brief).
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The remaining boolean quadruples are
+same-state duplicates, `checked` with `indeterminate`, or a disabled control asked
+to be open; `AppBar`/`BottomNavigation` `position="fixed"` stays unexercised on
+purpose (viewport pinning, as in runs 38–63). The `blocks` Bombadil spec passes
+against the built preview. `Form` stays deferred (no form-state library), colour
+picker / sonner extras stay deferred until asked for, and MUI X stays out of scope.
+Every other MUI/shadcn entry already has a component or an equivalent under another
+name.
+
 ## Rules for every run in this series
 
 
