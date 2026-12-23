@@ -21,8 +21,12 @@ export interface BubbleProps extends JSX.HTMLAttributes<HTMLDivElement> {
  */
 export function Bubble(props: BubbleProps) {
   const rest = omit(props, "variant", "align", "class", "children");
-  const variant = () => props.variant ?? "default";
-  const align = () => props.align ?? "start";
+  // Unknown values have no stylesheet rule, so they would draw unstyled under a class nothing styles;
+  // read them as the defaults, as in Badge.
+  const variant = (): BubbleVariant =>
+    (["default", "secondary", "muted", "tinted", "outline", "ghost", "destructive"] as readonly string[]).includes(props.variant ?? "")
+      ? props.variant! : "default";
+  const align = (): "start" | "end" => (props.align === "end" ? "end" : "start");
   return (
     <div
       {...rest}
@@ -69,8 +73,8 @@ export interface BubbleReactionsProps extends JSX.HTMLAttributes<HTMLDivElement>
  */
 export function BubbleReactions(props: BubbleReactionsProps) {
   const rest = omit(props, "side", "align", "class", "children");
-  const side = () => props.side ?? "bottom";
-  const align = () => props.align ?? "end";
+  const side = (): "top" | "bottom" => (props.side === "top" ? "top" : "bottom");
+  const align = (): "start" | "end" => (props.align === "start" ? "start" : "end");
   return (
     <div
       {...rest}

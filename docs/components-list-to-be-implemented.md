@@ -1158,6 +1158,45 @@ passes against the built preview; live, the custom triggers render, the
 `aria-labelledby`, and flipping the switch computes the `AppBar` to `fixed`
 with zero horizontal overflow.
 
+## Run 56 — twenty-ninth block run (no new component)
+
+Run 55 closed the prop-*name* audit, but its scan read props one at a time, never
+two on the same control. A co-occurrence audit — DOTALL tag text over all 88
+blocks, a pair counts only when both props sit on one tag — found thirteen
+pairs that were always drawn apart: `Stepper` `nonLinear` + `alternativeLabel`,
+`Popover` `arrow` + `placement`, `Chip` `onDelete` + `avatar` (+ `tone`),
+`NumberField` `decimalScale` + `prefix`, `FormGroup` `row` + `disabled`,
+`DataTable` `sort` + `defaultSelected` / `filterColumn`, `Menu` `placement` +
+`triggerShape`, `Combobox` `allowCustomValue` + `error`, `TextField` `prefix` +
+`suffix` + `error`, `Select` `error` + `disabled`, and `Calendar` `weekStart` +
+`defaultValue`. An approval desk needs all of them at once, so this run adds a
+block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 56 | **`app-31` — Purchase order approval** (Application) | One coherent approval that needs all thirteen: a `nonLinear` `alternativeLabel` `Stepper` (stages, jumpable), a `DataTable` with controlled `sort`, `defaultSelected` and `filterColumn="item"`, an approver `Chip` carrying `onDelete` + `avatar` + `tone`, a `NumberField` with `decimalScale={2}` and a euro `prefix`, a `TextField` with `prefix` + `suffix` and a state-driven `error`, a free-solo `Combobox` (`allowCustomValue`) with an `error`, a disabled `Select` with an `error`, a `FormGroup` `row` disabled by a finance-lock switch, a Monday-first `Calendar` (`weekStart={1}`) with a `defaultValue` deadline, an `arrow` `Popover` at `placement="top"` beside a circle `Menu` at `placement="left-start"`, and the decision in a `Modal`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 114 lines), and `ds template app-31` answers with its 21 components in order. |
+
+Component refinement in the same run: an enum-guard sweep over the last
+components still reading a variant/size/orientation with a bare `??` fallback —
+`Badge` (`tone`/`size`, plus `mono` only as boolean `true`), `Bubble` and
+`BubbleReactions` (`variant`/`align`/`side`), `Radio` (`size`/`orientation`)
+and `Field` (`orientation`). An unknown value now reads as the default, as in
+`Note`, `Chip` and `Spinner`, instead of drawing an unstyled class nothing
+styles. No unit test was added for the block, per the brief; the existing
+`Badge`/`Bubble`/`Radio`/`Field` suites pass unchanged (2436 tests).
+
+What was checked and left alone: combinations that are dead by construction
+were not drawn — `Stepper` `alternativeLabel` is ignored vertically,
+`Textarea` `resize` is ignored with `autoResize`, and `Rating` `readOnly`
+with `onChange` has nothing to report. `Modal` `size` + `showClose` was
+already drawn together in `app-17`, and the only prop value still in no block
+is the default `placement="bottom-start"`. `Form` stays deferred (no
+form-state library), colour picker / sonner extras stay deferred until asked
+for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
+component or an equivalent under another name. `npm run typecheck`,
+`npm test` (2436 tests) and `npm run test:cli` pass, and the `blocks`
+Bombadil spec passes against the built preview.
+
 ## Rules for every run in this series
 
 
