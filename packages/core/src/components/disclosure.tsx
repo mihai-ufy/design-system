@@ -57,7 +57,7 @@ export function Disclosure(props: DisclosureProps) {
   const p = props as DisclosureProps & GroupedProps;
   const uid = createUniqueId();
   const rest = omit(p, "open", "defaultOpen", "disabled", "onOpenChange", "id", "children", "grouped", "locked");
-  const [open, setOpen] = useControllable(() => props.open, props.defaultOpen ?? false, (v) => props.onOpenChange?.(v));
+  const [open, setOpen] = useControllable(() => (typeof props.open === "boolean" ? props.open : undefined), props.defaultOpen === true, (v) => props.onOpenChange?.(v));
   const base = () => props.id ?? `ds-disclosure-${uid}`;
   const [hasContent, setHasContent] = createSignal(false, { ownedWrite: true });
   const dataset = createMemo(() => ({

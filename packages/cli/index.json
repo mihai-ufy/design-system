@@ -23165,6 +23165,90 @@
       ]
     },
     {
+      "id": "app-41",
+      "title": "Six at once",
+      "category": "Application",
+      "description": "A sign-off ledger where the last never-drawn combinations are six decisions on one tag: a Checkbox carrying all six of its flags (checked, preset, mixed, locked, invalid and required), the five-flag box written out at both explicit sizes, a Table with all five of its flags at small and at medium, swipe-locked drawers opening on the physical left and right, and a bar Chart drawn with every axis on. A six-prop audit of all 98 blocks left only these coherent sixes — the rest are the same state written twice, or a disabled control asked to be open.",
+      "file": "src/docs/pages/blocks/library/app-41.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Table",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHead",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableRow",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHeaderCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableBody",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SwipeableDrawer",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Chart",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",

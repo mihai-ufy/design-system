@@ -23,7 +23,7 @@ export interface ToggleProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButtonEle
  */
 export function Toggle(props: ToggleProps) {
   const rest = omit(props, "pressed", "defaultPressed", "variant", "size", "onChange", "onClick", "class");
-  const [pressed, setPressed] = useControllable(() => props.pressed, props.defaultPressed ?? false, (v) => props.onChange?.(v));
+  const [pressed, setPressed] = useControllable(() => (typeof props.pressed === "boolean" ? props.pressed : undefined), props.defaultPressed === true, (v) => props.onChange?.(v));
   const variant = () => (props.variant === "outline" ? "outline" : "default");
   const size = () => (props.size === "sm" || props.size === "lg" ? props.size : "md");
   return (

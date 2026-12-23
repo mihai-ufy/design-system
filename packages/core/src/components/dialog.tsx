@@ -24,7 +24,7 @@ export interface DialogOptions {
 export type DialogState = ReturnType<typeof createDialog>;
 
 export function createDialog(o: DialogOptions) {
-  const [open, setOpen] = useControllable(o.open, o.defaultOpen ?? false, (v) => o.onOpenChange?.(v));
+  const [open, setOpen] = useControllable(() => (typeof o.open() === "boolean" ? o.open() : undefined), o.defaultOpen === true, (v) => o.onOpenChange?.(v));
   const id = `ds-dialog-${createUniqueId()}`;
   const [trigger, setTrigger] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   /** Overlay and content: the portal stays until both have animated out. */
