@@ -46,8 +46,26 @@ export function AiContextRing(props: { percent: number; size?: number }) {
   );
 }
 
+/**
+ * The body takes every `AiContextProps` except `placement` — standalone there is no popover to
+ * place, so accepting it only pretended the prop did something. Written out rather than as
+ * `Omit<AiContextProps, "placement">` so the fields stay readable (and indexable) on their own.
+ */
+export interface AiContextContentProps {
+  /** Tokens currently in the context window. A non-finite or negative value reads as 0. */
+  usedTokens: number;
+  /** Size of the model's context window. A non-finite or negative value reads as 0, so the percentage reads as 0%. */
+  maxTokens: number;
+  /** Per-category token counts; a row whose value is non-finite or negative draws nothing. */
+  usage?: AiContextUsage;
+  /** Cost per million tokens (USD) for input/output; enables a cost row. A non-finite or negative price draws no cost row. */
+  pricing?: { input: number; output: number };
+  /** Model name shown in the footer; a blank one draws nothing. */
+  modelId?: string;
+}
+
 /** Usage details body (also usable standalone). */
-export function AiContextContent(props: AiContextProps): JSX.Element {
+export function AiContextContent(props: AiContextContentProps): JSX.Element {
   const used = () => count(props.usedTokens);
   const max = () => count(props.maxTokens);
   const pct = () => pctOf(used(), max());
@@ -85,9 +103,10 @@ export function AiContextContent(props: AiContextProps): JSX.Element {
 /** Context-window indicator: a compact trigger that opens a usage breakdown. */
 export function AiContext(props: AiContextProps) {
   const pct = () => pctOf(count(props.usedTokens), count(props.maxTokens));
+  const { placement, ...content } = props;
   return (
     <Popover
-      placement={props.placement ?? "bottom-start"}
+      placement={placement ?? "bottom-start"}
       triggerClass="ds-aictx__trigger"
       title="Context window"
       trigger={
@@ -99,7 +118,7 @@ export function AiContext(props: AiContextProps) {
         </span>
       }
     >
-      <AiContextContent {...props} />
+      <AiContextContent {...content} />
     </Popover>
   );
 }
