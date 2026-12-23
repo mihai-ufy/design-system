@@ -1483,6 +1483,43 @@ picker / sonner extras stay deferred until asked for, and MUI X stays out of sco
 Every other MUI/shadcn entry already has a component or an equivalent under another
 name.
 
+## Run 65 — thirty-eighth block run (no new component)
+
+Run 64 closed *boolean quadruples*, but its re-audit never looked at the two
+levels below the quadruples it drew: boolean *quintuples* (five booleans on
+one tag) and boolean+union *triples* (a boolean with two union values, or two
+booleans with one union value). A tag-aware scan of every component with four
+or more boolean props, and of every boolean+union triple, against all 97
+blocks found only three components with five booleans at all — `Checkbox`
+(6), `Table` (5, already drawn all five in app-32) and `Tooltip` (5, whose
+only quintuple asks for a disabled, open tooltip) — and 39 missing triples,
+most of them the same state written twice (`checked` with `defaultChecked`,
+`open` with `defaultOpen`, `pressed` with `defaultPressed`) or a disabled
+control asked to be open. A sign-off ledger draws the coherent residue of
+both:
+
+| # | Block | Why |
+|---|---|---|
+| 65 | **`app-40` — Five at once, sized** (Application) | One ledger that needs all of them: a `Checkbox` quintuple (`checked` + `indeterminate` + `disabled` + `invalid` + `required`) beside sized checked/preset boxes (`size="sm"`/`"md"` with `checked`, `defaultChecked`, `invalid` and `required`); disabled `ToggleGroup`s written out in full (`type`/`variant`/`size`/`orientation`); a horizontal `disabled` + `required` `Field`; a `type="number"` `InputOtp` that is `disabled` + `invalid`; a disabled `Item` as a `submit` button with explicit `variant`/`size`; `Text` `mono` at `weight` (with `truncate`); `Tooltip`s pairing `inverted`/`disabled`/`toggle` with a `placement`; and a `size="lg"` `Modal` on `defaultOpen` with `showClose={false}`, remounted one at a time. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (98 templates), and `ds template app-40` answers with its 14 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The re-audit after adding the block
+leaves 17 boolean+union triples undrawn, and every one is a same-state
+duplicate, the dead `Stepper` `alternativeLabel` on a vertical orientation,
+or a disabled control asked to be open; the remaining `Checkbox` quintuples
+all pair `checked` with `defaultChecked` except the preset twin of the
+quintuple drawn here. Component refinement in the same run: `Terminal`
+`streaming`, the shared `Disclosure` `disabled` and `menuBase`'s `MenuItem` /
+`SubMenuTrigger` `disabled`/`checked` were the last flag reads still taken
+truthily — each now counts only boolean `true`, as the callers already
+guaranteed; the regenerated index changes only `Terminal`'s prop
+description, and the existing suites pass unchanged (no new unit test, per
+the brief). The `blocks` Bombadil spec passes against the built preview,
+and `app-40` measures zero horizontal overflow at 390/768/1280px. `Form`
+stays deferred (no form-state library), colour picker / sonner extras stay
+deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn
+entry already has a component or an equivalent under another name.
+
 ## Rules for every run in this series
 
 
