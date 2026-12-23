@@ -98,7 +98,7 @@ function inPolygon(x: number, y: number, poly: [number, number][]) {
 
 export function createHoverOverlay(o: HoverOverlayOptions) {
   const tooltip = o.kind === "tooltip";
-  const [open, setOpen] = useControllable(() => o.open?.(), o.defaultOpen ?? false, (v) => o.onOpenChange?.(v));
+  const [open, setOpen] = useControllable(() => (typeof o.open?.() === "boolean" ? o.open() : undefined), o.defaultOpen === true, (v) => o.onOpenChange?.(v));
   const [trigger, setTrigger] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   const [content, setContent] = createSignal<HTMLElement | undefined>(undefined, { ownedWrite: true });
   let placement: Placement = "top";

@@ -33,7 +33,7 @@ export function Task(props: TaskProps) {
     <Disclosure
       class={["ds-task", cleanClass(props.class)]}
       open={props.open}
-      defaultOpen={props.defaultOpen ?? true}
+      defaultOpen={props.defaultOpen === false ? false : true}
       onOpenChange={(open) => { if (typeof props.onOpenChange === "function") props.onOpenChange(open); }}
     >
       {props.children}
