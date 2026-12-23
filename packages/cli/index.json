@@ -16808,6 +16808,175 @@
       ]
     },
     {
+      "id": "ai-09",
+      "title": "Handoff review",
+      "category": "AI",
+      "description": "Reviewing an assistant's diagnosis of a failing rotation test before it edits code: a sticky chat with a file-attaching composer, the failing tests and stack trace, a trace that keeps its details mounted, a second-wording answer, and a handoff checklist with required choices.",
+      "file": "src/docs/pages/blocks/library/ai-09.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Note",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Chat",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChatMessage",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "PromptInput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Grid",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "GridItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TestResults",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "StackTrace",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Trace",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceLine",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceTitle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceDescription",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsible",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsibleTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsibleContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Message",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageActions",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageBranch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Queue",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BubbleGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Bubble",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BubbleContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Radio",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ShowMore",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "app-01",
       "title": "Top navbar with NavigationMenu",
       "category": "Application",

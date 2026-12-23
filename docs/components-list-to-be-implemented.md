@@ -676,6 +676,39 @@ deferred (no form-state library), colour picker / sonner extras stay deferred
 until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry
 already has a component or an equivalent under another name.
 
+## Run 44 — seventeenth block run (no new component)
+
+Run 43 closed the *sixteenth* variant audit, but a prop-surface re-audit — this time
+counting boolean shorthand as usage, and named-union values separately — still left a
+cluster of drawn behaviours only ever seen on docs pages: a `Chat` `threshold`, a
+`PromptInput` that attaches files (`defaultFiles`, `maxFiles`, `accept`,
+`onFilesChange`, `onFilesRejected`, `onSubmitError`) and streams (`status="streaming"`),
+a `Queue` with renamed sections (`pendingLabel`/`completedLabel`) and an `empty`
+state, `TestResults` opening on `defaultFilter="failed"` with `onTestSelect`, a
+`StackTrace` starting with `defaultShowInternal`, a `MessageBranch` starting on
+`defaultIndex={1}`, a `TraceCollapsibleContent` with `keepMounted`, a controlled
+`ShowMore` `expanded`, `Bubble` `tinted`/`destructive` variants, and `required` on
+`Checkbox`/`Radio`. A handoff review needs exactly that cluster at once, so this
+run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 44 | **`ai-09` — Handoff review** (AI) | One coherent review of an assistant's diagnosis of a failing rotation test: a `Chat` with `threshold={140}` over a `PromptInput` starting with `session.log` attached (`maxFiles={2}`, `accept=".log,.txt"`, `onFilesChange`/`onFilesRejected` readouts, a submitted → streaming → ready send, a Stop, and a simulated failed send through `onSubmitError` with the draft kept); `TestResults` opening on `defaultFilter="failed"` with an `onTestSelect` readout beside a `StackTrace` with `defaultShowInternal`; a `Trace` whose collapsible keeps its details `keepMounted`; a `Message` opening on `MessageBranch` `defaultIndex={1}`; a `Queue` with `pendingLabel`/`completedLabel` and an `empty` state; `tinted`/`destructive` `Bubble`s; and a handoff checklist with `required` `Radio`/`Checkbox` gating the hand-over, plus a controlled `ShowMore` `expanded` driven by a `Switch`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 169 lines), and `ds template ai-09` answers with its 32 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done, and every exported component already
+appears in a block. The remaining never-used props are genuinely internal,
+callback-only or default-state ones (`on*` handlers, `open`/`defaultOpen`
+controlled states, `class`/`style`, `rel` pass-throughs, `gutter`/`modal`/
+`lockScroll` dialog internals), and `AppBar`/`BottomNavigation` `position="fixed"`
+stays unexercised on purpose (viewport pinning, as in runs 38–43). The `blocks`
+Bombadil spec passes against the built preview, and `ai-09` measures zero
+horizontal overflow at 390/768/1280px. No component needed refining: the build
+surfaced only this block's own unused `For` import, fixed in the block.
+`Form` stays deferred (no form-state library), colour picker / sonner extras
+stay deferred until asked for, and MUI X stays out of scope. Every other
+MUI/shadcn entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
