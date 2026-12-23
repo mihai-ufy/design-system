@@ -578,6 +578,45 @@ form-state library), colour picker / sonner extras stay deferred until asked
 for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
 component or an equivalent under another name.
 
+## Run 41 — fourteenth block run (no new component)
+
+Run 40 closed the *thirteenth* variant audit on string-literal prop values, but a
+component-scoped re-audit of the blocks against the prop surfaces — this time
+including props that are never a word in any block, not just unshown literal
+values — still left a cluster of behaviours only ever seen on docs pages:
+`Timeline` `position="right"` (only alternate forms had been drawn) with
+`TimelineDot` colours `error`/`grey`/`info`, `ImageList` `variant="quilted"`
+(with `rows`/`cols` spans), `SpeedDial` `direction="right"`, `MobileStepper`
+custom `backButton`/`nextButton` on an uncontrolled `defaultActiveStep`,
+`DatePicker` `formatOptions` with `clearable`, `ShowMore` custom
+`moreLabel`/`lessLabel`, `SplitButton` `menuLabel`, `Pagination`
+`defaultPage` beside `TablePagination` `defaultPage`/`defaultPageSize`,
+`DataTable` controlled `sort` and a custom `emptyMessage`, `Table`
+`plainHeaders`, `NativeSelect` `fullWidth={false}`, `Button` `fullWidth`, a
+`Tooltip` with `openDelay`/`closeDelay`, and a `Link` with
+`color="inherit"`. A courier's delivery day needs that cluster at once, so this
+run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 41 | **`app-18` — Parcel delivery day** (Application) | One coherent route that needs all of them: a `Timeline` `position="right"` of the day's events with `TimelineDot`s in `primary`/`success`/`warning`/`error`/`info` and an outlined `grey` close, a `quilted` `ImageList` photo log, a reschedule card with a `clearable` `formatOptions` `DatePicker`, `ShowMore` notes and a `fullWidth` confirm, a `MobileStepper` on `defaultActiveStep` with caller-disabled custom Back/Next buttons beside a `direction="right"` `SpeedDial` and a `menuLabel` `SplitButton`, a `DataTable` with controlled `sort` and an empty failed-deliveries table with a custom `emptyMessage`, a `plainHeaders` route-legs `Table` with `TablePagination` defaults, and a `Pagination` on `defaultPage`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-18` answers with its 41 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done, and every exported component already
+appears in a block. `AppBar` `position="fixed"`/`"absolute"`,
+`BottomNavigation` `position="fixed"` and `SpeedDial` `direction="right"`'s
+mirror cases stay unexercised on purpose, as in runs 38–40 (viewport pinning).
+The remaining never-used props are callbacks and defaults that only a docs page
+can show (`onBlur`, `onLayout`, `defaultPressed`, `defaultFilter`, …) rather
+than a drawn behaviour, and `MobileStepper` `onBack`/`onNext` do not fire when
+custom buttons replace the defaults — the block's buttons own the move.
+The `blocks` Bombadil spec passes against the built preview, and `app-18`
+measures zero horizontal overflow at 390/768/1280px. No component needed
+refining: the first typecheck surfaced only this block's own wrong props
+(`Card`/`NativeSelect` have no `description`/`label`), fixed in the block.
+`Form` stays deferred (no form-state library), colour picker / sonner extras
+stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |

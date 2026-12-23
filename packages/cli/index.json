@@ -19216,6 +19216,220 @@
       ]
     },
     {
+      "id": "app-18",
+      "title": "Parcel delivery day",
+      "category": "Application",
+      "description": "A courier's delivery day: a right-railed timeline of coloured stops, a quilted photo log, a right-expanding quick-action dial, a custom-buttoned delivery flow and uncontrolled pagination throughout.",
+      "file": "src/docs/pages/blocks/library/app-18.tsx",
+      "components": [
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "StatusDot",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Note",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Grid",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "GridItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Paper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Timeline",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineSeparator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineDot",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineConnector",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineOppositeContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ImageList",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ShowMore",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Link",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DatePicker",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TextField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NativeSelect",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Progress",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MobileStepper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SplitButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SpeedDial",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DataTable",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Separator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Table",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHead",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableRow",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHeaderCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableBody",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TablePagination",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Pagination",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CommandMenu",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
