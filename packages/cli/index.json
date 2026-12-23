@@ -4842,7 +4842,7 @@
           "type": "boolean",
           "required": false,
           "default": "false",
-          "description": "Passes disabled to the control and dims the label. Default false."
+          "description": "Passes disabled to the control and dims the label. Default false. Only boolean `true` counts."
         },
         {
           "name": "id",
@@ -22388,6 +22388,75 @@
         },
         {
           "name": "ItemDescription",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "app-35",
+      "title": "Workspace preferences",
+      "category": "Application",
+      "description": "A preferences desk where four prop values finally meet on one tag: ToggleGroups written out in full (type, variant, size and orientation), Items as buttons with an explicit variant, size, element and type, Text with all four typographic values, and Buttons and Tabs pairing their value triples with loading, fullWidth or disabled. Every control below draws a quadruple no other block ever put on one tag.",
+      "file": "src/docs/pages/blocks/library/app-35.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToggleGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Item",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemMedia",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemTitle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ItemDescription",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tabs",
           "required": true,
           "count": 1
         }

@@ -27,7 +27,7 @@ export interface FieldProps extends Omit<JSX.HTMLAttributes<HTMLDivElement>, "ch
   orientation?: "vertical" | "horizontal";
   /** Shows an asterisk (hidden from assistive tech) after the label and passes required to the control. Default false. */
   required?: boolean;
-  /** Passes disabled to the control and dims the label. Default false. */
+  /** Passes disabled to the control and dims the label. Default false. Only boolean `true` counts. */
   disabled?: boolean;
   /** Control id (the label's `for`); the description and error ids are built from it. Generated when omitted. */
   id?: string;
@@ -51,7 +51,7 @@ export function Field(props: FieldProps) {
     get "aria-describedby"() { return describedBy(); },
     get "aria-invalid"() { return props.error ? "true" : undefined; },
     get required() { return props.required || undefined; },
-    get disabled() { return props.disabled || undefined; },
+    get disabled() { return props.disabled === true ? true : undefined; },
   };
   const kids = () => {
     const c = props.children;
@@ -61,9 +61,9 @@ export function Field(props: FieldProps) {
     <div
       {...rest}
       role="group"
-      class={["ds-formfield", `ds-formfield--${props.orientation === "horizontal" ? "horizontal" : "vertical"}`, props.error && "ds-formfield--invalid", props.disabled && "ds-formfield--disabled", props.class]}
+      class={["ds-formfield", `ds-formfield--${props.orientation === "horizontal" ? "horizontal" : "vertical"}`, props.error && "ds-formfield--invalid", props.disabled === true && "ds-formfield--disabled", props.class]}
     >
-      <Label class="ds-formfield__label" for={id()} required={props.required} disabled={props.disabled}>{props.label}</Label>
+      <Label class="ds-formfield__label" for={id()} required={props.required} disabled={props.disabled === true}>{props.label}</Label>
       <div class="ds-formfield__body">
         <div class="ds-formfield__control">{kids()}</div>
         <Show when={props.description}><p id={descId()} class="ds-formfield__description">{props.description}</p></Show>
