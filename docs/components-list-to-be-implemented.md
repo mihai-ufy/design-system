@@ -744,6 +744,45 @@ only this block's own unused `Badge` import, fixed in the block.
 stay deferred until asked for, and MUI X stays out of scope. Every other
 MUI/shadcn entry already has a component or an equivalent under another name.
 
+## Run 46 — nineteenth block run (no new component)
+
+Run 45 closed the *eighteenth* variant audit, but its re-audit dismissed the
+remaining never-used props as "default-state ones (`open`/`defaultOpen`)".
+Re-checking the prop surfaces with a corrected JSX-only scan (shorthand
+attributes at the end of an opening tag, e.g. `disableGutters`, were being
+missed) found drawn behaviours in that dismissal: no block ever *controlled*
+a disclosure's `open` — `ChainOfThought`, `Plan`, `Reasoning`, `Sources`,
+`Task`, `Tool`, `Subagent`, `TraceCollapsible`, `Collapse` and
+`CollapseGroup` all opened themselves — nor set the initial-state props
+`ModelSelector`/`ReasoningEffortSelector` `defaultValue`,
+`FileTree` `defaultExpanded` or `PromptInput` `defaultValue`, the
+busy/streaming flags `Plan`/`Terminal` `streaming`, `MessageScroller`
+`busy` or `Questionnaire` `busy`, or the sub-part fields `ToolHeader`
+`detail`, `ToolOutput` `language`, `Subagent` `error`, `Message` `avatar`,
+`ChainOfThoughtStep` `icon`, `Checkpoint` `active` and full
+`InlineCitationSource` title/url/description/meta. A live agent run whose
+reviewer owns the state needs exactly that cluster, so this run adds a block
+instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 46 | **`ai-10` — Live run, pinned by the reviewer** (AI) | One coherent run still streaming, where host state decides everything: nine `Switch`es control `open` on the `ChainOfThought` (with a custom step `icon`), `Plan` (`streaming`), `Reasoning` (custom `label`), `Sources`, `Task`, `Tool` (`ToolHeader` `detail`, `ToolOutput` `language="yaml"`), `Subagent` (`error`) and `TraceCollapsible`, plus a controlled `Collapse` and `CollapseGroup` (`value`, `size="lg"`) beside a `disabled` locked note. The run restarts from `ModelSelector`/`ReasoningEffortSelector` `defaultValue`s, `FileTree` `defaultExpanded` opens only `src`/`src/routes`, a `Terminal` streams, a `MessageScroller` runs `busy` with `autoScroll={false}`, `threshold={48}` and a named jump button, the latest `Message` carries an image `avatar` and a `disabled` `MessageAction`, a `ContextCard` opens `placement="top"` at once as an `href` link, an `InlineCitationCard` opens at once over full `CitationSource` fields (repeated as a standalone `InlineCitationSource`), `AiContext` opens `placement="top-end"`, the `PromptInput` starts from `defaultValue` with a render-function `actions` slot, the `Questionnaire` runs `busy` with a still-enabled `actions` Decline, and the current `Checkpoint` is `active`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 299 lines), and `ds template ai-10` answers with its 58 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The remaining never-used props are
+callbacks, `name`/`value` form plumbing, `target`/`rel` pass-throughs and
+`aria-*` attributes, or the `defaultOpen` initial-state equivalents of the
+controlled forms drawn here; `AppBar`/`BottomNavigation`
+`position="fixed"` stays unexercised on purpose (viewport pinning, as in
+runs 38–45). The `blocks` Bombadil spec passes against the built preview
+(60s), and `ai-10` measures zero horizontal overflow at 390px and 1280px.
+No component needed refining: the first typecheck surfaced only this block's
+own unquoted hyphenated style key, fixed in the block.
+`Form` stays deferred (no form-state library), colour picker / sonner extras
+stay deferred until asked for, and MUI X stays out of scope. Every other
+MUI/shadcn entry already has a component or an equivalent under another
+name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |

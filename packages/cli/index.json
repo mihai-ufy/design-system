@@ -16977,6 +16977,305 @@
       ]
     },
     {
+      "id": "ai-10",
+      "title": "Live run, pinned by the reviewer",
+      "category": "AI",
+      "description": "An agent run still streaming, with the reviewer owning the state: every disclosure is controlled by a switch, the model and effort start from saved defaults, the composer and questionnaire are busy, and the failed subagent, streaming terminal and busy transcript all report while they run.",
+      "file": "src/docs/pages/blocks/library/ai-10.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ModelSelector",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ReasoningEffortSelector",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Reasoning",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChainOfThought",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChainOfThoughtStep",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChainOfThoughtSearchResults",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Plan",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Sources",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SourcesTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SourcesContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Source",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Task",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TaskTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TaskContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TaskItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TaskItemFile",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tool",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToolHeader",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToolContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToolInput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToolOutput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Subagent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Trace",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceLine",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceTitle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceDescription",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsible",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsibleTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TraceCollapsibleContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ContextCard",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InlineCitation",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InlineCitationText",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InlineCitationCard",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InlineCitationSource",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageScroller",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Message",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageActions",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageAction",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "FileTree",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Terminal",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Collapse",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CollapseGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "PromptInput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Questionnaire",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkpoint",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CheckpointIcon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CheckpointLabel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "CheckpointTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AiContext",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Note",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "app-01",
       "title": "Top navbar with NavigationMenu",
       "category": "Application",
