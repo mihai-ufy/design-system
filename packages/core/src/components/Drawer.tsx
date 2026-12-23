@@ -17,7 +17,7 @@ export interface DrawerProps {
   children?: JSX.Element;
   /** Action buttons, right-aligned in the footer. */
   actions?: JSX.Element;
-  /** "start"/"end" follow the text direction; "left"/"right" are physical. */
+  /** "start"/"end" follow the text direction; "left"/"right" are physical. Default "end"; any other value reads as "end". */
   side?: "start" | "end" | "left" | "right" | "bottom";
   /** Runs before focus moves into the drawer on open; call `event.preventDefault()` to place focus yourself. */
   onOpenAutoFocus?: (event: Event) => void;
@@ -25,12 +25,16 @@ export interface DrawerProps {
   class?: string;
 }
 
+const SIDES = ["start", "end", "left", "right", "bottom"] as const;
+/** A known side, or "end": an unknown one drew a `ds-drawer--<unknown>` class no stylesheet styles. As in SwipeableDrawer. */
+const sideOf = (v: unknown): (typeof SIDES)[number] => (SIDES as readonly unknown[]).includes(v) ? (v as (typeof SIDES)[number]) : "end";
+
 /** Edge-anchored panel on the in-house dialog primitive (./dialog); shares the overlay with Modal. */
 export function Drawer(props: DrawerProps) {
   const dir = useOverlayDir();
   const d = createDialog({ open: () => props.open, defaultOpen: props.defaultOpen, onOpenChange: (v) => props.onOpenChange?.(v) });
   const side = () => {
-    const s = props.side ?? "end";
+    const s = sideOf(props.side);
     return s === "bottom" ? s : resolvePlacement(s, dir());
   };
   return (

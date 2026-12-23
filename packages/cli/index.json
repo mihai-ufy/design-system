@@ -4433,6 +4433,7 @@
           "name": "side",
           "type": "\"start\" | \"end\" | \"left\" | \"right\" | \"bottom\"",
           "required": false,
+          "default": "\"end\"",
           "values": [
             "start",
             "end",
@@ -4440,7 +4441,7 @@
             "right",
             "bottom"
           ],
-          "description": "\"start\"/\"end\" follow the text direction; \"left\"/\"right\" are physical."
+          "description": "\"start\"/\"end\" follow the text direction; \"left\"/\"right\" are physical. Default \"end\"; any other value reads as \"end\"."
         },
         {
           "name": "onOpenAutoFocus",
@@ -22099,6 +22100,215 @@
         },
         {
           "name": "Modal",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "app-33",
+      "title": "Reception kiosk, locked down",
+      "category": "Application",
+      "description": "A shared public kiosk where staff lock most things down: square avatars at every size, ghost and danger Buttons, minimal Charts, justify/align Grids, and a form whose radios, selects, ratings, chips and codes are disabled at specific sizes and placements. Every control below draws two prop values together that no other block ever put on one tag.",
+      "file": "src/docs/pages/blocks/library/app-33.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Avatar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "StatusDot",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Gauge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Progress",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chart",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Grid",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "GridItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Radio",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Select",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Choicebox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Collapse",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputOtp",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DatePicker",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupInput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupAddon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Popover",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tabs",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Table",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHead",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableRow",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHeaderCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableBody",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableCell",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Message",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Separator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SwipeableDrawer",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Fab",
           "required": true,
           "count": 1
         }
