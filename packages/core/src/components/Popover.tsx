@@ -30,7 +30,7 @@ export interface PopoverProps {
   placement?: "bottom-start" | "bottom" | "bottom-end" | "top-start" | "top" | "top-end" | "right" | "left" | "start" | "end";
   /** Class for the trigger button; replaces the default styling. Default "ds-popover__trigger". */
   triggerClass?: string;
-  /** Show a small arrow pointing at the trigger. Default false. */
+  /** Show a small arrow pointing at the trigger. Default false; only boolean `true` counts. */
   arrow?: boolean;
   /** Extra class for the popover panel (`.ds-popover`). */
   class?: string;
@@ -78,7 +78,7 @@ export function Popover(props: PopoverProps) {
           dir={dir()}
           aria-labelledby={titled() ? d.ids.title : undefined}
         >
-          {props.arrow && (
+          {props.arrow === true && (
             <div ref={setTip} class="ds-floating-arrow ds-popover__arrow" aria-hidden="true">
               <svg viewBox="0 0 30 30" fill="currentColor"><path d={ARROW_PATH} /></svg>
             </div>

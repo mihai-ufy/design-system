@@ -1370,6 +1370,48 @@ library), colour picker / sonner extras stay deferred until asked for, and
 MUI X stays out of scope. Every other MUI/shadcn entry already has a
 component or an equivalent under another name.
 
+## Run 62 — thirty-fifth block run (no new component)
+
+Run 61 closed *boolean pairs* as far as the coherent subset went, but its
+dismissal of the rest as "same state written two ways, or a disabled control
+with an error on it" was too coarse. Re-scanning every boolean prop pair
+against all 94 blocks with a tag parser that counts shorthand attributes and
+tags inside `<For>`/`<Show>` callbacks found 56 pairs still never on one tag:
+most are indeed duplicates (`open` + `defaultOpen`, `checked` +
+`defaultChecked`, `selected` + `defaultSelected`, `pressed` +
+`defaultPressed`, `expanded` + `defaultExpanded`), but a coherent residue
+remained — locked-on states, selected-and-disabled rows, and host-controlled
+open disclosures. A handover audit draws exactly that residue:
+
+| # | Block | Why |
+|---|---|---|
+| 62 | **`app-37` — Settled, not editable** (Application) | One signed-off audit that needs all of them: `ListItemButton`s `dense`/`disableGutters`/`disabled` each with `selected`, a `Chip` `selected` + `disabled`, nine `Checkbox`es covering `checked`/`defaultChecked`/`indeterminate` × `disabled`/`required`/`invalid`, an `InputOtp` and an `InputGroup` `disabled` + `invalid`, a `MenubarCheckboxItem` `defaultChecked` + `disabled` beside an `inset` `disabled` `MenubarItem`, a `MessageAction` `pressed` + `disabled`, a `Reasoning` `streaming` with host-controlled `open`, a `SpeedDial` `open` + `disabled`, `Tooltip`s `inverted` + `disabled`, `disabled` + `toggle`, `toggle` + `open` and `inverted` + `open`, and a `Modal` `defaultOpen` + `showClose={false}` beside a `SwipeableDrawer` `defaultOpen` with both swipe locks, remounted one at a time. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (95 templates), and `ds template app-37` answers with its 32 components in order. |
+
+Component refinement in the same run: a boolean-flag sweep over the display
+flags still reading a prop truthily — `Popover` `arrow`, `Progress` and
+`Slider` `showValue`, `Pagination` `showLabels`, and `DatePicker` `clearable`
+and `disabled` (trigger, native input and clear-button gate). Each now counts
+only boolean `true`, as the rest of the catalog does, so a truthy string such
+as `"false"` draws no arrow, readout or labels and does not disable the field;
+the JSDoc states it, the regenerated index changes only those prop
+descriptions, and the existing suites pass unchanged (no new unit test, per
+the brief).
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The boolean pairs still in no block are
+now only the same-state duplicates, `Checkbox` `defaultChecked` +
+`indeterminate` (the mixed flag, not the initial check, is what the eye
+reads), and `Tooltip` `disabled` + `open` / `disabled` + `defaultOpen` (a
+disabled tooltip asked to be open contradicts `disabled`). `AppBar` /
+`BottomNavigation` `position="fixed"` stays unexercised on purpose (viewport
+pinning, as in runs 38–61). The `blocks` Bombadil spec passes against the
+built preview, and `app-37` measures zero horizontal overflow at
+390/768/1280px. `Form` stays deferred (no form-state library), colour picker /
+sonner extras stay deferred until asked for, and MUI X stays out of scope.
+Every other MUI/shadcn entry already has a component or an equivalent under
+another name.
+
+
 ## Rules for every run in this series
 
 
