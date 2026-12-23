@@ -187,10 +187,13 @@ export function readTag(text, at) {
   while (i < text.length && /[\w$.]/.test(text[i])) i++;
   const name = text.slice(at + 1, i);
   const attrs = [];
+  // The inner text of each `{...}` attribute value, so JSX nested in one (e.g. `footer={<ChatInput />}`)
+  // can be scanned too instead of being skipped whole.
+  const exprs = [];
   while (i < text.length) {
     const c = text[i];
     if (c === '"' || c === "'" || c === "`") { i = skipString(text, i); continue; }
-    if (c === "{") { const end = matchBracket(text, i); i = end < 0 ? text.length : end + 1; continue; }
+    if (c === "{") { const end = matchBracket(text, i); exprs.push(text.slice(i + 1, end < 0 ? text.length : end)); i = end < 0 ? text.length : end + 1; continue; }
     if (c === "=") {
       const m = text.slice(0, i).match(/([A-Za-z_$][\w$:-]*)\s*$/);
       if (m) attrs.push(m[1]);
@@ -199,14 +202,14 @@ export function readTag(text, at) {
     }
     if (c === "/") {
       const next = text.slice(i + 1).match(/^\s*>/)
-      if (next) return { name, attrs, selfClosing: true, end: i + next[0].length + 1, conditional: hasBranchAttr(text, i) };
+      if (next) return { name, attrs, exprs, selfClosing: true, end: i + next[0].length + 1, conditional: hasBranchAttr(text, i) };
       i++;
       continue;
     }
-    if (c === ">") return { name, attrs, selfClosing: false, end: i + 1, conditional: hasBranchAttr(text, at, i) };
+    if (c === ">") return { name, attrs, exprs, selfClosing: false, end: i + 1, conditional: hasBranchAttr(text, at, i) };
     i++;
   }
-  return { name, attrs, selfClosing: true, end: text.length, conditional: false };
+  return { name, attrs, exprs, selfClosing: true, end: text.length, conditional: false };
 }
 
 /** Whether a tag's attributes carry a branch (`when`, `each`, `fallback`), which makes its children conditional. */
@@ -219,69 +222,74 @@ const CONDITIONAL_TAGS = new Set(["Show", "For", "Index", "Switch", "Match", "Su
 /**
  * Every component tag in a file's JSX, in order of first appearance: `{ name, at, conditional }`. `conditional` is
  * true when every use sits in a branch that may not render (`<Show>`, `<For>`, `{x && <Y/>}`, a ternary), which is
- * how a template's optional parts are told from its required ones. Tags inside attribute values are not visited.
+ * how a template's optional parts are told from its required ones. Tags nested in an attribute value
+ * (`footer={<ChatInput />}`) count too, inheriting the conditionality of where the host tag sits.
  */
 export function jsxUsages(source) {
-  const b = blank(source);
   const out = [];
   const seen = new Map();
-  const stack = [];
-  const conditional = () => stack.some((f) => f.conditional);
-  const record = (name, at) => {
+  const record = (name, at, conditional) => {
     if (!/^[A-Z]/.test(name)) return;
     const hit = seen.get(name);
-    if (hit) { if (!conditional()) hit.conditional = false; return; }
-    const use = { name, at, conditional: conditional() };
+    if (hit) { if (!conditional) hit.conditional = false; return; }
+    const use = { name, at, conditional };
     seen.set(name, use);
     out.push(use);
   };
-  let i = 0;
-  while (i < b.length) {
-    const c = b[i];
-    if (c === '"' || c === "'" || c === "`") { i = skipString(b, i); continue; }
-    if (c === "<" && /[A-Za-z_]/.test(b[i + 1] ?? "")) {
-      const tag = readTag(b, i);
-      const after = b.slice(tag.end, tag.end + 1);
-      // A tag is JSX when it closes itself, is followed by an attribute, a child tag or whitespace, or carries the
-      // `when`/`each` of a control-flow component; a `<T>` type argument has none of those.
-      const looksJsx = tag.selfClosing || tag.attrs.length > 0 || tag.conditional || after === "" || /[\s>/]/.test(after)
-        || after === "<" || after === "{" || /^[A-Za-z.]/.test(b[tag.end] ?? "");
-      if (looksJsx && tag.name) {
-        record(tag.name, i);
-        if (!tag.selfClosing) stack.push({ name: tag.name.split(".").pop(), element: true, conditional: conditional() || CONDITIONAL_TAGS.has(tag.name.split(".").pop()) || tag.conditional });
-      }
-      i = tag.end;
-      continue;
-    }
-    if (c === "<" && b[i + 1] === "/") {
-      const close = b.slice(i).match(/^<\/\s*([A-Za-z_$][\w$]*)\s*>/)
-      if (close) {
-        const name = close[1].split(".").pop();
-        const at = stack.map((f) => f.name).lastIndexOf(name);
-        if (at >= 0) stack.length = at;
-        i += close[0].length;
+  const scan = (text, inherited) => {
+    const b = blank(text);
+    const stack = [];
+    const conditional = () => inherited || stack.some((f) => f.conditional);
+    let i = 0;
+    while (i < b.length) {
+      const c = b[i];
+      if (c === '"' || c === "'" || c === "`") { i = skipString(b, i); continue; }
+      if (c === "<" && /[A-Za-z_]/.test(b[i + 1] ?? "")) {
+        const tag = readTag(b, i);
+        const after = b.slice(tag.end, tag.end + 1);
+        // A tag is JSX when it closes itself, is followed by an attribute, a child tag or whitespace, or carries the
+        // `when`/`each` of a control-flow component; a `<T>` type argument has none of those.
+        const looksJsx = tag.selfClosing || tag.attrs.length > 0 || tag.conditional || after === "" || /[\s>/]/.test(after)
+          || after === "<" || after === "{" || /^[A-Za-z.]/.test(b[tag.end] ?? "");
+        if (looksJsx && tag.name) {
+          record(tag.name, i, conditional());
+          for (const expr of tag.exprs ?? []) scan(expr, conditional());
+          if (!tag.selfClosing) stack.push({ name: tag.name.split(".").pop(), element: true, conditional: conditional() || CONDITIONAL_TAGS.has(tag.name.split(".").pop()) || tag.conditional });
+        }
+        i = tag.end;
         continue;
       }
-      i += 2;
-      continue;
-    }
-    if (c === "{") {
-      const end = matchBracket(b, i);
-      const inner = b.slice(i + 1, end < 0 ? b.length : end);
-      // A `{` in JSX children is an expression container: `{cond && <X/>}`, `{items.map(...)}`, `{(m) => (...)}`.
-      // Any other `{` is ordinary JavaScript (a block, an object literal), which says nothing about rendering.
-      const child = stack.length > 0 && stack[stack.length - 1].element;
-      stack.push({ element: false, closeAt: end < 0 ? -1 : end, conditional: child && /&&|\?|\bShow\b/.test(inner) });
+      if (c === "<" && b[i + 1] === "/") {
+        const close = b.slice(i).match(/^<\/\s*([A-Za-z_$][\w$]*)\s*>/)
+        if (close) {
+          const name = close[1].split(".").pop();
+          const at = stack.map((f) => f.name).lastIndexOf(name);
+          if (at >= 0) stack.length = at;
+          i += close[0].length;
+          continue;
+        }
+        i += 2;
+        continue;
+      }
+      if (c === "{") {
+        const end = matchBracket(b, i);
+        const inner = b.slice(i + 1, end < 0 ? b.length : end);
+        // A `{` in JSX children is an expression container: `{cond && <X/>}`, `{items.map(...)}`, `{(m) => (...)}`.
+        // Any other `{` is ordinary JavaScript (a block, an object literal), which says nothing about rendering.
+        const child = stack.length > 0 && stack[stack.length - 1].element;
+        stack.push({ element: false, closeAt: end < 0 ? -1 : end, conditional: child && /&&|\?|\bShow\b/.test(inner) });
+        i++;
+        continue;
+      }
+      if (c === "}") {
+        const top = stack[stack.length - 1];
+        if (top && top.closeAt === i) stack.pop();
+        i++;
+        continue;
+      }
       i++;
-      continue;
     }
-    if (c === "}") {
-      const top = stack[stack.length - 1];
-      if (top && top.closeAt === i) stack.pop();
-      i++;
-      continue;
-    }
-    i++;
-  }
+  };
+  scan(source, false);
   return out;
 }
