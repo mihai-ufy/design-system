@@ -52,7 +52,7 @@ export function Chip(props: ChipProps) {
   const clickable = () => typeof props.onClick === "function" || Array.isArray(props.onClick);
   const deletable = () => typeof props.onDelete === "function";
   const [selected, setSelected] = useControllable(
-    () => props.selected,
+    () => (typeof props.selected === "boolean" ? props.selected : undefined),
     props.defaultSelected === true,
     typeof props.onSelectedChange === "function" ? (v: boolean) => props.onSelectedChange!(v) : undefined,
   );
