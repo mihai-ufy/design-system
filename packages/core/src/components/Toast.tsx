@@ -12,6 +12,7 @@ export type ToastType = "default" | "success" | "error" | "info" | "warning";
 export interface ToastProps {
   title?: JSX.Element;
   description?: JSX.Element;
+  /** Toast tone. Any other value reads as "default". */
   type?: ToastType;
   /** Optional action button label. */
   action?: string;
@@ -25,6 +26,10 @@ export interface ToastProps {
 const LIMIT = 5;
 /** Pixels a toast must be dragged in the swipe direction to dismiss it. */
 const SWIPE_THRESHOLD = 50;
+
+const TYPES = ["default", "success", "error", "info", "warning"] as const;
+/** A known tone, or "default": an unknown one drew a `ds-toast--<unknown>` class no stylesheet styles. */
+const typeOf = (v: unknown): ToastType => (TYPES as readonly unknown[]).includes(v) ? (v as ToastType) : "default";
 
 interface Entry {
   id: number;
@@ -132,7 +137,7 @@ export function Toaster(props: { class?: string }) {
         aria-atomic="true"
         aria-labelledby={p.title ? `${id}-title` : undefined}
         aria-describedby={p.description ? `${id}-description` : undefined}
-        class={["ds-toast", `ds-toast--${p.type ?? "default"}`]}
+        class={["ds-toast", `ds-toast--${typeOf(p.type)}`]}
         data-opened={e.open() ? "" : undefined}
         data-closed={e.open() ? undefined : ""}
         onKeyDown={(ev) => { if (ev.key === "Escape") close(); }}
