@@ -21038,6 +21038,215 @@
       ]
     },
     {
+      "id": "app-24",
+      "title": "Duty console, host-driven",
+      "category": "Application",
+      "description": "A duty console where the host owns every open state and value: switches pin the sidebar, speed dial, tooltip and menubar submenu, the prompt input and mobile stepper are controlled, and the table page size, questionnaire step, transcript end and snippet copy report back.",
+      "file": "src/docs/pages/blocks/library/app-24.tsx",
+      "components": [
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarProvider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Sidebar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarHeader",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarGroupLabel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenuItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarMenuButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarFooter",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarInset",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SpeedDial",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menubar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSub",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSubTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSubContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "IconButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "PromptInput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MobileStepper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Snippet",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DataTable",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Questionnaire",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageScroller",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Accordion",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AccordionItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AccordionTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AccordionContent",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
