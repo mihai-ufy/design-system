@@ -16734,6 +16734,80 @@
       ]
     },
     {
+      "id": "ai-08",
+      "title": "Diagnostics console",
+      "category": "AI",
+      "description": "Triage after a failed deploy: a follow-up queue, the raw terminal log and stack trace parsed down to what matters, the changed files as a tree, and the icon set the report is drawn with.",
+      "file": "src/docs/pages/blocks/library/ai-08.tsx",
+      "components": [
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Toaster",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarProvider",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SidebarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "QueueItem",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Terminal",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "StackTrace",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "FileTree",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": false,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "app-01",
       "title": "Top navbar with NavigationMenu",
       "category": "Application",
