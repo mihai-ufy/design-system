@@ -162,6 +162,20 @@ test("a template's component is listed even when its only child is an expression
   }
 });
 
+test("a component used only inside an attribute value is listed", () => {
+  const f = fixture();
+  try {
+    // `<Widget footer={<Tag />}>` used to drop Tag: readTag skipped `{...}` attribute values whole.
+    f.edit("src/docs/pages/blocks/library/sample-01.tsx", '<Widget kind="plain" label="Email" />', '<Widget kind="plain" label="Email" footer={<Tag />} />');
+    f.edit("src/docs/pages/blocks/library/sample-01.tsx", '      <Show when={loud()}><Tag /></Show>\n', "");
+    assert.equal(f.generate().status, 0);
+    const built = JSON.parse(readFileSync(f.out, "utf8"));
+    assert.deepEqual(built.templates[0].components.find((c) => c.name === "Tag"), { name: "Tag", required: true, count: 1 });
+  } finally {
+    rmSync(f.dir, { recursive: true, force: true });
+  }
+});
+
 test("a component used outside a branch is required, even after a branch", () => {
   const f = fixture();
   try {

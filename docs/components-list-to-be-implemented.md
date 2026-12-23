@@ -336,6 +336,37 @@ colour picker / sonner extras stay deferred until asked for, and MUI X stays
 out of scope. Every other MUI/shadcn entry already has a component or an
 equivalent under another name.
 
+## Run 34 — seventh block run (no new component)
+
+Run 33 left only sub-parts, hooks and utilities never shown in a block. A fresh
+count against `packages/cli/index.json` found fifteen component exports still in
+no block: `Message`'s `MessageBranch`/`MessageAction`, `ChainOfThought`'s
+`ChainOfThoughtSearchResults`, `InlineCitationSource`, `AiContextContent`,
+`ChatInput` (only ever inside `Chat`'s `footer` prop, which the index generator
+did not scan), `BreadcrumbEllipsis`, `ButtonGroupSeparator`, `InputGroupText` /
+`InputGroupTextarea`, `ListItemIcon`, `TableFooter`, `CollapseGroup`,
+`DirectionProvider` and `IconProvider`. A source review needs the first twelve,
+so this run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 34 | **`app-12` — Source review** (Application) | One coherent review of an assistant's answer about the retention change: a `Breadcrumb` with a `BreadcrumbEllipsis`, a branchable `Message` (`MessageBranch` + `MessageAction`s, `InlineCitation` cards, a `ChainOfThought` with `ChainOfThoughtSearchResults`), a `Sources checked` list of `InlineCitationSource`s, an evidence `Table` with a `TableFooter` total, a pre-publish `List` of `ListItemIcon` rows, a reviewer `InputGroup` (`InputGroupTextarea` + `InputGroupText` count + `InputGroupButton`), a standalone `AiContextContent` in a `Card`, a standalone `ChatInput` for follow-ups, and a `ButtonGroup` decision split by a `ButtonGroupSeparator`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-12` answers with its 48 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. Refining the CLI while here: `readTag`
+skipped `{...}` attribute values whole, so any component nested in a prop
+(`footer={<ChatInput />}` in `ai-07`, `ModelSelectorBar` in `ai-02`, …) never
+reached the index — `jsxUsages` now scans attribute expressions and inherits the
+host's conditionality. The regenerated index gains only missed tags and flips
+the leaked `required: false` flags to `true`; nothing disappears. One regression
+test covers it in `packages/cli/test/index.test.mjs`. The three exports still in
+no block are wrappers that need a host (`CollapseGroup`'s array, a
+`DirectionProvider`/`IconProvider` subtree), not components a review block
+should force. `Form` stays deferred (no form-state library), colour picker /
+sonner extras stay deferred until asked for, and MUI X stays out of scope. Every
+other MUI/shadcn entry already has a component or an equivalent under another
+name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
