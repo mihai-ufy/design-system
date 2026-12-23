@@ -16280,6 +16280,21 @@
           "name": "PromptInput",
           "required": true,
           "count": 1
+        },
+        {
+          "name": "ModelSelectorBar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ModelSelector",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ReasoningEffortSelector",
+          "required": false,
+          "count": 1
         }
       ]
     },
@@ -16292,6 +16307,11 @@
       "components": [
         {
           "name": "Plan",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
           "required": true,
           "count": 1
         },
@@ -16493,6 +16513,11 @@
         },
         {
           "name": "Chat",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChatInput",
           "required": true,
           "count": 1
         },
@@ -16741,6 +16766,11 @@
           "count": 1
         },
         {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
           "name": "Text",
           "required": true,
           "count": 1
@@ -16801,6 +16831,11 @@
         },
         {
           "name": "SidebarMenuButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
           "required": true,
           "count": 1
         },
@@ -17021,7 +17056,17 @@
           "count": 1
         },
         {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
           "name": "Popover",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
           "required": true,
           "count": 1
         },
@@ -17091,6 +17136,16 @@
         },
         {
           "name": "CardMedia",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "EmptyState",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Button",
           "required": false,
           "count": 1
         },
@@ -17170,11 +17225,6 @@
           "count": 1
         },
         {
-          "name": "Button",
-          "required": false,
-          "count": 1
-        },
-        {
           "name": "SpeedDial",
           "required": true,
           "count": 1
@@ -17205,6 +17255,16 @@
         },
         {
           "name": "SwipeableDrawer",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
           "required": true,
           "count": 1
         },
@@ -17277,11 +17337,6 @@
           "name": "Fab",
           "required": false,
           "count": 1
-        },
-        {
-          "name": "Icon",
-          "required": false,
-          "count": 1
         }
       ]
     },
@@ -17294,6 +17349,11 @@
       "components": [
         {
           "name": "AppBar",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Badge",
           "required": false,
           "count": 1
         },
@@ -17328,12 +17388,22 @@
           "count": 1
         },
         {
-          "name": "Stepper",
+          "name": "Card",
           "required": false,
           "count": 1
         },
         {
-          "name": "Card",
+          "name": "Text",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Stepper",
           "required": false,
           "count": 1
         },
@@ -17358,11 +17428,6 @@
           "count": 1
         },
         {
-          "name": "Text",
-          "required": false,
-          "count": 1
-        },
-        {
           "name": "ToggleGroup",
           "required": false,
           "count": 1
@@ -17379,11 +17444,6 @@
         },
         {
           "name": "ButtonGroup",
-          "required": false,
-          "count": 1
-        },
-        {
-          "name": "Button",
           "required": false,
           "count": 1
         },
@@ -17428,6 +17488,11 @@
         },
         {
           "name": "SplitButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Skeleton",
           "required": true,
           "count": 1
         },
@@ -17507,8 +17572,8 @@
           "count": 1
         },
         {
-          "name": "Skeleton",
-          "required": false,
+          "name": "EmptyState",
+          "required": true,
           "count": 1
         },
         {
@@ -17688,6 +17753,255 @@
       ]
     },
     {
+      "id": "app-12",
+      "title": "Source review",
+      "category": "Application",
+      "description": "A reviewer checks an assistant's answer about the retention change before it is published: branchable answer, inline citations, an evidence table with totals, a pre-publish checklist and a reviewer note.",
+      "file": "src/docs/pages/blocks/library/app-12.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Breadcrumb",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbList",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbLink",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbSeparator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbEllipsis",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbPage",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Message",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InlineCitation",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InlineCitationText",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InlineCitationCard",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChainOfThought",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChainOfThoughtStep",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChainOfThoughtSearchResults",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageActions",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageBranch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MessageAction",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InlineCitationSource",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Table",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHead",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableRow",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHeaderCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableBody",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableFooter",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "List",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListSubheader",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItem",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListItemIcon",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListItemText",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListDivider",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "InputGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupAddon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupText",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupTextarea",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputGroupButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AiContextContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ChatInput",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Separator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ButtonGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ButtonGroupSeparator",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
@@ -17773,17 +18087,22 @@
           "count": 1
         },
         {
+          "name": "Note",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
           "name": "Text",
           "required": false,
           "count": 1
         },
         {
           "name": "TextField",
-          "required": false,
-          "count": 1
-        },
-        {
-          "name": "Button",
           "required": false,
           "count": 1
         }
@@ -17865,12 +18184,27 @@
           "count": 1
         },
         {
-          "name": "Separator",
+          "name": "TextField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
           "required": true,
           "count": 1
         },
         {
           "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Separator",
           "required": true,
           "count": 1
         }
@@ -17972,6 +18306,11 @@
       "components": [
         {
           "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
           "required": true,
           "count": 1
         },
@@ -18079,12 +18418,17 @@
           "count": 1
         },
         {
-          "name": "Badge",
+          "name": "Text",
           "required": true,
           "count": 1
         },
         {
-          "name": "Text",
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
           "required": true,
           "count": 1
         },
@@ -18165,6 +18509,11 @@
           "name": "Button",
           "required": false,
           "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": false,
+          "count": 1
         }
       ]
     },
@@ -18211,12 +18560,22 @@
           "count": 1
         },
         {
+          "name": "Avatar",
+          "required": false,
+          "count": 1
+        },
+        {
           "name": "Badge",
           "required": false,
           "count": 1
         },
         {
           "name": "Menu",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Icon",
           "required": false,
           "count": 1
         }
@@ -18236,6 +18595,16 @@
         },
         {
           "name": "EmptyState",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
           "required": true,
           "count": 1
         }
@@ -18420,6 +18789,16 @@
           "count": 1
         },
         {
+          "name": "TextField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Radio",
+          "required": true,
+          "count": 1
+        },
+        {
           "name": "Button",
           "required": true,
           "count": 1
@@ -18445,6 +18824,11 @@
         },
         {
           "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
           "required": true,
           "count": 1
         },
@@ -18613,6 +18997,11 @@
           "name": "Button",
           "required": true,
           "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
         }
       ]
     },
@@ -18653,12 +19042,12 @@
           "count": 1
         },
         {
-          "name": "Card",
-          "required": false,
+          "name": "Badge",
+          "required": true,
           "count": 1
         },
         {
-          "name": "Badge",
+          "name": "Card",
           "required": false,
           "count": 1
         },
@@ -18775,6 +19164,11 @@
         },
         {
           "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
           "required": true,
           "count": 1
         },
@@ -19020,6 +19414,11 @@
           "count": 1
         },
         {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
           "name": "Badge",
           "required": false,
           "count": 1
@@ -19131,6 +19530,11 @@
           "name": "Button",
           "required": false,
           "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": false,
+          "count": 1
         }
       ]
     },
@@ -19190,6 +19594,11 @@
           "name": "Button",
           "required": true,
           "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
         }
       ]
     },
@@ -19207,7 +19616,7 @@
         },
         {
           "name": "Text",
-          "required": false,
+          "required": true,
           "count": 1
         },
         {
@@ -19383,6 +19792,11 @@
           "count": 1
         },
         {
+          "name": "Icon",
+          "required": false,
+          "count": 1
+        },
+        {
           "name": "SidebarFooter",
           "required": true,
           "count": 1
@@ -19423,6 +19837,11 @@
         },
         {
           "name": "SidebarMenuButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
           "required": true,
           "count": 1
         },
@@ -19531,12 +19950,22 @@
           "count": 1
         },
         {
+          "name": "Icon",
+          "required": false,
+          "count": 1
+        },
+        {
           "name": "SidebarFooter",
           "required": true,
           "count": 1
         },
         {
           "name": "Menu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Avatar",
           "required": true,
           "count": 1
         },
@@ -19585,6 +20014,11 @@
           "count": 1
         },
         {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
           "name": "SidebarGroup",
           "required": false,
           "count": 1
@@ -19610,12 +20044,12 @@
           "count": 1
         },
         {
-          "name": "SidebarInset",
-          "required": true,
+          "name": "Icon",
+          "required": false,
           "count": 1
         },
         {
-          "name": "Text",
+          "name": "SidebarInset",
           "required": true,
           "count": 1
         }
@@ -19670,6 +20104,11 @@
         },
         {
           "name": "SidebarMenuButton",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Icon",
           "required": false,
           "count": 1
         },
@@ -19764,6 +20203,11 @@
         },
         {
           "name": "SidebarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Badge",
           "required": true,
           "count": 1
         },
