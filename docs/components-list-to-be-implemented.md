@@ -540,6 +540,44 @@ this block's own icon names and a `NativeSelect` `label` prop it does not take.
 `Form` stays deferred (no form-state library), colour picker / sonner extras
 stay deferred until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a component or an equivalent under another name.
 
+## Run 40 — thirteenth block run (no new component)
+
+Run 39 closed the *third* variant audit, but a component-scoped re-audit of the
+blocks against the prop surfaces still left a cluster of behaviours only ever
+seen on docs pages: a right-hand `Sidebar`, a `Menu` group with a circle
+trigger, an `arrow` `Popover`, an `inverted` `toggle` `Tooltip`, a `success`
+`Note`, `danger`/`info`/`neutral` `StatusDot`s, `success`/`warning` `Text`
+colours, a `Grid` `justify="between"` / `align="center"`, `Capacity` `max` /
+`segments`, a `Chart` with `xKey` and `formatValue` and no `grid`/`legend` /
+`tooltip`, `TextField` / `NumberField` `prefix` / `suffix`, `Toggle`
+`variant="outline"` at `size="sm"` / `"lg"`, a vertical `ResizablePanelGroup`,
+`CodeBlock` `filename` / `lineNumbers` / `maxHeight`, a vertical `Carousel`,
+`Pagination` `showLabels` / `siblings`, `Chat` user / assistant / system
+messages, `Suggestion` `variant="primary"` / `"ghost"` at `size="md"`, an
+`Attachment` `variant="chip"`, a linked `Bubble`, `Card` `variant="flat"` /
+`"muted"`, a `DataTable` with `defaultSelected` and `filterColumn`, an
+`AlertDialog` `variant="default"` and a `Modal` with `showClose={false}`. A
+developer API console needs exactly that cluster at once, so this run adds a
+block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 40 | **`app-17` — API console** (Application) | One coherent console that needs all of them: a right-hand `Sidebar` (`side="right"`, `collapsible="none"`) beside a header with `StatusDot`s, a circle `Menu` with a grouped account menu, an `arrow` `Popover` and an `inverted` `toggle` `Tooltip`; a dismissible `success` `Note` over a `Grid` of `Capacity` (`max={5000}`, `segments={20}`) and a chartless-axes `Chart` (`xKey="day"`, `formatValue`, no grid/legend/tooltip) with a prefixed/suffixed `NumberField` quota; `Toggle`s and a prefixed/suffixed `TextField` for request settings; a vertical `ResizablePanelGroup` splitting a numbered, capped `CodeBlock` request from its response; a vertical `Carousel` of releases with labelled `Pagination`, an assistant `Chat` (`user`/`assistant`/`system`, `ChatInput`, `primary`/`ghost` `Suggestion`s) and a `Card` of a chip `Attachment` and linked `Bubble`; and an endpoint `DataTable` (`defaultSelected`, `filterColumn`) ending in a `default` `AlertDialog` and a `showClose={false}` `Modal`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-17` answers with its 52 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. `AppBar` `position="fixed"` /
+`"absolute"`, `BottomNavigation` `position="fixed"` and `SpeedDial`
+`direction="right"` stay unexercised on purpose, as in runs 38–39 (viewport
+pinning / a mirror of the drawn `"left"` dial). The `blocks` Bombadil spec
+passes against the built preview, and `app-17` measures zero horizontal
+overflow at 390px and 1280px. No component needed refining: the build
+surfaced a missing `Chart` import and two icon names (`activity`, `send`,
+`key`) that do not exist in the icon sets — both were in this block only, and
+mounting it caught them before the spec ran. `Form` stays deferred (no
+form-state library), colour picker / sonner extras stay deferred until asked
+for, and MUI X stays out of scope. Every other MUI/shadcn entry already has a
+component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
