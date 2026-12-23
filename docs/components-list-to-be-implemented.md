@@ -1265,6 +1265,40 @@ form-state library), colour picker / sonner extras stay deferred until
 asked for, and MUI X stays out of scope. Every other MUI/shadcn entry
 already has a component or an equivalent under another name.
 
+## Run 59 — thirty-second block run (no new component)
+
+Run 58 closed *value pairs*, but its scan paired values one pair at a time.
+Going one level deeper — value *triples*, three specific prop values on one
+tag — a tag-aware scan of every union-typed prop in `packages/cli/index.json`
+against all 91 blocks (each value drawn singly somewhere, the triple never on
+one tag, default values excluded) found only five components with a
+non-default triple left, and most of the rest were `Text`'s typographic axes
+(drawn singly across every block, as in run 58) or `Item` `as`/`type` pairs
+that do not apply (a `div`/`li`/`section` has no button `type`). A studio
+booking desk draws the live, coherent subset:
+
+| # | Block | Why |
+|---|---|---|
+| 59 | **`app-34` — Studio booking desk** (Application) | One coherent desk that needs the triples at once: a `row`/`center`/`end` `Stack` status bar, `secondary`/`sm`/`vertical` `Tabs` (Desk, Schedule, Gear), a `multiple`/`sm`/`vertical` `ToggleGroup` of services and an `outline`/`sm`/`vertical` one of gear, `outline`/`sm` `section` and `muted`/`sm` `button` `Item`s — the button ones carrying `type="submit"` / `type="reset"` inside a real `<form>` — and seven `Button`s each pairing a non-default variant, size and shape (`secondary` sm pill / lg circle, `ghost` sm pill / lg pill / lg circle, `danger` sm circle / lg pill). No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 79 lines), and `ds template app-34` answers with its 14 components in order. |
+
+Component refinement in the same run: `Toast` was the last overlay still
+reading a union prop with a bare `?? "default"` — `p.type ?? "default"` drew a
+`ds-toast--<unknown>` class no stylesheet styles. It now uses the same
+whitelist style as `Drawer`/`SwipeableDrawer`, so an unknown tone reads as
+`"default"`; the regenerated index gains only the prop's description, and the
+existing `Toast` suite passes unchanged (no new unit test, per the brief).
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The remaining never-together triples
+are `Text`'s `as`/`size`/`weight`/`color` axes, `Item` `type` on a non-button
+`as`, or triples containing a default value. `AppBar`/`BottomNavigation`
+`position="fixed"` stays unexercised on purpose (viewport pinning, as in runs
+38–58). The `blocks` Bombadil spec passes against the built preview, and
+`app-34` measures zero horizontal overflow at 390/768/1280px. `Form` stays
+deferred (no form-state library), colour picker / sonner extras stay deferred
+until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry
+already has a component or an equivalent under another name.
+
 ## Rules for every run in this series
 
 
