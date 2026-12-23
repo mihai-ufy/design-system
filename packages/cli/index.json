@@ -12354,7 +12354,7 @@
           "name": "pulse",
           "type": "boolean",
           "required": false,
-          "description": "Animate a pulse to signal live activity (default false); off under reduced motion."
+          "description": "Animate a pulse to signal live activity (default false); off under reduced motion. Only boolean `true` counts."
         },
         {
           "name": "label",
@@ -22457,6 +22457,145 @@
         },
         {
           "name": "Tabs",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "app-36",
+      "title": "Pre-set and locked",
+      "category": "Application",
+      "description": "Controls that arrive already decided and cannot be changed: a chip pre-selected and disabled, a field that is both disabled and required, an open dial and a streaming plan that start open on load. A presence audit of every boolean prop pair against all 93 blocks found these pairs never on one tag before — most of the rest are the same state written two ways, or a disabled control with an error on it.",
+      "file": "src/docs/pages/blocks/library/app-36.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Field",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NativeSelect",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "List",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItemText",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menubar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Plan",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "StackTrace",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Collapse",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Questionnaire",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizablePanelGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizablePanel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizableHandle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Popover",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SpeedDial",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
           "required": true,
           "count": 1
         }

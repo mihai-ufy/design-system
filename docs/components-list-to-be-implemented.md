@@ -1336,6 +1336,40 @@ sonner extras stay deferred until asked for, and MUI X stays out of scope.
 Every other MUI/shadcn entry already has a component or an equivalent under
 another name.
 
+## Run 61 — thirty-fourth block run (no new component)
+
+Run 60 closed *value quadruples*. The unswept level is boolean *pairs*: a
+presence audit of every boolean prop pair (a pair counts only when both props
+sit on one tag, expressions included) against all 93 blocks found 65 pairs
+never together. Most are the same state written two ways
+(`checked` + `defaultChecked`, `open` + `defaultOpen`), a disabled control with
+an error on it, or a contradictory state (`disabled` + `checked` /
+`indeterminate`). The coherent, live subset — controls that start in a state
+and cannot be changed — draws as one locked console:
+
+| # | Block | Why |
+|---|---|---|
+| 61 | **`app-36` — Pre-set and locked** (Application) | One console that needs all thirteen at once: a `Chip` `defaultSelected` + `disabled`, a `Field` `disabled` + `required`, a `NativeSelect` `fullWidth` + `invalid`, `ListItem`s `dense` + `disabled` and `disableGutters` + `disabled`, a `MenubarItem` `danger` + `inset`, a `Plan` `defaultOpen` + `streaming`, a `StackTrace` `defaultOpen` + `defaultShowInternal`, a `Collapse` `open` + `disabled`, a `Questionnaire` `busy` + `disabled`, a `ResizableHandle` `disabled` + `withHandle`, a `Popover` `arrow` + `defaultOpen`, a `Tooltip` `defaultOpen` + `inverted`, and a `SpeedDial` `defaultOpen` + `disabled`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (94 templates), and `ds template app-36` answers with its 26 components in order. |
+
+Component refinement in the same run: `StatusDot` was the last dot still
+reading `pulse` loosely — `props.pulse &&` let a truthy string such as
+`"false"` pulse the dot, while `tone` already whitelists. It now guards
+`pulse === true`, as the rest of the catalog does; the regenerated index
+changes only that prop's description, and the existing `StatusDot` suite
+passes unchanged (no new unit test, per the brief).
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The remaining boolean pairs are
+same-state duplicates, disabled-with-error or contradictory states, or
+initial-open forms of `SwipeableDrawer` locks already drawn controlled in
+`app-32`/`app-33`. `AppBar`/`BottomNavigation` `position="fixed"` stays
+unexercised on purpose (viewport pinning, as in runs 38–60). The `blocks`
+Bombadil spec passes against the built preview, and `app-36` measures zero
+horizontal overflow at desktop width. `Form` stays deferred (no form-state
+library), colour picker / sonner extras stay deferred until asked for, and
+MUI X stays out of scope. Every other MUI/shadcn entry already has a
+component or an equivalent under another name.
+
 ## Rules for every run in this series
 
 
