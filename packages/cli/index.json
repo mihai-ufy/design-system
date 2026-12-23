@@ -20410,6 +20410,305 @@
       ]
     },
     {
+      "id": "app-22",
+      "title": "Front-desk terminal, admin-locked",
+      "category": "Application",
+      "description": "A shared front-desk terminal that restores the admin's saved defaults on load and locks what staff may not change: uncontrolled initial values throughout, disabled options and groups, a vertical button group, a wrapping table and a disabled resize handle.",
+      "file": "src/docs/pages/blocks/library/app-22.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Breadcrumb",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbList",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbLink",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbSeparator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbEllipsis",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BreadcrumbPage",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "RelativeTimeCard",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menubar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSeparator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Card",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stepper",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Combobox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MultiSelect",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DatePicker",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "InputOtp",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ToggleGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "BottomNavigation",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tooltip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "IconButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Fab",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Radio",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Choicebox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Tabs",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Accordion",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AccordionItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AccordionTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AccordionContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "FormGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Switch",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Checkbox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "List",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItem",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "ListItemIcon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItemText",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ListItemButton",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ButtonGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ButtonGroupSeparator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "SpeedDial",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Table",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHead",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableRow",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableHeaderCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableBody",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TableCell",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizablePanelGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizablePanel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ResizableHandle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Feedback",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
