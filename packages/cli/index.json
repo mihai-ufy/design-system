@@ -17539,6 +17539,155 @@
       ]
     },
     {
+      "id": "app-11",
+      "title": "Reading desk",
+      "category": "Application",
+      "description": "A book in progress: a menubar edits the selected draft, a browser and a phone preview the same chapter, and a right-click menu works the draft list.",
+      "file": "src/docs/pages/blocks/library/app-11.tsx",
+      "components": [
+        {
+          "name": "Toaster",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ThemeSwitcher",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ThemeToggle",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Menubar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarShortcut",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSeparator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarCheckboxItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarLabel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarRadioGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarRadioItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSub",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSubTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSubContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Book",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ContextMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Description",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Label",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ErrorMessage",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Browser",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Phone",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Separator",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
