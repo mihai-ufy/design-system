@@ -312,6 +312,30 @@ library), colour picker / sonner extras stay deferred until asked for, and MUI
 X stays out of scope. Every other MUI/shadcn entry already has a component or
 an equivalent under another name.
 
+## Run 33 — sixth block run (no new component)
+
+Run 32 left the desktop/frame cluster as the next never-shown group: `Menubar`
+(with its sub-parts), `ContextMenu`, `Book`, `Browser` and `Phone`, plus the
+form primitives `Description`/`Label`/`ErrorMessage`, `ThemeSwitcher`/
+`ThemeToggle` and the `Toaster`/`toast` utilities. A reading desk needs
+exactly that cluster, so this run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 33 | **`app-11` — Reading desk** (Application) | One coherent book in progress: a `Menubar` (File/Edit/View, with a checkbox, a density radio group and a Share submenu) edits the selected draft; a `ContextMenu` right-click menu works the draft list (rename/duplicate/delete); `Browser` and `Phone` previews render the same chapter at the menubar's density; a `Book` cover tracks the selection; a `Description` + `Label` + `ErrorMessage` editor's-note field validates before saving; and `ThemeSwitcher`/`ThemeToggle` plus `Toaster`/`toast` report every action. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json`, and `ds template app-11` answers with its 28 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. Bombadil's `blocks` spec passes against
+the dev server (after `npm run build:lib`), and `app-11` measures zero overflow
+at desktop width. The remaining never-shown exports are AI sub-parts
+(`AiContextContent`, `MessageBranch`, `QueueItem`, …), hooks/utilities
+(`useSidebar`, `buildFileTree`, `parseAnsi`, …) or form-layout leftovers
+(`InputGroupText`, `TableFooter`, `BreadcrumbEllipsis`) none of which a block
+should showcase on its own. `Form` stays deferred (no form-state library),
+colour picker / sonner extras stay deferred until asked for, and MUI X stays
+out of scope. Every other MUI/shadcn entry already has a component or an
+equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |
