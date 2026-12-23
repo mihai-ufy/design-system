@@ -709,6 +709,41 @@ surfaced only this block's own unused `For` import, fixed in the block.
 stay deferred until asked for, and MUI X stays out of scope. Every other
 MUI/shadcn entry already has a component or an equivalent under another name.
 
+## Run 45 — eighteenth block run (no new component)
+
+Run 44 closed the *seventeenth* variant audit, but a brace-aware re-audit of every
+exported prop against all blocks — counting shorthand as usage, unlike the earlier
+string scans — still left drawn behaviours only ever seen on docs pages: a
+controlled `DataTable` `selected` with a fixed `pageSize`, image `Avatar`s
+(`src`/`fallback`/`title`), `Entity` `src`/`action`, a `ButtonLink` with
+`size`/`shape`/`prefix`/`suffix`/`fullWidth`, a `Gauge` with a non-100 `max`, a
+`Calendar` `defaultValue` with a `locale`, `GridItem` `lg`/`xl` spans, `Chip`
+`icon`/`disabled`, a controlled `Menubar` `value` with `MenubarItem` `href` /
+`inset`, `MenubarCheckboxItem` `defaultChecked` and `MenubarRadioGroup`
+`defaultValue`, a controlled `Popover` `open`, a controlled `Accordion` `value`,
+a `TextField` `suffix`, `LoadingDots` `size="lg"`, per-item `TimelineItem`
+`size`, a `NumberField` `readOnly`, a `Choicebox` `disabled` and a `Rating`
+`max={3}`. A review desk where the host owns the state needs exactly that
+cluster, so this run adds a block instead of another component:
+
+| # | Block | Why |
+|---|---|---|
+| 45 | **`app-21` — Records review desk** (Application) | One coherent triage desk that needs all of them: an `Entity` reviewer with an image `src` and a refresh `action` over a three-star `Rating` (`max={3}`), a controlled `Menubar` (open-menu state, an `href`/`inset` item, a `defaultChecked` checkbox, a `defaultValue` radio group) driving the queue view, a `TextField` `suffix` filter plus an `icon` `Chip` and a `disabled` `Chip`, a selectable `DataTable` on controlled `selected` with `pageSize={4}` whose rows carry image `Avatar`s, a controlled `Popover` summary of the selection, a `Gauge` bounded at `max={20}` beside one with `showValue={false}`, a `Calendar` on `defaultValue` with `locale="en-GB"`, a controlled `Accordion`, and a record `Drawer` with a read-only `NumberField`, a `disabled` `Choicebox`, per-item `TimelineItem` sizes and a full-width pill `ButtonLink` with prefix/suffix icons. Layout uses `GridItem` `lg`/`xl` spans. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 219 lines), and `ds template app-21` answers with its 42 components in order. |
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The remaining never-used props are
+genuinely internal, callback-only or default-state ones (`on*` handlers,
+`defaultOpen`/`open` on disclosures already drawn uncontrolled, `name`/`value`
+form plumbing, `target`/`rel` pass-throughs, `class`/`style`), and
+`AppBar`/`BottomNavigation` `position="fixed"` stays unexercised on purpose
+(viewport pinning, as in runs 38–44). The `blocks` Bombadil spec passes against
+the built preview, and `app-21` measures zero horizontal overflow at
+390/768/1280px. No component needed refining: the first typecheck surfaced
+only this block's own unused `Badge` import, fixed in the block.
+`Form` stays deferred (no form-state library), colour picker / sonner extras
+stay deferred until asked for, and MUI X stays out of scope. Every other
+MUI/shadcn entry already has a component or an equivalent under another name.
+
 ## Partial (extend the existing component; do not add a parallel one)
 
 | Component | Source | Existing | Missing behaviour |

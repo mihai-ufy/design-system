@@ -19892,6 +19892,225 @@
       ]
     },
     {
+      "id": "app-21",
+      "title": "Records review desk",
+      "category": "Application",
+      "description": "A reviewer triages support records with host-owned state throughout: a controlled selection and paging in the table, a controlled menubar, popover and accordion, image avatars, a bounded gauge and a record drawer.",
+      "file": "src/docs/pages/blocks/library/app-21.tsx",
+      "components": [
+        {
+          "name": "Stack",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Avatar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Text",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Entity",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Button",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Icon",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Rating",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "LoadingDots",
+          "required": false,
+          "count": 1
+        },
+        {
+          "name": "Menubar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarMenu",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarSeparator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarCheckboxItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarShortcut",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarLabel",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarRadioGroup",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "MenubarRadioItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TextField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Chip",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Grid",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "GridItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "DataTable",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Popover",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Gauge",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Calendar",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Accordion",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AccordionItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AccordionTrigger",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "AccordionContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Drawer",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "NumberField",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Choicebox",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Timeline",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineItem",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineSeparator",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineDot",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineOppositeContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "TimelineContent",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "ButtonLink",
+          "required": true,
+          "count": 1
+        },
+        {
+          "name": "Note",
+          "required": true,
+          "count": 1
+        }
+      ]
+    },
+    {
       "id": "auth-01",
       "title": "Sign up",
       "category": "Authentication",
