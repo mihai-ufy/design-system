@@ -1299,6 +1299,43 @@ deferred (no form-state library), colour picker / sonner extras stay deferred
 until asked for, and MUI X stays out of scope. Every other MUI/shadcn entry
 already has a component or an equivalent under another name.
 
+## Run 60 — thirty-third block run (no new component)
+
+Run 59 closed *value triples*. Going one level deeper — value *quadruples*, four
+specific prop values on one tag — a tag-aware scan of every union-typed prop in
+`packages/cli/index.json` against all 92 blocks found only three components with
+four union props at all: `ToggleGroup`, `Text` and `Item`. `ToggleGroup` had only
+three full quadruples drawn; `Item`'s `type` applies only when `as="button"`, so
+only 18 of its 72 combinations are applicable, and `app-34` had already drawn the
+two non-default `sm` button rows. A preferences desk draws the live coherent
+subset:
+
+| # | Block | Why |
+|---|---|---|
+| 60 | **`app-35` — Workspace preferences** (Application) | One desk that needs the quadruples at once: four `ToggleGroup`s written out in full — `multiple`/`outline`/`sm`/`vertical` (the only all-non-default quadruple left), `single`/`outline`/`lg`/`vertical`, `single`/`outline`/`sm`/`horizontal` and `multiple`/`default`/`lg`/`vertical`; four `Item`s as buttons with variant, size, `as` and `type` all explicit, including the never-drawn plain `type="button"` rows; three `Text`s with all four typographic values (`h5`/`sm`/`semibold`/`danger`, `em`/`sm`/`semibold`/`primary`, `span`/`xs`/`medium`/`warning`); and the three-union-plus-boolean quadruples the same controls admit — a `secondary`/`lg`/`pill` `Button` with `loading`, a `ghost`/`sm`/`pill` `Button` with `fullWidth`, and an `underline`/`sm`/`vertical` `Tabs` with `disabled`. No unit test (blocks are verified by Bombadil, per the run's brief); `npm run index:gen` added it to `packages/cli/index.json` (purely additive, 71 lines), and `ds template app-35` answers with its 12 components in order. |
+
+Component refinement in the same run: `Field` was the last labelled control still
+reading `disabled` loosely — its control getter and root class took any truthy
+value, while `Label` already required boolean `true`. `Field` now guards
+`disabled` with `=== true` in all three places (control, root class, label), so a
+truthy string such as `"false"` no longer disables the control; the regenerated
+index changes only that prop's description, and the existing `Field` suite passes
+unchanged (no new unit test, per the brief).
+
+What was checked and left alone: no component was missing or partial — every
+Missing and Partial row above is done. The remaining `ToggleGroup` quadruples
+each contain a default value (`size="md"`, `variant="default"` with
+`orientation="horizontal"`, or `type="single"` with a default elsewhere), the
+remaining applicable `Item` quadruples are explicit-default variants of rows
+already drawn, and `Item` `type` on a non-button `as` does not apply.
+`AppBar`/`BottomNavigation` `position="fixed"` stays unexercised on purpose
+(viewport pinning, as in runs 38–59). The `blocks` Bombadil spec passes against
+the built preview, and `app-35` measures zero horizontal overflow at
+390/768/1280px. `Form` stays deferred (no form-state library), colour picker /
+sonner extras stay deferred until asked for, and MUI X stays out of scope.
+Every other MUI/shadcn entry already has a component or an equivalent under
+another name.
+
 ## Rules for every run in this series
 
 
