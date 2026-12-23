@@ -262,17 +262,17 @@ export function MenuItem(props: MenuItemProps) {
   const attrs = () => ({
     role: props.role ?? "menuitem",
     tabindex: -1,
-    "aria-disabled": props.disabled ? ("true" as const) : undefined,
-    "data-disabled": props.disabled ? "" : undefined,
-    "aria-checked": props.role && props.role !== "menuitem" ? (props.checked ? ("true" as const) : ("false" as const)) : undefined,
-    "data-checked": props.checked ? "" : undefined,
+    "aria-disabled": props.disabled === true ? ("true" as const) : undefined,
+    "data-disabled": props.disabled === true ? "" : undefined,
+    "aria-checked": props.role && props.role !== "menuitem" ? (props.checked === true ? ("true" as const) : ("false" as const)) : undefined,
+    "data-checked": props.checked === true ? "" : undefined,
   });
   const handlers = {
     "data-menu-item": "",
     onPointerMove: (e: PointerEvent) => {
       const item = e.currentTarget as HTMLElement;
       if (e.pointerType !== "mouse" || document.activeElement === item || towardSub(m, item)) return;
-      if (props.disabled) m.content()?.focus({ preventScroll: true });
+      if (props.disabled === true) m.content()?.focus({ preventScroll: true });
       else item.focus({ preventScroll: true });
     },
     onPointerLeave: (e: PointerEvent) => {
@@ -281,7 +281,7 @@ export function MenuItem(props: MenuItemProps) {
     onFocus: (e: FocusEvent) => (e.currentTarget as HTMLElement).setAttribute("data-highlighted", ""),
     onBlur: (e: FocusEvent) => (e.currentTarget as HTMLElement).removeAttribute("data-highlighted"),
     onClick: (e: MouseEvent) => {
-      if (props.disabled) { e.preventDefault(); return; }
+      if (props.disabled === true) { e.preventDefault(); return; }
       props.onSelect?.();
       if (props.closeOnSelect ?? (props.role ?? "menuitem") === "menuitem") m.closeAll();
     },
@@ -321,20 +321,20 @@ export function SubMenuTrigger(props: { sub: MenuState; class?: Class; disabled?
       class={props.class}
       aria-haspopup="true"
       {...props.sub.dataset()}
-      aria-disabled={props.disabled ? "true" : undefined}
-      data-disabled={props.disabled ? "" : undefined}
+      aria-disabled={props.disabled === true ? "true" : undefined}
+      data-disabled={props.disabled === true ? "" : undefined}
       data-menu-item=""
       onPointerMove={(e) => {
-        if (e.pointerType !== "mouse" || props.disabled) return;
+        if (e.pointerType !== "mouse" || props.disabled === true) return;
         if (document.activeElement !== e.currentTarget) e.currentTarget.focus({ preventScroll: true });
         if (!props.sub.open() && !timer) timer = setTimeout(() => { timer = undefined; props.sub.show("none"); }, 100);
       }}
       onPointerLeave={() => { clearTimeout(timer); timer = undefined; }}
       onFocus={(e) => e.currentTarget.setAttribute("data-highlighted", "")}
       onBlur={(e) => e.currentTarget.removeAttribute("data-highlighted")}
-      onClick={() => { if (!props.disabled) props.sub.show("first"); }}
+      onClick={() => { if (props.disabled !== true) props.sub.show("first"); }}
       onKeyDown={(e) => {
-        if (props.disabled || ![m.o.dir() === "rtl" ? "ArrowLeft" : "ArrowRight", "Enter", " "].includes(e.key)) return;
+        if (props.disabled === true || ![m.o.dir() === "rtl" ? "ArrowLeft" : "ArrowRight", "Enter", " "].includes(e.key)) return;
         e.preventDefault();
         props.sub.show("first");
       }}

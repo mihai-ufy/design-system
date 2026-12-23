@@ -11,7 +11,7 @@ import "./Terminal.css";
 export interface TerminalProps {
   /** Raw output, may contain ANSI SGR colour codes. A non-string value reads as empty. */
   output: string;
-  /** Shows a spinner and a blinking cursor while output is arriving. */
+  /** Shows a spinner and a blinking cursor while output is arriving. Only boolean `true` counts. */
   streaming?: boolean;
   title?: JSX.Element;
   /** The command that was run, shown in the header. */
@@ -115,7 +115,7 @@ export function Terminal(props: TerminalProps) {
         </span>
         <Show when={cmd()}><code class="ds-terminal__cmd" dir="ltr">{cmd()}</code></Show>
         <span class="ds-terminal__spacer" />
-        <Show when={props.streaming}>
+        <Show when={props.streaming === true}>
           <Badge tone="info" size="sm"><Spinner size="sm" /> Running</Badge>
         </Show>
         <Button size="sm" variant="ghost" onClick={() => copy(stripAnsi(output()))} disabled={!output()} aria-label="Copy output">
@@ -141,10 +141,10 @@ export function Terminal(props: TerminalProps) {
           <Show when={output()} fallback={<span class="ds-terminal__dim">No output yet.</span>}>
             <For each={spans()}>{(s) => <span class={s.cls}>{s.text}</span>}</For>
           </Show>
-          <Show when={props.streaming}><span class="ds-terminal__cursor" aria-hidden="true" /></Show>
+          <Show when={props.streaming === true}><span class="ds-terminal__cursor" aria-hidden="true" /></Show>
         </pre>
       </div>
-      <Show when={!stick() && props.streaming}>
+      <Show when={!stick() && props.streaming === true}>
         <Button class="ds-terminal__jump" size="sm" variant="secondary" shape="pill"
           onClick={() => { toEnd(); setStick(true); }}>
           Jump to latest

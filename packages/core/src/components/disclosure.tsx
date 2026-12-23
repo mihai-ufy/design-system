@@ -63,12 +63,12 @@ export function Disclosure(props: DisclosureProps) {
   const dataset = createMemo(() => ({
     "data-expanded": open() ? "" : undefined,
     "data-closed": open() ? undefined : "",
-    "data-disabled": props.disabled ? "" : undefined,
+    "data-disabled": props.disabled === true ? "" : undefined,
   }));
   const ctx: DisclosureContextValue = {
     open,
-    disabled: () => !!props.disabled,
-    toggle: () => { if (!props.disabled) setOpen(!open()); },
+    disabled: () => props.disabled === true,
+    toggle: () => { if (props.disabled !== true) setOpen(!open()); },
     contentId: () => `${base()}-content`,
     triggerId: () => `${base()}-trigger`,
     dataset,
