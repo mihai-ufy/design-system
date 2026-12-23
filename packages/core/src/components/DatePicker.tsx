@@ -24,7 +24,7 @@ export interface DatePickerProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButto
   onChange?: (date: Date | null) => void;
   /** Text shown when no date is selected. Default "Pick a date". */
   placeholder?: string;
-  /** Disables the trigger (or the native input) and hides the clear button. Default false. */
+  /** Disables the trigger (or the native input) and hides the clear button. Default false; only boolean `true` counts. */
   disabled?: boolean;
   /** Earliest selectable day (the time is ignored): earlier days are disabled in the calendar and rejected by the native input. */
   min?: Date;
@@ -36,7 +36,7 @@ export interface DatePickerProps extends Omit<JSX.ButtonHTMLAttributes<HTMLButto
   weekStart?: 0 | 1;
   /** Intl.DateTimeFormat options used to format the field text. Default { dateStyle: "long" }. */
   formatOptions?: Intl.DateTimeFormatOptions;
-  /** Show a "Clear date" button while a date is set and the field isn't disabled; clearing focuses the field. Default false. */
+  /** Show a "Clear date" button while a date is set and the field isn't disabled; clearing focuses the field. Default false; only boolean `true` counts. */
   clearable?: boolean;
   /**
    * Use the platform's own date picker (`<input type="date">`).
@@ -157,7 +157,7 @@ export function DatePicker(props: DatePickerProps) {
               type="button"
               id={id()}
               aria-labelledby={labelledBy()}
-              disabled={props.disabled}
+              disabled={props.disabled === true}
               class="ds-datepicker__trigger"
               data-placeholder={current() ? undefined : ""}
               {...popup.triggerState()}
@@ -194,7 +194,7 @@ export function DatePicker(props: DatePickerProps) {
             value={toISODate(current())}
             min={toISODate(min()) || undefined}
             max={toISODate(max()) || undefined}
-            disabled={props.disabled}
+            disabled={props.disabled === true}
             onChange={onNativeChange}
             onClick={openNativePicker}
           />
@@ -204,7 +204,7 @@ export function DatePicker(props: DatePickerProps) {
       <Show when={props.name && !isNative()}>
         <input type="hidden" name={props.name} value={toISODate(current())} />
       </Show>
-      <Show when={props.clearable && current() && !props.disabled}>
+      <Show when={props.clearable === true && current() && props.disabled !== true}>
         <button type="button" class="ds-datepicker__clear" aria-label="Clear date" onClick={clear}><Icon name="x" fallback={x} size="xs" /></button>
       </Show>
     </span>

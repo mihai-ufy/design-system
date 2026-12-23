@@ -26,7 +26,7 @@ export interface SliderProps extends Omit<JSX.InputHTMLAttributes<HTMLInputEleme
   max?: number;
   /** Default 1. */
   step?: number;
-  /** Show the current value next to the label, in an <output> tied to the input. For a range, "low – high". Default false. */
+  /** Show the current value next to the label, in an <output> tied to the input. For a range, "low – high". Default false; only boolean `true` counts. */
   showValue?: boolean;
   /** Formats the shown value and sets aria-valuetext (absent without it). Default String(value). */
   format?: (value: number) => string;
@@ -97,7 +97,7 @@ export function Slider(props: SliderProps) {
     <div class={["ds-slider", isRange() && "ds-slider--range", props.class]}>
       <div class="ds-slider__head">
         <label class="ds-field__label" for={id()}>{props.label}</label>
-        <Show when={props.showValue}>
+        <Show when={props.showValue === true}>
           <output for={id()} class="ds-slider__value">{isRange() ? rangeText() : text()}</output>
         </Show>
       </div>

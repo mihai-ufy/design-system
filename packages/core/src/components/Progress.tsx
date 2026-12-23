@@ -13,7 +13,7 @@ export interface ProgressProps extends JSX.HTMLAttributes<HTMLDivElement> {
   size?: "sm" | "md" | "lg";
   /** Accessible name. Default "Progress"; a blank name reads as "Progress". */
   label?: string;
-  /** Show the percentage next to the bar. */
+  /** Show the percentage next to the bar. Default false; only boolean `true` counts. */
   showValue?: boolean;
 }
 
@@ -50,7 +50,7 @@ export function Progress(props: ProgressProps) {
       >
         <div class="ds-progress__bar" style={props.value === undefined ? undefined : { width: `${pct()}%` }} />
       </div>
-      <Show when={props.showValue && props.value !== undefined}>
+      <Show when={props.showValue === true && props.value !== undefined}>
         <span class="ds-progress__value">{Math.round(pct())}%</span>
       </Show>
     </div>
