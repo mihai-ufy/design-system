@@ -4,6 +4,15 @@ A SolidJS 2.0 design system: CSS-variable design tokens (light and dark), over 1
 
 **Docs and live examples:** https://design-system.sentimentbox.workers.dev/
 
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+The second command starts the docs/dev server.
+
 ## Install
 
 ```bash
